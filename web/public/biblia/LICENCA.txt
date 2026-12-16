@@ -1,0 +1,9 @@
+Bíblia Livre
+Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles
+http://sites.google.com/site/biblialivre/
+
+Licença Creative Commons Atribuição 3.0 Brasil
+http://creativecommons.org/licenses/by/3.0/br/
+
+Texto obtido em https://ebible.org/porbr2018/ e convertido para JSON.
+Foram removidos apenas espaços sobrando junto aos colchetes.

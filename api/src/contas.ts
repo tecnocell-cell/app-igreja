@@ -1,0 +1,114 @@
+import { createHash, randomBytes } from "node:crypto";
+import type { Db, Executor } from "./db.js";
+import { ErroHttp } from "./erros.js";
+import { conferirSenha, gerarHash } from "./senhas.js";
+
+export interface Conta {
+  id: string;
+  email: string;
+}
+export interface Credenciais {
+  email: string;
+  senha: string;
+}
+
+export const DIAS_DE_SESSAO = 90;
+const VALIDADE = `interval '${DIAS_DE_SESSAO} days'`;
+
+const resumo = (token: string) => createHash("sha256").update(token).digest();
+
+async function abrirSessao(ex: Executor, usuarioId: string) {
+  const token = randomBytes(32).toString("base64url");
+  await ex.query("DELETE FROM sessoes_login WHERE expira_em < now()");
+  await ex.query(`INSERT INTO sessoes_login (token_hash, usuario_id, expira_em) VALUES ($1, $2, now() + ${VALIDADE})`, [
+    resumo(token),
+    usuarioId,
+  ]);
+  return token;
+}
+
+export function criarContas(db: Db, cadastroFechado: boolean) {
+  const haContas = async (ex: Executor) =>
+    (await ex.query<{ ha: boolean }>("SELECT EXISTS (SELECT 1 FROM usuarios) AS ha"))[0]!.ha;
+
+  return {
+    /** Com o cadastro fechado, ainda é possível criar a primeira conta. */
+    async situacao() {
+      const primeira = !(await haContas(db));
+      return { primeira, cadastro_aberto: primeira || !cadastroFechado };
+    },
+
+    async criar({ email, senha }: Credenciais) {
+      const hash = await gerarHash(senha);
+      return db.tx(async (tx) => {
+        // Uma criação por vez: só uma conta pode ser a primeira.
+        await tx.exec("LOCK TABLE usuarios IN SHARE ROW EXCLUSIVE MODE");
+        const primeira = !(await haContas(tx));
+        if (!primeira && cadastroFechado) throw new ErroHttp(403, "O cadastro de novas contas está fechado.");
+        const [conta] = await tx.query<Conta>(
+          "INSERT INTO usuarios (email, senha_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id, email",
+          [email, hash],
+        );
+        if (!conta) throw new ErroHttp(409, "Já existe uma conta com este e-mail.");
+        if (primeira) {
+          await tx.query("UPDATE mensagens SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
+          await tx.query("UPDATE marcacoes SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
+        }
+        return { conta, token: await abrirSessao(tx, conta.id) };
+      });
+    },
+
+    async entrar({ email, senha }: Credenciais) {
+      const [usuario] = await db.query<Conta & { senha_hash: string }>(
+        "SELECT id, email, senha_hash FROM usuarios WHERE email = $1",
+        [email],
+      );
+      if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, "E-mail ou senha incorretos.");
+      const conta: Conta = { id: usuario!.id, email: usuario!.email };
+      return { conta, token: await abrirSessao(db, conta.id) };
+    },
+
+    /** Diz de quem é o token. `renovada` avisa que a validade foi estendida (no máximo uma vez por dia). */
+    async daSessao(token: string) {
+      const [linha] = await db.query<Conta & { renovar: boolean }>(
+        `SELECT u.id, u.email, s.expira_em < now() + ${VALIDADE} - interval '1 day' AS renovar
+           FROM sessoes_login s JOIN usuarios u ON u.id = s.usuario_id
+          WHERE s.token_hash = $1 AND s.expira_em > now()`,
+        [resumo(token)],
+      );
+      if (!linha) return undefined;
+      if (linha.renovar) {
+        await db.query(`UPDATE sessoes_login SET expira_em = now() + ${VALIDADE} WHERE token_hash = $1`, [resumo(token)]);
+      }
+      return { conta: { id: linha.id, email: linha.email } satisfies Conta, renovada: linha.renovar };
+    },
+
+    async sair(token: string) {
+      await db.query("DELETE FROM sessoes_login WHERE token_hash = $1", [resumo(token)]);
+    },
+
+    /** Troca a senha e desconecta os outros aparelhos. */
+    async trocarSenha(usuarioId: string, atual: string, nova: string, token: string) {
+      const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
+      if (!(await conferirSenha(atual, usuario?.senha_hash))) throw new ErroHttp(403, "A senha atual está incorreta.");
+      const hash = await gerarHash(nova);
+      await db.tx(async (tx) => {
+        await tx.query("UPDATE usuarios SET senha_hash = $2 WHERE id = $1", [usuarioId, hash]);
+        await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1 AND token_hash <> $2", [usuarioId, resumo(token)]);
+      });
+    },
+
+    /** Para quem esqueceu a senha (senha.ts). Desconecta todos os aparelhos. */
+    async redefinirSenha(email: string, nova: string) {
+      const hash = await gerarHash(nova);
+      return db.tx(async (tx) => {
+        const [usuario] = await tx.query<Conta>(
+          "UPDATE usuarios SET senha_hash = $2 WHERE email = $1 RETURNING id, email",
+          [email, hash],
+        );
+        if (usuario) await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [usuario.id]);
+        return usuario !== undefined;
+      });
+    },
+  };
+}

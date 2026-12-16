@@ -1,0 +1,9 @@
+/* Archivo: títulos do app na largura normal e, no telão, estreita como letra de cartaz. Só o alfabeto latino. */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+}

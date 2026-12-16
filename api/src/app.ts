@@ -1,0 +1,392 @@
+import express, { type ErrorRequestHandler, type Express, type Request, type Response } from "express";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { ZodError } from "zod";
+import { criarAgenda } from "./agenda.js";
+import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
+import type { Db } from "./db.js";
+import { ErroHttp } from "./erros.js";
+import * as esquemas from "./esquemas.js";
+import { criarExplicacoes } from "./explicacoes.js";
+import { slidesDosTopicos, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
+import { dividir, montar, separarSemIa } from "./importacao.js";
+import type { Lembretes } from "./lembretes.js";
+import { Limite } from "./limite.js";
+import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
+import { criarRepositorio } from "./repositorio.js";
+import { escrever, Transmissao } from "./transmissao.js";
+
+export interface Opcoes {
+  pastaWeb?: string;
+  cadastroFechado?: boolean;
+  /** Só envia o cookie de login por HTTPS. */
+  cookieSeguro?: boolean;
+  /** Quantos proxies confiáveis ficam na frente da API. */
+  proxies?: number;
+  /** Sem ele, os slides só podem ser criados a partir dos tópicos. */
+  gerarComIa?: GeradorDeSlides;
+  /** Sem ele, a pregação importada é separada só pela forma do texto. */
+  importarComIa?: Importador;
+  explicarComIa?: Explicador;
+  /** Pasta com os textos da Bíblia, de onde sai o material da explicação. */
+  pastaBiblia?: string;
+  lembretes?: Lembretes;
+}
+
+const COOKIE = "pregador_sessao";
+const QUINZE_MINUTOS = 15 * 60_000;
+
+const tokenDe = (req: Request) =>
+  req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
+
+export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
+  const { pastaWeb, cadastroFechado = false, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const contas = criarContas(db, cadastroFechado);
+  // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
+  const limiteConta = new Limite(10, QUINZE_MINUTOS);
+  const limiteEndereco = new Limite(60, QUINZE_MINUTOS);
+
+  // Seis dígitos são fáceis de testar um a um; este limite torna a busca inviável. Acertar não zera a
+  // contagem, senão bastaria intercalar um código próprio.
+  const limiteCodigo = new Limite(30, QUINZE_MINUTOS);
+
+  // Cada rascunho custa dinheiro a quem mantém o sistema.
+  const limiteIa = new Limite(20, 60 * 60_000);
+  const limiteTeste = new Limite(5, QUINZE_MINUTOS);
+
+  const explicacoes = criarExplicacoes(db, pastaBiblia, explicarComIa);
+  const projecoes = criarProjecoes(db);
+  type Projecao = NonNullable<Awaited<ReturnType<typeof projecoes.porId>>>;
+  const controleDe = (p: Projecao) => paraControle(p, transmissao.telas(p.id));
+  const publicar = (p: Projecao) => {
+    transmissao.enviar(p.id, "telao", "slide", paraTelao(p));
+    transmissao.enviar(p.id, "controle", "controle", controleDe(p));
+  };
+  const transmissao: Transmissao = new Transmissao((id) =>
+    transmissao.enviar(id, "controle", "telas", { telas: transmissao.telas(id) }),
+  );
+
+  const contaDe = (res: Response) => res.locals.conta as Conta;
+  const repoDe = (res: Response) => criarRepositorio(db, contaDe(res).id);
+
+  const opcoesCookie = { httpOnly: true, sameSite: "lax", secure: cookieSeguro, path: "/" } as const;
+  const enviarCookie = (res: Response, token: string) =>
+    res.cookie(COOKIE, token, { ...opcoesCookie, maxAge: DIAS_DE_SESSAO * 24 * 60 * 60_000 });
+
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", proxies);
+  app.use((_req, res, next) => {
+    res.set({
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "frame-ancestors 'none'",
+      "Referrer-Policy": "same-origin",
+    });
+    next();
+  });
+
+  const api = express.Router();
+  api.use(express.json({ limit: "256kb" }));
+  api.use((_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  });
+  // Junto com o cookie SameSite, impede que outro site altere dados usando o login de quem o visita.
+  api.use((req, _res, next) => {
+    const origem = req.get("Sec-Fetch-Site");
+    const soLeitura = req.method === "GET" || req.method === "HEAD";
+    next(!soLeitura && origem && origem !== "same-origin" ? new ErroHttp(403, "Origem não permitida") : undefined);
+  });
+
+  api.get("/saude", async (_req, res) => {
+    await db.query("SELECT 1");
+    res.json({ ok: true });
+  });
+
+  // Público: é por aqui que o app descobre se mostra a tela de entrar.
+  api.get("/conta", async (req, res) => {
+    const token = tokenDe(req);
+    const sessao = token ? await contas.daSessao(token) : undefined;
+    if (sessao?.renovada) enviarCookie(res, token!);
+    res.json({ conta: sessao?.conta ?? null, ...(await contas.situacao()) });
+  });
+  api.post("/conta", async (req, res) => {
+    const dados = esquemas.novaConta.parse(req.body);
+    limiteEndereco.contar(req.ip ?? "");
+    const { conta, token } = await contas.criar(dados);
+    enviarCookie(res, token);
+    res.status(201).json(conta);
+  });
+  api.post("/conta/entrar", async (req, res) => {
+    const dados = esquemas.entrada.parse(req.body);
+    const chave = `${req.ip} ${dados.email}`;
+    limiteEndereco.contar(req.ip ?? "");
+    limiteConta.contar(chave);
+    const { conta, token } = await contas.entrar(dados);
+    limiteConta.zerar(chave);
+    enviarCookie(res, token);
+    res.json(conta);
+  });
+  api.post("/conta/sair", async (req, res) => {
+    const token = tokenDe(req);
+    if (token) await contas.sair(token);
+    res.clearCookie(COOKIE, opcoesCookie).status(204).end();
+  });
+
+  // O telão não tem login: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
+  const projecaoPublica = async (req: Request) => {
+    const projecao = await projecoes.porId(esquemas.id.parse(req.params.id));
+    if (!projecao) throw new ErroHttp(404, "A projeção terminou.");
+    return projecao;
+  };
+  api.post("/telao/parear", async (req, res) => {
+    const { codigo } = esquemas.codigoProjecao.parse(req.body);
+    limiteCodigo.contar(req.ip ?? "");
+    const projecao = await projecoes.porCodigo(codigo);
+    if (!projecao) throw new ErroHttp(404, "Código não encontrado. Confira no aparelho de quem prega.");
+    res.json({ id: projecao.id });
+  });
+  api.get("/telao/:id", async (req, res) => {
+    res.json(paraTelao(await projecaoPublica(req)));
+  });
+  api.get("/telao/:id/eventos", async (req, res) => {
+    const aparelho = esquemas.aparelho.parse(req.query.aparelho);
+    const { id } = await projecaoPublica(req);
+    transmissao.abrir(id, "telao", aparelho, req, res);
+    // Lido depois de abrir: uma mudança no meio do caminho chega pelo canal, e a versão decide qual vale.
+    const atual = await projecoes.porId(id);
+    if (atual) escrever(res, "slide", paraTelao(atual));
+    else transmissao.encerrar(id);
+  });
+  api.post("/telao/:id/pulso", (req, res) => {
+    const viu = transmissao.visto(esquemas.id.parse(req.params.id), esquemas.aparelho.parse(req.query.aparelho));
+    res.status(viu ? 204 : 410).end();
+  });
+
+  // Daqui para baixo, só com login.
+  api.use(async (req, res, next) => {
+    const token = tokenDe(req);
+    const sessao = token ? await contas.daSessao(token) : undefined;
+    if (!sessao) throw new ErroHttp(401, "Entre na sua conta para continuar.");
+    if (sessao.renovada) enviarCookie(res, token!);
+    res.locals.conta = sessao.conta;
+    next();
+  });
+
+  api.put("/conta/senha", async (req, res) => {
+    const { atual, nova } = esquemas.trocaSenha.parse(req.body);
+    const { id } = contaDe(res);
+    limiteConta.contar(id);
+    await contas.trocarSenha(id, atual, nova, tokenDe(req)!);
+    limiteConta.zerar(id);
+    res.status(204).end();
+  });
+
+  api.get("/mensagens", async (req, res) => {
+    res.json(await repoDe(res).listarMensagens(esquemas.busca.parse(req.query.busca)));
+  });
+  api.post("/mensagens", async (req, res) => {
+    res.status(201).json(await repoDe(res).criarMensagem(esquemas.novaMensagem.parse(req.body)));
+  });
+  /** Transforma uma pregação pronta em mensagem, com tópicos e slides. */
+  api.post("/mensagens/importar", async (req, res) => {
+    const { texto, com_ia } = esquemas.pedidoImportacao.parse(req.body);
+    if (com_ia && !importarComIa) throw new ErroHttp(503, "A IA não está configurada neste servidor.");
+    if (com_ia) limiteIa.contar(contaDe(res).id);
+    const semIa = () => {
+      const trechos = dividir(texto);
+      const mensagem = montar(separarSemIa(trechos), trechos);
+      return { mensagem, slides: slidesDosTopicos(mensagem) };
+    };
+    const { mensagem, slides } = com_ia ? await importarComIa!(texto) : semIa();
+    // O PostgreSQL não guarda o caractere nulo, que alguns PDFs trazem.
+    res.status(201).json(await repoDe(res).importarMensagem(mensagem, slides, texto.replace(/\0/g, "").trim()));
+  });
+  api.get("/mensagens/:id", async (req, res) => {
+    res.json(await repoDe(res).obterMensagem(esquemas.id.parse(req.params.id)));
+  });
+  api.patch("/mensagens/:id", async (req, res) => {
+    res.json(await repoDe(res).editarMensagem(esquemas.id.parse(req.params.id), esquemas.edicaoMensagem.parse(req.body)));
+  });
+  api.delete("/mensagens/:id", async (req, res) => {
+    const id = esquemas.id.parse(req.params.id);
+    const projecao = await projecoes.doUsuario(contaDe(res).id);
+    await repoDe(res).excluirMensagem(id);
+    if (projecao?.mensagem_id === id) transmissao.encerrar(projecao.id);
+    res.status(204).end();
+  });
+
+  api.post("/mensagens/:id/topicos", async (req, res) => {
+    const campos = esquemas.novoTopico.parse(req.body ?? {});
+    res.status(201).json(await repoDe(res).criarTopico(esquemas.id.parse(req.params.id), campos));
+  });
+  api.put("/mensagens/:id/topicos/ordem", async (req, res) => {
+    const { ids } = esquemas.ordemTopicos.parse(req.body);
+    res.json(await repoDe(res).reordenarTopicos(esquemas.id.parse(req.params.id), ids));
+  });
+  api.post("/mensagens/:id/slides", async (req, res) => {
+    const campos = esquemas.novoSlide.parse(req.body ?? {});
+    res.status(201).json(await repoDe(res).criarSlide(esquemas.id.parse(req.params.id), campos));
+  });
+  api.put("/mensagens/:id/slides/ordem", async (req, res) => {
+    const { ids } = esquemas.ordemTopicos.parse(req.body);
+    res.json(await repoDe(res).reordenarSlides(esquemas.id.parse(req.params.id), ids));
+  });
+  /** Cria os slides a partir dos tópicos, com ou sem IA, no lugar dos que existirem. */
+  api.post("/mensagens/:id/slides/rascunho", async (req, res) => {
+    const { com_ia } = esquemas.pedidoRascunho.parse(req.body);
+    const repo = repoDe(res);
+    const mensagem = await repo.obterMensagem(esquemas.id.parse(req.params.id));
+    if (!mensagem.topicos.length) throw new ErroHttp(409, "Adicione tópicos à mensagem antes de criar os slides.");
+    if (com_ia && !gerarComIa) throw new ErroHttp(503, "A IA não está configurada neste servidor.");
+    if (com_ia) limiteIa.contar(contaDe(res).id);
+    const novos = com_ia ? await gerarComIa!(mensagem) : slidesDosTopicos(mensagem);
+    res.json(await repo.substituirSlides(mensagem.id, novos));
+  });
+  api.patch("/slides/:id", async (req, res) => {
+    res.json(await repoDe(res).editarSlide(esquemas.id.parse(req.params.id), esquemas.edicaoSlide.parse(req.body)));
+  });
+  api.delete("/slides/:id", async (req, res) => {
+    await repoDe(res).excluirSlide(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.patch("/topicos/:id", async (req, res) => {
+    res.json(await repoDe(res).editarTopico(esquemas.id.parse(req.params.id), esquemas.edicaoTopico.parse(req.body)));
+  });
+  api.delete("/topicos/:id", async (req, res) => {
+    await repoDe(res).excluirTopico(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+
+  /** O que este servidor tem configurado. */
+  api.get("/recursos", (_req, res) => {
+    res.json({ ia: gerarComIa !== undefined, chave_push: lembretes?.chavePublica ?? null });
+  });
+
+  const agendaDe = (res: Response) => criarAgenda(db, contaDe(res).id);
+  api.get("/agenda", async (_req, res) => {
+    res.json(await agendaDe(res).listar());
+  });
+  api.post("/agenda", async (req, res) => {
+    res.status(201).json(await agendaDe(res).criar(esquemas.compromisso.parse(req.body)));
+  });
+  api.put("/agenda/:id", async (req, res) => {
+    res.json(await agendaDe(res).editar(esquemas.id.parse(req.params.id), esquemas.compromisso.parse(req.body)));
+  });
+  api.delete("/agenda/:id", async (req, res) => {
+    await agendaDe(res).excluir(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+
+  const exigirLembretes = () => {
+    if (!lembretes) throw new ErroHttp(503, "Os lembretes não estão configurados neste servidor.");
+    return lembretes;
+  };
+  api.put("/lembretes/aparelho", async (req, res) => {
+    await exigirLembretes().inscrever(contaDe(res).id, esquemas.inscricaoPush.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/lembretes/aparelho", async (req, res) => {
+    await exigirLembretes().desinscrever(contaDe(res).id, esquemas.saidaPush.parse(req.body).endpoint);
+    res.status(204).end();
+  });
+  api.post("/lembretes/teste", async (_req, res) => {
+    const { id } = contaDe(res);
+    limiteTeste.contar(id);
+    const aviso = { titulo: "Lembretes ativados", corpo: "É assim que o Pregador vai avisar você.", url: "/agenda" };
+    const { enviados } = await exigirLembretes().avisar(id, aviso);
+    if (!enviados) throw new ErroHttp(502, "O serviço de notificações não aceitou o teste. Tente de novo.");
+    res.status(204).end();
+  });
+
+  api.get("/projecao", async (_req, res) => {
+    const projecao = await projecoes.doUsuario(contaDe(res).id);
+    res.json(projecao ? controleDe(projecao) : null);
+  });
+  api.post("/projecao", async (req, res) => {
+    const { mensagem_id } = esquemas.inicioProjecao.parse(req.body);
+    const projecao = await projecoes.iniciar(contaDe(res).id, mensagem_id);
+    publicar(projecao);
+    res.json(controleDe(projecao));
+  });
+  api.put("/projecao", async (req, res) => {
+    const projecao = await projecoes.mostrar(contaDe(res).id, esquemas.estadoProjecao.parse(req.body));
+    publicar(projecao);
+    res.json(controleDe(projecao));
+  });
+  api.delete("/projecao", async (_req, res) => {
+    const id = await projecoes.encerrar(contaDe(res).id);
+    if (id) transmissao.encerrar(id);
+    res.status(204).end();
+  });
+  api.get("/projecao/eventos", async (req, res) => {
+    const aparelho = esquemas.aparelho.parse(req.query.aparelho);
+    const usuarioId = contaDe(res).id;
+    const projecao = await projecoes.doUsuario(usuarioId);
+    if (!projecao) throw new ErroHttp(404, "A projeção terminou.");
+    transmissao.abrir(projecao.id, "controle", aparelho, req, res);
+    const atual = await projecoes.doUsuario(usuarioId);
+    if (atual) escrever(res, "controle", controleDe(atual));
+    else transmissao.encerrar(projecao.id);
+  });
+
+  api.get("/explicacoes/:livro/:capitulo/:versiculo", async (req, res) => {
+    const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
+    const explicacao = (await explicacoes.guardada(livro, capitulo, versiculo)) ?? null;
+    res.json({ explicacao, pode_gerar: explicacoes.disponivel });
+  });
+  api.post("/explicacoes/:livro/:capitulo/:versiculo", async (req, res) => {
+    const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
+    res.json(await explicacoes.obter(livro, capitulo, versiculo, () => limiteIa.contar(contaDe(res).id)));
+  });
+
+  api.get("/marcacoes", async (_req, res) => {
+    res.json(await repoDe(res).todasAsMarcacoes());
+  });
+  api.get("/marcacoes/:livro/:capitulo", async (req, res) => {
+    const { livro, capitulo } = esquemas.capituloBiblia.parse(req.params);
+    res.json(await repoDe(res).marcacoesDoCapitulo(livro, capitulo));
+  });
+  api.put("/marcacoes/:livro/:capitulo/:versiculo", async (req, res) => {
+    const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
+    await repoDe(res).marcar(livro, capitulo, versiculo, esquemas.corMarcacao.parse(req.body).cor);
+    res.status(204).end();
+  });
+  api.delete("/marcacoes/:livro/:capitulo/:versiculo", async (req, res) => {
+    const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
+    await repoDe(res).desmarcar(livro, capitulo, versiculo);
+    res.status(204).end();
+  });
+
+  api.use((_req, _res, next) => next(new ErroHttp(404, "Rota não encontrada")));
+
+  const tratarErro: ErrorRequestHandler = (erro, _req, res, next) => {
+    // Com o fluxo ao vivo já aberto não dá para responder; o Express derruba a conexão e o aparelho reconecta.
+    if (res.headersSent) return next(erro);
+    if (erro instanceof ZodError) {
+      const [primeiro] = erro.issues;
+      res.status(400).json({ erro: primeiro?.message ?? "Dados inválidos", campos: erro.issues.map((i) => i.path.join(".")) });
+    } else if (erro instanceof ErroHttp) {
+      res.status(erro.status).json({ erro: erro.message });
+    } else if (typeof erro?.status === "number" && erro.status < 500) {
+      // Erros do próprio Express: JSON malformado, corpo grande demais.
+      res.status(erro.status).json({ erro: "Requisição inválida" });
+    } else {
+      console.error(erro);
+      res.status(500).json({ erro: "Erro interno. Tente novamente." });
+    }
+  };
+  api.use(tratarErro);
+  app.use("/api", api);
+
+  if (pastaWeb && existsSync(pastaWeb)) {
+    // Só os arquivos com hash no nome podem ficar em cache; index.html e sw.js precisam ser revalidados.
+    app.use("/assets", express.static(path.join(pastaWeb, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
+    // Sem redirect: /biblia é uma tela do app e também o nome da pasta com os livros.
+    app.use(express.static(pastaWeb, { redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "no-cache") }));
+    app.get("/{*rota}", (_req, res) => {
+      res.set("Cache-Control", "no-cache").sendFile("index.html", { root: pastaWeb });
+    });
+  }
+  return app;
+}

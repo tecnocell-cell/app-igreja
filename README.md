@@ -1,0 +1,264 @@
+# Pregador
+
+App (PWA) para organizar mensagens em tópicos e pregar a partir do tablet ou celular.
+
+**Situação:** Fase 4 de 5 (mensagens e tópicos, Modo Pregação, cronômetro, Bíblia, telão, uso sem internet, agenda e slides), mais login e importação de pregações prontas.
+
+## Rodar
+
+```powershell
+npm install
+npm run dev
+```
+
+Abra http://localhost:5190 e crie sua conta. Sem configurar nada, os dados ficam num Postgres embutido (PGlite) em `api/.dados`.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | API (3400) e web (5190) com recarga automática |
+| `npm test` | Testes da API (banco em memória, IA e notificações falsas), do uso sem internet, do telão, das referências bíblicas e do cronômetro |
+| `npm run build` | Compila tudo |
+| `npm start` | Serve API e app compilado em http://localhost:3400 (é aqui que o PWA é instalável) |
+| `npm run senha -- pessoa@exemplo.com` | Cria uma senha nova para quem esqueceu a sua (com o banco embutido, feche o app antes) |
+
+Para usar um PostgreSQL de verdade, copie `api/.env.example` para `api/.env` e preencha `DATABASE_URL`.
+As migrações rodam sozinhas ao iniciar. Com `NODE_ENV=production`, `DATABASE_URL` é obrigatória.
+
+## Arquitetura
+
+```
+api/  Express 5 + TypeScript
+  migrations/       SQL puro, aplicado em ordem e registrado em _migracoes
+  src/db.ts         mesma interface para PostgreSQL (pg) e PGlite
+  src/esquemas.ts   validação da entrada (zod)
+  src/repositorio.ts  consultas e regras de ordem dos tópicos, sempre de um só usuário
+  src/contas.ts, senhas.ts, limite.ts   contas, sessões, scrypt e limite de tentativas
+  src/projecao.ts, transmissao.ts   estado do telão e avisos ao vivo (Server-Sent Events)
+  src/agenda.ts, lembretes.ts   compromissos e notificações (Web Push)
+  src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
+  src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/app.ts        rotas e tratamento de erros; serve web/dist
+web/  React + Vite + vite-plugin-pwa
+  src/Conta.tsx       entrar, criar conta, trocar senha, entrar de novo sem perder o texto
+  src/salvamento.ts   salvamento automático com nova tentativa
+  src/local.ts, acervo.ts   cópias no aparelho (IndexedDB) e leituras que recorrem a elas sem servidor
+  src/Agenda.tsx, lembretes.ts   agenda e notificações deste aparelho
+  src/EditorSlides.tsx, SlideTela.tsx   editor de slides; o mesmo desenho serve à prévia e ao telão
+  src/Casca.tsx, Inicio.tsx             menu das telas principais e a tela de início
+  src/CartaoMensagem.tsx                cartão com capa, usado no início e na lista
+  src/TextoFormatado.tsx, silabas.ts    texto justificado do púlpito, com subtítulos e citações destacados
+  src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
+  public/lembretes-sw.js   mostra os lembretes com o app fechado
+  src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
+  src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
+  src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
+  src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, King James, original, busca por palavra
+  src/Telao.tsx, ControleTelao.tsx      tela do projetor e o controle dela no púlpito
+  src/fluxo.ts        recebe os avisos ao vivo e se reconecta sozinho
+  public/biblia/      texto bíblico, um JSON por livro
+  public/estudo/      King James, original, léxico e passagens ligadas (gerados; não edite à mão)
+scripts/gerar-cenarios.py               desenha os fundos de public/fundos (Python com numpy, scipy e pillow)
+scripts/importar-biblia.mjs             gera public/biblia a partir do arquivo do eBible
+scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as fontes estão no começo do arquivo)
+```
+
+**Tabelas:** `explicacoes` (uma por versículo, comum a todas as contas); `usuarios` 1:N `sessoes_login`, `mensagens`, `marcacoes`, `compromissos` e `inscricoes_push` (um por aparelho); `mensagens` 1:N `topicos` e `slides` (com `ordem` única por mensagem; o slide pode apontar um tópico), 1:N `compromissos` e 1:N `sessoes_projecao` (uma ativa por usuário).
+
+| Rota | |
+| --- | --- |
+| `GET /api/conta` · `POST /api/conta` | quem está conectado (público), criar conta |
+| `POST /api/conta/entrar` · `POST /api/conta/sair` · `PUT /api/conta/senha` | entrar, sair, trocar senha |
+| `GET /api/mensagens?busca=` · `POST /api/mensagens` | listar e criar |
+| `GET · PATCH · DELETE /api/mensagens/:id` | ler (com tópicos), editar, excluir |
+| `POST /api/mensagens/:id/topicos` | adicionar no fim |
+| `PUT /api/mensagens/:id/topicos/ordem` | reordenar: `{ "ids": [...] }` com todos os tópicos |
+| `PATCH · DELETE /api/topicos/:id` | editar, excluir |
+| `GET · POST · PUT · DELETE /api/projecao` | ler, iniciar (`{ "mensagem_id" }`), mudar o que o telão mostra, encerrar |
+| `GET · POST /api/explicacoes/:livro/:capitulo/:versiculo` | explicação guardada, pedir à IA |
+| `GET /api/projecao/eventos` | avisos ao vivo para quem prega |
+| `POST /api/telao/parear` | público: troca o código de 6 números pelo `id` da projeção |
+| `GET /api/telao/:id` · `GET /api/telao/:id/eventos` · `POST /api/telao/:id/pulso` | público: slide atual, avisos ao vivo, sinal de vida |
+| `POST /api/mensagens/importar` | cria mensagem, tópicos e slides: `{ "texto", "com_ia" }` |
+| `POST /api/mensagens/:id/slides` · `PUT /api/mensagens/:id/slides/ordem` | adicionar slide, reordenar |
+| `POST /api/mensagens/:id/slides/rascunho` | troca todos os slides: `{ "com_ia": true }` ou `false` |
+| `PATCH · DELETE /api/slides/:id` | editar, excluir |
+| `GET · POST /api/agenda` · `PUT · DELETE /api/agenda/:id` | compromissos |
+| `PUT · DELETE /api/lembretes/aparelho` · `POST /api/lembretes/teste` | ligar e desligar lembretes no aparelho, enviar teste |
+| `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
+| `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
+| `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
+
+## Login
+
+- Cada conta só vê as próprias mensagens e destaques; o que é de outra pessoa responde 404. Fora `/api/conta`,
+  `/api/conta/entrar`, `/api/conta/sair` e `/api/saude`, toda rota responde 401 sem login.
+- O login dura 90 dias sem uso e se renova quando o app é usado. Trocar a senha desconecta os outros aparelhos.
+- A senha é guardada com scrypt e a sessão num cookie que a página não consegue ler; o banco guarda só o resumo do token.
+- Dez senhas erradas em 15 minutos travam aquele e-mail naquele endereço. A contagem fica na memória de um processo só.
+- A primeira conta criada assume o que foi feito antes de existir login.
+- O e-mail não é confirmado, e não há envio de e-mail: senha esquecida se resolve com `npm run senha`.
+
+## Telão
+
+- O estado fica no servidor (`sessoes_projecao`), e o telão recebe sempre o estado inteiro com um número de versão. Por isso
+  uma reconexão, uma recarga ou um aviso fora de ordem não deixam o telão num slide errado.
+- O telão recebe só o slide ou, sem slides, título, versículo base e frase-chave do tópico, ou o versículo projetado. Notas, observação, aplicação
+  e ilustração não passam por esse caminho.
+- O servidor manda um pulso a cada 15 s. Sem pulso por 35 s o telão se reconecta; sem resposta por 40 s o púlpito mostra que
+  ele sumiu. Durante a queda, o último slide continua na tela.
+- O código vale 12 horas desde a última mudança. Trocar de mensagem mantém o telão pareado.
+- Texto editado durante a projeção aparece no telão na próxima troca de slide.
+- As conexões ficam na memória de um processo só: rode uma única instância da API.
+
+## Sem internet
+
+- Com conexão, abrir a lista guarda no aparelho todas as mensagens, os destaques e a agenda. A Bíblia inteira (4 MB) vem
+  com o app na primeira visita. Em "Conta" aparece o que está guardado.
+- Sem servidor dá para abrir o app, ler, editar textos, usar o Modo Pregação e a Bíblia. O que foi editado fica no
+  aparelho e é enviado sozinho quando o app estiver aberto e a conexão voltar.
+- Precisam do servidor: criar, excluir e reordenar, mexer na agenda, destacar versículos, gerar slides e o telão.
+- Se o mesmo campo for editado em dois aparelhos, vale o que chegar por último ao servidor.
+- "Sair" apaga as cópias do aparelho. Edições que ainda não foram enviadas ficam e seguem quando a mesma conta entrar.
+- Só funciona com HTTPS ou em `localhost`, porque depende do service worker, e não em `npm run dev`.
+
+## Agenda e lembretes
+
+- O servidor confere os lembretes a cada 30 s e envia a todos os aparelhos que os ligaram. Se ele estava desligado na hora,
+  envia ao voltar, desde que o compromisso não tenha começado. Com o servidor desligado, nenhum lembrete sai.
+- No iPhone e no iPad, só com o app instalado na Tela de Início. Exige HTTPS ou `localhost`.
+- A notificação passa pelo serviço do navegador (Google, Apple, Mozilla ou Microsoft), com o conteúdo cifrado.
+- As chaves que assinam os envios são criadas sozinhas e ficam em `configuracoes`. Apagá-las desliga todos os aparelhos.
+
+## Slides e IA
+
+- Um tópico com slides aparece no telão pelo primeiro deles; "Próximo slide" passa aos outros. Sem slides, nada muda.
+- "Criar pelos tópicos" não usa IA. "Criar com IA" só aparece com `ANTHROPIC_API_KEY` em `api/.env`:
+  crie a chave em https://platform.claude.com (o uso é cobrado à parte) e reinicie o servidor.
+- O modelo é o `claude-opus-5-5`, ou o que estiver em `IA_MODELO`. Limite de 20 rascunhos por hora por conta.
+- A IA recebe título, texto base e tópicos. As notas e o e-mail da conta não são enviados.
+- Se um filtro de segurança barrar o pedido por engano, a Anthropic tenta outro modelo na mesma chamada (`fallbacks`).
+
+## Importar pregação
+
+- Aceita texto colado, PDF, Word (.docx) e .txt, até 80 mil letras. O arquivo é lido no aparelho; só o texto vai ao servidor.
+- Com IA, o texto inteiro segue para a Anthropic, e a tela avisa antes. Ela só indica em que campo entra cada trecho numerado;
+  o servidor copia o trecho original. Títulos, frases-chave e slides podem ter palavras dela.
+- Uma referência com números que não estão no texto é descartada. O que não foi classificado vai para as notas, e o texto
+  original fica em `mensagens.texto_original`.
+- Sem IA, separa por títulos (numerados, em maiúsculas, "Introdução", "Conclusão") e por "Aplicação:" e "Ilustração:".
+- Não lê fotos, páginas escaneadas, PDF com senha nem .doc antigo. Os rascunhos por hora são os mesmos dos slides com IA.
+
+- "Ver o original" guarda o texto como veio, com "Importar de novo" para refazer a divisão numa mensagem nova.
+
+## Visual
+
+- Títulos em Archivo e texto em Atkinson Hyperlegible, as duas servidas pelo próprio app. Cores em variáveis no começo de `estilo.css`.
+- O app segue o tema claro ou escuro do aparelho. O púlpito começa escuro, e a escolha fica em Ajustes.
+- Os oito cenários são próprios, gerados por script. O véu de cada `.fundo-*` mantém pelo menos 4:1 de contraste nos textos grandes.
+
+## Bíblia
+
+Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil
+(`web/public/biblia/LICENCA.txt`). O crédito aparece no fim de cada capítulo e precisa continuar lá.
+
+Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
+
+- **King James de 1769**, em inglês: domínio público (no Reino Unido, a impressão depende da Coroa).
+- **Original hebraico e grego** com transliteração, número de Strong e léxico: STEP Bible, CC BY 4.0. O grego é o do Texto
+  Recebido, a base da King James e da Bíblia Livre.
+- **Passagens ligadas**: OpenBible.info, CC BY, as 12 mais votadas de cada versículo.
+
+A King James em português (BKJ Fiel 1611) é uma tradução moderna da BV Books, com direitos reservados: só entra com
+autorização por escrito. Com ela, o texto vira mais uma pasta de JSON e uma opção em `leituras`, em `PainelBiblia.tsx`.
+
+O português embaixo de cada palavra original foi calculado comparando os textos, sem revisão humana. Só aparece quando a
+ligação se repete na Bíblia; nos outros casos entra o sentido em inglês da fonte, em itálico.
+
+A explicação do versículo usa a mesma chave de IA dos slides e conta no mesmo limite por hora. Ela recebe o versículo, os
+vizinhos, a King James e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
+`explicacoes`.
+
+A Bíblia em português vem com o app. O material de estudo (20 MB) fica no aparelho conforme é aberto, ou inteiro pelo
+botão no fim do capítulo.
+
+## Antes de publicar
+
+- Use HTTPS: instalar em tablet ou celular exige, e com `NODE_ENV=production` o login só funciona com ele.
+- Crie a sua conta logo após publicar. Depois, `CADASTRO=fechado` impede que desconhecidos criem outras.
+- Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
+- Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
+- O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
+
+## Testar a Bíblia
+
+1. Em Bíblia, busque "João 3:16" e depois uma palavra, como "perdoar". Entre aspas, a busca é pela frase exata.
+2. Troque o texto para "Português e King James" e "Português e original".
+3. Toque num versículo e em "Estudar" (em telas largas, o estudo já aparece ao lado). Toque numa palavra original e numa
+   passagem ligada; "Voltar a" devolve você ao versículo de onde saiu.
+4. Toque em "Criar mensagem com este texto". No púlpito, abra a Bíblia e confira que o estudo também está lá.
+5. No fim do capítulo, toque em "Baixar", desligue a internet e repita. A explicação por IA é a única parte que pede conexão.
+
+## Testar a importação
+
+1. No início, toque em "Importar pregação", cole um texto com "Introdução", "1. …", "2. …" e "Conclusão" e prepare.
+2. Confira os tópicos, o aviso do que ficou em branco, as notas e "Texto original da importação", no fim da página.
+3. Repita com um PDF e um Word seus. Com a chave da IA em `api/.env`, compare com "Preparar com IA".
+
+## Testar a Fase 4
+
+Use `npm run build` e `npm start`, em http://localhost:3400. O uso sem internet e os lembretes não funcionam em `npm run dev`.
+
+1. **Sem internet:** abra a lista, espere uns segundos e veja em "Conta" o que está guardado. Pare o servidor e recarregue:
+   as mensagens continuam lá. Edite um texto ("Salvo só neste aparelho"), feche, reabra, pregue e procure um versículo.
+   Ligue o servidor de novo: em até 30 s a edição chega a ele.
+2. **Agenda:** numa mensagem, toque em "Marcar data" e salve. Em "Agenda", toque em "Receber neste aparelho" e aceite: chega
+   uma notificação de teste. Marque algo para daqui a 32 minutos com lembrete de 30 e feche o app: o aviso chega em 2 minutos.
+3. **Slides:** numa mensagem com tópicos, toque em "Criar slides" e em "Criar pelos tópicos". Mude texto e fundo, adicione,
+   mova e exclua slides. Inicie a projeção: o telão acompanha, e "Próximo slide" aparece nos tópicos que têm mais de um.
+4. **IA:** ponha a chave em `api/.env`, reinicie e use "Refazer todos" e "Criar com IA".
+
+## Testar a Fase 3
+
+1. Numa mensagem com tópicos, toque em "Pregar", no ícone do telão e em "Iniciar projeção".
+2. Em outra janela, abra http://localhost:5190/telao e digite o código. O telão mostra o título da mensagem.
+3. Avance os tópicos: o telão acompanha. Abra a Bíblia num versículo e toque em "Projetar". "Mostrar tópico" volta.
+4. Use "Tela preta" e troque de tópico: o telão continua preto até "Mostrar tópico".
+5. Pare o servidor. O telão mantém o slide e, depois de 5 s, mostra "Reconectando…"; o púlpito continua funcionando.
+   Troque de tópico e ligue o servidor: o telão vai sozinho para o tópico certo.
+6. Recarregue o telão: ele volta sem pedir o código. "Encerrar projeção" o leva de volta à tela do código.
+
+Com dois aparelhos na mesma rede Wi-Fi (só para teste em rede de confiança, porque sem HTTPS a senha passa aberta):
+
+```powershell
+npm run build
+$env:HOST = "0.0.0.0"; npm start
+```
+
+Descubra o IP deste computador com `ipconfig` e abra `http://IP:3400` nos dois. O Windows pode pedir para liberar o
+Node.js no firewall. Use o IP também neste computador: o QR Code repete o endereço em que o app foi aberto, e `localhost`
+não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apagar sozinha.
+
+## Testar o login
+
+1. Crie a primeira conta: as mensagens que você já tinha aparecem nela.
+2. Em outro navegador (ou janela anônima), crie outra conta: a lista começa vazia. Abrir nela o endereço de uma mensagem
+   da primeira mostra "Esta mensagem não existe mais".
+3. Entre com a primeira conta nos dois navegadores e, em um deles, troque a senha em "Conta". No outro, edite uma
+   mensagem: o app pede para entrar de novo e depois salva o que você escreveu.
+4. Feche o app, rode `npm run senha -- seu@email` e entre com a senha mostrada.
+
+## Testar a Fase 1
+
+1. Crie uma mensagem, preencha texto base e duração; o topo deve mostrar "Salvo".
+2. Adicione três tópicos e mude a ordem pela alça e pelas setas. Recarregue: a ordem continua.
+3. Pare a API, edite um campo ("Salvo só neste aparelho"), ligue a API de novo: o texto é salvo sozinho.
+4. Rode `npm run build` e `npm start`, abra http://localhost:3400 no Chrome e use "Instalar Pregador".
+
+## Testar a Fase 2
+
+1. Numa mensagem de 1 minuto com tópicos, toque em "Pregar" e depois no tempo. Ele fica amarelo aos 30 s, laranja aos 48 s
+   e vermelho piscando ao passar de 1 min.
+2. Recarregue a página: o tópico e o cronômetro continuam de onde estavam.
+3. Avance com o botão da direita, com as setas do teclado ou com um passador de slides. Num tópico longo, ele vira "Continuar".
+4. Toque no versículo base: a Bíblia abre nele. Toque num versículo para destacar e feche com X, Esc ou tocando fora.
+5. Busque "Sl 23", "1 Co 13:4-7" e "Judas 3".

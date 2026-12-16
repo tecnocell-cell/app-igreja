@@ -1,0 +1,111 @@
+import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
+
+const desenhos = {
+  inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  lista: "M5 4h14v16H5zM9 9h6M9 13h6",
+  agenda: "M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7",
+  conta: "M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c1-3.5 4-5 7.5-5s6.5 1.5 7.5 5",
+  importar: "M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16",
+  voltar: "M15 5l-7 7 7 7",
+  subir: "M6 15l6-6 6 6",
+  descer: "M6 9l6 6 6-6",
+  mais: "M12 5v14M5 12h14",
+  lixeira: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
+  fechar: "M6 6l12 12M18 6L6 18",
+  avancar: "M9 5l7 7-7 7",
+  biblia: "M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14",
+  ajustes: "M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5v5M8 13.5v5",
+  telao: "M3 5h18v11H3zM12 16v4M8 20h8",
+  iniciar: "M8 5l11 7-11 7z",
+  pausar: "M8 5v14M16 5v14",
+  arrastar: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
+};
+
+export function Icone({ nome }: { nome: keyof typeof desenhos }) {
+  return (
+    <svg className={`icone icone-${nome}`} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={desenhos[nome]} />
+    </svg>
+  );
+}
+
+/** Caixa de texto que cresce com o conteúdo. */
+export function AreaTexto({ valor, aoMudar, ...resto }: {
+  valor: string;
+  aoMudar: (valor: string) => void;
+  id: string;
+} & Omit<ComponentProps<"textarea">, "value" | "onChange">) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ajustar = () => {
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight + 2}px`;
+    };
+    ajustar();
+    window.addEventListener("resize", ajustar);
+    return () => window.removeEventListener("resize", ajustar);
+  }, [valor]);
+  return <textarea ref={ref} rows={2} value={valor} onChange={(e) => aoMudar(e.target.value)} {...resto} />;
+}
+
+/** Janela sobreposta: prende o foco, fecha com Esc ou tocando fora. */
+export function Dialogo({ rotulo, classe, children, aoFechar }: {
+  rotulo: string;
+  classe?: string;
+  children: ReactNode;
+  aoFechar: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  // Layout effect: fecha antes de sair do DOM, e assim o foco volta para o botão que abriu.
+  useLayoutEffect(() => {
+    const dialogo = ref.current;
+    dialogo?.showModal();
+    return () => dialogo?.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className={classe}
+      aria-label={rotulo}
+      // Uma janela aberta de dentro desta também avisa aqui ao fechar.
+      onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        aoFechar();
+      }}
+      // O navegador pode fechar sozinho (Esc repetido), sem passar por onCancel.
+      onClose={(e) => {
+        if (e.target === e.currentTarget && !e.currentTarget.open) aoFechar();
+      }}
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const dentro = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!dentro) aoFechar();
+      }}
+    >
+      {children}
+    </dialog>
+  );
+}
+
+export function Confirmar({ titulo, acao, children, aoConfirmar, aoFechar }: {
+  titulo: string;
+  acao: string;
+  children: ReactNode;
+  aoConfirmar: () => void;
+  aoFechar: () => void;
+}) {
+  return (
+    <Dialogo rotulo={titulo} aoFechar={aoFechar}>
+      <h2>{titulo}</h2>
+      <p>{children}</p>
+      <div className="dialogo-acoes">
+        <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
+        <button type="button" className="botao perigo" onClick={aoConfirmar}>{acao}</button>
+      </div>
+    </Dialogo>
+  );
+}

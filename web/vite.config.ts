@@ -1,0 +1,55 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      // "prompt" sem aviso na tela: a versão nova só assume quando o app é fechado e reaberto.
+      // "autoUpdate" recarregaria a página sozinho, o que não pode acontecer no púlpito.
+      registerType: "prompt",
+      includeAssets: ["icone.svg", "apple-touch-icon.png"],
+      manifest: {
+        id: "/",
+        name: "Pregador",
+        short_name: "Pregador",
+        description: "Mensagens em tópicos, prontas para o púlpito",
+        lang: "pt-BR",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        background_color: "#eef1ee",
+        theme_color: "#17372c",
+        icons: [
+          { src: "icone-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icone-512.png", sizes: "512x512", type: "image/png" },
+          { src: "icone-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
+      },
+      workbox: {
+        // A Bíblia inteira (4 MB) entra junto: ninguém sabe de antemão que livro vai abrir no púlpito.
+        globPatterns: ["**/*.{js,css,html,svg,woff2}", "fundos/*.webp", "biblia/*.{json,txt}"],
+        // O leitor de PDF é grande e só serve para importar, o que já exige conexão.
+        globIgnores: ["assets/pdf*"],
+        // Na primeira visita, o uso offline já vale sem recarregar. Versões novas continuam esperando.
+        clientsClaim: true,
+        importScripts: ["lembretes-sw.js"],
+        // Cerca de 20 MB que nem todos usam: fica no aparelho o que foi aberto, ou tudo, pelo botão da Bíblia.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/estudo/"),
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "estudo" },
+          },
+        ],
+        navigateFallbackDenylist: [/^\/api\//],
+      },
+    }),
+  ],
+  server: {
+    port: 5190,
+    strictPort: true,
+    proxy: { "/api": "http://127.0.0.1:3400" },
+  },
+});

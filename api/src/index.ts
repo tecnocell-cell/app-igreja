@@ -1,0 +1,42 @@
+import { fileURLToPath } from "node:url";
+import { host, porta } from "./ambiente.js";
+import { criarApp } from "./app.js";
+import { abrirBanco, migrar } from "./db.js";
+import { criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
+import { criarLembretes } from "./lembretes.js";
+
+const db = await abrirBanco();
+const novas = await migrar(db);
+if (novas.length) console.log(`Migrações aplicadas: ${novas.join(", ")}`);
+
+const lembretes = await criarLembretes(db, process.env.CONTATO_PUSH ?? "https://example.com");
+const mandarLembretes = () =>
+  void lembretes.enviarDevidos().catch((erro: Error) => console.error("Lembretes:", erro.message));
+const relogio = setInterval(mandarLembretes, 30_000);
+
+// A IA só liga quando alguém põe a chave de propósito: cada uso é cobrado.
+const temChave = Boolean(process.env.ANTHROPIC_API_KEY);
+
+const app = criarApp(db, {
+  pastaWeb: fileURLToPath(new URL("../../web/dist", import.meta.url)),
+  cadastroFechado: process.env.CADASTRO === "fechado",
+  cookieSeguro: process.env.NODE_ENV === "production",
+  proxies: Number(process.env.PROXIES ?? 0),
+  gerarComIa: temChave ? criarGeradorComIa(process.env.IA_MODELO) : undefined,
+  importarComIa: temChave ? criarImportadorComIa(process.env.IA_MODELO) : undefined,
+  explicarComIa: temChave ? criarExplicadorComIa(process.env.IA_MODELO) : undefined,
+  pastaBiblia: fileURLToPath(new URL("../../web/public", import.meta.url)),
+  lembretes,
+});
+const servidor = app.listen(porta, host, (erro) => {
+  if (erro) throw erro;
+  console.log(`API em http://${host}:${porta} (${process.env.DATABASE_URL ? "PostgreSQL" : "banco embutido"})`);
+});
+
+for (const sinal of ["SIGINT", "SIGTERM"] as const) {
+  process.once(sinal, () => {
+    clearInterval(relogio);
+    servidor.close(() => void db.close().finally(() => process.exit(0)));
+    servidor.closeAllConnections();
+  });
+}

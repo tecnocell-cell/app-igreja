@@ -1,0 +1,14 @@
+King James Version, texto de 1769
+Domínio público (no Reino Unido, a impressão depende da Coroa). Obtido em https://ebible.org/eng-kjv2006/
+
+Texto em hebraico e grego, transliteração, números de Strong e léxico
+STEP Bible, www.STEPBible.org, Tyndale House, Cambridge
+Creative Commons Atribuição 4.0: https://creativecommons.org/licenses/by/4.0/
+Dados em https://github.com/STEPBible/STEPBible-Data
+Mudanças: convertido para JSON; sem os sinais de cantilação do hebraico; no grego, só as palavras do Texto Recebido.
+
+Referências cruzadas
+OpenBible.info, https://www.openbible.info/labs/cross-references/, Creative Commons Atribuição
+Mudanças: só as 12 mais votadas de cada versículo.
+
+O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.

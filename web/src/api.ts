@@ -1,0 +1,264 @@
+export interface Topico {
+  id: string;
+  mensagem_id: string;
+  ordem: number;
+  titulo: string;
+  versiculo_base: string;
+  observacao: string;
+  aplicacao: string;
+  ilustracao: string;
+  frase_chave: string;
+  notas: string;
+}
+
+/** Os fundos estão desenhados em estilo.css (.fundo-*). */
+export const FUNDOS = {
+  mata: "Mata",
+  noite: "Noite",
+  alvorada: "Alvorada",
+  trigo: "Trigo",
+  mar: "Mar",
+  vinho: "Vinho",
+  pedra: "Pedra",
+  papel: "Papel",
+} as const;
+export type Fundo = keyof typeof FUNDOS;
+
+/** Slide preparado para uma mensagem. `Slide`, abaixo, é o que o telão está mostrando. */
+export interface SlideMensagem {
+  id: string;
+  mensagem_id: string;
+  topico_id: string | null;
+  ordem: number;
+  titulo: string;
+  subtitulo: string;
+  texto: string;
+  fundo: Fundo;
+}
+export type CamposSlide = Omit<SlideMensagem, "id" | "mensagem_id" | "ordem">;
+
+export interface Compromisso {
+  id: string;
+  titulo: string;
+  local: string;
+  mensagem_id: string | null;
+  mensagem_titulo: string | null;
+  inicio: string;
+  fuso: string;
+  lembrete_minutos: number | null;
+}
+export type CamposCompromisso = Omit<Compromisso, "id" | "mensagem_titulo">;
+
+export interface Recursos {
+  ia: boolean;
+  chave_push: string | null;
+}
+
+export interface Mensagem {
+  id: string;
+  titulo: string;
+  texto_base: string;
+  duracao_minutos: number;
+  atualizado_em: string;
+}
+
+/** `capa` é o fundo do primeiro slide. */
+export type MensagemResumo = Mensagem & { total_topicos: number; capa: Fundo | null };
+/** `texto_original` só existe nas importadas; cópias antigas no aparelho não têm o campo. */
+export type MensagemCompleta = Mensagem & { texto_original?: string; topicos: Topico[]; slides: SlideMensagem[] };
+export type CamposMensagem = Pick<Mensagem, "titulo" | "texto_base" | "duracao_minutos">;
+export type CamposTopico = Omit<Topico, "id" | "mensagem_id" | "ordem">;
+
+export type Cor = "amarelo" | "verde" | "rosa";
+export interface Marcacao {
+  versiculo: number;
+  cor: Cor;
+}
+
+export interface Explicacao {
+  simples: string;
+  detalhes: string;
+  contexto: string;
+}
+
+export interface Conta {
+  id: string;
+  email: string;
+}
+export interface SituacaoConta {
+  conta: Conta | null;
+  primeira: boolean;
+  cadastro_aberto: boolean;
+}
+
+export interface Verso {
+  numero: number;
+  texto: string;
+}
+type SlideVersiculo = { tipo: "versiculo"; referencia: string; versos: Verso[] };
+export type Conteudo =
+  | { tipo: "capa" }
+  | { tipo: "topico"; topico_id: string }
+  | { tipo: "slide"; slide_id: string }
+  | SlideVersiculo;
+export interface EstadoTelao {
+  apagado: boolean;
+  conteudo: Conteudo;
+}
+export interface Controle extends EstadoTelao {
+  codigo: string;
+  mensagem_id: string;
+  versao: number;
+  telas: number;
+}
+export type Slide =
+  | { tipo: "apagado" }
+  | { tipo: "capa"; titulo: string; texto_base: string }
+  | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
+  | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: Fundo }
+  | SlideVersiculo;
+export interface SlideComVersao {
+  versao: number;
+  slide: Slide;
+}
+
+export class ErroApi extends Error {
+  constructor(
+    readonly status: number,
+    mensagem: string,
+  ) {
+    super(mensagem);
+  }
+}
+
+/** Não houve resposta do servidor: sem rede, servidor desligado ou algo no caminho respondeu por ele. */
+export const semServidor = (erro: unknown) => erro instanceof ErroApi && erro.status === 0;
+
+let conta: Conta | undefined;
+/** Quem está usando o app, para as edições guardadas no aparelho saberem de quem são. */
+export const contaAtual = () => conta;
+export const definirConta = (nova: Conta | undefined) => void (conta = nova);
+
+const ouvintesSessao = new Set<() => void>();
+/** Avisa quando o servidor deixa de reconhecer o login. Devolve a função que para de ouvir. */
+export function aoPerderSessao(avisar: () => void) {
+  ouvintesSessao.add(avisar);
+  return () => void ouvintesSessao.delete(avisar);
+}
+
+// Um pedido pendurado numa rede ruim não pode segurar a fila de salvamento.
+const PRAZO_PADRAO = 20_000;
+export interface Opcoes {
+  signal?: AbortSignal;
+  keepalive?: boolean;
+  prazo?: number;
+}
+
+async function chamar<T>(metodo: string, rota: string, corpo?: unknown, opcoes: Opcoes = {}): Promise<T> {
+  const { signal, keepalive, prazo = PRAZO_PADRAO } = opcoes;
+  const controle = new AbortController();
+  const abortar = () => controle.abort();
+  const relogio = setTimeout(abortar, prazo);
+  if (signal?.aborted) abortar();
+  signal?.addEventListener("abort", abortar);
+
+  let resposta: Response;
+  let texto: string;
+  try {
+    resposta = await fetch(`/api${rota}`, {
+      method: metodo,
+      signal: controle.signal,
+      keepalive,
+      headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
+      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+    });
+    texto = await resposta.text();
+  } catch {
+    throw new ErroApi(0, "Sem conexão com o servidor.");
+  } finally {
+    clearTimeout(relogio);
+    signal?.removeEventListener("abort", abortar);
+  }
+  if (resposta.status === 204) return undefined as T;
+  let dados;
+  try {
+    dados = JSON.parse(texto);
+  } catch {
+    // O servidor só fala JSON: isto veio de um intermediário, como a página de login de um Wi-Fi público.
+    throw new ErroApi(0, "Sem conexão com o servidor.");
+  }
+  if (resposta.status === 401) ouvintesSessao.forEach((avisar) => avisar());
+  if (!resposta.ok) throw new ErroApi(resposta.status, dados?.erro ?? "O servidor não respondeu como esperado.");
+  return dados as T;
+}
+
+export const api = {
+  situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
+  criarConta: (email: string, senha: string) => chamar<Conta>("POST", "/conta", { email, senha }),
+  entrar: (email: string, senha: string) => chamar<Conta>("POST", "/conta/entrar", { email, senha }),
+  sair: () => chamar<void>("POST", "/conta/sair"),
+  trocarSenha: (atual: string, nova: string) => chamar<void>("PUT", "/conta/senha", { atual, nova }),
+  listar: (busca: string, signal?: AbortSignal, prazo?: number) =>
+    chamar<MensagemResumo[]>("GET", `/mensagens?busca=${encodeURIComponent(busca)}`, undefined, { signal, prazo }),
+  obter: (id: string, signal?: AbortSignal, prazo?: number) =>
+    chamar<MensagemCompleta>("GET", `/mensagens/${id}`, undefined, { signal, prazo }),
+  criar: (titulo: string, texto_base = "") => chamar<MensagemCompleta>("POST", "/mensagens", { titulo, texto_base }),
+  /** Cria uma mensagem com tópicos e slides a partir do texto. A IA pode levar alguns minutos. */
+  importar: (texto: string, com_ia: boolean) =>
+    chamar<MensagemCompleta>("POST", "/mensagens/importar", { texto, com_ia }, { prazo: 260_000 }),
+  editar: (id: string, campos: Partial<CamposMensagem>, opcoes?: Opcoes) =>
+    chamar<Mensagem>("PATCH", `/mensagens/${id}`, campos, opcoes),
+  excluir: (id: string) => chamar<void>("DELETE", `/mensagens/${id}`),
+  criarTopico: (mensagemId: string) => chamar<Topico>("POST", `/mensagens/${mensagemId}/topicos`, {}),
+  editarTopico: (id: string, campos: Partial<CamposTopico>, opcoes?: Opcoes) =>
+    chamar<Topico>("PATCH", `/topicos/${id}`, campos, opcoes),
+  excluirTopico: (id: string) => chamar<void>("DELETE", `/topicos/${id}`),
+  reordenar: (mensagemId: string, ids: string[]) =>
+    chamar<Topico[]>("PUT", `/mensagens/${mensagemId}/topicos/ordem`, { ids }),
+  criarSlide: (mensagemId: string, campos: Partial<CamposSlide>) =>
+    chamar<SlideMensagem>("POST", `/mensagens/${mensagemId}/slides`, campos),
+  editarSlide: (id: string, campos: Partial<CamposSlide>, opcoes?: Opcoes) =>
+    chamar<SlideMensagem>("PATCH", `/slides/${id}`, campos, opcoes),
+  excluirSlide: (id: string) => chamar<void>("DELETE", `/slides/${id}`),
+  reordenarSlides: (mensagemId: string, ids: string[]) =>
+    chamar<SlideMensagem[]>("PUT", `/mensagens/${mensagemId}/slides/ordem`, { ids }),
+  /** Troca todos os slides da mensagem. A IA pode levar mais de um minuto. */
+  rascunharSlides: (mensagemId: string, com_ia: boolean) =>
+    chamar<SlideMensagem[]>("POST", `/mensagens/${mensagemId}/slides/rascunho`, { com_ia }, { prazo: 260_000 }),
+  recursos: () => chamar<Recursos>("GET", "/recursos"),
+  agenda: (signal?: AbortSignal, prazo?: number) =>
+    chamar<Compromisso[]>("GET", "/agenda", undefined, { signal, prazo }),
+  marcarCompromisso: (campos: CamposCompromisso) => chamar<Compromisso>("POST", "/agenda", campos),
+  editarCompromisso: (id: string, campos: CamposCompromisso) => chamar<Compromisso>("PUT", `/agenda/${id}`, campos),
+  excluirCompromisso: (id: string) => chamar<void>("DELETE", `/agenda/${id}`),
+  ligarLembretes: (inscricao: { endpoint: string; p256dh: string; auth: string }) =>
+    chamar<void>("PUT", "/lembretes/aparelho", inscricao),
+  desligarLembretes: (endpoint: string) => chamar<void>("DELETE", "/lembretes/aparelho", { endpoint }),
+  testarLembrete: () => chamar<void>("POST", "/lembretes/teste"),
+  todasAsMarcacoes: () => chamar<(Marcacao & { livro: string; capitulo: number })[]>("GET", "/marcacoes"),
+  marcacoes: (livro: string, capitulo: number, signal?: AbortSignal, prazo?: number) =>
+    chamar<Marcacao[]>("GET", `/marcacoes/${livro}/${capitulo}`, undefined, { signal, prazo }),
+  marcar: (livro: string, capitulo: number, versiculo: number, cor: Cor | undefined) =>
+    cor
+      ? chamar<void>("PUT", `/marcacoes/${livro}/${capitulo}/${versiculo}`, { cor })
+      : chamar<void>("DELETE", `/marcacoes/${livro}/${capitulo}/${versiculo}`),
+  explicacao: (livro: string, capitulo: number, versiculo: number, signal?: AbortSignal) =>
+    chamar<{ explicacao: Explicacao | null; pode_gerar: boolean }>(
+      "GET", `/explicacoes/${livro}/${capitulo}/${versiculo}`, undefined, { signal },
+    ),
+  /** A IA pode levar mais de um minuto; a explicação pronta volta na hora. */
+  explicar: (livro: string, capitulo: number, versiculo: number) =>
+    chamar<Explicacao>("POST", `/explicacoes/${livro}/${capitulo}/${versiculo}`, undefined, { prazo: 260_000 }),
+  projecao: () => chamar<Controle | null>("GET", "/projecao"),
+  iniciarProjecao: (mensagem_id: string) => chamar<Controle>("POST", "/projecao", { mensagem_id }),
+  mostrarNoTelao: (estado: EstadoTelao) => chamar<Controle>("PUT", "/projecao", estado),
+  encerrarProjecao: () => chamar<void>("DELETE", "/projecao"),
+  parearTelao: (codigo: string) => chamar<{ id: string }>("POST", "/telao/parear", { codigo }),
+  telao: (id: string) => chamar<SlideComVersao>("GET", `/telao/${id}`),
+  pulsoTelao: (id: string, nome: string) => chamar<void>("POST", `/telao/${id}/pulso?aparelho=${nome}`),
+};
+
+/** Um nome por aba aberta, para o servidor trocar a conexão antiga pela nova quando ela se reconecta. */
+export const aparelho = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+
+export const textoDoErro = (erro: unknown) => (erro instanceof Error ? erro.message : "Algo deu errado.");

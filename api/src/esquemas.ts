@@ -1,0 +1,113 @@
+import { z } from "zod";
+
+// Mensagens de validação em português.
+z.config(z.locales.pt());
+
+const texto = (max: number) => z.string().max(max);
+
+// Títulos e referências são de uma linha e perdem espaços nas pontas; os textos longos
+// ficam como foram digitados, porque o salvamento automático pode pegar uma frase no meio.
+const camposMensagem = {
+  titulo: texto(200).trim().min(1, "Informe o título da mensagem"),
+  texto_base: texto(200).trim(),
+  duracao_minutos: z.number().int().min(1).max(300),
+};
+
+const camposTopico = {
+  titulo: texto(200).trim(),
+  versiculo_base: texto(200).trim(),
+  observacao: texto(20_000),
+  aplicacao: texto(20_000),
+  ilustracao: texto(20_000),
+  frase_chave: texto(500),
+  notas: texto(20_000),
+};
+
+const naoVazio = (dados: object) => Object.keys(dados).length > 0;
+const semCampos = { message: "Nenhum campo para alterar" };
+
+export const novaMensagem = z.strictObject(camposMensagem).partial({ texto_base: true, duracao_minutos: true });
+export const edicaoMensagem = z.strictObject(camposMensagem).partial().refine(naoVazio, semCampos);
+export const novoTopico = z.strictObject(camposTopico).partial();
+export const edicaoTopico = z.strictObject(camposTopico).partial().refine(naoVazio, semCampos);
+export const ordemTopicos = z.strictObject({ ids: z.array(z.uuid()).max(500) });
+export const id = z.uuid("Identificador inválido");
+export const busca = z.string().trim().max(200).default("");
+
+const livro = z.string().regex(/^[1-3A-Z][A-Z]{2}$/, "Livro inválido");
+const numero = (max: number) => z.coerce.number().int().min(1).max(max);
+export const capituloBiblia = z.object({ livro, capitulo: numero(150) });
+export const versiculoBiblia = capituloBiblia.extend({ versiculo: numero(176) });
+export const corMarcacao = z.strictObject({ cor: z.enum(["amarelo", "verde", "rosa"]) });
+
+export const email = z.string().trim().toLowerCase().max(254).pipe(z.email("E-mail inválido"));
+const senhaNova = z.string().min(8, "A senha precisa ter pelo menos 8 caracteres").max(200);
+const senhaAtual = z.string().min(1, "Informe a senha").max(200);
+export const novaConta = z.strictObject({ email, senha: senhaNova });
+export const entrada = z.strictObject({ email, senha: senhaAtual });
+export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
+
+export const inicioProjecao = z.strictObject({ mensagem_id: id });
+export const estadoProjecao = z.strictObject({
+  apagado: z.boolean(),
+  conteudo: z.discriminatedUnion("tipo", [
+    z.strictObject({ tipo: z.literal("capa") }),
+    z.strictObject({ tipo: z.literal("topico"), topico_id: id }),
+    z.strictObject({ tipo: z.literal("slide"), slide_id: id }),
+    z.strictObject({
+      tipo: z.literal("versiculo"),
+      referencia: texto(100).trim().min(1),
+      versos: z.array(z.strictObject({ numero: z.number().int().min(1).max(176), texto: texto(1000) })).min(1).max(20),
+    }),
+  ]),
+});
+export const codigoProjecao = z.strictObject({ codigo: z.string().regex(/^\d{6}$/, "O código tem 6 números") });
+export const aparelho = z.string().regex(/^[\w-]{8,64}$/, "Aparelho inválido");
+
+/** Os desenhos estão em web/src/estilo.css (.fundo-*). */
+export const FUNDOS = ["mata", "noite", "alvorada", "trigo", "mar", "vinho", "pedra", "papel"] as const;
+export type Fundo = (typeof FUNDOS)[number];
+const camposSlide = {
+  topico_id: id.nullable(),
+  titulo: texto(200),
+  subtitulo: texto(200),
+  texto: texto(600),
+  fundo: z.enum(FUNDOS),
+};
+export const novoSlide = z.strictObject(camposSlide).partial();
+export const edicaoSlide = z.strictObject(camposSlide).partial().refine(naoVazio, semCampos);
+export const pedidoImportacao = z.strictObject({
+  // Uma pregação de uma hora falada tem perto de 50 mil letras.
+  texto: texto(80_000).refine((t) => /\p{L}/u.test(t), "Cole o texto da pregação"),
+  com_ia: z.boolean(),
+});
+export const pedidoRascunho = z.strictObject({ com_ia: z.boolean() });
+
+const fuso = z.string().max(64).refine((valor) => {
+  try {
+    return Boolean(new Intl.DateTimeFormat("pt-BR", { timeZone: valor }));
+  } catch {
+    return false;
+  }
+}, "Fuso horário inválido");
+export const compromisso = z.strictObject({
+  titulo: texto(200).trim().min(1, "Informe o título do compromisso"),
+  local: texto(200).trim(),
+  mensagem_id: id.nullable(),
+  inicio: z.iso.datetime({ offset: true, error: "Informe a data e a hora" }),
+  fuso,
+  lembrete_minutos: z.number().int().min(0).max(20_160).nullable(),
+});
+
+// O servidor envia dados para este endereço. Aceitar qualquer um deixaria alguém usá-lo para alcançar a rede interna.
+const servicosDePush = /^(fcm\.googleapis\.com|.+\.push\.services\.mozilla\.com|.+\.push\.apple\.com|.+\.notify\.windows\.com)$/;
+export const enderecoPush = z.url({ protocol: /^https$/ }).max(1000).refine((endereco) => {
+  const { hostname, port } = new URL(endereco);
+  return !port && servicosDePush.test(hostname);
+}, "Serviço de notificação desconhecido");
+export const inscricaoPush = z.strictObject({
+  endpoint: enderecoPush,
+  p256dh: z.string().regex(/^[\w-]{80,100}=*$/),
+  auth: z.string().regex(/^[\w-]{16,40}=*$/),
+});
+export const saidaPush = z.strictObject({ endpoint: enderecoPush });
