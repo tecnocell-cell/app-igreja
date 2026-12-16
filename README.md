@@ -2,7 +2,7 @@
 
 App (PWA) para organizar mensagens em tópicos e pregar a partir do tablet ou celular.
 
-**Situação:** Fase 4 de 5 (mensagens e tópicos, Modo Pregação, cronômetro, Bíblia, telão, uso sem internet, agenda e slides), mais login e importação de pregações prontas.
+**Situação:** as 5 fases estão prontas (mensagens e tópicos, Modo Pregação, cronômetro, Bíblia, telão, uso sem internet, agenda, slides e exportação), mais login e importação de pregações prontas.
 
 ## Rodar
 
@@ -16,7 +16,7 @@ Abra http://localhost:5190 e crie sua conta. Sem configurar nada, os dados ficam
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | API (3400) e web (5190) com recarga automática |
-| `npm test` | Testes da API (banco em memória, IA e notificações falsas), do uso sem internet, do telão, das referências bíblicas e do cronômetro |
+| `npm test` | Testes da API (banco em memória, IA e notificações falsas), do uso sem internet, do telão, das referências bíblicas, do cronômetro e dos arquivos exportados |
 | `npm run build` | Compila tudo |
 | `npm start` | Serve API e app compilado em http://localhost:3400 (é aqui que o PWA é instalável) |
 | `npm run senha -- pessoa@exemplo.com` | Cria uma senha nova para quem esqueceu a sua (com o banco embutido, feche o app antes) |
@@ -138,6 +138,27 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 - A IA recebe título, texto base e tópicos. As notas e o e-mail da conta não são enviados.
 - Se um filtro de segurança barrar o pedido por engano, a Anthropic tenta outro modelo na mesma chamada (`fallbacks`).
 
+## Exportar
+
+Na mensagem, em "Levar para fora", toque em "Exportar". Tudo é montado no aparelho (`web/src/exportacao.ts`), funciona sem
+internet e não envia nada.
+
+- **Esboço:** impressão ou PDF, pela janela de impressão do aparelho, e Word. As notas só entram se a pessoa marcar.
+- **Slides:** PowerPoint com texto editável e os fundos do telão, ou só o texto, um slide por bloco. As notas nunca entram.
+- No celular abre a janela de compartilhar; no computador, baixa.
+
+### Holyrics (planejado, não feito)
+
+Hoje os slides podem ser levados pelos arquivos acima. Para mandar ao vivo, o [API Server](https://github.com/holyrics/API-Server)
+do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levantado na documentação:
+
+- `ShowVerse` mostra um versículo pela referência; `ShowQuickPresentation` mostra texto avulso.
+- Na rede local a conexão é sem HTTPS, e o navegador impede um app em HTTPS de chamá-la. Os caminhos são o serviço do
+  próprio Holyrics na internet (`api.holyrics.com.br`, com chave) chamado pela nossa API, ou um programa pequeno no
+  computador do projetor.
+- O token teria de ficar guardado no servidor, por conta, e nunca no aparelho.
+- O ponto de encaixe é `publicar`, em `api/src/app.ts`, por onde passa toda troca do telão.
+
 ## Importar pregação
 
 - Aceita texto colado, PDF, Word (.docx) e .txt, até 80 mil letras. O arquivo é lido no aparelho; só o texto vai ao servidor.
@@ -188,6 +209,20 @@ botão no fim do capítulo.
 - Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
 - Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
 - O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
+
+## Testar a Fase 5
+
+1. **Duas telas:** inicie a projeção no celular e abra o telão no computador do projetor. Avance com um passador ou com as
+   setas: num tópico com mais de um slide, avançar mostra todos antes de ir ao próximo. "F" no telão liga a tela cheia.
+2. **Atalhos:** no púlpito, em Ajustes, abra "Teclado e passador de slides" e experimente cada um. O botão de tela preta do
+   passador também funciona. Segurar a tecla não dispara vários avanços.
+3. **Contraste:** em Ajustes, compare "Escura" e "Preta" com a luz do templo apagada.
+4. **Estabilidade:** com tudo ligado, desligue o Wi-Fi do celular e depois o do computador, e religue. O cronômetro não para e
+   o telão volta sozinho para o tópico certo.
+5. **Exportar:** gere o PDF, o Word e o PowerPoint e abra cada um. Confira que as notas só aparecem se você marcou.
+
+Medido neste computador, com púlpito e telão na mesma máquina: de 9 a 39 ms da tecla à troca no telão; 7 ms no servidor para
+avisar 5 telas. Numa rede de verdade, soma-se o tempo do Wi-Fi.
 
 ## Testar a Bíblia
 

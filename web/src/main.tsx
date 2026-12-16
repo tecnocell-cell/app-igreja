@@ -10,11 +10,13 @@ import { Casca } from "./Casca";
 import { ExigeConta } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
 import { EditorSlides } from "./EditorSlides";
+import { Exportar } from "./Exportar";
 import { ImportarPregacao } from "./ImportarPregacao";
 import { Inicio } from "./Inicio";
 import { ListaMensagens } from "./ListaMensagens";
 import { ModoPregacao } from "./ModoPregacao";
 import { PainelBiblia } from "./PainelBiblia";
+import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
 
 function RotaEditor() {
@@ -33,6 +35,11 @@ function RotaSlides() {
   return <EditorSlides key={id} id={id!} />;
 }
 
+function RotaExportar() {
+  const { id } = useParams();
+  return <Exportar key={id} id={id!} />;
+}
+
 function AppComConta() {
   return (
     <ExigeConta>
@@ -45,6 +52,7 @@ function AppComConta() {
         </Route>
         <Route path="/mensagens/:id" element={<RotaEditor />} />
         <Route path="/mensagens/:id/slides" element={<RotaSlides />} />
+        <Route path="/mensagens/:id/exportar" element={<RotaExportar />} />
         <Route path="/importar" element={<ImportarPregacao />} />
         <Route path="/mensagens/:id/pregar" element={<RotaPregacao />} />
         <Route
@@ -66,8 +74,8 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         {/* O telão fica fora do login: ele entra com o código da projeção. */}
-        <Route path="/telao" element={<Telao />} />
-        <Route path="*" element={<AppComConta />} />
+        <Route path="/telao" element={<Protecao telao><Telao /></Protecao>} />
+        <Route path="*" element={<Protecao><AppComConta /></Protecao>} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

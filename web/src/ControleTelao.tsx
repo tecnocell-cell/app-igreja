@@ -180,6 +180,12 @@ const Sinal = ({ telao }: { telao: ControleTelao }) => (
   <span className={`sinal${tudoCerto(telao) ? " bom" : ""}`} aria-hidden="true" />
 );
 
+/** O slide que ainda falta mostrar deste tópico, se a igreja já está vendo o tópico. */
+export function proximoSlide({ ativo, apagado, topicoNaTela, slideAtual, slides }: ControleTelao, topicoId: string) {
+  if (!ativo || apagado || topicoNaTela !== topicoId || !slideAtual) return undefined;
+  return slides.slice(slides.indexOf(slideAtual) + 1).find((s) => s.topico_id === topicoId);
+}
+
 /** Linha sob o cronômetro, só durante a projeção: o que a igreja vê e um toque para voltar ao tópico. */
 export function FaixaTelao({ telao, topicoId, aoAbrir }: {
   telao: ControleTelao;
@@ -187,9 +193,9 @@ export function FaixaTelao({ telao, topicoId, aoAbrir }: {
   aoAbrir: () => void;
 }) {
   if (!telao.ativo) return null;
-  const { apagado, slideAtual, slides } = telao;
+  const { apagado, slides } = telao;
   const noTopico = !apagado && telao.topicoNaTela === topicoId;
-  const seguinte = noTopico && slideAtual && slides.slice(slides.indexOf(slideAtual) + 1).find((s) => s.topico_id === topicoId);
+  const seguinte = proximoSlide(telao, topicoId);
   return (
     <div className="faixa-telao">
       <button type="button" className="faixa-estado" onClick={aoAbrir}>

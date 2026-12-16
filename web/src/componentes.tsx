@@ -6,6 +6,7 @@ const desenhos = {
   agenda: "M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7",
   conta: "M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c1-3.5 4-5 7.5-5s6.5 1.5 7.5 5",
   importar: "M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16",
+  exportar: "M12 15V4M7.5 8.5L12 4l4.5 4.5M4 19h16",
   voltar: "M15 5l-7 7 7 7",
   subir: "M6 15l6-6 6 6",
   descer: "M6 9l6 6 6-6",

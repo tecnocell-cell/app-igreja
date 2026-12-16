@@ -7,7 +7,7 @@
   --tinta: #12201a;
   --tinta-2: #506058;
   --linha: #d8dfd9;
-  --borda-campo: #87948d;
+  --borda-campo: #808d86;
   --mata: #14573f;
   --sobre-mata: #ffffff;
   --marca: #f9df7b;
@@ -46,7 +46,7 @@
   --tinta: #12201a;
   --tinta-2: #506058;
   --linha: #d8dfd9;
-  --borda-campo: #87948d;
+  --borda-campo: #808d86;
   --mata: #14573f;
   --sobre-mata: #ffffff;
   --marca: #f9df7b;
@@ -73,6 +73,15 @@
   --sobre-perigo: #35100c;
   --aviso-fundo: #3a1d1a;
   --sombra: 0 14px 40px rgb(0 0 0 / 0.6);
+}
+/* Para ambiente bem escuro: o preto apaga os pontos das telas OLED, e a letra menos branca não ofusca. */
+.tema-preto {
+  --fundo: #000000;
+  --papel: #101512;
+  --relevo: #18201c;
+  --tinta: #d9dfda;
+  --tinta-2: #98a69e;
+  --linha: #202a25;
 }
 
 .tema-claro, .tema-escuro { background-color: var(--fundo); color: var(--tinta); }
@@ -483,9 +492,16 @@ select {
 .ajuste { display: grid; grid-template-columns: 1fr auto 5rem auto; align-items: center; gap: 0.5rem; margin-top: 1rem; }
 .ajuste .botao { min-width: 3.5rem; }
 .ajuste output { text-align: center; font-variant-numeric: tabular-nums; }
-.ajuste-tela { grid-template-columns: 1fr auto auto; }
+.ajuste-tela { grid-template-columns: 1fr repeat(3, auto); }
+.ajuste-tela .botao { padding-inline: 0.75rem; }
 .ajuste-tela [aria-pressed="true"] { background: var(--mata); border-color: var(--mata); color: var(--sobre-mata); }
-.ajuste + .dialogo-acoes { margin-top: 1.5rem; }
+.teclas { margin-top: 1rem; }
+.teclas summary { padding: 0.6rem 0; cursor: pointer; }
+.teclas dl { margin: 0; }
+.teclas dl > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--linha); }
+.teclas dt { font-weight: 700; }
+.teclas dd { margin: 0; }
+.teclas + .dialogo-acoes { margin-top: 1rem; }
 
 /* Bíblia: gaveta que deixa o cronômetro à vista */
 .gaveta {
@@ -1015,3 +1031,31 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .topico-campos textarea, .importar textarea, .original p { text-align: justify; hyphens: auto; }
 .campo-frase_chave textarea { text-align: left; }
 .original .botao { margin-top: 1rem; }
+
+/* Exportar: a folha mostra na tela o que sai na impressão */
+.exportar, .exportar-opcoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.exportar-opcoes section { display: grid; gap: 0.6rem; }
+.exportar-opcoes p { margin: 0; }
+.exportar-botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.marcar { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
+.marcar input { flex: none; width: 1.35rem; min-height: 0; height: 1.35rem; margin: 0; accent-color: var(--mata); }
+.folha { padding: clamp(1.25rem, 5vw, 3rem); border: 1px solid var(--linha); border-radius: 4px; background: #ffffff; color: var(--tinta); line-height: 1.5; overflow-wrap: anywhere; }
+.folha h1 { margin: 0 0 0.25rem; font-size: 1.75rem; line-height: 1.15; }
+.folha > section { margin-top: 1.75rem; }
+.folha h2 { margin: 0 0 0.35rem; color: var(--mata); font-size: 1.3rem; line-height: 1.2; }
+.folha h3 { margin: 0.9rem 0 0.3rem; color: var(--mata); font-size: 1.0625rem; }
+.folha p { margin: 0; }
+.folha .texto-formatado { gap: 0.6rem; }
+.folha .texto-formatado h3 { margin-bottom: -0.25rem; font-size: 1em; }
+.folha-base, .folha-versiculo { color: var(--tinta-2); font-weight: 700; }
+.folha .folha-frase { margin: 0.5rem 0 0.75rem; padding-left: 0.75rem; border-left: 4px solid #e0b93a; font-weight: 700; }
+@media print {
+  @page { size: A4; margin: 2cm; }
+  :root, body { background: #ffffff; }
+  .barra, .exportar-opcoes { display: none; }
+  .pagina.exportar { display: block; width: auto; max-width: none; padding: 0; }
+  .folha { padding: 0; border: 0; font-size: 12pt; }
+  .folha h1, .folha h2, .folha h3, .folha-versiculo { break-after: avoid; }
+  .folha p, .folha blockquote { orphans: 3; widows: 3; }
+  .folha .folha-frase { break-inside: avoid; print-color-adjust: exact; }
+}

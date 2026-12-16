@@ -328,6 +328,14 @@ export function EditorMensagem({ id }: { id: string }) {
           </Link>
         </section>
 
+        <section className="atalho-slides">
+          <h2>Levar para fora</h2>
+          <p className="discreto">Imprima, salve em PDF ou abra no Word e no PowerPoint.</p>
+          <Link className="botao" to={`/mensagens/${id}/exportar`}>
+            <Icone nome="exportar" /> Exportar
+          </Link>
+        </section>
+
         {mensagem.texto_original && (
           <details className="original">
             <summary>Texto original da importação</summary>

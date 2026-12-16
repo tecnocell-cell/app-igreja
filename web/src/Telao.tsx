@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { api, aparelho, ErroApi, textoDoErro, type SlideComVersao } from "./api";
+import { api, aparelho, ErroApi, FUNDOS, textoDoErro, type SlideComVersao } from "./api";
 import { ouvirFluxo } from "./fluxo";
 import { ConteudoDoSlide } from "./SlideTela";
 import { useTelaAcesa } from "./telaAcesa";
@@ -23,6 +23,19 @@ function guardar(id: string | undefined) {
   }
 }
 
+// Guardadas aqui para o navegador não as soltar da memória.
+let fundos: HTMLImageElement[] | undefined;
+/** Traz todos os fundos antes de precisar deles: sem isto, a primeira troca para cada um piscaria na tela. */
+function prepararFundos() {
+  fundos ??= Object.keys(FUNDOS).map((nome) => {
+    const imagem = new Image();
+    imagem.src = `/fundos/${nome}.webp`;
+    // Falhar não importa: o fundo tenta de novo quando o slide aparecer.
+    imagem.decode().catch(() => {});
+    return imagem;
+  });
+}
+
 /** Tela do computador do projetor. Não tem login: entra com o código e só recebe os slides. */
 export function Telao() {
   // Quem chega com um código no endereço (QR Code) quer aquela projeção, não a última que esta tela mostrou.
@@ -43,7 +56,13 @@ export function Telao() {
   useEffect(() => {
     document.title = "Telão";
     if (location.hash) history.replaceState(history.state, "", "/telao");
-    return () => void (document.title = "Pregador");
+    // Com o telão já aberto, um novo código no endereço só troca o que vem depois do #, e o navegador não recarrega.
+    const aoTrocarCodigo = () => /^#\d{6}$/.test(location.hash) && location.reload();
+    window.addEventListener("hashchange", aoTrocarCodigo);
+    return () => {
+      window.removeEventListener("hashchange", aoTrocarCodigo);
+      document.title = "Pregador";
+    };
   }, []);
 
   return id ? (
@@ -126,6 +145,14 @@ function Projecao({ id, aoTerminar, aoDesconectar }: {
   const [conectado, setConectado] = useState(false);
   const [avisar, setAvisar] = useState(false);
   useTelaAcesa();
+  useEffect(prepararFundos, []);
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.altKey && !e.metaKey) alternarTelaCheia();
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, []);
 
   useEffect(
     () =>

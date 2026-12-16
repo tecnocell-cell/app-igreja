@@ -4,7 +4,7 @@ import { obterMensagem } from "./acervo";
 import { ErroApi, textoDoErro, type MensagemCompleta, type Topico } from "./api";
 import { separarReferencias } from "./biblia";
 import { Dialogo, Icone } from "./componentes";
-import { FaixaTelao, JanelaTelao, useTelao } from "./ControleTelao";
+import { FaixaTelao, JanelaTelao, proximoSlide, useTelao } from "./ControleTelao";
 import { DURACAO_MAX, formatarTempo, useCronometro, type Fase } from "./cronometro";
 import { PainelBiblia } from "./PainelBiblia";
 import { aguardarSalvamentos } from "./salvamento";
@@ -45,19 +45,38 @@ function useLetra() {
   return [letra, mudar] as const;
 }
 
+// Os números são o que fica guardado no aparelho.
+const TELAS = [
+  { valor: "0", nome: "Escura", classe: "tema-escuro" },
+  { valor: "2", nome: "Preta", classe: "tema-escuro tema-preto" },
+  { valor: "1", nome: "Clara", classe: "tema-claro" },
+];
+
 /** O púlpito começa escuro: numa igreja à meia-luz, uma tela branca ilumina o rosto e cansa a vista. */
-function useTelaClara() {
-  const [clara, setClara] = useState(() => localStorage.getItem(CHAVE_TELA) === "1");
-  const mudar = (nova: boolean) => {
-    setClara(nova);
+function useCorDaTela() {
+  const [tela, setTela] = useState(() => {
+    const salva = localStorage.getItem(CHAVE_TELA);
+    return TELAS.find((t) => t.valor === salva) ?? TELAS[0]!;
+  });
+  const mudar = (nova: (typeof TELAS)[number]) => {
+    setTela(nova);
     try {
-      localStorage.setItem(CHAVE_TELA, nova ? "1" : "0");
+      localStorage.setItem(CHAVE_TELA, nova.valor);
     } catch {
       // Sem armazenamento, a escolha vale só até fechar.
     }
   };
-  return [clara, mudar] as const;
+  return [tela, mudar] as const;
 }
+
+const atalhos = [
+  ["→ ou Espaço", "Avançar"],
+  ["←", "Voltar"],
+  ["B ou ponto", "Tela preta no telão"],
+  ["C", "Iniciar ou pausar o cronômetro"],
+  ["T", "Lista de tópicos"],
+  ["V", "Bíblia"],
+];
 
 const horaCerta = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
 function useHora() {
@@ -134,7 +153,7 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
 
   const cronometro = useCronometro(mensagem.id, mensagem.duracao_minutos);
   const [letra, setLetra] = useLetra();
-  const [clara, setClara] = useTelaClara();
+  const [tela, setTela] = useCorDaTela();
   const hora = useHora();
   const [janela, setJanela] = useState<Janela>();
   const [resta, setResta] = useState({ acima: false, abaixo: false });
@@ -143,6 +162,7 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
   useTelaAcesa();
   const telao = useTelao(mensagem.id, mensagem.slides);
   const { mostrarTopico } = telao;
+  const slideSeguinte = proximoSlide(telao, topico.id);
 
   const irPara = useCallback(
     (indice: number) => {
@@ -184,17 +204,41 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
         // toques seguidos no meio dela se perderiam.
         el.scrollBy(0, sentido * el.clientHeight * 0.85);
         medir();
+      } else if (sentido === 1 && slideSeguinte) {
+        // Com um passador na mão, esta é a única forma de chegar ao segundo slide do tópico.
+        telao.mostrar({ tipo: "slide", slide_id: slideSeguinte.id });
       } else if (topicos[atual + sentido]) {
         irPara(atual + sentido);
       }
     },
-    [atual, topicos, irPara, medir],
+    [atual, topicos, irPara, medir, slideSeguinte, telao.mostrar],
   );
 
+  const aoTeclar = useRef<(e: KeyboardEvent) => void>(undefined);
   useEffect(() => {
+    const ouvir = (e: KeyboardEvent) => aoTeclar.current?.(e);
+    window.addEventListener("keydown", ouvir);
+    return () => window.removeEventListener("keydown", ouvir);
+  }, []);
+  // Layout effect: duas teclas seguidas veem sempre o estado mais novo.
+  useLayoutEffect(() => {
+    const acoes: Record<string, () => void> = {
+      // O botão de tela preta dos passadores envia "b" ou ".".
+      b: () => telao.apagar(!telao.apagado),
+      ".": () => telao.apagar(!telao.apagado),
+      c: cronometro.alternar,
+      t: () => setJanela({ tipo: "topicos" }),
+      v: () => setJanela({ tipo: "biblia" }),
+    };
     // PageUp e PageDown são as teclas que os passadores de slide enviam.
-    const aoTeclar = (e: KeyboardEvent) => {
+    aoTeclar.current = (e) => {
       if (document.querySelector("dialog[open]") || e.ctrlKey || e.altKey || e.metaKey) return;
+      const acao = acoes[e.key.toLowerCase()];
+      if (acao) {
+        e.preventDefault();
+        if (!e.repeat) acao();
+        return;
+      }
       const sentido =
         e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && e.target === document.body)
           ? 1
@@ -203,11 +247,10 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
             : undefined;
       if (!sentido) return;
       e.preventDefault();
-      passo(sentido);
+      // Segurar a tecla atravessaria a mensagem inteira em um segundo.
+      if (!e.repeat) passo(sentido);
     };
-    window.addEventListener("keydown", aoTeclar);
-    return () => window.removeEventListener("keydown", aoTeclar);
-  }, [passo]);
+  });
 
   const nomeDe = (t: Topico, i: number) => t.titulo || `Tópico ${i + 1}`;
   const proximo = topicos[atual + 1];
@@ -216,7 +259,7 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
   const fechar = () => setJanela(undefined);
 
   return (
-    <div className={`pulpito ${clara ? "tema-claro" : "tema-escuro"}`} style={{ "--letra": LETRAS[letra] } as React.CSSProperties}>
+    <div className={`pulpito ${tela.classe}`} style={{ "--letra": LETRAS[letra] } as React.CSSProperties}>
       <header className="pulpito-topo">
         <Link className="botao-icone" to={`/mensagens/${mensagem.id}`} aria-label="Sair do Modo Pregação">
           <Icone nome="fechar" />
@@ -296,11 +339,11 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
         <button type="button" className="botao" onClick={() => setJanela({ tipo: "biblia" })}>
           <Icone nome="biblia" /> Bíblia
         </button>
-        <button type="button" className="botao principal" onClick={() => passo(1)} disabled={!proximo && !resta.abaixo}>
+        <button type="button" className="botao principal" onClick={() => passo(1)} disabled={!proximo && !resta.abaixo && !slideSeguinte}>
           <span className="pulpito-proximo">
-            {resta.abaixo ? "Continuar" : proximo ? nomeDe(proximo, atual + 1) : "Fim"}
+            {resta.abaixo ? "Continuar" : slideSeguinte ? "Próximo slide" : proximo ? nomeDe(proximo, atual + 1) : "Fim"}
           </span>
-          {(resta.abaixo || proximo) && <Icone nome={resta.abaixo ? "descer" : "avancar"} />}
+          {(resta.abaixo || slideSeguinte || proximo) && <Icone nome={resta.abaixo ? "descer" : "avancar"} />}
         </button>
       </nav>
 
@@ -354,9 +397,18 @@ function Pulpito({ mensagem }: { mensagem: MensagemCompleta }) {
           </div>
           <div className="ajuste ajuste-tela" role="group" aria-label="Cor da tela">
             <span>Tela</span>
-            <button type="button" className="botao" aria-pressed={!clara} onClick={() => setClara(false)}>Escura</button>
-            <button type="button" className="botao" aria-pressed={clara} onClick={() => setClara(true)}>Clara</button>
+            {TELAS.map((t) => (
+              <button key={t.valor} type="button" className="botao" aria-pressed={t === tela} onClick={() => setTela(t)}>{t.nome}</button>
+            ))}
           </div>
+          <details className="teclas">
+            <summary>Teclado e passador de slides</summary>
+            <dl>
+              {atalhos.map(([tecla, faz]) => (
+                <div key={tecla}><dt>{tecla}</dt><dd>{faz}</dd></div>
+              ))}
+            </dl>
+          </details>
           <div className="dialogo-acoes">
             <button type="button" className="botao" disabled={!decorridoMs && !contando} onClick={cronometro.zerar}>Zerar cronômetro</button>
             <button type="button" className="botao principal" onClick={fechar}>Pronto</button>
