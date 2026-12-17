@@ -23,4 +23,11 @@ Almeida de 1911
 Domínio público. Obtida em https://github.com/damarals/biblias
 Mudanças: convertida para JSON; 1 Reis 22 e 2 Coríntios 13 seguem a numeração atual dos versículos. A ortografia é a da época.
 
+Almeida atualizada (JFAAL)
+As Escrituras em português são da JFAAL, Copyright © Marcos Cristiano Alves Ferreira. Setembro de 2024.
+Licença Creative Commons Atribuição 3.0 Brasil: http://creativecommons.org/licenses/by/3.0/br/
+Obtida em https://github.com/BibliaJFAAL/JFAAL (repositório sob Licença MIT, Copyright (c) 2024 BibliaJFAAL)
+O autor atualizou a Almeida de 1911 principalmente com inteligência artificial.
+Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs.
+
 O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.

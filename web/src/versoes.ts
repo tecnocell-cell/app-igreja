@@ -4,6 +4,7 @@ import { carregarArquivo, carregarLivro, type Capitulos } from "./biblia";
 export const versoes = {
   livre: { nome: "Bíblia Livre", sigla: "BL" },
   nbv: { nome: "Nova Bíblia Viva", sigla: "NBV" },
+  jfaal: { nome: "Almeida atualizada", sigla: "JFAAL" },
   almeida: { nome: "Almeida de 1911", sigla: "Almeida 1911" },
   kjv: { nome: "King James, em inglês", sigla: "King James" },
 } as const;

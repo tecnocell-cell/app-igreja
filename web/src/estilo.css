@@ -1067,6 +1067,8 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
   .com-paralelo .paralelo { margin-top: 0; font-size: inherit; }
 }
 
+.aviso-versao { margin: 0 0.5rem 0.75rem; font-size: 0.9375rem; }
+
 /* Séries e histórico */
 .filtro-serie { width: auto; max-width: 100%; margin-block: 0.6rem 0; }
 .lista-topo ~ .cartoes { margin-top: 1rem; }

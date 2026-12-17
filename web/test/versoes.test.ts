@@ -9,7 +9,7 @@ const ler = (nome: string): Capitulos => JSON.parse(readFileSync(new URL(`../pub
 test("Nova Bíblia Viva e Almeida têm todos os versículos da Bíblia Livre, sem nenhum vazio", () => {
   for (const { id } of livros) {
     const formato = ler(`biblia/${id}.json`).map((c) => c.length);
-    for (const pasta of ["nbv", "almeida"]) {
+    for (const pasta of ["nbv", "almeida", "jfaal"]) {
       const texto = ler(`estudo/${pasta}/${id}.json`);
       assert.deepEqual(texto.map((c) => c.length), formato, `${pasta} ${id}`);
       assert.ok(texto.flat().every((v) => v.trim()), `${pasta} ${id}`);
@@ -26,6 +26,14 @@ test("os trechos renumerados da Almeida ficam ao lado dos mesmos versículos", (
   assert.match(reis[43]!, /esteve em paz com o rei/);
   assert.match(reis[51]!, /^E fez o que era mau/);
   assert.match(reis[52]!, /^E serviu a Baal/);
+});
+
+test("versículos com defeito na Almeida atualizada usam a Bíblia Livre, e os outros não", () => {
+  const atualizada = ler("estudo/jfaal/JOH.json");
+  const livre = ler("biblia/JOH.json");
+  assert.equal(atualizada[5]![60], livre[5]![60]);
+  assert.match(atualizada[0]![0]!, /^No princípio, era o Verbo/);
+  assert.notEqual(atualizada[2]![15], livre[2]![15]);
 });
 
 test("a leitura escolhida volta como foi guardada, inclusive a do formato antigo", () => {

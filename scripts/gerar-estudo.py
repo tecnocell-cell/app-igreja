@@ -334,6 +334,13 @@ Almeida de 1911
 Domínio público. Obtida em https://github.com/damarals/biblias
 Mudanças: convertida para JSON; 1 Reis 22 e 2 Coríntios 13 seguem a numeração atual dos versículos. A ortografia é a da época.
 
+Almeida atualizada (JFAAL)
+As Escrituras em português são da JFAAL, Copyright © Marcos Cristiano Alves Ferreira. Setembro de 2024.
+Licença Creative Commons Atribuição 3.0 Brasil: http://creativecommons.org/licenses/by/3.0/br/
+Obtida em https://github.com/BibliaJFAAL/JFAAL (repositório sob Licença MIT, Copyright (c) 2024 BibliaJFAAL)
+O autor atualizou a Almeida de 1911 principalmente com inteligência artificial.
+Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs.
+
 O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.
 """, "utf8")
 arquivos = sorted(p for p in saida.rglob("*") if p.is_file())
@@ -342,4 +349,4 @@ vazios = [f"{a} {c}:{v}" for a, livro in original.items() for c, cap in enumerat
 print("fora do léxico:", sorted(set(onde) - set(lexico)))
 print(sum(j >= 0 for l in ligacoes.values() for c in l for v in c for j in v) / sum(len(v) for l in ligacoes.values() for c in l for v in c), "das palavras ligadas")
 print(len(lexico), "palavras no léxico;", sum(bool(x[2]) for x in lexico.values()), "com português; versículos sem original:", vazios)
-print("Agora rode scripts/importar-traducoes.mjs: esta geração apagou a Nova Bíblia Viva e a Almeida de 1911.")
+print("Agora rode scripts/importar-traducoes.mjs: esta geração apagou a Nova Bíblia Viva e as Almeidas.")

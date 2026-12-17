@@ -408,6 +408,11 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
         {leitura && local && !resultado && (
           <>
             <h2>{nomeDoLivro(local.livro)} {local.capitulo}</h2>
+            {(principal === "jfaal" || leituraEm.ao === "jfaal") && (
+              <p className="discreto aviso-versao">
+                A Almeida atualizada foi escrita com ajuda de inteligência artificial. Confira em outra Bíblia antes de pregar.
+              </p>
+            )}
             {leituraEm.ao && leituraEm.ao !== "original" && leituraEm.ao !== principal && textoDe(leituraEm.ao, 1) && (
               <p className="colunas-titulo"><span>{versoes[principal].nome}</span><span>{versoes[leituraEm.ao].nome}</span></p>
             )}
@@ -477,7 +482,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
               Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles.{" "}
               <a href="/biblia/LICENCA.txt" target="_blank" rel="noreferrer">Licença CC BY 3.0 BR</a>
               <br />
-              Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc., CC BY-SA 4.0. Almeida de 1911 e King James de 1769, domínio público. Original e dicionário: <a href="https://www.stepbible.org" target="_blank" rel="noreferrer">STEP Bible</a>,
+              Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc., CC BY-SA 4.0. Almeida atualizada: JFAAL, © Marcos Cristiano Alves Ferreira, setembro de 2024, CC BY 3.0 BR. Almeida de 1911 e King James de 1769, domínio público. Original e dicionário: <a href="https://www.stepbible.org" target="_blank" rel="noreferrer">STEP Bible</a>,
               CC BY 4.0. Passagens ligadas: <a href="https://www.openbible.info" target="_blank" rel="noreferrer">OpenBible.info</a>, CC BY.{" "}
               <a href="/estudo/LICENCA.txt" target="_blank" rel="noreferrer">Fontes e mudanças</a>
             </p>

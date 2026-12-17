@@ -187,6 +187,9 @@ Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
 - **Nova Bíblia Viva** (Biblica® Open Nova Bíblia Viva 2007): CC BY-SA 4.0. O aviso de direitos da Biblica precisa
   continuar no app.
 - **Almeida de 1911**: domínio público, na ortografia da época.
+- **Almeida atualizada (JFAAL)**: CC BY 3.0 BR, feita pelo autor principalmente com IA a partir da Almeida de 1911. Em 49
+  versículos com defeito entrou a Bíblia Livre. A leitura avisa para conferir antes de pregar, porque a comparação
+  automática não pega erros de sentido.
 - **King James de 1769**, em inglês: domínio público (no Reino Unido, a impressão depende da Coroa).
 - **Original hebraico e grego** com transliteração, número de Strong e léxico: STEP Bible, CC BY 4.0. O grego é o do Texto
   Recebido, a base da King James e da Bíblia Livre.
@@ -202,7 +205,7 @@ A explicação do versículo usa a mesma chave de IA dos slides e conta no mesmo
 vizinhos, a King James e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
 `explicacoes`.
 
-A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (29 MB) fica no aparelho conforme é aberto, ou inteiro pelo
+A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (33 MB) fica no aparelho conforme é aberto, ou inteiro pelo
 botão no fim do capítulo.
 
 Qualquer texto pode ser o principal, com outro ao lado (`web/src/versoes.ts`). Todos seguem a numeração da Bíblia Livre, e
