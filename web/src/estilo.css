@@ -348,6 +348,8 @@ dialog {
 dialog::backdrop { background: rgb(8 14 11 / 0.55); }
 dialog p { margin: 0.5rem 0 1.25rem; overflow-wrap: anywhere; }
 .dialogo-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.outros-jeitos { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.outros-jeitos > p { flex: 1 0 100%; margin: 0; }
 
 @media (max-width: 26rem) {
   .topico-setas { flex-direction: column; }
@@ -874,7 +876,7 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .destaque .botao { border-color: transparent; }
 .destaque .principal { padding-inline: 1.5rem; background: #f9df7b; color: #2b2300; }
 .destaque .botao:not(.principal) { background: rgb(255 255 255 / 0.94); color: #12201a; }
-.atalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 22%), 1fr)); gap: 0.5rem; }
 .atalhos > * {
   display: grid;
   justify-items: center;

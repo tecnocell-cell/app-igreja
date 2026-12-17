@@ -92,9 +92,10 @@ export function Inicio() {
       {mensagens?.length === 0 && (
         <section className="destaque fundo-mata">
           <h2>Prepare a sua primeira mensagem</h2>
-          <p>Comece do zero ou traga uma pregação que você já escreveu.</p>
+          <p>Comece do zero, peça um rascunho pelo tema ou traga uma pregação que você já escreveu.</p>
           <div className="destaque-acoes">
             <button type="button" className="botao principal" onClick={() => setCriando(true)}>Nova mensagem</button>
+            <Link className="botao" to="/criar">Criar pelo tema</Link>
             <Link className="botao" to="/importar">Importar pregação</Link>
           </div>
         </section>
@@ -103,6 +104,7 @@ export function Inicio() {
       {mensagens && mensagens.length > 0 && (
         <div className="atalhos">
           <button type="button" onClick={() => setCriando(true)}><Icone nome="mais" /> Nova mensagem</button>
+          <Link to="/criar"><Icone nome="criar" /> Criar pelo tema</Link>
           <Link to="/importar"><Icone nome="importar" /> Importar pregação</Link>
           <Link to="/agenda?nova"><Icone nome="agenda" /> Marcar data</Link>
         </div>

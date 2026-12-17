@@ -139,7 +139,7 @@ const PARTES = [
 
 /** O que conferir logo depois de importar. O que não estava no texto fica em branco, e é dito aqui. */
 export function ResumoDaImportacao({ origem, topicos, aoFechar }: {
-  origem: "ia" | "texto";
+  origem: "ia" | "texto" | "tema";
   topicos: Topico[];
   aoFechar: () => void;
 }) {
@@ -147,13 +147,20 @@ export function ResumoDaImportacao({ origem, topicos, aoFechar }: {
   return (
     <section className="nota resumo-importacao" role="status">
       <div>
-        <strong>Pregação importada em {topicos.length === 1 ? "1 tópico" : `${topicos.length} tópicos`}</strong>
-        <p>
-          {origem === "ia"
-            ? "O texto dos campos é o seu. Títulos, frases-chave e slides podem ter palavras da IA: confira antes de pregar."
-            : "Confira se a divisão ficou como você queria."}{" "}
-          O que não coube em nenhum campo está nas notas, e o original, no fim desta página. Confira também a duração.
-        </p>
+        <strong>{origem === "tema" ? "Rascunho criado" : "Pregação importada"} em {topicos.length === 1 ? "1 tópico" : `${topicos.length} tópicos`}</strong>
+        {origem === "tema" ? (
+          <p>
+            A IA escreveu este texto e pode errar. Os versículos com aspas no começo e no fim de cada tópico vêm da Bíblia do app;
+            confira o resto, ore e mude o que quiser antes de pregar.
+          </p>
+        ) : (
+          <p>
+            {origem === "ia"
+              ? "O texto dos campos é o seu. Títulos, frases-chave e slides podem ter palavras da IA: confira antes de pregar."
+              : "Confira se a divisão ficou como você queria."}{" "}
+            O que não coube em nenhum campo está nas notas, e o original, no fim desta página. Confira também a duração.
+          </p>
+        )}
         {faltas.length > 0 && (
           <p>Ficaram em branco: {faltas.map((f) => `${f.nome} em ${f.total}`).join(", ")}.</p>
         )}

@@ -223,6 +223,14 @@ async function chamar<T>(metodo: string, rota: string, corpo?: unknown, opcoes: 
   return dados as T;
 }
 
+export interface PedidoDeCriacao {
+  tema: string;
+  texto: string;
+  publico: string;
+  objetivo: string;
+  minutos: number;
+}
+
 export const api = {
   situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
   criarConta: (email: string, senha: string) => chamar<Conta>("POST", "/conta", { email, senha }),
@@ -238,6 +246,9 @@ export const api = {
   /** Cria uma mensagem com tópicos e slides a partir do texto. A IA pode levar alguns minutos. */
   importar: (texto: string, com_ia: boolean) =>
     chamar<MensagemCompleta>("POST", "/mensagens/importar", { texto, com_ia }, { prazo: 260_000 }),
+  /** Pede à IA um rascunho com tópicos e slides. Também pode levar alguns minutos. */
+  criarPeloTema: (pedido: PedidoDeCriacao) =>
+    chamar<MensagemCompleta>("POST", "/mensagens/criar-pelo-tema", pedido, { prazo: 260_000 }),
   editar: (id: string, campos: Partial<CamposMensagem>, opcoes?: Opcoes) =>
     chamar<Mensagem>("PATCH", `/mensagens/${id}`, campos, opcoes),
   excluir: (id: string) => chamar<void>("DELETE", `/mensagens/${id}`),

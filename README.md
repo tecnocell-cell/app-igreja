@@ -38,6 +38,7 @@ api/  Express 5 + TypeScript
   src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
   src/app.ts        rotas e tratamento de erros; serve web/dist
 web/  React + Vite + vite-plugin-pwa
   src/Conta.tsx       entrar, criar conta, trocar senha, entrar de novo sem perder o texto
@@ -49,6 +50,7 @@ web/  React + Vite + vite-plugin-pwa
   src/CartaoMensagem.tsx                cartão com capa, usado no início e na lista
   src/TextoFormatado.tsx, silabas.ts    texto justificado do púlpito, com subtítulos e citações destacados
   src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
+  src/CriarPregacao.tsx                 pedido de rascunho pelo tema
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
   src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
@@ -83,6 +85,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `POST /api/telao/parear` | público: troca o código de 6 números pelo `id` da projeção |
 | `GET /api/telao/:id` · `GET /api/telao/:id/eventos` · `POST /api/telao/:id/pulso` | público: slide atual, avisos ao vivo, sinal de vida |
 | `POST /api/mensagens/importar` | cria mensagem, tópicos e slides: `{ "texto", "com_ia" }` |
+| `POST /api/mensagens/criar-pelo-tema` | pede à IA um rascunho: `{ "tema", "texto", "publico", "objetivo", "minutos" }` |
 | `POST /api/mensagens/:id/slides` · `PUT /api/mensagens/:id/slides/ordem` | adicionar slide, reordenar |
 | `POST /api/mensagens/:id/slides/rascunho` | troca todos os slides: `{ "com_ia": true }` ou `false` |
 | `PATCH · DELETE /api/slides/:id` | editar, excluir |
@@ -165,6 +168,14 @@ do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levant
   computador do projetor.
 - O token teria de ficar guardado no servidor, por conta, e nunca no aparelho.
 - O ponto de encaixe é `publicar`, em `api/src/app.ts`, por onde passa toda troca do telão.
+
+## Criar pelo tema
+
+- Só funciona com `ANTHROPIC_API_KEY`. A pessoa informa tema ou texto bíblico, público, objetivo e tempo, e recebe uma mensagem
+  com introdução, pontos, conclusão e slides. Conta no mesmo limite por hora dos slides com IA.
+- A IA indica as passagens por livro, capítulo e versículo; o servidor busca o texto em `web/public/biblia` e descarta a passagem
+  que não existe. O que ela escreve em volta não é conferido: a tela e as notas avisam que é um rascunho.
+- O pedido fica nas notas do primeiro tópico.
 
 ## Importar pregação
 

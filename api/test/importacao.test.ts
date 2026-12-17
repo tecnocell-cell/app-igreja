@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { criarApp } from "../src/app.js";
+import { montarRascunho, NOMES_DOS_LIVROS } from "../src/criacao.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
-import { criarImportadorComIa } from "../src/ia.js";
+import { criarCriadorComIa, criarImportadorComIa } from "../src/ia.js";
 import { chamadas, dividir, montar, separarSemIa, type TopicoDoPlano } from "../src/importacao.js";
 
 const PREGACAO = `O PODER NA FRAQUEZA
@@ -96,6 +99,7 @@ test("campo cheio continua em outro tópico, dentro dos limites", () => {
   assert.equal(m.topicos.map((t) => t.observacao).join("\n\n"), texto.replaceAll("\n", "\n\n"));
 });
 
+const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 let db: Db;
 let servidores: Server[];
 let base: string;
@@ -120,7 +124,7 @@ before(async () => {
     });
   });
   const cliente = new Anthropic({ apiKey: "teste", baseURL: `http://127.0.0.1:${await escutar(ia)}` });
-  const comIa = createServer(criarApp(db, { importarComIa: criarImportadorComIa(undefined, cliente) }));
+  const comIa = createServer(criarApp(db, { importarComIa: criarImportadorComIa(undefined, cliente), criarComIa: criarCriadorComIa(pastaBiblia, undefined, cliente) }));
   const semIaNoServidor = createServer(criarApp(db));
   servidores = [ia, comIa, semIaNoServidor];
   base = `http://127.0.0.1:${await escutar(comIa)}/api`;
@@ -203,4 +207,59 @@ test("IA: resposta incompleta ou recusada não cria mensagem", async () => {
     assert.equal((await chamar("POST", "/mensagens/importar", { texto: PREGACAO, com_ia: true })).status, esperado);
   }
   assert.equal(await total(), antes);
+});
+
+const PEDIDO = { tema: "Daniel na cova dos leões", texto: "", publico: "jovens", objetivo: "confiar em Deus", minutos: 30 };
+const passagem = (livro: string, capitulo: number, de: number, ate = de) => ({ livro, capitulo, de, ate });
+
+test("pelo tema: o texto bíblico vem do app, e passagem que não existe fica de fora", async () => {
+  motivo = "end_turn";
+  respostaDaIa = {
+    titulo: "Fiel na cova",
+    texto_base: passagem("Daniel", 6, 10, 23),
+    topicos: [
+      { titulo: "Introdução", passagem: null, frase_chave: "", explicacao: "Todos têm medo.", apoio: [], aplicacao: "", ilustracao: "" },
+      { titulo: "Ele orava", passagem: passagem("Daniel", 6, 10), frase_chave: "Ore sempre", explicacao: "Era o costume dele.", apoio: [passagem("João", 11, 35), passagem("Judas", 2, 1)], aplicacao: "Ore hoje.", ilustracao: "Imagine uma janela." },
+      { titulo: "Conclusão", passagem: passagem("Daniel", 6, 99), frase_chave: "", explicacao: "Confie.", apoio: [], aplicacao: "", ilustracao: "" },
+    ],
+    slides: [{ topico: 2, titulo: "Ore", subtitulo: "", texto: "", fundo: "noite" }],
+  };
+  const { status, corpo: m } = await chamar("POST", "/mensagens/criar-pelo-tema", PEDIDO);
+  assert.equal(status, 201, JSON.stringify(m));
+  assert.deepEqual([m.titulo, m.texto_base, m.duracao_minutos, m.texto_original], ["Fiel na cova", "Daniel 6:10-23", 30, ""]);
+  const daniel = JSON.parse(await readFile(`${pastaBiblia}/biblia/DAN.json`, "utf8"));
+  assert.equal(m.topicos[1].versiculo_base, "Daniel 6:10");
+  assert.ok(m.topicos[1].observacao.startsWith(`“${daniel[5][9]}” (Daniel 6:10)\n\nEra o costume dele.`));
+  assert.match(m.topicos[1].observacao, /\(João 11:35\)$/, "Judas 2 não existe");
+  assert.equal(m.topicos[2].versiculo_base, "");
+  assert.match(m.topicos[0].notas, /Rascunho feito com IA[^]*Público: jovens/);
+  assert.equal(m.slides[0].topico_id, m.topicos[1].id);
+  assert.equal(JSON.stringify(pedidoDaIa).includes("ana@exemplo.com"), false);
+});
+
+test("pelo tema: pedido vazio, sem login, IA desligada e resposta pela metade", async () => {
+  const antes = await total();
+  const enviar = (campos = {}, o = {}) => chamar("POST", "/mensagens/criar-pelo-tema", { ...PEDIDO, ...campos }, o);
+  assert.equal((await enviar({ tema: " " })).status, 400);
+  assert.equal((await enviar({ minutos: 500 })).status, 400);
+  assert.equal((await enviar({}, { quem: "" })).status, 401);
+  assert.equal((await enviar({}, { onde: semBase })).status, 503);
+  motivo = "max_tokens";
+  assert.equal((await enviar()).status, 502);
+  assert.equal(await total(), antes);
+});
+
+test("todo nome de livro leva a um arquivo da Bíblia", async () => {
+  const vazio = { titulo: "T", frase_chave: "", explicacao: "x", apoio: [], aplicacao: "", ilustracao: "" };
+  const m = await montarRascunho(
+    pastaBiblia,
+    { titulo: "T", texto_base: { livro: "Judas", capitulo: 1, de: 1, ate: 1 }, topicos: NOMES_DOS_LIVROS.slice(0, 20).map((livro) => ({ ...vazio, passagem: { livro, capitulo: 1, de: 1, ate: 1 } })) },
+    PEDIDO,
+  );
+  assert.equal(m.topicos.filter((t) => t.versiculo_base).length, 20);
+  for (const livro of NOMES_DOS_LIVROS) {
+    const { texto_base } = await montarRascunho(pastaBiblia, { titulo: "T", texto_base: { livro, capitulo: 1, de: 1, ate: 1 }, topicos: [] }, PEDIDO);
+    assert.equal(texto_base, `${livro} 1:1`);
+  }
+  assert.equal(NOMES_DOS_LIVROS.length, 66);
 });

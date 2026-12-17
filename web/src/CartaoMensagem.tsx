@@ -78,8 +78,12 @@ export function NovaMensagem({ serie = "", aoFechar }: { serie?: string; aoFecha
         </div>
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes">
-          <Link className="botao afastado" to="/importar">Importar pronta</Link>
           <button className="botao principal" disabled={!titulo.trim() || criando}>Criar</button>
+        </div>
+        <div className="outros-jeitos">
+          <p className="discreto">Ou comece de outro jeito:</p>
+          <Link className="botao" to="/criar">Pelo tema</Link>
+          <Link className="botao" to="/importar">Importar pronta</Link>
         </div>
       </form>
     </Dialogo>

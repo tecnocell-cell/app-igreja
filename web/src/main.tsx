@@ -12,6 +12,7 @@ import { EditorMensagem } from "./EditorMensagem";
 import { EditorSlides } from "./EditorSlides";
 import { Escola } from "./Escola";
 import { Exportar } from "./Exportar";
+import { CriarPregacao } from "./CriarPregacao";
 import { ImportarPregacao } from "./ImportarPregacao";
 import { ImportarRevista } from "./ImportarRevista";
 import { Inicio } from "./Inicio";
@@ -79,6 +80,7 @@ function AppComConta() {
         <Route path="/mensagens/:id/exportar" element={<RotaExportar />} />
         <Route path="/escola/importar" element={<ImportarRevista />} />
         <Route path="/escola/licoes/:id" element={<RotaLicao />} />
+        <Route path="/criar" element={<CriarPregacao />} />
         <Route path="/importar" element={<ImportarPregacao />} />
         <Route path="/mensagens/:id/pregar" element={<RotaPregacao />} />
         <Route

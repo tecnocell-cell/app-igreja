@@ -38,7 +38,7 @@ const temConteudo = (t: Topico) =>
 
 export function EditorMensagem({ id }: { id: string }) {
   const navegar = useNavigate();
-  const importada = (useLocation().state as { importada?: "ia" | "texto" } | null)?.importada;
+  const importada = (useLocation().state as { importada?: "ia" | "texto" | "tema" } | null)?.importada;
   const { fila, estado } = useSalvamento(id);
   const [mensagem, setMensagem] = useState<MensagemCompleta>();
   const [erroCarga, setErroCarga] = useState<{ texto: string; sumiu: boolean }>();

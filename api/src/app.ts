@@ -9,7 +9,7 @@ import { ErroHttp } from "./erros.js";
 import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
-import { slidesDosTopicos, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
+import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
 import { Limite } from "./limite.js";
@@ -28,6 +28,8 @@ export interface Opcoes {
   gerarComIa?: GeradorDeSlides;
   /** Sem ele, a pregação importada é separada só pela forma do texto. */
   importarComIa?: Importador;
+  /** Sem ele, não há rascunho de pregação a partir do tema. */
+  criarComIa?: Criador;
   explicarComIa?: Explicador;
   /** Pasta com os textos da Bíblia, de onde sai o material da explicação. */
   pastaBiblia?: string;
@@ -41,7 +43,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, cadastroFechado = false, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, cadastroFechado = false, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, cadastroFechado);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -204,6 +206,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const { mensagem, slides } = com_ia ? await importarComIa!(texto) : semIa();
     // O PostgreSQL não guarda o caractere nulo, que alguns PDFs trazem.
     res.status(201).json(await repoDe(res).importarMensagem(mensagem, slides, texto.replace(/\0/g, "").trim()));
+  });
+  /** Cria um rascunho de pregação, com tópicos e slides, a partir do tema ou do texto bíblico. */
+  api.post("/mensagens/criar-pelo-tema", async (req, res) => {
+    const pedido = esquemas.pedidoCriacao.parse(req.body);
+    if (!criarComIa) throw new ErroHttp(503, "A IA não está configurada neste servidor.");
+    limiteIa.contar(contaDe(res).id);
+    const { mensagem, slides } = await criarComIa(pedido);
+    res.status(201).json(await repoDe(res).importarMensagem(mensagem, slides, ""));
   });
   api.get("/mensagens/:id", async (req, res) => {
     res.json(await repoDe(res).obterMensagem(esquemas.id.parse(req.params.id)));

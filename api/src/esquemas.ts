@@ -82,6 +82,15 @@ export const pedidoImportacao = z.strictObject({
   texto: texto(80_000).refine((t) => /\p{L}/u.test(t), "Cole o texto da pregação"),
   com_ia: z.boolean(),
 });
+export const pedidoCriacao = z
+  .strictObject({
+    tema: texto(300).trim(),
+    texto: texto(200).trim(),
+    publico: texto(200).trim(),
+    objetivo: texto(500).trim(),
+    minutos: z.number().int().min(5).max(90),
+  })
+  .refine((p) => /\p{L}/u.test(p.tema + p.texto), "Informe o tema ou o texto bíblico");
 const dia = z.iso.date("Informe uma data válida");
 const camposLicao = {
   titulo: texto(200).trim().min(1, "Informe o título da lição"),
