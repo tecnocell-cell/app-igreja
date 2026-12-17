@@ -4,7 +4,7 @@ import { guardarPlano, lerPlano } from "./acervo";
 import { textoDoErro, type Plano } from "./api";
 import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
 import { Dialogo, Icone } from "./componentes";
-import { dataCurta, dataLonga, hojeLocal, montarDatas } from "./cronograma";
+import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
 import { carregarPanorama, comecoDoTrecho, corDaEtapa, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
 
 const CHAVE_ORDEM = "pregador:ordem-panorama";
@@ -12,7 +12,9 @@ const ORDENS: Record<Ordem, string> = { biblia: "Ordem da Bíblia", fatos: "Orde
 const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const SEM_PLANO: Plano = { ordem: "biblia", dias: [], datas: {}, feitas: [] };
 
-const ordemEscolhida = (plano?: Plano): Ordem => (localStorage.getItem(CHAVE_ORDEM) as Ordem | null) ?? plano?.ordem ?? "biblia";
+const comDatas = (plano: Plano) => Object.keys(plano.datas).length > 0;
+/** Com cronograma, vale a ordem dele, para a lista, as datas e o "Continuar" andarem juntos em qualquer aparelho. */
+const ordemEscolhida = (plano?: Plano): Ordem => plano && comDatas(plano) ? plano.ordem : (localStorage.getItem(CHAVE_ORDEM) as Ordem | null) ?? plano?.ordem ?? "biblia";
 
 /** O conteúdo vem do aparelho; o andamento, da conta. Sem saber o andamento, não dá para marcar: apagaria o que já foi feito. */
 function usePanorama() {
@@ -65,19 +67,22 @@ function Avisos({ aviso, falhou, tentar }: { aviso: string; falhou: boolean; ten
 
 export function Panorama() {
   const { dados, plano, salvar, ...avisos } = usePanorama();
-  const [escolha, setEscolha] = useState<Ordem>();
+  const [, setEscolha] = useState<Ordem>();
   const [montando, setMontando] = useState(false);
-  const ordem = escolha ?? ordemEscolhida(plano);
+  const ordem = ordemEscolhida(plano);
 
   function trocar(nova: Ordem) {
     setEscolha(nova);
     localStorage.setItem(CHAVE_ORDEM, nova);
+    if (dados && plano && comDatas(plano) && nova !== plano.ordem) {
+      salvar({ ...plano, ordem: nova, datas: reordenarDatas(sequencia(dados, nova), plano.datas) });
+    }
   }
 
   const hoje = hojeLocal();
   const total = dados ? Object.keys(dados.etapas).length : 0;
-  const temDatas = plano !== undefined && Object.keys(plano.datas).length > 0;
-  const proxima = dados && plano && sequencia(dados, temDatas ? plano.ordem : ordem).find((id) => !plano.feitas.includes(id));
+  const temDatas = plano !== undefined && comDatas(plano);
+  const proxima = dados && plano && sequencia(dados, ordem).find((id) => !plano.feitas.includes(id));
   const atrasadas = plano ? Object.values(plano.datas).filter((d) => d < hoje).length : 0;
 
   return (
@@ -121,6 +126,7 @@ export function Panorama() {
             {ordem === "biblia"
               ? "Dos primeiros passos até o Apocalipse, livro por livro, com os temas de cada um."
               : "Os livros na época em que os fatos aconteceram ou em que foram escritos. Datas aproximadas; as de Jó, Joel e Obadias são incertas."}
+            {temDatas && " As datas do cronograma acompanham a ordem escolhida."}
           </p>
 
           {dados.ordens[ordem].map((parte) => (
@@ -156,7 +162,7 @@ export function Panorama() {
         </>
       )}
       {montando && dados && plano && (
-        <MontarCronograma dados={dados} plano={plano} ordem={temDatas ? plano.ordem : ordem} aoSalvar={salvar} aoFechar={() => setMontando(false)} />
+        <MontarCronograma dados={dados} plano={plano} ordem={ordem} aoSalvar={salvar} aoFechar={() => setMontando(false)} />
       )}
     </main>
   );

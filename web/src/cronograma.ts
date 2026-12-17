@@ -28,6 +28,12 @@ export function montarDatas(etapas: string[], feitas: string[], inicio: string, 
   return datas;
 }
 
+/** Reparte os mesmos dias do cronograma na nova sequência. Voltar à sequência antiga devolve as datas de antes. */
+export function reordenarDatas(etapas: string[], datas: Record<string, string>): Record<string, string> {
+  const dias = Object.values(datas).sort();
+  return Object.fromEntries(etapas.filter((e) => datas[e]).map((e, i) => [e, dias[i]!]));
+}
+
 const curta = new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 const longa = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const dataCurta = (dia: string) => curta.format(new Date(`${dia}T00:00:00Z`)).replaceAll(".", "");
