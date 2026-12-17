@@ -45,11 +45,19 @@
    "linha": [
     {
      "nome": "Criação",
-     "quando": "sem data"
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Queda",
+     "quando": "cap. 3"
     },
     {
      "nome": "Dilúvio",
-     "quando": "sem data"
+     "quando": "c. 2300 a.C."
+    },
+    {
+     "nome": "Torre de Babel",
+     "quando": "cap. 11"
     },
     {
      "nome": "Nasce Abraão",
@@ -60,16 +68,24 @@
      "quando": "2066 a.C."
     },
     {
-     "nome": "Nasce Jacó",
+     "nome": "Nascem Jacó e Esaú",
      "quando": "2006 a.C."
     },
     {
-     "nome": "José é vendido",
-     "quando": "1898 a.C."
+     "nome": "Morre Abraão",
+     "quando": "1991 a.C."
     },
     {
-     "nome": "Jacó vai ao Egito",
-     "quando": "1876 a.C."
+     "nome": "Nasce José",
+     "quando": "1916 a.C."
+    },
+    {
+     "nome": "Morre Isaque",
+     "quando": "1886 a.C."
+    },
+    {
+     "nome": "Morre Jacó",
+     "quando": "1859 a.C."
     },
     {
      "nome": "Morre José",
@@ -136,23 +152,31 @@
    "estilo": "Pentateuco",
    "linha": [
     {
-     "nome": "Israel no Egito",
-     "quando": "1876 a.C."
-    },
-    {
      "nome": "Nasce Moisés",
      "quando": "1526 a.C."
     },
     {
-     "nome": "Fuga para Midiã",
+     "nome": "Moisés em Midiã",
      "quando": "1486 a.C."
+    },
+    {
+     "nome": "Chamado na sarça",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Dez pragas",
+     "quando": "1446 a.C."
     },
     {
      "nome": "Saída do Egito",
      "quando": "1446 a.C."
     },
     {
-     "nome": "Lei no Sinai",
+     "nome": "Travessia do mar",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Aliança e Lei no Sinai",
      "quando": "1446 a.C."
     },
     {
@@ -221,19 +245,31 @@
    "estilo": "Pentateuco",
    "linha": [
     {
-     "nome": "Saída do Egito",
+     "nome": "Acampamento no Sinai",
      "quando": "1446 a.C."
     },
     {
-     "nome": "Tabernáculo pronto",
-     "quando": "1445 a.C."
+     "nome": "Ofertas",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Leis no Sinai",
-     "quando": "1445 a.C."
+     "nome": "Sacerdotes consagrados",
+     "quando": "cap. 8"
     },
     {
-     "nome": "Partida do Sinai",
+     "nome": "Dia da Expiação",
+     "quando": "cap. 16"
+    },
+    {
+     "nome": "Leis para a vida",
+     "quando": "cap. 17"
+    },
+    {
+     "nome": "Ano sabático e jubileu",
+     "quando": "cap. 25"
+    },
+    {
+     "nome": "Preparo para a partida",
      "quando": "1445 a.C."
     }
    ],
@@ -293,19 +329,35 @@
    "estilo": "Pentateuco",
    "linha": [
     {
-     "nome": "Primeiro censo",
+     "nome": "Preparo e segunda Páscoa",
      "quando": "1445 a.C."
     },
     {
-     "nome": "Doze espias",
-     "quando": "1445 a.C."
+     "nome": "Envio dos espias",
+     "quando": "caps. 13-14"
     },
     {
-     "nome": "Anos no deserto",
-     "quando": "1445 a 1406 a.C."
+     "nome": "Caminhada no deserto",
+     "quando": "a partir de 1443 a.C."
     },
     {
-     "nome": "Segundo censo",
+     "nome": "Serpente de bronze",
+     "quando": "cap. 21"
+    },
+    {
+     "nome": "Profecias de Balaão",
+     "quando": "caps. 22-24"
+    },
+    {
+     "nome": "Novo censo",
+     "quando": "cap. 26"
+    },
+    {
+     "nome": "Acampamento junto ao Jordão",
+     "quando": "caps. 33-36"
+    },
+    {
+     "nome": "Véspera da conquista",
      "quando": "1406 a.C."
     }
    ],
@@ -361,16 +413,24 @@
    "estilo": "Pentateuco",
    "linha": [
     {
-     "nome": "Saída do Egito",
-     "quando": "1446 a.C."
+     "nome": "Lembrança do deserto",
+     "quando": "caps. 1-4"
     },
     {
-     "nome": "Chegada a Moabe",
-     "quando": "1406 a.C."
+     "nome": "Como viver na terra",
+     "quando": "caps. 5-26"
     },
     {
-     "nome": "Discursos de Moisés",
-     "quando": "1406 a.C."
+     "nome": "Altar no monte Ebal",
+     "quando": "cap. 27"
+    },
+    {
+     "nome": "Bênçãos e maldições",
+     "quando": "caps. 27-30"
+    },
+    {
+     "nome": "Josué é preparado",
+     "quando": "cap. 31"
     },
     {
      "nome": "Morre Moisés",
@@ -393,7 +453,7 @@
   "JOS": {
    "tema": "Deus cumpre a palavra que deu",
    "autor": "Não declarado; a tradição aponta Josué, com acréscimos",
-   "data": "Os fatos vão de 1406 a 1375 a.C.",
+   "data": "Os fatos vão de 1406 a 1390 a.C.",
    "resumo": "Com Moisés morto, Josué conduz o povo pelo Jordão, enfrenta as cidades de Canaã e reparte a terra entre as tribos. Termina com um chamado: escolham hoje a quem vão servir.",
    "contexto": "Canaã era formada por cidades com reis próprios, sem um governo único.",
    "partes": [
@@ -425,11 +485,7 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Morre Moisés",
-     "quando": "1406 a.C."
-    },
-    {
-     "nome": "Travessia do Jordão",
+     "nome": "Espias e entrada em Canaã",
      "quando": "1406 a.C."
     },
     {
@@ -437,12 +493,28 @@
      "quando": "1406 a.C."
     },
     {
-     "nome": "Terra dividida",
-     "quando": "c. 1400 a.C."
+     "nome": "Fim da campanha principal",
+     "quando": "1399 a.C."
+    },
+    {
+     "nome": "Divisão da terra",
+     "quando": "1399 a.C."
+    },
+    {
+     "nome": "Tabernáculo em Siló",
+     "quando": "1398 a.C."
+    },
+    {
+     "nome": "Altar das tribos do leste",
+     "quando": "cap. 22"
+    },
+    {
+     "nome": "Despedida e aliança renovada",
+     "quando": "1391 a.C."
     },
     {
      "nome": "Morre Josué",
-     "quando": "c. 1375 a.C."
+     "quando": "1390 a.C."
     }
    ],
    "explicacao": [
@@ -460,7 +532,7 @@
   "JDG": {
    "tema": "O que acontece quando cada um faz o que quer",
    "autor": "Não declarado; a tradição judaica aponta Samuel",
-   "data": "Os fatos vão de 1375 a 1050 a.C.",
+   "data": "Os fatos vão de 1390 a 1050 a.C.",
    "resumo": "O povo se afasta, é oprimido, clama e Deus levanta um libertador; depois tudo recomeça, cada vez pior. Os próprios juízes pioram ao longo do livro.",
    "contexto": "São os séculos entre Josué e o primeiro rei. Juiz, aqui, é mais um líder militar do que alguém num tribunal.",
    "partes": [
@@ -501,24 +573,60 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Morre Josué",
-     "quando": "c. 1375 a.C."
+     "nome": "Começa a época dos juízes",
+     "quando": "1390 a.C."
     },
     {
      "nome": "Otniel",
-     "quando": "c. 1370 a.C."
+     "quando": "40 anos"
+    },
+    {
+     "nome": "Eúde",
+     "quando": "80 anos"
+    },
+    {
+     "nome": "Sangar",
+     "quando": "cap. 3"
     },
     {
      "nome": "Débora",
-     "quando": "c. 1210 a.C."
+     "quando": "40 anos"
     },
     {
      "nome": "Gideão",
-     "quando": "c. 1160 a.C."
+     "quando": "40 anos"
+    },
+    {
+     "nome": "Tolá",
+     "quando": "23 anos"
+    },
+    {
+     "nome": "Jair",
+     "quando": "22 anos"
+    },
+    {
+     "nome": "Jefté",
+     "quando": "6 anos"
+    },
+    {
+     "nome": "Ibsã",
+     "quando": "7 anos"
+    },
+    {
+     "nome": "Elom",
+     "quando": "10 anos"
+    },
+    {
+     "nome": "Abdom",
+     "quando": "8 anos"
     },
     {
      "nome": "Sansão",
-     "quando": "c. 1070 a.C."
+     "quando": "20 anos"
+    },
+    {
+     "nome": "Saul é rei",
+     "quando": "1050 a.C."
     }
    ],
    "explicacao": [
@@ -568,20 +676,36 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Tempo dos juízes",
-     "quando": "1375 a 1050 a.C."
-    },
-    {
-     "nome": "Fome em Belém",
+     "nome": "Viagem a Moabe",
      "quando": "c. 1150 a.C."
     },
     {
-     "nome": "Rute e Boaz",
-     "quando": "c. 1100 a.C."
+     "nome": "Morre Elimeleque",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Nasce Davi",
-     "quando": "c. 1040 a.C."
+     "nome": "Casamento dos filhos",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Morrem os filhos",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Volta a Belém",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Rute encontra Boaz",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Boaz e Rute se casam",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Nasce Obede",
+     "quando": "cap. 4"
     }
    ],
    "explicacao": [
@@ -633,19 +757,35 @@
    "linha": [
     {
      "nome": "Nasce Samuel",
-     "quando": "c. 1100 a.C."
+     "quando": "1110 a.C."
     },
     {
-     "nome": "Saul é rei",
-     "quando": "c. 1050 a.C."
+     "nome": "Saul é ungido rei",
+     "quando": "1050 a.C."
     },
     {
-     "nome": "Davi é ungido",
-     "quando": "c. 1025 a.C."
+     "nome": "Guerra contra os filisteus",
+     "quando": "1048 a.C."
+    },
+    {
+     "nome": "Guerra contra os amalequitas",
+     "quando": "1030 a.C."
+    },
+    {
+     "nome": "Samuel unge Davi",
+     "quando": "1025 a.C."
+    },
+    {
+     "nome": "Morre Samuel",
+     "quando": "1020 a.C."
+    },
+    {
+     "nome": "Saul persegue Davi",
+     "quando": "1020 a 1010 a.C."
     },
     {
      "nome": "Morre Saul",
-     "quando": "c. 1010 a.C."
+     "quando": "1010 a.C."
     }
    ],
    "explicacao": [
@@ -700,24 +840,28 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Davi reina em Hebrom",
-     "quando": "c. 1010 a.C."
+     "nome": "Davi é rei em Judá",
+     "quando": "1010 a.C."
     },
     {
-     "nome": "Davi reina em Jerusalém",
-     "quando": "c. 1003 a.C."
+     "nome": "Davi é rei das doze tribos",
+     "quando": "1003 a.C."
     },
     {
-     "nome": "Aliança com Davi",
-     "quando": "c. 995 a.C."
+     "nome": "Arca em Jerusalém",
+     "quando": "1000 a.C."
     },
     {
-     "nome": "Revolta de Absalão",
-     "quando": "c. 976 a.C."
+     "nome": "Reino firmado",
+     "quando": "995 a.C."
     },
     {
-     "nome": "Fim do reinado",
-     "quando": "c. 970 a.C."
+     "nome": "Nasce Salomão",
+     "quando": "990 a.C."
+    },
+    {
+     "nome": "Morre Davi",
+     "quando": "970 a.C."
     }
    ],
    "explicacao": [
@@ -776,28 +920,40 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
+     "nome": "Salomão pede sabedoria",
+     "quando": "970 a.C."
     },
     {
      "nome": "Começa o templo",
      "quando": "966 a.C."
     },
     {
-     "nome": "Reino dividido",
+     "nome": "Templo consagrado",
+     "quando": "959 a.C."
+    },
+    {
+     "nome": "Visita da rainha de Sabá",
+     "quando": "939 a.C."
+    },
+    {
+     "nome": "Morre Salomão e o reino se divide",
      "quando": "931 a.C."
     },
     {
-     "nome": "Acabe é rei",
-     "quando": "874 a.C."
+     "nome": "Asa, em Judá",
+     "quando": "911 a.C."
     },
     {
-     "nome": "Elias",
-     "quando": "c. 870 a.C."
+     "nome": "Nadabe, em Israel",
+     "quando": "910 a.C."
     },
     {
-     "nome": "Morre Acabe",
-     "quando": "853 a.C."
+     "nome": "Acabe, em Israel",
+     "quando": "875 a.C."
+    },
+    {
+     "nome": "Josafá, em Judá",
+     "quando": "871 a.C."
     }
    ],
    "explicacao": [
@@ -856,23 +1012,51 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Eliseu",
-     "quando": "c. 850 a.C."
+     "nome": "Jorão, em Israel",
+     "quando": "852 a.C."
     },
     {
-     "nome": "Jeú é rei",
+     "nome": "Jeorão, em Judá",
+     "quando": "848 a.C."
+    },
+    {
+     "nome": "Jeú, em Israel",
      "quando": "841 a.C."
     },
     {
-     "nome": "Queda de Samaria",
+     "nome": "Atalia, em Judá",
+     "quando": "841 a.C."
+    },
+    {
+     "nome": "Joás, em Judá",
+     "quando": "835 a.C."
+    },
+    {
+     "nome": "Zacarias, em Israel",
+     "quando": "753 a.C."
+    },
+    {
+     "nome": "Oseias, último rei de Israel",
+     "quando": "732 a.C."
+    },
+    {
+     "nome": "Exílio na Assíria",
      "quando": "722 a.C."
     },
     {
-     "nome": "Reforma de Josias",
-     "quando": "622 a.C."
+     "nome": "Morre Manassés",
+     "quando": "642 a.C."
     },
     {
-     "nome": "Queda de Jerusalém",
+     "nome": "Daniel é levado",
+     "quando": "605 a.C."
+    },
+    {
+     "nome": "Ezequiel é levado",
+     "quando": "597 a.C."
+    },
+    {
+     "nome": "Exílio na Babilônia",
      "quando": "586 a.C."
     }
    ],
@@ -928,24 +1112,40 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "De Adão a Saul",
-     "quando": "genealogias"
+     "nome": "Adão",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Morre Saul",
-     "quando": "c. 1010 a.C."
+     "nome": "Noé, Sem, Cam e Jafé",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Davi em Jerusalém",
-     "quando": "c. 1003 a.C."
+     "nome": "Abraão",
+     "quando": "2166 a.C."
     },
     {
-     "nome": "Preparo do templo",
-     "quando": "c. 975 a.C."
+     "nome": "Saul é rei",
+     "quando": "1050 a.C."
+    },
+    {
+     "nome": "Saul é rejeitado",
+     "quando": "1020 a.C."
+    },
+    {
+     "nome": "Davi é rei",
+     "quando": "1010 a.C."
+    },
+    {
+     "nome": "Arca em Jerusalém",
+     "quando": "1000 a.C."
+    },
+    {
+     "nome": "Davi planeja o templo",
+     "quando": "cap. 17"
     },
     {
      "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
+     "quando": "970 a.C."
     }
    ],
    "explicacao": [
@@ -1008,27 +1208,35 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
-    },
-    {
-     "nome": "Templo pronto",
-     "quando": "959 a.C."
+     "nome": "Começa o templo",
+     "quando": "966 a.C."
     },
     {
      "nome": "Reino dividido",
      "quando": "931 a.C."
     },
     {
-     "nome": "Ezequias",
-     "quando": "715 a.C."
+     "nome": "Asa renova a aliança",
+     "quando": "896 a.C."
     },
     {
-     "nome": "Josias",
-     "quando": "640 a.C."
+     "nome": "Atalia toma o trono",
+     "quando": "841 a.C."
     },
     {
-     "nome": "Queda de Jerusalém",
+     "nome": "Joás restaura o templo",
+     "quando": "823 a.C."
+    },
+    {
+     "nome": "Acaz volta a Baal",
+     "quando": "735 a.C."
+    },
+    {
+     "nome": "Ezequias restaura o culto",
+     "quando": "710 a.C."
+    },
+    {
+     "nome": "Templo destruído",
      "quando": "586 a.C."
     },
     {
@@ -1087,20 +1295,28 @@
      "quando": "538 a.C."
     },
     {
-     "nome": "Altar refeito",
-     "quando": "537 a.C."
-    },
-    {
-     "nome": "Obra parada",
-     "quando": "até 520 a.C."
+     "nome": "Obra do templo recomeça",
+     "quando": "520 a.C."
     },
     {
      "nome": "Templo pronto",
      "quando": "516 a.C."
     },
     {
-     "nome": "Esdras chega",
+     "nome": "História de Ester",
+     "quando": "483 a 473 a.C."
+    },
+    {
+     "nome": "Segundo retorno, com Esdras",
      "quando": "458 a.C."
+    },
+    {
+     "nome": "Casamentos com povos pagãos",
+     "quando": "caps. 9-10"
+    },
+    {
+     "nome": "Terceiro retorno, com Neemias",
+     "quando": "445 a.C."
     }
    ],
    "explicacao": [
@@ -1151,24 +1367,40 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Notícia em Susã",
-     "quando": "446 a.C."
-    },
-    {
-     "nome": "Neemias chega",
+     "nome": "Neemias vai a Jerusalém",
      "quando": "445 a.C."
     },
     {
-     "nome": "Muro pronto",
+     "nome": "Começam os muros",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Muro pronto em 52 dias",
      "quando": "445 a.C."
     },
     {
-     "nome": "Leitura da Lei",
+     "nome": "Festa dos Tabernáculos",
+     "quando": "cap. 8"
+    },
+    {
+     "nome": "Dedicação dos muros",
      "quando": "445 a.C."
     },
     {
-     "nome": "Volta à Pérsia",
-     "quando": "433 a.C."
+     "nome": "Neemias volta à Pérsia",
+     "quando": "431 a.C."
+    },
+    {
+     "nome": "Retorno a Jerusalém",
+     "quando": "420 a.C."
+    },
+    {
+     "nome": "Limpeza do templo",
+     "quando": "cap. 13"
+    },
+    {
+     "nome": "Sábado desrespeitado",
+     "quando": "410 a.C."
     }
    ],
    "explicacao": [
@@ -1218,20 +1450,32 @@
    "estilo": "Histórico",
    "linha": [
     {
-     "nome": "Banquete de Assuero",
+     "nome": "Banquete de Assuero (Xerxes)",
      "quando": "483 a.C."
     },
     {
-     "nome": "Ester é rainha",
-     "quando": "479 a.C."
+     "nome": "Ester é escolhida",
+     "quando": "482 a.C."
     },
     {
-     "nome": "Trama de Hamã",
+     "nome": "Ester vai para o palácio",
+     "quando": "478 a.C."
+    },
+    {
+     "nome": "Decreto contra os judeus",
      "quando": "474 a.C."
     },
     {
+     "nome": "Conspiração contra o rei",
+     "quando": "caps. 2 e 6"
+    },
+    {
+     "nome": "Mardoqueu é honrado",
+     "quando": "caps. 6-8"
+    },
+    {
      "nome": "Festa de Purim",
-     "quando": "473 a.C."
+     "quando": "cap. 9"
     }
    ],
    "explicacao": [
@@ -1290,16 +1534,28 @@
    "estilo": "Poético",
    "linha": [
     {
-     "nome": "Vida de Jó",
-     "quando": "c. 2000 a.C."
+     "nome": "Satanás recebe permissão",
+     "quando": "c. 2040 a.C."
     },
     {
-     "nome": "Costuma-se pôr",
-     "quando": "época dos patriarcas"
+     "nome": "Jó perde tudo",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Escrita do livro",
-     "quando": "data incerta"
+     "nome": "Jó sofre no corpo",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Conversa com os amigos",
+     "quando": "caps. 3-37"
+    },
+    {
+     "nome": "Deus fala",
+     "quando": "caps. 38-41"
+    },
+    {
+     "nome": "Jó é restaurado",
+     "quando": "c. 1910 a.C."
     }
    ],
    "explicacao": [
@@ -1354,20 +1610,44 @@
    "estilo": "Poético",
    "linha": [
     {
-     "nome": "Salmo de Moisés",
+     "nome": "Moisés, Salmo 90",
      "quando": "c. 1400 a.C."
     },
     {
-     "nome": "Salmos de Davi",
-     "quando": "c. 1010 a 970 a.C."
+     "nome": "Os 73 salmos de Davi",
+     "quando": "1010 a 970 a.C."
     },
     {
-     "nome": "Salmos do exílio",
-     "quando": "586 a 538 a.C."
+     "nome": "Salmos de Asafe",
+     "quando": "50 e 73-83"
     },
     {
-     "nome": "Coleção completa",
-     "quando": "c. 400 a.C."
+     "nome": "Salmos de Salomão",
+     "quando": "72 e 127"
+    },
+    {
+     "nome": "Etã",
+     "quando": "Salmo 89"
+    },
+    {
+     "nome": "Filhos de Corá",
+     "quando": "42-49, 84, 85, 87 e 88"
+    },
+    {
+     "nome": "Hemã",
+     "quando": "Salmo 88"
+    },
+    {
+     "nome": "Cânticos dos degraus",
+     "quando": "120-134"
+    },
+    {
+     "nome": "Hallel",
+     "quando": "113-118"
+    },
+    {
+     "nome": "Louvores finais",
+     "quando": "146-150"
     }
    ],
    "explicacao": [
@@ -1423,15 +1703,31 @@
    "linha": [
     {
      "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
+     "quando": "970 a.C."
+    },
+    {
+     "nome": "Conselhos de pai para filho",
+     "quando": "caps. 1-9"
     },
     {
      "nome": "Provérbios de Salomão",
-     "quando": "c. 950 a.C."
+     "quando": "caps. 10-22"
+    },
+    {
+     "nome": "Palavras dos sábios",
+     "quando": "caps. 22-24"
     },
     {
      "nome": "Cópia no tempo de Ezequias",
      "quando": "c. 700 a.C."
+    },
+    {
+     "nome": "Agur",
+     "quando": "cap. 30"
+    },
+    {
+     "nome": "Lemuel",
+     "quando": "cap. 31"
     }
    ],
    "explicacao": [
@@ -1483,15 +1779,27 @@
    "linha": [
     {
      "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
+     "quando": "970 a.C."
     },
     {
-     "nome": "Data tradicional",
-     "quando": "c. 935 a.C."
+     "nome": "Prazer sem sentido",
+     "quando": "caps. 1-2"
     },
     {
-     "nome": "Para alguns estudiosos",
-     "quando": "depois do exílio"
+     "nome": "Trabalho e recompensa",
+     "quando": "caps. 3-6"
+    },
+    {
+     "nome": "Sabedoria de Deus e do homem",
+     "quando": "caps. 6-11"
+    },
+    {
+     "nome": "O sentido da vida em Deus",
+     "quando": "cap. 12"
+    },
+    {
+     "nome": "Morre Salomão",
+     "quando": "931 a.C."
     }
    ],
    "explicacao": [
@@ -1542,15 +1850,35 @@
    "linha": [
     {
      "nome": "Salomão é rei",
-     "quando": "c. 970 a.C."
+     "quando": "970 a.C."
     },
     {
-     "nome": "Data tradicional",
-     "quando": "c. 960 a.C."
+     "nome": "Primeiro encontro",
+     "quando": "1:1"
     },
     {
-     "nome": "Para alguns estudiosos",
-     "quando": "mais tarde"
+     "nome": "Segundo encontro",
+     "quando": "2:8"
+    },
+    {
+     "nome": "Terceiro encontro",
+     "quando": "3:6"
+    },
+    {
+     "nome": "Quarto encontro",
+     "quando": "5:2"
+    },
+    {
+     "nome": "Quinto encontro",
+     "quando": "6:1"
+    },
+    {
+     "nome": "Sexto encontro",
+     "quando": "8:5"
+    },
+    {
+     "nome": "Morre Salomão",
+     "quando": "931 a.C."
     }
    ],
    "explicacao": [
@@ -1609,20 +1937,32 @@
    "estilo": "Profeta maior",
    "linha": [
     {
+     "nome": "Uzias é rei",
+     "quando": "790 a.C."
+    },
+    {
+     "nome": "Nasce Isaías",
+     "quando": "762 a.C."
+    },
+    {
      "nome": "Chamado de Isaías",
      "quando": "740 a.C."
     },
     {
-     "nome": "Queda de Samaria",
+     "nome": "Israel é levado cativo",
      "quando": "722 a.C."
     },
     {
-     "nome": "Cerco de Senaqueribe",
-     "quando": "701 a.C."
+     "nome": "Profecias contra as nações",
+     "quando": "715 a.C."
     },
     {
-     "nome": "Fim do ministério",
-     "quando": "c. 680 a.C."
+     "nome": "Manassés é rei",
+     "quando": "686 a.C."
+    },
+    {
+     "nome": "Futuro glorioso, caps. 40-66",
+     "quando": "680 a.C."
     }
    ],
    "explicacao": [
@@ -1685,24 +2025,36 @@
    "estilo": "Profeta maior",
    "linha": [
     {
-     "nome": "Chamado de Jeremias",
+     "nome": "Nasce Jeremias",
+     "quando": "647 a.C."
+    },
+    {
+     "nome": "Josias é rei",
+     "quando": "640 a.C."
+    },
+    {
+     "nome": "Começa a pregar",
      "quando": "627 a.C."
     },
     {
-     "nome": "Morre Josias",
-     "quando": "609 a.C."
+     "nome": "Nabucodonosor ataca, e Daniel é levado",
+     "quando": "605 a.C."
     },
     {
-     "nome": "Primeira deportação",
-     "quando": "605 a.C."
+     "nome": "O rei queima o livro",
+     "quando": "604 a.C."
+    },
+    {
+     "nome": "Ezequiel é levado, e Zedequias é rei",
+     "quando": "597 a.C."
     },
     {
      "nome": "Queda de Jerusalém",
      "quando": "586 a.C."
     },
     {
-     "nome": "Jeremias no Egito",
-     "quando": "c. 585 a.C."
+     "nome": "Jeremias morre no Egito",
+     "quando": "578 a.C."
     }
    ],
    "explicacao": [
@@ -1757,16 +2109,36 @@
    "estilo": "Profeta maior",
    "linha": [
     {
-     "nome": "Começa o cerco",
-     "quando": "588 a.C."
-    },
-    {
      "nome": "Queda de Jerusalém",
      "quando": "586 a.C."
     },
     {
-     "nome": "Os lamentos",
-     "quando": "c. 585 a.C."
+     "nome": "Choro pela cidade",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Juízo sobre a nação",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Esperança na misericórdia",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "A glória perdida",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Pedido de misericórdia",
+     "quando": "cap. 5"
+    },
+    {
+     "nome": "Começa o Império Persa",
+     "quando": "539 a.C."
+    },
+    {
+     "nome": "Ciro autoriza a volta",
+     "quando": "538 a.C."
     }
    ],
    "explicacao": [
@@ -1821,20 +2193,24 @@
    "estilo": "Profeta maior",
    "linha": [
     {
+     "nome": "Jeoacaz é rei",
+     "quando": "609 a.C."
+    },
+    {
+     "nome": "Daniel é levado",
+     "quando": "605 a.C."
+    },
+    {
      "nome": "Ezequiel é levado",
      "quando": "597 a.C."
     },
     {
-     "nome": "Chamado",
+     "nome": "Chamado de Ezequiel",
      "quando": "593 a.C."
     },
     {
      "nome": "Queda de Jerusalém",
      "quando": "586 a.C."
-    },
-    {
-     "nome": "Visão do novo templo",
-     "quando": "573 a.C."
     },
     {
      "nome": "Última mensagem",
@@ -1897,6 +2273,10 @@
    "estilo": "Profeta maior",
    "linha": [
     {
+     "nome": "Nasce Daniel",
+     "quando": "620 a.C."
+    },
+    {
      "nome": "Daniel é levado",
      "quando": "605 a.C."
     },
@@ -1905,12 +2285,24 @@
      "quando": "603 a.C."
     },
     {
-     "nome": "Queda da Babilônia",
+     "nome": "Fornalha",
+     "quando": "600 a.C."
+    },
+    {
+     "nome": "Visões dos animais",
+     "quando": "caps. 7-8"
+    },
+    {
+     "nome": "Escrita na parede e queda da Babilônia",
      "quando": "539 a.C."
     },
     {
      "nome": "Cova dos leões",
-     "quando": "c. 538 a.C."
+     "quando": "537 a.C."
+    },
+    {
+     "nome": "Setenta semanas",
+     "quando": "cap. 9"
     },
     {
      "nome": "Última visão",
@@ -1962,11 +2354,27 @@
    "linha": [
     {
      "nome": "Jeroboão 2º é rei",
-     "quando": "793 a.C."
+     "quando": "782 a.C."
     },
     {
-     "nome": "Começa Oseias",
+     "nome": "Oseias começa a pregar",
      "quando": "c. 755 a.C."
+    },
+    {
+     "nome": "Gômer e Israel infiéis",
+     "quando": "caps. 1-3"
+    },
+    {
+     "nome": "Acusação",
+     "quando": "caps. 4-7"
+    },
+    {
+     "nome": "Juízo próximo",
+     "quando": "caps. 8-10"
+    },
+    {
+     "nome": "Deus continua fiel",
+     "quando": "caps. 11-14"
     },
     {
      "nome": "Queda de Samaria",
@@ -2020,16 +2428,32 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Joás é rei",
+     "nome": "Nasce Joel",
+     "quando": "870 a.C."
+    },
+    {
+     "nome": "Joel começa a pregar, com Joás rei",
      "quando": "835 a.C."
     },
     {
-     "nome": "Mensagem de Joel",
-     "quando": "835 a 796 a.C."
+     "nome": "Praga de gafanhotos",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Pentecostes cumpre Joel 2",
-     "quando": "30 d.C."
+     "nome": "Dia do Senhor",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Promessa de restauração",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Juízo das nações",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Fim do ministério",
+     "quando": "796 a.C."
     }
    ],
    "explicacao": [
@@ -2076,16 +2500,36 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Jeroboão 2º é rei",
-     "quando": "793 a.C."
+     "nome": "Nasce Amós",
+     "quando": "813 a.C."
     },
     {
-     "nome": "Mensagem de Amós",
+     "nome": "Amós cria ovelhas",
+     "quando": "782 a.C."
+    },
+    {
+     "nome": "Juízo de Judá e Israel, caps. 1-2",
      "quando": "c. 760 a.C."
     },
     {
-     "nome": "Queda de Samaria",
-     "quando": "722 a.C."
+     "nome": "Juízo sobre Israel",
+     "quando": "caps. 3-6"
+    },
+    {
+     "nome": "Visões do juízo",
+     "quando": "caps. 7-8"
+    },
+    {
+     "nome": "Fim do culto aos ídolos",
+     "quando": "cap. 9"
+    },
+    {
+     "nome": "Esperança",
+     "quando": "cap. 9, final"
+    },
+    {
+     "nome": "Morre Jeroboão 2º",
+     "quando": "753 a.C."
     }
    ],
    "explicacao": [
@@ -2131,16 +2575,28 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Queda de Jerusalém",
+     "nome": "Josafá é rei",
+     "quando": "871 a.C."
+    },
+    {
+     "nome": "Edom ataca Judá",
+     "quando": "2 Crônicas 20"
+    },
+    {
+     "nome": "Jeorão é rei",
+     "quando": "848 a.C."
+    },
+    {
+     "nome": "Atalia governa",
+     "quando": "841 a.C."
+    },
+    {
+     "nome": "Joás é rei",
+     "quando": "835 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém e escrita",
      "quando": "586 a.C."
-    },
-    {
-     "nome": "Mensagem de Obadias",
-     "quando": "c. 585 a.C."
-    },
-    {
-     "nome": "Edom perde a sua terra",
-     "quando": "século 5 a.C."
     }
    ],
    "explicacao": [
@@ -2192,19 +2648,27 @@
    "linha": [
     {
      "nome": "Jeroboão 2º é rei",
-     "quando": "793 a.C."
+     "quando": "782 a.C."
     },
     {
-     "nome": "Jonas em Nínive",
+     "nome": "Ordem de Deus e fuga",
      "quando": "c. 760 a.C."
     },
     {
-     "nome": "Assíria toma Samaria",
-     "quando": "722 a.C."
+     "nome": "Oração no peixe",
+     "quando": "cap. 2"
     },
     {
-     "nome": "Queda de Nínive",
-     "quando": "612 a.C."
+     "nome": "Nínive se arrepende",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Deus corrige Jonas",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Morre Jonas",
+     "quando": "752 a.C."
     }
    ],
    "explicacao": [
@@ -2251,16 +2715,36 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Começa Miqueias",
-     "quando": "c. 735 a.C."
+     "nome": "Começa a pregar, com Jotão rei",
+     "quando": "742 a.C."
     },
     {
-     "nome": "Queda de Samaria",
-     "quando": "722 a.C."
+     "nome": "Acaz é rei",
+     "quando": "735 a.C."
     },
     {
-     "nome": "Cerco de Senaqueribe",
-     "quando": "701 a.C."
+     "nome": "Juízo de Judá e Israel",
+     "quando": "caps. 1-2"
+    },
+    {
+     "nome": "Líderes ímpios",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Ezequias é rei",
+     "quando": "715 a.C."
+    },
+    {
+     "nome": "Promessas",
+     "quando": "caps. 4-5"
+    },
+    {
+     "nome": "O que o Senhor pede",
+     "quando": "caps. 6-7"
+    },
+    {
+     "nome": "Fim do ministério",
+     "quando": "687 a.C."
     }
    ],
    "explicacao": [
@@ -2305,12 +2789,24 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Tebas é tomada",
+     "nome": "Queda de Tebas, no Egito",
      "quando": "663 a.C."
     },
     {
-     "nome": "Mensagem de Naum",
-     "quando": "c. 650 a.C."
+     "nome": "Assurbanipal governa a Assíria",
+     "quando": "século 7 a.C."
+    },
+    {
+     "nome": "Josias é rei",
+     "quando": "640 a.C."
+    },
+    {
+     "nome": "Cerco de Nínive anunciado",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Pecados de Nínive",
+     "quando": "cap. 3"
     },
     {
      "nome": "Queda de Nínive",
@@ -2360,19 +2856,35 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Queda de Nínive",
-     "quando": "612 a.C."
+     "nome": "Nasce Habacuque",
+     "quando": "650 a.C."
     },
     {
-     "nome": "Mensagem de Habacuque",
-     "quando": "c. 607 a.C."
+     "nome": "Josias é rei",
+     "quando": "640 a.C."
+    },
+    {
+     "nome": "Livro da Lei encontrado",
+     "quando": "621 a.C."
+    },
+    {
+     "nome": "Perguntas e respostas de Deus",
+     "quando": "caps. 1-2"
+    },
+    {
+     "nome": "Oração de fé",
+     "quando": "cap. 3"
     },
     {
      "nome": "Babilônia invade Judá",
      "quando": "605 a.C."
     },
     {
-     "nome": "Queda de Jerusalém",
+     "nome": "Segunda deportação",
+     "quando": "597 a.C."
+    },
+    {
+     "nome": "Templo destruído",
      "quando": "586 a.C."
     }
    ],
@@ -2419,20 +2931,24 @@
    "estilo": "Profeta menor",
    "linha": [
     {
+     "nome": "Nasce Sofonias",
+     "quando": "670 a.C."
+    },
+    {
      "nome": "Josias é rei",
      "quando": "640 a.C."
     },
     {
-     "nome": "Mensagem de Sofonias",
-     "quando": "c. 630 a.C."
+     "nome": "Profecias de Sofonias",
+     "quando": "630 a.C."
     },
     {
      "nome": "Reforma de Josias",
-     "quando": "622 a.C."
+     "quando": "621 a.C."
     },
     {
-     "nome": "Queda de Jerusalém",
-     "quando": "586 a.C."
+     "nome": "Morre Josias",
+     "quando": "609 a.C."
     }
    ],
    "explicacao": [
@@ -2482,16 +2998,32 @@
      "quando": "538 a.C."
     },
     {
+     "nome": "Alicerces do templo",
+     "quando": "Esdras 3"
+    },
+    {
      "nome": "Obra parada",
      "quando": "até 520 a.C."
     },
     {
-     "nome": "Mensagem de Ageu",
+     "nome": "Templo esquecido, mês 6",
+     "quando": "520 a.C."
+    },
+    {
+     "nome": "Ânimo para a obra, mês 7",
+     "quando": "520 a.C."
+    },
+    {
+     "nome": "Obediência, mês 9",
      "quando": "520 a.C."
     },
     {
      "nome": "Templo pronto",
      "quando": "516 a.C."
+    },
+    {
+     "nome": "Segundo retorno, com Esdras",
+     "quando": "458 a.C."
     }
    ],
    "explicacao": [
@@ -2538,20 +3070,24 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Decreto de Ciro",
+     "nome": "Primeiro retorno",
      "quando": "538 a.C."
     },
     {
-     "nome": "Visões de Zacarias",
+     "nome": "Chamado ao arrependimento",
      "quando": "520 a.C."
     },
     {
-     "nome": "Mensagem sobre o jejum",
-     "quando": "518 a.C."
+     "nome": "Oito visões",
+     "quando": "520 a 518 a.C."
     },
     {
-     "nome": "Templo pronto",
-     "quando": "516 a.C."
+     "nome": "Pastor rejeitado e vitória do Messias",
+     "quando": "480 a.C."
+    },
+    {
+     "nome": "Segundo retorno, com Esdras",
+     "quando": "458 a.C."
     }
    ],
    "explicacao": [
@@ -2602,20 +3138,24 @@
    "estilo": "Profeta menor",
    "linha": [
     {
-     "nome": "Templo pronto",
-     "quando": "516 a.C."
-    },
-    {
-     "nome": "Neemias chega",
+     "nome": "Neemias vai a Jerusalém e dedica os muros",
      "quando": "445 a.C."
     },
     {
-     "nome": "Mensagem de Malaquias",
-     "quando": "c. 430 a.C."
+     "nome": "Neemias volta à Pérsia",
+     "quando": "431 a.C."
     },
     {
-     "nome": "João Batista",
-     "quando": "c. 27 d.C."
+     "nome": "O amor de Deus por Israel",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Deus corrige sacerdotes e povo",
+     "quando": "423 a.C."
+    },
+    {
+     "nome": "Anúncio do Messias, e Neemias retorna",
+     "quando": "420 a.C."
     }
    ],
    "explicacao": [
@@ -2679,19 +3219,39 @@
    "linha": [
     {
      "nome": "Nasce Jesus",
-     "quando": "c. 5 a.C."
+     "quando": "5 a.C."
     },
     {
-     "nome": "Batismo",
-     "quando": "c. 27 d.C."
+     "nome": "Batismo e tentação",
+     "quando": "27 d.C."
     },
     {
-     "nome": "Morte e ressurreição",
+     "nome": "Ministério na Galileia",
+     "quando": "4:18"
+    },
+    {
+     "nome": "Chamado de Mateus",
+     "quando": "9:9"
+    },
+    {
+     "nome": "Doze enviados",
+     "quando": "28 d.C."
+    },
+    {
+     "nome": "Morre João Batista",
+     "quando": "cap. 14"
+    },
+    {
+     "nome": "Cinco mil alimentados",
+     "quando": "29 d.C."
+    },
+    {
+     "nome": "Semana da paixão",
      "quando": "30 d.C."
     },
     {
-     "nome": "Escrita",
-     "quando": "antes de 70 d.C."
+     "nome": "Ressurreição",
+     "quando": "30 d.C."
     }
    ],
    "explicacao": [
@@ -2746,16 +3306,36 @@
    "estilo": "Evangelho",
    "linha": [
     {
-     "nome": "Batismo",
-     "quando": "c. 27 d.C."
+     "nome": "João Batista no deserto",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Morte e ressurreição",
+     "nome": "Batismo e tentação",
+     "quando": "27 d.C."
+    },
+    {
+     "nome": "Chamado de Mateus",
+     "quando": "2:14"
+    },
+    {
+     "nome": "Doze escolhidos",
+     "quando": "3:14"
+    },
+    {
+     "nome": "Morre João Batista",
+     "quando": "28 d.C."
+    },
+    {
+     "nome": "Cinco mil alimentados",
+     "quando": "29 d.C."
+    },
+    {
+     "nome": "Semana da paixão",
      "quando": "30 d.C."
     },
     {
-     "nome": "Escrita",
-     "quando": "c. 55 d.C."
+     "nome": "Ressurreição",
+     "quando": "30 d.C."
     }
    ],
    "explicacao": [
@@ -2811,23 +3391,35 @@
    "linha": [
     {
      "nome": "Nasce Jesus",
-     "quando": "c. 5 a.C."
+     "quando": "5 a.C."
     },
     {
-     "nome": "Jesus no templo",
-     "quando": "c. 8 d.C."
+     "nome": "Batismo e tentação",
+     "quando": "27 d.C."
     },
     {
-     "nome": "Batismo",
-     "quando": "c. 27 d.C."
+     "nome": "Chamado de Mateus (Levi)",
+     "quando": "5:27"
     },
     {
-     "nome": "Morte e ressurreição",
+     "nome": "Doze enviados",
+     "quando": "28 d.C."
+    },
+    {
+     "nome": "Cinco mil alimentados",
+     "quando": "29 d.C."
+    },
+    {
+     "nome": "O rico e Lázaro",
+     "quando": "16:19"
+    },
+    {
+     "nome": "Semana da paixão",
      "quando": "30 d.C."
     },
     {
-     "nome": "Escrita",
-     "quando": "c. 62 d.C."
+     "nome": "Ressurreição",
+     "quando": "30 d.C."
     }
    ],
    "explicacao": [
@@ -2882,20 +3474,52 @@
    "estilo": "Evangelho",
    "linha": [
     {
-     "nome": "Batismo",
-     "quando": "c. 27 d.C."
+     "nome": "João Batista anuncia Jesus",
+     "quando": "27 d.C."
     },
     {
-     "nome": "Primeira Páscoa",
-     "quando": "c. 28 d.C."
+     "nome": "O Cordeiro de Deus",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Morte e ressurreição",
-     "quando": "30 d.C."
+     "nome": "Chamado de André",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Escrita",
-     "quando": "c. 90 d.C."
+     "nome": "Água em vinho",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Limpeza do templo",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Nicodemos",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Mulher samaritana",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Cura do filho do oficial",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Cinco mil alimentados",
+     "quando": "cap. 6"
+    },
+    {
+     "nome": "Pão da vida",
+     "quando": "cap. 6"
+    },
+    {
+     "nome": "Água viva",
+     "quando": "cap. 7"
+    },
+    {
+     "nome": "Bom pastor",
+     "quando": "cap. 10"
     }
    ],
    "explicacao": [
@@ -2962,24 +3586,32 @@
      "quando": "30 d.C."
     },
     {
-     "nome": "Conversão de Paulo",
-     "quando": "c. 34 d.C."
+     "nome": "Igreja em Jerusalém",
+     "quando": "caps. 1-7"
+    },
+    {
+     "nome": "Igreja se espalha",
+     "quando": "caps. 8-9"
+    },
+    {
+     "nome": "Gentios na Igreja",
+     "quando": "caps. 10-12"
     },
     {
      "nome": "Primeira viagem",
      "quando": "46 a 48 d.C."
     },
     {
-     "nome": "Reunião em Jerusalém",
-     "quando": "c. 49 d.C."
+     "nome": "Segunda viagem",
+     "quando": "49 a 52 d.C."
     },
     {
-     "nome": "Prisão de Paulo",
-     "quando": "c. 57 d.C."
+     "nome": "Terceira viagem",
+     "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Paulo em Roma",
-     "quando": "c. 60 a 62 d.C."
+     "nome": "Viagem e prisão em Roma",
+     "quando": "60 a 62 d.C."
     }
    ],
    "explicacao": [
@@ -3034,20 +3666,36 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Judeus expulsos de Roma",
-     "quando": "49 d.C."
-    },
-    {
      "nome": "Terceira viagem",
      "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 57 d.C."
+     "nome": "Escrita em Corinto",
+     "quando": "57 d.C."
     },
     {
-     "nome": "Paulo chega a Roma",
-     "quando": "c. 60 d.C."
+     "nome": "Todos são culpados",
+     "quando": "caps. 1-3"
+    },
+    {
+     "nome": "Justificação",
+     "quando": "caps. 3-5"
+    },
+    {
+     "nome": "Santificação",
+     "quando": "caps. 6-7"
+    },
+    {
+     "nome": "Segurança em Cristo",
+     "quando": "cap. 8"
+    },
+    {
+     "nome": "Israel",
+     "quando": "caps. 9-11"
+    },
+    {
+     "nome": "Vida com os outros",
+     "quando": "caps. 12-16"
     }
    ],
    "explicacao": [
@@ -3106,16 +3754,40 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Paulo em Corinto",
-     "quando": "c. 50 a 52 d.C."
+     "nome": "Paulo chega a Corinto",
+     "quando": "50 d.C."
     },
     {
-     "nome": "Paulo em Éfeso",
-     "quando": "c. 53 a 55 d.C."
+     "nome": "Paulo parte para Jerusalém",
+     "quando": "52 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 55 d.C."
+     "nome": "Notícias de Corinto",
+     "quando": "54 d.C."
+    },
+    {
+     "nome": "Divisão na igreja",
+     "quando": "caps. 1-4"
+    },
+    {
+     "nome": "Questões morais",
+     "quando": "caps. 5-7"
+    },
+    {
+     "nome": "Liberdade cristã",
+     "quando": "caps. 8-10"
+    },
+    {
+     "nome": "Culto público",
+     "quando": "caps. 11-14"
+    },
+    {
+     "nome": "Ressurreição",
+     "quando": "cap. 15"
+    },
+    {
+     "nome": "Conselhos finais",
+     "quando": "cap. 16"
     }
    ],
    "explicacao": [
@@ -3162,20 +3834,28 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Primeira carta",
-     "quando": "c. 55 d.C."
+     "nome": "Terceira viagem",
+     "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Visita dolorosa",
-     "quando": "c. 55 d.C."
+     "nome": "Tito traz notícias",
+     "quando": "56 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 56 d.C."
+     "nome": "Crise na igreja",
+     "quando": "caps. 1-7"
     },
     {
-     "nome": "Nova visita",
-     "quando": "c. 57 d.C."
+     "nome": "Oferta para Jerusalém",
+     "quando": "caps. 8-9"
+    },
+    {
+     "nome": "Autoridade de Paulo",
+     "quando": "caps. 10-13"
+    },
+    {
+     "nome": "Retorno a Jerusalém",
+     "quando": "57 d.C."
     }
    ],
    "explicacao": [
@@ -3222,16 +3902,36 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Primeira viagem",
-     "quando": "46 a 48 d.C."
+     "nome": "Reunião em Jerusalém",
+     "quando": "49 d.C."
     },
     {
-     "nome": "Reunião em Jerusalém",
-     "quando": "c. 49 d.C."
+     "nome": "Segunda viagem",
+     "quando": "49 a 52 d.C."
     },
     {
      "nome": "Carta escrita",
      "quando": "c. 50 d.C."
+    },
+    {
+     "nome": "Repreensão",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Autoridade de Paulo",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Fé e Lei",
+     "quando": "caps. 3-4"
+    },
+    {
+     "nome": "Liberdade cristã",
+     "quando": "cap. 5"
+    },
+    {
+     "nome": "Responsabilidade de cada um",
+     "quando": "cap. 6"
     }
    ],
    "explicacao": [
@@ -3282,16 +3982,32 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Paulo em Éfeso",
-     "quando": "c. 53 a 55 d.C."
+     "nome": "Terceira viagem",
+     "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Prisão em Roma",
-     "quando": "c. 60 d.C."
+     "nome": "Paulo é preso em Jerusalém",
+     "quando": "57 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 61 d.C."
+     "nome": "Preso em Cesareia",
+     "quando": "57 a 59 d.C."
+    },
+    {
+     "nome": "Preso em Roma",
+     "quando": "60 a 62 d.C."
+    },
+    {
+     "nome": "O que Deus fez",
+     "quando": "caps. 1-3"
+    },
+    {
+     "nome": "Oração de Paulo",
+     "quando": "3:14-21"
+    },
+    {
+     "nome": "Como viver",
+     "quando": "caps. 4-6"
     }
    ],
    "explicacao": [
@@ -3342,16 +4058,32 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Igreja em Filipos",
-     "quando": "c. 50 d.C."
+     "nome": "Paulo é preso em Filipos, na segunda viagem",
+     "quando": "49 a 52 d.C."
     },
     {
-     "nome": "Prisão em Roma",
-     "quando": "c. 60 d.C."
+     "nome": "Paulo é preso em Jerusalém",
+     "quando": "57 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 61 d.C."
+     "nome": "Carta escrita em Roma",
+     "quando": "60 a 62 d.C."
+    },
+    {
+     "nome": "Evangelho na prisão",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Humildade",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Cuidado com o legalismo",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Gratidão pelas ofertas",
+     "quando": "cap. 4"
     }
    ],
    "explicacao": [
@@ -3398,16 +4130,28 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Epafras leva o evangelho",
-     "quando": "c. 54 d.C."
+     "nome": "Terceira viagem",
+     "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Prisão em Roma",
-     "quando": "c. 60 d.C."
+     "nome": "Carta escrita em Roma",
+     "quando": "60 a 62 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 61 d.C."
+     "nome": "Supremacia de Cristo",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Falsos ensinos e rituais",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Vida nova e família",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Notícias pessoais",
+     "quando": "cap. 4"
     }
    ],
    "explicacao": [
@@ -3458,16 +4202,32 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Igreja em Tessalônica",
-     "quando": "c. 50 d.C."
+     "nome": "Segunda viagem",
+     "quando": "49 a 52 d.C."
     },
     {
-     "nome": "Timóteo traz notícias",
-     "quando": "c. 50 d.C."
+     "nome": "Carta escrita em Corinto",
+     "quando": "50 a 51 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 51 d.C."
+     "nome": "Fé da igreja",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Cuidado de Paulo",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Vida santa",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Os que morreram em Cristo",
+     "quando": "4:13-18"
+    },
+    {
+     "nome": "Dia do Senhor",
+     "quando": "cap. 5"
     }
    ],
    "explicacao": [
@@ -3514,16 +4274,28 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Primeira carta",
-     "quando": "c. 51 d.C."
+     "nome": "Segunda viagem",
+     "quando": "49 a 52 d.C."
     },
     {
-     "nome": "Boato sobre a volta de Jesus",
-     "quando": "c. 51 d.C."
+     "nome": "Escrita meses depois da primeira",
+     "quando": "51 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 52 d.C."
+     "nome": "Oração pela igreja",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Volta de Jesus e seus sinais",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Pedido de oração",
+     "quando": "3:1-5"
+    },
+    {
+     "nome": "Perigo da ociosidade",
+     "quando": "3:6-15"
     }
    ],
    "explicacao": [
@@ -3575,15 +4347,35 @@
    "linha": [
     {
      "nome": "Paulo é solto",
-     "quando": "c. 62 d.C."
-    },
-    {
-     "nome": "Timóteo em Éfeso",
-     "quando": "c. 63 d.C."
+     "quando": "62 d.C."
     },
     {
      "nome": "Carta escrita",
-     "quando": "c. 63 d.C."
+     "quando": "63 d.C."
+    },
+    {
+     "nome": "Falsos mestres e misericórdia",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Culto público",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Líderes e diáconos",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Abandono da fé",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Conselhos finais",
+     "quando": "caps. 5-6"
+    },
+    {
+     "nome": "Viagem à Espanha",
+     "quando": "64 d.C."
     }
    ],
    "explicacao": [
@@ -3634,20 +4426,32 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Incêndio de Roma",
+     "nome": "Paulo volta da Espanha",
      "quando": "64 d.C."
     },
     {
-     "nome": "Nova prisão",
-     "quando": "c. 66 d.C."
+     "nome": "Ânimo a Timóteo",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 67 d.C."
+     "nome": "Conduta do servo de Deus",
+     "quando": "cap. 2"
     },
     {
-     "nome": "Morte de Paulo",
-     "quando": "c. 67 d.C."
+     "nome": "Últimos dias",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Despedida",
+     "quando": "cap. 4"
+    },
+    {
+     "nome": "Escrita em Roma",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Morre Paulo",
+     "quando": "67 d.C."
     }
    ],
    "explicacao": [
@@ -3694,15 +4498,27 @@
    "linha": [
     {
      "nome": "Paulo é solto",
-     "quando": "c. 62 d.C."
+     "quando": "62 d.C."
     },
     {
-     "nome": "Tito em Creta",
-     "quando": "c. 63 d.C."
+     "nome": "Escrita na Macedônia",
+     "quando": "63 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 63 d.C."
+     "nome": "Presbíteros e falsos mestres",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Conduta e bendita esperança",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "O cristão como cidadão",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Viagem à Espanha",
+     "quando": "64 d.C."
     }
    ],
    "explicacao": [
@@ -3747,16 +4563,28 @@
    "estilo": "Carta de Paulo",
    "linha": [
     {
-     "nome": "Onésimo encontra Paulo",
-     "quando": "c. 60 d.C."
+     "nome": "Paulo ensina em Éfeso",
+     "quando": "53 a 57 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 61 d.C."
+     "nome": "Filemom se converte",
+     "quando": "v. 19"
     },
     {
-     "nome": "Volta a Colossos",
-     "quando": "c. 61 d.C."
+     "nome": "Onésimo foge e encontra Paulo",
+     "quando": "v. 10"
+    },
+    {
+     "nome": "Carta escrita em Roma",
+     "quando": "60 a 62 d.C."
+    },
+    {
+     "nome": "Gratidão",
+     "quando": "v. 4-7"
+    },
+    {
+     "nome": "Pedido por Onésimo",
+     "quando": "v. 8-21"
     }
    ],
    "explicacao": [
@@ -3811,15 +4639,39 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "Perseguição em Roma",
-     "quando": "64 d.C."
+     "nome": "Paulo preso em Roma",
+     "quando": "60 a 62 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "antes de 70 d.C."
+     "nome": "Maior que os anjos",
+     "quando": "caps. 1-2"
     },
     {
-     "nome": "Templo destruído",
+     "nome": "Maior que Moisés",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Maior que Arão",
+     "quando": "caps. 4-7"
+    },
+    {
+     "nome": "Sacrifício perfeito",
+     "quando": "caps. 8-10"
+    },
+    {
+     "nome": "Fé e vida cristã",
+     "quando": "caps. 11-13"
+    },
+    {
+     "nome": "Morrem Pedro e Paulo",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Cristãos judeus perseguidos",
+     "quando": "68 a 69 d.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
      "quando": "70 d.C."
     }
    ],
@@ -3875,16 +4727,36 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "Pentecostes",
+     "nome": "Jesus aparece a Tiago",
      "quando": "30 d.C."
+    },
+    {
+     "nome": "Tiago conclui a reunião de Jerusalém",
+     "quando": "49 d.C."
+    },
+    {
+     "nome": "Provações",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Sem favoritismo",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Fé e obras",
+     "quando": "2:14-26"
+    },
+    {
+     "nome": "Controle da língua",
+     "quando": "cap. 3"
     },
     {
      "nome": "Carta escrita",
      "quando": "c. 60 d.C."
     },
     {
-     "nome": "Morte de Tiago",
-     "quando": "62 d.C."
+     "nome": "Morre Tiago",
+     "quando": "65 d.C."
     }
    ],
    "explicacao": [
@@ -3935,16 +4807,32 @@
    "estilo": "Carta geral",
    "linha": [
     {
+     "nome": "Pedro na reunião de Jerusalém",
+     "quando": "49 d.C."
+    },
+    {
      "nome": "Carta escrita",
      "quando": "c. 63 d.C."
+    },
+    {
+     "nome": "Salvação",
+     "quando": "cap. 1"
+    },
+    {
+     "nome": "Conduta de quem foi salvo",
+     "quando": "caps. 2-4"
+    },
+    {
+     "nome": "Pastor e rebanho",
+     "quando": "cap. 5"
     },
     {
      "nome": "Incêndio de Roma",
      "quando": "64 d.C."
     },
     {
-     "nome": "Morte de Pedro",
-     "quando": "c. 67 d.C."
+     "nome": "Morre Pedro",
+     "quando": "67 d.C."
     }
    ],
    "explicacao": [
@@ -3991,20 +4879,32 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "Primeira carta",
-     "quando": "c. 63 d.C."
+     "nome": "Pedro na reunião de Jerusalém",
+     "quando": "49 d.C."
     },
     {
      "nome": "Incêndio de Roma",
      "quando": "64 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 67 d.C."
+     "nome": "Crescimento na fé",
+     "quando": "cap. 1"
     },
     {
-     "nome": "Morte de Pedro",
-     "quando": "c. 67 d.C."
+     "nome": "Falsos mestres",
+     "quando": "cap. 2"
+    },
+    {
+     "nome": "Volta de Cristo",
+     "quando": "cap. 3"
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Morre Pedro",
+     "quando": "67 d.C."
     }
    ],
    "explicacao": [
@@ -4059,16 +4959,32 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "Templo destruído",
+     "nome": "Jesus chama João",
+     "quando": "27 d.C."
+    },
+    {
+     "nome": "Ascensão de Cristo",
+     "quando": "30 d.C."
+    },
+    {
+     "nome": "Morrem Pedro e Paulo",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
      "quando": "70 d.C."
     },
     {
-     "nome": "João em Éfeso",
-     "quando": "depois de 70 d.C."
+     "nome": "Carta escrita em Éfeso",
+     "quando": "85 a 92 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 85 a 95 d.C."
+     "nome": "João em Patmos",
+     "quando": "95 d.C."
+    },
+    {
+     "nome": "Morre João",
+     "quando": "100 d.C."
     }
    ],
    "explicacao": [
@@ -4116,16 +5032,32 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "João em Éfeso",
-     "quando": "depois de 70 d.C."
+     "nome": "Jesus chama João",
+     "quando": "27 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 85 a 95 d.C."
+     "nome": "Ascensão de Cristo",
+     "quando": "30 d.C."
     },
     {
-     "nome": "Morre Domiciano",
-     "quando": "96 d.C."
+     "nome": "Morrem Pedro e Paulo",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "70 d.C."
+    },
+    {
+     "nome": "Carta escrita em Éfeso",
+     "quando": "c. 92 d.C."
+    },
+    {
+     "nome": "João em Patmos",
+     "quando": "95 d.C."
+    },
+    {
+     "nome": "Morre João",
+     "quando": "100 d.C."
     }
    ],
    "explicacao": [
@@ -4170,16 +5102,32 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "João em Éfeso",
-     "quando": "depois de 70 d.C."
+     "nome": "Jesus chama João",
+     "quando": "27 d.C."
     },
     {
-     "nome": "Carta escrita",
-     "quando": "c. 85 a 95 d.C."
+     "nome": "Ascensão de Cristo",
+     "quando": "30 d.C."
     },
     {
-     "nome": "Morre Domiciano",
-     "quando": "96 d.C."
+     "nome": "Morrem Pedro e Paulo",
+     "quando": "67 d.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "70 d.C."
+    },
+    {
+     "nome": "Carta a Gaio, escrita em Éfeso",
+     "quando": "c. 95 d.C."
+    },
+    {
+     "nome": "João em Patmos",
+     "quando": "95 d.C."
+    },
+    {
+     "nome": "Morre João",
+     "quando": "100 d.C."
     }
    ],
    "explicacao": [
@@ -4229,20 +5177,28 @@
    "estilo": "Carta geral",
    "linha": [
     {
-     "nome": "Morte de Tiago, seu irmão",
-     "quando": "62 d.C."
+     "nome": "Judas cresce com Jesus",
+     "quando": "antes de 27 d.C."
     },
     {
-     "nome": "Morte de Pedro",
-     "quando": "c. 67 d.C."
+     "nome": "Ministério de Jesus",
+     "quando": "27 a 30 d.C."
     },
     {
-     "nome": "Templo destruído",
+     "nome": "Incêndio de Roma",
+     "quando": "64 d.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
      "quando": "70 d.C."
     },
     {
      "nome": "Carta escrita",
-     "quando": "c. 68 a 81 d.C."
+     "quando": "68 a 81 d.C."
+    },
+    {
+     "nome": "João em Patmos",
+     "quando": "95 d.C."
     }
    ],
    "explicacao": [
@@ -4305,20 +5261,52 @@
    "estilo": "Profecia",
    "linha": [
     {
-     "nome": "Domiciano é imperador",
-     "quando": "81 d.C."
+     "nome": "João presencia a ascensão",
+     "quando": "30 d.C."
     },
     {
-     "nome": "João em Patmos",
-     "quando": "c. 95 d.C."
+     "nome": "João vai para Éfeso",
+     "quando": "66 d.C."
     },
     {
-     "nome": "Livro escrito",
-     "quando": "c. 95 d.C."
+     "nome": "Queda de Jerusalém",
+     "quando": "70 d.C."
     },
     {
-     "nome": "Volta de Jesus",
-     "quando": "ninguém sabe o dia"
+     "nome": "João em Patmos escreve",
+     "quando": "95 a 96 d.C."
+    },
+    {
+     "nome": "Sete igrejas",
+     "quando": "caps. 2-3"
+    },
+    {
+     "nome": "Sete selos",
+     "quando": "cap. 6"
+    },
+    {
+     "nome": "Sete trombetas",
+     "quando": "caps. 8-11"
+    },
+    {
+     "nome": "Queda da Babilônia",
+     "quando": "caps. 17-18"
+    },
+    {
+     "nome": "Volta de Cristo e mil anos",
+     "quando": "caps. 19-20"
+    },
+    {
+     "nome": "Novo céu e nova terra",
+     "quando": "caps. 21-22"
+    },
+    {
+     "nome": "João sai de Patmos",
+     "quando": "98 d.C."
+    },
+    {
+     "nome": "Morre João",
+     "quando": "100 d.C."
     }
    ],
    "explicacao": [
