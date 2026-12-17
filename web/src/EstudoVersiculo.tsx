@@ -3,7 +3,7 @@ import { api, textoDoErro, type Explicacao } from "./api";
 import { nomeDoLivro, type Local } from "./biblia";
 import { Icone } from "./componentes";
 import {
-  carregarLexico, emHebraico, escreverReferencia, kingJames, MAXIMO_DE_OCORRENCIAS, ondeAparece, originalDoCapitulo, referenciasDe,
+  carregarLexico, emHebraico, escreverReferencia, MAXIMO_DE_OCORRENCIAS, ondeAparece, originalDoCapitulo, referenciasDe,
   type Lexico, type PalavraOriginal,
 } from "./estudo";
 import { TextoFormatado } from "./TextoFormatado";
@@ -35,11 +35,6 @@ function Falhou({ tentar }: { tentar: () => void }) {
   );
 }
 
-/** Os colchetes da edição marcam o que os tradutores acrescentaram; impressa, ela usa itálico. */
-export function TextoKingJames({ texto }: { texto: string }) {
-  return <span lang="en">{texto.split(/\[([^\]]*)\]/).map((p, i) => (i % 2 ? <i key={i}>{p}</i> : p))}</span>;
-}
-
 /** Palavra a palavra, com a pronúncia e o sentido embaixo. */
 export function Interlinear({ livro, palavras, aberta, aoTocar }: {
   livro: string;
@@ -50,13 +45,13 @@ export function Interlinear({ livro, palavras, aberta, aoTocar }: {
   const hebraico = emHebraico(livro);
   return (
     <span className="interlinear" dir={hebraico ? "rtl" : "ltr"}>
-      {palavras.map(({ forma, som, sentido, emIngles }, i) => {
+      {palavras.map(({ forma, som, sentido, geral }, i) => {
         const conteudo = (
           <>
             <span className="original-forma" lang={hebraico ? "he" : "grc"}>{forma}</span>
             <span className="original-som" dir="ltr">{som}</span>
-            <span className="original-sentido" dir="ltr" lang={emIngles ? "en" : undefined}>
-              {emIngles ? <i>{sentido}</i> : sentido}
+            <span className="original-sentido" dir="ltr">
+              {geral ? <i>{sentido}</i> : sentido}
             </span>
           </>
         );
@@ -76,13 +71,12 @@ function Palavra({ palavra, lexico, ir }: { palavra: PalavraOriginal; lexico: Le
   const comum = !verbete || verbete[4] > MAXIMO_DE_OCORRENCIAS;
   const [onde, tentar] = useCarga(useCallback(async () => (comum ? [] : ondeAparece(numero)), [comum, numero]));
   if (!verbete) return <p className="palavra discreto">{forma} ({som}) não está no dicionário.</p>;
-  const [base, pronuncia, portugues, ingles, vezes] = verbete;
+  const [base, pronuncia, portugues, , vezes] = verbete;
   return (
     <div className="palavra">
       <p><strong className="original-forma" lang={numero.startsWith("H") ? "he" : "grc"}>{base}</strong> <i>{pronuncia}</i></p>
       <dl>
         {portugues.length > 0 && <div><dt>Costuma aparecer como</dt><dd>{portugues.join(", ")}</dd></div>}
-        <div><dt>Sentido básico, em inglês</dt><dd lang="en">{ingles}</dd></div>
         <div><dt>Número de Strong</dt><dd>{numero.slice(0, 5)}</dd></div>
         <div><dt>Na Bíblia</dt><dd>{vezes === 1 ? "em 1 versículo" : `em ${vezes.toLocaleString("pt-BR")} versículos`}{comum && ", comum demais para listar"}</dd></div>
       </dl>
@@ -172,8 +166,8 @@ export function Estudo({ livro, capitulo, versiculo, texto, ir, aoCriarMensagem 
   const [aberta, setAberta] = useState<number>();
   const [textos, tentarTextos] = useCarga(
     useCallback(async () => {
-      const [ingles, palavras, lexico] = await Promise.all([kingJames(livro), originalDoCapitulo(livro, capitulo), carregarLexico()]);
-      return { ingles: ingles[capitulo - 1]?.[versiculo - 1] ?? "", palavras: palavras[versiculo - 1] ?? [], lexico };
+      const [palavras, lexico] = await Promise.all([originalDoCapitulo(livro, capitulo), carregarLexico()]);
+      return { palavras: palavras[versiculo - 1] ?? [], lexico };
     }, [livro, capitulo, versiculo]),
   );
   const [ligadas, tentarLigadas] = useCarga(
@@ -198,13 +192,9 @@ export function Estudo({ livro, capitulo, versiculo, texto, ir, aoCriarMensagem 
       {textos.dados && (
         <>
           <section>
-            <h3>King James, 1769</h3>
-            <p><TextoKingJames texto={textos.dados.ingles} /></p>
-          </section>
-          <section>
             <h3>{emHebraico(livro) ? "Original hebraico" : "Original grego"}</h3>
             <p className="discreto miudo">
-              Toque numa palavra para saber mais. Em itálico, o sentido em inglês, quando não há uma palavra certa na Bíblia Livre.
+              Toque numa palavra para saber mais. Em itálico, como ela costuma ser traduzida, quando não há uma palavra certa neste versículo.
               {emHebraico(livro) && " O hebraico se lê da direita para a esquerda."}
             </p>
             <Interlinear

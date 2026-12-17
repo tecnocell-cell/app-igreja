@@ -3,9 +3,12 @@ import {
   contaAtual,
   semServidor,
   type Compromisso,
+  type Licao,
   type Marcacao,
   type MensagemCompleta,
   type MensagemResumo,
+  type Plano,
+  type Revista,
 } from "./api";
 import { local } from "./local";
 
@@ -127,6 +130,88 @@ export async function lerAgenda(signal?: AbortSignal) {
   if (!resultado.doAparelho) await local.guardarValor("agenda", resultado.dados);
   return resultado;
 }
+
+/** `pendente` é o que foi marcado sem conexão e ainda vai para o servidor. */
+type PlanoGuardado = { plano: Plano | null; pendente?: boolean };
+
+export async function lerPlano(signal?: AbortSignal): Promise<Plano | null> {
+  const guardado = await local.lerValor<PlanoGuardado>("plano");
+  if (guardado?.pendente && guardado.plano) {
+    void enviarPlano(guardado.plano);
+    return guardado.plano;
+  }
+  const { dados, doAparelho } = await comReserva(
+    () => api.plano(signal, PRAZO),
+    async () => guardado?.plano,
+  );
+  if (!doAparelho) await local.guardarValor("plano", { plano: dados });
+  return dados;
+}
+
+let filaDoPlano: Promise<unknown> = Promise.resolve();
+/** Em fila, para uma marcação antiga não chegar depois da nova. Devolve false se ficou só no aparelho. */
+function enviarPlano(plano: Plano): Promise<boolean> {
+  const envio = filaDoPlano.then(async () => {
+    try {
+      await api.guardarPlano(plano);
+    } catch (erro) {
+      if (semServidor(erro)) return false;
+      throw erro;
+    }
+    const atual = await local.lerValor<PlanoGuardado>("plano");
+    if (JSON.stringify(atual?.plano) === JSON.stringify(plano)) await local.guardarValor("plano", { plano });
+    return true;
+  });
+  filaDoPlano = envio.catch(() => {
+    // Quem pediu o envio mostra o erro; a fila segue.
+  });
+  return envio;
+}
+
+export async function guardarPlano(plano: Plano) {
+  await local.guardarValor("plano", { plano, pendente: true });
+  return enviarPlano(plano);
+}
+
+type LicoesGuardadas = Record<string, Licao>;
+
+export async function lerRevistas(signal?: AbortSignal) {
+  const resultado = await comReserva(
+    () => api.revistas(signal, PRAZO),
+    () => local.lerValor<Revista[]>("revistas"),
+  );
+  if (!resultado.doAparelho) {
+    await local.guardarValor("revistas", resultado.dados);
+    void guardarLicoes(resultado.dados);
+  }
+  return resultado;
+}
+
+let guardandoLicoes = false;
+/** Deixa as lições no aparelho, para a aula não depender da internet da igreja. Busca só as que mudaram. */
+async function guardarLicoes(revistas: Revista[]) {
+  if (guardandoLicoes) return;
+  guardandoLicoes = true;
+  try {
+    const antes = (await local.lerValor<LicoesGuardadas>("licoes")) ?? {};
+    const agora: LicoesGuardadas = {};
+    for (const { id, atualizado_em } of revistas.flatMap((r) => r.licoes)) {
+      const guardada = antes[id];
+      agora[id] = guardada?.atualizado_em === atualizado_em ? guardada : await api.licao(id);
+    }
+    await local.guardarValor("licoes", agora);
+  } catch {
+    // A conexão caiu no meio: a próxima visita à Escola tenta de novo.
+  } finally {
+    guardandoLicoes = false;
+  }
+}
+
+export const obterLicao = (id: string, signal?: AbortSignal) =>
+  comReserva(
+    () => api.licao(id, signal, PRAZO),
+    async () => (await local.lerValor<LicoesGuardadas>("licoes"))?.[id],
+  );
 
 /** Quantas mensagens e se a Bíblia já abrem sem internet. */
 export async function guardadoNoAparelho() {

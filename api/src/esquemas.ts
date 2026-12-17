@@ -82,6 +82,33 @@ export const pedidoImportacao = z.strictObject({
   texto: texto(80_000).refine((t) => /\p{L}/u.test(t), "Cole o texto da pregação"),
   com_ia: z.boolean(),
 });
+const dia = z.iso.date("Informe uma data válida");
+const camposLicao = {
+  titulo: texto(200).trim().min(1, "Informe o título da lição"),
+  data: dia.nullable(),
+  texto_aureo: texto(1000).trim(),
+  leitura: texto(200).trim(),
+  texto: texto(100_000),
+  notas: texto(50_000),
+  dada: z.boolean(),
+};
+const novaLicao = z.strictObject(camposLicao).partial().required({ titulo: true, texto: true });
+const camposRevista = { titulo: texto(200).trim().min(1, "Informe o nome da revista"), turma: texto(100).trim() };
+export const novasLicoes = z.strictObject({ licoes: z.array(novaLicao).min(1, "Escolha ao menos uma lição").max(100) });
+export const novaRevista = novasLicoes.extend(camposRevista);
+export const edicaoRevista = z.strictObject(camposRevista).partial().refine(naoVazio, semCampos);
+export const edicaoLicao = z.strictObject(camposLicao).partial().refine(naoVazio, semCampos);
+
+/** As etapas são as de web/public/biblia/panorama.json. */
+const etapa = z.string().regex(/^\w{2,20}$/, "Etapa inválida");
+export const planoEstudo = z.strictObject({
+  ordem: z.enum(["biblia", "fatos"]),
+  /** Dias da semana em que a pessoa estuda; 0 é domingo. */
+  dias: z.array(z.number().int().min(0).max(6)).max(7),
+  datas: z.record(etapa, dia).refine((d) => Object.keys(d).length <= 200, "Etapas demais"),
+  feitas: z.array(etapa).max(200),
+});
+
 export const pedidoRascunho = z.strictObject({ com_ia: z.boolean() });
 
 const fuso = z.string().max(64).refine((valor) => {

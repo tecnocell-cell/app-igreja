@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // "prompt" sem aviso na tela: a versão nova só assume quando o app é fechado e reaberto.
+      // A versão nova só assume pelo botão "Atualizar" (VersaoNova.tsx) ou quando o app é fechado e reaberto.
       // "autoUpdate" recarregaria a página sozinho, o que não pode acontecer no púlpito.
       registerType: "prompt",
       includeAssets: ["icone.svg", "apple-touch-icon.png"],
@@ -29,7 +29,7 @@ export default defineConfig({
       },
       workbox: {
         // A Bíblia inteira (4 MB) entra junto: ninguém sabe de antemão que livro vai abrir no púlpito.
-        globPatterns: ["**/*.{js,css,html,svg,woff2}", "fundos/*.webp", "biblia/*.{json,txt}"],
+        globPatterns: ["**/*.{js,css,html,svg,woff2}", "fundos/*.webp", "gravuras/*.webp", "biblia/*.{json,txt}"],
         // O leitor de PDF é grande e só serve para importar, o que já exige conexão.
         globIgnores: ["assets/pdf*"],
         // Na primeira visita, o uso offline já vale sem recarregar. Versões novas continuam esperando.
@@ -40,7 +40,7 @@ export default defineConfig({
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/estudo/"),
             handler: "StaleWhileRevalidate",
-            options: { cacheName: "estudo" },
+            options: { cacheName: "estudo-3" },
           },
         ],
         navigateFallbackDenylist: [/^\/api\//],

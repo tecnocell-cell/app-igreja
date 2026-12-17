@@ -185,7 +185,93 @@ const Armadura = () => (
   </Desenho>
 );
 
+const ESTANTE: [string, number, boolean][] = [
+  ["Pentateuco", 5, false], ["Históricos", 12, false], ["Poéticos", 5, false], ["Profetas", 17, false],
+  ["Evangelhos e Atos", 5, true], ["Cartas de Paulo", 13, true], ["Cartas gerais", 8, true], ["Apocalipse", 1, true],
+];
+// Alturas repetidas em ciclo, para a fileira parecer de livros de verdade.
+const LOMBADAS = [22, 19, 24, 20, 23, 18];
+
+const Estante = () => (
+  <Desenho altura={286} rotulo="Estante com os 66 livros: 5 do Pentateuco, 12 históricos, 5 poéticos, 17 profetas, 4 Evangelhos e Atos, 13 cartas de Paulo, 8 cartas gerais e o Apocalipse">
+    <text className="fig-forte" x="0" y="13">Antigo Testamento, 39 livros</text>
+    <text className="fig-forte" x="0" y="157">Novo Testamento, 27 livros</text>
+    {ESTANTE.map(([nome, total, novo], i) => {
+      const base = 46 + i * 31 + (novo ? 20 : 0);
+      return (
+        <g key={nome}>
+          <text x="0" y={base - 6}>{nome}</text>
+          {Array.from({ length: total }, (_, n) => (
+            <rect key={n} className={novo ? "fig-ouro" : "fig-mata"} x={128 + n * 13} y={base - LOMBADAS[n % 6]!} width="11" height={LOMBADAS[n % 6]} rx="1.5" />
+          ))}
+          <path className="fig-linha" d={`M124 ${base}h236`} />
+        </g>
+      );
+    })}
+  </Desenho>
+);
+
+const DIAS: [string, string, ReactNode][] = [
+  ["1", "Luz", <path key="a" className="fig-linha" d="M0-20V20M-20 0H20M-14-14L14 14M14-14L-14 14" />],
+  ["2", "Céu e águas", <path key="b" className="fig-linha" d="M-24-8c0-10 14-12 17-5 4-9 20-6 18 5zM-26 8q6.500-6 13 0t13 0 13 0 13 0M-26 18q6.500-6 13 0t13 0 13 0 13 0" />],
+  ["3", "Terra e plantas", <path key="c" className="fig-linha" d="M-26 20h52M0 20V-6M0 4c-14 0-16-10-16-16 10 0 16 4 16 16zM0-2c0-12 6-18 17-18 0 10-6 18-17 18z" />],
+  ["4", "Sol, lua e estrelas", <path key="d" className="fig-linha" d="M-22 0a10 10 0 1020 0 10 10 0 10-20 0M-12-18v4M-12 14v4M24 8a10 10 0 11-8-16 8 8 0 008 16zM6-18v8M2-14h8" />],
+  ["5", "Peixes e aves", <path key="e" className="fig-linha" d="M-22 12q16-16 32 0-16 16-32 0zM10 12l12-8v16zM-18-10q8-10 14 0 6-10 14 0M6-16q5-6 9 0 4-6 9 0" />],
+  ["6", "Animais e gente", <path key="f" className="fig-linha" d="M-26-2h20v10h-20zM-24 8v12M-8 8v12M-6-2l6-8h4M14-18a5 5 0 100 10 5 5 0 000-10zM14-8V8M6-2h16M14 8l-7 12M14 8l7 12" />],
+];
+
+const Criacao = () => (
+  <Desenho altura={262} rotulo="Nos dias 1 a 3 Deus forma luz, céu e águas, terra e plantas; nos dias 4 a 6 enche cada espaço com sol, lua e estrelas, peixes e aves, animais e gente">
+    <text className="fig-forte" x="180" y="13" textAnchor="middle">Deus forma</text>
+    <text className="fig-forte" x="180" y="139" textAnchor="middle">Deus enche</text>
+    {DIAS.map(([dia, nome, desenho], i) => {
+      const [x, y] = [60 + (i % 3) * 120, 22 + Math.floor(i / 3) * 126];
+      return (
+        <g key={dia} transform={`translate(${x} ${y})`}>
+          <rect className="fig-relevo" x="-56" width="112" height="78" rx="8" />
+          <g transform="translate(4 40)">{desenho}</g>
+          <text className="fig-forte" x="-49" y="16">{dia}</text>
+          <text y="95" textAnchor="middle">{nome}</text>
+        </g>
+      );
+    })}
+  </Desenho>
+);
+
+const EPOCAS: [string, string, boolean][] = [
+  ["Começos", "sem data", false], ["Patriarcas", "2100 a.C.", false], ["Êxodo e conquista", "1446 ou 1260 a.C.", false], ["Juízes", "até 1050 a.C.", false],
+  ["Reino unido", "1050 a.C.", false], ["Reino dividido", "930 a.C.", false], ["Exílio", "586 a.C.", false], ["Volta", "538 a.C.", false],
+  ["Jesus", "5 a.C. a 30 ou 33 d.C.", true], ["Igreja", "a partir de 30 d.C.", false],
+];
+
+const Tempo = () => (
+  <Desenho altura={EPOCAS.length * 30 + 6} rotulo="Sequência das épocas: começos, patriarcas, êxodo e conquista, juízes, reino unido, reino dividido, exílio, volta, Jesus e igreja">
+    <path className="fig-linha" d={`M170 18V${EPOCAS.length * 30 - 12}`} />
+    {EPOCAS.map(([nome, quando, centro], i) => (
+      <g key={nome}>
+        <circle className={centro ? "fig-ouro" : "fig-mata"} cx="170" cy={18 + i * 30} r={centro ? 11 : 7} />
+        <text className="fig-forte" x="150" y={22 + i * 30} textAnchor="end">{nome}</text>
+        <text x="190" y={22 + i * 30}>{quando}</text>
+      </g>
+    ))}
+  </Desenho>
+);
+
+const Moises = () => (
+  <Desenho altura={78} rotulo="A vida de Moisés em três períodos de quarenta anos: palácio, Midiã e à frente do povo">
+    {["Palácio", "Midiã", "Com o povo"].map((nome, i) => (
+      <g key={nome} transform={`translate(${i * 120} 0)`}>
+        <rect className={i === 1 ? "fig-ouro" : "fig-mata"} y="10" width="118" height="36" rx="6" />
+        <text className={i === 1 ? "fig-sobre-ouro" : "fig-sobre-mata"} x="59" y="32" textAnchor="middle">{nome}</text>
+        <text x={i ? 0 : 2} y="66" textAnchor={i ? "middle" : "start"}>{i * 40}</text>
+      </g>
+    ))}
+    <text x="358" y="66" textAnchor="end">120 anos</text>
+  </Desenho>
+);
+
 /** A chave é o id do quadro em panorama.json. */
 export const figuras: Record<string, () => ReactNode> = {
+  composicao: Estante, tempo: Tempo, criacao: Criacao, moises: Moises,
   arca: Arca, tabernaculo: Tabernaculo, profetas: Profetas, estatua: Estatua, trindade: Trindade, fruto: Fruto, armadura: Armadura,
 };

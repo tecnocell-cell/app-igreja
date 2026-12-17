@@ -1,4 +1,4 @@
-// Gera as pastas nbv, almeida e jfaal em web/public/estudo, no formato e na numeração da Bíblia Livre.
+// Gera as pastas nbv e jfaal em web/public/estudo, no formato e na numeração da Bíblia Livre.
 // Uso: node scripts/importar-traducoes.mjs caminho/poronbv_vpl.txt pasta/ALM1911 caminho/1911-JFAAtualizadaLivre.json
 //   Nova Bíblia Viva: https://ebible.org/Scriptures/poronbv_vpl.zip
 //   Almeida de 1911: https://github.com/damarals/biblias, pasta data/canonical/ALM1911
@@ -65,7 +65,7 @@ for (const chave of DEFEITUOSOS) {
 
 const numeracao = new Map(codigos.map((livro) => [livro, lerJson(`${publico}biblia/${livro}.json`).map((c) => c.length)]));
 
-for (const [pasta, versos] of [["nbv", nbv], ["almeida", almeida], ["jfaal", jfaal]]) {
+for (const [pasta, versos] of [["nbv", nbv], ["jfaal", jfaal]]) {
   // Três capítulos têm um versículo a mais na fonte: ele continua o último, e nada do texto se perde.
   const sobras = [];
   for (const [chave, texto] of versos) {

@@ -53,7 +53,7 @@ const chamar = async (base: string, metodo: string, versiculo: string, comConta 
   return { status: r.status, corpo: (await r.json()) as any };
 };
 
-test("a IA recebe o texto, a King James e o original do versículo, e só uma vez", async () => {
+test("a IA recebe o texto e o original do versículo, e só uma vez", async () => {
   assert.deepEqual((await chamar(comIa, "GET", "JOH/3/16")).corpo, { explicacao: null, pode_gerar: true });
   const juntas = await Promise.all([chamar(comIa, "POST", "JOH/3/16"), chamar(comIa, "POST", "JOH/3/16")]);
   for (const r of juntas) assert.equal(r.corpo.simples, "Sobre JOH 3:16");
@@ -61,7 +61,6 @@ test("a IA recebe o texto, a King James e o original do versículo, e só uma ve
   assert.equal(pedidos.length, 1);
   const [material] = pedidos;
   assert.match(material!.texto, /Deus amou o mundo/);
-  assert.match(material!.king_james, /^For God so loved the world/);
   assert.ok(material!.original.some((p) => p.includes("agap") || p.includes("ēgapēsen | to love")));
   assert.equal(material!.trecho.length, 9);
   assert.match(material!.trecho[4]!, /^16 /);
@@ -84,7 +83,7 @@ test("uma falha não fica guardada", async () => {
 
 test("recusa versículo que não existe e quem não entrou", async () => {
   pedidos = [];
-  for (const v of ["JOH/3/99", "XXX/1/1", "JOH/60/1", "ACT/28/29"]) assert.equal((await chamar(comIa, "POST", v)).status, 404, v);
+  for (const v of ["JOH/3/99", "XXX/1/1", "JOH/60/1"]) assert.equal((await chamar(comIa, "POST", v)).status, 404, v);
   assert.equal((await chamar(comIa, "POST", "..%2F/1/1")).status, 400);
   assert.equal((await chamar(comIa, "POST", "JOH/3/18", false)).status, 401);
   assert.equal(pedidos.length, 0);

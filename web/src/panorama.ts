@@ -14,23 +14,39 @@ export interface PanoramaDoLivro {
 }
 export interface Quadro {
   id: string;
-  /** Quadros do mesmo grupo ficam seguidos no arquivo. */
-  grupo: string;
   titulo: string;
   nota: string;
   itens: { nome: string; quando?: string; texto: string; ref?: string }[];
 }
+/** Um passo do estudo: um livro com os seus temas, ou só temas. */
+export interface Etapa {
+  titulo?: string;
+  livro?: string;
+  quadros: string[];
+}
+export interface Parte {
+  titulo: string;
+  quando?: string;
+  etapas: string[];
+}
+/** "biblia" segue a ordem dos livros; "fatos", a dos acontecimentos. As duas têm as mesmas etapas. */
+export type Ordem = "biblia" | "fatos";
 export interface Panorama {
   livros: Record<string, PanoramaDoLivro>;
   quadros: Quadro[];
+  etapas: Record<string, Etapa>;
+  ordens: Record<Ordem, Parte[]>;
 }
+
+export const nomeDaEtapa = (e: Etapa) => e.titulo ?? nomeDoLivro(e.livro!);
+export const sequencia = (p: Panorama, ordem: Ordem) => p.ordens[ordem].flatMap((parte) => parte.etapas);
 
 /** Fica junto da Bíblia Livre, e por isso também abre sem internet. */
 export const carregarPanorama = () => carregarArquivo<Panorama>("/biblia/panorama.json");
 
 /** "Gênesis 12-25" abre no primeiro capítulo do trecho. */
-export const localDoTrecho = (referencia: string): Local | undefined =>
-  lerReferencia(referencia.replace(/^([^:]*\d)-\d+$/, "$1"));
+export const comecoDoTrecho = (referencia: string) => referencia.replace(/^([^:]*\d)-\d+$/, "$1");
+export const localDoTrecho = (referencia: string): Local | undefined => lerReferencia(comecoDoTrecho(referencia));
 
 export const localNoLivro = (livro: string, ref: string) => localDoTrecho(`${nomeDoLivro(livro)} ${ref}`);
 

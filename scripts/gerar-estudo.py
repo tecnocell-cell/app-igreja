@@ -1,9 +1,8 @@
-"""Gera web/public/estudo: King James, texto em grego e hebraico, léxico e referências cruzadas.
+"""Gera web/public/estudo: texto em grego e hebraico, léxico e referências cruzadas.
 
 Uso: python -I -X utf8 scripts/gerar-estudo.py PASTA   (precisa de numpy)
 
 A PASTA tem estes arquivos, com estes nomes:
-  eng-kjv2006_vpl.txt      https://ebible.org/Scriptures/eng-kjv2006_vpl.zip (domínio público)
   cross_references.txt     https://a.openbible.info/data/cross-references.zip (CC BY)
   TAHOT_*, TAGNT_*, TBES*  https://github.com/STEPBible/STEPBible-Data (CC BY 4.0), sem o resto do nome
 """
@@ -55,15 +54,6 @@ def molde(valor):
 
 
 shutil.rmtree(saida, ignore_errors=True)
-
-# --- King James, 1769. Os colchetes marcam as palavras que os tradutores acrescentaram.
-kjv = molde(str)
-for linha in linhas("eng-kjv2006_vpl.txt"):
-    livro, cap, ver, texto = re.match(r"(\w{3}) (\d+):(\d+)\s*(.*)", linha).groups()
-    kjv[livro][int(cap) - 1][int(ver) - 1] = re.sub(r"\s{2,}", " ", texto.replace("¶", "")).strip()
-assert all(v for livro in kjv.values() for cap in livro for v in cap), "faltou versículo na King James"
-for livro, capitulos in kjv.items():
-    gravar(f"kjv/{livro}.json", capitulos)
 
 # O sentido em inglês que a fonte dá a cada palavra, naquele versículo.
 sentidos = molde(list)
@@ -309,10 +299,7 @@ for (livro, cap, ver), lista in votadas.items():
 for livro, capitulos in referencias.items():
     gravar(f"referencias/{livro}.json", capitulos)
 
-(saida / "LICENCA.txt").write_text("""King James Version, texto de 1769
-Domínio público (no Reino Unido, a impressão depende da Coroa). Obtido em https://ebible.org/eng-kjv2006/
-
-Texto em hebraico e grego, transliteração, números de Strong e léxico
+(saida / "LICENCA.txt").write_text("""Texto em hebraico e grego, transliteração, números de Strong e léxico
 STEP Bible, www.STEPBible.org, Tyndale House, Cambridge
 Creative Commons Atribuição 4.0: https://creativecommons.org/licenses/by/4.0/
 Dados em https://github.com/STEPBible/STEPBible-Data
@@ -327,19 +314,15 @@ Copyright © 2007, 2010 by Biblica, Inc.
 “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
 Creative Commons Atribuição-CompartilhaIgual 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 A obra original, dos detentores dos direitos, está disponível de graça em www.biblica.com e open.bible. Obtida em https://ebible.org/poronbv/
-Mudanças: convertida para JSON; o último versículo de Juízes 5, 1 Samuel 20 e 3 João foi juntado ao anterior. O texto não mudou.
+Mudanças: convertida para JSON; o último versículo de Juízes 5, 1 Samuel 20 e 3 João foi juntado ao anterior; erros de digitação e a grafia do acordo ortográfico foram corrigidos (scripts/corrigir-livre.mjs).
 Os arquivos da pasta nbv seguem a mesma licença.
-
-Almeida de 1911
-Domínio público. Obtida em https://github.com/damarals/biblias
-Mudanças: convertida para JSON; 1 Reis 22 e 2 Coríntios 13 seguem a numeração atual dos versículos. A ortografia é a da época.
 
 Almeida atualizada (JFAAL)
 As Escrituras em português são da JFAAL, Copyright © Marcos Cristiano Alves Ferreira. Setembro de 2024.
 Licença Creative Commons Atribuição 3.0 Brasil: http://creativecommons.org/licenses/by/3.0/br/
 Obtida em https://github.com/BibliaJFAAL/JFAAL (repositório sob Licença MIT, Copyright (c) 2024 BibliaJFAAL)
 O autor atualizou a Almeida de 1911 principalmente com inteligência artificial.
-Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs.
+Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs. A grafia segue o acordo ortográfico.
 
 O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.
 """, "utf8")
@@ -349,4 +332,4 @@ vazios = [f"{a} {c}:{v}" for a, livro in original.items() for c, cap in enumerat
 print("fora do léxico:", sorted(set(onde) - set(lexico)))
 print(sum(j >= 0 for l in ligacoes.values() for c in l for v in c for j in v) / sum(len(v) for l in ligacoes.values() for c in l for v in c), "das palavras ligadas")
 print(len(lexico), "palavras no léxico;", sum(bool(x[2]) for x in lexico.values()), "com português; versículos sem original:", vazios)
-print("Agora rode scripts/importar-traducoes.mjs: esta geração apagou a Nova Bíblia Viva e as Almeidas.")
+print("Agora rode scripts/importar-traducoes.mjs: esta geração apagou a Nova Bíblia Viva e a Almeida atualizada.")

@@ -6,4 +6,6 @@ Licença Creative Commons Atribuição 3.0 Brasil
 http://creativecommons.org/licenses/by/3.0/br/
 
 Texto obtido em https://ebible.org/porbr2018/ e convertido para JSON.
-Foram removidos apenas espaços sobrando junto aos colchetes.
+Mudanças, feitas para o Pregador (scripts/corrigir-livre.mjs): erros de digitação, como espaços, palavras repetidas e frases
+coladas; Marcos 5:19, que vinha junto do 18, foi separado; Atos 28:29, em branco nesta edição, traz o texto da Almeida
+atualizada (JFAAL, © Marcos Cristiano Alves Ferreira, 2024, CC BY 3.0 BR). A tradução não mudou.

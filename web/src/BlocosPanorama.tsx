@@ -1,0 +1,109 @@
+import { useEffect, useState } from "react";
+import { carregarLivro, nomeDoLivro, type Capitulos } from "./biblia";
+import { figuras } from "./figuras";
+import { Gravura } from "./gravuras";
+import { localNoLivro, tempoDeLeitura, type PanoramaDoLivro, type Quadro } from "./panorama";
+
+/** Recebe a referência por extenso, como "Gênesis 12-25". */
+type Abrir = (referencia: string) => void;
+
+export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: PanoramaDoLivro; abrir: Abrir }) {
+  const [texto, setTexto] = useState<{ livro: string; capitulos: Capitulos }>();
+  useEffect(() => {
+    let atual = true;
+    carregarLivro(livro).then(
+      (capitulos) => atual && setTexto({ livro, capitulos }),
+      () => {
+        // Sem o texto, só faltam o tamanho do livro e os versículos por extenso.
+      },
+    );
+    return () => void (atual = false);
+  }, [livro]);
+
+  const capitulos = texto?.livro === livro ? texto.capitulos : undefined;
+  const nome = nomeDoLivro(livro);
+  return (
+    <>
+      <p className="panorama-tema">{dados.tema}</p>
+      <Gravura de={livro} />
+      <dl className="panorama-ficha">
+        <div><dt>Autor</dt><dd>{dados.autor}</dd></div>
+        <div><dt>Data</dt><dd>{dados.data}</dd></div>
+        {capitulos && (
+          <div>
+            <dt>Tamanho</dt>
+            <dd>
+              {capitulos.length} {capitulos.length === 1 ? "capítulo" : "capítulos"}, {capitulos.flat().length.toLocaleString("pt-BR")} versículos,
+              cerca de {tempoDeLeitura(capitulos)} de leitura
+            </dd>
+          </div>
+        )}
+      </dl>
+      <section><h3>Resumo</h3><p>{dados.resumo}</p></section>
+      <section><h3>Contexto</h3><p>{dados.contexto}</p></section>
+      <section>
+        <h3>Como o livro se divide</h3>
+        <ul className="ligadas">
+          {dados.partes.map((p) => (
+            <li key={p.ref}>
+              <button type="button" onClick={() => abrir(`${nome} ${p.ref}`)}><strong>{nome} {p.ref}</strong> {p.titulo}</button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h3>Versículos principais</h3>
+        <ul className="ligadas">
+          {dados.versos.map((ref) => {
+            const local = localNoLivro(livro, ref);
+            const versos = local?.de && capitulos?.[local.capitulo - 1]?.slice(local.de - 1, local.ate);
+            return (
+              <li key={ref}>
+                <button type="button" onClick={() => abrir(`${nome} ${ref}`)}>
+                  <strong>{nome} {ref}</strong> {versos && versos.join(" ")}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section><h3>Jesus neste livro</h3><p>{dados.cristo}</p></section>
+      <section><h3>Para pregar</h3><p>{dados.pregar}</p></section>
+    </>
+  );
+}
+
+export function QuadroDoPanorama({ quadro: q, abrir }: { quadro: Quadro; abrir: Abrir }) {
+  return (
+    <details className="quadro" open>
+      <summary>{q.titulo}</summary>
+      <Gravura de={q.id} />
+      {figuras[q.id]?.()}
+      <p className="discreto">{q.nota}</p>
+      <ul className="ligadas">
+        {q.itens.map((i) => {
+          const conteudo = (
+            <>
+              <strong>{i.nome}</strong>
+              {i.quando && <span className="quadro-quando">{i.quando}</span>}
+              {i.texto}
+              {i.ref && <span className="quadro-ref">{i.ref}</span>}
+            </>
+          );
+          return (
+            <li key={i.nome}>
+              {i.ref ? <button type="button" onClick={() => abrir(i.ref!)}>{conteudo}</button> : <div className="quadro-item">{conteudo}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+export const CreditoPanorama = () => (
+  <p className="discreto miudo">
+    Escrito para este app com ajuda de inteligência artificial. Autores e datas seguem a tradição cristã, com as dúvidas mais
+    conhecidas. Confira antes de pregar.
+  </p>
+);

@@ -6,6 +6,7 @@ import { Dialogo } from "./componentes";
 import { desligarLembretes } from "./lembretes";
 import { local } from "./local";
 import { aguardarSalvamentos, enviarGuardados } from "./salvamento";
+import { VersaoNova } from "./VersaoNova";
 
 const CHAVE_ABAS = "pregador:conta";
 const ContaAtual = createContext<Conta | undefined>(undefined);
@@ -177,6 +178,7 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
         <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>
       )}
       <Link className="botao entrada-telao" to="/telao">Usar esta tela como telão</Link>
+      <VersaoNova />
     </main>
     </div>
   );

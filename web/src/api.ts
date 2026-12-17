@@ -49,6 +49,34 @@ export interface Compromisso {
 }
 export type CamposCompromisso = Omit<Compromisso, "id" | "mensagem_titulo">;
 
+/** Cronograma do panorama. `datas` tem só o que falta estudar; sem cronograma, fica vazio. */
+export interface Plano {
+  ordem: "biblia" | "fatos";
+  dias: number[];
+  datas: Record<string, string>;
+  feitas: string[];
+}
+
+export interface CamposLicao {
+  titulo: string;
+  /** Dia da aula, "2026-01-04". */
+  data: string | null;
+  texto_aureo: string;
+  leitura: string;
+  texto: string;
+  notas: string;
+  dada: boolean;
+}
+export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: string };
+export type LicaoResumo = Omit<Licao, "texto" | "notas">;
+export type NovaLicao = Pick<CamposLicao, "titulo" | "texto"> & Partial<CamposLicao>;
+export interface Revista {
+  id: string;
+  titulo: string;
+  turma: string;
+  licoes: LicaoResumo[];
+}
+
 export interface Recursos {
   ia: boolean;
   chave_push: string | null;
@@ -229,6 +257,18 @@ export const api = {
   /** Troca todos os slides da mensagem. A IA pode levar mais de um minuto. */
   rascunharSlides: (mensagemId: string, com_ia: boolean) =>
     chamar<SlideMensagem[]>("POST", `/mensagens/${mensagemId}/slides/rascunho`, { com_ia }, { prazo: 260_000 }),
+  plano: (signal?: AbortSignal, prazo?: number) => chamar<Plano | null>("GET", "/plano-estudo", undefined, { signal, prazo }),
+  guardarPlano: (plano: Plano) => chamar<void>("PUT", "/plano-estudo", plano),
+  revistas: (signal?: AbortSignal, prazo?: number) => chamar<Revista[]>("GET", "/revistas", undefined, { signal, prazo }),
+  criarRevista: (campos: { titulo: string; turma: string; licoes: NovaLicao[] }) =>
+    chamar<Revista>("POST", "/revistas", campos, { prazo: 60_000 }),
+  juntarLicoes: (revistaId: string, licoes: NovaLicao[]) =>
+    chamar<Revista>("POST", `/revistas/${revistaId}/licoes`, { licoes }, { prazo: 60_000 }),
+  editarRevista: (id: string, campos: { titulo: string; turma: string }) => chamar<Revista>("PATCH", `/revistas/${id}`, campos),
+  excluirRevista: (id: string) => chamar<void>("DELETE", `/revistas/${id}`),
+  licao: (id: string, signal?: AbortSignal, prazo?: number) => chamar<Licao>("GET", `/licoes/${id}`, undefined, { signal, prazo }),
+  editarLicao: (id: string, campos: Partial<CamposLicao>) => chamar<Licao>("PATCH", `/licoes/${id}`, campos),
+  excluirLicao: (id: string) => chamar<void>("DELETE", `/licoes/${id}`),
   recursos: () => chamar<Recursos>("GET", "/recursos"),
   agenda: (signal?: AbortSignal, prazo?: number) =>
     chamar<Compromisso[]>("GET", "/agenda", undefined, { signal, prazo }),

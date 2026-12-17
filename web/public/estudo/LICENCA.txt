@@ -1,6 +1,3 @@
-King James Version, texto de 1769
-Domínio público (no Reino Unido, a impressão depende da Coroa). Obtido em https://ebible.org/eng-kjv2006/
-
 Texto em hebraico e grego, transliteração, números de Strong e léxico
 STEP Bible, www.STEPBible.org, Tyndale House, Cambridge
 Creative Commons Atribuição 4.0: https://creativecommons.org/licenses/by/4.0/
@@ -16,18 +13,14 @@ Copyright © 2007, 2010 by Biblica, Inc.
 “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
 Creative Commons Atribuição-CompartilhaIgual 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 A obra original, dos detentores dos direitos, está disponível de graça em www.biblica.com e open.bible. Obtida em https://ebible.org/poronbv/
-Mudanças: convertida para JSON; o último versículo de Juízes 5, 1 Samuel 20 e 3 João foi juntado ao anterior. O texto não mudou.
+Mudanças: convertida para JSON; o último versículo de Juízes 5, 1 Samuel 20 e 3 João foi juntado ao anterior; erros de digitação e a grafia do acordo ortográfico foram corrigidos (scripts/corrigir-livre.mjs).
 Os arquivos da pasta nbv seguem a mesma licença.
-
-Almeida de 1911
-Domínio público. Obtida em https://github.com/damarals/biblias
-Mudanças: convertida para JSON; 1 Reis 22 e 2 Coríntios 13 seguem a numeração atual dos versículos. A ortografia é a da época.
 
 Almeida atualizada (JFAAL)
 As Escrituras em português são da JFAAL, Copyright © Marcos Cristiano Alves Ferreira. Setembro de 2024.
 Licença Creative Commons Atribuição 3.0 Brasil: http://creativecommons.org/licenses/by/3.0/br/
 Obtida em https://github.com/BibliaJFAAL/JFAAL (repositório sob Licença MIT, Copyright (c) 2024 BibliaJFAAL)
 O autor atualizou a Almeida de 1911 principalmente com inteligência artificial.
-Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs.
+Mudanças: convertida para JSON; em 49 versículos com defeito na fonte entrou o texto da Bíblia Livre. A lista está em scripts/importar-traducoes.mjs. A grafia segue o acordo ortográfico.
 
 O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.

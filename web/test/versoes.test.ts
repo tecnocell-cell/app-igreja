@@ -6,10 +6,10 @@ import { escreverLeitura, lerLeitura, PADRAO, trocarPrincipal } from "../src/ver
 
 const ler = (nome: string): Capitulos => JSON.parse(readFileSync(new URL(`../public/${nome}`, import.meta.url), "utf8"));
 
-test("Nova Bíblia Viva e Almeida têm todos os versículos da Bíblia Livre, sem nenhum vazio", () => {
+test("Nova Bíblia Viva e Almeida atualizada têm todos os versículos da Bíblia Livre, sem nenhum vazio", () => {
   for (const { id } of livros) {
     const formato = ler(`biblia/${id}.json`).map((c) => c.length);
-    for (const pasta of ["nbv", "almeida", "jfaal"]) {
+    for (const pasta of ["nbv", "jfaal"]) {
       const texto = ler(`estudo/${pasta}/${id}.json`);
       assert.deepEqual(texto.map((c) => c.length), formato, `${pasta} ${id}`);
       assert.ok(texto.flat().every((v) => v.trim()), `${pasta} ${id}`);
@@ -17,15 +17,17 @@ test("Nova Bíblia Viva e Almeida têm todos os versículos da Bíblia Livre, se
   }
 });
 
-test("os trechos renumerados da Almeida ficam ao lado dos mesmos versículos", () => {
-  const corintios = ler("estudo/almeida/2CO.json")[12]!;
-  assert.equal(corintios.length, 14);
-  assert.match(corintios[12]!, /^Todos os sanctos/);
-  assert.match(corintios[13]!, /^A graça do Senhor/);
-  const reis = ler("estudo/almeida/1KI.json")[21]!;
-  assert.match(reis[43]!, /esteve em paz com o rei/);
-  assert.match(reis[51]!, /^E fez o que era mau/);
-  assert.match(reis[52]!, /^E serviu a Baal/);
+test("a Bíblia Livre não tem versículo vazio, palavra repetida por engano nem espaço errado", () => {
+  for (const { id } of livros) {
+    ler(`biblia/${id}.json`).forEach((c, i) => c.forEach((t, v) => {
+      const onde = `${id} ${i + 1}:${v + 1} ${t}`;
+      assert.ok(t.trim(), onde);
+      assert.doesNotMatch(t, /\s{2}|\s[,.;:!?]|[.,;:!?]\p{L}|[{}]/u, onde);
+      const repetida = /(?<![-\p{L}])(\p{L}+) \1(?![-\p{L}])/u.exec(t)?.[1];
+      assert.ok(!repetida || ["se", "um"].includes(repetida), onde);
+    }));
+  }
+  assert.match(ler("biblia/MAR.json")[4]![18]!, /^Porém Jesus não lhe permitiu/);
 });
 
 test("versículos com defeito na Almeida atualizada usam a Bíblia Livre, e os outros não", () => {
@@ -37,12 +39,12 @@ test("versículos com defeito na Almeida atualizada usam a Bíblia Livre, e os o
 });
 
 test("a leitura escolhida volta como foi guardada, inclusive a do formato antigo", () => {
-  for (const l of [PADRAO, { principal: "nbv", ao: "almeida" }, { principal: "almeida", ao: "original" }] as const) {
+  for (const l of [PADRAO, { principal: "nbv", ao: "jfaal" }, { principal: "jfaal", ao: "original" }] as const) {
     assert.deepEqual(lerLeitura(escreverLeitura(l)), l);
   }
-  assert.deepEqual(lerLeitura("pt-kjv"), { principal: "livre", ao: "kjv" });
-  assert.deepEqual(lerLeitura("kjv"), { principal: "kjv", ao: "" });
-  for (const ruim of [null, "", "pt", "toString", "nvi+livre"]) assert.deepEqual(lerLeitura(ruim), PADRAO);
+  assert.deepEqual(lerLeitura("pt-original"), { principal: "livre", ao: "original" });
+  assert.deepEqual(lerLeitura("nbv+kjv"), { principal: "nbv", ao: "" });
+  for (const ruim of [null, "", "pt", "toString", "nvi+livre", "almeida", "kjv+livre"]) assert.deepEqual(lerLeitura(ruim), PADRAO);
   assert.deepEqual(lerLeitura("nbv+nbv"), { principal: "nbv", ao: "" });
 });
 

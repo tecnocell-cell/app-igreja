@@ -108,7 +108,7 @@ async function lerPdf(bytes: Uint8Array) {
   try {
     const pdf = await carga.promise;
     const paginas: LinhaPdf[][] = [];
-    for (let n = 1; n <= Math.min(pdf.numPages, 100); n++) {
+    for (let n = 1; n <= Math.min(pdf.numPages, 400); n++) {
       const { items } = await (await pdf.getPage(n)).getTextContent();
       const linhas: LinhaPdf[] = [];
       let atual: LinhaPdf | undefined;

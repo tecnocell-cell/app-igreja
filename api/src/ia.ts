@@ -22,7 +22,6 @@ export interface MaterialDoVersiculo {
   texto: string;
   /** Os versículos em volta, numerados. */
   trecho: string[];
-  king_james: string;
   original: string[];
 }
 export interface Explicacao {
@@ -126,7 +125,7 @@ const formatoExplicacao = z.object({
 
 const INSTRUCOES_EXPLICACAO = `Você explica um versículo da Bíblia a um pregador brasileiro que prepara uma mensagem. Escreva em português do Brasil, com frases simples e sem jargão.
 
-Você recebe a referência, o versículo em português, o trecho em volta, a King James em inglês e as palavras do original (forma, transliteração e sentido em inglês).
+Você recebe a referência, o versículo em português, o trecho em volta e as palavras do original (forma, transliteração e sentido em inglês).
 
 - Explique o versículo dentro do trecho. Não tire dele o que o trecho não sustenta.
 - Só fale de uma palavra original se ela estiver na lista recebida, e só quando ela ajudar a entender. Escreva a transliteração, não as letras gregas ou hebraicas.
@@ -234,7 +233,7 @@ export function criarExplicadorComIa(modelo = MODELO, cliente = novoCliente()): 
       instrucoes: INSTRUCOES_EXPLICACAO,
       conteudo: `Explique este versículo:\n\n${JSON.stringify(material, null, 2)}`,
       formato: formatoExplicacao,
-      semIa: "Use a King James, as palavras originais e as referências.",
+      semIa: "Use as palavras originais e as referências.",
     });
     const explicacao = { simples: simples.trim(), detalhes: detalhes.trim(), contexto: contexto.trim() };
     // Vai ficar guardada: uma resposta pela metade não pode valer para sempre.

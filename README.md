@@ -35,6 +35,7 @@ api/  Express 5 + TypeScript
   src/contas.ts, senhas.ts, limite.ts   contas, sessões, scrypt e limite de tentativas
   src/projecao.ts, transmissao.ts   estado do telão e avisos ao vivo (Server-Sent Events)
   src/agenda.ts, lembretes.ts   compromissos e notificações (Web Push)
+  src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
   src/app.ts        rotas e tratamento de erros; serve web/dist
@@ -52,17 +53,20 @@ web/  React + Vite + vite-plugin-pwa
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
   src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
   src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
-  src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, King James, original, busca por palavra
+  src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
+  src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
+  src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
+  src/VersaoNova.tsx  aviso de versão nova, com o botão de atualizar
   src/Telao.tsx, ControleTelao.tsx      tela do projetor e o controle dela no púlpito
   src/fluxo.ts        recebe os avisos ao vivo e se reconecta sozinho
   public/biblia/      texto bíblico, um JSON por livro
-  public/estudo/      King James, original, léxico e passagens ligadas (gerados; não edite à mão)
+  public/estudo/      outras Bíblias, original, léxico e passagens ligadas (gerados; não edite à mão)
 scripts/gerar-cenarios.py               desenha os fundos de public/fundos (Python com numpy, scipy e pillow)
 scripts/importar-biblia.mjs             gera public/biblia a partir do arquivo do eBible
 scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as fontes estão no começo do arquivo)
 ```
 
-**Tabelas:** `explicacoes` (uma por versículo, comum a todas as contas); `usuarios` 1:N `sessoes_login`, `mensagens`, `marcacoes`, `compromissos` e `inscricoes_push` (um por aparelho); `mensagens` 1:N `topicos` e `slides` (com `ordem` única por mensagem; o slide pode apontar um tópico), 1:N `compromissos` e 1:N `sessoes_projecao` (uma ativa por usuário).
+**Tabelas:** `explicacoes` (uma por versículo, comum a todas as contas); `usuarios` 1:1 `planos_estudo`, 1:N `revistas` (1:N `licoes`), `sessoes_login`, `mensagens`, `marcacoes`, `compromissos` e `inscricoes_push` (um por aparelho); `mensagens` 1:N `topicos` e `slides` (com `ordem` única por mensagem; o slide pode apontar um tópico), 1:N `compromissos` e 1:N `sessoes_projecao` (uma ativa por usuário).
 
 | Rota | |
 | --- | --- |
@@ -84,6 +88,9 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `PATCH · DELETE /api/slides/:id` | editar, excluir |
 | `GET · POST /api/agenda` · `PUT · DELETE /api/agenda/:id` | compromissos |
 | `PUT · DELETE /api/lembretes/aparelho` · `POST /api/lembretes/teste` | ligar e desligar lembretes no aparelho, enviar teste |
+| `GET · POST /api/revistas` · `PATCH · DELETE /api/revistas/:id` | revistas com o resumo das lições, criar com lições, editar, excluir |
+| `POST /api/revistas/:id/licoes` · `GET · PATCH · DELETE /api/licoes/:id` | juntar lições, ler com o texto, editar, excluir |
+| `GET · PUT /api/plano-estudo` | cronograma e andamento do panorama |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
 | `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
@@ -186,11 +193,9 @@ Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
 
 - **Nova Bíblia Viva** (Biblica® Open Nova Bíblia Viva 2007): CC BY-SA 4.0. O aviso de direitos da Biblica precisa
   continuar no app.
-- **Almeida de 1911**: domínio público, na ortografia da época.
 - **Almeida atualizada (JFAAL)**: CC BY 3.0 BR, feita pelo autor principalmente com IA a partir da Almeida de 1911. Em 49
   versículos com defeito entrou a Bíblia Livre. A leitura avisa para conferir antes de pregar, porque a comparação
   automática não pega erros de sentido.
-- **King James de 1769**, em inglês: domínio público (no Reino Unido, a impressão depende da Coroa).
 - **Original hebraico e grego** com transliteração, número de Strong e léxico: STEP Bible, CC BY 4.0. O grego é o do Texto
   Recebido, a base da King James e da Bíblia Livre.
 - **Passagens ligadas**: OpenBible.info, CC BY, as 12 mais votadas de cada versículo.
@@ -199,18 +204,19 @@ A King James em português (BKJ Fiel 1611) é uma tradução moderna da BV Books
 autorização por escrito. Com ela, o texto vira mais uma pasta de JSON e uma opção em `leituras`, em `PainelBiblia.tsx`.
 
 O português embaixo de cada palavra original foi calculado comparando os textos, sem revisão humana. Só aparece quando a
-ligação se repete na Bíblia; nos outros casos entra o sentido em inglês da fonte, em itálico.
+ligação se repete na Bíblia; nos outros casos entra, em itálico, a tradução mais comum dela, ou nada. O app não mostra inglês.
 
 A explicação do versículo usa a mesma chave de IA dos slides e conta no mesmo limite por hora. Ela recebe o versículo, os
-vizinhos, a King James e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
+vizinhos e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
 `explicacoes`.
 
-A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (33 MB) fica no aparelho conforme é aberto, ou inteiro pelo
+A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (25 MB) fica no aparelho conforme é aberto, ou inteiro pelo
 botão no fim do capítulo.
 
 Qualquer texto pode ser o principal, com outro ao lado (`web/src/versoes.ts`). Todos seguem a numeração da Bíblia Livre, e
-`scripts/importar-traducoes.mjs` acerta os capítulos que fogem dela. O telão e a busca usam o texto principal; com a King
-James, o telão continua em português.
+`scripts/importar-traducoes.mjs` acerta os capítulos que fogem dela. O telão e a busca usam o texto principal. Só entram
+traduções em português de hoje: a Almeida de 1911 e a King James em inglês saíram. `scripts/corrigir-livre.mjs` corrige os erros
+de digitação da fonte da Bíblia Livre; rode de novo se ela for baixada outra vez.
 
 A "Tradução Brasileira de 1917" que circula como domínio público é a edição de 2010 da SBB (os Salmos são idênticos), que tem
 direitos reservados. Por isso ficou de fora, como a NVI, a ARA e a NVT.
@@ -218,7 +224,8 @@ direitos reservados. Por isso ficou de fora, como a NVI, a ARA e a NVT.
 ### Panorama
 
 O botão "Panorama", no alto da leitura, abre a visão geral do livro (autor, data, resumo, contexto, divisão, versículos, Jesus no
-livro e ideias para pregar) e quadros da Bíblia toda. O conteúdo está em `web/public/biblia/panorama.json` e pode ser editado
+livro e ideias para pregar). O menu "Panorama" tem tudo, em etapas (um livro com os seus temas, ou só temas) e em duas ordens, a da
+Bíblia e a dos fatos (`etapas` e `ordens` no arquivo). O conteúdo está em `web/public/biblia/panorama.json` e pode ser editado
 direto. As ilustrações são próprias, em SVG, em `web/src/figuras.tsx`, ligadas pelo `id` do quadro. `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
 de um teólogo. Não copie para ele textos de e-books ou Bíblias de estudo.
 
@@ -253,7 +260,7 @@ avisar 5 telas. Numa rede de verdade, soma-se o tempo do Wi-Fi.
 ## Testar a Bíblia
 
 1. Em Bíblia, busque "João 3:16" e depois uma palavra, como "perdoar". Entre aspas, a busca é pela frase exata.
-2. Troque o texto para "Português e King James" e "Português e original".
+2. Troque o texto para "Nova Bíblia Viva" e "Com o original".
 3. Toque num versículo e em "Estudar" (em telas largas, o estudo já aparece ao lado). Toque numa palavra original e numa
    passagem ligada; "Voltar a" devolve você ao versículo de onde saiu.
 4. Toque em "Criar mensagem com este texto". No púlpito, abra a Bíblia e confira que o estudo também está lá.

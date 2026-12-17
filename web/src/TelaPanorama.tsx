@@ -1,0 +1,313 @@
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
+import { guardarPlano, lerPlano } from "./acervo";
+import { textoDoErro, type Plano } from "./api";
+import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
+import { Dialogo, Icone } from "./componentes";
+import { dataCurta, dataLonga, hojeLocal, montarDatas } from "./cronograma";
+import { carregarPanorama, comecoDoTrecho, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
+
+const CHAVE_ORDEM = "pregador:ordem-panorama";
+const ORDENS: Record<Ordem, string> = { biblia: "Ordem da Bíblia", fatos: "Ordem dos fatos" };
+const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const SEM_PLANO: Plano = { ordem: "biblia", dias: [], datas: {}, feitas: [] };
+
+const ordemEscolhida = (plano?: Plano): Ordem => (localStorage.getItem(CHAVE_ORDEM) as Ordem | null) ?? plano?.ordem ?? "biblia";
+
+/** O conteúdo vem do aparelho; o andamento, da conta. Sem saber o andamento, não dá para marcar: apagaria o que já foi feito. */
+function usePanorama() {
+  const [dados, setDados] = useState<Dados>();
+  const [plano, setPlano] = useState<Plano>();
+  const [aviso, setAviso] = useState("");
+  const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+
+  useEffect(() => {
+    const controle = new AbortController();
+    const { signal } = controle;
+    setFalhou(false);
+    carregarPanorama().then((d) => !signal.aborted && setDados(d), () => !signal.aborted && setFalhou(true));
+    lerPlano(signal).then(
+      (p) => {
+        if (signal.aborted) return;
+        setPlano(p ?? SEM_PLANO);
+        setAviso("");
+      },
+      () => !signal.aborted && setAviso("Sem conexão: o seu andamento não aparece agora, mas você pode ler tudo."),
+    );
+    return () => controle.abort();
+  }, [tentativa]);
+
+  function salvar(novo: Plano) {
+    setPlano(novo);
+    guardarPlano(novo).then(
+      (enviado) => setAviso(enviado ? "" : "Sem conexão: guardado neste aparelho. Vai para a sua conta quando você voltar aqui com internet."),
+      (e) => setAviso(`O andamento não foi salvo. ${textoDoErro(e)}`),
+    );
+  }
+
+  return { dados, plano, salvar, aviso, falhou, tentar: () => setTentativa((t) => t + 1) };
+}
+
+function Avisos({ aviso, falhou, tentar }: { aviso: string; falhou: boolean; tentar: () => void }) {
+  return (
+    <>
+      {falhou && (
+        <div className="aviso" role="alert">
+          <span>O panorama não carregou.</span>
+          <button type="button" className="botao" onClick={tentar}>Tentar de novo</button>
+        </div>
+      )}
+      {aviso && <p className="nota" role="status">{aviso}</p>}
+    </>
+  );
+}
+
+export function Panorama() {
+  const { dados, plano, salvar, ...avisos } = usePanorama();
+  const [escolha, setEscolha] = useState<Ordem>();
+  const [montando, setMontando] = useState(false);
+  const ordem = escolha ?? ordemEscolhida(plano);
+
+  function trocar(nova: Ordem) {
+    setEscolha(nova);
+    localStorage.setItem(CHAVE_ORDEM, nova);
+  }
+
+  const hoje = hojeLocal();
+  const total = dados ? Object.keys(dados.etapas).length : 0;
+  const temDatas = plano !== undefined && Object.keys(plano.datas).length > 0;
+  const proxima = dados && plano && sequencia(dados, temDatas ? plano.ordem : ordem).find((id) => !plano.feitas.includes(id));
+  const atrasadas = plano ? Object.values(plano.datas).filter((d) => d < hoje).length : 0;
+
+  return (
+    <main className="pagina pagina-larga panorama-tela">
+      <header className="lista-topo"><h1>Panorama bíblico</h1></header>
+      <Avisos {...avisos} />
+      {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
+      {dados && (
+        <>
+          {plano && (
+            <section className="andamento">
+              <p><strong>{plano.feitas.length} de {total}</strong> etapas estudadas</p>
+              <progress max={total} value={plano.feitas.length} aria-label="Etapas estudadas" />
+              {proxima ? (
+                <p>
+                  {plano.feitas.length ? "Próxima" : "Primeira"}: {nomeDaEtapa(dados.etapas[proxima]!)}
+                  {plano.datas[proxima] && `, ${dataCurta(plano.datas[proxima])}`}
+                </p>
+              ) : <p>Você terminou o panorama.</p>}
+              {atrasadas > 0 && <p>{atrasadas === 1 ? "1 etapa passou da data." : `${atrasadas} etapas passaram da data.`}</p>}
+              <div className="andamento-acoes">
+                {proxima && <Link className="botao principal" to={`/panorama/${proxima}`}>{plano.feitas.length ? "Continuar" : "Começar"}</Link>}
+                {proxima && (
+                  <button type="button" className="botao" onClick={() => setMontando(true)}>
+                    <Icone nome="agenda" /> {temDatas ? "Mudar cronograma" : "Montar cronograma"}
+                  </button>
+                )}
+              </div>
+            </section>
+          )}
+
+          <div className="abas">
+            {(Object.keys(ORDENS) as Ordem[]).map((o) => (
+              <button key={o} type="button" aria-pressed={ordem === o} onClick={() => trocar(o)}>{ORDENS[o]}</button>
+            ))}
+          </div>
+          <p className="discreto">
+            {ordem === "biblia"
+              ? "Dos primeiros passos até o Apocalipse, livro por livro, com os temas de cada um."
+              : "Os livros na época em que os fatos aconteceram ou em que foram escritos. Datas aproximadas; a de Jó, Joel e Obadias é incerta."}
+          </p>
+
+          {dados.ordens[ordem].map((parte) => (
+            <section key={parte.titulo} className="parte">
+              <h2>{parte.titulo}</h2>
+              {parte.quando && <p className="discreto">{parte.quando}</p>}
+              <ol className="etapas">
+                {parte.etapas.map((id) => {
+                  const etapa = dados.etapas[id]!;
+                  const feita = plano?.feitas.includes(id);
+                  const data = plano?.datas[id];
+                  const temas = etapa.quadros.map((q) => dados.quadros.find((x) => x.id === q)!.titulo);
+                  return (
+                    <li key={id}>
+                      <Link to={`/panorama/${id}`}>
+                        <span className={feita ? "etapa-marca feita" : "etapa-marca"}>{feita && <Icone nome="feito" />}</span>
+                        <span>
+                          <strong>{nomeDaEtapa(etapa)}{feita && <span className="so-leitor"> (estudada)</span>}</strong>
+                          {etapa.livro && <span>{dados.livros[etapa.livro]!.tema}</span>}
+                          {temas.length > 0 && <span className="etapa-temas">{temas.join(", ")}</span>}
+                        </span>
+                        {data && <span className={data < hoje ? "etapa-data passou" : "etapa-data"}>{dataCurta(data)}</span>}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ))}
+          <CreditoPanorama />
+        </>
+      )}
+      {montando && dados && plano && (
+        <MontarCronograma dados={dados} plano={plano} ordem={temDatas ? plano.ordem : ordem} aoSalvar={salvar} aoFechar={() => setMontando(false)} />
+      )}
+    </main>
+  );
+}
+
+function MontarCronograma({ dados, plano, ordem: inicial, aoSalvar, aoFechar }: {
+  dados: Dados;
+  plano: Plano;
+  ordem: Ordem;
+  aoSalvar: (plano: Plano) => void;
+  aoFechar: () => void;
+}) {
+  const [ordem, setOrdem] = useState(inicial);
+  const [dias, setDias] = useState(plano.dias.length ? plano.dias : [1, 3, 5]);
+  const [inicio, setInicio] = useState(hojeLocal());
+  const datas = inicio ? montarDatas(sequencia(dados, ordem), plano.feitas, inicio, dias) : {};
+  const fim = Object.values(datas).at(-1);
+
+  function salvar(evento: FormEvent) {
+    evento.preventDefault();
+    if (!fim) return;
+    localStorage.setItem(CHAVE_ORDEM, ordem);
+    aoSalvar({ ...plano, ordem, dias, datas });
+    aoFechar();
+  }
+
+  return (
+    <Dialogo rotulo="Cronograma de estudos" aoFechar={aoFechar}>
+      <h2>Cronograma de estudos</h2>
+      <form className="formulario" onSubmit={salvar}>
+        <div>
+          <label htmlFor="plano-ordem">Sequência</label>
+          <select id="plano-ordem" value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)}>
+            {(Object.keys(ORDENS) as Ordem[]).map((o) => <option key={o} value={o}>{ORDENS[o]}</option>)}
+          </select>
+        </div>
+        <fieldset className="dias-semana">
+          <legend>Dias de estudo</legend>
+          {DIAS.map((nome, dia) => (
+            <label key={nome}>
+              <input
+                type="checkbox"
+                checked={dias.includes(dia)}
+                onChange={(e) => setDias(e.target.checked ? [...dias, dia].sort() : dias.filter((d) => d !== dia))}
+              />
+              {nome}
+            </label>
+          ))}
+        </fieldset>
+        <div>
+          <label htmlFor="plano-inicio">Começar em</label>
+          <input id="plano-inicio" type="date" value={inicio} onChange={(e) => setInicio(e.target.value)} required />
+        </div>
+        <p className="discreto" aria-live="polite">
+          {fim ? `Uma etapa por dia de estudo. Termina em ${dataLonga(fim)}.` : "Escolha ao menos um dia da semana e a data de início."}
+        </p>
+        <div className="dialogo-acoes">
+          {Object.keys(plano.datas).length > 0 && (
+            <button type="button" className="botao afastado" onClick={() => { aoSalvar({ ...plano, dias: [], datas: {} }); aoFechar(); }}>
+              Tirar datas
+            </button>
+          )}
+          <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
+          <button className="botao principal" disabled={!fim}>Salvar</button>
+        </div>
+      </form>
+    </Dialogo>
+  );
+}
+
+/** O item tocado ao abrir uma passagem, para voltar a ele. A altura não serve: os versículos chegam depois e empurram a página. */
+let tocado: { id: string; n: number } | undefined;
+const botoesDaEtapa = () => [...document.querySelectorAll<HTMLElement>(".etapa-tela .ligadas button")];
+
+export function TelaEtapa({ id }: { id: string }) {
+  const { dados, plano, salvar, ...avisos } = usePanorama();
+  const navegar = useNavigate();
+  const voltou = useNavigationType() === "POP";
+  const { key } = useLocation();
+  const posicionada = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!dados || posicionada.current) return;
+    posicionada.current = true;
+    const alvo = voltou && tocado?.id === id ? botoesDaEtapa()[tocado.n] : undefined;
+    if (alvo) alvo.scrollIntoView({ block: "center" });
+    else window.scrollTo(0, 0);
+    tocado = undefined;
+  }, [dados, id, voltou, key]);
+
+  const etapa = dados?.etapas[id];
+  const ordem = ordemEscolhida(plano);
+  const lista = dados ? sequencia(dados, ordem) : [];
+  const n = lista.indexOf(id);
+  const feita = plano?.feitas.includes(id) ?? false;
+
+  function abrir(referencia: string) {
+    tocado = { id, n: botoesDaEtapa().indexOf(document.activeElement as HTMLElement) };
+    void navegar(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(referencia))}`, { state: { voltar: "ao panorama" } });
+  }
+
+  function marcar() {
+    if (!plano) return;
+    const feitas = feita ? plano.feitas.filter((f) => f !== id) : [...plano.feitas, id];
+    const { [id]: _, ...datas } = plano.datas;
+    salvar({ ...plano, feitas, datas });
+  }
+
+  const vizinha = (passo: number) => {
+    const outra = lista[n + passo];
+    return n >= 0 && outra ? { id: outra, nome: nomeDaEtapa(dados!.etapas[outra]!) } : undefined;
+  };
+  const [antes, depois] = [vizinha(-1), vizinha(1)];
+
+  return (
+    <main className="pagina etapa-tela">
+      <Link className="voltar" to="/panorama"><Icone nome="voltar" /> Panorama</Link>
+      <Avisos {...avisos} />
+      {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
+      {dados && !etapa && <p className="discreto">Esta etapa não existe.</p>}
+      {dados && etapa && (
+        <>
+          <header>
+            <p className="discreto">Etapa {n + 1} de {lista.length}{plano?.datas[id] && `, ${dataCurta(plano.datas[id])}`}</p>
+            <h1>{nomeDaEtapa(etapa)}</h1>
+          </header>
+          <div className="estudo panorama">
+            {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
+            {id === "cristo" && (
+              <section>
+                <h3>Livro por livro</h3>
+                <ul className="ligadas">
+                  {dados.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((livro) => (
+                    <li key={livro}>
+                      <button type="button" onClick={() => void navegar(`/panorama/${livro}`)}>
+                        <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {dados.livros[livro]!.cristo}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {etapa.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados.quadros.find((x) => x.id === q)!} abrir={abrir} />)}
+          </div>
+          {plano && (
+            <button type="button" className={feita ? "botao" : "botao principal"} onClick={marcar}>
+              <Icone nome="feito" /> {feita ? "Estudada. Tocar para desmarcar" : "Marcar como estudada"}
+            </button>
+          )}
+          <nav className="etapa-vizinhas" aria-label="Outras etapas">
+            {antes && <Link className="botao" to={`/panorama/${antes.id}`}><Icone nome="voltar" /> {antes.nome}</Link>}
+            {depois && <Link className="botao seguinte" to={`/panorama/${depois.id}`}>{depois.nome} <Icone nome="avancar" /></Link>}
+          </nav>
+          <CreditoPanorama />
+        </>
+      )}
+    </main>
+  );
+}

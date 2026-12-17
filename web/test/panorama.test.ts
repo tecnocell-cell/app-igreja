@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { livros, type Capitulos, type Local } from "../src/biblia";
-import { localDoTrecho, localNoLivro, tempoDeLeitura, type Panorama } from "../src/panorama";
+import { figuras } from "../src/figuras";
+import { gravuras } from "../src/gravuras";
+import { localDoTrecho, localNoLivro, sequencia, tempoDeLeitura, type Panorama } from "../src/panorama";
 
 const ler = <T>(nome: string): T => JSON.parse(readFileSync(new URL(`../public/biblia/${nome}.json`, import.meta.url), "utf8"));
 const panorama = ler<Panorama>("panorama");
@@ -42,10 +44,24 @@ test("as partes cobrem o livro inteiro, sem buraco nem repetição", () => {
   }
 });
 
-test("cada grupo de quadros aparece uma vez só, e os nomes não se repetem dentro do quadro", () => {
-  const grupos = panorama.quadros.map((q) => q.grupo).filter((g, i, todos) => g !== todos[i - 1]);
-  assert.equal(new Set(grupos).size, grupos.length);
+test("as duas ordens passam uma vez por cada etapa, e cada livro e cada quadro está em uma só", () => {
+  const ids = Object.keys(panorama.etapas).sort();
+  for (const ordem of ["biblia", "fatos"] as const) assert.deepEqual(sequencia(panorama, ordem).sort(), ids);
+  const etapas = sequencia(panorama, "biblia").map((id) => panorama.etapas[id]!);
+  assert.deepEqual(etapas.flatMap((e) => e.livro ?? []), livros.map((l) => l.id));
+  assert.deepEqual(etapas.flatMap((e) => e.quadros), panorama.quadros.map((q) => q.id));
   for (const q of panorama.quadros) assert.equal(new Set(q.itens.map((i) => i.nome)).size, q.itens.length, q.id);
+});
+
+test("toda ilustração pertence a um quadro", () => {
+  for (const id of Object.keys(figuras)) assert.ok(panorama.quadros.some((q) => q.id === id), id);
+});
+
+test("toda gravura existe e pertence a um livro ou quadro", () => {
+  for (const [id, g] of Object.entries(gravuras)) {
+    assert.ok(id in panorama.livros || panorama.quadros.some((q) => q.id === id), id);
+    assert.ok(existsSync(new URL(`../public/gravuras/${g.arquivo}.webp`, import.meta.url)), g.arquivo);
+  }
 });
 
 test("os quadros apontam para trechos que existem", () => {

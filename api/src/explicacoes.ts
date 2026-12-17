@@ -21,8 +21,7 @@ async function reunir(pasta: string, livro: string, capitulo: number, versiculo:
   const texto = versos?.[versiculo - 1];
   if (!versos || !texto) throw inexistente();
 
-  const [kingJames, original, lexico] = await Promise.all([
-    ler<string[][]>(`estudo/kjv/${livro}.json`),
+  const [original, lexico] = await Promise.all([
     ler<Original>(`estudo/original/${livro}.json`),
     ler<Lexico>("estudo/lexico.json"),
   ]);
@@ -31,7 +30,6 @@ async function reunir(pasta: string, livro: string, capitulo: number, versiculo:
     referencia: `${livro} ${capitulo}:${versiculo}`,
     texto,
     trecho: versos.slice(inicio, versiculo + 4).map((t, i) => `${inicio + i + 1} ${t}`),
-    king_james: kingJames[capitulo - 1]?.[versiculo - 1] ?? "",
     original: (original.capitulos[capitulo - 1]?.[versiculo - 1] ?? []).map((indice) => {
       const [forma, som, numero] = original.palavras[indice]!;
       return [forma, som, lexico[numero]?.[3]].filter(Boolean).join(" | ");

@@ -6,20 +6,17 @@ import { destacarTermos, escreverReferencia, lerCodigo, procurar, separarPalavra
 
 const ler = <T>(nome: string): T => JSON.parse(readFileSync(new URL(`../public/${nome}`, import.meta.url), "utf8"));
 
-test("King James, original e referências seguem os mesmos versículos da Bíblia em português", () => {
+test("original e referências seguem os mesmos versículos da Bíblia em português", () => {
   const lexico = ler<Lexico>("estudo/lexico.json");
   let versiculos = 0;
   for (const { id } of livros) {
     const formato = (c: unknown[][]) => c.map((v) => v.length);
     const texto = ler<Capitulos>(`biblia/${id}.json`);
     const portugues = formato(texto);
-    const kjv = ler<Capitulos>(`estudo/kjv/${id}.json`);
     const original = ler<Original>(`estudo/original/${id}.json`);
     const referencias = ler<string[][][]>(`estudo/referencias/${id}.json`);
-    assert.deepEqual(formato(kjv), portugues, id);
     assert.deepEqual(formato(original.capitulos), portugues, id);
     assert.deepEqual(formato(referencias), portugues, id);
-    assert.ok(kjv.flat().every(Boolean), id);
     original.capitulos.forEach((capitulo, c) =>
       capitulo.forEach((verso, v) => {
         const palavras = separarPalavras(texto[c]![v]!);
@@ -30,7 +27,7 @@ test("King James, original e referências seguem os mesmos versículos da Bíbli
       }),
     );
     for (const codigo of referencias.flat(2)) assert.ok(lerCodigo(codigo).de > 0, codigo);
-    versiculos += kjv.flat().length;
+    versiculos += texto.flat().length;
   }
   assert.equal(versiculos, 31_102);
   assert.ok(lexico.G0026![2].includes("amor"));

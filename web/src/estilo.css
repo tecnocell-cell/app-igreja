@@ -828,7 +828,7 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
   background: none;
   color: var(--tinta-2);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
   text-decoration: none;
   cursor: pointer;
 }
@@ -837,7 +837,9 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .menu [aria-current="page"] { color: var(--mata); font-weight: 700; }
 .menu [aria-current="page"] .icone { fill: color-mix(in srgb, var(--mata) 22%, transparent); }
 .pagina-larga { width: min(100%, 68rem); }
+@media (max-width: 55.99rem) { .menu > .so-largo { display: none; } }
 @media (min-width: 56rem) {
+  .menu > .so-estreito { display: none; }
   .casca { --menu: 0px; display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
   .menu {
     position: sticky;
@@ -1069,6 +1071,25 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 
 .aviso-versao { margin: 0 0.5rem 0.75rem; font-size: 0.9375rem; }
 
+/* Aviso de versão nova, acima do menu do celular */
+.versao-nova {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(var(--menu, 0px) + 0.75rem);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: min(26rem, 100vw - 1.5rem);
+  padding: 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: var(--sombra);
+  font-weight: 700;
+}
+
 /* Panorama bíblico */
 .leitura-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0.5rem 0.5rem; }
 .leitura-titulo h2 { margin: 0; }
@@ -1083,7 +1104,6 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .panorama-ficha dd { margin: 0; }
 .quadro { border-bottom: 1px solid var(--linha); }
 .quadro summary { padding-block: 0.8rem; font-weight: 700; cursor: pointer; }
-.panorama .quadro-grupo { margin: 1.5rem 0 0.25rem; color: var(--mata); }
 .figura { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0.25rem auto 0.75rem; }
 .figura text { fill: var(--tinta); font-size: 12.5px; }
 .figura .fig-forte { font-weight: 700; }
@@ -1114,3 +1134,45 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .agenda-lista p, .agenda-lista .busca { margin: 0; }
 .datas summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
 .datas ul { margin: 0 0 0.5rem; padding-left: 1.25rem; list-style: disc; }
+
+.gravura { margin: 0.25rem 0 0.75rem; }
+.gravura img { display: block; width: auto; max-width: 100%; height: auto; max-height: 34rem; margin-inline: auto; border-radius: 8px; }
+.gravura figcaption { margin-top: 0.4rem; color: var(--tinta-2); font-size: 0.9375rem; text-align: center; }
+
+/* Telas do panorama e da Escola Bíblica: as duas são listas de passos, com marca de feito e data */
+.mais-opcoes { display: grid; gap: 0.5rem; }
+.mais-opcoes > * { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.andamento { display: grid; gap: 0.6rem; margin-block: 0.75rem 1.25rem; padding: 1rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.andamento progress { width: 100%; height: 0.75rem; accent-color: var(--mata); }
+.andamento-acoes, .licao-acoes, .licao-leituras { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.parte { margin-top: 1.75rem; }
+.parte h2 { font-size: 1.375rem; }
+.revista-topo { display: flex; align-items: start; justify-content: space-between; gap: 0.75rem; }
+.etapas { display: grid; margin-top: 0.6rem; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.etapas li + li { border-top: 1px solid var(--linha); }
+.etapas a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.7rem 0.9rem; color: inherit; text-decoration: none; }
+.etapas a:focus-visible { outline-offset: -3px; }
+.etapas strong, .etapas a > span > span:not(.so-leitor) { display: block; }
+.etapa-temas, .etapa-data { color: var(--tinta-2); font-size: 0.9375rem; }
+.etapa-data { white-space: nowrap; }
+.etapa-data.passou { color: var(--perigo); font-weight: 700; }
+.etapa-marca { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--borda-campo); border-radius: 50%; }
+.etapa-marca.feita { border-color: var(--mata); background: var(--mata); color: var(--sobre-mata); }
+.etapa-marca .icone { width: 1.1rem; height: 1.1rem; }
+@media (hover: hover) { .etapas a:hover { background: var(--relevo); } }
+.etapa-tela > .botao { margin-top: 1.5rem; }
+.etapa-vizinhas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem 1.5rem; }
+.etapa-vizinhas .seguinte { margin-left: auto; }
+.dias-semana { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.dias-semana legend { margin-bottom: 0.25rem; padding: 0; font-weight: 700; font-size: 0.9375rem; }
+.dias-semana label, .escolha { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; margin: 0; font-size: 1rem; cursor: pointer; }
+.dias-semana label { padding: 0 0.7rem; border: 1px solid var(--borda-campo); border-radius: 10px; }
+.dias-semana input, .escolha input, .licoes-achadas input[type="checkbox"] { width: 1.35rem; min-height: 0; height: 1.35rem; margin: 0; accent-color: var(--mata); }
+.licoes-achadas { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.licoes-achadas li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+.licao { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.5rem; }
+.licao section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; justify-items: start; }
+.licao .texto-formatado { font-size: 1.1875rem; line-height: 1.6; }
+.licao .aureo { justify-items: stretch; padding: 1rem; border-radius: 12px; background: var(--marca); color: var(--sobre-marca); }
+.aureo p { font-size: 1.1875rem; font-weight: 700; }
+.voltar-botao { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; }

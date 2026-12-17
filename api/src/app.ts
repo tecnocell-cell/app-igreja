@@ -6,6 +6,7 @@ import { criarAgenda } from "./agenda.js";
 import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { slidesDosTopicos, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
@@ -86,6 +87,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
 
   const api = express.Router();
+  // Uma revista inteira vai de uma vez. Abaixo de 1 MB, que é o limite comum dos proxies.
+  api.use("/revistas", express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -275,6 +278,44 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.delete("/agenda/:id", async (req, res) => {
     await agendaDe(res).excluir(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+
+  const escolaDe = (res: Response) => criarEscola(db, contaDe(res).id);
+  api.get("/revistas", async (_req, res) => {
+    res.json(await escolaDe(res).listar());
+  });
+  api.post("/revistas", async (req, res) => {
+    const { licoes, ...campos } = esquemas.novaRevista.parse(req.body);
+    res.status(201).json(await escolaDe(res).criar(campos, licoes));
+  });
+  api.post("/revistas/:id/licoes", async (req, res) => {
+    const { licoes } = esquemas.novasLicoes.parse(req.body);
+    res.status(201).json(await escolaDe(res).juntar(esquemas.id.parse(req.params.id), licoes));
+  });
+  api.patch("/revistas/:id", async (req, res) => {
+    res.json(await escolaDe(res).editar(esquemas.id.parse(req.params.id), esquemas.edicaoRevista.parse(req.body)));
+  });
+  api.delete("/revistas/:id", async (req, res) => {
+    await escolaDe(res).excluir(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.get("/licoes/:id", async (req, res) => {
+    res.json(await escolaDe(res).obter(esquemas.id.parse(req.params.id)));
+  });
+  api.patch("/licoes/:id", async (req, res) => {
+    res.json(await escolaDe(res).editarLicao(esquemas.id.parse(req.params.id), esquemas.edicaoLicao.parse(req.body)));
+  });
+  api.delete("/licoes/:id", async (req, res) => {
+    await escolaDe(res).excluirLicao(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+
+  api.get("/plano-estudo", async (_req, res) => {
+    res.json(await escolaDe(res).plano());
+  });
+  api.put("/plano-estudo", async (req, res) => {
+    await escolaDe(res).guardarPlano(esquemas.planoEstudo.parse(req.body));
     res.status(204).end();
   });
 

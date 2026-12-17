@@ -9,10 +9,10 @@ import {
   destacarTermos, escreverReferencia, originalDoCapitulo, procurarNaBiblia,
   type Achado, type PalavraOriginal,
 } from "./estudo";
-import { Estudo, Interlinear, TextoKingJames } from "./EstudoVersiculo";
+import { Estudo, Interlinear } from "./EstudoVersiculo";
 import { PainelPanorama } from "./PainelPanorama";
 import {
-  carregarVersao, emIngles, escreverLeitura, lerLeitura, trocarPrincipal, versoes,
+  carregarVersao, escreverLeitura, lerLeitura, trocarPrincipal, versoes,
   type Ao, type Leitura, type Versao,
 } from "./versoes";
 
@@ -40,10 +40,6 @@ interface Textos {
   original?: PalavraOriginal[][];
 }
 
-/** O versículo numa versão; a King James tem marcas próprias. */
-function TextoDaVersao({ versao, texto }: { versao: Versao; texto: string }) {
-  return emIngles(versao) ? <TextoKingJames texto={texto} /> : texto;
-}
 const RESULTADOS_POR_VEZ = 60;
 
 // Ao reabrir sem referência, volta para onde a pessoa estava lendo.
@@ -54,8 +50,10 @@ const numeros = (quantos: number) => Array.from({ length: quantos }, (_, i) => i
 // Mais que isso não se lê do fundo da igreja; aí se projeta um versículo por vez.
 const MAXIMO_NO_TELAO = 700;
 
-export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
+export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar }: {
   referencia?: string;
+  /** Tela que abriu esta passagem, como "ao panorama". */
+  voltar?: string;
   /** Sem ele, a Bíblia é uma tela do app, e não uma gaveta sobre o púlpito. */
   aoFechar?: () => void;
   /** Referência que está no telão agora. */
@@ -253,15 +251,13 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
   const textoDe = (versao: Versao, n: number) => (versao === "livre" ? versos : doCapitulo?.versos[versao])?.[n - 1];
   // Enquanto o texto escolhido não chega, ou sem ele no aparelho, fica a Bíblia Livre.
   const principal: Versao = leituraEm.principal === "livre" || doCapitulo?.versos[leituraEm.principal] ? leituraEm.principal : "livre";
-  // O telão e o estudo são em português, mesmo com a leitura em inglês.
-  const emPortugues: Versao = emIngles(principal) ? "livre" : principal;
-  const textoAtivo = ativo ? textoDe(emPortugues, ativo) : undefined;
+  const textoAtivo = ativo ? textoDe(principal, ativo) : undefined;
   const noAlvo = (n: number) => local?.de !== undefined && n >= local.de && n <= (local.ate ?? local.de);
 
   function botaoProjetar(de: number, ate: number) {
     if (!aoProjetar || !local) return null;
     const escolhidos = versos
-      .map((_, i) => ({ numero: i + 1, texto: textoDe(emPortugues, i + 1) ?? "" }))
+      .map((_, i) => ({ numero: i + 1, texto: textoDe(principal, i + 1) ?? "" }))
       .filter((v) => v.texto && v.numero >= de && v.numero <= ate);
     const tamanho = escolhidos.reduce((soma, v) => soma + v.texto.length, 0);
     if (!escolhidos.length || (escolhidos.length > 1 && tamanho > MAXIMO_NO_TELAO)) return null;
@@ -346,6 +342,11 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
             </div>
           </div>
         )}
+        {voltar && !origem && !resultado && (
+          <button type="button" className="botao-texto" onClick={() => void navegar(-1)}>
+            <Icone nome="voltar" /> Voltar {voltar}
+          </button>
+        )}
         {origem && !resultado && (
           <button type="button" className="botao-texto" onClick={() => void ir(origem)}>
             <Icone nome="voltar" /> Voltar a {escreverReferencia(origem)}
@@ -377,11 +378,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
             </h2>
             {!resultado.achados.length && (
               <p className="discreto">
-                {emIngles(resultado.versao)
-                  ? "A busca está na King James, em inglês. Para buscar em português, troque o texto da leitura."
-                  : resultado.versao === "almeida"
-                    ? "A Almeida de 1911 usa a grafia antiga, como “elle” e “sancto”. Para buscar com a grafia de hoje, troque o texto da leitura."
-                    : "Confira a grafia ou tente menos palavras."}
+                Confira a grafia ou tente menos palavras.
               </p>
             )}
             <ul className="ligadas">
@@ -389,7 +386,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
                 <li key={`${a.livro} ${a.capitulo}:${a.de}`}>
                   <button type="button" onClick={() => { setBusca(""); void ir(a); }}>
                     <strong>{escreverReferencia(a)}</strong>{" "}
-                    <span lang={emIngles(resultado.versao) ? "en" : undefined}>
+                    <span>
                       {destacarTermos(a.texto, resultado.termos).map((p, i) => (p.achado ? <b key={i}>{p.texto}</b> : p.texto))}
                     </span>
                   </button>
@@ -426,7 +423,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
             <ol>
               {versos.map((_, i) => {
                 const n = i + 1;
-                const verso = <TextoDaVersao versao={principal} texto={textoDe(principal, n) ?? ""} />;
+                const verso = textoDe(principal, n) ?? "";
                 const ao = leituraEm.ao;
                 const aoLado = ao && ao !== "original" && ao !== principal ? textoDe(ao, n) : undefined;
                 const palavras = ao === "original" ? doCapitulo?.original?.[i] : undefined;
@@ -440,7 +437,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
                     >
                       <span><sup>{n}</sup> {marcas[n] ? <mark className={marcas[n]}>{verso}</mark> : verso}</span>
                       {aoLado && ao && ao !== "original" && (
-                        <span className="paralelo"><TextoDaVersao versao={ao} texto={aoLado} /></span>
+                        <span className="paralelo">{aoLado}</span>
                       )}
                       {palavras && <Interlinear livro={local.livro} palavras={palavras} />}
                     </button>
@@ -489,7 +486,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
               Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles.{" "}
               <a href="/biblia/LICENCA.txt" target="_blank" rel="noreferrer">Licença CC BY 3.0 BR</a>
               <br />
-              Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc., CC BY-SA 4.0. Almeida atualizada: JFAAL, © Marcos Cristiano Alves Ferreira, setembro de 2024, CC BY 3.0 BR. Almeida de 1911 e King James de 1769, domínio público. Original e dicionário: <a href="https://www.stepbible.org" target="_blank" rel="noreferrer">STEP Bible</a>,
+              Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc., CC BY-SA 4.0. Almeida atualizada: JFAAL, © Marcos Cristiano Alves Ferreira, setembro de 2024, CC BY 3.0 BR. Original e dicionário: <a href="https://www.stepbible.org" target="_blank" rel="noreferrer">STEP Bible</a>,
               CC BY 4.0. Passagens ligadas: <a href="https://www.openbible.info" target="_blank" rel="noreferrer">OpenBible.info</a>, CC BY.{" "}
               <a href="/estudo/LICENCA.txt" target="_blank" rel="noreferrer">Fontes e mudanças</a>
             </p>
@@ -531,7 +528,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
           <aside className="estudo-lado" aria-label="Estudo do versículo">
             {estudo || (
               <p className="discreto">
-                Toque num versículo para ver a explicação, a King James, as palavras originais e as passagens ligadas a ele.
+                Toque num versículo para ver a explicação, as palavras originais e as passagens ligadas a ele.
               </p>
             )}
           </aside>

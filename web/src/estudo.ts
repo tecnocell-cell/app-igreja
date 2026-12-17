@@ -6,9 +6,9 @@ export interface PalavraOriginal {
   som: string;
   /** Número de Strong. A letra no fim separa palavras diferentes com o mesmo número. */
   numero: string;
-  /** A palavra que a traduz neste versículo ou, sem correspondência segura, o sentido em inglês. */
+  /** A palavra que a traduz neste versículo ou, sem correspondência segura, como ela costuma ser traduzida. Pode ficar vazia. */
   sentido: string;
-  emIngles: boolean;
+  geral: boolean;
 }
 export interface Original {
   palavras: [forma: string, som: string, numero: string][];
@@ -20,20 +20,19 @@ export interface Original {
 export type Verbete = [forma: string, som: string, portugues: string[], ingles: string, vezes: number];
 export type Lexico = Record<string, Verbete>;
 
-export const kingJames = (livro: string) => carregarArquivo<Capitulos>(`/estudo/kjv/${livro}.json`);
 export const carregarLexico = () => carregarArquivo<Lexico>("/estudo/lexico.json");
 const originais = (livro: string) => carregarArquivo<Original>(`/estudo/original/${livro}.json`);
 
 /** As palavras de cada versículo do capítulo, na ordem do original. */
 export async function originalDoCapitulo(livro: string, capitulo: number): Promise<PalavraOriginal[][]> {
-  const [{ palavras, capitulos, ligacoes }, portugues] = await Promise.all([originais(livro), carregarLivro(livro)]);
+  const [{ palavras, capitulos, ligacoes }, portugues, lexico] = await Promise.all([originais(livro), carregarLivro(livro), carregarLexico()]);
   return (capitulos[capitulo - 1] ?? []).map((verso, v) => {
     const texto = separarPalavras(portugues[capitulo - 1]![v]!);
     return verso.map((i, p) => {
       const [forma, som, numero] = palavras[i]!;
       const ligacao = ligacoes[capitulo - 1]![v]![p]!;
-      const emIngles = typeof ligacao === "string";
-      return { forma, som, numero, sentido: emIngles ? ligacao : texto[ligacao]!, emIngles };
+      const geral = typeof ligacao === "string";
+      return { forma, som, numero, sentido: geral ? lexico[numero]?.[2][0] ?? "" : texto[ligacao]!, geral };
     });
   });
 }
@@ -133,7 +132,7 @@ export const podeBaixar = () => "caches" in window && "serviceWorker" in navigat
 
 async function situacao() {
   const { arquivos, bytes } = await carregarArquivo<{ arquivos: string[]; bytes: number }>("/estudo/lista.json");
-  const cache = await caches.open("estudo");
+  const cache = await caches.open("estudo-3");
   const guardados = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
   return { cache, bytes, total: arquivos.length, faltam: arquivos.map((a) => `/estudo/${a}`).filter((a) => !guardados.has(a)) };
 }

@@ -2370,8 +2370,269 @@
  },
  "quadros": [
   {
+   "id": "comecar",
+   "titulo": "Por onde começar",
+   "nota": "Um caminho para quem está lendo a Bíblia pela primeira vez. Um capítulo por dia já basta.",
+   "itens": [
+    {
+     "nome": "Conheça Jesus",
+     "quando": "16 capítulos",
+     "texto": "O Evangelho mais curto",
+     "ref": "Marcos 1"
+    },
+    {
+     "nome": "Entenda para que ele veio",
+     "quando": "21 capítulos",
+     "texto": "Encontros e conversas com Jesus",
+     "ref": "João 1"
+    },
+    {
+     "nome": "Veja como tudo começou",
+     "quando": "50 capítulos",
+     "texto": "Criação, queda e promessa",
+     "ref": "Gênesis 1"
+    },
+    {
+     "nome": "Acompanhe o resgate",
+     "quando": "20 capítulos",
+     "texto": "Da escravidão ao Sinai",
+     "ref": "Êxodo 1-20"
+    },
+    {
+     "nome": "Aprenda a orar",
+     "quando": "1 por dia",
+     "texto": "Leia um salmo junto com os outros livros",
+     "ref": "Salmos 1"
+    },
+    {
+     "nome": "Veja a igreja nascer",
+     "quando": "28 capítulos",
+     "texto": "O evangelho sai de Jerusalém",
+     "ref": "Atos 1"
+    },
+    {
+     "nome": "Firme-se na fé",
+     "quando": "6 capítulos",
+     "texto": "O que Deus fez e como viver por isso",
+     "ref": "Efésios 1"
+    }
+   ]
+  },
+  {
+   "id": "biblia",
+   "titulo": "O que é a Bíblia",
+   "nota": "A palavra vem do grego e quer dizer “livros”. É uma biblioteca que conta uma só história.",
+   "itens": [
+    {
+     "nome": "66 livros",
+     "texto": "São 39 no Antigo Testamento e 27 no Novo, reunidos num só volume.",
+     "ref": "Lucas 24:44"
+    },
+    {
+     "nome": "Palavra de Deus",
+     "texto": "Deus falou por meio de pessoas. Elas escreveram com o próprio jeito, conduzidas pelo Espírito.",
+     "ref": "2 Pedro 1:20-21"
+    },
+    {
+     "nome": "Útil para a vida",
+     "texto": "Serve para ensinar, corrigir e preparar quem crê para toda boa obra.",
+     "ref": "2 Timóteo 3:16-17"
+    },
+    {
+     "nome": "O centro é Cristo",
+     "texto": "Jesus disse que as Escrituras falam dele. Ler sem procurá-lo é perder o assunto principal.",
+     "ref": "João 5:39-40"
+    },
+    {
+     "nome": "Luz para andar",
+     "texto": "Ela mostra o próximo passo, e não apenas informa.",
+     "ref": "Salmos 119:105"
+    }
+   ]
+  },
+  {
+   "id": "confiavel",
+   "titulo": "Por que confiar na Bíblia",
+   "nota": "Razões que ajudam a conversar com quem tem dúvidas. Elas não tomam o lugar da fé.",
+   "itens": [
+    {
+     "nome": "Unidade",
+     "texto": "Foram muitos escritores, em séculos diferentes, e a mesma história de resgate do começo ao fim.",
+     "ref": "Lucas 24:27"
+    },
+    {
+     "nome": "Muitas cópias antigas",
+     "texto": "O Novo Testamento chegou até nós em milhares de manuscritos. Comparando uns com os outros, os estudiosos localizam os erros de cópia.",
+     "ref": "Lucas 1:1-4"
+    },
+    {
+     "nome": "Manuscritos do mar Morto",
+     "quando": "Achados a partir de 1947",
+     "texto": "Trouxeram cópias do Antigo Testamento cerca de mil anos mais velhas que as usadas até então, e o texto se mostrou bem preservado.",
+     "ref": "Isaías 40:8"
+    },
+    {
+     "nome": "Testemunhas",
+     "texto": "Os apóstolos afirmam ter visto e ouvido o que contam.",
+     "ref": "1 João 1:1-3"
+    },
+    {
+     "nome": "Jesus confiou nela",
+     "texto": "Ele citou as Escrituras como palavra que não falha.",
+     "ref": "João 10:35"
+    }
+   ]
+  },
+  {
+   "id": "composicao",
+   "titulo": "Como a Bíblia se divide",
+   "nota": "Os livros estão reunidos por tipo, e não pela data dos fatos. Para ver a sequência da história, escolha “Ordem dos fatos” no panorama.",
+   "itens": [
+    {
+     "nome": "Pentateuco",
+     "quando": "5 livros",
+     "texto": "Das origens até a entrada da terra prometida.",
+     "ref": "Gênesis 1:1"
+    },
+    {
+     "nome": "Históricos",
+     "quando": "12 livros",
+     "texto": "A vida de Israel na terra, a queda e a volta do exílio.",
+     "ref": "Josué 1:1-9"
+    },
+    {
+     "nome": "Poéticos",
+     "quando": "5 livros",
+     "texto": "Oração, sabedoria, sofrimento e amor em forma de poesia.",
+     "ref": "Salmos 1"
+    },
+    {
+     "nome": "Profetas",
+     "quando": "17 livros",
+     "texto": "Cinco maiores e doze menores. O nome fala do tamanho do livro, e não da importância.",
+     "ref": "Isaías 1:1"
+    },
+    {
+     "nome": "Evangelhos",
+     "quando": "4 livros",
+     "texto": "A vida, a morte e a ressurreição de Jesus.",
+     "ref": "Marcos 1:1"
+    },
+    {
+     "nome": "Atos",
+     "quando": "1 livro",
+     "texto": "A igreja se espalha de Jerusalém até Roma.",
+     "ref": "Atos 1:8"
+    },
+    {
+     "nome": "Cartas de Paulo",
+     "quando": "13 livros",
+     "texto": "Escritas a igrejas e a pessoas.",
+     "ref": "Romanos 1:1-7"
+    },
+    {
+     "nome": "Cartas gerais",
+     "quando": "8 livros",
+     "texto": "De Hebreus a Judas.",
+     "ref": "Hebreus 1:1-4"
+    },
+    {
+     "nome": "Apocalipse",
+     "quando": "1 livro",
+     "texto": "A vitória final do Cordeiro.",
+     "ref": "Apocalipse 1:1-3"
+    }
+   ]
+  },
+  {
+   "id": "estilos",
+   "titulo": "Tipos de texto",
+   "nota": "Cada tipo pede um jeito de ler. Poesia não se lê como lei, nem parábola como reportagem.",
+   "itens": [
+    {
+     "nome": "Narrativa",
+     "texto": "Conta o que aconteceu. Nem tudo o que é contado é aprovado.",
+     "ref": "2 Samuel 11"
+    },
+    {
+     "nome": "Lei",
+     "texto": "Pergunte o que ela ensinava a Israel e como Cristo a cumpre.",
+     "ref": "Mateus 5:17"
+    },
+    {
+     "nome": "Poesia",
+     "texto": "Usa imagens e repete ideias com outras palavras.",
+     "ref": "Salmos 23"
+    },
+    {
+     "nome": "Sabedoria",
+     "texto": "Mostra como a vida costuma funcionar; não são promessas automáticas.",
+     "ref": "Provérbios 22:6"
+    },
+    {
+     "nome": "Profecia",
+     "texto": "Fala primeiro ao povo da época e, muitas vezes, aponta para adiante.",
+     "ref": "Miqueias 5:2"
+    },
+    {
+     "nome": "Parábola",
+     "texto": "Procure a lição principal, sem dar um sentido a cada detalhe.",
+     "ref": "Lucas 15:11-32"
+    },
+    {
+     "nome": "Carta",
+     "texto": "Responde a problemas reais. Descubra qual era a pergunta.",
+     "ref": "1 Coríntios 7:1"
+    },
+    {
+     "nome": "Apocalíptico",
+     "texto": "Fala por símbolos, muitos deles tirados do Antigo Testamento.",
+     "ref": "Apocalipse 5:5-6"
+    }
+   ]
+  },
+  {
+   "id": "escrita",
+   "titulo": "Como a Bíblia foi escrita",
+   "nota": "Cerca de quarenta escritores, ao longo de mais de mil anos.",
+   "itens": [
+    {
+     "nome": "Hebraico",
+     "quando": "Quase todo o Antigo Testamento",
+     "texto": "A língua de Israel, escrita da direita para a esquerda.",
+     "ref": "Gênesis 1:1"
+    },
+    {
+     "nome": "Aramaico",
+     "quando": "Trechos de Esdras e Daniel",
+     "texto": "Era a língua do comércio e dos impérios. Jesus também a falava.",
+     "ref": "Marcos 5:41"
+    },
+    {
+     "nome": "Grego",
+     "quando": "Todo o Novo Testamento",
+     "texto": "O grego do povo, entendido em quase todo o Império Romano.",
+     "ref": "João 19:20"
+    },
+    {
+     "nome": "Gente de toda parte",
+     "texto": "Um médico, pescadores, reis, um criador de ovelhas, um cobrador de impostos.",
+     "ref": "Amós 7:14-15"
+    },
+    {
+     "nome": "Lugares difíceis",
+     "texto": "Parte foi escrita na prisão, e o Apocalipse nasceu na ilha de Patmos.",
+     "ref": "Apocalipse 1:9"
+    },
+    {
+     "nome": "Rolos e pergaminhos",
+     "texto": "Escrevia-se em papiro e em couro preparado. Capítulos e versículos só foram numerados muitos séculos depois.",
+     "ref": "2 Timóteo 4:13"
+    }
+   ]
+  },
+  {
    "id": "tempo",
-   "grupo": "Visão geral",
    "titulo": "Linha do tempo",
    "nota": "As datas antigas são aproximadas, e algumas são discutidas entre os estudiosos.",
    "itens": [
@@ -2461,106 +2722,253 @@
    ]
   },
   {
-   "id": "comecar",
-   "grupo": "Visão geral",
-   "titulo": "Por onde começar",
-   "nota": "Um caminho para quem está lendo a Bíblia pela primeira vez. Um capítulo por dia já basta.",
+   "id": "historia",
+   "titulo": "Uma só história",
+   "nota": "O fio que liga Gênesis a Apocalipse. Antes de pregar um texto, veja em que ponto da história ele está.",
    "itens": [
     {
-     "nome": "Conheça Jesus",
-     "quando": "16 capítulos",
-     "texto": "O Evangelho mais curto",
-     "ref": "Marcos 1"
+     "nome": "Criação",
+     "texto": "Deus faz tudo bom e coloca o ser humano para cuidar do mundo com ele.",
+     "ref": "Gênesis 1:26-31"
     },
     {
-     "nome": "Entenda para que ele veio",
-     "quando": "21 capítulos",
-     "texto": "Encontros e conversas com Jesus",
-     "ref": "João 1"
+     "nome": "Queda",
+     "texto": "O pecado separa as pessoas de Deus, umas das outras e da própria terra.",
+     "ref": "Gênesis 3"
     },
     {
-     "nome": "Veja como tudo começou",
-     "quando": "50 capítulos",
-     "texto": "Criação, queda e promessa",
-     "ref": "Gênesis 1"
+     "nome": "Promessa",
+     "texto": "Deus escolhe Abraão para que todas as famílias sejam abençoadas.",
+     "ref": "Gênesis 12:1-3"
     },
     {
-     "nome": "Acompanhe o resgate",
-     "quando": "20 capítulos",
-     "texto": "Da escravidão ao Sinai",
-     "ref": "Êxodo 1-20"
+     "nome": "Povo",
+     "texto": "Israel é libertado e recebe a lei, mas não consegue guardá-la.",
+     "ref": "Êxodo 19:3-6"
     },
     {
-     "nome": "Aprenda a orar",
-     "quando": "1 por dia",
-     "texto": "Leia um salmo junto com os outros livros",
-     "ref": "Salmos 1"
+     "nome": "Rei",
+     "texto": "Deus promete a Davi um reino sem fim.",
+     "ref": "2 Samuel 7:12-16"
     },
     {
-     "nome": "Veja a igreja nascer",
-     "quando": "28 capítulos",
-     "texto": "O evangelho sai de Jerusalém",
-     "ref": "Atos 1"
+     "nome": "Cristo",
+     "texto": "O Filho vem, morre no lugar dos pecadores e ressuscita.",
+     "ref": "Gálatas 4:4-5"
     },
     {
-     "nome": "Firme-se na fé",
-     "quando": "6 capítulos",
-     "texto": "O que Deus fez e como viver por isso",
-     "ref": "Efésios 1"
+     "nome": "Igreja",
+     "texto": "Gente de todas as nações anuncia essa notícia no poder do Espírito.",
+     "ref": "Atos 1:8"
+    },
+    {
+     "nome": "Nova criação",
+     "texto": "Deus mora com o seu povo, e a morte acaba.",
+     "ref": "Apocalipse 21:1-5"
     }
    ]
   },
   {
-   "id": "trindade",
-   "grupo": "Visão geral",
-   "titulo": "A Trindade",
-   "nota": "Um só Deus em três pessoas. A palavra não está na Bíblia; resume o que ela ensina. O desenho é o antigo “escudo da fé”, usado desde a Idade Média.",
+   "id": "versoes",
+   "titulo": "Versões em português",
+   "nota": "Nenhuma tradução é perfeita. Para preparar uma mensagem, compare uma mais literal com uma mais simples.",
    "itens": [
     {
-     "nome": "Há um só Deus",
-     "texto": "A base de tudo",
-     "ref": "Deuteronômio 6:4"
+     "nome": "Almeida Corrigida (ARC)",
+     "quando": "Mais literal",
+     "texto": "Linguagem clássica, muito usada nas igrejas pentecostais."
     },
     {
-     "nome": "O Pai é Deus",
-     "texto": "De quem vêm todas as coisas",
-     "ref": "1 Coríntios 8:6"
+     "nome": "Almeida Corrigida Fiel (ACF)",
+     "quando": "Mais literal",
+     "texto": "Segue o mesmo texto grego das Bíblias antigas, chamado Texto Recebido."
     },
     {
-     "nome": "O Filho é Deus",
-     "texto": "O Verbo estava com Deus e era Deus",
-     "ref": "João 1:1"
+     "nome": "Almeida Atualizada (ARA)",
+     "quando": "Mais literal",
+     "texto": "Português formal, com texto revisto a partir de manuscritos mais antigos."
     },
     {
-     "nome": "O Espírito Santo é Deus",
-     "texto": "Mentir a ele é mentir a Deus",
-     "ref": "Atos 5:3-4"
+     "nome": "Nova Almeida Atualizada (NAA)",
+     "quando": "Mais literal",
+     "texto": "Mantém o jeito da Almeida em português de hoje."
     },
     {
-     "nome": "São pessoas distintas",
-     "texto": "No batismo, o Filho está na água, o Espírito desce e o Pai fala",
-     "ref": "Mateus 3:16-17"
+     "nome": "King James (BKJ)",
+     "quando": "Mais literal",
+     "texto": "Tradução para o português ligada à Bíblia inglesa de 1611."
     },
     {
-     "nome": "Um nome, três pessoas",
-     "texto": "A ordem de batizar",
-     "ref": "Mateus 28:19"
+     "nome": "Nova Versão Internacional (NVI)",
+     "quando": "Equilibrada",
+     "texto": "Busca fidelidade e leitura fácil ao mesmo tempo."
     },
     {
-     "nome": "Juntos na salvação",
-     "texto": "O Pai escolhe, o Filho resgata, o Espírito sela",
-     "ref": "Efésios 1:3-14"
+     "nome": "Nova Versão Transformadora (NVT)",
+     "quando": "Mais simples",
+     "texto": "Frases claras, boas para ler em voz alta."
     },
     {
-     "nome": "Cuidado com comparações",
-     "texto": "Água, ovo ou trevo sempre falham em algum ponto. Melhor ficar com o que o texto diz",
-     "ref": "2 Coríntios 13:14"
+     "nome": "Linguagem de Hoje (NTLH)",
+     "quando": "Mais simples",
+     "texto": "Vocabulário do dia a dia, boa para quem está começando."
+    },
+    {
+     "nome": "A Mensagem",
+     "quando": "Paráfrase",
+     "texto": "Reconta o texto com outras palavras. Serve de apoio, e não de base para o estudo."
+    },
+    {
+     "nome": "Neste app",
+     "texto": "A Bíblia Livre, a Almeida atualizada e a King James em inglês. As outras têm direitos reservados."
+    }
+   ]
+  },
+  {
+   "id": "criacao",
+   "titulo": "Os dias da criação",
+   "nota": "Nos três primeiros dias Deus forma os espaços; nos três seguintes, enche cada um. Os cristãos discutem a duração dos dias, mas concordam em quem criou.",
+   "itens": [
+    {
+     "nome": "Dia 1",
+     "texto": "Luz, separada das trevas.",
+     "ref": "Gênesis 1:3-5"
+    },
+    {
+     "nome": "Dia 2",
+     "texto": "Céu e águas, cada um no seu lugar.",
+     "ref": "Gênesis 1:6-8"
+    },
+    {
+     "nome": "Dia 3",
+     "texto": "Terra seca, plantas e árvores.",
+     "ref": "Gênesis 1:9-13"
+    },
+    {
+     "nome": "Dia 4",
+     "texto": "Sol, lua e estrelas, para marcar os tempos.",
+     "ref": "Gênesis 1:14-19"
+    },
+    {
+     "nome": "Dia 5",
+     "texto": "Peixes e aves.",
+     "ref": "Gênesis 1:20-23"
+    },
+    {
+     "nome": "Dia 6",
+     "texto": "Animais da terra e o ser humano, homem e mulher, à imagem de Deus.",
+     "ref": "Gênesis 1:24-31"
+    },
+    {
+     "nome": "Dia 7",
+     "texto": "Deus descansa e abençoa o dia.",
+     "ref": "Gênesis 2:1-3"
+    }
+   ]
+  },
+  {
+   "id": "patriarcas",
+   "titulo": "De Adão a José",
+   "nota": "As idades são as que o texto traz em Gênesis.",
+   "itens": [
+    {
+     "nome": "Adão",
+     "quando": "930 anos",
+     "texto": "O primeiro homem.",
+     "ref": "Gênesis 5:3-5"
+    },
+    {
+     "nome": "Sete",
+     "quando": "912 anos",
+     "texto": "Nasce depois da morte de Abel.",
+     "ref": "Gênesis 5:6-8"
+    },
+    {
+     "nome": "Enoque",
+     "quando": "365 anos",
+     "texto": "Andou com Deus, e Deus o levou.",
+     "ref": "Gênesis 5:21-24"
+    },
+    {
+     "nome": "Matusalém",
+     "quando": "969 anos",
+     "texto": "A vida mais longa registrada na Bíblia.",
+     "ref": "Gênesis 5:25-27"
+    },
+    {
+     "nome": "Noé",
+     "quando": "950 anos",
+     "texto": "Construiu a arca e recomeçou com a família.",
+     "ref": "Gênesis 9:28-29"
+    },
+    {
+     "nome": "Abraão",
+     "quando": "175 anos",
+     "texto": "Saiu sem saber para onde ia, confiando na promessa.",
+     "ref": "Gênesis 25:7-8"
+    },
+    {
+     "nome": "Isaque",
+     "quando": "180 anos",
+     "texto": "O filho prometido.",
+     "ref": "Gênesis 35:28-29"
+    },
+    {
+     "nome": "Jacó",
+     "quando": "147 anos",
+     "texto": "Recebeu o nome de Israel; seus doze filhos deram origem às tribos.",
+     "ref": "Gênesis 47:28"
+    },
+    {
+     "nome": "José",
+     "quando": "110 anos",
+     "texto": "Vendido pelos irmãos, salvou a família da fome.",
+     "ref": "Gênesis 50:22-26"
+    }
+   ]
+  },
+  {
+   "id": "nacoes",
+   "titulo": "Os povos depois do dilúvio",
+   "nota": "Gênesis 10 liga os povos conhecidos aos três filhos de Noé. As regiões são aproximadas.",
+   "itens": [
+    {
+     "nome": "Jafé",
+     "quando": "Norte e oeste",
+     "texto": "Povos do lado do mar, na direção da Ásia Menor e da Europa.",
+     "ref": "Gênesis 10:2-5"
+    },
+    {
+     "nome": "Cam",
+     "quando": "Sul e Canaã",
+     "texto": "Egito, Cuxe, na região ao sul do Egito, e os cananeus.",
+     "ref": "Gênesis 10:6-20"
+    },
+    {
+     "nome": "Sem",
+     "quando": "Leste",
+     "texto": "Povos da Mesopotâmia e da Arábia. Dele vem a família de Abraão.",
+     "ref": "Gênesis 10:21-31"
+    },
+    {
+     "nome": "Babel",
+     "texto": "Os homens querem fazer um nome para si, e Deus os espalha.",
+     "ref": "Gênesis 11:1-9"
+    },
+    {
+     "nome": "Pentecostes",
+     "texto": "O evangelho é ouvido em muitas línguas: os espalhados começam a ser reunidos.",
+     "ref": "Atos 2:5-11"
+    },
+    {
+     "nome": "Cuidado",
+     "texto": "Noé amaldiçoou Canaã, e não Cam nem os povos africanos. Usar esse texto para defender racismo é torcer a Bíblia.",
+     "ref": "Gênesis 9:25-27"
     }
    ]
   },
   {
    "id": "arca",
-   "grupo": "Antigo Testamento",
    "titulo": "A arca de Noé",
    "nota": "Medidas de Gênesis 6, contando o côvado com 45 centímetros. O desenho é só uma ideia de tamanho: o texto não descreve a forma.",
    "itens": [
@@ -2611,8 +3019,81 @@
    ]
   },
   {
+   "id": "moria",
+   "titulo": "Isaque e Jesus",
+   "nota": "Hebreus 11:19 diz que Abraão recebeu Isaque de volta como uma figura. As semelhanças ajudam a pregar, mas só em Jesus o sacrifício aconteceu.",
+   "itens": [
+    {
+     "nome": "O filho amado",
+     "texto": "Deus pede a Abraão o filho que ele ama; o Pai entrega o Filho amado.",
+     "ref": "Gênesis 22:2"
+    },
+    {
+     "nome": "A madeira",
+     "texto": "Isaque sobe com a lenha nas costas; Jesus sai carregando a cruz.",
+     "ref": "João 19:17"
+    },
+    {
+     "nome": "A entrega",
+     "texto": "Não se fala em resistência de Isaque; Jesus dá a vida porque quer.",
+     "ref": "João 10:17-18"
+    },
+    {
+     "nome": "O substituto",
+     "texto": "Um carneiro morre no lugar de Isaque; Jesus morre no nosso.",
+     "ref": "Gênesis 22:13"
+    },
+    {
+     "nome": "O terceiro dia",
+     "texto": "Abraão vê o lugar no terceiro dia; Jesus ressuscita no terceiro dia.",
+     "ref": "1 Coríntios 15:3-4"
+    },
+    {
+     "nome": "A diferença",
+     "texto": "Isaque foi poupado. Deus não poupou o próprio Filho.",
+     "ref": "Romanos 8:32"
+    }
+   ]
+  },
+  {
+   "id": "jose",
+   "titulo": "José e Jesus",
+   "nota": "O Novo Testamento não chama José de figura de Cristo, mas Estêvão conta a história dele ao falar de um povo que rejeita quem Deus envia.",
+   "itens": [
+    {
+     "nome": "Amado pelo pai",
+     "texto": "José era o preferido de Jacó; do céu se ouve: este é o meu Filho amado.",
+     "ref": "Gênesis 37:3"
+    },
+    {
+     "nome": "Rejeitado pelos seus",
+     "texto": "Os irmãos o odiaram; Jesus veio para os seus, e eles não o receberam.",
+     "ref": "João 1:11"
+    },
+    {
+     "nome": "Vendido por prata",
+     "texto": "José por vinte moedas, Jesus por trinta.",
+     "ref": "Gênesis 37:28"
+    },
+    {
+     "nome": "Condenado sem culpa",
+     "texto": "José foi para a prisão por uma mentira.",
+     "ref": "Gênesis 39:19-20"
+    },
+    {
+     "nome": "Levantado",
+     "texto": "Da prisão ao governo do Egito; da cruz à direita de Deus.",
+     "ref": "Gênesis 41:39-41"
+    },
+    {
+     "nome": "Perdoou e salvou",
+     "texto": "Ele reconhece o mal que fizeram e vê que Deus o usou para salvar muita gente.",
+     "ref": "Gênesis 50:19-21"
+    }
+   ]
+  },
+  {
    "id": "pragas",
-   "grupo": "Antigo Testamento",
    "titulo": "As dez pragas do Egito",
    "nota": "O texto diz que Deus julgou os deuses do Egito (Êxodo 12:12). A ligação de cada praga com um deus é dos estudiosos, e não do texto bíblico.",
    "itens": [
@@ -2669,8 +3150,86 @@
    ]
   },
   {
+   "id": "pascoa",
+   "titulo": "A primeira Páscoa",
+   "nota": "A noite em que Israel deixou o Egito.",
+   "itens": [
+    {
+     "nome": "O cordeiro",
+     "texto": "Um por família, macho e sem defeito.",
+     "ref": "Êxodo 12:3-5"
+    },
+    {
+     "nome": "O sangue",
+     "texto": "Marcado na porta, era o sinal para a casa ser poupada.",
+     "ref": "Êxodo 12:7-13"
+    },
+    {
+     "nome": "O pão sem fermento",
+     "texto": "Saíram às pressas; não dava tempo de a massa crescer.",
+     "ref": "Êxodo 12:39"
+    },
+    {
+     "nome": "As ervas amargas",
+     "texto": "Lembravam a amargura da escravidão.",
+     "ref": "Êxodo 12:8"
+    },
+    {
+     "nome": "A memória",
+     "texto": "Os filhos perguntariam, e os pais contariam a história.",
+     "ref": "Êxodo 12:24-27"
+    },
+    {
+     "nome": "A Ceia",
+     "texto": "Foi numa refeição de Páscoa que Jesus falou do seu corpo e do seu sangue.",
+     "ref": "Lucas 22:14-20"
+    },
+    {
+     "nome": "Cristo, nossa Páscoa",
+     "texto": "Paulo faz a ligação com todas as letras.",
+     "ref": "1 Coríntios 5:7-8"
+    }
+   ]
+  },
+  {
+   "id": "deserto",
+   "titulo": "Por que 40 anos no deserto",
+   "nota": "Do monte Sinai, ou Horebe, até Cades-Barneia eram onze dias de caminho (Deuteronômio 1:2).",
+   "itens": [
+    {
+     "nome": "Doze espias",
+     "texto": "Passam quarenta dias olhando a terra e voltam com os frutos.",
+     "ref": "Números 13:1-25"
+    },
+    {
+     "nome": "Dez com medo",
+     "texto": "Viram gigantes e se acharam gafanhotos.",
+     "ref": "Números 13:31-33"
+    },
+    {
+     "nome": "Dois com fé",
+     "texto": "Josué e Calebe lembram que o Senhor está com o povo.",
+     "ref": "Números 14:6-9"
+    },
+    {
+     "nome": "A sentença",
+     "texto": "Um ano para cada dia; a geração que não creu não entraria.",
+     "ref": "Números 14:26-35"
+    },
+    {
+     "nome": "O cuidado",
+     "texto": "Mesmo assim não faltou comida, e a roupa não se gastou.",
+     "ref": "Deuteronômio 8:2-5"
+    },
+    {
+     "nome": "O aviso",
+     "texto": "Hoje, se ouvirem a voz dele, não endureçam o coração.",
+     "ref": "Hebreus 3:7-19"
+    }
+   ]
+  },
+  {
    "id": "tabernaculo",
-   "grupo": "Antigo Testamento",
    "titulo": "O tabernáculo",
    "nota": "Planta fora de escala. O pátio media cerca de 45 por 22 metros, e a tenda, cerca de 13 por 4,5. Os números seguem o caminho de quem entrava.",
    "itens": [
@@ -2722,8 +3281,64 @@
    ]
   },
   {
+   "id": "leis",
+   "titulo": "Três tipos de lei",
+   "nota": "A divisão é uma ajuda dos estudiosos; o texto bíblico não separa as leis assim. A contagem de 613 mandamentos vem da tradição judaica.",
+   "itens": [
+    {
+     "nome": "Moral",
+     "texto": "O caráter de Deus e o certo e o errado, como nos Dez Mandamentos.",
+     "ref": "Êxodo 20:1-17"
+    },
+    {
+     "nome": "Cerimonial",
+     "texto": "Sacrifícios, pureza e festas. Apontava para Cristo.",
+     "ref": "Hebreus 10:1"
+    },
+    {
+     "nome": "Civil",
+     "texto": "A justiça do dia a dia da nação de Israel.",
+     "ref": "Êxodo 22:1-15"
+    },
+    {
+     "nome": "O resumo de Jesus",
+     "texto": "Amar a Deus com tudo o que somos e ao próximo como a nós mesmos.",
+     "ref": "Mateus 22:36-40"
+    }
+   ]
+  },
+  {
+   "id": "moises",
+   "titulo": "A vida de Moisés",
+   "nota": "Três períodos de quarenta anos. Estêvão dá as duas primeiras marcas em Atos 7.",
+   "itens": [
+    {
+     "nome": "No palácio",
+     "quando": "Do nascimento aos 40 anos",
+     "texto": "Salvo das águas e criado pela filha do faraó.",
+     "ref": "Êxodo 2:1-10"
+    },
+    {
+     "nome": "No deserto de Midiã",
+     "quando": "Dos 40 aos 80 anos",
+     "texto": "Foge, cuida de ovelhas e encontra Deus na sarça.",
+     "ref": "Êxodo 3:1-12"
+    },
+    {
+     "nome": "À frente do povo",
+     "quando": "Dos 80 aos 120 anos",
+     "texto": "Enfrenta o faraó, recebe a lei e conduz Israel até a fronteira.",
+     "ref": "Deuteronômio 34:1-7"
+    },
+    {
+     "nome": "Como pregar",
+     "texto": "Deus usou tanto a escola do palácio quanto os anos esquecidos no deserto.",
+     "ref": "Hebreus 11:24-27"
+    }
+   ]
+  },
+  {
    "id": "ofertas",
-   "grupo": "Antigo Testamento",
    "titulo": "As cinco ofertas",
    "nota": "Levítico 1 a 7.",
    "itens": [
@@ -2756,7 +3371,6 @@
   },
   {
    "id": "festas",
-   "grupo": "Antigo Testamento",
    "titulo": "As festas de Israel",
    "nota": "A lista principal está em Levítico 23.",
    "itens": [
@@ -2811,8 +3425,73 @@
    ]
   },
   {
+   "id": "censos",
+   "titulo": "Os dois censos",
+   "nota": "O nome do livro vem dessas contagens de homens com vinte anos ou mais, prontos para a guerra. Os levitas foram contados à parte.",
+   "itens": [
+    {
+     "nome": "No Sinai",
+     "quando": "603.550 homens",
+     "texto": "A geração que saiu do Egito.",
+     "ref": "Números 1:44-46"
+    },
+    {
+     "nome": "Em Moabe",
+     "quando": "601.730 homens",
+     "texto": "Quase quarenta anos depois, uma geração nova.",
+     "ref": "Números 26:51"
+    },
+    {
+     "nome": "Quem restou",
+     "texto": "Da primeira lista, só Calebe e Josué entraram na terra.",
+     "ref": "Números 26:63-65"
+    },
+    {
+     "nome": "Como pregar",
+     "texto": "A geração muda, e a promessa continua de pé.",
+     "ref": "Números 23:19"
+    }
+   ]
+  },
+  {
+   "id": "refugio",
+   "titulo": "As cidades de refúgio",
+   "nota": "Seis cidades para quem matasse alguém sem querer. A pessoa ficava protegida da vingança até o julgamento.",
+   "itens": [
+    {
+     "nome": "A oeste do Jordão",
+     "texto": "Quedes, Siquém e Hebrom.",
+     "ref": "Josué 20:7"
+    },
+    {
+     "nome": "A leste do Jordão",
+     "texto": "Bezer, Ramote e Golã.",
+     "ref": "Josué 20:8"
+    },
+    {
+     "nome": "Como funcionava",
+     "texto": "O fugitivo contava o caso na porta da cidade, e os líderes o recebiam.",
+     "ref": "Josué 20:4-5"
+    },
+    {
+     "nome": "Até quando",
+     "texto": "Ficava ali até o julgamento e a morte do sumo sacerdote; só então voltava para casa.",
+     "ref": "Josué 20:6"
+    },
+    {
+     "nome": "Quem não podia",
+     "texto": "O assassino que matou de propósito não encontrava abrigo.",
+     "ref": "Números 35:16-21"
+    },
+    {
+     "nome": "Cristo, o refúgio",
+     "texto": "Hebreus fala de correr para o refúgio, agarrados à esperança.",
+     "ref": "Hebreus 6:18-20"
+    }
+   ]
+  },
+  {
    "id": "juizes",
-   "grupo": "Antigo Testamento",
    "titulo": "Os juízes",
    "nota": "Os doze líderes do livro, na ordem em que aparecem. Abimeleque tomou o poder e não conta como juiz.",
    "itens": [
@@ -2879,8 +3558,204 @@
    ]
   },
   {
+   "id": "davi",
+   "titulo": "Davi e Jesus",
+   "nota": "Jesus é chamado de Filho de Davi. Davi falhou; o seu descendente, não.",
+   "itens": [
+    {
+     "nome": "Ungido em Belém",
+     "texto": "Um pastor escolhido quando ninguém apostava nele.",
+     "ref": "1 Samuel 16:11-13"
+    },
+    {
+     "nome": "Golias",
+     "texto": "Davi venceu sozinho, e o povo inteiro ganhou a vitória dele. Antes de pregar sobre os seus gigantes, pregue sobre quem lutou por você.",
+     "ref": "1 Samuel 17:45-50"
+    },
+    {
+     "nome": "Perseguido",
+     "texto": "Fugiu de Saul e não se vingou quando pôde.",
+     "ref": "1 Samuel 24:4-7"
+    },
+    {
+     "nome": "Rei",
+     "texto": "Reinou quarenta anos, primeiro em Hebrom e depois em Jerusalém.",
+     "ref": "2 Samuel 5:1-5"
+    },
+    {
+     "nome": "Pecador",
+     "texto": "Com Bate-Seba e Urias, mostra que também precisava de um Salvador.",
+     "ref": "Salmos 51:1-4"
+    },
+    {
+     "nome": "A promessa",
+     "texto": "Deus daria a um filho dele o trono para sempre.",
+     "ref": "Lucas 1:31-33"
+    }
+   ]
+  },
+  {
+   "id": "salomao",
+   "titulo": "Salomão e a divisão do reino",
+   "nota": "Como um reino rico se partiu em dois.",
+   "itens": [
+    {
+     "nome": "O pedido",
+     "texto": "Podendo pedir qualquer coisa, pediu sabedoria.",
+     "ref": "1 Reis 3:5-14"
+    },
+    {
+     "nome": "O templo",
+     "quando": "Sete anos de obra",
+     "texto": "A presença de Deus enche a casa.",
+     "ref": "1 Reis 8:10-13"
+    },
+    {
+     "nome": "A fama",
+     "texto": "A rainha de Sabá vem de longe para ouvi-lo.",
+     "ref": "1 Reis 10:1-9"
+    },
+    {
+     "nome": "O desvio",
+     "texto": "As muitas esposas levam o coração dele a outros deuses.",
+     "ref": "1 Reis 11:1-10"
+    },
+    {
+     "nome": "A resposta dura",
+     "texto": "Roboão promete um peso maior, e dez tribos vão embora.",
+     "ref": "1 Reis 12:12-20"
+    },
+    {
+     "nome": "Norte e sul",
+     "quando": "Por volta de 930 a.C.",
+     "texto": "Israel fica com Jeroboão; Judá, com a família de Davi.",
+     "ref": "1 Reis 12:20-24"
+    }
+   ]
+  },
+  {
+   "id": "reis-israel",
+   "titulo": "Reis de Israel, o reino do norte",
+   "nota": "Datas aproximadas. Nenhum destes reis recebe aprovação completa no texto.",
+   "itens": [
+    {
+     "nome": "Jeroboão I",
+     "quando": "930 a 909 a.C.",
+     "texto": "Ergue bezerros de ouro em Betel e Dã",
+     "ref": "1 Reis 12:25-33"
+    },
+    {
+     "nome": "Nadabe",
+     "quando": "909 a 908 a.C.",
+     "texto": "Morto por Baasa",
+     "ref": "1 Reis 15:25-31"
+    },
+    {
+     "nome": "Baasa",
+     "quando": "908 a 886 a.C.",
+     "texto": "Acaba com a família de Jeroboão e repete os seus pecados",
+     "ref": "1 Reis 15:33-16:7"
+    },
+    {
+     "nome": "Elá",
+     "quando": "886 a 885 a.C.",
+     "texto": "Morto por Zinri",
+     "ref": "1 Reis 16:8-14"
+    },
+    {
+     "nome": "Zinri",
+     "quando": "885 a.C.",
+     "texto": "Sete dias de reinado",
+     "ref": "1 Reis 16:15-20"
+    },
+    {
+     "nome": "Onri",
+     "quando": "885 a 874 a.C.",
+     "texto": "Funda Samaria, a nova capital",
+     "ref": "1 Reis 16:21-28"
+    },
+    {
+     "nome": "Acabe",
+     "quando": "874 a 853 a.C.",
+     "texto": "Com Jezabel, espalha o culto a Baal",
+     "ref": "1 Reis 16:29-34"
+    },
+    {
+     "nome": "Acazias",
+     "quando": "853 a 852 a.C.",
+     "texto": "Serve a Baal",
+     "ref": "1 Reis 22:51-53"
+    },
+    {
+     "nome": "Jorão",
+     "quando": "852 a 841 a.C.",
+     "texto": "Tira a coluna de Baal, mas mantém os bezerros",
+     "ref": "2 Reis 3:1-3"
+    },
+    {
+     "nome": "Jeú",
+     "quando": "841 a 814 a.C.",
+     "texto": "Acaba com o culto a Baal, mas não com os bezerros",
+     "ref": "2 Reis 10:28-36"
+    },
+    {
+     "nome": "Jeoacaz",
+     "quando": "814 a 798 a.C.",
+     "texto": "Pede socorro e é ouvido",
+     "ref": "2 Reis 13:1-9"
+    },
+    {
+     "nome": "Jeoás",
+     "quando": "798 a 782 a.C.",
+     "texto": "Visita Eliseu doente",
+     "ref": "2 Reis 13:10-19"
+    },
+    {
+     "nome": "Jeroboão II",
+     "quando": "793 a 753 a.C.",
+     "texto": "Riqueza e fronteiras largas; tempo de Amós",
+     "ref": "2 Reis 14:23-29"
+    },
+    {
+     "nome": "Zacarias",
+     "quando": "753 a.C.",
+     "texto": "Seis meses; fim da casa de Jeú",
+     "ref": "2 Reis 15:8-12"
+    },
+    {
+     "nome": "Salum",
+     "quando": "752 a.C.",
+     "texto": "Um mês",
+     "ref": "2 Reis 15:13-16"
+    },
+    {
+     "nome": "Menaém",
+     "quando": "752 a 742 a.C.",
+     "texto": "Paga tributo à Assíria",
+     "ref": "2 Reis 15:17-22"
+    },
+    {
+     "nome": "Pecaías",
+     "quando": "742 a 740 a.C.",
+     "texto": "Morto por Peca",
+     "ref": "2 Reis 15:23-26"
+    },
+    {
+     "nome": "Peca",
+     "quando": "752 a 732 a.C.",
+     "texto": "Perde terras para a Assíria; a contagem dos seus anos é discutida",
+     "ref": "2 Reis 15:27-31"
+    },
+    {
+     "nome": "Oseias",
+     "quando": "732 a 722 a.C.",
+     "texto": "O último; Samaria cai",
+     "ref": "2 Reis 17:1-6"
+    }
+   ]
+  },
+  {
    "id": "reis-juda",
-   "grupo": "Antigo Testamento",
    "titulo": "Reis de Judá, o reino do sul",
    "nota": "Datas aproximadas; alguns reinados se sobrepõem porque pai e filho governaram juntos. O resumo segue a avaliação do próprio texto.",
    "itens": [
@@ -3007,130 +3882,7 @@
    ]
   },
   {
-   "id": "reis-israel",
-   "grupo": "Antigo Testamento",
-   "titulo": "Reis de Israel, o reino do norte",
-   "nota": "Datas aproximadas. Nenhum destes reis recebe aprovação completa no texto.",
-   "itens": [
-    {
-     "nome": "Jeroboão I",
-     "quando": "930 a 909 a.C.",
-     "texto": "Ergue bezerros de ouro em Betel e Dã",
-     "ref": "1 Reis 12:25-33"
-    },
-    {
-     "nome": "Nadabe",
-     "quando": "909 a 908 a.C.",
-     "texto": "Morto por Baasa",
-     "ref": "1 Reis 15:25-31"
-    },
-    {
-     "nome": "Baasa",
-     "quando": "908 a 886 a.C.",
-     "texto": "Acaba com a família de Jeroboão e repete os seus pecados",
-     "ref": "1 Reis 15:33-16:7"
-    },
-    {
-     "nome": "Elá",
-     "quando": "886 a 885 a.C.",
-     "texto": "Morto por Zinri",
-     "ref": "1 Reis 16:8-14"
-    },
-    {
-     "nome": "Zinri",
-     "quando": "885 a.C.",
-     "texto": "Sete dias de reinado",
-     "ref": "1 Reis 16:15-20"
-    },
-    {
-     "nome": "Onri",
-     "quando": "885 a 874 a.C.",
-     "texto": "Funda Samaria, a nova capital",
-     "ref": "1 Reis 16:21-28"
-    },
-    {
-     "nome": "Acabe",
-     "quando": "874 a 853 a.C.",
-     "texto": "Com Jezabel, espalha o culto a Baal",
-     "ref": "1 Reis 16:29-34"
-    },
-    {
-     "nome": "Acazias",
-     "quando": "853 a 852 a.C.",
-     "texto": "Serve a Baal",
-     "ref": "1 Reis 22:51-53"
-    },
-    {
-     "nome": "Jorão",
-     "quando": "852 a 841 a.C.",
-     "texto": "Tira a coluna de Baal, mas mantém os bezerros",
-     "ref": "2 Reis 3:1-3"
-    },
-    {
-     "nome": "Jeú",
-     "quando": "841 a 814 a.C.",
-     "texto": "Acaba com o culto a Baal, mas não com os bezerros",
-     "ref": "2 Reis 10:28-36"
-    },
-    {
-     "nome": "Jeoacaz",
-     "quando": "814 a 798 a.C.",
-     "texto": "Pede socorro e é ouvido",
-     "ref": "2 Reis 13:1-9"
-    },
-    {
-     "nome": "Jeoás",
-     "quando": "798 a 782 a.C.",
-     "texto": "Visita Eliseu doente",
-     "ref": "2 Reis 13:10-19"
-    },
-    {
-     "nome": "Jeroboão II",
-     "quando": "793 a 753 a.C.",
-     "texto": "Riqueza e fronteiras largas; tempo de Amós",
-     "ref": "2 Reis 14:23-29"
-    },
-    {
-     "nome": "Zacarias",
-     "quando": "753 a.C.",
-     "texto": "Seis meses; fim da casa de Jeú",
-     "ref": "2 Reis 15:8-12"
-    },
-    {
-     "nome": "Salum",
-     "quando": "752 a.C.",
-     "texto": "Um mês",
-     "ref": "2 Reis 15:13-16"
-    },
-    {
-     "nome": "Menaém",
-     "quando": "752 a 742 a.C.",
-     "texto": "Paga tributo à Assíria",
-     "ref": "2 Reis 15:17-22"
-    },
-    {
-     "nome": "Pecaías",
-     "quando": "742 a 740 a.C.",
-     "texto": "Morto por Peca",
-     "ref": "2 Reis 15:23-26"
-    },
-    {
-     "nome": "Peca",
-     "quando": "752 a 732 a.C.",
-     "texto": "Perde terras para a Assíria; a contagem dos seus anos é discutida",
-     "ref": "2 Reis 15:27-31"
-    },
-    {
-     "nome": "Oseias",
-     "quando": "732 a 722 a.C.",
-     "texto": "O último; Samaria cai",
-     "ref": "2 Reis 17:1-6"
-    }
-   ]
-  },
-  {
    "id": "profetas",
-   "grupo": "Antigo Testamento",
    "titulo": "Os profetas no tempo",
    "nota": "Datas aproximadas. Joel e Obadias ficam fora do gráfico porque a época deles é incerta.",
    "itens": [
@@ -3233,8 +3985,116 @@
    ]
   },
   {
+   "id": "povo",
+   "titulo": "Hebreu, israelita e judeu",
+   "nota": "Os nomes mudam com a história do povo.",
+   "itens": [
+    {
+     "nome": "Hebreu",
+     "quando": "Desde Abraão",
+     "texto": "Um nome muito usado quando estrangeiros falam do povo.",
+     "ref": "Gênesis 14:13"
+    },
+    {
+     "nome": "Israelita",
+     "quando": "Desde Jacó",
+     "texto": "Descendente de Jacó, que recebeu o nome de Israel.",
+     "ref": "Gênesis 32:28"
+    },
+    {
+     "nome": "Judeu",
+     "quando": "Desde o reino de Judá",
+     "texto": "Primeiro, quem era de Judá; depois do exílio, o povo todo.",
+     "ref": "Ester 2:5"
+    },
+    {
+     "nome": "Samaritano",
+     "quando": "Depois de 722 a.C.",
+     "texto": "Morador da região de Samaria, onde os assírios colocaram outros povos.",
+     "ref": "2 Reis 17:24-29"
+    },
+    {
+     "nome": "Em Cristo",
+     "texto": "Judeus e não judeus formam um só povo.",
+     "ref": "Efésios 2:14-16"
+    }
+   ]
+  },
+  {
+   "id": "volta",
+   "titulo": "A volta em três fases",
+   "nota": "Templo, Palavra e muros: cada líder cuidou de uma parte.",
+   "itens": [
+    {
+     "nome": "Zorobabel",
+     "quando": "A partir de 538 a.C.",
+     "texto": "Volta com o primeiro grupo e reconstrói o templo.",
+     "ref": "Esdras 3:8-13"
+    },
+    {
+     "nome": "Templo pronto",
+     "quando": "516 a.C.",
+     "texto": "Terminado depois de uma longa parada, com o incentivo de Ageu e Zacarias.",
+     "ref": "Esdras 6:14-16"
+    },
+    {
+     "nome": "Esdras",
+     "quando": "458 a.C.",
+     "texto": "Ensina a lei e chama o povo de volta a Deus.",
+     "ref": "Esdras 7:6-10"
+    },
+    {
+     "nome": "Neemias",
+     "quando": "445 a.C.",
+     "texto": "Levanta os muros em cinquenta e dois dias, com oposição o tempo todo.",
+     "ref": "Neemias 6:15-16"
+    },
+    {
+     "nome": "A leitura da lei",
+     "texto": "O povo ouve de pé, entende e chora; depois, festeja.",
+     "ref": "Neemias 8:1-12"
+    }
+   ]
+  },
+  {
+   "id": "coracao",
+   "titulo": "Coração de pedra, coração de carne",
+   "nota": "A promessa central de Ezequiel 36.",
+   "itens": [
+    {
+     "nome": "O problema",
+     "texto": "Um coração de pedra ouve e não responde.",
+     "ref": "Ezequiel 36:26"
+    },
+    {
+     "nome": "Quem age",
+     "texto": "Deus diz “eu darei, eu tirarei, eu porei”. A mudança começa nele.",
+     "ref": "Ezequiel 36:26-27"
+    },
+    {
+     "nome": "Água limpa",
+     "texto": "O perdão vem antes da obediência.",
+     "ref": "Ezequiel 36:25"
+    },
+    {
+     "nome": "O Espírito",
+     "texto": "Ele faz andar nos caminhos de Deus por dentro, e não só por obrigação.",
+     "ref": "Ezequiel 36:27"
+    },
+    {
+     "nome": "Ossos secos",
+     "texto": "O capítulo seguinte mostra a mesma coisa em imagem: Deus dá vida ao que estava morto.",
+     "ref": "Ezequiel 37:1-14"
+    },
+    {
+     "nome": "Em Jesus",
+     "texto": "Nascer da água e do Espírito lembra essa promessa.",
+     "ref": "João 3:5-8"
+    }
+   ]
+  },
+  {
    "id": "estatua",
-   "grupo": "Antigo Testamento",
    "titulo": "A estátua de Daniel 2",
    "nota": "O texto identifica a cabeça de ouro com Nabucodonosor (2:38). Os outros reinos são da leitura cristã mais comum; alguns estudiosos contam a Média e a Pérsia em separado e terminam na Grécia.",
    "itens": [
@@ -3277,8 +4137,86 @@
    ]
   },
   {
+   "id": "oseias",
+   "titulo": "O casamento de Oseias",
+   "nota": "A vida do profeta vira mensagem.",
+   "itens": [
+    {
+     "nome": "O casamento",
+     "texto": "Oseias se casa com Gômer, que é infiel.",
+     "ref": "Oseias 1:2-3"
+    },
+    {
+     "nome": "Os filhos",
+     "texto": "Os nomes deles anunciam o juízo.",
+     "ref": "Oseias 1:4-9"
+    },
+    {
+     "nome": "A traição",
+     "texto": "Israel corre atrás de outros deuses como quem troca de marido.",
+     "ref": "Oseias 2:5-8"
+    },
+    {
+     "nome": "A compra de volta",
+     "texto": "O profeta paga para trazer a esposa para casa.",
+     "ref": "Oseias 3:1-3"
+    },
+    {
+     "nome": "O amor de Deus",
+     "texto": "Ele não desiste, mesmo ferido.",
+     "ref": "Oseias 11:8-9"
+    },
+    {
+     "nome": "Em Cristo",
+     "texto": "Fomos comprados por preço.",
+     "ref": "1 Coríntios 6:19-20"
+    }
+   ]
+  },
+  {
+   "id": "malaquias",
+   "titulo": "As queixas de Malaquias",
+   "nota": "O livro anda por perguntas: Deus fala, e o povo responde “em quê?”.",
+   "itens": [
+    {
+     "nome": "Duvidar do amor",
+     "texto": "“Em que nos amaste?”",
+     "ref": "Malaquias 1:2-5"
+    },
+    {
+     "nome": "Dar a Deus o resto",
+     "texto": "Animais cegos e doentes no altar.",
+     "ref": "Malaquias 1:6-14"
+    },
+    {
+     "nome": "Ensinar errado",
+     "texto": "Sacerdotes que fazem muitos tropeçar.",
+     "ref": "Malaquias 2:7-9"
+    },
+    {
+     "nome": "Trair o casamento",
+     "texto": "Deus é testemunha entre o marido e a esposa.",
+     "ref": "Malaquias 2:13-16"
+    },
+    {
+     "nome": "Chamar o mal de bem",
+     "texto": "O povo se cansa de esperar justiça.",
+     "ref": "Malaquias 2:17"
+    },
+    {
+     "nome": "Roubar a Deus",
+     "texto": "Dízimos e ofertas retidos.",
+     "ref": "Malaquias 3:8-10"
+    },
+    {
+     "nome": "Achar inútil servir",
+     "texto": "O povo não vê proveito em obedecer, mas Deus tem um livro de lembranças.",
+     "ref": "Malaquias 3:13-18"
+    }
+   ]
+  },
+  {
    "id": "intertestamentario",
-   "grupo": "Antigo Testamento",
    "titulo": "Entre os Testamentos",
    "nota": "Cerca de quatrocentos anos entre Malaquias e João Batista. Não há referências para abrir: estes fatos vêm da história, e parte deles é contada em 1 e 2 Macabeus.",
    "itens": [
@@ -3344,8 +4282,233 @@
    ]
   },
   {
+   "id": "canon",
+   "titulo": "Bíblia católica e Bíblia protestante",
+   "nota": "O Novo Testamento é igual nas duas, com 27 livros. A diferença está no Antigo. O quadro explica a origem, sem atacar ninguém.",
+   "itens": [
+    {
+     "nome": "Protestante",
+     "quando": "66 livros",
+     "texto": "Segue, no Antigo Testamento, os mesmos escritos da Bíblia hebraica, contados como 39 livros.",
+     "ref": "Romanos 3:1-2"
+    },
+    {
+     "nome": "Católica",
+     "quando": "73 livros",
+     "texto": "Inclui sete livros que circulavam na tradução grega antiga, a Septuaginta."
+    },
+    {
+     "nome": "Os sete livros",
+     "texto": "Tobias, Judite, 1 e 2 Macabeus, Sabedoria, Eclesiástico e Baruque, além de trechos a mais em Ester e Daniel."
+    },
+    {
+     "nome": "Os nomes",
+     "texto": "Católicos os chamam de deuterocanônicos; protestantes, de apócrifos."
+    },
+    {
+     "nome": "Concílio de Trento",
+     "quando": "1546",
+     "texto": "A Igreja Católica confirmou oficialmente a lista com esses livros."
+    },
+    {
+     "nome": "Valor histórico",
+     "texto": "Macabeus ajuda a entender os anos entre Malaquias e Jesus e a festa da Dedicação.",
+     "ref": "João 10:22"
+    }
+   ]
+  },
+  {
+   "id": "trindade",
+   "titulo": "A Trindade",
+   "nota": "Um só Deus em três pessoas. A palavra não está na Bíblia; resume o que ela ensina. O desenho é o antigo “escudo da fé”, usado desde a Idade Média.",
+   "itens": [
+    {
+     "nome": "Há um só Deus",
+     "texto": "A base de tudo",
+     "ref": "Deuteronômio 6:4"
+    },
+    {
+     "nome": "O Pai é Deus",
+     "texto": "De quem vêm todas as coisas",
+     "ref": "1 Coríntios 8:6"
+    },
+    {
+     "nome": "O Filho é Deus",
+     "texto": "O Verbo estava com Deus e era Deus",
+     "ref": "João 1:1"
+    },
+    {
+     "nome": "O Espírito Santo é Deus",
+     "texto": "Mentir a ele é mentir a Deus",
+     "ref": "Atos 5:3-4"
+    },
+    {
+     "nome": "São pessoas distintas",
+     "texto": "No batismo, o Filho está na água, o Espírito desce e o Pai fala",
+     "ref": "Mateus 3:16-17"
+    },
+    {
+     "nome": "Um nome, três pessoas",
+     "texto": "A ordem de batizar",
+     "ref": "Mateus 28:19"
+    },
+    {
+     "nome": "Juntos na salvação",
+     "texto": "O Pai escolhe, o Filho resgata, o Espírito sela",
+     "ref": "Efésios 1:3-14"
+    },
+    {
+     "nome": "Cuidado com comparações",
+     "texto": "Água, ovo ou trevo sempre falham em algum ponto. Melhor ficar com o que o texto diz",
+     "ref": "2 Coríntios 13:14"
+    }
+   ]
+  },
+  {
+   "id": "oficios",
+   "titulo": "Profeta, sacerdote e rei",
+   "nota": "Três funções que no Antigo Testamento eram de pessoas diferentes se juntam em Jesus.",
+   "itens": [
+    {
+     "nome": "Profeta",
+     "texto": "Fala da parte de Deus; Jesus é a própria Palavra.",
+     "ref": "Deuteronômio 18:15"
+    },
+    {
+     "nome": "Sacerdote",
+     "texto": "Leva o povo a Deus; Jesus se oferece uma vez por todas.",
+     "ref": "Hebreus 7:23-27"
+    },
+    {
+     "nome": "Rei",
+     "texto": "Governa em nome de Deus; o reino de Jesus não tem fim.",
+     "ref": "Apocalipse 19:16"
+    },
+    {
+     "nome": "Os quatro Evangelhos",
+     "texto": "Mateus destaca o Rei prometido, Marcos o Servo, Lucas o Homem perto dos pobres e João o Filho de Deus. É uma ênfase, e não uma divisão rígida.",
+     "ref": "João 20:30-31"
+    }
+   ]
+  },
+  {
+   "id": "mulheres",
+   "titulo": "As mulheres na família de Jesus",
+   "nota": "Genealogias antigas quase só traziam homens. Mateus cita cinco mulheres.",
+   "itens": [
+    {
+     "nome": "Tamar",
+     "texto": "Uma história dolorosa, em que Judá reconhece a própria culpa.",
+     "ref": "Gênesis 38:24-26"
+    },
+    {
+     "nome": "Raabe",
+     "texto": "Moradora de Jericó que confiou no Deus de Israel.",
+     "ref": "Josué 2:8-14"
+    },
+    {
+     "nome": "Rute",
+     "texto": "Estrangeira, escolheu ficar com Noemi e com o Deus dela.",
+     "ref": "Rute 1:16-17"
+    },
+    {
+     "nome": "A mulher de Urias",
+     "texto": "Bate-Seba. Mateus cita Urias para não esconder o pecado de Davi.",
+     "ref": "Mateus 1:6"
+    },
+    {
+     "nome": "Maria",
+     "texto": "Recebeu a palavra de Deus com confiança.",
+     "ref": "Lucas 1:38"
+    },
+    {
+     "nome": "Como pregar",
+     "texto": "Gente ferida, de fora e improvável entrou na história do Salvador.",
+     "ref": "Mateus 1:1-17"
+    }
+   ]
+  },
+  {
+   "id": "sermao",
+   "titulo": "O Sermão do Monte",
+   "nota": "Mateus 5 a 7: a vida de quem pertence ao Reino.",
+   "itens": [
+    {
+     "nome": "Bem-aventuranças",
+     "texto": "Felizes os que sabem que precisam de Deus.",
+     "ref": "Mateus 5:3-12"
+    },
+    {
+     "nome": "Sal e luz",
+     "texto": "O discípulo faz diferença onde está.",
+     "ref": "Mateus 5:13-16"
+    },
+    {
+     "nome": "A lei por dentro",
+     "texto": "O problema começa na raiva, no desejo e na mentira.",
+     "ref": "Mateus 5:17-48"
+    },
+    {
+     "nome": "Vida em segredo",
+     "texto": "Dar, orar e jejuar para Deus, sem plateia.",
+     "ref": "Mateus 6:1-18"
+    },
+    {
+     "nome": "Tesouro e ansiedade",
+     "texto": "O coração vai atrás do que a gente guarda.",
+     "ref": "Mateus 6:19-34"
+    },
+    {
+     "nome": "Não julgar",
+     "texto": "Primeiro a trave no próprio olho.",
+     "ref": "Mateus 7:1-12"
+    },
+    {
+     "nome": "Dois caminhos",
+     "texto": "Ouvir e praticar é construir na rocha.",
+     "ref": "Mateus 7:13-29"
+    }
+   ]
+  },
+  {
+   "id": "painosso",
+   "titulo": "O Pai Nosso",
+   "nota": "Mateus 6:9-13. Um modelo de oração, e não só palavras para repetir.",
+   "itens": [
+    {
+     "nome": "Pai nosso",
+     "texto": "Oramos como filhos, e junto com os irmãos.",
+     "ref": "Mateus 6:9"
+    },
+    {
+     "nome": "Teu nome",
+     "texto": "Antes dos pedidos, o desejo de que Deus seja honrado.",
+     "ref": "Mateus 6:9"
+    },
+    {
+     "nome": "Teu Reino e tua vontade",
+     "texto": "Pedimos que a terra fique parecida com o céu.",
+     "ref": "Mateus 6:10"
+    },
+    {
+     "nome": "O pão de hoje",
+     "texto": "Confiança para um dia de cada vez.",
+     "ref": "Mateus 6:11"
+    },
+    {
+     "nome": "Perdoa-nos",
+     "texto": "Quem foi perdoado aprende a perdoar.",
+     "ref": "Mateus 6:12"
+    },
+    {
+     "nome": "Livra-nos do mal",
+     "texto": "Reconhecemos que somos fracos e que Deus guarda.",
+     "ref": "Mateus 6:13"
+    }
+   ]
+  },
+  {
    "id": "eusou",
-   "grupo": "Jesus",
    "titulo": "Os sete “Eu sou”",
    "nota": "As imagens que Jesus usa para si no Evangelho de João.",
    "itens": [
@@ -3388,7 +4551,6 @@
   },
   {
    "id": "parabolas",
-   "grupo": "Jesus",
    "titulo": "Parábolas de Jesus",
    "nota": "As mais conhecidas. Várias aparecem em mais de um Evangelho.",
    "itens": [
@@ -3516,7 +4678,6 @@
   },
   {
    "id": "milagres",
-   "grupo": "Jesus",
    "titulo": "Milagres de Jesus",
    "nota": "Os principais, com um dos lugares em que aparecem.",
    "itens": [
@@ -3649,7 +4810,6 @@
   },
   {
    "id": "paixao",
-   "grupo": "Jesus",
    "titulo": "A última semana de Jesus",
    "nota": "A ordem segue os quatro Evangelhos; alguns detalhes do calendário são discutidos.",
    "itens": [
@@ -3696,8 +4856,72 @@
    ]
   },
   {
+   "id": "sinais",
+   "titulo": "O que aconteceu quando Jesus morreu",
+   "nota": "Sinais contados pelos Evangelhos.",
+   "itens": [
+    {
+     "nome": "Trevas",
+     "quando": "Três horas",
+     "texto": "O céu escurece no meio do dia.",
+     "ref": "Mateus 27:45"
+    },
+    {
+     "nome": "O véu se rasga",
+     "texto": "De alto a baixo: o caminho até Deus está aberto.",
+     "ref": "Mateus 27:51"
+    },
+    {
+     "nome": "A terra treme",
+     "texto": "As pedras se partem.",
+     "ref": "Mateus 27:51"
+    },
+    {
+     "nome": "Sepulcros abertos",
+     "texto": "Só Mateus conta. É um sinal de que a morte começou a perder.",
+     "ref": "Mateus 27:52-53"
+    },
+    {
+     "nome": "A confissão",
+     "texto": "Um oficial romano reconhece o Filho de Deus.",
+     "ref": "Mateus 27:54"
+    }
+   ]
+  },
+  {
+   "id": "batismo",
+   "titulo": "Por que Jesus foi batizado",
+   "nota": "João batizava quem se arrependia, e Jesus não tinha pecado. O próprio João estranhou.",
+   "itens": [
+    {
+     "nome": "Cumprir toda a justiça",
+     "texto": "Foi a resposta de Jesus: obedecer por inteiro ao plano do Pai.",
+     "ref": "Mateus 3:13-15"
+    },
+    {
+     "nome": "Ficar ao lado dos pecadores",
+     "texto": "Ele entra na fila de quem veio salvar.",
+     "ref": "Isaías 53:12"
+    },
+    {
+     "nome": "Ser apresentado",
+     "texto": "João o reconhece e o aponta a Israel.",
+     "ref": "João 1:29-34"
+    },
+    {
+     "nome": "Ser confirmado",
+     "texto": "O Espírito desce, e o Pai fala.",
+     "ref": "Mateus 3:16-17"
+    },
+    {
+     "nome": "Começar a missão",
+     "texto": "Dali ele vai ao deserto e, depois, às cidades.",
+     "ref": "Lucas 3:21-23"
+    }
+   ]
+  },
+  {
    "id": "apostolos",
-   "grupo": "Igreja",
    "titulo": "Os apóstolos",
    "nota": "O fim da vida da maioria não está na Bíblia. O que vem da tradição está indicado, e há versões diferentes.",
    "itens": [
@@ -3774,8 +4998,55 @@
    ]
   },
   {
+   "id": "moedas",
+   "titulo": "O dinheiro nos Evangelhos",
+   "nota": "Comparar com valores de hoje engana. O melhor é pensar em dias de trabalho.",
+   "itens": [
+    {
+     "nome": "Lepto",
+     "quando": "A menor moeda",
+     "texto": "As duas moedinhas da viúva pobre.",
+     "ref": "Marcos 12:41-44"
+    },
+    {
+     "nome": "Denário",
+     "quando": "Um dia de trabalho",
+     "texto": "O pagamento combinado com os trabalhadores da vinha.",
+     "ref": "Mateus 20:1-2"
+    },
+    {
+     "nome": "Dracma",
+     "quando": "Perto de um denário",
+     "texto": "A moeda que a mulher procurou pela casa.",
+     "ref": "Lucas 15:8-10"
+    },
+    {
+     "nome": "Imposto do templo",
+     "quando": "Duas dracmas",
+     "texto": "Pago com a moeda achada na boca do peixe.",
+     "ref": "Mateus 17:24-27"
+    },
+    {
+     "nome": "Mina",
+     "quando": "Uns três meses de trabalho",
+     "texto": "O dinheiro entregue aos servos na parábola.",
+     "ref": "Lucas 19:12-13"
+    },
+    {
+     "nome": "Talento",
+     "quando": "Perto de vinte anos de trabalho",
+     "texto": "Uma fortuna, e não uma habilidade, na parábola dos talentos.",
+     "ref": "Mateus 25:14-15"
+    },
+    {
+     "nome": "Trinta moedas de prata",
+     "texto": "O preço da traição.",
+     "ref": "Mateus 26:14-16"
+    }
+   ]
+  },
+  {
    "id": "paulo",
-   "grupo": "Igreja",
    "titulo": "As viagens de Paulo",
    "nota": "Datas aproximadas.",
    "itens": [
@@ -3812,8 +5083,44 @@
    ]
   },
   {
+   "id": "adao",
+   "titulo": "Adão e Jesus",
+   "nota": "O argumento de Paulo em Romanos 5: dois homens, dois resultados.",
+   "itens": [
+    {
+     "nome": "Um ato",
+     "texto": "A desobediência de um trouxe o pecado; a obediência de outro trouxe justiça.",
+     "ref": "Romanos 5:18-19"
+    },
+    {
+     "nome": "Um resultado",
+     "texto": "De Adão vem a morte; de Cristo, a vida.",
+     "ref": "1 Coríntios 15:21-22"
+    },
+    {
+     "nome": "Um jardim",
+     "texto": "No Éden, Adão fez a sua vontade; no Getsêmani, Jesus fez a do Pai.",
+     "ref": "Mateus 26:39"
+    },
+    {
+     "nome": "Justificados pela fé",
+     "texto": "Deus declara justo quem confia em Jesus. É presente, e não salário.",
+     "ref": "Romanos 3:21-26"
+    },
+    {
+     "nome": "Paz com Deus",
+     "texto": "É o primeiro efeito da justificação.",
+     "ref": "Romanos 5:1-2"
+    },
+    {
+     "nome": "A vida nova",
+     "texto": "A graça não é licença para pecar.",
+     "ref": "Romanos 6:1-4"
+    }
+   ]
+  },
+  {
    "id": "fruto",
-   "grupo": "Igreja",
    "titulo": "O fruto do Espírito",
    "nota": "Gálatas 5:22-23 fala em fruto, no singular: um cacho, e não nove frutos para escolher.",
    "itens": [
@@ -3866,7 +5173,6 @@
   },
   {
    "id": "armadura",
-   "grupo": "Igreja",
    "titulo": "A armadura de Deus",
    "nota": "Efésios 6:10-18. Paulo, preso, usa a imagem do soldado. Antes das peças vem a ordem: sejam fortes no Senhor.",
    "itens": [
@@ -3909,7 +5215,6 @@
   },
   {
    "id": "igrejas",
-   "grupo": "Igreja",
    "titulo": "As sete igrejas",
    "nota": "As cartas de Apocalipse 2 e 3.",
    "itens": [
@@ -3950,5 +5255,686 @@
     }
    ]
   }
- ]
+ ],
+ "etapas": {
+  "comeco": {
+   "titulo": "Conheça a Bíblia",
+   "quadros": [
+    "comecar",
+    "biblia",
+    "confiavel"
+   ]
+  },
+  "formacao": {
+   "titulo": "Como ela foi escrita e dividida",
+   "quadros": [
+    "composicao",
+    "estilos",
+    "escrita"
+   ]
+  },
+  "linha": {
+   "titulo": "A linha do tempo",
+   "quadros": [
+    "tempo",
+    "historia"
+   ]
+  },
+  "traducoes": {
+   "titulo": "As traduções",
+   "quadros": [
+    "versoes"
+   ]
+  },
+  "GEN": {
+   "livro": "GEN",
+   "quadros": [
+    "criacao",
+    "patriarcas",
+    "nacoes",
+    "arca",
+    "moria",
+    "jose"
+   ]
+  },
+  "EXO": {
+   "livro": "EXO",
+   "quadros": [
+    "pragas",
+    "pascoa",
+    "deserto",
+    "tabernaculo",
+    "leis",
+    "moises"
+   ]
+  },
+  "LEV": {
+   "livro": "LEV",
+   "quadros": [
+    "ofertas",
+    "festas"
+   ]
+  },
+  "NUM": {
+   "livro": "NUM",
+   "quadros": [
+    "censos"
+   ]
+  },
+  "DEU": {
+   "livro": "DEU",
+   "quadros": []
+  },
+  "JOS": {
+   "livro": "JOS",
+   "quadros": [
+    "refugio"
+   ]
+  },
+  "JDG": {
+   "livro": "JDG",
+   "quadros": [
+    "juizes"
+   ]
+  },
+  "RUT": {
+   "livro": "RUT",
+   "quadros": []
+  },
+  "1SA": {
+   "livro": "1SA",
+   "quadros": [
+    "davi"
+   ]
+  },
+  "2SA": {
+   "livro": "2SA",
+   "quadros": []
+  },
+  "1KI": {
+   "livro": "1KI",
+   "quadros": [
+    "salomao",
+    "reis-israel",
+    "reis-juda",
+    "profetas",
+    "povo"
+   ]
+  },
+  "2KI": {
+   "livro": "2KI",
+   "quadros": []
+  },
+  "1CH": {
+   "livro": "1CH",
+   "quadros": []
+  },
+  "2CH": {
+   "livro": "2CH",
+   "quadros": []
+  },
+  "EZR": {
+   "livro": "EZR",
+   "quadros": []
+  },
+  "NEH": {
+   "livro": "NEH",
+   "quadros": [
+    "volta"
+   ]
+  },
+  "EST": {
+   "livro": "EST",
+   "quadros": []
+  },
+  "JOB": {
+   "livro": "JOB",
+   "quadros": []
+  },
+  "PSA": {
+   "livro": "PSA",
+   "quadros": []
+  },
+  "PRO": {
+   "livro": "PRO",
+   "quadros": []
+  },
+  "ECC": {
+   "livro": "ECC",
+   "quadros": []
+  },
+  "SOL": {
+   "livro": "SOL",
+   "quadros": []
+  },
+  "ISA": {
+   "livro": "ISA",
+   "quadros": []
+  },
+  "JER": {
+   "livro": "JER",
+   "quadros": []
+  },
+  "LAM": {
+   "livro": "LAM",
+   "quadros": []
+  },
+  "EZE": {
+   "livro": "EZE",
+   "quadros": [
+    "coracao"
+   ]
+  },
+  "DAN": {
+   "livro": "DAN",
+   "quadros": [
+    "estatua"
+   ]
+  },
+  "HOS": {
+   "livro": "HOS",
+   "quadros": [
+    "oseias"
+   ]
+  },
+  "JOE": {
+   "livro": "JOE",
+   "quadros": []
+  },
+  "AMO": {
+   "livro": "AMO",
+   "quadros": []
+  },
+  "OBA": {
+   "livro": "OBA",
+   "quadros": []
+  },
+  "JON": {
+   "livro": "JON",
+   "quadros": []
+  },
+  "MIC": {
+   "livro": "MIC",
+   "quadros": []
+  },
+  "NAH": {
+   "livro": "NAH",
+   "quadros": []
+  },
+  "HAB": {
+   "livro": "HAB",
+   "quadros": []
+  },
+  "ZEP": {
+   "livro": "ZEP",
+   "quadros": []
+  },
+  "HAG": {
+   "livro": "HAG",
+   "quadros": []
+  },
+  "ZEC": {
+   "livro": "ZEC",
+   "quadros": []
+  },
+  "MAL": {
+   "livro": "MAL",
+   "quadros": [
+    "malaquias"
+   ]
+  },
+  "cristo": {
+   "titulo": "Cristo no Antigo Testamento",
+   "quadros": []
+  },
+  "intervalo": {
+   "titulo": "Os quatrocentos anos e as duas Bíblias",
+   "quadros": [
+    "intertestamentario",
+    "canon"
+   ]
+  },
+  "deus": {
+   "titulo": "A Trindade",
+   "quadros": [
+    "trindade"
+   ]
+  },
+  "quem": {
+   "titulo": "Quem é Jesus",
+   "quadros": [
+    "oficios"
+   ]
+  },
+  "MAT": {
+   "livro": "MAT",
+   "quadros": [
+    "mulheres",
+    "sermao",
+    "painosso"
+   ]
+  },
+  "MAR": {
+   "livro": "MAR",
+   "quadros": []
+  },
+  "LUK": {
+   "livro": "LUK",
+   "quadros": []
+  },
+  "JOH": {
+   "livro": "JOH",
+   "quadros": [
+    "eusou"
+   ]
+  },
+  "vida": {
+   "titulo": "A vida de Jesus, tema por tema",
+   "quadros": [
+    "parabolas",
+    "milagres",
+    "paixao",
+    "sinais",
+    "batismo",
+    "apostolos",
+    "moedas"
+   ]
+  },
+  "ACT": {
+   "livro": "ACT",
+   "quadros": [
+    "paulo"
+   ]
+  },
+  "ROM": {
+   "livro": "ROM",
+   "quadros": [
+    "adao"
+   ]
+  },
+  "1CO": {
+   "livro": "1CO",
+   "quadros": []
+  },
+  "2CO": {
+   "livro": "2CO",
+   "quadros": []
+  },
+  "GAL": {
+   "livro": "GAL",
+   "quadros": [
+    "fruto"
+   ]
+  },
+  "EPH": {
+   "livro": "EPH",
+   "quadros": [
+    "armadura"
+   ]
+  },
+  "PHI": {
+   "livro": "PHI",
+   "quadros": []
+  },
+  "COL": {
+   "livro": "COL",
+   "quadros": []
+  },
+  "1TH": {
+   "livro": "1TH",
+   "quadros": []
+  },
+  "2TH": {
+   "livro": "2TH",
+   "quadros": []
+  },
+  "1TI": {
+   "livro": "1TI",
+   "quadros": []
+  },
+  "2TI": {
+   "livro": "2TI",
+   "quadros": []
+  },
+  "TIT": {
+   "livro": "TIT",
+   "quadros": []
+  },
+  "PHM": {
+   "livro": "PHM",
+   "quadros": []
+  },
+  "HEB": {
+   "livro": "HEB",
+   "quadros": []
+  },
+  "JAM": {
+   "livro": "JAM",
+   "quadros": []
+  },
+  "1PE": {
+   "livro": "1PE",
+   "quadros": []
+  },
+  "2PE": {
+   "livro": "2PE",
+   "quadros": []
+  },
+  "1JO": {
+   "livro": "1JO",
+   "quadros": []
+  },
+  "2JO": {
+   "livro": "2JO",
+   "quadros": []
+  },
+  "3JO": {
+   "livro": "3JO",
+   "quadros": []
+  },
+  "JUD": {
+   "livro": "JUD",
+   "quadros": []
+  },
+  "REV": {
+   "livro": "REV",
+   "quadros": [
+    "igrejas"
+   ]
+  }
+ },
+ "ordens": {
+  "biblia": [
+   {
+    "titulo": "Introdução à Bíblia",
+    "etapas": [
+     "comeco",
+     "formacao",
+     "linha",
+     "traducoes"
+    ]
+   },
+   {
+    "titulo": "Pentateuco",
+    "etapas": [
+     "GEN",
+     "EXO",
+     "LEV",
+     "NUM",
+     "DEU"
+    ]
+   },
+   {
+    "titulo": "Livros históricos",
+    "etapas": [
+     "JOS",
+     "JDG",
+     "RUT",
+     "1SA",
+     "2SA",
+     "1KI",
+     "2KI",
+     "1CH",
+     "2CH",
+     "EZR",
+     "NEH",
+     "EST"
+    ]
+   },
+   {
+    "titulo": "Livros poéticos",
+    "etapas": [
+     "JOB",
+     "PSA",
+     "PRO",
+     "ECC",
+     "SOL"
+    ]
+   },
+   {
+    "titulo": "Profetas maiores",
+    "etapas": [
+     "ISA",
+     "JER",
+     "LAM",
+     "EZE",
+     "DAN"
+    ]
+   },
+   {
+    "titulo": "Profetas menores",
+    "etapas": [
+     "HOS",
+     "JOE",
+     "AMO",
+     "OBA",
+     "JON",
+     "MIC",
+     "NAH",
+     "HAB",
+     "ZEP",
+     "HAG",
+     "ZEC",
+     "MAL"
+    ]
+   },
+   {
+    "titulo": "Entre os Testamentos",
+    "etapas": [
+     "cristo",
+     "intervalo",
+     "deus"
+    ]
+   },
+   {
+    "titulo": "Evangelhos",
+    "etapas": [
+     "quem",
+     "MAT",
+     "MAR",
+     "LUK",
+     "JOH",
+     "vida"
+    ]
+   },
+   {
+    "titulo": "Atos e cartas de Paulo",
+    "etapas": [
+     "ACT",
+     "ROM",
+     "1CO",
+     "2CO",
+     "GAL",
+     "EPH",
+     "PHI",
+     "COL",
+     "1TH",
+     "2TH",
+     "1TI",
+     "2TI",
+     "TIT",
+     "PHM"
+    ]
+   },
+   {
+    "titulo": "Cartas gerais",
+    "etapas": [
+     "HEB",
+     "JAM",
+     "1PE",
+     "2PE",
+     "1JO",
+     "2JO",
+     "3JO",
+     "JUD"
+    ]
+   },
+   {
+    "titulo": "Apocalipse",
+    "etapas": [
+     "REV"
+    ]
+   }
+  ],
+  "fatos": [
+   {
+    "titulo": "Antes de começar",
+    "etapas": [
+     "comeco",
+     "formacao",
+     "linha",
+     "traducoes"
+    ]
+   },
+   {
+    "titulo": "Começos",
+    "quando": "Sem data",
+    "etapas": [
+     "GEN"
+    ]
+   },
+   {
+    "titulo": "Patriarcas",
+    "quando": "2100 a 1800 a.C.",
+    "etapas": [
+     "JOB"
+    ]
+   },
+   {
+    "titulo": "Egito, êxodo e deserto",
+    "quando": "Até cerca de 1400 ou 1220 a.C.",
+    "etapas": [
+     "EXO",
+     "LEV",
+     "NUM",
+     "DEU"
+    ]
+   },
+   {
+    "titulo": "Conquista da terra",
+    "quando": "Por volta de 1400 ou 1220 a.C.",
+    "etapas": [
+     "JOS"
+    ]
+   },
+   {
+    "titulo": "Juízes",
+    "quando": "Até 1050 a.C.",
+    "etapas": [
+     "JDG",
+     "RUT"
+    ]
+   },
+   {
+    "titulo": "Reino unido",
+    "quando": "1050 a 930 a.C.",
+    "etapas": [
+     "1SA",
+     "2SA",
+     "1CH",
+     "PSA",
+     "PRO",
+     "ECC",
+     "SOL"
+    ]
+   },
+   {
+    "titulo": "Reino dividido",
+    "quando": "930 a 722 a.C.",
+    "etapas": [
+     "1KI",
+     "2CH",
+     "JON",
+     "AMO",
+     "HOS",
+     "ISA",
+     "MIC"
+    ]
+   },
+   {
+    "titulo": "Judá sozinho",
+    "quando": "722 a 586 a.C.",
+    "etapas": [
+     "2KI",
+     "NAH",
+     "ZEP",
+     "JER",
+     "HAB"
+    ]
+   },
+   {
+    "titulo": "Exílio",
+    "quando": "586 a 538 a.C.",
+    "etapas": [
+     "LAM",
+     "OBA",
+     "EZE",
+     "DAN"
+    ]
+   },
+   {
+    "titulo": "Volta",
+    "quando": "538 a 430 a.C.",
+    "etapas": [
+     "EZR",
+     "HAG",
+     "ZEC",
+     "EST",
+     "NEH",
+     "MAL",
+     "JOE"
+    ]
+   },
+   {
+    "titulo": "Entre os Testamentos",
+    "quando": "430 a 5 a.C.",
+    "etapas": [
+     "cristo",
+     "intervalo",
+     "deus"
+    ]
+   },
+   {
+    "titulo": "Jesus",
+    "quando": "Cerca de 5 a.C. a 30 ou 33 d.C.",
+    "etapas": [
+     "quem",
+     "MAT",
+     "MAR",
+     "LUK",
+     "JOH",
+     "vida"
+    ]
+   },
+   {
+    "titulo": "Igreja nascente",
+    "quando": "30 a 95 d.C.",
+    "etapas": [
+     "ACT",
+     "JAM",
+     "GAL",
+     "1TH",
+     "2TH",
+     "1CO",
+     "2CO",
+     "ROM",
+     "EPH",
+     "PHM",
+     "COL",
+     "PHI",
+     "1TI",
+     "TIT",
+     "1PE",
+     "HEB",
+     "2TI",
+     "2PE",
+     "JUD",
+     "1JO",
+     "2JO",
+     "3JO",
+     "REV"
+    ]
+   }
+  ]
+ }
 }
