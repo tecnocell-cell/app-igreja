@@ -11,6 +11,7 @@ const camposMensagem = {
   titulo: texto(200).trim().min(1, "Informe o título da mensagem"),
   texto_base: texto(200).trim(),
   duracao_minutos: z.number().int().min(1).max(300),
+  serie: texto(100).trim(),
 };
 
 const camposTopico = {
@@ -26,7 +27,7 @@ const camposTopico = {
 const naoVazio = (dados: object) => Object.keys(dados).length > 0;
 const semCampos = { message: "Nenhum campo para alterar" };
 
-export const novaMensagem = z.strictObject(camposMensagem).partial({ texto_base: true, duracao_minutos: true });
+export const novaMensagem = z.strictObject(camposMensagem).partial({ texto_base: true, duracao_minutos: true, serie: true });
 export const edicaoMensagem = z.strictObject(camposMensagem).partial().refine(naoVazio, semCampos);
 export const novoTopico = z.strictObject(camposTopico).partial();
 export const edicaoTopico = z.strictObject(camposTopico).partial().refine(naoVazio, semCampos);

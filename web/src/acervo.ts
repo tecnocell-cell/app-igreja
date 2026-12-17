@@ -43,7 +43,7 @@ export async function listarMensagens(busca: string, signal?: AbortSignal): Prom
       const termo = semAcento(busca);
       return guardadas
         ?.map(resumir)
-        .filter((m) => semAcento(`${m.titulo}\n${m.texto_base}`).includes(termo))
+        .filter((m) => semAcento(`${m.titulo}\n${m.texto_base}\n${m.serie ?? ""}`).includes(termo))
         .sort((a, b) => b.atualizado_em.localeCompare(a.atualizado_em));
     },
   );

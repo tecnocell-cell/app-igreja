@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { lerAgenda, listarMensagens } from "./acervo";
 import { api, textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { Confirmar, Dialogo, Icone } from "./componentes";
+import { jaPassou, jaPregadaEm, montarHistorico, pregacoesDe, semRepetir } from "./historico";
 import { desligarLembretes, ligarLembretes, situacaoLembretes, type SituacaoLembretes } from "./lembretes";
 
 const diaEHora = new Intl.DateTimeFormat("pt-BR", {
@@ -13,10 +14,6 @@ const diaEHora = new Intl.DateTimeFormat("pt-BR", {
   minute: "2-digit",
 });
 const comAno = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" });
-
-// Um culto que começou há pouco ainda não é passado.
-const DURACAO_DO_CULTO = 3 * 60 * 60_000;
-export const jaPassou = (c: Compromisso) => Date.parse(c.inicio) + DURACAO_DO_CULTO < Date.now();
 
 const ANTECEDENCIAS: [number, string][] = [
   [30, "30 minutos antes"],
@@ -35,6 +32,7 @@ export function Agenda() {
   const [doAparelho, setDoAparelho] = useState(false);
   const [erro, setErro] = useState("");
   const [tentativa, setTentativa] = useState(0);
+  const [vendoHistorico, setVendoHistorico] = useState(parametros.has("historico"));
   const [formulario, setFormulario] = useState<Formulario | undefined>(() => {
     const mensagemId = parametros.get("mensagem");
     return mensagemId ? { mensagemId } : parametros.has("nova") ? {} : undefined;
@@ -67,15 +65,15 @@ export function Agenda() {
   }
 
   const proximos = compromissos?.filter((c) => !jaPassou(c)) ?? [];
-  const anteriores = compromissos?.filter(jaPassou).reverse() ?? [];
+  const pregadas = compromissos?.filter((c) => jaPassou(c)).length ?? 0;
 
   return (
     <>
       <main className="pagina pagina-larga">
         <header className="lista-topo">
           <h1>Agenda</h1>
-          <button type="button" className="botao principal" onClick={() => setFormulario({})}>
-            <Icone nome="mais" /> Marcar
+          <button type="button" className="botao principal" onClick={() => setFormulario(vendoHistorico ? { dia: ultimoDomingo() } : {})}>
+            <Icone nome="mais" /> {vendoHistorico ? "Registrar" : "Marcar"}
           </button>
         </header>
 
@@ -95,22 +93,63 @@ export function Agenda() {
         <div className="agenda-colunas">
         <Calendario compromissos={compromissos ?? []} aoEscolher={(dia) => setFormulario({ dia })} />
         <div className="agenda-lista">
+        <div className="abas" role="group" aria-label="O que mostrar">
+          <button type="button" aria-pressed={!vendoHistorico} onClick={() => setVendoHistorico(false)}>Próximos</button>
+          <button type="button" aria-pressed={vendoHistorico} onClick={() => setVendoHistorico(true)}>
+            Histórico{pregadas > 0 && ` (${pregadas})`}
+          </button>
+        </div>
+        {vendoHistorico && compromissos && (
+          <Historico compromissos={compromissos} aoEditar={(compromisso) => setFormulario({ compromisso })} />
+        )}
+        {!vendoHistorico && <>
         {compromissos && proximos.length === 0 && (
           <p className="discreto">Nada marcado. Anote aqui onde e quando você vai pregar.</p>
         )}
 
         <Lista itens={proximos} aoEditar={(compromisso) => setFormulario({ compromisso })} />
         <Lembretes />
-        {anteriores.length > 0 && (
-          <details className="anteriores">
-            <summary>Anteriores ({anteriores.length})</summary>
-            <Lista itens={anteriores} aoEditar={(compromisso) => setFormulario({ compromisso })} />
-          </details>
-        )}
+        </>}
         </div>
         </div>
       </main>
-      {formulario && <FormularioCompromisso {...formulario} aoFechar={fechar} />}
+      {formulario && <FormularioCompromisso {...formulario} agenda={compromissos ?? []} aoFechar={fechar} />}
+    </>
+  );
+}
+
+function Historico({ compromissos, aoEditar }: { compromissos: Compromisso[]; aoEditar: (c: Compromisso) => void }) {
+  const [busca, setBusca] = useState("");
+  const { anos, total, lugares } = montarHistorico(compromissos, busca);
+  if (!total && !busca) {
+    return (
+      <p className="discreto">
+        Depois da data, o que estava marcado aparece aqui. Para guardar uma pregação antiga, toque em Registrar.
+      </p>
+    );
+  }
+  return (
+    <>
+      <input
+        className="busca"
+        type="search"
+        value={busca}
+        onChange={(e) => setBusca(e.target.value)}
+        maxLength={200}
+        placeholder="Buscar por mensagem ou lugar"
+        aria-label="Buscar no histórico"
+      />
+      <p className="discreto" role="status">
+        {total === 0
+          ? `Nada encontrado para “${busca}”.`
+          : `${total} ${total === 1 ? "pregação" : "pregações"}${lugares ? ` em ${lugares} ${lugares === 1 ? "lugar" : "lugares"}` : ""}`}
+      </p>
+      {anos.map(({ ano, itens }) => (
+        <section key={ano}>
+          <h2>{ano}</h2>
+          <Lista itens={itens} aoEditar={aoEditar} />
+        </section>
+      ))}
     </>
   );
 }
@@ -212,7 +251,16 @@ function proximoDomingo() {
   return d;
 }
 
-function FormularioCompromisso({ compromisso, mensagemId, dia, aoFechar }: Formulario & { aoFechar: (mudou: boolean) => void }) {
+function ultimoDomingo() {
+  const d = proximoDomingo();
+  d.setDate(d.getDate() - 7);
+  return d;
+}
+
+function FormularioCompromisso({ compromisso, mensagemId, dia, agenda, aoFechar }: Formulario & {
+  agenda: Compromisso[];
+  aoFechar: (mudou: boolean) => void;
+}) {
   const [inicial] = useState(() => (compromisso ? new Date(compromisso.inicio) : dia ?? proximoDomingo()));
   const [titulo, setTitulo] = useState(compromisso?.titulo ?? "");
   const [local, setLocal] = useState(compromisso?.local ?? "");
@@ -276,7 +324,10 @@ function FormularioCompromisso({ compromisso, mensagemId, dia, aoFechar }: Formu
     );
   }
 
-  const rotulo = compromisso ? "Editar compromisso" : "Marcar na agenda";
+  const momento = Date.parse(`${data}T${hora}`);
+  const passada = jaPassou({ inicio: `${data}T${hora}` });
+  const rotulo = compromisso ? "Editar compromisso" : passada ? "Registrar pregação" : "Marcar na agenda";
+  const repetida = jaPregadaEm(agenda, { mensagemId: mensagem, local, antesDe: momento, exceto: compromisso?.id });
   // A lista pode não ter chegado, ou a mensagem pode ter saído dela.
   const falta = mensagem && !mensagens.some((m) => m.id === mensagem);
   return (
@@ -299,7 +350,8 @@ function FormularioCompromisso({ compromisso, mensagemId, dia, aoFechar }: Formu
         </div>
         <div>
           <label htmlFor="c-local">Local</label>
-          <input id="c-local" value={local} onChange={(e) => setLocal(e.target.value)} maxLength={200} autoComplete="off" />
+          <input id="c-local" value={local} onChange={(e) => setLocal(e.target.value)} maxLength={200} autoComplete="off" list="c-locais" placeholder="Ex.: Igreja Central" />
+          <datalist id="c-locais">{semRepetir(agenda.map((c) => c.local)).map((l) => <option key={l} value={l} />)}</datalist>
         </div>
         <div>
           <label htmlFor="c-mensagem">Mensagem</label>
@@ -309,13 +361,18 @@ function FormularioCompromisso({ compromisso, mensagemId, dia, aoFechar }: Formu
             {mensagens.map((m) => <option key={m.id} value={m.id}>{m.titulo}</option>)}
           </select>
         </div>
-        <div>
+        {repetida && (
+          <p className="nota" role="status">
+            Você já pregou esta mensagem em {repetida.local}, no dia {comAno.format(new Date(repetida.inicio))}.
+          </p>
+        )}
+        {!passada && <div>
           <label htmlFor="c-lembrete">Lembrete</label>
           <select id="c-lembrete" value={lembrete ?? ""} onChange={(e) => setLembrete(e.target.value ? Number(e.target.value) : null)}>
             <option value="">Sem lembrete</option>
             {ANTECEDENCIAS.map(([minutos, nome]) => <option key={minutos} value={minutos}>{nome}</option>)}
           </select>
-        </div>
+        </div>}
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes">
           {compromisso && (
@@ -411,11 +468,18 @@ export function DatasDaMensagem({ id }: { id: string }) {
   }, [id]);
 
   const proxima = datas.find((c) => !jaPassou(c));
-  const ultima = datas.filter(jaPassou).at(-1);
+  const feitas = pregacoesDe(datas, id).reverse();
   return (
     <div className="datas">
       {proxima && <span>Será pregada {diaEHora.format(new Date(proxima.inicio))}, {proxima.titulo}</span>}
-      {ultima && <span className="discreto">Pregada em {comAno.format(new Date(ultima.inicio))}, {ultima.titulo}</span>}
+      {feitas.length > 0 && (
+        <details>
+          <summary>{feitas.length === 1 ? "Pregada 1 vez" : `Pregada ${feitas.length} vezes`}</summary>
+          <ul>
+            {feitas.map((c) => <li key={c.id}>{comAno.format(new Date(c.inicio))}, {[c.titulo, c.local].filter(Boolean).join(", ")}</li>)}
+          </ul>
+        </details>
+      )}
       <Link className="botao" to={`/agenda?mensagem=${id}`}>Marcar data</Link>
     </div>
   );

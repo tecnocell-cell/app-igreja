@@ -204,7 +204,7 @@ export function Estudo({ livro, capitulo, versiculo, texto, ir, aoCriarMensagem 
           <section>
             <h3>{emHebraico(livro) ? "Original hebraico" : "Original grego"}</h3>
             <p className="discreto miudo">
-              Toque numa palavra para saber mais. Em itálico, o sentido em inglês, quando não há uma palavra certa no versículo em português.
+              Toque numa palavra para saber mais. Em itálico, o sentido em inglês, quando não há uma palavra certa na Bíblia Livre.
               {emHebraico(livro) && " O hebraico se lê da direita para a esquerda."}
             </p>
             <Interlinear

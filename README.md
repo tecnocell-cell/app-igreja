@@ -184,6 +184,9 @@ Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creat
 
 Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
 
+- **Nova Bíblia Viva** (Biblica® Open Nova Bíblia Viva 2007): CC BY-SA 4.0. O aviso de direitos da Biblica precisa
+  continuar no app.
+- **Almeida de 1911**: domínio público, na ortografia da época.
 - **King James de 1769**, em inglês: domínio público (no Reino Unido, a impressão depende da Coroa).
 - **Original hebraico e grego** com transliteração, número de Strong e léxico: STEP Bible, CC BY 4.0. O grego é o do Texto
   Recebido, a base da King James e da Bíblia Livre.
@@ -199,8 +202,21 @@ A explicação do versículo usa a mesma chave de IA dos slides e conta no mesmo
 vizinhos, a King James e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
 `explicacoes`.
 
-A Bíblia em português vem com o app. O material de estudo (20 MB) fica no aparelho conforme é aberto, ou inteiro pelo
+A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (29 MB) fica no aparelho conforme é aberto, ou inteiro pelo
 botão no fim do capítulo.
+
+Qualquer texto pode ser o principal, com outro ao lado (`web/src/versoes.ts`). Todos seguem a numeração da Bíblia Livre, e
+`scripts/importar-traducoes.mjs` acerta os capítulos que fogem dela. O telão e a busca usam o texto principal; com a King
+James, o telão continua em português.
+
+A "Tradução Brasileira de 1917" que circula como domínio público é a edição de 2010 da SBB (os Salmos são idênticos), que tem
+direitos reservados. Por isso ficou de fora, como a NVI, a ARA e a NVT.
+
+## Histórico e séries
+
+A série é um nome na mensagem (`mensagens.serie`); a ordem vem das datas na agenda. O histórico é a própria agenda: o que
+passou da data conta como pregado. As regras estão em `web/src/historico.ts`. Ao marcar uma mensagem num lugar onde ela já
+foi pregada, o formulário avisa.
 
 ## Antes de publicar
 

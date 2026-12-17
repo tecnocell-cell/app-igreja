@@ -8,6 +8,7 @@ export interface Mensagem {
   titulo: string;
   texto_base: string;
   duracao_minutos: number;
+  serie: string;
   criado_em: Date;
   atualizado_em: Date;
 }
@@ -49,7 +50,7 @@ const mensagemNaoEncontrada = () => new ErroHttp(404, "Mensagem não encontrada"
 const itemNaoEncontrado = (lista: Lista) =>
   new ErroHttp(404, lista === "topicos" ? "Tópico não encontrado" : "Slide não encontrado");
 
-const COLUNAS_MENSAGEM = "id, titulo, texto_base, duracao_minutos, criado_em, atualizado_em";
+const COLUNAS_MENSAGEM = "id, titulo, texto_base, duracao_minutos, serie, criado_em, atualizado_em";
 
 type Campos = Record<string, unknown>;
 
@@ -166,7 +167,7 @@ export function criarRepositorio(db: Db, usuarioId: string) {
         `SELECT ${COLUNAS_MENSAGEM}, (SELECT count(*)::int FROM topicos t WHERE t.mensagem_id = m.id) AS total_topicos,
                 (SELECT s.fundo FROM slides s WHERE s.mensagem_id = m.id ORDER BY s.ordem LIMIT 1) AS capa
            FROM mensagens m
-          WHERE m.usuario_id = $2 AND (m.titulo ILIKE $1 OR m.texto_base ILIKE $1)
+          WHERE m.usuario_id = $2 AND (m.titulo ILIKE $1 OR m.texto_base ILIKE $1 OR m.serie ILIKE $1)
           ORDER BY m.atualizado_em DESC`,
         [padrao, usuarioId],
       );

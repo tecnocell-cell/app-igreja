@@ -1,4 +1,5 @@
 import { carregarArquivo, carregarLivro, livros, nomeDoLivro, type Capitulos, type Local } from "./biblia";
+import { carregarVersao, type Versao } from "./versoes";
 
 export interface PalavraOriginal {
   forma: string;
@@ -111,9 +112,9 @@ export function procurar(biblia: { livro: string; capitulos: Capitulos }[], busc
   return { achados: exatos.length ? exatos : varrer((p) => termos.every((t) => p.some((x) => x.startsWith(t)))), termos };
 }
 
-export async function procurarNaBiblia(busca: string, emIngles: boolean) {
+export async function procurarNaBiblia(busca: string, versao: Versao) {
   const biblia = await Promise.all(
-    livros.map(async ({ id }) => ({ livro: id, capitulos: await (emIngles ? kingJames(id) : carregarLivro(id)) })),
+    livros.map(async ({ id }) => ({ livro: id, capitulos: await carregarVersao(versao, id) })),
   );
   return procurar(biblia, busca);
 }

@@ -322,6 +322,18 @@ Referências cruzadas
 OpenBible.info, https://www.openbible.info/labs/cross-references/, Creative Commons Atribuição
 Mudanças: só as 12 mais votadas de cada versículo.
 
+Biblica® Open Nova Bíblia Viva™
+Copyright © 2007, 2010 by Biblica, Inc.
+“Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
+Creative Commons Atribuição-CompartilhaIgual 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+A obra original, dos detentores dos direitos, está disponível de graça em www.biblica.com e open.bible. Obtida em https://ebible.org/poronbv/
+Mudanças: convertida para JSON; o último versículo de Juízes 5, 1 Samuel 20 e 3 João foi juntado ao anterior. O texto não mudou.
+Os arquivos da pasta nbv seguem a mesma licença.
+
+Almeida de 1911
+Domínio público. Obtida em https://github.com/damarals/biblias
+Mudanças: convertida para JSON; 1 Reis 22 e 2 Coríntios 13 seguem a numeração atual dos versículos. A ortografia é a da época.
+
 O português das palavras originais foi calculado para o Pregador, comparando esses textos com a Bíblia Livre.
 """, "utf8")
 arquivos = sorted(p for p in saida.rglob("*") if p.is_file())
@@ -330,3 +342,4 @@ vazios = [f"{a} {c}:{v}" for a, livro in original.items() for c, cap in enumerat
 print("fora do léxico:", sorted(set(onde) - set(lexico)))
 print(sum(j >= 0 for l in ligacoes.values() for c in l for v in c for j in v) / sum(len(v) for l in ligacoes.values() for c in l for v in c), "das palavras ligadas")
 print(len(lexico), "palavras no léxico;", sum(bool(x[2]) for x in lexico.values()), "com português; versículos sem original:", vazios)
+print("Agora rode scripts/importar-traducoes.mjs: esta geração apagou a Nova Bíblia Viva e a Almeida de 1911.")

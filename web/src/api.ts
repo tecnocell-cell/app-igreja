@@ -59,6 +59,9 @@ export interface Mensagem {
   titulo: string;
   texto_base: string;
   duracao_minutos: number;
+  /** Cópias antigas no aparelho não têm a série. */
+  serie?: string;
+  criado_em?: string;
   atualizado_em: string;
 }
 
@@ -66,7 +69,7 @@ export interface Mensagem {
 export type MensagemResumo = Mensagem & { total_topicos: number; capa: Fundo | null };
 /** `texto_original` só existe nas importadas; cópias antigas no aparelho não têm o campo. */
 export type MensagemCompleta = Mensagem & { texto_original?: string; topicos: Topico[]; slides: SlideMensagem[] };
-export type CamposMensagem = Pick<Mensagem, "titulo" | "texto_base" | "duracao_minutos">;
+export type CamposMensagem = Pick<Mensagem, "titulo" | "texto_base" | "duracao_minutos"> & { serie: string };
 export type CamposTopico = Omit<Topico, "id" | "mensagem_id" | "ordem">;
 
 export type Cor = "amarelo" | "verde" | "rosa";
@@ -202,7 +205,8 @@ export const api = {
     chamar<MensagemResumo[]>("GET", `/mensagens?busca=${encodeURIComponent(busca)}`, undefined, { signal, prazo }),
   obter: (id: string, signal?: AbortSignal, prazo?: number) =>
     chamar<MensagemCompleta>("GET", `/mensagens/${id}`, undefined, { signal, prazo }),
-  criar: (titulo: string, texto_base = "") => chamar<MensagemCompleta>("POST", "/mensagens", { titulo, texto_base }),
+  criar: (titulo: string, texto_base = "", serie = "") =>
+    chamar<MensagemCompleta>("POST", "/mensagens", { titulo, texto_base, serie }),
   /** Cria uma mensagem com tópicos e slides a partir do texto. A IA pode levar alguns minutos. */
   importar: (texto: string, com_ia: boolean) =>
     chamar<MensagemCompleta>("POST", "/mensagens/importar", { texto, com_ia }, { prazo: 260_000 }),

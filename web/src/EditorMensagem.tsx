@@ -11,7 +11,7 @@ import {
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { obterMensagem, renovarCopia } from "./acervo";
+import { listarMensagens, obterMensagem, renovarCopia } from "./acervo";
 import { DatasDaMensagem } from "./Agenda";
 import {
   api,
@@ -25,6 +25,7 @@ import {
 import { capaDe } from "./CartaoMensagem";
 import { CartaoTopico } from "./CartaoTopico";
 import { AreaTexto, Confirmar, Icone } from "./componentes";
+import { semRepetir } from "./historico";
 import { ResumoDaImportacao } from "./ImportarPregacao";
 import { local } from "./local";
 import { aguardarSalvamentos, textoDoEstado, useSalvamento } from "./salvamento";
@@ -45,6 +46,7 @@ export function EditorMensagem({ id }: { id: string }) {
   const [tentativa, setTentativa] = useState(0);
   const [abertoId, setAbertoId] = useState<string>();
   const [minutos, setMinutos] = useState("");
+  const [series, setSeries] = useState<string[]>([]);
   const [exclusao, setExclusao] = useState<Exclusao>();
   const [adicionando, setAdicionando] = useState(false);
   const focarTopico = useRef<string>(undefined);
@@ -70,6 +72,15 @@ export function EditorMensagem({ id }: { id: string }) {
       );
     return () => controle.abort();
   }, [id, tentativa]);
+
+  useEffect(() => {
+    listarMensagens("").then(
+      (r) => setSeries(semRepetir(r.dados.filter((m) => m.id !== id).map((m) => m.serie ?? ""))),
+      () => {
+        // As sugestões são um complemento: dá para digitar o nome da série.
+      },
+    );
+  }, [id]);
 
   useEffect(() => {
     if (!focarTopico.current) return;
@@ -269,8 +280,24 @@ export function EditorMensagem({ id }: { id: string }) {
                 onBlur={() => setMinutos(String(mensagem.duracao_minutos))}
               />
             </div>
-            <DatasDaMensagem id={id} />
+            <div className="campo campo-serie">
+              <label htmlFor="serie">Série</label>
+              <input
+                id="serie"
+                list="series"
+                value={mensagem.serie ?? ""}
+                maxLength={100}
+                autoComplete="off"
+                placeholder="Nenhuma"
+                onChange={(e) => mudarMensagem({ serie: e.target.value })}
+              />
+              <datalist id="series">{series.map((s) => <option key={s} value={s} />)}</datalist>
+            </div>
+            {mensagem.serie?.trim() && (
+              <Link className="botao" to={`/mensagens?serie=${encodeURIComponent(mensagem.serie.trim())}`}>Ver a série</Link>
+            )}
           </div>
+          <DatasDaMensagem id={id} />
         </div>
 
         <h2>Tópicos</h2>

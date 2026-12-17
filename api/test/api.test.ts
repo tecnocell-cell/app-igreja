@@ -303,3 +303,16 @@ test("com o cadastro fechado, só a primeira conta pode ser criada, uma única v
     await outro.close();
   }
 });
+
+test("série: entra ao criar, muda, aparece na lista e na busca, e pode sair", async () => {
+  const { corpo: nova } = await chamar("POST", "/mensagens", { titulo: "Justificados", serie: " Cartas de Paulo " });
+  assert.equal(nova.serie, "Cartas de Paulo");
+  const achadas = async (busca: string) =>
+    (await chamar("GET", `/mensagens?busca=${encodeURIComponent(busca)}`)).corpo.filter((m: { id: string }) => m.id === nova.id);
+  assert.equal((await achadas("cartas"))[0].serie, "Cartas de Paulo");
+  assert.equal((await chamar("PATCH", `/mensagens/${nova.id}`, { serie: "" })).corpo.serie, "");
+  assert.equal((await chamar("GET", `/mensagens/${nova.id}`)).corpo.serie, "");
+  assert.equal((await achadas("cartas")).length, 0);
+  assert.equal((await chamar("PATCH", `/mensagens/${nova.id}`, { serie: "x".repeat(101) })).status, 400);
+  assert.equal((await chamar("POST", "/mensagens", { titulo: "Sem série" })).corpo.serie, "");
+});

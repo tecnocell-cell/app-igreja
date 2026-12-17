@@ -744,7 +744,7 @@ dialog .opcoes-rascunho { margin-bottom: 1.25rem; }
 .estado-aparelho { font-weight: 700; }
 .lista-acoes { display: flex; gap: 0.5rem; }
 @media (max-width: 26rem) {
-  .lista-topo { gap: 0.5rem; }
+  .lista-topo { flex-wrap: wrap; gap: 0.5rem; }
   .lista-acoes { gap: 0.35rem; }
   .lista-acoes .botao { padding-inline: 0.6rem; }
 }
@@ -783,8 +783,6 @@ button.agenda-item { cursor: pointer; }
 .compromisso a:hover { text-decoration: underline; }
 .lembretes { display: grid; justify-items: start; gap: 0.5rem; margin-top: 1rem; }
 .lembretes-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.anteriores { margin-top: 1rem; }
-.anteriores summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
 .formulario-dupla { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.5rem; }
 h2 + .formulario { margin-top: 1rem; }
 .afastado { margin-right: auto; }
@@ -1059,3 +1057,25 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
   .folha p, .folha blockquote { orphans: 3; widows: 3; }
   .folha .folha-frase { break-inside: avoid; print-color-adjust: exact; }
 }
+
+/* Comparar duas Bíblias: uma embaixo da outra no celular, em duas colunas quando há largura */
+.escolha-leitura { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.colunas-titulo { display: none; margin: 0 0 0.25rem; padding-inline: 0.75rem; color: var(--tinta-2); font-size: 0.9375rem; font-weight: 700; }
+.gaveta-texto { container-type: inline-size; }
+@container (min-width: 32rem) {
+  .versiculo > .com-paralelo, .colunas-titulo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .com-paralelo .paralelo { margin-top: 0; font-size: inherit; }
+}
+
+/* Séries e histórico */
+.filtro-serie { width: auto; max-width: 100%; margin-block: 0.6rem 0; }
+.lista-topo ~ .cartoes { margin-top: 1rem; }
+.cartao-serie { font-size: 0.875rem; font-weight: 700; }
+.cabecalho-dupla .campo-serie { flex: 1 1 12rem; width: auto; }
+.abas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; padding: 0.25rem; border-radius: 10px; background: var(--relevo); }
+.abas button { min-height: 2.75rem; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.abas [aria-pressed="true"] { background: var(--papel); color: var(--mata); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
+.agenda-lista h2 { margin-block: 0 0.6rem; }
+.agenda-lista p, .agenda-lista .busca { margin: 0; }
+.datas summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
+.datas ul { margin: 0 0 0.5rem; padding-left: 1.25rem; list-style: disc; }

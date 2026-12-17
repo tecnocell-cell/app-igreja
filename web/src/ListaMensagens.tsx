@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
-import { listarMensagens } from "./acervo";
-import { textoDoErro, type MensagemResumo } from "./api";
+import { Link, useSearchParams } from "react-router";
+import { lerAgenda, listarMensagens } from "./acervo";
+import { textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { CartaoMensagem, NovaMensagem } from "./CartaoMensagem";
 import { Icone } from "./componentes";
+import { mesmaSerie, ordenarSerie, semRepetir } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
 export function ListaMensagens() {
@@ -13,6 +14,10 @@ export function ListaMensagens() {
   const [erro, setErro] = useState("");
   const [tentativa, setTentativa] = useState(0);
   const [criando, setCriando] = useState(false);
+  const [agenda, setAgenda] = useState<Compromisso[]>([]);
+  // Na barra de endereço, para voltar do editor para a mesma série.
+  const [parametros, setParametros] = useSearchParams();
+  const serie = parametros.get("serie") ?? "";
 
   useEffect(() => {
     const controle = new AbortController();
@@ -33,6 +38,22 @@ export function ListaMensagens() {
       controle.abort();
     };
   }, [busca, tentativa]);
+
+  useEffect(() => {
+    const controle = new AbortController();
+    lerAgenda(controle.signal).then(
+      (r) => !controle.signal.aborted && setAgenda(r.dados),
+      () => {
+        // Sem a agenda, os cartões só não dizem quando a mensagem foi pregada.
+      },
+    );
+    return () => controle.abort();
+  }, [tentativa]);
+
+  const series = semRepetir(mensagens?.map((m) => m.serie ?? "") ?? []);
+  // Durante uma busca, a série escolhida pode não ter nenhum resultado.
+  if (serie && !series.some((s) => mesmaSerie(s, serie))) series.push(serie);
+  const visiveis = mensagens && (serie ? ordenarSerie(mensagens.filter((m) => mesmaSerie(m.serie, serie)), agenda) : mensagens);
 
   useEffect(() => {
     const aoVoltarRede = () => setTentativa((n) => n + 1);
@@ -56,9 +77,20 @@ export function ListaMensagens() {
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
         maxLength={200}
-        placeholder="Buscar por título ou texto bíblico"
+        placeholder="Buscar por título, texto bíblico ou série"
         aria-label="Buscar mensagens"
       />
+      {series.length > 0 && (
+        <select
+          className="filtro-serie"
+          aria-label="Série"
+          value={series.find((s) => mesmaSerie(s, serie)) ?? ""}
+          onChange={(e) => setParametros(e.target.value ? { serie: e.target.value } : {}, { replace: true })}
+        >
+          <option value="">Todas as séries</option>
+          {series.map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+      )}
 
       {erro && (
         <div className="aviso" role="alert">
@@ -75,18 +107,20 @@ export function ListaMensagens() {
       )}
 
       {!mensagens && !erro && <p className="discreto">Carregando…</p>}
-      {mensagens?.length === 0 && !erro && (
+      {visiveis?.length === 0 && !erro && (
         <p className="discreto">
           {busca
             ? `Nada encontrado para “${busca}”.`
+            : serie
+            ? "Nenhuma mensagem nesta série."
             : "Você ainda não tem mensagens. Toque em Nova para começar, ou em Importar se já tem uma escrita."}
         </p>
       )}
 
       <ul className="cartoes cartoes-grade">
-        {mensagens?.map((m) => <CartaoMensagem key={m.id} mensagem={m} />)}
+        {visiveis?.map((m) => <CartaoMensagem key={m.id} mensagem={m} agenda={agenda} />)}
       </ul>
-      {criando && <NovaMensagem aoFechar={() => setCriando(false)} />}
+      {criando && <NovaMensagem serie={serie} aoFechar={() => setCriando(false)} />}
     </main>
   );
 }

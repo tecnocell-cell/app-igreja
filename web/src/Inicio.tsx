@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { lerAgenda, listarMensagens } from "./acervo";
-import { ItemDaAgenda, jaPassou } from "./Agenda";
+import { ItemDaAgenda } from "./Agenda";
 import { textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { CartaoMensagem, capaDe, NovaMensagem, resumoDe } from "./CartaoMensagem";
 import { Secao } from "./Casca";
 import { Icone } from "./componentes";
+import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
 const hoje = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
