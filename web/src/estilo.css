@@ -1261,3 +1261,6 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .mapa svg { display: block; width: 100%; height: auto; border-radius: 0; }
 .mapa .mapa-nome { fill: #241a00; stroke: #fff8e6; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
 .cena-forte { font-weight: 700; }
+.explicacao p + p { margin-top: 0.75rem; }
+.propositos { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.25rem; list-style: disc; }
+.propositos li::marker { color: var(--mata); }

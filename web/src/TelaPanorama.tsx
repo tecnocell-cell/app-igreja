@@ -120,7 +120,7 @@ export function Panorama() {
           <p className="discreto">
             {ordem === "biblia"
               ? "Dos primeiros passos até o Apocalipse, livro por livro, com os temas de cada um."
-              : "Os livros na época em que os fatos aconteceram ou em que foram escritos. Datas aproximadas; a de Jó, Joel e Obadias é incerta."}
+              : "Os livros na época em que os fatos aconteceram ou em que foram escritos. Datas aproximadas; as de Jó, Joel e Obadias são incertas."}
           </p>
 
           {dados.ordens[ordem].map((parte) => (

@@ -219,9 +219,9 @@ const Criacao = () => (
 );
 
 const EPOCAS: [string, string, boolean][] = [
-  ["Começos", "sem data", false], ["Patriarcas", "2100 a.C.", false], ["Êxodo e conquista", "1446 ou 1260 a.C.", false], ["Juízes", "até 1050 a.C.", false],
-  ["Reino unido", "1050 a.C.", false], ["Reino dividido", "930 a.C.", false], ["Exílio", "586 a.C.", false], ["Volta", "538 a.C.", false],
-  ["Jesus", "5 a.C. a 30 ou 33 d.C.", true], ["Igreja", "a partir de 30 d.C.", false],
+  ["Começos", "sem data", false], ["Patriarcas", "2100 a.C.", false], ["Êxodo e conquista", "1446 a 1375 a.C.", false], ["Juízes", "até 1050 a.C.", false],
+  ["Reino unido", "1050 a.C.", false], ["Reino dividido", "931 a.C.", false], ["Exílio", "586 a.C.", false], ["Volta", "538 a.C.", false],
+  ["Jesus", "5 ou 4 a.C. a 30 d.C.", true], ["Igreja", "a partir de 30 d.C.", false],
 ];
 
 const Tempo = () => (
@@ -354,7 +354,7 @@ const Genealogia = () => (
 );
 
 const IMPERIOS: [string, number, string][] = [
-  ["Assíria", 722, "leva o norte"], ["Babilônia", 586, "destrói Jerusalém"], ["Pérsia", 538, "deixa voltar"], ["Grécia", 332, "espalha a sua língua"], ["Roma", 63, "governa no tempo de Jesus"],
+  ["Assíria", 722, "leva o norte"], ["Babilônia", 586, "destrói Jerusalém"], ["Pérsia", 538, "deixa voltar"], ["Grécia", 331, "espalha a sua língua"], ["Roma", 63, "governa no tempo de Jesus"],
 ];
 const Imperios = () => (
   <Desenho altura={IMPERIOS.length * 40} rotulo="Impérios que dominaram a região, em ordem: Assíria, Babilônia, Pérsia, Grécia e Roma">

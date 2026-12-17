@@ -8,8 +8,6 @@ import { corDaEtapa, localNoLivro, numeroDoLivro, tempoDeLeitura, type PanoramaD
 /** Recebe a referência por extenso, como "Gênesis 12-25". */
 type Abrir = (referencia: string) => void;
 
-const DATA_DISCUTIDA = new Set(["EXO", "LEV", "NUM", "DEU", "JOS"]);
-
 export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: PanoramaDoLivro; abrir: Abrir }) {
   const [texto, setTexto] = useState<{ livro: string; capitulos: Capitulos }>();
   useEffect(() => {
@@ -45,9 +43,7 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
       <ol className="linha-livro" aria-label="Linha do tempo do livro" tabIndex={0}>
         {dados.linha.map((f) => <li key={f.nome}><strong>{f.nome}</strong><span>{f.quando}</span></li>)}
       </ol>
-      <p className="discreto miudo">
-        Datas aproximadas.{DATA_DISCUTIDA.has(livro) && " Seguem a conta mais antiga do Êxodo; outros estudiosos preferem cerca de 1260 a.C."}
-      </p>
+      <p className="discreto miudo">Datas aproximadas, segundo a tradição. Para alguns livros, estudiosos propõem outras.</p>
       <Gravura de={livro} />
       <dl className="panorama-ficha">
         <div><dt>Autor</dt><dd>{dados.autor}</dd></div>
@@ -55,6 +51,14 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
       </dl>
       <section><h3>Resumo</h3><p>{dados.resumo}</p></section>
       <section><h3>Contexto</h3><p>{dados.contexto}</p></section>
+      <section className="explicacao">
+        <h3>Entenda o livro</h3>
+        {dados.explicacao.map((p) => <p key={p}>{p}</p>)}
+      </section>
+      <section>
+        <h3>Para que foi escrito</h3>
+        <ul className="propositos">{dados.propositos.map((p) => <li key={p}>{p}</li>)}</ul>
+      </section>
       <section>
         <h3>Como o livro se divide</h3>
         <ul className="ligadas">

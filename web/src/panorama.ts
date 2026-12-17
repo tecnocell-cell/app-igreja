@@ -10,6 +10,9 @@ export interface PanoramaDoLivro {
   linha: { nome: string; quando: string }[];
   resumo: string;
   contexto: string;
+  /** O livro explicado em parágrafos, e para que foi escrito. */
+  explicacao: string[];
+  propositos: string[];
   /** A referência não traz o nome do livro: "1-11", "1:1-2:20". */
   partes: { ref: string; titulo: string }[];
   versos: string[];

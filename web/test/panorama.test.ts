@@ -23,6 +23,7 @@ test("os 66 livros têm panorama completo, com referências que existem", () => 
   for (const [id, p] of Object.entries(panorama.livros)) {
     for (const campo of ["tema", "autor", "data", "estilo", "resumo", "contexto", "cristo", "pregar"] as const) assert.ok(p[campo], `${id} ${campo}`);
     assert.ok(p.versos.length >= 2, id);
+    assert.ok(p.explicacao.length >= 3 && p.propositos.length >= 3, `${id} explicação`);
     assert.ok(p.linha.length >= 3 && p.linha.every((f) => f.nome && f.quando), `${id} linha`);
     for (const ref of [...p.versos, ...p.partes.map((x) => x.ref)]) existe(localNoLivro(id, ref), `${id} ${ref}`);
   }
