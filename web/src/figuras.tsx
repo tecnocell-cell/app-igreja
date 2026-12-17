@@ -23,7 +23,7 @@ function Medida({ de, ate, texto }: { de: [number, number]; ate: [number, number
 
 // 1,85 unidade por metro: 135 m de comprimento, 13,5 m de altura, pessoa de 1,7 m.
 const Arca = () => (
-  <Desenho altura={96} rotulo="Arca vista de lado, em escala: 135 metros de comprimento por 13,5 de altura, em três andares, com uma pessoa ao lado">
+  <Desenho altura={126} rotulo="Arca vista de lado, em escala: 135 metros de comprimento por 13,5 de altura, em três andares, com uma pessoa ao lado e, embaixo, um campo de futebol de 105 metros">
     <path className="fig-relevo" d="M58 32h250v25H58z" />
     <path className="fig-linha" d="M58 32h250v25H58zM58 40.3h250M58 48.6h250" />
     <path className="fig-mata" d="M177 48.6h12V57h-12z" />
@@ -33,6 +33,10 @@ const Arca = () => (
     <text x="183" y="20" textAnchor="middle">três andares e uma porta no lado</text>
     <Medida de={[58, 68]} ate={[308, 68]} texto="cerca de 135 m" />
     <Medida de={[318, 32]} ate={[318, 57]} texto="13 m" />
+    <rect className="fig-verde" x="58" y="100" width="194" height="20" rx="3" />
+    <path className="fig-campo" d="M58 105h8v10h-8M252 105h-8v10h8" />
+    <text className="fig-na-uva" x="155" y="114.5" textAnchor="middle">campo de futebol</text>
+    <text x="260" y="114.5">105 m</text>
   </Desenho>
 );
 
@@ -98,30 +102,6 @@ const Profetas = () => (
         </g>
       );
     })}
-  </Desenho>
-);
-
-const Estatua = () => (
-  <Desenho altura={330} rotulo="Estátua com cabeça de ouro, peito de prata, ventre de bronze, pernas de ferro e pés de ferro e barro, e uma pedra que vem contra os pés">
-    <g stroke="#3a3a3a" strokeWidth="1.5" strokeLinejoin="round">
-      <path fill="#e3b93c" d="M105 14c16 0 23 11 23 25s-9 25-23 25-23-11-23-25 7-25 23-25z" />
-      <path fill="#c9ced3" d="M94 64h22l34 12 10 62-16 4-11-38v34H77v-34l-11 38-16-4 10-62z" />
-      <path fill="#b4793f" d="M77 138h56l6 56H71z" />
-      <path fill="#7b848c" d="M71 194h31v92H78zM108 194h31l-7 92h-24z" />
-      <path fill="#7b848c" d="M78 286h24v18H60c0-10 8-16 18-18zM108 286h24c10 2 18 8 18 18h-42z" />
-      <path fill="#b5623f" d="M84 286h8v18h-12zM118 286h8l4 18h-12z" />
-      <path fill="#9a958c" d="M176 280l16-12 20 6 8 18-12 14-26-2-10-12z" />
-    </g>
-    <path className="fig-linha" d="M172 290h-16M161 285l-6 5 6 5" />
-    {([["Ouro", "Babilônia", 34], ["Prata", "Medos e persas", 92], ["Bronze", "Grécia", 160], ["Ferro", "Roma", 226], ["Pedra", "O reino de Deus", 284]] as const).map(
-      ([material, reino, y]) => (
-        <g key={material}>
-          <text className="fig-forte" x="232" y={y}>{material}</text>
-          <text x="232" y={y + 16}>{reino}</text>
-        </g>
-      ),
-    )}
-    <text x="105" y="322" textAnchor="middle">pés de ferro e barro</text>
   </Desenho>
 );
 
@@ -270,8 +250,128 @@ const Moises = () => (
   </Desenho>
 );
 
+/** Uma volta de passos ligados por setas, no sentido do relógio. */
+const Ciclo = () => {
+  const passos = ["Pecado", "Opressão", "Clamor", "Libertação", "Recomeço"];
+  const lugar = (i: number, raio: number): [number, number] => {
+    const a = (i / passos.length) * 2 * Math.PI - Math.PI / 2;
+    return [180 + raio * 1.25 * Math.cos(a), 130 + raio * Math.sin(a)];
+  };
+  return (
+    <Desenho altura={250} rotulo="Círculo que se repete: pecado, opressão, clamor, libertação, recomeço e de novo pecado">
+      <ellipse className="fig-linha" cx="180" cy="130" rx="112" ry="90" strokeDasharray="4 5" />
+      {passos.map((nome, i) => {
+        const [x, y] = lugar(i, 90);
+        const [sx, sy] = lugar(i + 0.5, 90);
+        return (
+          <g key={nome}>
+            <path className="fig-mata" d="M-7 -6L7 0L-7 6z" transform={`translate(${sx} ${sy}) rotate(${((i + 0.5) / passos.length) * 360})`} />
+            <rect className={`fig-cor-${i + 1}`} x={x - 48} y={y - 17} width="96" height="34" rx="17" />
+            <text className="fig-na-uva" x={x} y={y + 4.5} textAnchor="middle">{nome}</text>
+          </g>
+        );
+      })}
+      <text className="fig-forte" x="180" y="127" textAnchor="middle">E tudo começa</text>
+      <text className="fig-forte" x="180" y="144" textAnchor="middle">outra vez</text>
+    </Desenho>
+  );
+};
+
+/** Costa simplificada: serve para ver a direção, e não a distância exata. */
+const Jonas = () => (
+  <Desenho altura={196} rotulo="Mapa simplificado: de Jope, Deus manda Jonas para Nínive, a leste, e ele foge de navio para Társis, a oeste">
+    <rect className="fig-terra" x="0" y="0" width="360" height="150" rx="8" />
+    <path className="fig-mar" d="M0 46C30 34 44 58 70 48C92 38 98 62 122 60C140 58 142 40 160 46C172 50 168 66 184 64C204 60 222 52 238 58C248 70 244 92 240 112C214 122 190 112 164 120C130 128 108 106 76 110C48 112 28 100 0 104z" />
+    <path className="fig-fuga" d="M236 98C180 78 110 92 34 76" />
+    <path className="fig-missao" d="M250 96C276 74 298 62 322 54" />
+    <path className="fig-mata-fuga" d="M34 76l13-5l-2 12z" />
+    <path className="fig-verde" d="M326 52l-14 1l6 9z" />
+    <circle className="fig-papel-borda" cx="243" cy="99" r="6" />
+    <text className="fig-terra-texto" x="252" y="114">Jope</text>
+    <text className="fig-terra-texto" x="344" y="42" textAnchor="end">Nínive</text>
+    <text className="fig-terra-texto" x="12" y="34">Társis</text>
+    <text className="fig-na-uva" x="122" y="104" textAnchor="middle">mar Mediterrâneo</text>
+    <path className="fig-missao" d="M8 172h24" /><text x="40" y="176">para onde Deus mandou</text>
+    <path className="fig-fuga" d="M194 172h24" /><text x="226" y="176">para onde ele foi</text>
+  </Desenho>
+);
+
+// 48 unidades por metro. Golias: seis côvados e um palmo no texto hebraico; a Septuaginta traz quatro côvados.
+const Pessoa = ({ x, altura, classe }: { x: number; altura: number; classe: string }) => {
+  const cabeca = altura * 0.075;
+  const topo = 158 - altura;
+  return (
+    <g className={classe}>
+      <circle cx={x} cy={topo + cabeca} r={cabeca} />
+      <path d={`M${x - altura * 0.13} ${topo + altura * 0.18}h${altura * 0.26}l${altura * 0.03} ${altura * 0.36}h${-altura * 0.07}V158h${-altura * 0.09}V${158 - altura * 0.36}h${-altura * 0.06}V158h${-altura * 0.09}V${topo + altura * 0.54}h${-altura * 0.07}z`} />
+    </g>
+  );
+};
+const DaviGolias = () => (
+  <Desenho altura={186} rotulo="Comparação de altura: um jovem de 1,7 metro ao lado de Golias, com cerca de 2,9 metros">
+    {[0, 1, 2, 3].map((m) => (
+      <g key={m}>
+        <path className="fig-linha fig-grade" d={`M34 ${158 - m * 48}h318`} />
+        <text x="26" y={162 - m * 48} textAnchor="end">{m} m</text>
+      </g>
+    ))}
+    <Pessoa x={120} altura={1.7 * 48} classe="fig-ouro" />
+    <Pessoa x={250} altura={2.9 * 48} classe="fig-mata" />
+    <path className="fig-linha" d="M290 10V158" />
+    <path className="fig-mata" d="M290 2l5 14h-10z" />
+    <text className="fig-forte" x="120" y="178" textAnchor="middle">Davi (suposto)</text>
+    <text className="fig-forte" x="250" y="178" textAnchor="middle">Golias, 1 Samuel 17:4</text>
+  </Desenho>
+);
+
+const LINHAGEM: [string, string][] = [
+  ["Adão", "Lucas começa por Jesus e chega aqui"], ["Noé", "o dilúvio"], ["Abraão", "Mateus começa aqui"], ["Isaque", "o filho da promessa"],
+  ["Jacó", "pai das doze tribos"], ["Judá", "a tribo dos reis"], ["Davi", "o trono prometido"],
+];
+const Genealogia = () => (
+  <Desenho altura={404} rotulo="Linha da família: Adão, Noé, Abraão, Isaque, Jacó, Judá e Davi; depois dois ramos, um por Salomão até José e outro por Natã, que muitos ligam a Maria; os dois chegam a Jesus">
+    <path className="fig-ramo" d={`M90 18V${LINHAGEM.length * 36}M90 252C90 272 90 270 90 292V330C90 352 180 350 180 372M90 252C90 276 270 262 270 292V330C270 352 180 350 180 372`} />
+    {LINHAGEM.map(([nome, texto], i) => (
+      <g key={nome} transform={`translate(0 ${i * 36})`}>
+        <rect className={nome === "Davi" ? "fig-cor-3" : "fig-cor-1"} x="42" y="4" width="96" height="28" rx="14" />
+        <text className="fig-na-uva" x="90" y="22.5" textAnchor="middle">{nome}</text>
+        <text x="150" y="22.5">{texto}</text>
+      </g>
+    ))}
+    {([[90, "Salomão", "José"], [270, "Natã", "Maria (provável)"]] as const).map(([x, filho, fim], i) => (
+      <g key={filho}>
+        {[filho, fim].map((nome, j) => (
+          <g key={nome}>
+            <rect className={i ? "fig-cor-5" : "fig-cor-4"} x={x - 60} y={280 + j * 38} width="120" height="28" rx="14" />
+            <text className="fig-na-uva" x={x} y={298.5 + j * 38} textAnchor="middle">{nome}</text>
+          </g>
+        ))}
+      </g>
+    ))}
+    <rect className="fig-ouro" x="120" y="364" width="120" height="36" rx="18" />
+    <text className="fig-sobre-ouro" x="180" y="387" textAnchor="middle">JESUS</text>
+  </Desenho>
+);
+
+const IMPERIOS: [string, number, string][] = [
+  ["Assíria", 722, "leva o norte"], ["Babilônia", 586, "destrói Jerusalém"], ["Pérsia", 538, "deixa voltar"], ["Grécia", 332, "espalha a sua língua"], ["Roma", 63, "governa no tempo de Jesus"],
+];
+const Imperios = () => (
+  <Desenho altura={IMPERIOS.length * 40} rotulo="Impérios que dominaram a região, em ordem: Assíria, Babilônia, Pérsia, Grécia e Roma">
+    {IMPERIOS.map(([nome, ano, texto], i) => (
+      <g key={nome} transform={`translate(0 ${i * 40})`}>
+        <path className={`fig-cor-${i + 1}`} d="M0 2H118L132 18L118 34H0z" />
+        <text className="fig-na-uva" x="12" y="22.5">{nome}</text>
+        <text className="fig-forte" x="142" y="22.5">{ano} a.C.</text>
+        <text x="206" y="22.5">{texto}</text>
+      </g>
+    ))}
+  </Desenho>
+);
+
 /** A chave é o id do quadro em panorama.json. */
 export const figuras: Record<string, () => ReactNode> = {
   composicao: Estante, tempo: Tempo, criacao: Criacao, moises: Moises,
-  arca: Arca, tabernaculo: Tabernaculo, profetas: Profetas, estatua: Estatua, trindade: Trindade, fruto: Fruto, armadura: Armadura,
+  ciclo: Ciclo, jonas: Jonas, davi: DaviGolias, genealogia: Genealogia, queda: Imperios,
+  arca: Arca, tabernaculo: Tabernaculo, profetas: Profetas, trindade: Trindade, fruto: Fruto, armadura: Armadura,
 };

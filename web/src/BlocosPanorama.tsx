@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { carregarLivro, nomeDoLivro, type Capitulos } from "./biblia";
+import { cenas } from "./cenas";
 import { figuras } from "./figuras";
 import { Gravura } from "./gravuras";
-import { localNoLivro, tempoDeLeitura, type PanoramaDoLivro, type Quadro } from "./panorama";
+import { corDaEtapa, localNoLivro, numeroDoLivro, tempoDeLeitura, type PanoramaDoLivro, type Quadro } from "./panorama";
 
 /** Recebe a referência por extenso, como "Gênesis 12-25". */
 type Abrir = (referencia: string) => void;
+
+const DATA_DISCUTIDA = new Set(["EXO", "LEV", "NUM", "DEU", "JOS"]);
 
 export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: PanoramaDoLivro; abrir: Abrir }) {
   const [texto, setTexto] = useState<{ livro: string; capitulos: Capitulos }>();
@@ -24,20 +27,31 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
   const nome = nomeDoLivro(livro);
   return (
     <>
-      <p className="panorama-tema">{dados.tema}</p>
+      <div className={`faixa ${corDaEtapa(livro)}`}>
+        <p className="faixa-numero">{numeroDoLivro(livro)}º livro</p>
+        <p className="faixa-nome">{nome}</p>
+        <p>{dados.tema}</p>
+        <dl className="selos">
+          {capitulos && (
+            <>
+              <div><dt>Capítulos</dt><dd>{capitulos.length}</dd></div>
+              <div><dt>Versículos</dt><dd>{capitulos.flat().length.toLocaleString("pt-BR")}</dd></div>
+              <div><dt>Leitura</dt><dd>{tempoDeLeitura(capitulos)}</dd></div>
+            </>
+          )}
+          <div><dt>Estilo</dt><dd>{dados.estilo}</dd></div>
+        </dl>
+      </div>
+      <ol className="linha-livro" aria-label="Linha do tempo do livro" tabIndex={0}>
+        {dados.linha.map((f) => <li key={f.nome}><strong>{f.nome}</strong><span>{f.quando}</span></li>)}
+      </ol>
+      <p className="discreto miudo">
+        Datas aproximadas.{DATA_DISCUTIDA.has(livro) && " Seguem a conta mais antiga do Êxodo; outros estudiosos preferem cerca de 1260 a.C."}
+      </p>
       <Gravura de={livro} />
       <dl className="panorama-ficha">
         <div><dt>Autor</dt><dd>{dados.autor}</dd></div>
         <div><dt>Data</dt><dd>{dados.data}</dd></div>
-        {capitulos && (
-          <div>
-            <dt>Tamanho</dt>
-            <dd>
-              {capitulos.length} {capitulos.length === 1 ? "capítulo" : "capítulos"}, {capitulos.flat().length.toLocaleString("pt-BR")} versículos,
-              cerca de {tempoDeLeitura(capitulos)} de leitura
-            </dd>
-          </div>
-        )}
       </dl>
       <section><h3>Resumo</h3><p>{dados.resumo}</p></section>
       <section><h3>Contexto</h3><p>{dados.contexto}</p></section>
@@ -67,31 +81,35 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
           })}
         </ul>
       </section>
-      <section><h3>Jesus neste livro</h3><p>{dados.cristo}</p></section>
+      <section className="em-foco"><h3>Jesus em {nome}</h3><p>{dados.cristo}</p></section>
       <section><h3>Para pregar</h3><p>{dados.pregar}</p></section>
     </>
   );
 }
+
+/** Estes mudam de cor a cada cartão; os outros usam a cor do Testamento. */
+const COLORIDOS = new Set(["pragas", "ciclo", "fruto", "igrejas", "tribos", "estilos"]);
 
 export function QuadroDoPanorama({ quadro: q, abrir }: { quadro: Quadro; abrir: Abrir }) {
   return (
     <details className="quadro" open>
       <summary>{q.titulo}</summary>
       <Gravura de={q.id} />
+      {cenas[q.id]?.()}
       {figuras[q.id]?.()}
       <p className="discreto">{q.nota}</p>
-      <ul className="ligadas">
+      <ul className={`cartoes${q.itens.every((i) => i.quando) ? " em-linha" : ""}${COLORIDOS.has(q.id) ? " coloridos" : ""}`}>
         {q.itens.map((i) => {
           const conteudo = (
             <>
               <strong>{i.nome}</strong>
               {i.quando && <span className="quadro-quando">{i.quando}</span>}
-              {i.texto}
+              <span>{i.texto}</span>
               {i.ref && <span className="quadro-ref">{i.ref}</span>}
             </>
           );
           return (
-            <li key={i.nome}>
+            <li key={i.nome} className={i.nome === "Jesus em foco" ? "cartao-foco" : undefined}>
               {i.ref ? <button type="button" onClick={() => abrir(i.ref!)}>{conteudo}</button> : <div className="quadro-item">{conteudo}</div>}
             </li>
           );

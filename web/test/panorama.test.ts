@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { livros, type Capitulos, type Local } from "../src/biblia";
+import { cenas } from "../src/cenas";
 import { figuras } from "../src/figuras";
 import { gravuras } from "../src/gravuras";
 import { localDoTrecho, localNoLivro, sequencia, tempoDeLeitura, type Panorama } from "../src/panorama";
@@ -20,8 +21,9 @@ function existe(local: Local | undefined, rotulo: string) {
 test("os 66 livros têm panorama completo, com referências que existem", () => {
   assert.deepEqual(Object.keys(panorama.livros), livros.map((l) => l.id));
   for (const [id, p] of Object.entries(panorama.livros)) {
-    for (const campo of ["tema", "autor", "data", "resumo", "contexto", "cristo", "pregar"] as const) assert.ok(p[campo], `${id} ${campo}`);
+    for (const campo of ["tema", "autor", "data", "estilo", "resumo", "contexto", "cristo", "pregar"] as const) assert.ok(p[campo], `${id} ${campo}`);
     assert.ok(p.versos.length >= 2, id);
+    assert.ok(p.linha.length >= 3 && p.linha.every((f) => f.nome && f.quando), `${id} linha`);
     for (const ref of [...p.versos, ...p.partes.map((x) => x.ref)]) existe(localNoLivro(id, ref), `${id} ${ref}`);
   }
 });
@@ -54,7 +56,7 @@ test("as duas ordens passam uma vez por cada etapa, e cada livro e cada quadro e
 });
 
 test("toda ilustração pertence a um quadro", () => {
-  for (const id of Object.keys(figuras)) assert.ok(panorama.quadros.some((q) => q.id === id), id);
+  for (const id of Object.keys({ ...figuras, ...cenas })) assert.ok(panorama.quadros.some((q) => q.id === id), id);
 });
 
 test("toda gravura existe e pertence a um livro ou quadro", () => {

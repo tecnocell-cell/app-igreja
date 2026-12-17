@@ -14,3 +14,11 @@ Ilustrações de Gustave Doré (1832-1883) para a Bíblia, em domínio público.
 - `sermao.webp`: O Sermão do Monte. https://commons.wikimedia.org/wiki/File:Dore_Bible_Sermon_on_the_Mount.jpg
 - `cana.webp`: As bodas de Caná. https://commons.wikimedia.org/wiki/File:Marriage_at_Cana_engraving_by_Gustave_Doré.jpg
 - `cristo.webp`: Jesus descido da cruz. https://commons.wikimedia.org/wiki/File:The_Dead_Christ_—_Doré_Bible_illustration_(Cassell,_c.1870).jpg
+
+## Imagens geradas por IA
+
+Vieram do PDF "Panorama Bíblico" enviado pelo dono do projeto, que informou serem geradas por IA e de uso livre. A origem não foi confirmada com o autor do PDF.
+
+- `capa.webp`: Bíblia aberta sobre a mesa (página 1).
+- `pascoa.webp`: porta com o sangue do cordeiro (página 42).
+- `refugio.webp`: homens cortando lenha (página 56).

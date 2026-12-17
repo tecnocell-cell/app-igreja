@@ -1,9 +1,13 @@
-import { carregarArquivo, lerReferencia, nomeDoLivro, type Capitulos, type Local } from "./biblia";
+import { carregarArquivo, lerReferencia, livros, nomeDoLivro, type Capitulos, type Local } from "./biblia";
 
 export interface PanoramaDoLivro {
   tema: string;
   autor: string;
   data: string;
+  /** Grupo do livro, no singular: "Evangelho", "Profeta menor". */
+  estilo: string;
+  /** Fatos da época do livro, em ordem. */
+  linha: { nome: string; quando: string }[];
   resumo: string;
   contexto: string;
   /** A referência não traz o nome do livro: "1-11", "1:1-2:20". */
@@ -43,6 +47,12 @@ export const sequencia = (p: Panorama, ordem: Ordem) => p.ordens[ordem].flatMap(
 
 /** Fica junto da Bíblia Livre, e por isso também abre sem internet. */
 export const carregarPanorama = () => carregarArquivo<Panorama>("/biblia/panorama.json");
+
+/** Antigo Testamento em roxo e Novo em azul, em todas as telas do panorama. */
+const PRIMEIRO_DO_NOVO = livros.findIndex((l) => l.id === "MAT");
+export const numeroDoLivro = (id: string) => livros.findIndex((l) => l.id === id) + 1;
+export const corDaEtapa = (id: string) =>
+  numeroDoLivro(id) > PRIMEIRO_DO_NOVO || id === "quem" || id === "vida" ? "novo" : numeroDoLivro(id) ? "antigo" : "geral";
 
 /** "Gênesis 12-25" abre no primeiro capítulo do trecho. */
 export const comecoDoTrecho = (referencia: string) => referencia.replace(/^([^:]*\d)-\d+$/, "$1");

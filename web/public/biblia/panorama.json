@@ -40,7 +40,42 @@
     "50:20"
    ],
    "cristo": "O descendente da mulher que fere a serpente (3:15) e a bênção para todas as famílias da terra apontam para ele. O cordeiro dado no lugar de Isaque antecipa a cruz.",
-   "pregar": "Siga uma promessa pela vida de um patriarca. O texto não esconde as falhas deles; o herói da história é quem prometeu."
+   "pregar": "Siga uma promessa pela vida de um patriarca. O texto não esconde as falhas deles; o herói da história é quem prometeu.",
+   "estilo": "Pentateuco",
+   "linha": [
+    {
+     "nome": "Criação",
+     "quando": "sem data"
+    },
+    {
+     "nome": "Dilúvio",
+     "quando": "sem data"
+    },
+    {
+     "nome": "Nasce Abraão",
+     "quando": "2166 a.C."
+    },
+    {
+     "nome": "Nasce Isaque",
+     "quando": "2066 a.C."
+    },
+    {
+     "nome": "Nasce Jacó",
+     "quando": "2006 a.C."
+    },
+    {
+     "nome": "José é vendido",
+     "quando": "1898 a.C."
+    },
+    {
+     "nome": "Jacó vai ao Egito",
+     "quando": "1876 a.C."
+    },
+    {
+     "nome": "Morre José",
+     "quando": "1806 a.C."
+    }
+   ]
   },
   "EXO": {
    "tema": "Deus liberta para morar com o seu povo",
@@ -86,7 +121,34 @@
     "33:14"
    ],
    "cristo": "Paulo chama Cristo de nossa Páscoa (1 Coríntios 5:7). João diz que o Verbo habitou entre nós usando a imagem da tenda.",
-   "pregar": "Note a ordem: primeiro o resgate, depois os mandamentos. A obediência é resposta de gente já liberta."
+   "pregar": "Note a ordem: primeiro o resgate, depois os mandamentos. A obediência é resposta de gente já liberta.",
+   "estilo": "Pentateuco",
+   "linha": [
+    {
+     "nome": "Israel no Egito",
+     "quando": "1876 a.C."
+    },
+    {
+     "nome": "Nasce Moisés",
+     "quando": "1526 a.C."
+    },
+    {
+     "nome": "Fuga para Midiã",
+     "quando": "1486 a.C."
+    },
+    {
+     "nome": "Saída do Egito",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Lei no Sinai",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Tabernáculo pronto",
+     "quando": "1445 a.C."
+    }
+   ]
   },
   "LEV": {
    "tema": "Como um povo pecador vive perto de um Deus santo",
@@ -132,7 +194,26 @@
     "19:18"
    ],
    "cristo": "Hebreus 9 e 10 lê este livro como sombra: Jesus é o sacerdote e também a oferta, feita uma vez só.",
-   "pregar": "Comece pelo problema que cada oferta resolvia e só depois vá à cruz. O capítulo 19 rende uma série sobre santidade na segunda-feira."
+   "pregar": "Comece pelo problema que cada oferta resolvia e só depois vá à cruz. O capítulo 19 rende uma série sobre santidade na segunda-feira.",
+   "estilo": "Pentateuco",
+   "linha": [
+    {
+     "nome": "Saída do Egito",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Tabernáculo pronto",
+     "quando": "1445 a.C."
+    },
+    {
+     "nome": "Leis no Sinai",
+     "quando": "1445 a.C."
+    },
+    {
+     "nome": "Partida do Sinai",
+     "quando": "1445 a.C."
+    }
+   ]
   },
   "NUM": {
    "tema": "Um povo salvo que não confia",
@@ -174,7 +255,26 @@
     "23:19"
    ],
    "cristo": "A serpente erguida no deserto é a figura que o próprio Jesus usa para explicar a sua morte (João 3:14).",
-   "pregar": "Use 1 Coríntios 10:1-13 como chave: Paulo diz que estes fatos foram escritos para aviso nosso."
+   "pregar": "Use 1 Coríntios 10:1-13 como chave: Paulo diz que estes fatos foram escritos para aviso nosso.",
+   "estilo": "Pentateuco",
+   "linha": [
+    {
+     "nome": "Primeiro censo",
+     "quando": "1445 a.C."
+    },
+    {
+     "nome": "Doze espias",
+     "quando": "1445 a.C."
+    },
+    {
+     "nome": "Anos no deserto",
+     "quando": "1445 a 1406 a.C."
+    },
+    {
+     "nome": "Segundo censo",
+     "quando": "1406 a.C."
+    }
+   ]
   },
   "DEU": {
    "tema": "Lembre, ame e escolha a vida",
@@ -212,7 +312,26 @@
     "30:19"
    ],
    "cristo": "Jesus vence a tentação citando três vezes este livro (Mateus 4). Ele é o profeta semelhante a Moisés, prometido em 18:15.",
-   "pregar": "A palavra \"lembra-te\" costura o livro. Pregue a memória como remédio contra o orgulho de quem prosperou."
+   "pregar": "A palavra \"lembra-te\" costura o livro. Pregue a memória como remédio contra o orgulho de quem prosperou.",
+   "estilo": "Pentateuco",
+   "linha": [
+    {
+     "nome": "Saída do Egito",
+     "quando": "1446 a.C."
+    },
+    {
+     "nome": "Chegada a Moabe",
+     "quando": "1406 a.C."
+    },
+    {
+     "nome": "Discursos de Moisés",
+     "quando": "1406 a.C."
+    },
+    {
+     "nome": "Morre Moisés",
+     "quando": "1406 a.C."
+    }
+   ]
   },
   "JOS": {
    "tema": "Deus cumpre a palavra que deu",
@@ -245,7 +364,30 @@
     "24:15"
    ],
    "cristo": "Josué e Jesus são o mesmo nome em hebraico: \"o Senhor salva\". Hebreus 4 diz que o descanso dado por Josué ainda não era o definitivo.",
-   "pregar": "Trate com honestidade a guerra contra Canaã: o texto fala de juízo, e Raabe mostra a porta aberta a quem crê."
+   "pregar": "Trate com honestidade a guerra contra Canaã: o texto fala de juízo, e Raabe mostra a porta aberta a quem crê.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Morre Moisés",
+     "quando": "1406 a.C."
+    },
+    {
+     "nome": "Travessia do Jordão",
+     "quando": "1406 a.C."
+    },
+    {
+     "nome": "Queda de Jericó",
+     "quando": "1406 a.C."
+    },
+    {
+     "nome": "Terra dividida",
+     "quando": "c. 1400 a.C."
+    },
+    {
+     "nome": "Morre Josué",
+     "quando": "c. 1380 a.C."
+    }
+   ]
   },
   "JDG": {
    "tema": "O que acontece quando cada um faz o que quer",
@@ -287,7 +429,30 @@
     "21:25"
    ],
    "cristo": "Cada libertador resolve por um tempo e morre. A falta de um rei justo deixa aberto o lugar que Jesus ocupa.",
-   "pregar": "Não transforme os juízes em modelos. Pergunte o que cada queda revela do povo e o que cada socorro revela de Deus."
+   "pregar": "Não transforme os juízes em modelos. Pergunte o que cada queda revela do povo e o que cada socorro revela de Deus.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Morre Josué",
+     "quando": "c. 1380 a.C."
+    },
+    {
+     "nome": "Otniel",
+     "quando": "c. 1370 a.C."
+    },
+    {
+     "nome": "Débora",
+     "quando": "c. 1210 a.C."
+    },
+    {
+     "nome": "Gideão",
+     "quando": "c. 1160 a.C."
+    },
+    {
+     "nome": "Sansão",
+     "quando": "c. 1070 a.C."
+    }
+   ]
   },
   "RUT": {
    "tema": "Deus trabalha em dias comuns",
@@ -320,7 +485,26 @@
     "4:14"
    ],
    "cristo": "Boaz é parente, tem com que pagar e quer pagar: três marcas do resgatador. Rute entra na genealogia de Jesus (Mateus 1:5).",
-   "pregar": "Quatro capítulos, quatro mensagens. Observe como quase não há milagres, e ainda assim Deus conduz tudo."
+   "pregar": "Quatro capítulos, quatro mensagens. Observe como quase não há milagres, e ainda assim Deus conduz tudo.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Tempo dos juízes",
+     "quando": "1380 a 1050 a.C."
+    },
+    {
+     "nome": "Fome em Belém",
+     "quando": "c. 1120 a.C."
+    },
+    {
+     "nome": "Rute e Boaz",
+     "quando": "c. 1100 a.C."
+    },
+    {
+     "nome": "Nasce Davi",
+     "quando": "c. 1040 a.C."
+    }
+   ]
   },
   "1SA": {
    "tema": "Deus vê o coração",
@@ -354,7 +538,26 @@
     "17:45"
    ],
    "cristo": "Davi, ungido em Belém e rejeitado antes de reinar, prepara a figura do Rei que também sofreria antes da glória.",
-   "pregar": "Em Davi e Golias, lembre que o povo na história é o exército com medo; alguém vence no lugar dele."
+   "pregar": "Em Davi e Golias, lembre que o povo na história é o exército com medo; alguém vence no lugar dele.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Nasce Samuel",
+     "quando": "c. 1100 a.C."
+    },
+    {
+     "nome": "Saul é rei",
+     "quando": "c. 1050 a.C."
+    },
+    {
+     "nome": "Davi é ungido",
+     "quando": "c. 1025 a.C."
+    },
+    {
+     "nome": "Morre Saul",
+     "quando": "c. 1010 a.C."
+    }
+   ]
   },
   "2SA": {
    "tema": "Um trono prometido e um rei que falha",
@@ -392,7 +595,30 @@
     "22:2-3"
    ],
    "cristo": "A aliança do capítulo 7 é a raiz do título Filho de Davi. O anjo a retoma ao anunciar Jesus a Maria (Lucas 1:32-33).",
-   "pregar": "O capítulo 12 mostra que o perdão é real e as consequências também. Combine com o Salmo 51."
+   "pregar": "O capítulo 12 mostra que o perdão é real e as consequências também. Combine com o Salmo 51.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Davi reina em Hebrom",
+     "quando": "c. 1010 a.C."
+    },
+    {
+     "nome": "Davi reina em Jerusalém",
+     "quando": "c. 1003 a.C."
+    },
+    {
+     "nome": "Aliança com Davi",
+     "quando": "c. 995 a.C."
+    },
+    {
+     "nome": "Revolta de Absalão",
+     "quando": "c. 976 a.C."
+    },
+    {
+     "nome": "Fim do reinado",
+     "quando": "c. 970 a.C."
+    }
+   ]
   },
   "1KI": {
    "tema": "Um coração dividido divide o reino",
@@ -434,7 +660,34 @@
     "19:12"
    ],
    "cristo": "Jesus se apresenta como maior do que Salomão (Mateus 12:42), e Elias aparece ao lado dele na transfiguração.",
-   "pregar": "O capítulo 19 fala ao servo esgotado: antes de corrigir Elias, Deus lhe dá sono e comida."
+   "pregar": "O capítulo 19 fala ao servo esgotado: antes de corrigir Elias, Deus lhe dá sono e comida.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    },
+    {
+     "nome": "Começa o templo",
+     "quando": "966 a.C."
+    },
+    {
+     "nome": "Reino dividido",
+     "quando": "930 a.C."
+    },
+    {
+     "nome": "Acabe é rei",
+     "quando": "874 a.C."
+    },
+    {
+     "nome": "Elias",
+     "quando": "c. 870 a.C."
+    },
+    {
+     "nome": "Morre Acabe",
+     "quando": "853 a.C."
+    }
+   ]
   },
   "2KI": {
    "tema": "Deus avisa antes de julgar",
@@ -476,7 +729,30 @@
     "22:11"
    ],
    "cristo": "Os milagres de Eliseu, com pão multiplicado, leproso curado e morto devolvido à mãe, voltam maiores nos Evangelhos.",
-   "pregar": "O final, com o rei Joaquim à mesa da Babilônia (25:27-30), é uma luz pequena: a linhagem de Davi continua viva."
+   "pregar": "O final, com o rei Joaquim à mesa da Babilônia (25:27-30), é uma luz pequena: a linhagem de Davi continua viva.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Eliseu",
+     "quando": "c. 850 a.C."
+    },
+    {
+     "nome": "Jeú é rei",
+     "quando": "841 a.C."
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C."
+    },
+    {
+     "nome": "Reforma de Josias",
+     "quando": "622 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    }
+   ]
   },
   "1CH": {
    "tema": "Vocês ainda são o povo da promessa",
@@ -514,7 +790,30 @@
     "29:11"
    ],
    "cristo": "Mateus começa o Evangelho como este livro, com uma genealogia que passa por Davi.",
-   "pregar": "Listas também pregam: Deus conhece nomes. Em 29:14, a oferta é devolver o que já veio da mão dele."
+   "pregar": "Listas também pregam: Deus conhece nomes. Em 29:14, a oferta é devolver o que já veio da mão dele.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "De Adão a Saul",
+     "quando": "genealogias"
+    },
+    {
+     "nome": "Morre Saul",
+     "quando": "c. 1010 a.C."
+    },
+    {
+     "nome": "Davi em Jerusalém",
+     "quando": "c. 1003 a.C."
+    },
+    {
+     "nome": "Preparo do templo",
+     "quando": "c. 975 a.C."
+    },
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    }
+   ]
   },
   "2CH": {
    "tema": "Buscar a Deus muda o rumo",
@@ -560,7 +859,38 @@
     "36:15-16"
    ],
    "cristo": "O templo que se enche de glória e depois é destruído aponta para aquele que disse: destruam este templo, e em três dias o levantarei.",
-   "pregar": "Cuidado ao aplicar 7:14 direto a um país: a promessa é ao povo da aliança. Manassés (33) é ótimo texto sobre arrependimento tardio."
+   "pregar": "Cuidado ao aplicar 7:14 direto a um país: a promessa é ao povo da aliança. Manassés (33) é ótimo texto sobre arrependimento tardio.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    },
+    {
+     "nome": "Templo pronto",
+     "quando": "959 a.C."
+    },
+    {
+     "nome": "Reino dividido",
+     "quando": "930 a.C."
+    },
+    {
+     "nome": "Ezequias",
+     "quando": "715 a.C."
+    },
+    {
+     "nome": "Josias",
+     "quando": "640 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    },
+    {
+     "nome": "Decreto de Ciro",
+     "quando": "538 a.C."
+    }
+   ]
   },
   "EZR": {
    "tema": "Recomeçar pelo altar",
@@ -593,7 +923,30 @@
     "9:8"
    ],
    "cristo": "Zorobabel, que lidera a reconstrução, está na linhagem de Jesus (Mateus 1:12-13).",
-   "pregar": "Em 7:10 há um roteiro para quem ensina: estudar, praticar e só então ensinar."
+   "pregar": "Em 7:10 há um roteiro para quem ensina: estudar, praticar e só então ensinar.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Decreto de Ciro",
+     "quando": "538 a.C."
+    },
+    {
+     "nome": "Altar refeito",
+     "quando": "537 a.C."
+    },
+    {
+     "nome": "Obra parada",
+     "quando": "até 520 a.C."
+    },
+    {
+     "nome": "Templo pronto",
+     "quando": "516 a.C."
+    },
+    {
+     "nome": "Esdras chega",
+     "quando": "458 a.C."
+    }
+   ]
   },
   "NEH": {
    "tema": "Oração e trabalho na mesma mão",
@@ -627,7 +980,30 @@
     "8:10"
    ],
    "cristo": "O governador que deixa o palácio para reerguer a cidade lembra, de longe, aquele que deixou a glória para buscar o seu povo.",
-   "pregar": "Não reduza o livro a dicas de liderança: o centro é o capítulo 8, com o povo em pé diante da Palavra."
+   "pregar": "Não reduza o livro a dicas de liderança: o centro é o capítulo 8, com o povo em pé diante da Palavra.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Notícia em Susã",
+     "quando": "446 a.C."
+    },
+    {
+     "nome": "Neemias chega",
+     "quando": "445 a.C."
+    },
+    {
+     "nome": "Muro pronto",
+     "quando": "445 a.C."
+    },
+    {
+     "nome": "Leitura da Lei",
+     "quando": "445 a.C."
+    },
+    {
+     "nome": "Volta à Pérsia",
+     "quando": "433 a.C."
+    }
+   ]
   },
   "EST": {
    "tema": "Deus age mesmo sem ser citado",
@@ -660,7 +1036,26 @@
     "9:22"
    ],
    "cristo": "Alguém entra na presença do rei, com risco de morte, em favor do povo. Jesus não só arriscou a vida: entregou-a.",
-   "pregar": "O livro não menciona o nome de Deus no texto hebraico. Explore as \"coincidências\", como a noite sem sono de 6:1."
+   "pregar": "O livro não menciona o nome de Deus no texto hebraico. Explore as \"coincidências\", como a noite sem sono de 6:1.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Banquete de Assuero",
+     "quando": "483 a.C."
+    },
+    {
+     "nome": "Ester é rainha",
+     "quando": "479 a.C."
+    },
+    {
+     "nome": "Trama de Hamã",
+     "quando": "474 a.C."
+    },
+    {
+     "nome": "Festa de Purim",
+     "quando": "473 a.C."
+    }
+   ]
   },
   "JOB": {
    "tema": "Confiar sem ter todas as respostas",
@@ -702,7 +1097,22 @@
     "42:5"
    ],
    "cristo": "Jó pede um árbitro que ponha a mão sobre os dois lados (9:33). O Novo Testamento apresenta esse mediador (1 Timóteo 2:5).",
-   "pregar": "Ao citar os amigos de Jó, avise de quem é a fala: Deus os repreende em 42:7."
+   "pregar": "Ao citar os amigos de Jó, avise de quem é a fala: Deus os repreende em 42:7.",
+   "estilo": "Poético",
+   "linha": [
+    {
+     "nome": "Vida de Jó",
+     "quando": "data incerta"
+    },
+    {
+     "nome": "Costuma-se pôr",
+     "quando": "época dos patriarcas"
+    },
+    {
+     "nome": "Escrita do livro",
+     "quando": "data incerta"
+    }
+   ]
   },
   "PSA": {
    "tema": "Toda a vida levada a Deus",
@@ -740,7 +1150,26 @@
     "119:105"
    ],
    "cristo": "O Salmo 22 começa com o grito que Jesus repetiu na cruz, e o Salmo 110 está entre os textos mais citados no Novo Testamento.",
-   "pregar": "Pregue o salmo inteiro e respeite o movimento dele, do clamor à confiança. O título, quando existe, ajuda no contexto."
+   "pregar": "Pregue o salmo inteiro e respeite o movimento dele, do clamor à confiança. O título, quando existe, ajuda no contexto.",
+   "estilo": "Poético",
+   "linha": [
+    {
+     "nome": "Salmo de Moisés",
+     "quando": "c. 1400 a.C."
+    },
+    {
+     "nome": "Salmos de Davi",
+     "quando": "c. 1010 a 970 a.C."
+    },
+    {
+     "nome": "Salmos do exílio",
+     "quando": "586 a 538 a.C."
+    },
+    {
+     "nome": "Coleção completa",
+     "quando": "c. 400 a.C."
+    }
+   ]
   },
   "PRO": {
    "tema": "Sabedoria começa com temor a Deus",
@@ -778,7 +1207,22 @@
     "31:30"
    ],
    "cristo": "Paulo chama Cristo de sabedoria de Deus (1 Coríntios 1:24), em quem ela deixa de ser ideia e ganha rosto.",
-   "pregar": "Junte versículos espalhados sobre um só assunto, como a língua ou a preguiça, e monte uma mensagem por tema."
+   "pregar": "Junte versículos espalhados sobre um só assunto, como a língua ou a preguiça, e monte uma mensagem por tema.",
+   "estilo": "Poético",
+   "linha": [
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    },
+    {
+     "nome": "Provérbios de Salomão",
+     "quando": "c. 950 a.C."
+    },
+    {
+     "nome": "Cópia no tempo de Ezequias",
+     "quando": "c. 700 a.C."
+    }
+   ]
   },
   "ECC": {
    "tema": "A vida debaixo do sol não basta",
@@ -812,7 +1256,22 @@
     "12:13"
    ],
    "cristo": "Romanos 8:20-21 retoma o tema: a criação ficou sujeita à inutilidade, mas com esperança. A ressurreição garante que o trabalho no Senhor não é vão.",
-   "pregar": "Fala bem a quem conquistou tudo e continua vazio. Deixe a pergunta doer antes de responder."
+   "pregar": "Fala bem a quem conquistou tudo e continua vazio. Deixe a pergunta doer antes de responder.",
+   "estilo": "Poético",
+   "linha": [
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    },
+    {
+     "nome": "Data tradicional",
+     "quando": "c. 935 a.C."
+    },
+    {
+     "nome": "Para alguns estudiosos",
+     "quando": "depois do exílio"
+    }
+   ]
   },
   "SOL": {
    "tema": "O amor no casamento é presente de Deus",
@@ -845,7 +1304,22 @@
     "8:6-7"
    ],
    "cristo": "Efésios 5 liga o casamento ao amor de Cristo pela igreja, e essa ligação permite ler o livro com esperança.",
-   "pregar": "Bom para encontros de casais. Comece pelo sentido direto, o amor humano, antes de falar em figura."
+   "pregar": "Bom para encontros de casais. Comece pelo sentido direto, o amor humano, antes de falar em figura.",
+   "estilo": "Poético",
+   "linha": [
+    {
+     "nome": "Salomão é rei",
+     "quando": "c. 970 a.C."
+    },
+    {
+     "nome": "Data tradicional",
+     "quando": "c. 960 a.C."
+    },
+    {
+     "nome": "Para alguns estudiosos",
+     "quando": "mais tarde"
+    }
+   ]
   },
   "ISA": {
    "tema": "O Santo de Israel julga e salva",
@@ -887,7 +1361,26 @@
     "55:6"
    ],
    "cristo": "O filho chamado Emanuel, o Príncipe da Paz e o Servo ferido do capítulo 53 são lidos no Novo Testamento como retratos de Jesus.",
-   "pregar": "Para quem está começando, 40, 53 e 55 são boas portas de entrada. No capítulo 6, siga a ordem: visão, confissão, perdão e envio."
+   "pregar": "Para quem está começando, 40, 53 e 55 são boas portas de entrada. No capítulo 6, siga a ordem: visão, confissão, perdão e envio.",
+   "estilo": "Profeta maior",
+   "linha": [
+    {
+     "nome": "Chamado de Isaías",
+     "quando": "740 a.C."
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C."
+    },
+    {
+     "nome": "Cerco de Senaqueribe",
+     "quando": "701 a.C."
+    },
+    {
+     "nome": "Fim do ministério",
+     "quando": "c. 680 a.C."
+    }
+   ]
   },
   "JER": {
    "tema": "Deus promete um coração novo",
@@ -933,7 +1426,30 @@
     "31:33"
    ],
    "cristo": "Na ceia, Jesus chama o cálice de nova aliança, e Hebreus 8 cita 31:31-34 por inteiro.",
-   "pregar": "Ao pregar 29:11, inclua o versículo 10: a promessa foi feita a exilados que esperariam setenta anos."
+   "pregar": "Ao pregar 29:11, inclua o versículo 10: a promessa foi feita a exilados que esperariam setenta anos.",
+   "estilo": "Profeta maior",
+   "linha": [
+    {
+     "nome": "Chamado de Jeremias",
+     "quando": "627 a.C."
+    },
+    {
+     "nome": "Morre Josias",
+     "quando": "609 a.C."
+    },
+    {
+     "nome": "Primeira deportação",
+     "quando": "605 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    },
+    {
+     "nome": "Jeremias no Egito",
+     "quando": "c. 585 a.C."
+    }
+   ]
   },
   "LAM": {
    "tema": "Chorar diante de Deus também é fé",
@@ -971,7 +1487,22 @@
     "5:21"
    ],
    "cristo": "Jesus também chorou sobre Jerusalém (Lucas 19:41) e levou sobre si a ira que o livro descreve.",
-   "pregar": "Útil em tempos de luto. Não corra para o capítulo 3: a esperança ali vem depois de dois capítulos de lágrimas."
+   "pregar": "Útil em tempos de luto. Não corra para o capítulo 3: a esperança ali vem depois de dois capítulos de lágrimas.",
+   "estilo": "Profeta maior",
+   "linha": [
+    {
+     "nome": "Começa o cerco",
+     "quando": "588 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    },
+    {
+     "nome": "Os lamentos",
+     "quando": "c. 585 a.C."
+    }
+   ]
   },
   "EZE": {
    "tema": "A glória sai e volta",
@@ -1009,7 +1540,30 @@
     "37:5"
    ],
    "cristo": "Deus promete ele mesmo buscar as ovelhas e lhes dar um só pastor (34). Jesus responde: eu sou o bom pastor.",
-   "pregar": "Nos ossos secos (37), destaque o papel da Palavra e do Espírito. O profeta só obedece e fala."
+   "pregar": "Nos ossos secos (37), destaque o papel da Palavra e do Espírito. O profeta só obedece e fala.",
+   "estilo": "Profeta maior",
+   "linha": [
+    {
+     "nome": "Ezequiel é levado",
+     "quando": "597 a.C."
+    },
+    {
+     "nome": "Chamado",
+     "quando": "593 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    },
+    {
+     "nome": "Visão do novo templo",
+     "quando": "573 a.C."
+    },
+    {
+     "nome": "Última mensagem",
+     "quando": "571 a.C."
+    }
+   ]
   },
   "DAN": {
    "tema": "Os reinos passam, o de Deus fica",
@@ -1051,7 +1605,30 @@
     "7:13-14"
    ],
    "cristo": "Filho do homem é o nome que Jesus mais usou para si, e diante do sumo sacerdote ele cita 7:13.",
-   "pregar": "Nos capítulos proféticos, há leituras diferentes entre cristãos sérios. Firme-se no que é claro: Deus governa a história."
+   "pregar": "Nos capítulos proféticos, há leituras diferentes entre cristãos sérios. Firme-se no que é claro: Deus governa a história.",
+   "estilo": "Profeta maior",
+   "linha": [
+    {
+     "nome": "Daniel é levado",
+     "quando": "605 a.C."
+    },
+    {
+     "nome": "Sonho da estátua",
+     "quando": "603 a.C."
+    },
+    {
+     "nome": "Queda da Babilônia",
+     "quando": "539 a.C."
+    },
+    {
+     "nome": "Cova dos leões",
+     "quando": "c. 538 a.C."
+    },
+    {
+     "nome": "Última visão",
+     "quando": "536 a.C."
+    }
+   ]
   },
   "HOS": {
    "tema": "O amor que vai buscar quem traiu",
@@ -1081,7 +1658,22 @@
     "14:4"
    ],
    "cristo": "Jesus cita 6:6 duas vezes para explicar por que se sentava com pecadores (Mateus 9:13 e 12:7).",
-   "pregar": "Em 3:1 está o livro em miniatura. Deixe claro que o marido representa Deus, e que nós estamos no outro lugar."
+   "pregar": "Em 3:1 está o livro em miniatura. Deixe claro que o marido representa Deus, e que nós estamos no outro lugar.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Jeroboão 2º é rei",
+     "quando": "793 a.C."
+    },
+    {
+     "nome": "Começa Oseias",
+     "quando": "c. 755 a.C."
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C."
+    }
+   ]
   },
   "JOE": {
    "tema": "Voltem, e o Espírito virá",
@@ -1114,7 +1706,22 @@
     "2:32"
    ],
    "cristo": "No Pentecostes, Pedro cita Joel e explica que Jesus, ressuscitado, derramou o Espírito (Atos 2:16-33).",
-   "pregar": "Em 2:25, lembre que a promessa de restituir os anos perdidos vem depois do arrependimento de 2:12."
+   "pregar": "Em 2:25, lembre que a promessa de restituir os anos perdidos vem depois do arrependimento de 2:12.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Praga de gafanhotos",
+     "quando": "data incerta"
+    },
+    {
+     "nome": "Mensagem de Joel",
+     "quando": "entre 835 e 400 a.C."
+    },
+    {
+     "nome": "Pentecostes cumpre Joel 2",
+     "quando": "30 ou 33 d.C."
+    }
+   ]
   },
   "AMO": {
    "tema": "Culto sem justiça cansa a Deus",
@@ -1144,7 +1751,22 @@
     "9:11"
    ],
    "cristo": "Em Atos 15:16-17, Tiago cita 9:11-12 para mostrar que a casa de Davi, erguida em Cristo, acolhe todos os povos.",
-   "pregar": "Observe como o profeta começa pelos vizinhos e fecha o cerco até os ouvintes. A ordem faz parte da mensagem."
+   "pregar": "Observe como o profeta começa pelos vizinhos e fecha o cerco até os ouvintes. A ordem faz parte da mensagem.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Jeroboão 2º é rei",
+     "quando": "793 a.C."
+    },
+    {
+     "nome": "Mensagem de Amós",
+     "quando": "c. 760 a.C."
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C."
+    }
+   ]
   },
   "OBA": {
    "tema": "O orgulho cai",
@@ -1173,7 +1795,22 @@
     "1:21"
    ],
    "cristo": "O último versículo declara que o reino será do Senhor, o mesmo reino que Jesus anuncia como próximo.",
-   "pregar": "Ótimo para falar da omissão: o versículo 11 acusa quem ficou de longe, olhando."
+   "pregar": "Ótimo para falar da omissão: o versículo 11 acusa quem ficou de longe, olhando.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    },
+    {
+     "nome": "Mensagem de Obadias",
+     "quando": "c. 585 a.C."
+    },
+    {
+     "nome": "Edom perde a sua terra",
+     "quando": "século 5 a.C."
+    }
+   ]
   },
   "JON": {
    "tema": "Deus ama quem não suportamos",
@@ -1207,7 +1844,26 @@
     "4:11"
    ],
    "cristo": "Jesus compara os três dias de Jonas aos seus no coração da terra (Mateus 12:40) e se diz maior do que ele.",
-   "pregar": "O peixe aparece em três versículos; o centro é o capítulo 4. Termine como o livro, com a pergunta no ar."
+   "pregar": "O peixe aparece em três versículos; o centro é o capítulo 4. Termine como o livro, com a pergunta no ar.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Jeroboão 2º é rei",
+     "quando": "793 a.C."
+    },
+    {
+     "nome": "Jonas em Nínive",
+     "quando": "c. 760 a.C."
+    },
+    {
+     "nome": "Assíria toma Samaria",
+     "quando": "722 a.C."
+    },
+    {
+     "nome": "Queda de Nínive",
+     "quando": "612 a.C."
+    }
+   ]
   },
   "MIC": {
    "tema": "O que Deus pede de nós",
@@ -1237,7 +1893,22 @@
     "7:18-19"
    ],
    "cristo": "Quando os magos perguntam onde nasceria o rei, os escribas respondem com 5:2 (Mateus 2:5-6).",
-   "pregar": "Em 6:8 há três verbos, três pontos prontos. Mostre que eles descrevem a vida de quem foi alcançado, e não o preço do perdão."
+   "pregar": "Em 6:8 há três verbos, três pontos prontos. Mostre que eles descrevem a vida de quem foi alcançado, e não o preço do perdão.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Começa Miqueias",
+     "quando": "c. 735 a.C."
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C."
+    },
+    {
+     "nome": "Cerco de Senaqueribe",
+     "quando": "701 a.C."
+    }
+   ]
   },
   "NAH": {
    "tema": "Deus é refúgio e não ignora a violência",
@@ -1265,7 +1936,22 @@
     "1:15"
    ],
    "cristo": "Os pés que trazem boas notícias de paz (1:15) aparecem também em Isaías 52:7, e Romanos 10:15 os aplica a quem leva o evangelho.",
-   "pregar": "Leia junto com Jonas: o mesmo Deus que esperou também julga. Consolo para vítimas de injustiça."
+   "pregar": "Leia junto com Jonas: o mesmo Deus que esperou também julga. Consolo para vítimas de injustiça.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Tebas é tomada",
+     "quando": "663 a.C."
+    },
+    {
+     "nome": "Mensagem de Naum",
+     "quando": "c. 650 a.C."
+    },
+    {
+     "nome": "Queda de Nínive",
+     "quando": "612 a.C."
+    }
+   ]
   },
   "HAB": {
    "tema": "Viver pela fé enquanto não entendo",
@@ -1294,7 +1980,26 @@
     "3:17-18"
    ],
    "cristo": "\"O justo viverá pela fé\" sustenta Romanos 1:17, Gálatas 3:11 e Hebreus 10:38.",
-   "pregar": "Um dos poucos livros em que o profeta fala a Deus em nome do povo. Bom para quem tem perguntas sem resposta."
+   "pregar": "Um dos poucos livros em que o profeta fala a Deus em nome do povo. Bom para quem tem perguntas sem resposta.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Queda de Nínive",
+     "quando": "612 a.C."
+    },
+    {
+     "nome": "Mensagem de Habacuque",
+     "quando": "c. 607 a.C."
+    },
+    {
+     "nome": "Babilônia invade Judá",
+     "quando": "605 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    }
+   ]
   },
   "ZEP": {
    "tema": "Do dia da ira ao cântico de alegria",
@@ -1323,7 +2028,26 @@
     "3:17"
    ],
    "cristo": "O Rei no meio do povo, tirando a sentença contra ele (3:15), é o que o evangelho anuncia em Jesus.",
-   "pregar": "O contraste entre 1:2 e 3:17 dá força à mensagem. Não pregue o abraço sem mostrar do que ele nos livrou."
+   "pregar": "O contraste entre 1:2 e 3:17 dá força à mensagem. Não pregue o abraço sem mostrar do que ele nos livrou.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Josias é rei",
+     "quando": "640 a.C."
+    },
+    {
+     "nome": "Mensagem de Sofonias",
+     "quando": "c. 630 a.C."
+    },
+    {
+     "nome": "Reforma de Josias",
+     "quando": "622 a.C."
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C."
+    }
+   ]
   },
   "HAG": {
    "tema": "Primeiro a casa de Deus",
@@ -1352,7 +2076,26 @@
     "2:9"
    ],
    "cristo": "O templo modesto receberia glória maior. Séculos depois, no templo ampliado por Herodes, o próprio Jesus ensinou.",
-   "pregar": "Cuidado para não reduzir a campanha de obra: o assunto é prioridade. A promessa central é \"eu estou com vocês\"."
+   "pregar": "Cuidado para não reduzir a campanha de obra: o assunto é prioridade. A promessa central é \"eu estou com vocês\".",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Decreto de Ciro",
+     "quando": "538 a.C."
+    },
+    {
+     "nome": "Obra parada",
+     "quando": "até 520 a.C."
+    },
+    {
+     "nome": "Mensagem de Ageu",
+     "quando": "520 a.C."
+    },
+    {
+     "nome": "Templo pronto",
+     "quando": "516 a.C."
+    }
+   ]
   },
   "ZEC": {
    "tema": "O Rei vem, humilde",
@@ -1382,7 +2125,26 @@
     "13:1"
    ],
    "cristo": "A entrada em Jerusalém, as trinta moedas, o lado traspassado e o pastor ferido são citados nos relatos da Paixão.",
-   "pregar": "Se as visões parecerem difíceis, pergunte o que cada uma prometia a um povo pequeno e cansado."
+   "pregar": "Se as visões parecerem difíceis, pergunte o que cada uma prometia a um povo pequeno e cansado.",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Decreto de Ciro",
+     "quando": "538 a.C."
+    },
+    {
+     "nome": "Visões de Zacarias",
+     "quando": "520 a.C."
+    },
+    {
+     "nome": "Mensagem sobre o jejum",
+     "quando": "518 a.C."
+    },
+    {
+     "nome": "Templo pronto",
+     "quando": "516 a.C."
+    }
+   ]
   },
   "MAL": {
    "tema": "Fé no automático",
@@ -1416,7 +2178,26 @@
     "4:2"
    ],
    "cristo": "Jesus identifica João Batista como o mensageiro de 3:1 (Mateus 11:10).",
-   "pregar": "As perguntas do povo, como \"em que nos amaste?\", dão a estrutura da mensagem. Leia 3:10 dentro da aliança e do chamado a voltar (3:7)."
+   "pregar": "As perguntas do povo, como \"em que nos amaste?\", dão a estrutura da mensagem. Leia 3:10 dentro da aliança e do chamado a voltar (3:7).",
+   "estilo": "Profeta menor",
+   "linha": [
+    {
+     "nome": "Templo pronto",
+     "quando": "516 a.C."
+    },
+    {
+     "nome": "Neemias chega",
+     "quando": "445 a.C."
+    },
+    {
+     "nome": "Mensagem de Malaquias",
+     "quando": "c. 430 a.C."
+    },
+    {
+     "nome": "João Batista",
+     "quando": "c. 27 d.C."
+    }
+   ]
   },
   "MAT": {
    "tema": "Jesus é o Rei prometido",
@@ -1462,7 +2243,26 @@
     "28:19-20"
    ],
    "cristo": "Filho de Davi, filho de Abraão e novo Mestre no monte: nele a história do Antigo Testamento chega ao destino.",
-   "pregar": "Quando aparecer \"para que se cumprisse\", abra o texto citado no Antigo Testamento e leia em volta dele."
+   "pregar": "Quando aparecer \"para que se cumprisse\", abra o texto citado no Antigo Testamento e leia em volta dele.",
+   "estilo": "Evangelho",
+   "linha": [
+    {
+     "nome": "Nasce Jesus",
+     "quando": "c. 5 a.C."
+    },
+    {
+     "nome": "Batismo",
+     "quando": "c. 27 d.C."
+    },
+    {
+     "nome": "Morte e ressurreição",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Escrita",
+     "quando": "c. 60 a 80 d.C."
+    }
+   ]
   },
   "MAR": {
    "tema": "O Filho de Deus que veio servir",
@@ -1500,7 +2300,22 @@
     "15:39"
    ],
    "cristo": "O primeiro versículo já diz quem ele é, e quem o repete ao pé da cruz é um soldado romano.",
-   "pregar": "Bom livro para quem nunca leu a Bíblia. Os manuscritos mais antigos terminam em 16:8; se pregar 16:9-20, explique isso."
+   "pregar": "Bom livro para quem nunca leu a Bíblia. Os manuscritos mais antigos terminam em 16:8; se pregar 16:9-20, explique isso.",
+   "estilo": "Evangelho",
+   "linha": [
+    {
+     "nome": "Batismo",
+     "quando": "c. 27 d.C."
+    },
+    {
+     "nome": "Morte e ressurreição",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Escrita",
+     "quando": "c. 55 a 70 d.C."
+    }
+   ]
   },
   "LUK": {
    "tema": "O Salvador que procura os perdidos",
@@ -1538,7 +2353,30 @@
     "19:10"
    ],
    "cristo": "Na estrada de Emaús, ele mesmo explica que Moisés e os profetas falavam dele (24:27).",
-   "pregar": "Repare nas mesas: muito do ensino acontece em refeições. Elas rendem uma série sobre graça e hospitalidade."
+   "pregar": "Repare nas mesas: muito do ensino acontece em refeições. Elas rendem uma série sobre graça e hospitalidade.",
+   "estilo": "Evangelho",
+   "linha": [
+    {
+     "nome": "Nasce Jesus",
+     "quando": "c. 5 a.C."
+    },
+    {
+     "nome": "Jesus no templo",
+     "quando": "c. 8 d.C."
+    },
+    {
+     "nome": "Batismo",
+     "quando": "c. 27 d.C."
+    },
+    {
+     "nome": "Morte e ressurreição",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Escrita",
+     "quando": "c. 60 a 80 d.C."
+    }
+   ]
   },
   "JOH": {
    "tema": "Crer e ter vida",
@@ -1576,7 +2414,26 @@
     "20:31"
    ],
    "cristo": "Sete vezes ele diz \"eu sou\" com uma imagem: pão, luz, porta, pastor, ressurreição, caminho e videira.",
-   "pregar": "Cada encontro é uma mensagem: Nicodemos, a samaritana, o cego, Marta, Tomé. Termine sempre na pergunta de 11:26."
+   "pregar": "Cada encontro é uma mensagem: Nicodemos, a samaritana, o cego, Marta, Tomé. Termine sempre na pergunta de 11:26.",
+   "estilo": "Evangelho",
+   "linha": [
+    {
+     "nome": "Batismo",
+     "quando": "c. 27 d.C."
+    },
+    {
+     "nome": "Primeira Páscoa",
+     "quando": "c. 28 d.C."
+    },
+    {
+     "nome": "Morte e ressurreição",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Escrita",
+     "quando": "c. 85 a 95 d.C."
+    }
+   ]
   },
   "ACT": {
    "tema": "O Espírito leva o evangelho ao mundo",
@@ -1622,7 +2479,34 @@
     "20:24"
    ],
    "cristo": "Lucas diz que o Evangelho contou o que Jesus começou a fazer (1:1). Aqui ele continua, agora pelo seu povo.",
-   "pregar": "Separe o que o texto conta do que ele ordena. Nem todo fato de Atos é regra para toda igreja."
+   "pregar": "Separe o que o texto conta do que ele ordena. Nem todo fato de Atos é regra para toda igreja.",
+   "estilo": "Histórico",
+   "linha": [
+    {
+     "nome": "Pentecostes",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Conversão de Paulo",
+     "quando": "c. 34 d.C."
+    },
+    {
+     "nome": "Primeira viagem",
+     "quando": "c. 47 d.C."
+    },
+    {
+     "nome": "Reunião em Jerusalém",
+     "quando": "c. 49 d.C."
+    },
+    {
+     "nome": "Prisão de Paulo",
+     "quando": "c. 57 d.C."
+    },
+    {
+     "nome": "Paulo em Roma",
+     "quando": "c. 60 a 62 d.C."
+    }
+   ]
   },
   "ROM": {
    "tema": "Justos pela fé",
@@ -1660,7 +2544,26 @@
     "12:1-2"
    ],
    "cristo": "Ele é o segundo Adão (5): o que o primeiro perdeu para todos, ele recupera para os que são seus.",
-   "pregar": "Siga as palavras de ligação, como \"portanto\" e \"mas agora\". Nelas está o raciocínio de Paulo."
+   "pregar": "Siga as palavras de ligação, como \"portanto\" e \"mas agora\". Nelas está o raciocínio de Paulo.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Judeus expulsos de Roma",
+     "quando": "49 d.C."
+    },
+    {
+     "nome": "Terceira viagem",
+     "quando": "c. 53 a 57 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 57 d.C."
+    },
+    {
+     "nome": "Paulo chega a Roma",
+     "quando": "c. 60 d.C."
+    }
+   ]
   },
   "1CO": {
    "tema": "A cruz corrige a igreja",
@@ -1702,7 +2605,22 @@
     "15:3-4"
    ],
    "cristo": "O resumo do evangelho em 15:3-4 é dos mais antigos que temos: morreu, foi sepultado e ressuscitou.",
-   "pregar": "O capítulo 13 foi escrito a uma igreja brigada, não para um casamento. Devolva-o ao contexto e ele ganha força."
+   "pregar": "O capítulo 13 foi escrito a uma igreja brigada, não para um casamento. Devolva-o ao contexto e ele ganha força.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Paulo em Corinto",
+     "quando": "c. 50 a 52 d.C."
+    },
+    {
+     "nome": "Paulo em Éfeso",
+     "quando": "c. 53 a 55 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 55 d.C."
+    }
+   ]
   },
   "2CO": {
    "tema": "Força na fraqueza",
@@ -1732,7 +2650,26 @@
     "12:9"
    ],
    "cristo": "Ele, sendo rico, se fez pobre por nós (8:9), e sem pecado foi feito pecado em nosso lugar (5:21).",
-   "pregar": "Cuida bem de pastores e líderes cansados. Em 8 e 9, o motivo da oferta é a graça recebida, e não a pressão."
+   "pregar": "Cuida bem de pastores e líderes cansados. Em 8 e 9, o motivo da oferta é a graça recebida, e não a pressão.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Primeira carta",
+     "quando": "c. 55 d.C."
+    },
+    {
+     "nome": "Visita dolorosa",
+     "quando": "c. 55 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 56 d.C."
+    },
+    {
+     "nome": "Nova visita",
+     "quando": "c. 57 d.C."
+    }
+   ]
   },
   "GAL": {
    "tema": "Livres em Cristo",
@@ -1762,7 +2699,22 @@
     "5:22-23"
    ],
    "cristo": "Nascido sob a lei para resgatar os que estavam sob ela (4:4-5), ele nos torna filhos.",
-   "pregar": "Fruto está no singular em 5:22: um só fruto com nove marcas. Compare com as obras da carne logo antes."
+   "pregar": "Fruto está no singular em 5:22: um só fruto com nove marcas. Compare com as obras da carne logo antes.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Primeira viagem",
+     "quando": "c. 47 d.C."
+    },
+    {
+     "nome": "Reunião em Jerusalém",
+     "quando": "c. 49 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 48 a 55 d.C."
+    }
+   ]
   },
   "EPH": {
    "tema": "Um só povo em Cristo",
@@ -1796,7 +2748,22 @@
     "6:11"
    ],
    "cristo": "Ele é a paz que derruba o muro (2:14) e a cabeça de quem a igreja recebe vida.",
-   "pregar": "Não pregue o capítulo 4 sem o 1. As ordens vêm depois de tudo o que já foi dado."
+   "pregar": "Não pregue o capítulo 4 sem o 1. As ordens vêm depois de tudo o que já foi dado.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Paulo em Éfeso",
+     "quando": "c. 53 a 55 d.C."
+    },
+    {
+     "nome": "Prisão em Roma",
+     "quando": "c. 60 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 61 d.C."
+    }
+   ]
   },
   "PHI": {
    "tema": "Alegria que não depende das circunstâncias",
@@ -1830,7 +2797,22 @@
     "4:6-7"
    ],
    "cristo": "O trecho 2:6-11 desce da glória à cruz e sobe ao nome acima de todo nome.",
-   "pregar": "Em 4:13, mostre o que é \"tudo\": passar por fartura e por necessidade, como diz o versículo anterior."
+   "pregar": "Em 4:13, mostre o que é \"tudo\": passar por fartura e por necessidade, como diz o versículo anterior.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Igreja em Filipos",
+     "quando": "c. 50 d.C."
+    },
+    {
+     "nome": "Prisão em Roma",
+     "quando": "c. 60 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 61 d.C."
+    }
+   ]
   },
   "COL": {
    "tema": "Cristo basta",
@@ -1860,7 +2842,22 @@
     "3:23"
    ],
    "cristo": "Imagem do Deus invisível, criador e sustentador de tudo, ele também reconcilia tudo pelo sangue da cruz (1:15-20).",
-   "pregar": "Pergunte que \"algo mais\" os seus ouvintes acham que precisam. O capítulo 2 desmonta um por um."
+   "pregar": "Pergunte que \"algo mais\" os seus ouvintes acham que precisam. O capítulo 2 desmonta um por um.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Epafras leva o evangelho",
+     "quando": "c. 54 d.C."
+    },
+    {
+     "nome": "Prisão em Roma",
+     "quando": "c. 60 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 61 d.C."
+    }
+   ]
   },
   "1TH": {
    "tema": "Esperar trabalhando",
@@ -1894,7 +2891,22 @@
     "5:23"
    ],
    "cristo": "Todos os cinco capítulos mencionam a sua volta, sempre para consolar ou animar.",
-   "pregar": "Em funerais, 4:13-18 não proíbe a tristeza; ensina a chorar com esperança."
+   "pregar": "Em funerais, 4:13-18 não proíbe a tristeza; ensina a chorar com esperança.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Igreja em Tessalônica",
+     "quando": "c. 50 d.C."
+    },
+    {
+     "nome": "Timóteo traz notícias",
+     "quando": "c. 50 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 51 d.C."
+    }
+   ]
   },
   "2TH": {
    "tema": "Firmes, sem pânico",
@@ -1924,7 +2936,22 @@
     "3:10"
    ],
    "cristo": "Ele vem para julgar o mal e ser admirado em todos os que creram (1:10).",
-   "pregar": "O capítulo 2 tem detalhes discutidos. Fique no propósito do próprio texto: não se deixem abalar."
+   "pregar": "O capítulo 2 tem detalhes discutidos. Fique no propósito do próprio texto: não se deixem abalar.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Primeira carta",
+     "quando": "c. 51 d.C."
+    },
+    {
+     "nome": "Boato sobre a volta de Jesus",
+     "quando": "c. 51 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 52 d.C."
+    }
+   ]
   },
   "1TI": {
    "tema": "Como cuidar da casa de Deus",
@@ -1958,7 +2985,22 @@
     "6:6"
    ],
    "cristo": "Um só mediador, que se deu em resgate por todos (2:5-6).",
-   "pregar": "Na lista do capítulo 3, quase tudo é caráter, e não talento. Sirva-se dela para formar líderes, e não só para escolhê-los."
+   "pregar": "Na lista do capítulo 3, quase tudo é caráter, e não talento. Sirva-se dela para formar líderes, e não só para escolhê-los.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Paulo é solto",
+     "quando": "c. 62 d.C."
+    },
+    {
+     "nome": "Timóteo em Éfeso",
+     "quando": "c. 63 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 63 d.C."
+    }
+   ]
   },
   "2TI": {
    "tema": "Passe adiante o que recebeu",
@@ -1992,7 +3034,26 @@
     "4:7"
    ],
    "cristo": "Lembre-se de Jesus Cristo, ressuscitado dos mortos (2:8): é a âncora de quem está preso, porque a Palavra não está.",
-   "pregar": "Em 2:2 há quatro gerações de ensino. Boa mensagem para quem discipula."
+   "pregar": "Em 2:2 há quatro gerações de ensino. Boa mensagem para quem discipula.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Incêndio de Roma",
+     "quando": "64 d.C."
+    },
+    {
+     "nome": "Nova prisão",
+     "quando": "c. 66 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 67 d.C."
+    },
+    {
+     "nome": "Morte de Paulo",
+     "quando": "c. 67 d.C."
+    }
+   ]
   },
   "TIT": {
    "tema": "A graça que educa",
@@ -2021,7 +3082,22 @@
     "3:5"
    ],
    "cristo": "Paulo o chama de nosso grande Deus e Salvador, que se entregou para ter um povo zeloso em boas obras (2:13-14).",
-   "pregar": "Use 2:11-14 para juntar o que às vezes separamos: graça e santidade."
+   "pregar": "Use 2:11-14 para juntar o que às vezes separamos: graça e santidade.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Paulo é solto",
+     "quando": "c. 62 d.C."
+    },
+    {
+     "nome": "Tito em Creta",
+     "quando": "c. 63 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 63 d.C."
+    }
+   ]
   },
   "PHM": {
    "tema": "De escravo a irmão",
@@ -2049,7 +3125,22 @@
     "1:18"
    ],
    "cristo": "\"Se ele te deve algo, põe na minha conta\": Paulo faz por Onésimo um retrato do que Cristo fez por nós.",
-   "pregar": "Uma só mensagem sobre reconciliação, com três personagens: quem feriu, quem foi ferido e quem se põe no meio."
+   "pregar": "Uma só mensagem sobre reconciliação, com três personagens: quem feriu, quem foi ferido e quem se põe no meio.",
+   "estilo": "Carta de Paulo",
+   "linha": [
+    {
+     "nome": "Onésimo encontra Paulo",
+     "quando": "c. 60 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 61 d.C."
+    },
+    {
+     "nome": "Volta a Colossos",
+     "quando": "c. 61 d.C."
+    }
+   ]
   },
   "HEB": {
    "tema": "Jesus é melhor; não voltem atrás",
@@ -2087,7 +3178,22 @@
     "12:1-2"
    ],
    "cristo": "O livro todo fala dele: sacerdote que se compadece e oferta que não precisa se repetir.",
-   "pregar": "Leia antes a passagem do Antigo Testamento que o autor está explicando. Sem Levítico 16, o capítulo 9 perde metade da força."
+   "pregar": "Leia antes a passagem do Antigo Testamento que o autor está explicando. Sem Levítico 16, o capítulo 9 perde metade da força.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Perseguição em Roma",
+     "quando": "64 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 60 a 70 d.C."
+    },
+    {
+     "nome": "Templo destruído",
+     "quando": "70 d.C."
+    }
+   ]
   },
   "JAM": {
    "tema": "Fé que aparece",
@@ -2125,7 +3231,22 @@
     "5:16"
    ],
    "cristo": "Ele é o Senhor da glória (2:1), e essa glória torna sem sentido bajular o rico e desprezar o pobre.",
-   "pregar": "Tiago e Paulo não brigam: Paulo fala de como somos aceitos; Tiago, de como se vê que a fé é viva."
+   "pregar": "Tiago e Paulo não brigam: Paulo fala de como somos aceitos; Tiago, de como se vê que a fé é viva.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Pentecostes",
+     "quando": "30 ou 33 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 45 a 60 d.C."
+    },
+    {
+     "nome": "Morte de Tiago",
+     "quando": "62 d.C."
+    }
+   ]
   },
   "1PE": {
    "tema": "Esperança para quem é estrangeiro",
@@ -2159,7 +3280,22 @@
     "5:7"
    ],
    "cristo": "Ele sofreu deixando exemplo e levou os nossos pecados no corpo sobre o madeiro (2:21-24).",
-   "pregar": "Fala a quem é minoria na escola ou no trabalho. O tom é de mansidão, não de revanche."
+   "pregar": "Fala a quem é minoria na escola ou no trabalho. O tom é de mansidão, não de revanche.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 62 a 64 d.C."
+    },
+    {
+     "nome": "Incêndio de Roma",
+     "quando": "64 d.C."
+    },
+    {
+     "nome": "Morte de Pedro",
+     "quando": "c. 65 d.C."
+    }
+   ]
   },
   "2PE": {
    "tema": "Cresçam e não se deixem enganar",
@@ -2189,7 +3325,22 @@
     "3:18"
    ],
    "cristo": "Pedro foi testemunha ocular da sua majestade no monte (1:16-18) e fecha o livro dando-lhe glória.",
-   "pregar": "Em 3:9, a demora é misericórdia. Boa resposta para quem pergunta por que Deus não acaba logo com o mal."
+   "pregar": "Em 3:9, a demora é misericórdia. Boa resposta para quem pergunta por que Deus não acaba logo com o mal.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Primeira carta",
+     "quando": "c. 63 d.C."
+    },
+    {
+     "nome": "Data tradicional",
+     "quando": "c. 65 d.C."
+    },
+    {
+     "nome": "Morte de Pedro",
+     "quando": "c. 65 d.C."
+    }
+   ]
   },
   "1JO": {
    "tema": "Como saber que tenho vida",
@@ -2227,7 +3378,22 @@
     "5:13"
    ],
    "cristo": "Advogado junto ao Pai e sacrifício pelos pecados (2:1-2), ele foi ouvido, visto e tocado.",
-   "pregar": "Use o livro para dar segurança a quem duvida, e não para torturar consciências. O objetivo está em 5:13."
+   "pregar": "Use o livro para dar segurança a quem duvida, e não para torturar consciências. O objetivo está em 5:13.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Templo destruído",
+     "quando": "70 d.C."
+    },
+    {
+     "nome": "João em Éfeso",
+     "quando": "depois de 70 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 85 a 95 d.C."
+    }
+   ]
   },
   "2JO": {
    "tema": "Amor com verdade",
@@ -2258,7 +3424,22 @@
     "1:9"
    ],
    "cristo": "Confessar que ele veio em carne é a linha que separa o ensino verdadeiro do falso (versículo 7).",
-   "pregar": "Pregue amor e verdade juntos: um sem o outro deforma os dois."
+   "pregar": "Pregue amor e verdade juntos: um sem o outro deforma os dois.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "João em Éfeso",
+     "quando": "depois de 70 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 85 a 95 d.C."
+    },
+    {
+     "nome": "Morre Domiciano",
+     "quando": "96 d.C."
+    }
+   ]
   },
   "3JO": {
    "tema": "Abrir ou fechar a porta",
@@ -2286,7 +3467,22 @@
     "1:11"
    ],
    "cristo": "Os missionários saíram \"por causa do Nome\" (versículo 7), que é o dele.",
-   "pregar": "Os três homens são três espelhos para quem lidera. O versículo 2 é uma saudação, não uma promessa de riqueza."
+   "pregar": "Os três homens são três espelhos para quem lidera. O versículo 2 é uma saudação, não uma promessa de riqueza.",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "João em Éfeso",
+     "quando": "depois de 70 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 85 a 95 d.C."
+    },
+    {
+     "nome": "Morre Domiciano",
+     "quando": "96 d.C."
+    }
+   ]
   },
   "JUD": {
    "tema": "Lutar pela fé e ter compaixão",
@@ -2319,7 +3515,22 @@
     "1:24-25"
    ],
    "cristo": "Ele é quem pode nos guardar de tropeçar e nos apresentar com alegria (versículo 24).",
-   "pregar": "Contraste os dois \"guardar\": guardem-se no amor de Deus (21) e Deus pode guardá-los (24)."
+   "pregar": "Contraste os dois \"guardar\": guardem-se no amor de Deus (21) e Deus pode guardá-los (24).",
+   "estilo": "Carta geral",
+   "linha": [
+    {
+     "nome": "Morte de Tiago, seu irmão",
+     "quando": "62 d.C."
+    },
+    {
+     "nome": "Carta escrita",
+     "quando": "c. 65 a 80 d.C."
+    },
+    {
+     "nome": "Templo destruído",
+     "quando": "70 d.C."
+    }
+   ]
   },
   "REV": {
    "tema": "O Cordeiro venceu",
@@ -2365,7 +3576,26 @@
     "21:4"
    ],
    "cristo": "Leão anunciado, Cordeiro visto (5:5-6): ele vence entregando a própria vida.",
-   "pregar": "Os cristãos leem os símbolos de formas diferentes. Apresente a sua com humildade e pregue o que todos confessam: ele vem, e vence."
+   "pregar": "Os cristãos leem os símbolos de formas diferentes. Apresente a sua com humildade e pregue o que todos confessam: ele vem, e vence.",
+   "estilo": "Profecia",
+   "linha": [
+    {
+     "nome": "Domiciano é imperador",
+     "quando": "81 d.C."
+    },
+    {
+     "nome": "João em Patmos",
+     "quando": "c. 95 d.C."
+    },
+    {
+     "nome": "Livro escrito",
+     "quando": "c. 95 d.C."
+    },
+    {
+     "nome": "Volta de Jesus",
+     "quando": "ninguém sabe o dia"
+    }
+   ]
   }
  },
  "quadros": [
@@ -2484,6 +3714,53 @@
    ]
   },
   {
+   "id": "estilos",
+   "titulo": "Tipos de texto",
+   "nota": "Cada tipo pede um jeito de ler. Poesia não se lê como lei, nem parábola como reportagem.",
+   "itens": [
+    {
+     "nome": "Narrativa",
+     "texto": "Conta o que aconteceu. Nem tudo o que é contado é aprovado.",
+     "ref": "2 Samuel 11"
+    },
+    {
+     "nome": "Lei",
+     "texto": "Pergunte o que ela ensinava a Israel e como Cristo a cumpre.",
+     "ref": "Mateus 5:17"
+    },
+    {
+     "nome": "Poesia",
+     "texto": "Usa imagens e repete ideias com outras palavras.",
+     "ref": "Salmos 23"
+    },
+    {
+     "nome": "Sabedoria",
+     "texto": "Mostra como a vida costuma funcionar; não são promessas automáticas.",
+     "ref": "Provérbios 22:6"
+    },
+    {
+     "nome": "Profecia",
+     "texto": "Fala primeiro ao povo da época e, muitas vezes, aponta para adiante.",
+     "ref": "Miqueias 5:2"
+    },
+    {
+     "nome": "Parábola",
+     "texto": "Procure a lição principal, sem dar um sentido a cada detalhe.",
+     "ref": "Lucas 15:11-32"
+    },
+    {
+     "nome": "Carta",
+     "texto": "Responde a problemas reais. Descubra qual era a pergunta.",
+     "ref": "1 Coríntios 7:1"
+    },
+    {
+     "nome": "Apocalíptico",
+     "texto": "Fala por símbolos, muitos deles tirados do Antigo Testamento.",
+     "ref": "Apocalipse 5:5-6"
+    }
+   ]
+  },
+  {
    "id": "composicao",
    "titulo": "Como a Bíblia se divide",
    "nota": "Os livros estão reunidos por tipo, e não pela data dos fatos. Para ver a sequência da história, escolha “Ordem dos fatos” no panorama.",
@@ -2541,53 +3818,6 @@
      "quando": "1 livro",
      "texto": "A vitória final do Cordeiro.",
      "ref": "Apocalipse 1:1-3"
-    }
-   ]
-  },
-  {
-   "id": "estilos",
-   "titulo": "Tipos de texto",
-   "nota": "Cada tipo pede um jeito de ler. Poesia não se lê como lei, nem parábola como reportagem.",
-   "itens": [
-    {
-     "nome": "Narrativa",
-     "texto": "Conta o que aconteceu. Nem tudo o que é contado é aprovado.",
-     "ref": "2 Samuel 11"
-    },
-    {
-     "nome": "Lei",
-     "texto": "Pergunte o que ela ensinava a Israel e como Cristo a cumpre.",
-     "ref": "Mateus 5:17"
-    },
-    {
-     "nome": "Poesia",
-     "texto": "Usa imagens e repete ideias com outras palavras.",
-     "ref": "Salmos 23"
-    },
-    {
-     "nome": "Sabedoria",
-     "texto": "Mostra como a vida costuma funcionar; não são promessas automáticas.",
-     "ref": "Provérbios 22:6"
-    },
-    {
-     "nome": "Profecia",
-     "texto": "Fala primeiro ao povo da época e, muitas vezes, aponta para adiante.",
-     "ref": "Miqueias 5:2"
-    },
-    {
-     "nome": "Parábola",
-     "texto": "Procure a lição principal, sem dar um sentido a cada detalhe.",
-     "ref": "Lucas 15:11-32"
-    },
-    {
-     "nome": "Carta",
-     "texto": "Responde a problemas reais. Descubra qual era a pergunta.",
-     "ref": "1 Coríntios 7:1"
-    },
-    {
-     "nome": "Apocalíptico",
-     "texto": "Fala por símbolos, muitos deles tirados do Antigo Testamento.",
-     "ref": "Apocalipse 5:5-6"
     }
    ]
   },
@@ -2722,53 +3952,6 @@
    ]
   },
   {
-   "id": "historia",
-   "titulo": "Uma só história",
-   "nota": "O fio que liga Gênesis a Apocalipse. Antes de pregar um texto, veja em que ponto da história ele está.",
-   "itens": [
-    {
-     "nome": "Criação",
-     "texto": "Deus faz tudo bom e coloca o ser humano para cuidar do mundo com ele.",
-     "ref": "Gênesis 1:26-31"
-    },
-    {
-     "nome": "Queda",
-     "texto": "O pecado separa as pessoas de Deus, umas das outras e da própria terra.",
-     "ref": "Gênesis 3"
-    },
-    {
-     "nome": "Promessa",
-     "texto": "Deus escolhe Abraão para que todas as famílias sejam abençoadas.",
-     "ref": "Gênesis 12:1-3"
-    },
-    {
-     "nome": "Povo",
-     "texto": "Israel é libertado e recebe a lei, mas não consegue guardá-la.",
-     "ref": "Êxodo 19:3-6"
-    },
-    {
-     "nome": "Rei",
-     "texto": "Deus promete a Davi um reino sem fim.",
-     "ref": "2 Samuel 7:12-16"
-    },
-    {
-     "nome": "Cristo",
-     "texto": "O Filho vem, morre no lugar dos pecadores e ressuscita.",
-     "ref": "Gálatas 4:4-5"
-    },
-    {
-     "nome": "Igreja",
-     "texto": "Gente de todas as nações anuncia essa notícia no poder do Espírito.",
-     "ref": "Atos 1:8"
-    },
-    {
-     "nome": "Nova criação",
-     "texto": "Deus mora com o seu povo, e a morte acaba.",
-     "ref": "Apocalipse 21:1-5"
-    }
-   ]
-  },
-  {
    "id": "versoes",
    "titulo": "Versões em português",
    "nota": "Nenhuma tradução é perfeita. Para preparar uma mensagem, compare uma mais literal com uma mais simples.",
@@ -2821,6 +4004,53 @@
     {
      "nome": "Neste app",
      "texto": "A Bíblia Livre, a Almeida atualizada e a King James em inglês. As outras têm direitos reservados."
+    }
+   ]
+  },
+  {
+   "id": "historia",
+   "titulo": "Uma só história",
+   "nota": "O fio que liga Gênesis a Apocalipse. Antes de pregar um texto, veja em que ponto da história ele está.",
+   "itens": [
+    {
+     "nome": "Criação",
+     "texto": "Deus faz tudo bom e coloca o ser humano para cuidar do mundo com ele.",
+     "ref": "Gênesis 1:26-31"
+    },
+    {
+     "nome": "Queda",
+     "texto": "O pecado separa as pessoas de Deus, umas das outras e da própria terra.",
+     "ref": "Gênesis 3"
+    },
+    {
+     "nome": "Promessa",
+     "texto": "Deus escolhe Abraão para que todas as famílias sejam abençoadas.",
+     "ref": "Gênesis 12:1-3"
+    },
+    {
+     "nome": "Povo",
+     "texto": "Israel é libertado e recebe a lei, mas não consegue guardá-la.",
+     "ref": "Êxodo 19:3-6"
+    },
+    {
+     "nome": "Rei",
+     "texto": "Deus promete a Davi um reino sem fim.",
+     "ref": "2 Samuel 7:12-16"
+    },
+    {
+     "nome": "Cristo",
+     "texto": "O Filho vem, morre no lugar dos pecadores e ressuscita.",
+     "ref": "Gálatas 4:4-5"
+    },
+    {
+     "nome": "Igreja",
+     "texto": "Gente de todas as nações anuncia essa notícia no poder do Espírito.",
+     "ref": "Atos 1:8"
+    },
+    {
+     "nome": "Nova criação",
+     "texto": "Deus mora com o seu povo, e a morte acaba.",
+     "ref": "Apocalipse 21:1-5"
     }
    ]
   },
@@ -3019,6 +4249,53 @@
    ]
   },
   {
+   "id": "tribos",
+   "titulo": "A família que virou nação",
+   "nota": "Deus começou com um casal idoso e sem filhos. Em poucas gerações havia doze tribos.",
+   "itens": [
+    {
+     "nome": "Abraão e Sara",
+     "texto": "Deixam a terra deles e recebem a promessa de um filho e de um povo.",
+     "ref": "Gênesis 12:1-3"
+    },
+    {
+     "nome": "Isaque e Rebeca",
+     "texto": "O filho prometido nasce quando já parecia impossível.",
+     "ref": "Gênesis 21:1-7"
+    },
+    {
+     "nome": "Jacó, chamado Israel",
+     "texto": "Luta com Deus e recebe o nome que o povo vai levar.",
+     "ref": "Gênesis 32:24-30"
+    },
+    {
+     "nome": "Filhos de Lia",
+     "texto": "Rúben, Simeão, Levi, Judá, Issacar e Zebulom.",
+     "ref": "Gênesis 35:23"
+    },
+    {
+     "nome": "Filhos de Raquel",
+     "texto": "José e Benjamim.",
+     "ref": "Gênesis 35:24"
+    },
+    {
+     "nome": "Filhos de Bila",
+     "texto": "Dã e Naftali.",
+     "ref": "Gênesis 35:25"
+    },
+    {
+     "nome": "Filhos de Zilpa",
+     "texto": "Gade e Aser.",
+     "ref": "Gênesis 35:26"
+    },
+    {
+     "nome": "Efraim e Manassés",
+     "texto": "Filhos de José, adotados por Jacó. Cada um virou uma tribo.",
+     "ref": "Gênesis 48:5"
+    }
+   ]
+  },
+  {
    "id": "moria",
    "titulo": "Isaque e Jesus",
    "nota": "Hebreus 11:19 diz que Abraão recebeu Isaque de volta como uma figura. As semelhanças ajudam a pregar, mas só em Jesus o sacrifício aconteceu.",
@@ -3146,48 +4423,6 @@
      "nome": "10. Morte dos primogênitos",
      "texto": "O sangue do cordeiro marca as casas poupadas",
      "ref": "Êxodo 12:21-30"
-    }
-   ]
-  },
-  {
-   "id": "pascoa",
-   "titulo": "A primeira Páscoa",
-   "nota": "A noite em que Israel deixou o Egito.",
-   "itens": [
-    {
-     "nome": "O cordeiro",
-     "texto": "Um por família, macho e sem defeito.",
-     "ref": "Êxodo 12:3-5"
-    },
-    {
-     "nome": "O sangue",
-     "texto": "Marcado na porta, era o sinal para a casa ser poupada.",
-     "ref": "Êxodo 12:7-13"
-    },
-    {
-     "nome": "O pão sem fermento",
-     "texto": "Saíram às pressas; não dava tempo de a massa crescer.",
-     "ref": "Êxodo 12:39"
-    },
-    {
-     "nome": "As ervas amargas",
-     "texto": "Lembravam a amargura da escravidão.",
-     "ref": "Êxodo 12:8"
-    },
-    {
-     "nome": "A memória",
-     "texto": "Os filhos perguntariam, e os pais contariam a história.",
-     "ref": "Êxodo 12:24-27"
-    },
-    {
-     "nome": "A Ceia",
-     "texto": "Foi numa refeição de Páscoa que Jesus falou do seu corpo e do seu sangue.",
-     "ref": "Lucas 22:14-20"
-    },
-    {
-     "nome": "Cristo, nossa Páscoa",
-     "texto": "Paulo faz a ligação com todas as letras.",
-     "ref": "1 Coríntios 5:7-8"
     }
    ]
   },
@@ -3334,6 +4569,48 @@
      "nome": "Como pregar",
      "texto": "Deus usou tanto a escola do palácio quanto os anos esquecidos no deserto.",
      "ref": "Hebreus 11:24-27"
+    }
+   ]
+  },
+  {
+   "id": "pascoa",
+   "titulo": "A primeira Páscoa",
+   "nota": "A noite em que Israel deixou o Egito.",
+   "itens": [
+    {
+     "nome": "O cordeiro",
+     "texto": "Um por família, macho e sem defeito.",
+     "ref": "Êxodo 12:3-5"
+    },
+    {
+     "nome": "O sangue",
+     "texto": "Marcado na porta, era o sinal para a casa ser poupada.",
+     "ref": "Êxodo 12:7-13"
+    },
+    {
+     "nome": "O pão sem fermento",
+     "texto": "Saíram às pressas; não dava tempo de a massa crescer.",
+     "ref": "Êxodo 12:39"
+    },
+    {
+     "nome": "As ervas amargas",
+     "texto": "Lembravam a amargura da escravidão.",
+     "ref": "Êxodo 12:8"
+    },
+    {
+     "nome": "A memória",
+     "texto": "Os filhos perguntariam, e os pais contariam a história.",
+     "ref": "Êxodo 12:24-27"
+    },
+    {
+     "nome": "A Ceia",
+     "texto": "Foi numa refeição de Páscoa que Jesus falou do seu corpo e do seu sangue.",
+     "ref": "Lucas 22:14-20"
+    },
+    {
+     "nome": "Cristo, nossa Páscoa",
+     "texto": "Paulo faz a ligação com todas as letras.",
+     "ref": "1 Coríntios 5:7-8"
     }
    ]
   },
@@ -3491,6 +4768,38 @@
    ]
   },
   {
+   "id": "ciclo",
+   "titulo": "O ciclo do livro de Juízes",
+   "nota": "A mesma volta se repete do começo ao fim do livro, e cada vez o povo desce mais.",
+   "itens": [
+    {
+     "nome": "1. Pecado",
+     "texto": "O povo esquece o Senhor e serve a outros deuses.",
+     "ref": "Juízes 2:11-13"
+    },
+    {
+     "nome": "2. Opressão",
+     "texto": "Um povo vizinho passa a dominar Israel.",
+     "ref": "Juízes 2:14-15"
+    },
+    {
+     "nome": "3. Clamor",
+     "texto": "No aperto, eles pedem socorro a Deus.",
+     "ref": "Juízes 3:9"
+    },
+    {
+     "nome": "4. Libertação",
+     "texto": "Deus levanta um juiz e dá a vitória.",
+     "ref": "Juízes 2:16-18"
+    },
+    {
+     "nome": "5. Recomeço",
+     "texto": "O juiz morre, e o povo volta ao que fazia.",
+     "ref": "Juízes 2:19"
+    }
+   ]
+  },
+  {
    "id": "juizes",
    "titulo": "Os juízes",
    "nota": "Os doze líderes do livro, na ordem em que aparecem. Abimeleque tomou o poder e não conta como juiz.",
@@ -3591,6 +4900,37 @@
      "nome": "A promessa",
      "texto": "Deus daria a um filho dele o trono para sempre.",
      "ref": "Lucas 1:31-33"
+    }
+   ]
+  },
+  {
+   "id": "reino-unido",
+   "titulo": "O reino unido: Saul, Davi e Salomão",
+   "nota": "Três reis governaram as doze tribos juntas, cada um por cerca de quarenta anos.",
+   "itens": [
+    {
+     "nome": "Saul",
+     "quando": "c. 1050 a 1010 a.C.",
+     "texto": "Começa bem, mas troca a obediência pela aparência.",
+     "ref": "1 Samuel 15:22-23"
+    },
+    {
+     "nome": "Davi em Hebrom",
+     "quando": "c. 1010 a 1003 a.C.",
+     "texto": "Reina sete anos e meio sobre Judá.",
+     "ref": "2 Samuel 5:4-5"
+    },
+    {
+     "nome": "Davi em Jerusalém",
+     "quando": "c. 1003 a 970 a.C.",
+     "texto": "Toma a cidade, traz a arca e reúne as tribos.",
+     "ref": "2 Samuel 5:6-12"
+    },
+    {
+     "nome": "Salomão",
+     "quando": "c. 970 a 930 a.C.",
+     "texto": "Constrói o templo e traz paz, mas termina dividido.",
+     "ref": "1 Reis 11:4"
     }
    ]
   },
@@ -4021,6 +5361,83 @@
    ]
   },
   {
+   "id": "eliseu",
+   "titulo": "Os milagres de Eliseu",
+   "nota": "Eliseu pediu porção dobrada do espírito de Elias. Quase todos os seus milagres socorrem gente comum.",
+   "itens": [
+    {
+     "nome": "1. O Jordão se abre",
+     "texto": "Ele volta pelo caminho que Elias tinha aberto.",
+     "ref": "2 Reis 2:14"
+    },
+    {
+     "nome": "2. Água saudável",
+     "texto": "A fonte de Jericó deixa de fazer mal.",
+     "ref": "2 Reis 2:19-22"
+    },
+    {
+     "nome": "3. As ursas de Betel",
+     "texto": "Um juízo duro contra quem zombava do profeta.",
+     "ref": "2 Reis 2:23-24"
+    },
+    {
+     "nome": "4. Água no deserto",
+     "texto": "Três reis e os seus exércitos são salvos da sede.",
+     "ref": "2 Reis 3:16-20"
+    },
+    {
+     "nome": "5. O azeite da viúva",
+     "texto": "Uma dívida paga com o pouco que havia em casa.",
+     "ref": "2 Reis 4:1-7"
+    },
+    {
+     "nome": "6. O filho da sunamita",
+     "texto": "O menino morto volta a viver.",
+     "ref": "2 Reis 4:32-37"
+    },
+    {
+     "nome": "7. A panela envenenada",
+     "texto": "A comida dos profetas fica boa.",
+     "ref": "2 Reis 4:38-41"
+    },
+    {
+     "nome": "8. Pães para cem homens",
+     "texto": "Todos comem e ainda sobra.",
+     "ref": "2 Reis 4:42-44"
+    },
+    {
+     "nome": "9. Naamã curado",
+     "texto": "Um general estrangeiro mergulha sete vezes no Jordão.",
+     "ref": "2 Reis 5:9-14"
+    },
+    {
+     "nome": "10. A lepra de Geazi",
+     "texto": "O servo paga por cobiçar o que era de graça.",
+     "ref": "2 Reis 5:25-27"
+    },
+    {
+     "nome": "11. O machado que flutua",
+     "texto": "Deus cuida até de uma ferramenta emprestada.",
+     "ref": "2 Reis 6:5-7"
+    },
+    {
+     "nome": "12. Olhos abertos",
+     "texto": "O servo vê o exército de Deus em volta.",
+     "ref": "2 Reis 6:15-17"
+    },
+    {
+     "nome": "13. O exército cego",
+     "texto": "Os inimigos são levados, alimentados e soltos.",
+     "ref": "2 Reis 6:18-23"
+    },
+    {
+     "nome": "14. Vida depois da morte",
+     "texto": "Um morto revive ao tocar os ossos do profeta.",
+     "ref": "2 Reis 13:20-21"
+    }
+   ]
+  },
+  {
    "id": "volta",
    "titulo": "A volta em três fases",
    "nota": "Templo, Palavra e muros: cada líder cuidou de uma parte.",
@@ -4053,6 +5470,112 @@
      "nome": "A leitura da lei",
      "texto": "O povo ouve de pé, entende e chora; depois, festeja.",
      "ref": "Neemias 8:1-12"
+    }
+   ]
+  },
+  {
+   "id": "queda",
+   "titulo": "Da divisão do reino até Jesus",
+   "nota": "Os principais acontecimentos, em ordem. As datas são aproximadas.",
+   "itens": [
+    {
+     "nome": "O reino se divide",
+     "quando": "930 a.C.",
+     "texto": "Dez tribos ficam ao norte, com Jeroboão; Judá fica ao sul, com Roboão.",
+     "ref": "1 Reis 12:16-20"
+    },
+    {
+     "nome": "Jonas, Amós e Oseias",
+     "quando": "790 a 720 a.C.",
+     "texto": "Deus avisa o norte, e também Nínive.",
+     "ref": "Amós 7:14-15"
+    },
+    {
+     "nome": "Queda de Samaria",
+     "quando": "722 a.C.",
+     "texto": "A Assíria leva embora o reino do norte.",
+     "ref": "2 Reis 17:5-7"
+    },
+    {
+     "nome": "Queda de Nínive",
+     "quando": "612 a.C.",
+     "texto": "Acaba a força da Assíria, como Naum tinha anunciado.",
+     "ref": "Naum 3:7"
+    },
+    {
+     "nome": "Primeira deportação",
+     "quando": "605 a.C.",
+     "texto": "Daniel e outros jovens vão para a Babilônia.",
+     "ref": "Daniel 1:1-6"
+    },
+    {
+     "nome": "Segunda deportação",
+     "quando": "597 a.C.",
+     "texto": "Vai o rei Joaquim e, com ele, Ezequiel.",
+     "ref": "2 Reis 24:12-14"
+    },
+    {
+     "nome": "Queda de Jerusalém",
+     "quando": "586 a.C.",
+     "texto": "O templo é queimado.",
+     "ref": "2 Reis 25:8-10"
+    },
+    {
+     "nome": "Queda da Babilônia",
+     "quando": "539 a.C.",
+     "texto": "Os persas tomam a cidade.",
+     "ref": "Daniel 5:30-31"
+    },
+    {
+     "nome": "Decreto de Ciro",
+     "quando": "538 a.C.",
+     "texto": "Os judeus podem voltar.",
+     "ref": "Esdras 1:1-3"
+    },
+    {
+     "nome": "Segundo templo",
+     "quando": "516 a.C.",
+     "texto": "A obra termina, com o apoio de Ageu e Zacarias.",
+     "ref": "Esdras 6:14-15"
+    },
+    {
+     "nome": "Ester na Pérsia",
+     "quando": "479 a.C.",
+     "texto": "Ela se torna rainha e mais tarde salva o seu povo.",
+     "ref": "Ester 2:16-17"
+    },
+    {
+     "nome": "Esdras",
+     "quando": "458 a.C.",
+     "texto": "Volta com mais um grupo e ensina a Lei.",
+     "ref": "Esdras 7:6-10"
+    },
+    {
+     "nome": "Neemias",
+     "quando": "445 a.C.",
+     "texto": "Reconstrói os muros em 52 dias.",
+     "ref": "Neemias 6:15"
+    },
+    {
+     "nome": "Domínio grego",
+     "quando": "332 a.C.",
+     "texto": "Alexandre conquista a região."
+    },
+    {
+     "nome": "Revolta dos macabeus",
+     "quando": "167 a.C.",
+     "texto": "Judeus lutam contra a profanação do templo."
+    },
+    {
+     "nome": "Domínio romano",
+     "quando": "63 a.C.",
+     "texto": "Pompeu entra em Jerusalém."
+    },
+    {
+     "nome": "Nascimento de Jesus",
+     "quando": "c. 5 a.C.",
+     "texto": "Na plenitude do tempo, Deus envia o seu Filho.",
+     "ref": "Gálatas 4:4"
     }
    ]
   },
@@ -4174,6 +5697,49 @@
    ]
   },
   {
+   "id": "jonas",
+   "titulo": "O caminho de Jonas",
+   "nota": "Deus mandou para o leste, e ele comprou passagem para o oeste. O lugar de Társis é discutido; muitos pensam na Espanha.",
+   "itens": [
+    {
+     "nome": "A ordem",
+     "texto": "Vai a Nínive, capital do inimigo.",
+     "ref": "Jonas 1:1-2"
+    },
+    {
+     "nome": "A fuga",
+     "texto": "Jonas desce a Jope e embarca para Társis.",
+     "ref": "Jonas 1:3"
+    },
+    {
+     "nome": "A tempestade",
+     "texto": "Os marinheiros oram mais que o profeta.",
+     "ref": "Jonas 1:4-6"
+    },
+    {
+     "nome": "O peixe",
+     "quando": "Três dias",
+     "texto": "Deus prepara o peixe para salvar Jonas. O texto não diz a espécie.",
+     "ref": "Jonas 1:17"
+    },
+    {
+     "nome": "Nínive",
+     "texto": "A cidade inteira se arrepende com uma mensagem curta.",
+     "ref": "Jonas 3:4-5"
+    },
+    {
+     "nome": "A lição",
+     "texto": "Deus tem pena de quem Jonas queria ver destruído.",
+     "ref": "Jonas 4:10-11"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Jesus comparou os três dias de Jonas com a sua morte e ressurreição.",
+     "ref": "Mateus 12:39-41"
+    }
+   ]
+  },
+  {
    "id": "malaquias",
    "titulo": "As queixas de Malaquias",
    "nota": "O livro anda por perguntas: Deus fala, e o povo responde “em quê?”.",
@@ -4282,6 +5848,47 @@
    ]
   },
   {
+   "id": "grupos",
+   "titulo": "Os grupos judaicos do tempo de Jesus",
+   "nota": "Eles surgiram ou ganharam força entre os Testamentos. Conhecê-los ajuda a entender os Evangelhos.",
+   "itens": [
+    {
+     "nome": "Fariseus",
+     "texto": "Zelosos da Lei e da tradição. Criam na ressurreição.",
+     "ref": "Atos 23:8"
+    },
+    {
+     "nome": "Saduceus",
+     "texto": "Ligados aos sacerdotes e ao templo. Negavam a ressurreição.",
+     "ref": "Mateus 22:23"
+    },
+    {
+     "nome": "Escribas",
+     "texto": "Copiavam e ensinavam a Lei.",
+     "ref": "Mateus 23:2-3"
+    },
+    {
+     "nome": "Zelotes",
+     "texto": "Queriam livrar Israel de Roma. Simão, um dos doze, é chamado de zelote.",
+     "ref": "Lucas 6:15"
+    },
+    {
+     "nome": "Herodianos",
+     "texto": "Apoiavam a família de Herodes.",
+     "ref": "Marcos 3:6"
+    },
+    {
+     "nome": "Essênios",
+     "texto": "Viviam separados, em comunidades. A Bíblia não os cita; são conhecidos por autores antigos."
+    },
+    {
+     "nome": "Samaritanos",
+     "texto": "Povo vizinho, com culto próprio no monte Gerizim. Havia antiga rivalidade com os judeus.",
+     "ref": "João 4:9"
+    }
+   ]
+  },
+  {
    "id": "canon",
    "titulo": "Bíblia católica e Bíblia protestante",
    "nota": "O Novo Testamento é igual nas duas, com 27 livros. A diferença está no Antigo. O quadro explica a origem, sem atacar ninguém.",
@@ -4365,6 +5972,33 @@
    ]
   },
   {
+   "id": "evangelhos",
+   "titulo": "Os quatro Evangelhos",
+   "nota": "Um só Jesus, contado por quatro pessoas para leitores diferentes.",
+   "itens": [
+    {
+     "nome": "Mateus",
+     "texto": "Escreve pensando nos judeus. Mostra Jesus como o Rei prometido.",
+     "ref": "Mateus 1:1"
+    },
+    {
+     "nome": "Marcos",
+     "texto": "O mais curto e rápido. Mostra Jesus como o Servo que age e se entrega.",
+     "ref": "Marcos 10:45"
+    },
+    {
+     "nome": "Lucas",
+     "texto": "Pesquisa com cuidado. Mostra Jesus perto dos pobres, das mulheres e dos de fora.",
+     "ref": "Lucas 19:10"
+    },
+    {
+     "nome": "João",
+     "texto": "Escreve para que o leitor creia. Mostra Jesus como o Filho de Deus.",
+     "ref": "João 20:30-31"
+    }
+   ]
+  },
+  {
    "id": "oficios",
    "titulo": "Profeta, sacerdote e rei",
    "nota": "Três funções que no Antigo Testamento eram de pessoas diferentes se juntam em Jesus.",
@@ -4392,39 +6026,133 @@
    ]
   },
   {
-   "id": "mulheres",
-   "titulo": "As mulheres na família de Jesus",
-   "nota": "Genealogias antigas quase só traziam homens. Mateus cita cinco mulheres.",
+   "id": "tentacoes",
+   "titulo": "As três tentações de Jesus",
+   "nota": "Depois de quarenta dias de jejum. Jesus respondeu às três com textos de Deuteronômio.",
    "itens": [
     {
-     "nome": "Tamar",
-     "texto": "Uma história dolorosa, em que Judá reconhece a própria culpa.",
-     "ref": "Gênesis 38:24-26"
+     "nome": "Pedras em pães",
+     "texto": "Usar o poder para si. Resposta: não só de pão vive o homem.",
+     "ref": "Mateus 4:3-4"
     },
     {
-     "nome": "Raabe",
-     "texto": "Moradora de Jericó que confiou no Deus de Israel.",
-     "ref": "Josué 2:8-14"
+     "nome": "O alto do templo",
+     "texto": "Forçar Deus a provar o seu cuidado. Resposta: não tentarás o Senhor.",
+     "ref": "Mateus 4:5-7"
     },
     {
-     "nome": "Rute",
-     "texto": "Estrangeira, escolheu ficar com Noemi e com o Deus dela.",
-     "ref": "Rute 1:16-17"
+     "nome": "Os reinos do mundo",
+     "texto": "Ter a coroa sem a cruz. Resposta: só a Deus adorarás.",
+     "ref": "Mateus 4:8-10"
     },
     {
-     "nome": "A mulher de Urias",
-     "texto": "Bate-Seba. Mateus cita Urias para não esconder o pecado de Davi.",
-     "ref": "Mateus 1:6"
+     "nome": "Jesus em foco",
+     "texto": "Israel caiu no deserto; Jesus ficou firme. Por isso ele pode ajudar quem é tentado.",
+     "ref": "Hebreus 2:18"
+    }
+   ]
+  },
+  {
+   "id": "doze",
+   "titulo": "Os doze discípulos",
+   "nota": "Jesus orou a noite inteira antes de escolher. Chamou gente comum, e não especialistas.",
+   "itens": [
+    {
+     "nome": "Simão Pedro",
+     "texto": "Pescador de Betsaida, fala pelos outros.",
+     "ref": "Mateus 16:15-16"
     },
     {
-     "nome": "Maria",
-     "texto": "Recebeu a palavra de Deus com confiança.",
-     "ref": "Lucas 1:38"
+     "nome": "André",
+     "texto": "Pescador, irmão de Pedro.",
+     "ref": "Mateus 4:18-20"
     },
     {
-     "nome": "Como pregar",
-     "texto": "Gente ferida, de fora e improvável entrou na história do Salvador.",
-     "ref": "Mateus 1:1-17"
+     "nome": "Tiago",
+     "texto": "Pescador, filho de Zebedeu.",
+     "ref": "Mateus 4:21-22"
+    },
+    {
+     "nome": "João",
+     "texto": "Irmão de Tiago. Os dois eram os “filhos do trovão”.",
+     "ref": "Marcos 3:17"
+    },
+    {
+     "nome": "Filipe",
+     "texto": "De Betsaida, a cidade de Pedro e André.",
+     "ref": "João 1:44"
+    },
+    {
+     "nome": "Bartolomeu",
+     "texto": "Costuma ser identificado com Natanael.",
+     "ref": "João 1:45-49"
+    },
+    {
+     "nome": "Tomé",
+     "texto": "Queria ver para crer.",
+     "ref": "João 20:24-28"
+    },
+    {
+     "nome": "Mateus",
+     "texto": "Cobrador de impostos.",
+     "ref": "Mateus 9:9"
+    },
+    {
+     "nome": "Tiago, filho de Alfeu",
+     "texto": "Discreto: a Bíblia só registra o nome.",
+     "ref": "Mateus 10:3"
+    },
+    {
+     "nome": "Judas Tadeu",
+     "texto": "Perguntou por que Jesus não se mostrava ao mundo.",
+     "ref": "João 14:22"
+    },
+    {
+     "nome": "Simão, o zelote",
+     "texto": "O apelido sugere zelo pela Lei ou pela pátria.",
+     "ref": "Lucas 6:15"
+    },
+    {
+     "nome": "Judas Iscariotes",
+     "texto": "Cuidava do dinheiro e traiu Jesus.",
+     "ref": "João 12:4-6"
+    }
+   ]
+  },
+  {
+   "id": "painosso",
+   "titulo": "O Pai Nosso",
+   "nota": "Mateus 6:9-13. Um modelo de oração, e não só palavras para repetir.",
+   "itens": [
+    {
+     "nome": "Pai nosso",
+     "texto": "Oramos como filhos, e junto com os irmãos.",
+     "ref": "Mateus 6:9"
+    },
+    {
+     "nome": "Teu nome",
+     "texto": "Antes dos pedidos, o desejo de que Deus seja honrado.",
+     "ref": "Mateus 6:9"
+    },
+    {
+     "nome": "Teu Reino e tua vontade",
+     "texto": "Pedimos que a terra fique parecida com o céu.",
+     "ref": "Mateus 6:10"
+    },
+    {
+     "nome": "O pão de hoje",
+     "texto": "Confiança para um dia de cada vez.",
+     "ref": "Mateus 6:11"
+    },
+    {
+     "nome": "Perdoa-nos",
+     "texto": "Quem foi perdoado aprende a perdoar.",
+     "ref": "Mateus 6:12"
+    },
+    {
+     "nome": "Livra-nos do mal",
+     "texto": "Reconhecemos que somos fracos e que Deus guarda.",
+     "ref": "Mateus 6:13"
     }
    ]
   },
@@ -4471,39 +6199,96 @@
    ]
   },
   {
-   "id": "painosso",
-   "titulo": "O Pai Nosso",
-   "nota": "Mateus 6:9-13. Um modelo de oração, e não só palavras para repetir.",
+   "id": "genealogia",
+   "titulo": "A árvore genealógica de Jesus",
+   "nota": "Mateus vai de Abraão a José. Lucas volta de Jesus até Adão. Entre Davi e José as listas diferem; uma explicação antiga é que Lucas siga a família de Maria.",
    "itens": [
     {
-     "nome": "Pai nosso",
-     "texto": "Oramos como filhos, e junto com os irmãos.",
-     "ref": "Mateus 6:9"
+     "nome": "Adão",
+     "texto": "Lucas chega até ele: Jesus veio para todos os povos.",
+     "ref": "Lucas 3:38"
     },
     {
-     "nome": "Teu nome",
-     "texto": "Antes dos pedidos, o desejo de que Deus seja honrado.",
-     "ref": "Mateus 6:9"
+     "nome": "Noé",
+     "texto": "A família que passou pelo dilúvio.",
+     "ref": "Lucas 3:36"
     },
     {
-     "nome": "Teu Reino e tua vontade",
-     "texto": "Pedimos que a terra fique parecida com o céu.",
-     "ref": "Mateus 6:10"
+     "nome": "Abraão",
+     "texto": "A promessa de abençoar todas as famílias da terra.",
+     "ref": "Mateus 1:2"
     },
     {
-     "nome": "O pão de hoje",
-     "texto": "Confiança para um dia de cada vez.",
-     "ref": "Mateus 6:11"
+     "nome": "Judá",
+     "texto": "A tribo de onde viriam os reis.",
+     "ref": "Gênesis 49:10"
     },
     {
-     "nome": "Perdoa-nos",
-     "texto": "Quem foi perdoado aprende a perdoar.",
-     "ref": "Mateus 6:12"
+     "nome": "Boaz e Rute",
+     "texto": "Uma estrangeira entra na família.",
+     "ref": "Mateus 1:5"
     },
     {
-     "nome": "Livra-nos do mal",
-     "texto": "Reconhecemos que somos fracos e que Deus guarda.",
-     "ref": "Mateus 6:13"
+     "nome": "Davi",
+     "texto": "O rei a quem Deus prometeu um trono para sempre.",
+     "ref": "Mateus 1:6"
+    },
+    {
+     "nome": "Salomão ou Natã",
+     "texto": "Mateus segue um filho de Davi, e Lucas segue outro.",
+     "ref": "Lucas 3:31"
+    },
+    {
+     "nome": "Zorobabel",
+     "texto": "O governador da volta do exílio aparece nas duas listas.",
+     "ref": "Mateus 1:12"
+    },
+    {
+     "nome": "José e Maria",
+     "texto": "José dá a Jesus o lugar legal na família de Davi.",
+     "ref": "Mateus 1:16"
+    },
+    {
+     "nome": "Jesus",
+     "texto": "Filho de Davi, Filho de Abraão e Filho de Deus.",
+     "ref": "Lucas 3:23"
+    }
+   ]
+  },
+  {
+   "id": "mulheres",
+   "titulo": "As mulheres na família de Jesus",
+   "nota": "Genealogias antigas quase só traziam homens. Mateus cita cinco mulheres.",
+   "itens": [
+    {
+     "nome": "Tamar",
+     "texto": "Uma história dolorosa, em que Judá reconhece a própria culpa.",
+     "ref": "Gênesis 38:24-26"
+    },
+    {
+     "nome": "Raabe",
+     "texto": "Moradora de Jericó que confiou no Deus de Israel.",
+     "ref": "Josué 2:8-14"
+    },
+    {
+     "nome": "Rute",
+     "texto": "Estrangeira, escolheu ficar com Noemi e com o Deus dela.",
+     "ref": "Rute 1:16-17"
+    },
+    {
+     "nome": "A mulher de Urias",
+     "texto": "Bate-Seba. Mateus cita Urias para não esconder o pecado de Davi.",
+     "ref": "Mateus 1:6"
+    },
+    {
+     "nome": "Maria",
+     "texto": "Recebeu a palavra de Deus com confiança.",
+     "ref": "Lucas 1:38"
+    },
+    {
+     "nome": "Como pregar",
+     "texto": "Gente ferida, de fora e improvável entrou na história do Salvador.",
+     "ref": "Mateus 1:1-17"
     }
    ]
   },
@@ -5046,6 +6831,79 @@
    ]
   },
   {
+   "id": "igreja",
+   "titulo": "O que é a Igreja",
+   "nota": "A palavra grega é “ekklesia”, uma assembleia de pessoas chamadas.",
+   "itens": [
+    {
+     "nome": "Não é um prédio",
+     "texto": "Os primeiros cristãos se reuniam nas casas.",
+     "ref": "Atos 2:46"
+    },
+    {
+     "nome": "É gente chamada",
+     "texto": "Um povo que pertence a Deus para anunciar o que ele fez.",
+     "ref": "1 Pedro 2:9"
+    },
+    {
+     "nome": "É um corpo",
+     "texto": "Muitos membros, uma só cabeça, que é Cristo.",
+     "ref": "1 Coríntios 12:12-13"
+    },
+    {
+     "nome": "É uma família",
+     "texto": "Todos são da casa de Deus.",
+     "ref": "Efésios 2:19"
+    },
+    {
+     "nome": "É comunhão",
+     "texto": "Ensino, partilha, ceia e oração.",
+     "ref": "Atos 2:42"
+    },
+    {
+     "nome": "Tem uma missão",
+     "texto": "Testemunhar de Jesus até os confins da terra.",
+     "ref": "Atos 1:8"
+    },
+    {
+     "nome": "Nasceu no Pentecostes",
+     "texto": "O Espírito desce, e cerca de três mil pessoas creem.",
+     "ref": "Atos 2:41"
+    }
+   ]
+  },
+  {
+   "id": "cartas",
+   "titulo": "As cartas de Paulo",
+   "nota": "Treze cartas levam o nome dele. Na Bíblia elas vêm quase por tamanho, e não por data.",
+   "itens": [
+    {
+     "nome": "Primeiras cartas",
+     "quando": "c. 48 a 52 d.C.",
+     "texto": "Gálatas e 1 e 2 Tessalonicenses.",
+     "ref": "1 Tessalonicenses 1:1"
+    },
+    {
+     "nome": "Na terceira viagem",
+     "quando": "c. 55 a 57 d.C.",
+     "texto": "1 e 2 Coríntios e Romanos.",
+     "ref": "Romanos 15:25"
+    },
+    {
+     "nome": "Cartas da prisão",
+     "quando": "c. 60 a 62 d.C.",
+     "texto": "Efésios, Filipenses, Colossenses e Filemom.",
+     "ref": "Filipenses 1:12-14"
+    },
+    {
+     "nome": "Cartas pastorais",
+     "quando": "c. 62 a 67 d.C.",
+     "texto": "1 Timóteo, Tito e 2 Timóteo, a última.",
+     "ref": "2 Timóteo 4:6-8"
+    }
+   ]
+  },
+  {
    "id": "paulo",
    "titulo": "As viagens de Paulo",
    "nota": "Datas aproximadas.",
@@ -5116,6 +6974,48 @@
      "nome": "A vida nova",
      "texto": "A graça não é licença para pecar.",
      "ref": "Romanos 6:1-4"
+    }
+   ]
+  },
+  {
+   "id": "justificacao",
+   "titulo": "Justificação pela fé",
+   "nota": "Como alguém culpado pode ser aceito por um Deus justo? É a pergunta central de Romanos.",
+   "itens": [
+    {
+     "nome": "O problema",
+     "texto": "Todos pecaram.",
+     "ref": "Romanos 3:23"
+    },
+    {
+     "nome": "A solução",
+     "texto": "Deus declara justo quem confia em Jesus.",
+     "ref": "Romanos 3:24-26"
+    },
+    {
+     "nome": "O caminho",
+     "texto": "A fé recebe; ela não compra.",
+     "ref": "Romanos 4:4-5"
+    },
+    {
+     "nome": "O exemplo",
+     "texto": "Abraão foi aceito porque creu.",
+     "ref": "Romanos 4:3"
+    },
+    {
+     "nome": "O resultado",
+     "texto": "Paz com Deus.",
+     "ref": "Romanos 5:1"
+    },
+    {
+     "nome": "A segurança",
+     "texto": "Nenhuma condenação para quem está em Cristo.",
+     "ref": "Romanos 8:1"
+    },
+    {
+     "nome": "Não confunda",
+     "texto": "Justificação é ser declarado justo, de uma vez. Santificação é aprender a viver assim, a vida toda.",
+     "ref": "Romanos 6:22"
     }
    ]
   },
@@ -5214,6 +7114,48 @@
    ]
   },
   {
+   "id": "revelacoes",
+   "titulo": "Como ler o Apocalipse",
+   "nota": "O nome quer dizer “revelação”. O livro foi escrito para animar igrejas que sofriam, e não para assustar.",
+   "itens": [
+    {
+     "nome": "É uma carta",
+     "texto": "Foi enviada a sete igrejas de verdade.",
+     "ref": "Apocalipse 1:4"
+    },
+    {
+     "nome": "É profecia",
+     "texto": "Feliz quem lê, ouve e guarda.",
+     "ref": "Apocalipse 1:3"
+    },
+    {
+     "nome": "Usa símbolos",
+     "texto": "O próprio texto explica alguns, como os candelabros.",
+     "ref": "Apocalipse 1:20"
+    },
+    {
+     "nome": "Olha para trás",
+     "texto": "Muitas imagens vêm de Daniel, Ezequiel e Êxodo.",
+     "ref": "Daniel 7:13-14"
+    },
+    {
+     "nome": "Leituras diferentes",
+     "texto": "Cristãos sérios entendem de formas diferentes o milênio e a ordem dos fatos.",
+     "ref": "Apocalipse 20:4-6"
+    },
+    {
+     "nome": "O centro",
+     "texto": "O Cordeiro que foi morto está no trono.",
+     "ref": "Apocalipse 5:6"
+    },
+    {
+     "nome": "O fim",
+     "texto": "Deus mora com o seu povo e enxuga as lágrimas.",
+     "ref": "Apocalipse 21:3-4"
+    }
+   ]
+  },
+  {
    "id": "igrejas",
    "titulo": "As sete igrejas",
    "nota": "As cartas de Apocalipse 2 e 3.",
@@ -5268,16 +7210,15 @@
   "formacao": {
    "titulo": "Como ela foi escrita e dividida",
    "quadros": [
-    "composicao",
     "estilos",
+    "composicao",
     "escrita"
    ]
   },
   "linha": {
    "titulo": "A linha do tempo",
    "quadros": [
-    "tempo",
-    "historia"
+    "tempo"
    ]
   },
   "traducoes": {
@@ -5293,6 +7234,7 @@
     "patriarcas",
     "nacoes",
     "arca",
+    "tribos",
     "moria",
     "jose"
    ]
@@ -5301,11 +7243,11 @@
    "livro": "EXO",
    "quadros": [
     "pragas",
-    "pascoa",
     "deserto",
     "tabernaculo",
     "leis",
-    "moises"
+    "moises",
+    "pascoa"
    ]
   },
   "LEV": {
@@ -5334,6 +7276,7 @@
   "JDG": {
    "livro": "JDG",
    "quadros": [
+    "ciclo",
     "juizes"
    ]
   },
@@ -5354,6 +7297,7 @@
   "1KI": {
    "livro": "1KI",
    "quadros": [
+    "reino-unido",
     "salomao",
     "reis-israel",
     "reis-juda",
@@ -5363,7 +7307,9 @@
   },
   "2KI": {
    "livro": "2KI",
-   "quadros": []
+   "quadros": [
+    "eliseu"
+   ]
   },
   "1CH": {
    "livro": "1CH",
@@ -5380,7 +7326,8 @@
   "NEH": {
    "livro": "NEH",
    "quadros": [
-    "volta"
+    "volta",
+    "queda"
    ]
   },
   "EST": {
@@ -5451,7 +7398,9 @@
   },
   "JON": {
    "livro": "JON",
-   "quadros": []
+   "quadros": [
+    "jonas"
+   ]
   },
   "MIC": {
    "livro": "MIC",
@@ -5491,6 +7440,7 @@
    "titulo": "Os quatrocentos anos e as duas Bíblias",
    "quadros": [
     "intertestamentario",
+    "grupos",
     "canon"
    ]
   },
@@ -5501,17 +7451,21 @@
    ]
   },
   "quem": {
-   "titulo": "Quem é Jesus",
+   "titulo": "Os quatro Evangelhos e quem é Jesus",
    "quadros": [
+    "evangelhos",
     "oficios"
    ]
   },
   "MAT": {
    "livro": "MAT",
    "quadros": [
-    "mulheres",
+    "tentacoes",
+    "doze",
+    "painosso",
     "sermao",
-    "painosso"
+    "genealogia",
+    "mulheres"
    ]
   },
   "MAR": {
@@ -5543,13 +7497,16 @@
   "ACT": {
    "livro": "ACT",
    "quadros": [
+    "igreja",
+    "cartas",
     "paulo"
    ]
   },
   "ROM": {
    "livro": "ROM",
    "quadros": [
-    "adao"
+    "adao",
+    "justificacao"
    ]
   },
   "1CO": {
@@ -5639,7 +7596,14 @@
   "REV": {
    "livro": "REV",
    "quadros": [
+    "revelacoes",
     "igrejas"
+   ]
+  },
+  "unica": {
+   "titulo": "Uma única história",
+   "quadros": [
+    "historia"
    ]
   }
  },
@@ -5651,7 +7615,8 @@
      "comeco",
      "formacao",
      "linha",
-     "traducoes"
+     "traducoes",
+     "unica"
     ]
    },
    {
@@ -5783,7 +7748,8 @@
      "comeco",
      "formacao",
      "linha",
-     "traducoes"
+     "traducoes",
+     "unica"
     ]
    },
    {

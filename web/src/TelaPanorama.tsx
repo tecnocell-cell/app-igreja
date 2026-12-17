@@ -5,7 +5,7 @@ import { textoDoErro, type Plano } from "./api";
 import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas } from "./cronograma";
-import { carregarPanorama, comecoDoTrecho, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
+import { carregarPanorama, comecoDoTrecho, corDaEtapa, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
 
 const CHAVE_ORDEM = "pregador:ordem-panorama";
 const ORDENS: Record<Ordem, string> = { biblia: "Ordem da Bíblia", fatos: "Ordem dos fatos" };
@@ -82,7 +82,10 @@ export function Panorama() {
 
   return (
     <main className="pagina pagina-larga panorama-tela">
-      <header className="lista-topo"><h1>Panorama bíblico</h1></header>
+      <header className="panorama-capa">
+        <h1><span>Panorama</span> bíblico</h1>
+        <p>A Bíblia inteira, do começo ao fim, com os temas de cada livro.</p>
+      </header>
       <Avisos {...avisos} />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
       {dados && (
@@ -121,9 +124,11 @@ export function Panorama() {
           </p>
 
           {dados.ordens[ordem].map((parte) => (
-            <section key={parte.titulo} className="parte">
-              <h2>{parte.titulo}</h2>
-              {parte.quando && <p className="discreto">{parte.quando}</p>}
+            <section key={parte.titulo} className={`parte ${corDaEtapa(parte.etapas[0]!)}`}>
+              <div className="parte-topo">
+                <h2>{parte.titulo}</h2>
+                {parte.quando && <p>{parte.quando}</p>}
+              </div>
               <ol className="etapas">
                 {parte.etapas.map((id) => {
                   const etapa = dados.etapas[id]!;
@@ -224,7 +229,7 @@ function MontarCronograma({ dados, plano, ordem: inicial, aoSalvar, aoFechar }: 
 
 /** O item tocado ao abrir uma passagem, para voltar a ele. A altura não serve: os versículos chegam depois e empurram a página. */
 let tocado: { id: string; n: number } | undefined;
-const botoesDaEtapa = () => [...document.querySelectorAll<HTMLElement>(".etapa-tela .ligadas button")];
+const botoesDaEtapa = () => [...document.querySelectorAll<HTMLElement>(".etapa-tela .panorama li button")];
 
 export function TelaEtapa({ id }: { id: string }) {
   const { dados, plano, salvar, ...avisos } = usePanorama();
@@ -267,7 +272,7 @@ export function TelaEtapa({ id }: { id: string }) {
   const [antes, depois] = [vizinha(-1), vizinha(1)];
 
   return (
-    <main className="pagina etapa-tela">
+    <main className={`pagina etapa-tela ${corDaEtapa(id)}`}>
       <Link className="voltar" to="/panorama"><Icone nome="voltar" /> Panorama</Link>
       <Avisos {...avisos} />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
@@ -275,8 +280,8 @@ export function TelaEtapa({ id }: { id: string }) {
       {dados && etapa && (
         <>
           <header>
-            <p className="discreto">Etapa {n + 1} de {lista.length}{plano?.datas[id] && `, ${dataCurta(plano.datas[id])}`}</p>
-            <h1>{nomeDaEtapa(etapa)}</h1>
+            <p className="discreto etapa-passo">Etapa {n + 1} de {lista.length}{plano?.datas[id] && `, ${dataCurta(plano.datas[id])}`}</p>
+            <h1 className={etapa.livro ? "so-leitor" : "faixa faixa-nome"}>{nomeDaEtapa(etapa)}</h1>
           </header>
           <div className="estudo panorama">
             {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}

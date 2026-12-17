@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { livros, type Local } from "./biblia";
 import { CreditoPanorama, FichaDoLivro } from "./BlocosPanorama";
 import { Dialogo, Icone } from "./componentes";
-import { carregarPanorama, localDoTrecho, type Panorama } from "./panorama";
+import { carregarPanorama, corDaEtapa, localDoTrecho, type Panorama } from "./panorama";
 
 /** Visão geral do livro aberto na Bíblia. O panorama inteiro fica em TelaPanorama.tsx. */
 export function PainelPanorama({ livro: inicial, ir, aoFechar }: {
@@ -48,7 +48,7 @@ export function PainelPanorama({ livro: inicial, ir, aoFechar }: {
           <Icone nome="fechar" />
         </button>
       </div>
-      <div className="estudo panorama" ref={topo}>
+      <div className={`estudo panorama ${corDaEtapa(livro)}`} ref={topo}>
         {falhou && (
           <div className="aviso" role="alert">
             <span>O panorama não carregou.</span>
