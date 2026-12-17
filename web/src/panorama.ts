@@ -14,6 +14,8 @@ export interface PanoramaDoLivro {
 }
 export interface Quadro {
   id: string;
+  /** Quadros do mesmo grupo ficam seguidos no arquivo. */
+  grupo: string;
   titulo: string;
   nota: string;
   itens: { nome: string; quando?: string; texto: string; ref?: string }[];

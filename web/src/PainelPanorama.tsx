@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { carregarLivro, livros, nomeDoLivro, type Capitulos, type Local } from "./biblia";
 import { Dialogo, Icone } from "./componentes";
+import { figuras } from "./figuras";
 import { carregarPanorama, localDoTrecho, localNoLivro, tempoDeLeitura, type Panorama } from "./panorama";
 
 /** Visão geral do livro aberto e quadros da Bíblia inteira. Cada referência leva ao texto. */
@@ -122,9 +123,12 @@ export function PainelPanorama({ livro: inicial, ir, aoFechar }: {
           </>
         )}
 
-        {geral && panorama?.quadros.map((q) => (
-          <details key={q.id} className="quadro">
+        {geral && panorama?.quadros.map((q, n, todos) => (
+          <Fragment key={q.id}>
+          {q.grupo !== todos[n - 1]?.grupo && <h3 className="quadro-grupo">{q.grupo}</h3>}
+          <details className="quadro">
             <summary>{q.titulo}</summary>
+            {figuras[q.id]?.()}
             <p className="discreto">{q.nota}</p>
             <ul className="ligadas">
               {q.itens.map((i) => {
@@ -146,6 +150,7 @@ export function PainelPanorama({ livro: inicial, ir, aoFechar }: {
               })}
             </ul>
           </details>
+          </Fragment>
         ))}
 
         {panorama && (

@@ -42,6 +42,12 @@ test("as partes cobrem o livro inteiro, sem buraco nem repetição", () => {
   }
 });
 
+test("cada grupo de quadros aparece uma vez só, e os nomes não se repetem dentro do quadro", () => {
+  const grupos = panorama.quadros.map((q) => q.grupo).filter((g, i, todos) => g !== todos[i - 1]);
+  assert.equal(new Set(grupos).size, grupos.length);
+  for (const q of panorama.quadros) assert.equal(new Set(q.itens.map((i) => i.nome)).size, q.itens.length, q.id);
+});
+
 test("os quadros apontam para trechos que existem", () => {
   for (const q of panorama.quadros) for (const i of q.itens) if (i.ref) existe(localDoTrecho(i.ref), `${q.titulo}: ${i.ref}`);
 });

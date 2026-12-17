@@ -2371,6 +2371,7 @@
  "quadros": [
   {
    "id": "tempo",
+   "grupo": "Visão geral",
    "titulo": "Linha do tempo",
    "nota": "As datas antigas são aproximadas, e algumas são discutidas entre os estudiosos.",
    "itens": [
@@ -2461,6 +2462,7 @@
   },
   {
    "id": "comecar",
+   "grupo": "Visão geral",
    "titulo": "Por onde começar",
    "nota": "Um caminho para quem está lendo a Bíblia pela primeira vez. Um capítulo por dia já basta.",
    "itens": [
@@ -2509,7 +2511,219 @@
    ]
   },
   {
+   "id": "trindade",
+   "grupo": "Visão geral",
+   "titulo": "A Trindade",
+   "nota": "Um só Deus em três pessoas. A palavra não está na Bíblia; resume o que ela ensina. O desenho é o antigo “escudo da fé”, usado desde a Idade Média.",
+   "itens": [
+    {
+     "nome": "Há um só Deus",
+     "texto": "A base de tudo",
+     "ref": "Deuteronômio 6:4"
+    },
+    {
+     "nome": "O Pai é Deus",
+     "texto": "De quem vêm todas as coisas",
+     "ref": "1 Coríntios 8:6"
+    },
+    {
+     "nome": "O Filho é Deus",
+     "texto": "O Verbo estava com Deus e era Deus",
+     "ref": "João 1:1"
+    },
+    {
+     "nome": "O Espírito Santo é Deus",
+     "texto": "Mentir a ele é mentir a Deus",
+     "ref": "Atos 5:3-4"
+    },
+    {
+     "nome": "São pessoas distintas",
+     "texto": "No batismo, o Filho está na água, o Espírito desce e o Pai fala",
+     "ref": "Mateus 3:16-17"
+    },
+    {
+     "nome": "Um nome, três pessoas",
+     "texto": "A ordem de batizar",
+     "ref": "Mateus 28:19"
+    },
+    {
+     "nome": "Juntos na salvação",
+     "texto": "O Pai escolhe, o Filho resgata, o Espírito sela",
+     "ref": "Efésios 1:3-14"
+    },
+    {
+     "nome": "Cuidado com comparações",
+     "texto": "Água, ovo ou trevo sempre falham em algum ponto. Melhor ficar com o que o texto diz",
+     "ref": "2 Coríntios 13:14"
+    }
+   ]
+  },
+  {
+   "id": "arca",
+   "grupo": "Antigo Testamento",
+   "titulo": "A arca de Noé",
+   "nota": "Medidas de Gênesis 6, contando o côvado com 45 centímetros. O desenho é só uma ideia de tamanho: o texto não descreve a forma.",
+   "itens": [
+    {
+     "nome": "Comprimento",
+     "quando": "300 côvados, cerca de 135 m",
+     "texto": "Mais do que um campo de futebol",
+     "ref": "Gênesis 6:15"
+    },
+    {
+     "nome": "Largura",
+     "quando": "50 côvados, cerca de 22 m",
+     "texto": "Seis vezes mais comprida do que larga",
+     "ref": "Gênesis 6:15"
+    },
+    {
+     "nome": "Altura",
+     "quando": "30 côvados, cerca de 13 m",
+     "texto": "Dividida em três andares",
+     "ref": "Gênesis 6:15-16"
+    },
+    {
+     "nome": "Uma só porta",
+     "texto": "Foi o Senhor quem a fechou",
+     "ref": "Gênesis 7:16"
+    },
+    {
+     "nome": "A chuva",
+     "quando": "40 dias e 40 noites",
+     "texto": "As águas dominaram por 150 dias",
+     "ref": "Gênesis 7:12-24"
+    },
+    {
+     "nome": "A saída",
+     "texto": "Noé constrói um altar, e Deus faz aliança",
+     "ref": "Gênesis 8:15-22"
+    },
+    {
+     "nome": "O sinal",
+     "texto": "O arco nas nuvens",
+     "ref": "Gênesis 9:12-17"
+    },
+    {
+     "nome": "Como pregar",
+     "texto": "Hebreus apresenta Noé como exemplo de fé, e Pedro liga a arca à salvação",
+     "ref": "Hebreus 11:7"
+    }
+   ]
+  },
+  {
+   "id": "pragas",
+   "grupo": "Antigo Testamento",
+   "titulo": "As dez pragas do Egito",
+   "nota": "O texto diz que Deus julgou os deuses do Egito (Êxodo 12:12). A ligação de cada praga com um deus é dos estudiosos, e não do texto bíblico.",
+   "itens": [
+    {
+     "nome": "1. Água em sangue",
+     "texto": "Atinge o Nilo, fonte da vida no país e honrado como divino",
+     "ref": "Êxodo 7:14-25"
+    },
+    {
+     "nome": "2. Rãs",
+     "texto": "A rã era símbolo de Heqet, deusa dos nascimentos",
+     "ref": "Êxodo 8:1-15"
+    },
+    {
+     "nome": "3. Piolhos",
+     "texto": "Os magos desistem: “isto é o dedo de Deus”",
+     "ref": "Êxodo 8:16-19"
+    },
+    {
+     "nome": "4. Moscas",
+     "texto": "Pela primeira vez, a terra de Gósen é poupada de forma declarada",
+     "ref": "Êxodo 8:20-32"
+    },
+    {
+     "nome": "5. Peste nos rebanhos",
+     "texto": "Touros e vacas eram ligados a deuses como Ápis e Hator",
+     "ref": "Êxodo 9:1-7"
+    },
+    {
+     "nome": "6. Feridas",
+     "texto": "Nem os magos conseguem ficar de pé diante de Moisés",
+     "ref": "Êxodo 9:8-12"
+    },
+    {
+     "nome": "7. Granizo",
+     "texto": "Alguns egípcios já temem a palavra do Senhor",
+     "ref": "Êxodo 9:13-35"
+    },
+    {
+     "nome": "8. Gafanhotos",
+     "texto": "Acabam com o que o granizo deixou",
+     "ref": "Êxodo 10:1-20"
+    },
+    {
+     "nome": "9. Trevas",
+     "texto": "Três dias de escuridão na terra que adorava Rá, o sol",
+     "ref": "Êxodo 10:21-29"
+    },
+    {
+     "nome": "10. Morte dos primogênitos",
+     "texto": "O sangue do cordeiro marca as casas poupadas",
+     "ref": "Êxodo 12:21-30"
+    }
+   ]
+  },
+  {
+   "id": "tabernaculo",
+   "grupo": "Antigo Testamento",
+   "titulo": "O tabernáculo",
+   "nota": "Planta fora de escala. O pátio media cerca de 45 por 22 metros, e a tenda, cerca de 13 por 4,5. Os números seguem o caminho de quem entrava.",
+   "itens": [
+    {
+     "nome": "1. Entrada",
+     "texto": "Uma só, voltada para o leste",
+     "ref": "Êxodo 27:16"
+    },
+    {
+     "nome": "2. Altar do holocausto",
+     "texto": "Antes de tudo, o sacrifício",
+     "ref": "Êxodo 27:1-8"
+    },
+    {
+     "nome": "3. Bacia de bronze",
+     "texto": "Os sacerdotes se lavavam antes de servir",
+     "ref": "Êxodo 30:17-21"
+    },
+    {
+     "nome": "4. Mesa dos pães",
+     "texto": "Doze pães, um para cada tribo, sempre diante de Deus",
+     "ref": "Êxodo 25:23-30"
+    },
+    {
+     "nome": "5. Candelabro",
+     "texto": "A luz do Lugar Santo, que não tinha janelas descritas",
+     "ref": "Êxodo 25:31-40"
+    },
+    {
+     "nome": "6. Altar do incenso",
+     "texto": "Figura das orações, como em Salmos 141:2",
+     "ref": "Êxodo 30:1-10"
+    },
+    {
+     "nome": "7. Véu",
+     "texto": "Separava o Santo dos Santos; rasgou-se quando Jesus morreu",
+     "ref": "Êxodo 26:31-33"
+    },
+    {
+     "nome": "8. Arca da aliança",
+     "texto": "O lugar do encontro, onde só o sumo sacerdote entrava, uma vez por ano",
+     "ref": "Êxodo 25:10-22"
+    },
+    {
+     "nome": "Como Hebreus explica",
+     "texto": "A tenda era sombra; Cristo entrou no santuário verdadeiro",
+     "ref": "Hebreus 9:1-14"
+    }
+   ]
+  },
+  {
    "id": "ofertas",
+   "grupo": "Antigo Testamento",
    "titulo": "As cinco ofertas",
    "nota": "Levítico 1 a 7.",
    "itens": [
@@ -2542,6 +2756,7 @@
   },
   {
    "id": "festas",
+   "grupo": "Antigo Testamento",
    "titulo": "As festas de Israel",
    "nota": "A lista principal está em Levítico 23.",
    "itens": [
@@ -2597,6 +2812,7 @@
   },
   {
    "id": "juizes",
+   "grupo": "Antigo Testamento",
    "titulo": "Os juízes",
    "nota": "Os doze líderes do livro, na ordem em que aparecem. Abimeleque tomou o poder e não conta como juiz.",
    "itens": [
@@ -2663,7 +2879,473 @@
    ]
   },
   {
+   "id": "reis-juda",
+   "grupo": "Antigo Testamento",
+   "titulo": "Reis de Judá, o reino do sul",
+   "nota": "Datas aproximadas; alguns reinados se sobrepõem porque pai e filho governaram juntos. O resumo segue a avaliação do próprio texto.",
+   "itens": [
+    {
+     "nome": "Roboão",
+     "quando": "930 a 913 a.C.",
+     "texto": "Recusa o bom conselho e perde dez tribos",
+     "ref": "1 Reis 14:21-31"
+    },
+    {
+     "nome": "Abias",
+     "quando": "913 a 910 a.C.",
+     "texto": "Segue os pecados do pai",
+     "ref": "1 Reis 15:1-8"
+    },
+    {
+     "nome": "Asa",
+     "quando": "910 a 869 a.C.",
+     "texto": "Faz o que é reto e tira ídolos",
+     "ref": "1 Reis 15:9-24"
+    },
+    {
+     "nome": "Josafá",
+     "quando": "872 a 848 a.C.",
+     "texto": "Reto, mas faz aliança com a casa de Acabe",
+     "ref": "1 Reis 22:41-50"
+    },
+    {
+     "nome": "Jeorão",
+     "quando": "848 a 841 a.C.",
+     "texto": "Casa-se com a filha de Acabe e segue o mau caminho",
+     "ref": "2 Reis 8:16-24"
+    },
+    {
+     "nome": "Acazias",
+     "quando": "841 a.C.",
+     "texto": "Reina um ano",
+     "ref": "2 Reis 8:25-29"
+    },
+    {
+     "nome": "Atalia",
+     "quando": "841 a 835 a.C.",
+     "texto": "Toma o trono e tenta acabar com a família real",
+     "ref": "2 Reis 11:1-16"
+    },
+    {
+     "nome": "Joás",
+     "quando": "835 a 796 a.C.",
+     "texto": "Coroado menino, conserta o templo",
+     "ref": "2 Reis 12"
+    },
+    {
+     "nome": "Amazias",
+     "quando": "796 a 767 a.C.",
+     "texto": "Reto, mas não de todo",
+     "ref": "2 Reis 14:1-20"
+    },
+    {
+     "nome": "Uzias, ou Azarias",
+     "quando": "792 a 740 a.C.",
+     "texto": "Longo reinado; termina leproso",
+     "ref": "2 Reis 15:1-7"
+    },
+    {
+     "nome": "Jotão",
+     "quando": "750 a 732 a.C.",
+     "texto": "Faz o que é reto",
+     "ref": "2 Reis 15:32-38"
+    },
+    {
+     "nome": "Acaz",
+     "quando": "735 a 715 a.C.",
+     "texto": "Imita altares estrangeiros e se submete à Assíria",
+     "ref": "2 Reis 16"
+    },
+    {
+     "nome": "Ezequias",
+     "quando": "715 a 686 a.C.",
+     "texto": "Confia em Deus quando a Assíria cerca a cidade",
+     "ref": "2 Reis 18-20"
+    },
+    {
+     "nome": "Manassés",
+     "quando": "697 a 643 a.C.",
+     "texto": "O pior dos reis; 2 Crônicas 33 conta que se arrependeu",
+     "ref": "2 Reis 21:1-18"
+    },
+    {
+     "nome": "Amom",
+     "quando": "643 a 641 a.C.",
+     "texto": "Morto pelos próprios servos",
+     "ref": "2 Reis 21:19-26"
+    },
+    {
+     "nome": "Josias",
+     "quando": "641 a 609 a.C.",
+     "texto": "Acha o livro da lei e faz a maior reforma",
+     "ref": "2 Reis 22-23"
+    },
+    {
+     "nome": "Jeoacaz",
+     "quando": "609 a.C.",
+     "texto": "Três meses; levado ao Egito",
+     "ref": "2 Reis 23:31-34"
+    },
+    {
+     "nome": "Jeoaquim",
+     "quando": "609 a 598 a.C.",
+     "texto": "Queima o rolo de Jeremias (Jeremias 36)",
+     "ref": "2 Reis 23:36-24:7"
+    },
+    {
+     "nome": "Joaquim",
+     "quando": "598 a 597 a.C.",
+     "texto": "Três meses; levado à Babilônia",
+     "ref": "2 Reis 24:8-17"
+    },
+    {
+     "nome": "Zedequias",
+     "quando": "597 a 586 a.C.",
+     "texto": "O último; Jerusalém é destruída",
+     "ref": "2 Reis 24:18-25:7"
+    }
+   ]
+  },
+  {
+   "id": "reis-israel",
+   "grupo": "Antigo Testamento",
+   "titulo": "Reis de Israel, o reino do norte",
+   "nota": "Datas aproximadas. Nenhum destes reis recebe aprovação completa no texto.",
+   "itens": [
+    {
+     "nome": "Jeroboão I",
+     "quando": "930 a 909 a.C.",
+     "texto": "Ergue bezerros de ouro em Betel e Dã",
+     "ref": "1 Reis 12:25-33"
+    },
+    {
+     "nome": "Nadabe",
+     "quando": "909 a 908 a.C.",
+     "texto": "Morto por Baasa",
+     "ref": "1 Reis 15:25-31"
+    },
+    {
+     "nome": "Baasa",
+     "quando": "908 a 886 a.C.",
+     "texto": "Acaba com a família de Jeroboão e repete os seus pecados",
+     "ref": "1 Reis 15:33-16:7"
+    },
+    {
+     "nome": "Elá",
+     "quando": "886 a 885 a.C.",
+     "texto": "Morto por Zinri",
+     "ref": "1 Reis 16:8-14"
+    },
+    {
+     "nome": "Zinri",
+     "quando": "885 a.C.",
+     "texto": "Sete dias de reinado",
+     "ref": "1 Reis 16:15-20"
+    },
+    {
+     "nome": "Onri",
+     "quando": "885 a 874 a.C.",
+     "texto": "Funda Samaria, a nova capital",
+     "ref": "1 Reis 16:21-28"
+    },
+    {
+     "nome": "Acabe",
+     "quando": "874 a 853 a.C.",
+     "texto": "Com Jezabel, espalha o culto a Baal",
+     "ref": "1 Reis 16:29-34"
+    },
+    {
+     "nome": "Acazias",
+     "quando": "853 a 852 a.C.",
+     "texto": "Serve a Baal",
+     "ref": "1 Reis 22:51-53"
+    },
+    {
+     "nome": "Jorão",
+     "quando": "852 a 841 a.C.",
+     "texto": "Tira a coluna de Baal, mas mantém os bezerros",
+     "ref": "2 Reis 3:1-3"
+    },
+    {
+     "nome": "Jeú",
+     "quando": "841 a 814 a.C.",
+     "texto": "Acaba com o culto a Baal, mas não com os bezerros",
+     "ref": "2 Reis 10:28-36"
+    },
+    {
+     "nome": "Jeoacaz",
+     "quando": "814 a 798 a.C.",
+     "texto": "Pede socorro e é ouvido",
+     "ref": "2 Reis 13:1-9"
+    },
+    {
+     "nome": "Jeoás",
+     "quando": "798 a 782 a.C.",
+     "texto": "Visita Eliseu doente",
+     "ref": "2 Reis 13:10-19"
+    },
+    {
+     "nome": "Jeroboão II",
+     "quando": "793 a 753 a.C.",
+     "texto": "Riqueza e fronteiras largas; tempo de Amós",
+     "ref": "2 Reis 14:23-29"
+    },
+    {
+     "nome": "Zacarias",
+     "quando": "753 a.C.",
+     "texto": "Seis meses; fim da casa de Jeú",
+     "ref": "2 Reis 15:8-12"
+    },
+    {
+     "nome": "Salum",
+     "quando": "752 a.C.",
+     "texto": "Um mês",
+     "ref": "2 Reis 15:13-16"
+    },
+    {
+     "nome": "Menaém",
+     "quando": "752 a 742 a.C.",
+     "texto": "Paga tributo à Assíria",
+     "ref": "2 Reis 15:17-22"
+    },
+    {
+     "nome": "Pecaías",
+     "quando": "742 a 740 a.C.",
+     "texto": "Morto por Peca",
+     "ref": "2 Reis 15:23-26"
+    },
+    {
+     "nome": "Peca",
+     "quando": "752 a 732 a.C.",
+     "texto": "Perde terras para a Assíria; a contagem dos seus anos é discutida",
+     "ref": "2 Reis 15:27-31"
+    },
+    {
+     "nome": "Oseias",
+     "quando": "732 a 722 a.C.",
+     "texto": "O último; Samaria cai",
+     "ref": "2 Reis 17:1-6"
+    }
+   ]
+  },
+  {
+   "id": "profetas",
+   "grupo": "Antigo Testamento",
+   "titulo": "Os profetas no tempo",
+   "nota": "Datas aproximadas. Joel e Obadias ficam fora do gráfico porque a época deles é incerta.",
+   "itens": [
+    {
+     "nome": "Elias",
+     "quando": "Israel, no tempo de Acabe",
+     "texto": "Enfrenta os profetas de Baal",
+     "ref": "1 Reis 18:20-40"
+    },
+    {
+     "nome": "Eliseu",
+     "quando": "Israel, depois de Elias",
+     "texto": "Continua a obra com muitos milagres",
+     "ref": "2 Reis 2:9-15"
+    },
+    {
+     "nome": "Jonas",
+     "quando": "Nínive, capital assíria",
+     "texto": "Prega a inimigos, e eles se arrependem",
+     "ref": "Jonas 3"
+    },
+    {
+     "nome": "Amós",
+     "quando": "Israel, em dias de riqueza",
+     "texto": "Cobra justiça",
+     "ref": "Amós 5:21-24"
+    },
+    {
+     "nome": "Oseias",
+     "quando": "Israel, nos últimos anos",
+     "texto": "Vive no casamento a mensagem",
+     "ref": "Oseias 1"
+    },
+    {
+     "nome": "Isaías",
+     "quando": "Judá, de Uzias a Ezequias",
+     "texto": "O Santo, o Servo e o consolo",
+     "ref": "Isaías 6:1-8"
+    },
+    {
+     "nome": "Miqueias",
+     "quando": "Judá e Israel",
+     "texto": "O governante que viria de Belém",
+     "ref": "Miqueias 5:2"
+    },
+    {
+     "nome": "Naum",
+     "quando": "Contra Nínive",
+     "texto": "A queda da cidade cruel",
+     "ref": "Naum 1:1-8"
+    },
+    {
+     "nome": "Sofonias",
+     "quando": "Judá, no tempo de Josias",
+     "texto": "O dia do Senhor",
+     "ref": "Sofonias 1:14-18"
+    },
+    {
+     "nome": "Jeremias",
+     "quando": "Judá, até a queda",
+     "texto": "Chora e anuncia a nova aliança",
+     "ref": "Jeremias 1:4-10"
+    },
+    {
+     "nome": "Habacuque",
+     "quando": "Judá, com a Babilônia crescendo",
+     "texto": "Pergunta e confia",
+     "ref": "Habacuque 1:1-5"
+    },
+    {
+     "nome": "Daniel",
+     "quando": "Babilônia e Pérsia",
+     "texto": "Os reinos passam",
+     "ref": "Daniel 2:44"
+    },
+    {
+     "nome": "Ezequiel",
+     "quando": "Exilados na Babilônia",
+     "texto": "A glória sai e volta",
+     "ref": "Ezequiel 1:1-3"
+    },
+    {
+     "nome": "Ageu",
+     "quando": "Os que voltaram",
+     "texto": "Retomem a construção do templo",
+     "ref": "Ageu 1:1-8"
+    },
+    {
+     "nome": "Zacarias",
+     "quando": "Os que voltaram",
+     "texto": "Visões e o rei humilde",
+     "ref": "Zacarias 1:1-6"
+    },
+    {
+     "nome": "Malaquias",
+     "quando": "Judá, com o templo já pronto",
+     "texto": "Contra a fé no automático",
+     "ref": "Malaquias 3:1"
+    }
+   ]
+  },
+  {
+   "id": "estatua",
+   "grupo": "Antigo Testamento",
+   "titulo": "A estátua de Daniel 2",
+   "nota": "O texto identifica a cabeça de ouro com Nabucodonosor (2:38). Os outros reinos são da leitura cristã mais comum; alguns estudiosos contam a Média e a Pérsia em separado e terminam na Grécia.",
+   "itens": [
+    {
+     "nome": "Cabeça de ouro",
+     "quando": "Babilônia",
+     "texto": "O único reino que o próprio capítulo identifica",
+     "ref": "Daniel 2:37-38"
+    },
+    {
+     "nome": "Peito e braços de prata",
+     "quando": "Medos e persas",
+     "texto": "Conquistam a Babilônia em 539 a.C.",
+     "ref": "Daniel 2:39"
+    },
+    {
+     "nome": "Ventre e coxas de bronze",
+     "quando": "Grécia",
+     "texto": "Alexandre vence os persas por volta de 331 a.C.",
+     "ref": "Daniel 2:39"
+    },
+    {
+     "nome": "Pernas de ferro",
+     "quando": "Roma",
+     "texto": "Força que quebra e esmaga",
+     "ref": "Daniel 2:40"
+    },
+    {
+     "nome": "Pés de ferro e barro",
+     "quando": "Reino dividido",
+     "texto": "Forte em parte e frágil em parte",
+     "ref": "Daniel 2:41-43"
+    },
+    {
+     "nome": "A pedra",
+     "quando": "O reino de Deus",
+     "texto": "Cortada sem mãos, derruba tudo e enche a terra",
+     "ref": "Daniel 2:44-45"
+    }
+   ]
+  },
+  {
+   "id": "intertestamentario",
+   "grupo": "Antigo Testamento",
+   "titulo": "Entre os Testamentos",
+   "nota": "Cerca de quatrocentos anos entre Malaquias e João Batista. Não há referências para abrir: estes fatos vêm da história, e parte deles é contada em 1 e 2 Macabeus.",
+   "itens": [
+    {
+     "nome": "Domínio persa",
+     "quando": "Até 331 a.C.",
+     "texto": "Judá é uma pequena província, com certa liberdade de culto"
+    },
+    {
+     "nome": "Alexandre, o Grande",
+     "quando": "331 a 323 a.C.",
+     "texto": "O grego se espalha e vira a língua comum, a mesma do Novo Testamento"
+    },
+    {
+     "nome": "Reis gregos do Egito",
+     "quando": "Até cerca de 198 a.C.",
+     "texto": "Em Alexandria começa a tradução do Antigo Testamento para o grego, a Septuaginta"
+    },
+    {
+     "nome": "Reis gregos da Síria",
+     "quando": "198 a 164 a.C.",
+     "texto": "Antíoco Epifânio profana o templo e proíbe a lei"
+    },
+    {
+     "nome": "Macabeus",
+     "quando": "A partir de 167 a.C.",
+     "texto": "A revolta reconquista o templo em 164 a.C.; daí vem a festa da Dedicação (João 10:22)"
+    },
+    {
+     "nome": "Roma",
+     "quando": "A partir de 63 a.C.",
+     "texto": "Pompeu toma Jerusalém"
+    },
+    {
+     "nome": "Herodes, o Grande",
+     "quando": "37 a 4 a.C.",
+     "texto": "Reina sob Roma e amplia o templo"
+    },
+    {
+     "nome": "Fariseus",
+     "texto": "Zelosos da lei e da tradição; criam na ressurreição",
+     "ref": "Atos 23:8"
+    },
+    {
+     "nome": "Saduceus",
+     "texto": "Ligados aos sacerdotes e ao templo; negavam a ressurreição",
+     "ref": "Mateus 22:23"
+    },
+    {
+     "nome": "Escribas",
+     "texto": "Copiavam e ensinavam a lei",
+     "ref": "Mateus 23:1-3"
+    },
+    {
+     "nome": "Essênios",
+     "texto": "Viviam em grupos separados; costumam ser ligados aos rolos do mar Morto"
+    },
+    {
+     "nome": "Zelotes",
+     "texto": "Queriam expulsar Roma; um dos doze era chamado assim",
+     "ref": "Lucas 6:15"
+    }
+   ]
+  },
+  {
    "id": "eusou",
+   "grupo": "Jesus",
    "titulo": "Os sete “Eu sou”",
    "nota": "As imagens que Jesus usa para si no Evangelho de João.",
    "itens": [
@@ -2706,6 +3388,7 @@
   },
   {
    "id": "parabolas",
+   "grupo": "Jesus",
    "titulo": "Parábolas de Jesus",
    "nota": "As mais conhecidas. Várias aparecem em mais de um Evangelho.",
    "itens": [
@@ -2833,6 +3516,7 @@
   },
   {
    "id": "milagres",
+   "grupo": "Jesus",
    "titulo": "Milagres de Jesus",
    "nota": "Os principais, com um dos lugares em que aparecem.",
    "itens": [
@@ -2965,6 +3649,7 @@
   },
   {
    "id": "paixao",
+   "grupo": "Jesus",
    "titulo": "A última semana de Jesus",
    "nota": "A ordem segue os quatro Evangelhos; alguns detalhes do calendário são discutidos.",
    "itens": [
@@ -3011,7 +3696,86 @@
    ]
   },
   {
+   "id": "apostolos",
+   "grupo": "Igreja",
+   "titulo": "Os apóstolos",
+   "nota": "O fim da vida da maioria não está na Bíblia. O que vem da tradição está indicado, e há versões diferentes.",
+   "itens": [
+    {
+     "nome": "Simão Pedro",
+     "texto": "Pescador, negou e foi restaurado. Tradição: crucificado em Roma",
+     "ref": "João 21:15-19"
+    },
+    {
+     "nome": "André",
+     "texto": "Irmão de Pedro, leva pessoas a Jesus. Tradição: crucificado na Grécia",
+     "ref": "João 1:40-42"
+    },
+    {
+     "nome": "Tiago, filho de Zebedeu",
+     "texto": "Morto à espada por Herodes Agripa; a única morte entre os onze contada na Bíblia",
+     "ref": "Atos 12:1-2"
+    },
+    {
+     "nome": "João",
+     "texto": "Irmão de Tiago. Tradição: morreu idoso, em Éfeso",
+     "ref": "João 19:26-27"
+    },
+    {
+     "nome": "Filipe",
+     "texto": "Chama Natanael: “vem e vê”. Tradição: morreu em Hierápolis",
+     "ref": "João 1:43-46"
+    },
+    {
+     "nome": "Bartolomeu",
+     "texto": "Costuma ser identificado com Natanael. Tradição: morto na Armênia",
+     "ref": "João 1:47-51"
+    },
+    {
+     "nome": "Mateus",
+     "texto": "Deixa a mesa de impostos. Sobre a sua morte há relatos diferentes",
+     "ref": "Mateus 9:9-13"
+    },
+    {
+     "nome": "Tomé",
+     "texto": "Duvida e depois confessa. Tradição: pregou e morreu na Índia",
+     "ref": "João 20:24-29"
+    },
+    {
+     "nome": "Tiago, filho de Alfeu",
+     "texto": "Pouco se sabe dele",
+     "ref": "Marcos 3:18"
+    },
+    {
+     "nome": "Judas Tadeu",
+     "texto": "Também chamado Judas, filho de Tiago; faz uma pergunta na última ceia",
+     "ref": "João 14:22"
+    },
+    {
+     "nome": "Simão, o zelote",
+     "texto": "Pouco se sabe dele",
+     "ref": "Lucas 6:15"
+    },
+    {
+     "nome": "Judas Iscariotes",
+     "texto": "Trai Jesus e tira a própria vida",
+     "ref": "Mateus 27:3-5"
+    },
+    {
+     "nome": "Matias",
+     "texto": "Escolhido para o lugar de Judas",
+     "ref": "Atos 1:23-26"
+    },
+    {
+     "nome": "Paulo",
+     "texto": "Chamado depois, no caminho de Damasco. Tradição: decapitado em Roma",
+     "ref": "Atos 9:1-19"
+    }
+   ]
+  },
+  {
    "id": "paulo",
+   "grupo": "Igreja",
    "titulo": "As viagens de Paulo",
    "nota": "Datas aproximadas.",
    "itens": [
@@ -3048,7 +3812,104 @@
    ]
   },
   {
+   "id": "fruto",
+   "grupo": "Igreja",
+   "titulo": "O fruto do Espírito",
+   "nota": "Gálatas 5:22-23 fala em fruto, no singular: um cacho, e não nove frutos para escolher.",
+   "itens": [
+    {
+     "nome": "Amor",
+     "texto": "Querer e fazer o bem do outro",
+     "ref": "1 Coríntios 13:4-7"
+    },
+    {
+     "nome": "Alegria",
+     "texto": "Não depende do dia bom",
+     "ref": "Filipenses 4:4"
+    },
+    {
+     "nome": "Paz",
+     "texto": "Com Deus e com as pessoas",
+     "ref": "Romanos 5:1"
+    },
+    {
+     "nome": "Paciência",
+     "texto": "Demorar a se irar",
+     "ref": "Colossenses 3:12-13"
+    },
+    {
+     "nome": "Benignidade",
+     "texto": "Gentileza no trato",
+     "ref": "Efésios 4:32"
+    },
+    {
+     "nome": "Bondade",
+     "texto": "O bem posto em prática",
+     "ref": "Gálatas 6:9-10"
+    },
+    {
+     "nome": "Fidelidade",
+     "texto": "Ser alguém em quem se confia",
+     "ref": "Lucas 16:10"
+    },
+    {
+     "nome": "Mansidão",
+     "texto": "Força sob controle",
+     "ref": "Mateus 11:29"
+    },
+    {
+     "nome": "Domínio próprio",
+     "texto": "Dizer não a si mesmo",
+     "ref": "1 Coríntios 9:25-27"
+    }
+   ]
+  },
+  {
+   "id": "armadura",
+   "grupo": "Igreja",
+   "titulo": "A armadura de Deus",
+   "nota": "Efésios 6:10-18. Paulo, preso, usa a imagem do soldado. Antes das peças vem a ordem: sejam fortes no Senhor.",
+   "itens": [
+    {
+     "nome": "Cinto",
+     "texto": "A verdade, que prende e sustenta o resto",
+     "ref": "Efésios 6:14"
+    },
+    {
+     "nome": "Couraça",
+     "texto": "A justiça, que protege o coração",
+     "ref": "Efésios 6:14"
+    },
+    {
+     "nome": "Calçado",
+     "texto": "A prontidão do evangelho da paz",
+     "ref": "Efésios 6:15"
+    },
+    {
+     "nome": "Escudo",
+     "texto": "A fé, que apaga os dardos de fogo",
+     "ref": "Efésios 6:16"
+    },
+    {
+     "nome": "Capacete",
+     "texto": "A salvação",
+     "ref": "Efésios 6:17"
+    },
+    {
+     "nome": "Espada",
+     "texto": "A Palavra de Deus, do Espírito",
+     "ref": "Efésios 6:17"
+    },
+    {
+     "nome": "Oração",
+     "texto": "Sem figura de arma, mas presente em todo o tempo",
+     "ref": "Efésios 6:18"
+    }
+   ]
+  },
+  {
    "id": "igrejas",
+   "grupo": "Igreja",
    "titulo": "As sete igrejas",
    "nota": "As cartas de Apocalipse 2 e 3.",
    "itens": [

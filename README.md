@@ -219,7 +219,7 @@ direitos reservados. Por isso ficou de fora, como a NVI, a ARA e a NVT.
 
 O botão "Panorama", no alto da leitura, abre a visão geral do livro (autor, data, resumo, contexto, divisão, versículos, Jesus no
 livro e ideias para pregar) e quadros da Bíblia toda. O conteúdo está em `web/public/biblia/panorama.json` e pode ser editado
-direto; `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
+direto. As ilustrações são próprias, em SVG, em `web/src/figuras.tsx`, ligadas pelo `id` do quadro. `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
 de um teólogo. Não copie para ele textos de e-books ou Bíblias de estudo.
 
 ## Histórico e séries

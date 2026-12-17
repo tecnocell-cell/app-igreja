@@ -1083,6 +1083,22 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .panorama-ficha dd { margin: 0; }
 .quadro { border-bottom: 1px solid var(--linha); }
 .quadro summary { padding-block: 0.8rem; font-weight: 700; cursor: pointer; }
+.panorama .quadro-grupo { margin: 1.5rem 0 0.25rem; color: var(--mata); }
+.figura { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0.25rem auto 0.75rem; }
+.figura text { fill: var(--tinta); font-size: 12.5px; }
+.figura .fig-forte { font-weight: 700; }
+.fig-linha, .fig-peca { fill: none; stroke: var(--tinta); stroke-width: 1.5; stroke-linejoin: round; }
+.fig-peca { fill: var(--relevo); stroke: var(--mata); stroke-width: 2; }
+.fig-grade { stroke: var(--linha); }
+.fig-relevo { fill: var(--relevo); }
+.fig-papel { fill: var(--papel); }
+.fig-mata { fill: var(--mata); }
+.fig-ouro { fill: var(--marca); }
+.fig-ramo { fill: none; stroke: var(--mata); stroke-width: 5; stroke-linecap: round; }
+.fig-faixa { fill: none; stroke: var(--relevo); stroke-width: 26; }
+.figura .fig-sobre-mata { fill: var(--sobre-mata); font-weight: 700; }
+.figura .fig-sobre-ouro { fill: var(--sobre-marca); font-weight: 700; }
+.figura .fig-na-uva { fill: #ffffff; font-weight: 700; }
 .quadro-quando, .quadro-ref { display: block; color: var(--tinta-2); font-size: 0.9375em; }
 .quadro-item { padding: 0.6rem 0.75rem; }
 
