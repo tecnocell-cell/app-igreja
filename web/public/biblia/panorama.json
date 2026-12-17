@@ -1,0 +1,3093 @@
+{
+ "livros": {
+  "GEN": {
+   "tema": "Deus começa e promete",
+   "autor": "Moisés, segundo a tradição",
+   "data": "Por volta de 1400 a.C.; os fatos vão da criação à morte de José",
+   "resumo": "Os onze primeiros capítulos olham para o mundo inteiro: criação, queda, dilúvio e Babel. Daí em diante o foco se fecha numa família, a de Abraão, por meio da qual Deus promete abençoar todos os povos.",
+   "contexto": "Israel saía de séculos no Egito, cercado de deuses do sol, do rio e da terra. Gênesis responde quem fez tudo isso e por que aquele povo existia.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Criação"
+    },
+    {
+     "ref": "3-5",
+     "titulo": "Queda e primeiras gerações"
+    },
+    {
+     "ref": "6-11",
+     "titulo": "Dilúvio e Babel"
+    },
+    {
+     "ref": "12-25",
+     "titulo": "Abraão"
+    },
+    {
+     "ref": "26-36",
+     "titulo": "Isaque e Jacó"
+    },
+    {
+     "ref": "37-50",
+     "titulo": "José no Egito"
+    }
+   ],
+   "versos": [
+    "1:1",
+    "3:15",
+    "12:2-3",
+    "15:6",
+    "50:20"
+   ],
+   "cristo": "O descendente da mulher que fere a serpente (3:15) e a bênção para todas as famílias da terra apontam para ele. O cordeiro dado no lugar de Isaque antecipa a cruz.",
+   "pregar": "Siga uma promessa pela vida de um patriarca. O texto não esconde as falhas deles; o herói da história é quem prometeu."
+  },
+  "EXO": {
+   "tema": "Deus liberta para morar com o seu povo",
+   "autor": "Moisés, segundo a tradição",
+   "data": "Por volta de 1400 a.C.",
+   "resumo": "Deus ouve o clamor de escravos, enfrenta o faraó e abre caminho no mar. No Sinai, faz aliança com eles e manda erguer uma tenda, porque quer habitar no meio deles.",
+   "contexto": "A data da saída é discutida: uns a colocam perto de 1446 a.C., outros perto de 1260 a.C. Nos dois casos, o Egito era a maior potência da região.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "Escravidão e chamado de Moisés"
+    },
+    {
+     "ref": "5-13",
+     "titulo": "Pragas e Páscoa"
+    },
+    {
+     "ref": "14-18",
+     "titulo": "Do mar ao Sinai"
+    },
+    {
+     "ref": "19-24",
+     "titulo": "Aliança e mandamentos"
+    },
+    {
+     "ref": "25-31",
+     "titulo": "Instruções do tabernáculo"
+    },
+    {
+     "ref": "32-34",
+     "titulo": "Bezerro de ouro e perdão"
+    },
+    {
+     "ref": "35-40",
+     "titulo": "O tabernáculo pronto"
+    }
+   ],
+   "versos": [
+    "3:14",
+    "12:13",
+    "14:14",
+    "20:2-3",
+    "33:14"
+   ],
+   "cristo": "Paulo chama Cristo de nossa Páscoa (1 Coríntios 5:7). João diz que o Verbo habitou entre nós usando a imagem da tenda.",
+   "pregar": "Note a ordem: primeiro o resgate, depois os mandamentos. A obediência é resposta de gente já liberta."
+  },
+  "LEV": {
+   "tema": "Como um povo pecador vive perto de um Deus santo",
+   "autor": "Moisés, segundo a tradição",
+   "data": "Por volta de 1400 a.C.",
+   "resumo": "Com a tenda montada, surge a pergunta: quem pode chegar perto? O livro responde com ofertas, sacerdotes, regras de pureza e festas, e leva a santidade também para o comércio, a família e o trato com o pobre.",
+   "contexto": "As instruções são dadas ao pé do Sinai, no intervalo entre o fim de Êxodo e o começo de Números.",
+   "partes": [
+    {
+     "ref": "1-7",
+     "titulo": "As ofertas"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "Os sacerdotes"
+    },
+    {
+     "ref": "11-15",
+     "titulo": "Puro e impuro"
+    },
+    {
+     "ref": "16",
+     "titulo": "O dia da expiação"
+    },
+    {
+     "ref": "17-22",
+     "titulo": "Santidade no dia a dia"
+    },
+    {
+     "ref": "23-25",
+     "titulo": "Festas e descanso"
+    },
+    {
+     "ref": "26-27",
+     "titulo": "Bênçãos, avisos e votos"
+    }
+   ],
+   "versos": [
+    "10:3",
+    "16:30",
+    "17:11",
+    "19:2",
+    "19:18"
+   ],
+   "cristo": "Hebreus 9 e 10 lê este livro como sombra: Jesus é o sacerdote e também a oferta, feita uma vez só.",
+   "pregar": "Comece pelo problema que cada oferta resolvia e só depois vá à cruz. O capítulo 19 rende uma série sobre santidade na segunda-feira."
+  },
+  "NUM": {
+   "tema": "Um povo salvo que não confia",
+   "autor": "Moisés, segundo a tradição",
+   "data": "Por volta de 1400 a.C.",
+   "resumo": "Entre o Sinai e a fronteira de Canaã a viagem era curta, mas durou quarenta anos. O livro acompanha queixas, rebeliões e juízo, e mostra uma nova geração pronta para entrar.",
+   "contexto": "O nome vem dos dois censos, um de cada geração. Em hebraico o livro se chama \"No deserto\".",
+   "partes": [
+    {
+     "ref": "1-10",
+     "titulo": "Preparação para a marcha"
+    },
+    {
+     "ref": "11-12",
+     "titulo": "Queixas no caminho"
+    },
+    {
+     "ref": "13-14",
+     "titulo": "Os espias e a recusa"
+    },
+    {
+     "ref": "15-19",
+     "titulo": "Anos de deserto"
+    },
+    {
+     "ref": "20-25",
+     "titulo": "Rumo a Moabe"
+    },
+    {
+     "ref": "26-36",
+     "titulo": "A nova geração"
+    }
+   ],
+   "versos": [
+    "6:24-26",
+    "14:8-9",
+    "14:18",
+    "21:8-9",
+    "23:19"
+   ],
+   "cristo": "A serpente erguida no deserto é a figura que o próprio Jesus usa para explicar a sua morte (João 3:14).",
+   "pregar": "Use 1 Coríntios 10:1-13 como chave: Paulo diz que estes fatos foram escritos para aviso nosso."
+  },
+  "DEU": {
+   "tema": "Lembre, ame e escolha a vida",
+   "autor": "Moisés, segundo a tradição; o capítulo 34 relata a sua morte",
+   "data": "Por volta de 1400 a.C.",
+   "resumo": "São as despedidas de Moisés. A quem não viu o Sinai de adulto, ele reconta a história, repete a lei e chama a uma decisão diante de duas estradas: vida ou morte.",
+   "contexto": "O povo está acampado em Moabe, com Canaã à vista do outro lado do Jordão.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "Olhando para trás"
+    },
+    {
+     "ref": "5-11",
+     "titulo": "Mandamentos e amor a Deus"
+    },
+    {
+     "ref": "12-26",
+     "titulo": "Leis para a terra"
+    },
+    {
+     "ref": "27-30",
+     "titulo": "Bênção, maldição e escolha"
+    },
+    {
+     "ref": "31-34",
+     "titulo": "Despedida e morte de Moisés"
+    }
+   ],
+   "versos": [
+    "6:4-5",
+    "8:3",
+    "10:12-13",
+    "18:15",
+    "30:19"
+   ],
+   "cristo": "Jesus vence a tentação citando três vezes este livro (Mateus 4). Ele é o profeta semelhante a Moisés, prometido em 18:15.",
+   "pregar": "A palavra \"lembra-te\" costura o livro. Pregue a memória como remédio contra o orgulho de quem prosperou."
+  },
+  "JOS": {
+   "tema": "Deus cumpre a palavra que deu",
+   "autor": "Não declarado; a tradição aponta Josué, com acréscimos",
+   "data": "Por volta de 1380 a.C.",
+   "resumo": "Com Moisés morto, Josué conduz o povo pelo Jordão, enfrenta as cidades de Canaã e reparte a terra entre as tribos. Termina com um chamado: escolham hoje a quem vão servir.",
+   "contexto": "Canaã era formada por cidades com reis próprios, sem um governo único.",
+   "partes": [
+    {
+     "ref": "1-5",
+     "titulo": "Entrada na terra"
+    },
+    {
+     "ref": "6-12",
+     "titulo": "As batalhas"
+    },
+    {
+     "ref": "13-21",
+     "titulo": "A divisão da terra"
+    },
+    {
+     "ref": "22-24",
+     "titulo": "Despedida e renovação da aliança"
+    }
+   ],
+   "versos": [
+    "1:8-9",
+    "4:6-7",
+    "21:45",
+    "24:15"
+   ],
+   "cristo": "Josué e Jesus são o mesmo nome em hebraico: \"o Senhor salva\". Hebreus 4 diz que o descanso dado por Josué ainda não era o definitivo.",
+   "pregar": "Trate com honestidade a guerra contra Canaã: o texto fala de juízo, e Raabe mostra a porta aberta a quem crê."
+  },
+  "JDG": {
+   "tema": "O que acontece quando cada um faz o que quer",
+   "autor": "Não declarado; a tradição judaica aponta Samuel",
+   "data": "Por volta de 1050 a.C.",
+   "resumo": "O povo se afasta, é oprimido, clama e Deus levanta um libertador; depois tudo recomeça, cada vez pior. Os próprios juízes pioram ao longo do livro.",
+   "contexto": "São os séculos entre Josué e o primeiro rei. Juiz, aqui, é mais um líder militar do que alguém num tribunal.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "A geração que esqueceu"
+    },
+    {
+     "ref": "3-5",
+     "titulo": "Otniel, Eúde e Débora"
+    },
+    {
+     "ref": "6-9",
+     "titulo": "Gideão e Abimeleque"
+    },
+    {
+     "ref": "10-12",
+     "titulo": "Jefté"
+    },
+    {
+     "ref": "13-16",
+     "titulo": "Sansão"
+    },
+    {
+     "ref": "17-21",
+     "titulo": "Idolatria e guerra entre irmãos"
+    }
+   ],
+   "versos": [
+    "2:10",
+    "2:16",
+    "6:14-16",
+    "16:28",
+    "21:25"
+   ],
+   "cristo": "Cada libertador resolve por um tempo e morre. A falta de um rei justo deixa aberto o lugar que Jesus ocupa.",
+   "pregar": "Não transforme os juízes em modelos. Pergunte o que cada queda revela do povo e o que cada socorro revela de Deus."
+  },
+  "RUT": {
+   "tema": "Deus trabalha em dias comuns",
+   "autor": "Não declarado; a tradição judaica aponta Samuel",
+   "data": "Depois do nascimento de Davi, por volta de 1000 a.C.",
+   "resumo": "Uma viúva estrangeira se recusa a abandonar a sogra e vai colher sobras num campo de Belém. Ali conhece Boaz, que paga o preço para resgatar a família.",
+   "contexto": "A história se passa no tempo dos juízes, e Moabe era um povo vizinho e rival.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Perdas em Moabe e a volta"
+    },
+    {
+     "ref": "2",
+     "titulo": "No campo de Boaz"
+    },
+    {
+     "ref": "3",
+     "titulo": "O pedido na eira"
+    },
+    {
+     "ref": "4",
+     "titulo": "O resgate e o filho"
+    }
+   ],
+   "versos": [
+    "1:16-17",
+    "2:12",
+    "3:9",
+    "4:14"
+   ],
+   "cristo": "Boaz é parente, tem com que pagar e quer pagar: três marcas do resgatador. Rute entra na genealogia de Jesus (Mateus 1:5).",
+   "pregar": "Quatro capítulos, quatro mensagens. Observe como quase não há milagres, e ainda assim Deus conduz tudo."
+  },
+  "1SA": {
+   "tema": "Deus vê o coração",
+   "autor": "Não declarado; a tradição liga o livro a Samuel, Natã e Gade",
+   "data": "Por volta de 930 a.C.",
+   "resumo": "Israel pede um rei para ser como os vizinhos. O livro cruza três vidas: Samuel, que escuta; Saul, que começa bem e se perde; e Davi, escolhido quando ninguém apostava nele.",
+   "contexto": "Os filisteus dominavam o ferro e pressionavam as tribos, que ainda não tinham governo central.",
+   "partes": [
+    {
+     "ref": "1-7",
+     "titulo": "Samuel"
+    },
+    {
+     "ref": "8-15",
+     "titulo": "Saul, o rei pedido"
+    },
+    {
+     "ref": "16-20",
+     "titulo": "Davi na corte"
+    },
+    {
+     "ref": "21-31",
+     "titulo": "Davi fugitivo e a morte de Saul"
+    }
+   ],
+   "versos": [
+    "2:2",
+    "3:10",
+    "15:22",
+    "16:7",
+    "17:45"
+   ],
+   "cristo": "Davi, ungido em Belém e rejeitado antes de reinar, prepara a figura do Rei que também sofreria antes da glória.",
+   "pregar": "Em Davi e Golias, lembre que o povo na história é o exército com medo; alguém vence no lugar dele."
+  },
+  "2SA": {
+   "tema": "Um trono prometido e um rei que falha",
+   "autor": "Não declarado",
+   "data": "Por volta de 930 a.C.",
+   "resumo": "Davi une as tribos, faz de Jerusalém a capital e recebe a promessa de um trono sem fim. Depois toma Bate-Seba, manda matar Urias, e a própria casa se parte.",
+   "contexto": "Cobre cerca de quarenta anos do reinado de Davi, perto de 1010 a 970 a.C.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "De Saul a Davi"
+    },
+    {
+     "ref": "5-10",
+     "titulo": "O reino firmado"
+    },
+    {
+     "ref": "11-12",
+     "titulo": "O pecado e o perdão"
+    },
+    {
+     "ref": "13-20",
+     "titulo": "A família dividida"
+    },
+    {
+     "ref": "21-24",
+     "titulo": "Últimos relatos"
+    }
+   ],
+   "versos": [
+    "7:12-13",
+    "7:16",
+    "12:7",
+    "12:13",
+    "22:2-3"
+   ],
+   "cristo": "A aliança do capítulo 7 é a raiz do título Filho de Davi. O anjo a retoma ao anunciar Jesus a Maria (Lucas 1:32-33).",
+   "pregar": "O capítulo 12 mostra que o perdão é real e as consequências também. Combine com o Salmo 51."
+  },
+  "1KI": {
+   "tema": "Um coração dividido divide o reino",
+   "autor": "Não declarado; a tradição judaica aponta Jeremias",
+   "data": "Por volta de 550 a.C., com registros mais antigos",
+   "resumo": "Salomão pede sabedoria, constrói o templo e termina cercado de ídolos. O reino se parte em dois, e Elias enfrenta sozinho o culto a Baal.",
+   "contexto": "A divisão ocorre por volta de 930 a.C.: Israel ao norte e Judá ao sul. Baal era tido como senhor da chuva, o que explica a seca de Elias.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "Salomão recebe o trono"
+    },
+    {
+     "ref": "5-8",
+     "titulo": "O templo"
+    },
+    {
+     "ref": "9-11",
+     "titulo": "Glória e queda"
+    },
+    {
+     "ref": "12-16",
+     "titulo": "O reino dividido"
+    },
+    {
+     "ref": "17-19",
+     "titulo": "Elias"
+    },
+    {
+     "ref": "20-22",
+     "titulo": "Acabe e os profetas"
+    }
+   ],
+   "versos": [
+    "3:9",
+    "8:27",
+    "11:4",
+    "18:21",
+    "19:12"
+   ],
+   "cristo": "Jesus se apresenta como maior do que Salomão (Mateus 12:42), e Elias aparece ao lado dele na transfiguração.",
+   "pregar": "O capítulo 19 fala ao servo esgotado: antes de corrigir Elias, Deus lhe dá sono e comida."
+  },
+  "2KI": {
+   "tema": "Deus avisa antes de julgar",
+   "autor": "Não declarado; a tradição judaica aponta Jeremias",
+   "data": "Por volta de 550 a.C.",
+   "resumo": "Eliseu continua a obra de Elias enquanto os reis, com poucas exceções, se afastam de Deus. Samaria cai diante da Assíria, e depois Jerusalém cai diante da Babilônia.",
+   "contexto": "Os dois marcos são 722 a.C., o fim do reino do norte, e 586 a.C., a destruição do templo.",
+   "partes": [
+    {
+     "ref": "1-8",
+     "titulo": "Eliseu"
+    },
+    {
+     "ref": "9-16",
+     "titulo": "Reis do norte e do sul"
+    },
+    {
+     "ref": "17",
+     "titulo": "A queda de Samaria"
+    },
+    {
+     "ref": "18-20",
+     "titulo": "Ezequias"
+    },
+    {
+     "ref": "21-23",
+     "titulo": "Manassés e Josias"
+    },
+    {
+     "ref": "24-25",
+     "titulo": "A queda de Jerusalém"
+    }
+   ],
+   "versos": [
+    "2:9",
+    "5:14",
+    "6:16-17",
+    "17:13-14",
+    "22:11"
+   ],
+   "cristo": "Os milagres de Eliseu, com pão multiplicado, leproso curado e morto devolvido à mãe, voltam maiores nos Evangelhos.",
+   "pregar": "O final, com o rei Joaquim à mesa da Babilônia (25:27-30), é uma luz pequena: a linhagem de Davi continua viva."
+  },
+  "1CH": {
+   "tema": "Vocês ainda são o povo da promessa",
+   "autor": "Não declarado; a tradição judaica aponta Esdras",
+   "data": "Por volta de 430 a.C.",
+   "resumo": "Começa com longas listas de famílias e segue com o reinado de Davi, dando atenção ao culto, aos levitas e aos preparativos do templo.",
+   "contexto": "Foi escrito para quem voltou do exílio sem rei e com um templo modesto, e precisava saber se a história continuava.",
+   "partes": [
+    {
+     "ref": "1-9",
+     "titulo": "As genealogias"
+    },
+    {
+     "ref": "10-12",
+     "titulo": "Davi recebe o reino"
+    },
+    {
+     "ref": "13-17",
+     "titulo": "A arca e a aliança"
+    },
+    {
+     "ref": "18-21",
+     "titulo": "Guerras e o censo"
+    },
+    {
+     "ref": "22-29",
+     "titulo": "Preparativos do templo"
+    }
+   ],
+   "versos": [
+    "4:10",
+    "16:11",
+    "16:34",
+    "17:11-12",
+    "29:11"
+   ],
+   "cristo": "Mateus começa o Evangelho como este livro, com uma genealogia que passa por Davi.",
+   "pregar": "Listas também pregam: Deus conhece nomes. Em 29:14, a oferta é devolver o que já veio da mão dele."
+  },
+  "2CH": {
+   "tema": "Buscar a Deus muda o rumo",
+   "autor": "Não declarado; a tradição judaica aponta Esdras",
+   "data": "Por volta de 430 a.C.",
+   "resumo": "Conta a história de Judá do templo de Salomão até o exílio. Os reis são medidos por uma pergunta: buscaram o Senhor ou não?",
+   "contexto": "Quase ignora o reino do norte, porque seus leitores eram os que voltavam a Jerusalém. Fecha com o decreto de Ciro.",
+   "partes": [
+    {
+     "ref": "1-9",
+     "titulo": "Salomão e o templo"
+    },
+    {
+     "ref": "10-16",
+     "titulo": "De Roboão a Asa"
+    },
+    {
+     "ref": "17-20",
+     "titulo": "Josafá"
+    },
+    {
+     "ref": "21-28",
+     "titulo": "Anos de altos e baixos"
+    },
+    {
+     "ref": "29-32",
+     "titulo": "Ezequias"
+    },
+    {
+     "ref": "33-35",
+     "titulo": "Manassés e Josias"
+    },
+    {
+     "ref": "36",
+     "titulo": "Exílio e decreto de volta"
+    }
+   ],
+   "versos": [
+    "7:14",
+    "15:2",
+    "16:9",
+    "20:12",
+    "36:15-16"
+   ],
+   "cristo": "O templo que se enche de glória e depois é destruído aponta para aquele que disse: destruam este templo, e em três dias o levantarei.",
+   "pregar": "Cuidado ao aplicar 7:14 direto a um país: a promessa é ao povo da aliança. Manassés (33) é ótimo texto sobre arrependimento tardio."
+  },
+  "EZR": {
+   "tema": "Recomeçar pelo altar",
+   "autor": "Esdras, segundo a tradição",
+   "data": "Por volta de 440 a.C.",
+   "resumo": "Um primeiro grupo volta da Babilônia, ergue o altar e, entre oposição e desânimo, conclui o templo. Anos depois chega Esdras, que ensina a lei e chama o povo ao arrependimento.",
+   "contexto": "O decreto de Ciro é de 538 a.C., o templo fica pronto em 516 e Esdras chega em 458. Partes do livro estão em aramaico.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "O decreto e a volta"
+    },
+    {
+     "ref": "3-6",
+     "titulo": "O templo reconstruído"
+    },
+    {
+     "ref": "7-8",
+     "titulo": "A viagem de Esdras"
+    },
+    {
+     "ref": "9-10",
+     "titulo": "Confissão e reforma"
+    }
+   ],
+   "versos": [
+    "1:1",
+    "3:11",
+    "7:10",
+    "9:8"
+   ],
+   "cristo": "Zorobabel, que lidera a reconstrução, está na linhagem de Jesus (Mateus 1:12-13).",
+   "pregar": "Em 7:10 há um roteiro para quem ensina: estudar, praticar e só então ensinar."
+  },
+  "NEH": {
+   "tema": "Oração e trabalho na mesma mão",
+   "autor": "Neemias, com redação atribuída a Esdras",
+   "data": "Por volta de 430 a.C.",
+   "resumo": "Ao saber que Jerusalém estava sem muros, Neemias chora, ora e pede licença ao rei. Em cinquenta e dois dias a obra termina, e a Palavra lida em público renova o povo.",
+   "contexto": "Ele era copeiro do rei persa Artaxerxes e chega em 445 a.C. Cidade sem muro significava insegurança e vergonha.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Notícia, oração e viagem"
+    },
+    {
+     "ref": "3-7",
+     "titulo": "O muro e a oposição"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "A lei lida e a aliança"
+    },
+    {
+     "ref": "11-13",
+     "titulo": "Cidade povoada e reformas"
+    }
+   ],
+   "versos": [
+    "1:4",
+    "2:18",
+    "4:9",
+    "6:3",
+    "8:10"
+   ],
+   "cristo": "O governador que deixa o palácio para reerguer a cidade lembra, de longe, aquele que deixou a glória para buscar o seu povo.",
+   "pregar": "Não reduza o livro a dicas de liderança: o centro é o capítulo 8, com o povo em pé diante da Palavra."
+  },
+  "EST": {
+   "tema": "Deus age mesmo sem ser citado",
+   "autor": "Não declarado",
+   "data": "Por volta de 450 a.C.",
+   "resumo": "Uma jovem judia órfã se torna rainha da Pérsia. Quando Hamã decreta a morte do seu povo, ela arrisca a vida diante do rei, e tudo se inverte.",
+   "contexto": "O rei Assuero costuma ser identificado com Xerxes, que reinou de 486 a 465 a.C. Daqui vem a festa de Purim.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Ester se torna rainha"
+    },
+    {
+     "ref": "3-4",
+     "titulo": "O plano de Hamã"
+    },
+    {
+     "ref": "5-7",
+     "titulo": "Os banquetes"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "O livramento e o Purim"
+    }
+   ],
+   "versos": [
+    "4:14",
+    "4:16",
+    "6:1",
+    "9:22"
+   ],
+   "cristo": "Alguém entra na presença do rei, com risco de morte, em favor do povo. Jesus não só arriscou a vida: entregou-a.",
+   "pregar": "O livro não menciona o nome de Deus no texto hebraico. Explore as \"coincidências\", como a noite sem sono de 6:1."
+  },
+  "JOB": {
+   "tema": "Confiar sem ter todas as respostas",
+   "autor": "Não declarado",
+   "data": "Data incerta; a história tem cenário do tempo dos patriarcas",
+   "resumo": "Um homem íntegro perde bens, filhos e saúde. Os amigos insistem que ele deve ter culpa, ele protesta, e Deus responde com perguntas que o levam a se calar e confiar.",
+   "contexto": "Entre a abertura e o final em prosa há uma longa poesia. O leitor sabe do capítulo 1 o que Jó nunca fica sabendo.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "As perdas"
+    },
+    {
+     "ref": "3-14",
+     "titulo": "Primeira rodada de discursos"
+    },
+    {
+     "ref": "15-21",
+     "titulo": "Segunda rodada"
+    },
+    {
+     "ref": "22-31",
+     "titulo": "Terceira rodada e defesa de Jó"
+    },
+    {
+     "ref": "32-37",
+     "titulo": "Eliú"
+    },
+    {
+     "ref": "38-42",
+     "titulo": "Deus responde e restaura"
+    }
+   ],
+   "versos": [
+    "1:21",
+    "13:15",
+    "19:25",
+    "28:28",
+    "42:5"
+   ],
+   "cristo": "Jó pede um árbitro que ponha a mão sobre os dois lados (9:33). O Novo Testamento apresenta esse mediador (1 Timóteo 2:5).",
+   "pregar": "Ao citar os amigos de Jó, avise de quem é a fala: Deus os repreende em 42:7."
+  },
+  "PSA": {
+   "tema": "Toda a vida levada a Deus",
+   "autor": "Davi, Asafe, filhos de Corá, Salomão, Moisés e outros; muitos sem nome",
+   "data": "De cerca de 1400 a 450 a.C.",
+   "resumo": "São 150 cânticos e orações que cabem em qualquer estação da alma: louvor, queixa, medo, culpa, gratidão. Ensinam a falar com Deus usando as palavras dele.",
+   "contexto": "Foram usados no culto de Israel e reunidos em cinco livros, cada um encerrado com um louvor.",
+   "partes": [
+    {
+     "ref": "1-41",
+     "titulo": "Livro 1"
+    },
+    {
+     "ref": "42-72",
+     "titulo": "Livro 2"
+    },
+    {
+     "ref": "73-89",
+     "titulo": "Livro 3"
+    },
+    {
+     "ref": "90-106",
+     "titulo": "Livro 4"
+    },
+    {
+     "ref": "107-150",
+     "titulo": "Livro 5"
+    }
+   ],
+   "versos": [
+    "1:1-2",
+    "23:1",
+    "46:1",
+    "51:10",
+    "119:105"
+   ],
+   "cristo": "O Salmo 22 começa com o grito que Jesus repetiu na cruz, e o Salmo 110 está entre os textos mais citados no Novo Testamento.",
+   "pregar": "Pregue o salmo inteiro e respeite o movimento dele, do clamor à confiança. O título, quando existe, ajuda no contexto."
+  },
+  "PRO": {
+   "tema": "Sabedoria começa com temor a Deus",
+   "autor": "Salomão, Agur, Lemuel e outros sábios",
+   "data": "Por volta de 950 a 700 a.C.",
+   "resumo": "Um pai chama o filho a escolher entre duas vozes, a sabedoria e a insensatez. Depois vêm frases curtas sobre fala, trabalho, dinheiro, amizade e família.",
+   "contexto": "Parte da coleção foi copiada no tempo do rei Ezequias (25:1). Provérbios descrevem como a vida costuma funcionar; não são garantias para cada caso.",
+   "partes": [
+    {
+     "ref": "1-9",
+     "titulo": "Conselhos de um pai"
+    },
+    {
+     "ref": "10-24",
+     "titulo": "Provérbios de Salomão e dos sábios"
+    },
+    {
+     "ref": "25-29",
+     "titulo": "Coleção do tempo de Ezequias"
+    },
+    {
+     "ref": "30",
+     "titulo": "Palavras de Agur"
+    },
+    {
+     "ref": "31",
+     "titulo": "Palavras de Lemuel"
+    }
+   ],
+   "versos": [
+    "1:7",
+    "3:5-6",
+    "4:23",
+    "15:1",
+    "31:30"
+   ],
+   "cristo": "Paulo chama Cristo de sabedoria de Deus (1 Coríntios 1:24), em quem ela deixa de ser ideia e ganha rosto.",
+   "pregar": "Junte versículos espalhados sobre um só assunto, como a língua ou a preguiça, e monte uma mensagem por tema."
+  },
+  "ECC": {
+   "tema": "A vida debaixo do sol não basta",
+   "autor": "O Pregador, filho de Davi; a tradição aponta Salomão",
+   "data": "Por volta de 935 a.C.; outros sugerem data posterior",
+   "resumo": "O autor experimenta prazer, obra, riqueza e saber, e conclui que tudo passa como vapor. No fim aponta a saída: temer a Deus e guardar os seus mandamentos.",
+   "contexto": "A palavra traduzida por \"vaidade\" significa sopro ou neblina: algo real, mas que não se consegue segurar.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Nada satisfaz"
+    },
+    {
+     "ref": "3-6",
+     "titulo": "Tempo, trabalho e riqueza"
+    },
+    {
+     "ref": "7-10",
+     "titulo": "Sabedoria para dias confusos"
+    },
+    {
+     "ref": "11-12",
+     "titulo": "Lembre do Criador"
+    }
+   ],
+   "versos": [
+    "1:2",
+    "3:1",
+    "3:11",
+    "4:9-10",
+    "12:13"
+   ],
+   "cristo": "Romanos 8:20-21 retoma o tema: a criação ficou sujeita à inutilidade, mas com esperança. A ressurreição garante que o trabalho no Senhor não é vão.",
+   "pregar": "Fala bem a quem conquistou tudo e continua vazio. Deixe a pergunta doer antes de responder."
+  },
+  "SOL": {
+   "tema": "O amor no casamento é presente de Deus",
+   "autor": "Salomão, segundo o título",
+   "data": "Por volta de 950 a.C.",
+   "resumo": "Em poemas, um homem e uma mulher se procuram, se elogiam e se entregam. O livro celebra o desejo e a fidelidade sem vergonha e sem vulgaridade.",
+   "contexto": "É poesia de amor, cheia de imagens do campo. Judeus e cristãos também o leram como figura do amor de Deus pelo seu povo.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "O encontro"
+    },
+    {
+     "ref": "3-4",
+     "titulo": "Busca e casamento"
+    },
+    {
+     "ref": "5-6",
+     "titulo": "Distância e reencontro"
+    },
+    {
+     "ref": "7-8",
+     "titulo": "Amor maduro"
+    }
+   ],
+   "versos": [
+    "2:4",
+    "2:16",
+    "4:7",
+    "8:6-7"
+   ],
+   "cristo": "Efésios 5 liga o casamento ao amor de Cristo pela igreja, e essa ligação permite ler o livro com esperança.",
+   "pregar": "Bom para encontros de casais. Comece pelo sentido direto, o amor humano, antes de falar em figura."
+  },
+  "ISA": {
+   "tema": "O Santo de Israel julga e salva",
+   "autor": "Isaías, filho de Amoz; muitos estudiosos atribuem 40 a 66 a autores posteriores",
+   "data": "Por volta de 740 a 680 a.C.",
+   "resumo": "O profeta denuncia um culto bonito com mãos sujas e anuncia juízo. Depois a voz muda: consolem o meu povo. Um Servo levará a culpa de muitos, e haverá novos céus e nova terra.",
+   "contexto": "Ele serviu em Jerusalém sob quatro reis (1:1), enquanto a Assíria avançava e destruía o reino do norte.",
+   "partes": [
+    {
+     "ref": "1-12",
+     "titulo": "Juízo e esperança para Judá"
+    },
+    {
+     "ref": "13-27",
+     "titulo": "Mensagens às nações"
+    },
+    {
+     "ref": "28-35",
+     "titulo": "Avisos e promessas"
+    },
+    {
+     "ref": "36-39",
+     "titulo": "Ezequias e a Assíria"
+    },
+    {
+     "ref": "40-55",
+     "titulo": "Consolo e o Servo"
+    },
+    {
+     "ref": "56-66",
+     "titulo": "Restauração final"
+    }
+   ],
+   "versos": [
+    "6:8",
+    "9:6",
+    "40:31",
+    "53:5",
+    "55:6"
+   ],
+   "cristo": "O filho chamado Emanuel, o Príncipe da Paz e o Servo ferido do capítulo 53 são lidos no Novo Testamento como retratos de Jesus.",
+   "pregar": "Para quem está começando, 40, 53 e 55 são boas portas de entrada. No capítulo 6, siga a ordem: visão, confissão, perdão e envio."
+  },
+  "JER": {
+   "tema": "Deus promete um coração novo",
+   "autor": "Jeremias, com a ajuda de Baruque",
+   "data": "Por volta de 627 a 580 a.C.",
+   "resumo": "Chamado ainda jovem, Jeremias avisa durante quarenta anos que Jerusalém cairia, e quase ninguém ouve. No meio das ruínas, anuncia uma nova aliança, escrita no coração.",
+   "contexto": "Viveu os últimos reis de Judá e viu a cidade ser tomada pela Babilônia em 586 a.C. O livro não segue ordem de datas.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "O chamado"
+    },
+    {
+     "ref": "2-25",
+     "titulo": "Avisos a Judá"
+    },
+    {
+     "ref": "26-29",
+     "titulo": "Conflitos e a carta aos exilados"
+    },
+    {
+     "ref": "30-33",
+     "titulo": "A nova aliança"
+    },
+    {
+     "ref": "34-45",
+     "titulo": "A queda e o que veio depois"
+    },
+    {
+     "ref": "46-51",
+     "titulo": "Mensagens às nações"
+    },
+    {
+     "ref": "52",
+     "titulo": "Apêndice histórico"
+    }
+   ],
+   "versos": [
+    "1:5",
+    "17:9",
+    "18:6",
+    "29:11",
+    "31:33"
+   ],
+   "cristo": "Na ceia, Jesus chama o cálice de nova aliança, e Hebreus 8 cita 31:31-34 por inteiro.",
+   "pregar": "Ao pregar 29:11, inclua o versículo 10: a promessa foi feita a exilados que esperariam setenta anos."
+  },
+  "LAM": {
+   "tema": "Chorar diante de Deus também é fé",
+   "autor": "Não declarado; a tradição aponta Jeremias",
+   "data": "Pouco depois de 586 a.C.",
+   "resumo": "Cinco poemas lamentam Jerusalém em ruínas, com fome, culpa e silêncio. Bem no centro, o autor decide lembrar que as misericórdias do Senhor se renovam.",
+   "contexto": "Quatro dos cinco poemas seguem o alfabeto hebraico, como quem põe em ordem uma dor que não cabe em palavras.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "A cidade abandonada"
+    },
+    {
+     "ref": "2",
+     "titulo": "O dia da ira"
+    },
+    {
+     "ref": "3",
+     "titulo": "Dor e esperança"
+    },
+    {
+     "ref": "4",
+     "titulo": "O cerco lembrado"
+    },
+    {
+     "ref": "5",
+     "titulo": "Oração por restauração"
+    }
+   ],
+   "versos": [
+    "1:12",
+    "3:21-23",
+    "3:26",
+    "3:40",
+    "5:21"
+   ],
+   "cristo": "Jesus também chorou sobre Jerusalém (Lucas 19:41) e levou sobre si a ira que o livro descreve.",
+   "pregar": "Útil em tempos de luto. Não corra para o capítulo 3: a esperança ali vem depois de dois capítulos de lágrimas."
+  },
+  "EZE": {
+   "tema": "A glória sai e volta",
+   "autor": "Ezequiel, sacerdote e profeta",
+   "data": "Por volta de 593 a 570 a.C.",
+   "resumo": "Entre os exilados, Ezequiel vê a glória de Deus deixar o templo por causa dos ídolos. Depois da queda da cidade, a mensagem vira esperança: coração novo, ossos que revivem e Deus de volta no meio do povo.",
+   "contexto": "Ele foi levado à Babilônia em 597 a.C. e vivia junto ao rio Quebar. Muitas vezes pregava com gestos e encenações.",
+   "partes": [
+    {
+     "ref": "1-3",
+     "titulo": "Visão e chamado"
+    },
+    {
+     "ref": "4-24",
+     "titulo": "Juízo sobre Jerusalém"
+    },
+    {
+     "ref": "25-32",
+     "titulo": "Mensagens às nações"
+    },
+    {
+     "ref": "33-39",
+     "titulo": "Promessas de vida"
+    },
+    {
+     "ref": "40-48",
+     "titulo": "O novo templo"
+    }
+   ],
+   "versos": [
+    "3:17",
+    "18:23",
+    "34:11-12",
+    "36:26",
+    "37:5"
+   ],
+   "cristo": "Deus promete ele mesmo buscar as ovelhas e lhes dar um só pastor (34). Jesus responde: eu sou o bom pastor.",
+   "pregar": "Nos ossos secos (37), destaque o papel da Palavra e do Espírito. O profeta só obedece e fala."
+  },
+  "DAN": {
+   "tema": "Os reinos passam, o de Deus fica",
+   "autor": "Daniel, segundo a tradição; parte dos estudiosos data a redação no século 2 a.C.",
+   "data": "Por volta de 530 a.C., na data tradicional",
+   "resumo": "Jovens levados à Babilônia servem ao governo sem trocar de Deus. Em sonhos e visões, impérios sobem e caem, até que um reino sem fim é dado a alguém como um filho de homem.",
+   "contexto": "Vai de 605 a.C. até o começo do domínio persa. Do meio do capítulo 2 até o 7, o texto está em aramaico.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Fidelidade na corte"
+    },
+    {
+     "ref": "2-4",
+     "titulo": "Nabucodonosor"
+    },
+    {
+     "ref": "5-6",
+     "titulo": "Belsazar e a cova dos leões"
+    },
+    {
+     "ref": "7-8",
+     "titulo": "Visões dos impérios"
+    },
+    {
+     "ref": "9",
+     "titulo": "Oração e as setenta semanas"
+    },
+    {
+     "ref": "10-12",
+     "titulo": "O fim"
+    }
+   ],
+   "versos": [
+    "1:8",
+    "2:44",
+    "3:17-18",
+    "6:10",
+    "7:13-14"
+   ],
+   "cristo": "Filho do homem é o nome que Jesus mais usou para si, e diante do sumo sacerdote ele cita 7:13.",
+   "pregar": "Nos capítulos proféticos, há leituras diferentes entre cristãos sérios. Firme-se no que é claro: Deus governa a história."
+  },
+  "HOS": {
+   "tema": "O amor que vai buscar quem traiu",
+   "autor": "Oseias, filho de Beeri",
+   "data": "Por volta de 755 a 715 a.C.",
+   "resumo": "Deus manda o profeta viver no casamento o que ele sente por Israel. A esposa infiel é procurada e trazida de volta, e o livro alterna acusação e ternura.",
+   "contexto": "O reino do norte vivia seus últimos anos, com prosperidade, trocas violentas de reis e culto a Baal.",
+   "partes": [
+    {
+     "ref": "1-3",
+     "titulo": "O casamento do profeta"
+    },
+    {
+     "ref": "4-10",
+     "titulo": "As acusações"
+    },
+    {
+     "ref": "11-14",
+     "titulo": "O amor que não desiste"
+    }
+   ],
+   "versos": [
+    "2:19-20",
+    "4:6",
+    "6:6",
+    "11:8",
+    "14:4"
+   ],
+   "cristo": "Jesus cita 6:6 duas vezes para explicar por que se sentava com pecadores (Mateus 9:13 e 12:7).",
+   "pregar": "Em 3:1 está o livro em miniatura. Deixe claro que o marido representa Deus, e que nós estamos no outro lugar."
+  },
+  "JOE": {
+   "tema": "Voltem, e o Espírito virá",
+   "autor": "Joel, filho de Petuel",
+   "data": "Data incerta; as propostas vão de 835 a 400 a.C.",
+   "resumo": "Uma nuvem de gafanhotos acaba com tudo, e o profeta vê nela um aviso do dia do Senhor. Chama o povo a rasgar o coração e anuncia o Espírito derramado sobre todos.",
+   "contexto": "Numa terra de lavoura, perder a colheita era perder o alimento, a renda e até as ofertas do templo.",
+   "partes": [
+    {
+     "ref": "1:1-20",
+     "titulo": "A praga"
+    },
+    {
+     "ref": "2:1-17",
+     "titulo": "Chamado ao arrependimento"
+    },
+    {
+     "ref": "2:18-32",
+     "titulo": "Restauração e o Espírito"
+    },
+    {
+     "ref": "3:1-21",
+     "titulo": "Juízo das nações"
+    }
+   ],
+   "versos": [
+    "2:12-13",
+    "2:25",
+    "2:28",
+    "2:32"
+   ],
+   "cristo": "No Pentecostes, Pedro cita Joel e explica que Jesus, ressuscitado, derramou o Espírito (Atos 2:16-33).",
+   "pregar": "Em 2:25, lembre que a promessa de restituir os anos perdidos vem depois do arrependimento de 2:12."
+  },
+  "AMO": {
+   "tema": "Culto sem justiça cansa a Deus",
+   "autor": "Amós, criador de ovelhas de Tecoa",
+   "data": "Por volta de 760 a.C.",
+   "resumo": "Um homem do campo, do sul, é enviado ao rico reino do norte. Denuncia quem vende o pobre por um par de sandálias e canta no culto como se nada fosse.",
+   "contexto": "Era tempo de fronteiras seguras e comércio forte, sob Jeroboão II. Cerca de quarenta anos depois, tudo tinha acabado.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "As nações e Israel acusados"
+    },
+    {
+     "ref": "3-6",
+     "titulo": "Três mensagens de aviso"
+    },
+    {
+     "ref": "7-9",
+     "titulo": "Visões do fim e promessa"
+    }
+   ],
+   "versos": [
+    "3:3",
+    "4:12",
+    "5:4",
+    "5:24",
+    "9:11"
+   ],
+   "cristo": "Em Atos 15:16-17, Tiago cita 9:11-12 para mostrar que a casa de Davi, erguida em Cristo, acolhe todos os povos.",
+   "pregar": "Observe como o profeta começa pelos vizinhos e fecha o cerco até os ouvintes. A ordem faz parte da mensagem."
+  },
+  "OBA": {
+   "tema": "O orgulho cai",
+   "autor": "Obadias",
+   "data": "Data incerta; muitos sugerem pouco depois de 586 a.C.",
+   "resumo": "No menor livro do Antigo Testamento, Edom é acusado de festejar e saquear quando Jerusalém caiu. O reino, no fim, será do Senhor.",
+   "contexto": "Edom descendia de Esaú, irmão de Jacó, e vivia em montanhas de pedra que pareciam invencíveis.",
+   "partes": [
+    {
+     "ref": "1:1-9",
+     "titulo": "A queda de Edom"
+    },
+    {
+     "ref": "1:10-14",
+     "titulo": "O motivo"
+    },
+    {
+     "ref": "1:15-21",
+     "titulo": "O dia do Senhor"
+    }
+   ],
+   "versos": [
+    "1:3-4",
+    "1:12",
+    "1:15",
+    "1:21"
+   ],
+   "cristo": "O último versículo declara que o reino será do Senhor, o mesmo reino que Jesus anuncia como próximo.",
+   "pregar": "Ótimo para falar da omissão: o versículo 11 acusa quem ficou de longe, olhando."
+  },
+  "JON": {
+   "tema": "Deus ama quem não suportamos",
+   "autor": "Não declarado; a tradição aponta o próprio Jonas",
+   "data": "Os fatos são de cerca de 760 a.C.",
+   "resumo": "Enviado a Nínive, Jonas foge para o lado oposto. Um peixe o traz de volta, a cidade se arrepende e o profeta se irrita com a misericórdia. O livro acaba numa pergunta.",
+   "contexto": "Nínive era uma grande cidade da Assíria, império temido pela crueldade e inimigo de Israel.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "A fuga"
+    },
+    {
+     "ref": "2",
+     "titulo": "A oração no peixe"
+    },
+    {
+     "ref": "3",
+     "titulo": "Nínive se arrepende"
+    },
+    {
+     "ref": "4",
+     "titulo": "A queixa do profeta"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "2:9",
+    "3:10",
+    "4:2",
+    "4:11"
+   ],
+   "cristo": "Jesus compara os três dias de Jonas aos seus no coração da terra (Mateus 12:40) e se diz maior do que ele.",
+   "pregar": "O peixe aparece em três versículos; o centro é o capítulo 4. Termine como o livro, com a pergunta no ar."
+  },
+  "MIC": {
+   "tema": "O que Deus pede de nós",
+   "autor": "Miqueias, de Moresete",
+   "data": "Por volta de 735 a 700 a.C.",
+   "resumo": "O profeta do interior acusa líderes que lucram com a fé e tomam as terras dos pequenos. Entre os avisos, anuncia um governante nascido em Belém e um Deus que lança pecados no fundo do mar.",
+   "contexto": "Foi contemporâneo de Isaías. Um século depois, seu aviso ainda era lembrado e ajudou a salvar Jeremias (Jeremias 26:18).",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Acusação aos dois reinos"
+    },
+    {
+     "ref": "3-5",
+     "titulo": "Líderes maus e o Rei de Belém"
+    },
+    {
+     "ref": "6-7",
+     "titulo": "O processo e o perdão"
+    }
+   ],
+   "versos": [
+    "4:3",
+    "5:2",
+    "6:8",
+    "7:7",
+    "7:18-19"
+   ],
+   "cristo": "Quando os magos perguntam onde nasceria o rei, os escribas respondem com 5:2 (Mateus 2:5-6).",
+   "pregar": "Em 6:8 há três verbos, três pontos prontos. Mostre que eles descrevem a vida de quem foi alcançado, e não o preço do perdão."
+  },
+  "NAH": {
+   "tema": "Deus é refúgio e não ignora a violência",
+   "autor": "Naum, de Elcos",
+   "data": "Entre 663 e 612 a.C.",
+   "resumo": "Cerca de um século depois de Jonas, Nínive voltou à crueldade. O profeta anuncia a sua queda em versos fortes, e isso é notícia boa para quem sofria sob ela.",
+   "contexto": "A cidade caiu em 612 a.C. diante de babilônios e medos.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "O caráter do Juiz"
+    },
+    {
+     "ref": "2",
+     "titulo": "O ataque a Nínive"
+    },
+    {
+     "ref": "3",
+     "titulo": "O motivo da queda"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "1:7",
+    "1:15"
+   ],
+   "cristo": "Os pés que trazem boas notícias de paz (1:15) aparecem também em Isaías 52:7, e Romanos 10:15 os aplica a quem leva o evangelho.",
+   "pregar": "Leia junto com Jonas: o mesmo Deus que esperou também julga. Consolo para vítimas de injustiça."
+  },
+  "HAB": {
+   "tema": "Viver pela fé enquanto não entendo",
+   "autor": "Habacuque",
+   "data": "Por volta de 609 a 600 a.C.",
+   "resumo": "O profeta pergunta até quando a injustiça vai durar. Deus responde que enviará a Babilônia, o que aumenta a dúvida. No fim, ele canta, mesmo sem figos na figueira.",
+   "contexto": "Judá vivia a decadência depois de Josias, e a Babilônia crescia como nova potência.",
+   "partes": [
+    {
+     "ref": "1:1-11",
+     "titulo": "Primeira pergunta e resposta"
+    },
+    {
+     "ref": "1:12-2:20",
+     "titulo": "Segunda pergunta e resposta"
+    },
+    {
+     "ref": "3:1-19",
+     "titulo": "O cântico de confiança"
+    }
+   ],
+   "versos": [
+    "1:2",
+    "2:3-4",
+    "2:14",
+    "3:17-18"
+   ],
+   "cristo": "\"O justo viverá pela fé\" sustenta Romanos 1:17, Gálatas 3:11 e Hebreus 10:38.",
+   "pregar": "Um dos poucos livros em que o profeta fala a Deus em nome do povo. Bom para quem tem perguntas sem resposta."
+  },
+  "ZEP": {
+   "tema": "Do dia da ira ao cântico de alegria",
+   "autor": "Sofonias, descendente de Ezequias",
+   "data": "Por volta de 630 a.C.",
+   "resumo": "Começa com um juízo que alcança toda a terra e chama os humildes a buscar o Senhor. Termina com Deus cantando sobre o seu povo.",
+   "contexto": "Profetizou no reinado de Josias, provavelmente antes da reforma que este rei promoveu.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "O dia do Senhor"
+    },
+    {
+     "ref": "2",
+     "titulo": "As nações"
+    },
+    {
+     "ref": "3",
+     "titulo": "Jerusalém corrigida e restaurada"
+    }
+   ],
+   "versos": [
+    "1:7",
+    "2:3",
+    "3:9",
+    "3:17"
+   ],
+   "cristo": "O Rei no meio do povo, tirando a sentença contra ele (3:15), é o que o evangelho anuncia em Jesus.",
+   "pregar": "O contraste entre 1:2 e 3:17 dá força à mensagem. Não pregue o abraço sem mostrar do que ele nos livrou."
+  },
+  "HAG": {
+   "tema": "Primeiro a casa de Deus",
+   "autor": "Ageu",
+   "data": "520 a.C.",
+   "resumo": "Em quatro mensagens curtas, dadas em cerca de quatro meses, Ageu pergunta por que o templo está em ruínas enquanto as casas estão forradas. O povo ouve e volta à obra.",
+   "contexto": "Os que voltaram da Babilônia tinham parado a construção havia uns dezesseis anos, por oposição e desânimo.",
+   "partes": [
+    {
+     "ref": "1:1-15",
+     "titulo": "Considerem os seus caminhos"
+    },
+    {
+     "ref": "2:1-9",
+     "titulo": "A glória que virá"
+    },
+    {
+     "ref": "2:10-23",
+     "titulo": "Bênção e promessa a Zorobabel"
+    }
+   ],
+   "versos": [
+    "1:5",
+    "1:8",
+    "2:4",
+    "2:9"
+   ],
+   "cristo": "O templo modesto receberia glória maior. Séculos depois, no templo ampliado por Herodes, o próprio Jesus ensinou.",
+   "pregar": "Cuidado para não reduzir a campanha de obra: o assunto é prioridade. A promessa central é \"eu estou com vocês\"."
+  },
+  "ZEC": {
+   "tema": "O Rei vem, humilde",
+   "autor": "Zacarias, filho de Berequias",
+   "data": "De 520 a cerca de 480 a.C.",
+   "resumo": "Com oito visões noturnas, o profeta anima quem reconstrói o templo. Depois olha longe: um rei montado num jumento, um pastor ferido e uma fonte aberta para o pecado.",
+   "contexto": "Trabalhou ao lado de Ageu, com Zorobabel no governo e Josué como sumo sacerdote.",
+   "partes": [
+    {
+     "ref": "1-6",
+     "titulo": "As visões"
+    },
+    {
+     "ref": "7-8",
+     "titulo": "Jejum e justiça"
+    },
+    {
+     "ref": "9-14",
+     "titulo": "O Rei, o pastor e o dia final"
+    }
+   ],
+   "versos": [
+    "4:6",
+    "8:16-17",
+    "9:9",
+    "12:10",
+    "13:1"
+   ],
+   "cristo": "A entrada em Jerusalém, as trinta moedas, o lado traspassado e o pastor ferido são citados nos relatos da Paixão.",
+   "pregar": "Se as visões parecerem difíceis, pergunte o que cada uma prometia a um povo pequeno e cansado."
+  },
+  "MAL": {
+   "tema": "Fé no automático",
+   "autor": "Malaquias",
+   "data": "Por volta de 430 a.C.",
+   "resumo": "Em forma de perguntas e respostas, Deus confronta ofertas defeituosas, sacerdotes descuidados e casamentos traídos. Promete um mensageiro que preparará o caminho.",
+   "contexto": "O templo estava de pé, mas o entusiasmo tinha esfriado. Depois vêm cerca de quatro séculos até João Batista.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Amor posto em dúvida e culto descuidado"
+    },
+    {
+     "ref": "2",
+     "titulo": "Sacerdotes e casamentos"
+    },
+    {
+     "ref": "3",
+     "titulo": "O mensageiro e a fidelidade"
+    },
+    {
+     "ref": "4",
+     "titulo": "O dia do Senhor"
+    }
+   ],
+   "versos": [
+    "1:2",
+    "1:11",
+    "3:1",
+    "3:6",
+    "4:2"
+   ],
+   "cristo": "Jesus identifica João Batista como o mensageiro de 3:1 (Mateus 11:10).",
+   "pregar": "As perguntas do povo, como \"em que nos amaste?\", dão a estrutura da mensagem. Leia 3:10 dentro da aliança e do chamado a voltar (3:7)."
+  },
+  "MAT": {
+   "tema": "Jesus é o Rei prometido",
+   "autor": "Mateus, segundo a tradição antiga",
+   "data": "Entre 50 e 80 d.C.",
+   "resumo": "Mateus liga a vida de Jesus às Escrituras de Israel e reúne o ensino dele em cinco grandes discursos. Começa com \"Deus conosco\" e termina com \"estou convosco todos os dias\".",
+   "contexto": "Os primeiros leitores eram, em boa parte, judeus que precisavam ver em Jesus o cumprimento das promessas.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "Nascimento e preparação"
+    },
+    {
+     "ref": "5-7",
+     "titulo": "Sermão do Monte"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "Autoridade e envio"
+    },
+    {
+     "ref": "11-13",
+     "titulo": "Reações e parábolas"
+    },
+    {
+     "ref": "14-18",
+     "titulo": "Quem é Jesus e a vida da igreja"
+    },
+    {
+     "ref": "19-25",
+     "titulo": "Rumo a Jerusalém"
+    },
+    {
+     "ref": "26-28",
+     "titulo": "Cruz, ressurreição e missão"
+    }
+   ],
+   "versos": [
+    "1:21",
+    "5:16",
+    "6:33",
+    "11:28",
+    "28:19-20"
+   ],
+   "cristo": "Filho de Davi, filho de Abraão e novo Mestre no monte: nele a história do Antigo Testamento chega ao destino.",
+   "pregar": "Quando aparecer \"para que se cumprisse\", abra o texto citado no Antigo Testamento e leia em volta dele."
+  },
+  "MAR": {
+   "tema": "O Filho de Deus que veio servir",
+   "autor": "João Marcos, segundo a tradição, com base no testemunho de Pedro",
+   "data": "Entre 50 e 70 d.C.",
+   "resumo": "É o Evangelho mais curto e mais rápido: mais ações do que discursos. Na metade, a pergunta muda de \"quem é ele?\" para \"que tipo de Messias é ele?\", e a resposta é a cruz.",
+   "contexto": "Explica costumes judaicos, sinal de leitores não judeus. A tradição situa a escrita em Roma, em tempo de perseguição.",
+   "partes": [
+    {
+     "ref": "1-3",
+     "titulo": "Autoridade na Galileia"
+    },
+    {
+     "ref": "4-8",
+     "titulo": "Parábolas, milagres e a pergunta"
+    },
+    {
+     "ref": "9-10",
+     "titulo": "O caminho da cruz"
+    },
+    {
+     "ref": "11-13",
+     "titulo": "Jerusalém"
+    },
+    {
+     "ref": "14-16",
+     "titulo": "Paixão e ressurreição"
+    }
+   ],
+   "versos": [
+    "1:15",
+    "2:17",
+    "8:34",
+    "10:45",
+    "15:39"
+   ],
+   "cristo": "O primeiro versículo já diz quem ele é, e quem o repete ao pé da cruz é um soldado romano.",
+   "pregar": "Bom livro para quem nunca leu a Bíblia. Os manuscritos mais antigos terminam em 16:8; se pregar 16:9-20, explique isso."
+  },
+  "LUK": {
+   "tema": "O Salvador que procura os perdidos",
+   "autor": "Lucas, médico e companheiro de Paulo",
+   "data": "Entre 60 e 80 d.C.",
+   "resumo": "Lucas investigou os fatos e os contou em ordem. Dá lugar a pobres, mulheres, samaritanos e cobradores de impostos, e só nele estão o bom samaritano e o filho pródigo.",
+   "contexto": "Dedicado a Teófilo, é o primeiro volume de uma obra que continua em Atos.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Nascimentos"
+    },
+    {
+     "ref": "3-9",
+     "titulo": "Ministério na Galileia"
+    },
+    {
+     "ref": "10-19",
+     "titulo": "A caminho de Jerusalém"
+    },
+    {
+     "ref": "20-21",
+     "titulo": "Ensino no templo"
+    },
+    {
+     "ref": "22-24",
+     "titulo": "Paixão, ressurreição e ascensão"
+    }
+   ],
+   "versos": [
+    "2:10-11",
+    "4:18",
+    "9:23",
+    "15:7",
+    "19:10"
+   ],
+   "cristo": "Na estrada de Emaús, ele mesmo explica que Moisés e os profetas falavam dele (24:27).",
+   "pregar": "Repare nas mesas: muito do ensino acontece em refeições. Elas rendem uma série sobre graça e hospitalidade."
+  },
+  "JOH": {
+   "tema": "Crer e ter vida",
+   "autor": "João, o discípulo amado, segundo a tradição",
+   "data": "Por volta de 85 a 95 d.C.",
+   "resumo": "João escolhe sete sinais e longas conversas para mostrar quem é Jesus. O motivo está declarado: para que vocês creiam e, crendo, tenham vida.",
+   "contexto": "Escreve depois dos outros três Evangelhos. A tradição o coloca em Éfeso.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "O Verbo e os primeiros discípulos"
+    },
+    {
+     "ref": "2-12",
+     "titulo": "Sinais e debates"
+    },
+    {
+     "ref": "13-17",
+     "titulo": "A última noite"
+    },
+    {
+     "ref": "18-20",
+     "titulo": "Cruz e ressurreição"
+    },
+    {
+     "ref": "21",
+     "titulo": "À beira do lago"
+    }
+   ],
+   "versos": [
+    "1:14",
+    "3:16",
+    "11:25",
+    "14:6",
+    "20:31"
+   ],
+   "cristo": "Sete vezes ele diz \"eu sou\" com uma imagem: pão, luz, porta, pastor, ressurreição, caminho e videira.",
+   "pregar": "Cada encontro é uma mensagem: Nicodemos, a samaritana, o cego, Marta, Tomé. Termine sempre na pergunta de 11:26."
+  },
+  "ACT": {
+   "tema": "O Espírito leva o evangelho ao mundo",
+   "autor": "Lucas",
+   "data": "Entre 62 e 80 d.C.",
+   "resumo": "O livro segue o mapa de 1:8: Jerusalém, Judeia e Samaria, confins da terra. Pedro conduz a primeira parte; Paulo, a segunda; o Espírito, as duas.",
+   "contexto": "Cobre cerca de trinta anos, da ascensão até Paulo preso em Roma, anunciando sem impedimento.",
+   "partes": [
+    {
+     "ref": "1-7",
+     "titulo": "Jerusalém"
+    },
+    {
+     "ref": "8-12",
+     "titulo": "Judeia, Samaria e os primeiros gentios"
+    },
+    {
+     "ref": "13-14",
+     "titulo": "Primeira viagem"
+    },
+    {
+     "ref": "15",
+     "titulo": "O concílio"
+    },
+    {
+     "ref": "16-18",
+     "titulo": "Segunda viagem"
+    },
+    {
+     "ref": "19-20",
+     "titulo": "Terceira viagem"
+    },
+    {
+     "ref": "21-28",
+     "titulo": "Prisão e viagem a Roma"
+    }
+   ],
+   "versos": [
+    "1:8",
+    "2:42",
+    "4:12",
+    "16:31",
+    "20:24"
+   ],
+   "cristo": "Lucas diz que o Evangelho contou o que Jesus começou a fazer (1:1). Aqui ele continua, agora pelo seu povo.",
+   "pregar": "Separe o que o texto conta do que ele ordena. Nem todo fato de Atos é regra para toda igreja."
+  },
+  "ROM": {
+   "tema": "Justos pela fé",
+   "autor": "Paulo",
+   "data": "Por volta de 57 d.C.",
+   "resumo": "É a explicação mais completa do evangelho feita por Paulo: todos pecaram, Deus justifica por graça, o Espírito dá vida nova e isso muda o modo de viver em comunidade.",
+   "contexto": "Escrita em Corinto, a uma igreja que ele ainda não conhecia, formada por judeus e gentios. Ele queria apoio para chegar à Espanha.",
+   "partes": [
+    {
+     "ref": "1-3",
+     "titulo": "Todos precisam"
+    },
+    {
+     "ref": "4-5",
+     "titulo": "Justificados pela fé"
+    },
+    {
+     "ref": "6-8",
+     "titulo": "Vida nova no Espírito"
+    },
+    {
+     "ref": "9-11",
+     "titulo": "Israel e o plano de Deus"
+    },
+    {
+     "ref": "12-16",
+     "titulo": "O evangelho no dia a dia"
+    }
+   ],
+   "versos": [
+    "1:16",
+    "3:23-24",
+    "5:8",
+    "8:1",
+    "12:1-2"
+   ],
+   "cristo": "Ele é o segundo Adão (5): o que o primeiro perdeu para todos, ele recupera para os que são seus.",
+   "pregar": "Siga as palavras de ligação, como \"portanto\" e \"mas agora\". Nelas está o raciocínio de Paulo."
+  },
+  "1CO": {
+   "tema": "A cruz corrige a igreja",
+   "autor": "Paulo",
+   "data": "Por volta de 55 d.C.",
+   "resumo": "A igreja de Corinto tinha dons e também brigas, imoralidade, processos e desordem no culto. Paulo trata um problema de cada vez e leva todos de volta à cruz e à ressurreição.",
+   "contexto": "Corinto era um porto rico e misturado. Paulo escreve de Éfeso, em resposta a notícias e a uma carta deles.",
+   "partes": [
+    {
+     "ref": "1-4",
+     "titulo": "Divisões"
+    },
+    {
+     "ref": "5-7",
+     "titulo": "Pureza e casamento"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "Liberdade e consciência"
+    },
+    {
+     "ref": "11-14",
+     "titulo": "Culto, dons e amor"
+    },
+    {
+     "ref": "15",
+     "titulo": "A ressurreição"
+    },
+    {
+     "ref": "16",
+     "titulo": "Oferta e despedidas"
+    }
+   ],
+   "versos": [
+    "1:18",
+    "6:19-20",
+    "10:13",
+    "13:13",
+    "15:3-4"
+   ],
+   "cristo": "O resumo do evangelho em 15:3-4 é dos mais antigos que temos: morreu, foi sepultado e ressuscitou.",
+   "pregar": "O capítulo 13 foi escrito a uma igreja brigada, não para um casamento. Devolva-o ao contexto e ele ganha força."
+  },
+  "2CO": {
+   "tema": "Força na fraqueza",
+   "autor": "Paulo",
+   "data": "Por volta de 56 d.C.",
+   "resumo": "É a carta mais pessoal de Paulo. Ele defende o seu ministério sem esconder medo, lágrimas e um espinho que Deus não tirou.",
+   "contexto": "Havia tensão com a igreja, e outros mestres diziam que ele era fraco demais para ser apóstolo.",
+   "partes": [
+    {
+     "ref": "1-7",
+     "titulo": "O ministério da nova aliança"
+    },
+    {
+     "ref": "8-9",
+     "titulo": "A oferta"
+    },
+    {
+     "ref": "10-13",
+     "titulo": "A defesa de Paulo"
+    }
+   ],
+   "versos": [
+    "1:3-4",
+    "4:7",
+    "5:17",
+    "9:7",
+    "12:9"
+   ],
+   "cristo": "Ele, sendo rico, se fez pobre por nós (8:9), e sem pecado foi feito pecado em nosso lugar (5:21).",
+   "pregar": "Cuida bem de pastores e líderes cansados. Em 8 e 9, o motivo da oferta é a graça recebida, e não a pressão."
+  },
+  "GAL": {
+   "tema": "Livres em Cristo",
+   "autor": "Paulo",
+   "data": "Por volta de 49 a 55 d.C.",
+   "resumo": "Mestres exigiam que os cristãos gentios se circuncidassem. Paulo responde com firmeza: acrescentar algo à fé em Cristo é perder o evangelho. Essa liberdade, porém, serve em amor.",
+   "contexto": "As igrejas ficavam na Galácia, na atual Turquia, e tinham sido fundadas por ele pouco antes.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "De onde veio o evangelho"
+    },
+    {
+     "ref": "3-4",
+     "titulo": "Fé e promessa"
+    },
+    {
+     "ref": "5-6",
+     "titulo": "Liberdade e fruto do Espírito"
+    }
+   ],
+   "versos": [
+    "1:8",
+    "2:20",
+    "3:28",
+    "5:1",
+    "5:22-23"
+   ],
+   "cristo": "Nascido sob a lei para resgatar os que estavam sob ela (4:4-5), ele nos torna filhos.",
+   "pregar": "Fruto está no singular em 5:22: um só fruto com nove marcas. Compare com as obras da carne logo antes."
+  },
+  "EPH": {
+   "tema": "Um só povo em Cristo",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 60 a 62 d.C.",
+   "resumo": "Três capítulos contam o que Deus fez; três dizem como andar por causa disso. No meio do caminho, judeus e gentios viram uma só família.",
+   "contexto": "Paulo escreve preso. Faltam saudações pessoais, e por isso muitos pensam que a carta circulou entre várias igrejas da região.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Bênçãos em Cristo"
+    },
+    {
+     "ref": "2-3",
+     "titulo": "Da morte à família de Deus"
+    },
+    {
+     "ref": "4-5",
+     "titulo": "Andar de modo digno"
+    },
+    {
+     "ref": "6",
+     "titulo": "Casa, trabalho e armadura"
+    }
+   ],
+   "versos": [
+    "1:7",
+    "2:8-10",
+    "4:3",
+    "4:32",
+    "6:11"
+   ],
+   "cristo": "Ele é a paz que derruba o muro (2:14) e a cabeça de quem a igreja recebe vida.",
+   "pregar": "Não pregue o capítulo 4 sem o 1. As ordens vêm depois de tudo o que já foi dado."
+  },
+  "PHI": {
+   "tema": "Alegria que não depende das circunstâncias",
+   "autor": "Paulo",
+   "data": "Por volta de 61 d.C.",
+   "resumo": "Da prisão, Paulo agradece uma ajuda enviada e fala de alegria várias vezes. O centro é o capítulo 2: ter a mesma atitude de Cristo, que se esvaziou e serviu.",
+   "contexto": "Filipos era colônia romana e foi a primeira igreja dele na Europa (Atos 16).",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Viver é Cristo"
+    },
+    {
+     "ref": "2",
+     "titulo": "A atitude de Cristo"
+    },
+    {
+     "ref": "3",
+     "titulo": "Correr para o alvo"
+    },
+    {
+     "ref": "4",
+     "titulo": "Paz e contentamento"
+    }
+   ],
+   "versos": [
+    "1:6",
+    "1:21",
+    "2:5-8",
+    "3:13-14",
+    "4:6-7"
+   ],
+   "cristo": "O trecho 2:6-11 desce da glória à cruz e sobe ao nome acima de todo nome.",
+   "pregar": "Em 4:13, mostre o que é \"tudo\": passar por fartura e por necessidade, como diz o versículo anterior."
+  },
+  "COL": {
+   "tema": "Cristo basta",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 60 a 62 d.C.",
+   "resumo": "Alguém oferecia à igreja um \"algo mais\": regras, visões, poderes. Paulo responde apresentando a grandeza de Cristo, em quem já estamos completos.",
+   "contexto": "Paulo não conhecia a igreja pessoalmente; ela nasceu pelo trabalho de Epafras.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "A supremacia de Cristo"
+    },
+    {
+     "ref": "2",
+     "titulo": "Completos nele"
+    },
+    {
+     "ref": "3-4",
+     "titulo": "Vida nova em casa e no mundo"
+    }
+   ],
+   "versos": [
+    "1:15-17",
+    "2:6-7",
+    "2:9-10",
+    "3:2",
+    "3:23"
+   ],
+   "cristo": "Imagem do Deus invisível, criador e sustentador de tudo, ele também reconcilia tudo pelo sangue da cruz (1:15-20).",
+   "pregar": "Pergunte que \"algo mais\" os seus ouvintes acham que precisam. O capítulo 2 desmonta um por um."
+  },
+  "1TH": {
+   "tema": "Esperar trabalhando",
+   "autor": "Paulo, com Silvano e Timóteo",
+   "data": "Por volta de 50 a 51 d.C.",
+   "resumo": "Paulo agradece pela fé de uma igreja nova e perseguida, orienta sobre santidade e trabalho e consola quem perdeu pessoas queridas: Cristo voltará.",
+   "contexto": "Ele ficou pouco tempo em Tessalônica e saiu às pressas (Atos 17). É uma das suas cartas mais antigas.",
+   "partes": [
+    {
+     "ref": "1-3",
+     "titulo": "Gratidão e saudade"
+    },
+    {
+     "ref": "4:1-12",
+     "titulo": "Vida que agrada a Deus"
+    },
+    {
+     "ref": "4:13-5:11",
+     "titulo": "A volta de Cristo"
+    },
+    {
+     "ref": "5:12-28",
+     "titulo": "Conselhos finais"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "4:3",
+    "4:14",
+    "5:16-18",
+    "5:23"
+   ],
+   "cristo": "Todos os cinco capítulos mencionam a sua volta, sempre para consolar ou animar.",
+   "pregar": "Em funerais, 4:13-18 não proíbe a tristeza; ensina a chorar com esperança."
+  },
+  "2TH": {
+   "tema": "Firmes, sem pânico",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 51 a 52 d.C.",
+   "resumo": "Boatos diziam que o dia do Senhor já tinha chegado. Paulo acalma a igreja, promete a justiça de Deus aos perseguidos e corrige quem parou de trabalhar.",
+   "contexto": "Foi escrita pouco depois da primeira, à mesma comunidade.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Consolo na perseguição"
+    },
+    {
+     "ref": "2",
+     "titulo": "O dia do Senhor"
+    },
+    {
+     "ref": "3",
+     "titulo": "Oração e trabalho"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "2:15",
+    "2:16-17",
+    "3:3",
+    "3:10"
+   ],
+   "cristo": "Ele vem para julgar o mal e ser admirado em todos os que creram (1:10).",
+   "pregar": "O capítulo 2 tem detalhes discutidos. Fique no propósito do próprio texto: não se deixem abalar."
+  },
+  "1TI": {
+   "tema": "Como cuidar da casa de Deus",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 62 a 64 d.C.",
+   "resumo": "Paulo orienta o jovem Timóteo a enfrentar falsos mestres, organizar o culto, escolher líderes de bom caráter e cuidar de viúvas, idosos e ricos.",
+   "contexto": "Timóteo estava em Éfeso, cidade do famoso templo de Ártemis.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Guardar o evangelho"
+    },
+    {
+     "ref": "2-3",
+     "titulo": "Culto e liderança"
+    },
+    {
+     "ref": "4",
+     "titulo": "Treino na piedade"
+    },
+    {
+     "ref": "5-6",
+     "titulo": "Cuidado com pessoas e dinheiro"
+    }
+   ],
+   "versos": [
+    "1:15",
+    "2:5",
+    "3:15",
+    "4:12",
+    "6:6"
+   ],
+   "cristo": "Um só mediador, que se deu em resgate por todos (2:5-6).",
+   "pregar": "Na lista do capítulo 3, quase tudo é caráter, e não talento. Sirva-se dela para formar líderes, e não só para escolhê-los."
+  },
+  "2TI": {
+   "tema": "Passe adiante o que recebeu",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 64 a 67 d.C.",
+   "resumo": "Com a morte perto, Paulo escreve ao filho na fé: não se envergonhe, sofra comigo, pregue a Palavra. Pede a capa, os livros e companhia.",
+   "contexto": "A prisão agora é dura, provavelmente sob o imperador Nero, e muitos o abandonaram.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Reacender o dom"
+    },
+    {
+     "ref": "2",
+     "titulo": "Soldado, atleta e lavrador"
+    },
+    {
+     "ref": "3",
+     "titulo": "Tempos difíceis e a Escritura"
+    },
+    {
+     "ref": "4",
+     "titulo": "A última palavra"
+    }
+   ],
+   "versos": [
+    "1:7",
+    "2:2",
+    "2:15",
+    "3:16-17",
+    "4:7"
+   ],
+   "cristo": "Lembre-se de Jesus Cristo, ressuscitado dos mortos (2:8): é a âncora de quem está preso, porque a Palavra não está.",
+   "pregar": "Em 2:2 há quatro gerações de ensino. Boa mensagem para quem discipula."
+  },
+  "TIT": {
+   "tema": "A graça que educa",
+   "autor": "Paulo, segundo a própria carta; alguns estudiosos discutem a autoria",
+   "data": "Por volta de 62 a 64 d.C.",
+   "resumo": "Tito deve pôr em ordem as igrejas de Creta, escolhendo líderes e ensinando cada grupo. A conduta boa não compra a salvação; nasce dela.",
+   "contexto": "Creta tinha má fama até entre os seus próprios poetas, como Paulo cita em 1:12.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Líderes confiáveis"
+    },
+    {
+     "ref": "2",
+     "titulo": "Ensino para cada idade"
+    },
+    {
+     "ref": "3",
+     "titulo": "Salvos para fazer o bem"
+    }
+   ],
+   "versos": [
+    "2:7",
+    "2:11-12",
+    "2:14",
+    "3:5"
+   ],
+   "cristo": "Paulo o chama de nosso grande Deus e Salvador, que se entregou para ter um povo zeloso em boas obras (2:13-14).",
+   "pregar": "Use 2:11-14 para juntar o que às vezes separamos: graça e santidade."
+  },
+  "PHM": {
+   "tema": "De escravo a irmão",
+   "autor": "Paulo",
+   "data": "Por volta de 60 a 62 d.C.",
+   "resumo": "Onésimo tinha se afastado de Filemom, seu senhor, e conheceu Cristo com Paulo na prisão. O apóstolo o envia de volta e pede que seja recebido como irmão amado.",
+   "contexto": "A escravidão era parte da economia romana. A carta não a discute em tese, mas abala a sua base.",
+   "partes": [
+    {
+     "ref": "1:1-7",
+     "titulo": "Gratidão"
+    },
+    {
+     "ref": "1:8-22",
+     "titulo": "O pedido"
+    },
+    {
+     "ref": "1:23-25",
+     "titulo": "Saudações"
+    }
+   ],
+   "versos": [
+    "1:6",
+    "1:15-16",
+    "1:18"
+   ],
+   "cristo": "\"Se ele te deve algo, põe na minha conta\": Paulo faz por Onésimo um retrato do que Cristo fez por nós.",
+   "pregar": "Uma só mensagem sobre reconciliação, com três personagens: quem feriu, quem foi ferido e quem se põe no meio."
+  },
+  "HEB": {
+   "tema": "Jesus é melhor; não voltem atrás",
+   "autor": "Não declarado; já foram sugeridos Paulo, Barnabé e Apolo",
+   "data": "Entre 60 e 70 d.C., para muitos estudiosos",
+   "resumo": "Cansados de sofrer, cristãos pensavam em recuar. O autor mostra que Jesus supera anjos, Moisés, sacerdotes e sacrifícios, e entre uma comparação e outra faz avisos sérios.",
+   "contexto": "Os leitores conheciam bem o Antigo Testamento. A carta fala dos sacrifícios no presente, o que sugere que o templo ainda existia.",
+   "partes": [
+    {
+     "ref": "1-2",
+     "titulo": "Maior que os anjos"
+    },
+    {
+     "ref": "3-4",
+     "titulo": "Maior que Moisés e Josué"
+    },
+    {
+     "ref": "5-7",
+     "titulo": "O sumo sacerdote"
+    },
+    {
+     "ref": "8-10",
+     "titulo": "A nova aliança e o sacrifício único"
+    },
+    {
+     "ref": "11-13",
+     "titulo": "Fé, corrida e vida em comum"
+    }
+   ],
+   "versos": [
+    "1:1-3",
+    "4:12",
+    "4:15-16",
+    "11:1",
+    "12:1-2"
+   ],
+   "cristo": "O livro todo fala dele: sacerdote que se compadece e oferta que não precisa se repetir.",
+   "pregar": "Leia antes a passagem do Antigo Testamento que o autor está explicando. Sem Levítico 16, o capítulo 9 perde metade da força."
+  },
+  "JAM": {
+   "tema": "Fé que aparece",
+   "autor": "Tiago, irmão do Senhor, segundo a tradição",
+   "data": "Entre 45 e 62 d.C.",
+   "resumo": "Em frases diretas, Tiago fala de provações, língua, favoritismo e riqueza. A pergunta de fundo: de que adianta dizer que tem fé se nada muda?",
+   "contexto": "Escreve a cristãos judeus espalhados, muitos deles pobres. Há vários ecos do Sermão do Monte.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Provação e prática"
+    },
+    {
+     "ref": "2",
+     "titulo": "Fé e obras"
+    },
+    {
+     "ref": "3",
+     "titulo": "A língua e a sabedoria"
+    },
+    {
+     "ref": "4",
+     "titulo": "Orgulho e submissão"
+    },
+    {
+     "ref": "5",
+     "titulo": "Ricos, paciência e oração"
+    }
+   ],
+   "versos": [
+    "1:2-3",
+    "1:22",
+    "2:17",
+    "4:7",
+    "5:16"
+   ],
+   "cristo": "Ele é o Senhor da glória (2:1), e essa glória torna sem sentido bajular o rico e desprezar o pobre.",
+   "pregar": "Tiago e Paulo não brigam: Paulo fala de como somos aceitos; Tiago, de como se vê que a fé é viva."
+  },
+  "1PE": {
+   "tema": "Esperança para quem é estrangeiro",
+   "autor": "Pedro",
+   "data": "Por volta de 62 a 64 d.C.",
+   "resumo": "A cristãos maltratados por causa da fé, Pedro lembra quem eles são: povo escolhido, com herança guardada. Por isso podem sofrer fazendo o bem.",
+   "contexto": "As igrejas estavam em regiões da atual Turquia. \"Babilônia\", em 5:13, costuma ser lida como Roma.",
+   "partes": [
+    {
+     "ref": "1:1-2:10",
+     "titulo": "Nova identidade"
+    },
+    {
+     "ref": "2:11-3:12",
+     "titulo": "Conduta entre os que não creem"
+    },
+    {
+     "ref": "3:13-4:19",
+     "titulo": "Sofrer por fazer o bem"
+    },
+    {
+     "ref": "5:1-14",
+     "titulo": "Pastores e vigilância"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "2:9",
+    "3:15",
+    "4:10",
+    "5:7"
+   ],
+   "cristo": "Ele sofreu deixando exemplo e levou os nossos pecados no corpo sobre o madeiro (2:21-24).",
+   "pregar": "Fala a quem é minoria na escola ou no trabalho. O tom é de mansidão, não de revanche."
+  },
+  "2PE": {
+   "tema": "Cresçam e não se deixem enganar",
+   "autor": "Pedro, segundo a própria carta; a autoria é das mais discutidas",
+   "data": "Por volta de 65 a 68 d.C., na data tradicional",
+   "resumo": "Pedro se despede pedindo crescimento, avisa contra mestres que exploram a igreja e responde a quem zomba da demora: Deus é paciente, e o dia virá.",
+   "contexto": "O autor sabe que vai morrer logo (1:14). O capítulo 2 tem muito em comum com Judas.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Crescer e confiar na Palavra"
+    },
+    {
+     "ref": "2",
+     "titulo": "Falsos mestres"
+    },
+    {
+     "ref": "3",
+     "titulo": "O dia do Senhor"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "1:5-7",
+    "1:21",
+    "3:9",
+    "3:18"
+   ],
+   "cristo": "Pedro foi testemunha ocular da sua majestade no monte (1:16-18) e fecha o livro dando-lhe glória.",
+   "pregar": "Em 3:9, a demora é misericórdia. Boa resposta para quem pergunta por que Deus não acaba logo com o mal."
+  },
+  "1JO": {
+   "tema": "Como saber que tenho vida",
+   "autor": "João, segundo a tradição",
+   "data": "Por volta de 85 a 95 d.C.",
+   "resumo": "João dá sinais para o cristão ter certeza: crer em Jesus vindo em carne, andar na luz e amar os irmãos. Vai e volta nesses temas, como uma espiral.",
+   "contexto": "Um grupo tinha deixado a igreja negando que Jesus fosse o Cristo vindo em carne (2:19 e 4:2).",
+   "partes": [
+    {
+     "ref": "1:1-2:2",
+     "titulo": "Andar na luz"
+    },
+    {
+     "ref": "2:3-27",
+     "titulo": "Obediência e verdade"
+    },
+    {
+     "ref": "2:28-3:24",
+     "titulo": "Filhos que amam"
+    },
+    {
+     "ref": "4:1-5:12",
+     "titulo": "Provar os espíritos e amar"
+    },
+    {
+     "ref": "5:13-21",
+     "titulo": "A certeza da vida"
+    }
+   ],
+   "versos": [
+    "1:9",
+    "2:1",
+    "3:18",
+    "4:8",
+    "5:13"
+   ],
+   "cristo": "Advogado junto ao Pai e sacrifício pelos pecados (2:1-2), ele foi ouvido, visto e tocado.",
+   "pregar": "Use o livro para dar segurança a quem duvida, e não para torturar consciências. O objetivo está em 5:13."
+  },
+  "2JO": {
+   "tema": "Amor com verdade",
+   "autor": "O presbítero; a tradição aponta João",
+   "data": "Por volta de 85 a 95 d.C.",
+   "resumo": "Um bilhete à \"senhora eleita\" e a seus filhos: continuem no amor, mas não deem apoio a quem nega que Jesus veio em carne.",
+   "contexto": "Pregadores viajavam e dependiam de hospedagem; recebê-los era também patrocinar o ensino. A senhora pode ser uma pessoa ou uma igreja.",
+   "partes": [
+    {
+     "ref": "1:1-3",
+     "titulo": "Saudação"
+    },
+    {
+     "ref": "1:4-6",
+     "titulo": "Andar em amor"
+    },
+    {
+     "ref": "1:7-11",
+     "titulo": "Cuidado com enganadores"
+    },
+    {
+     "ref": "1:12-13",
+     "titulo": "Despedida"
+    }
+   ],
+   "versos": [
+    "1:6",
+    "1:9"
+   ],
+   "cristo": "Confessar que ele veio em carne é a linha que separa o ensino verdadeiro do falso (versículo 7).",
+   "pregar": "Pregue amor e verdade juntos: um sem o outro deforma os dois."
+  },
+  "3JO": {
+   "tema": "Abrir ou fechar a porta",
+   "autor": "O presbítero; a tradição aponta João",
+   "data": "Por volta de 85 a 95 d.C.",
+   "resumo": "Três nomes resumem a carta: Gaio hospeda bem, Diótrefes quer ser o primeiro e expulsa gente, Demétrio tem bom testemunho.",
+   "contexto": "Faz par com a anterior: lá, a quem não receber; aqui, a quem receber.",
+   "partes": [
+    {
+     "ref": "1:1-8",
+     "titulo": "Gaio, o hospitaleiro"
+    },
+    {
+     "ref": "1:9-11",
+     "titulo": "Diótrefes, o mandão"
+    },
+    {
+     "ref": "1:12-14",
+     "titulo": "Demétrio e despedida"
+    }
+   ],
+   "versos": [
+    "1:4",
+    "1:8",
+    "1:11"
+   ],
+   "cristo": "Os missionários saíram \"por causa do Nome\" (versículo 7), que é o dele.",
+   "pregar": "Os três homens são três espelhos para quem lidera. O versículo 2 é uma saudação, não uma promessa de riqueza."
+  },
+  "JUD": {
+   "tema": "Lutar pela fé e ter compaixão",
+   "autor": "Judas, irmão de Tiago",
+   "data": "Entre 60 e 80 d.C.",
+   "resumo": "Judas queria escrever sobre a salvação, mas precisou alertar contra infiltrados que usavam a graça como licença. Encerra com um dos louvores mais belos da Bíblia.",
+   "contexto": "O autor costuma ser identificado como irmão de Jesus (Marcos 6:3). Cita tradições judaicas que os leitores conheciam.",
+   "partes": [
+    {
+     "ref": "1:1-4",
+     "titulo": "O motivo da carta"
+    },
+    {
+     "ref": "1:5-16",
+     "titulo": "Exemplos e retrato dos enganadores"
+    },
+    {
+     "ref": "1:17-23",
+     "titulo": "Como permanecer"
+    },
+    {
+     "ref": "1:24-25",
+     "titulo": "Louvor final"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "1:20-21",
+    "1:22",
+    "1:24-25"
+   ],
+   "cristo": "Ele é quem pode nos guardar de tropeçar e nos apresentar com alegria (versículo 24).",
+   "pregar": "Contraste os dois \"guardar\": guardem-se no amor de Deus (21) e Deus pode guardá-los (24)."
+  },
+  "REV": {
+   "tema": "O Cordeiro venceu",
+   "autor": "João, segundo a tradição, o apóstolo",
+   "data": "Por volta de 95 d.C.",
+   "resumo": "Preso numa ilha, João vê o trono de Deus acima dos impérios. Entre selos, trombetas e taças, a igreja sofre e canta, até que tudo se faz novo e Deus mora com o seu povo.",
+   "contexto": "Escrito a sete igrejas reais da Ásia, sob pressão para adorar o imperador. Usa símbolos, quase todos tirados do Antigo Testamento.",
+   "partes": [
+    {
+     "ref": "1",
+     "titulo": "Cristo entre as igrejas"
+    },
+    {
+     "ref": "2-3",
+     "titulo": "Cartas às sete igrejas"
+    },
+    {
+     "ref": "4-5",
+     "titulo": "O trono e o Cordeiro"
+    },
+    {
+     "ref": "6-11",
+     "titulo": "Selos e trombetas"
+    },
+    {
+     "ref": "12-16",
+     "titulo": "O dragão e as taças"
+    },
+    {
+     "ref": "17-20",
+     "titulo": "Queda do mal e juízo"
+    },
+    {
+     "ref": "21-22",
+     "titulo": "Novo céu e nova terra"
+    }
+   ],
+   "versos": [
+    "1:3",
+    "3:20",
+    "5:9",
+    "12:11",
+    "21:4"
+   ],
+   "cristo": "Leão anunciado, Cordeiro visto (5:5-6): ele vence entregando a própria vida.",
+   "pregar": "Os cristãos leem os símbolos de formas diferentes. Apresente a sua com humildade e pregue o que todos confessam: ele vem, e vence."
+  }
+ },
+ "quadros": [
+  {
+   "id": "tempo",
+   "titulo": "Linha do tempo",
+   "nota": "As datas antigas são aproximadas, e algumas são discutidas entre os estudiosos.",
+   "itens": [
+    {
+     "nome": "Começos",
+     "quando": "Sem data",
+     "texto": "Criação, queda, dilúvio e Babel",
+     "ref": "Gênesis 1-11"
+    },
+    {
+     "nome": "Patriarcas",
+     "quando": "2100 a 1800 a.C.",
+     "texto": "Abraão, Isaque, Jacó e José",
+     "ref": "Gênesis 12-50"
+    },
+    {
+     "nome": "Egito e êxodo",
+     "quando": "Até 1446 ou 1260 a.C.",
+     "texto": "Escravidão, Páscoa, mar aberto e aliança no Sinai",
+     "ref": "Êxodo 1-20"
+    },
+    {
+     "nome": "Deserto",
+     "quando": "40 anos",
+     "texto": "A geração que não entrou em Canaã",
+     "ref": "Números 13-14"
+    },
+    {
+     "nome": "Conquista",
+     "quando": "Por volta de 1400 ou 1220 a.C.",
+     "texto": "Josué e a entrada na terra",
+     "ref": "Josué 1-12"
+    },
+    {
+     "nome": "Juízes",
+     "quando": "Até 1050 a.C.",
+     "texto": "Ciclos de queda e socorro; Rute vive nesta época",
+     "ref": "Juízes 2"
+    },
+    {
+     "nome": "Reino unido",
+     "quando": "1050 a 930 a.C.",
+     "texto": "Saul, Davi e Salomão; o primeiro templo",
+     "ref": "2 Samuel 7"
+    },
+    {
+     "nome": "Reino dividido",
+     "quando": "930 a 722 a.C.",
+     "texto": "Israel ao norte e Judá ao sul; Elias, Eliseu, Amós e Oseias",
+     "ref": "1 Reis 12"
+    },
+    {
+     "nome": "Judá sozinho",
+     "quando": "722 a 586 a.C.",
+     "texto": "Ezequias e Josias; Isaías, Miqueias e Jeremias",
+     "ref": "2 Reis 18-25"
+    },
+    {
+     "nome": "Exílio",
+     "quando": "586 a 538 a.C.",
+     "texto": "Jerusalém destruída; Daniel e Ezequiel na Babilônia",
+     "ref": "Daniel 1"
+    },
+    {
+     "nome": "Volta",
+     "quando": "538 a 430 a.C.",
+     "texto": "Segundo templo e muros; Ageu, Zacarias, Esdras, Neemias e Malaquias",
+     "ref": "Esdras 1"
+    },
+    {
+     "nome": "Entre os Testamentos",
+     "quando": "430 a 5 a.C.",
+     "texto": "Domínio persa, grego e romano; surgem sinagogas, fariseus e saduceus"
+    },
+    {
+     "nome": "Jesus",
+     "quando": "Cerca de 5 a.C. a 30 ou 33 d.C.",
+     "texto": "Nascimento, ministério, cruz e ressurreição",
+     "ref": "Lucas 3:1-2"
+    },
+    {
+     "nome": "Igreja nascente",
+     "quando": "30 a 95 d.C.",
+     "texto": "Pentecostes, viagens de Paulo e cartas; o templo cai em 70 d.C.",
+     "ref": "Atos 1-2"
+    }
+   ]
+  },
+  {
+   "id": "comecar",
+   "titulo": "Por onde começar",
+   "nota": "Um caminho para quem está lendo a Bíblia pela primeira vez. Um capítulo por dia já basta.",
+   "itens": [
+    {
+     "nome": "Conheça Jesus",
+     "quando": "16 capítulos",
+     "texto": "O Evangelho mais curto",
+     "ref": "Marcos 1"
+    },
+    {
+     "nome": "Entenda para que ele veio",
+     "quando": "21 capítulos",
+     "texto": "Encontros e conversas com Jesus",
+     "ref": "João 1"
+    },
+    {
+     "nome": "Veja como tudo começou",
+     "quando": "50 capítulos",
+     "texto": "Criação, queda e promessa",
+     "ref": "Gênesis 1"
+    },
+    {
+     "nome": "Acompanhe o resgate",
+     "quando": "20 capítulos",
+     "texto": "Da escravidão ao Sinai",
+     "ref": "Êxodo 1-20"
+    },
+    {
+     "nome": "Aprenda a orar",
+     "quando": "1 por dia",
+     "texto": "Leia um salmo junto com os outros livros",
+     "ref": "Salmos 1"
+    },
+    {
+     "nome": "Veja a igreja nascer",
+     "quando": "28 capítulos",
+     "texto": "O evangelho sai de Jerusalém",
+     "ref": "Atos 1"
+    },
+    {
+     "nome": "Firme-se na fé",
+     "quando": "6 capítulos",
+     "texto": "O que Deus fez e como viver por isso",
+     "ref": "Efésios 1"
+    }
+   ]
+  },
+  {
+   "id": "ofertas",
+   "titulo": "As cinco ofertas",
+   "nota": "Levítico 1 a 7.",
+   "itens": [
+    {
+     "nome": "Holocausto",
+     "texto": "Toda queimada: entrega completa a Deus",
+     "ref": "Levítico 1"
+    },
+    {
+     "nome": "Cereais",
+     "texto": "Farinha, azeite e incenso: gratidão pelo sustento",
+     "ref": "Levítico 2"
+    },
+    {
+     "nome": "Paz",
+     "texto": "Parte é comida em família: comunhão",
+     "ref": "Levítico 3"
+    },
+    {
+     "nome": "Pecado",
+     "texto": "Purificação de quem pecou sem intenção",
+     "ref": "Levítico 4"
+    },
+    {
+     "nome": "Culpa",
+     "texto": "Perdão com devolução do prejuízo e mais um quinto",
+     "ref": "Levítico 5:14-19"
+    }
+   ]
+  },
+  {
+   "id": "festas",
+   "titulo": "As festas de Israel",
+   "nota": "A lista principal está em Levítico 23.",
+   "itens": [
+    {
+     "nome": "Páscoa",
+     "quando": "Março ou abril",
+     "texto": "A saída do Egito",
+     "ref": "Êxodo 12:1-14"
+    },
+    {
+     "nome": "Pães sem fermento",
+     "quando": "Os sete dias seguintes",
+     "texto": "A pressa da saída",
+     "ref": "Levítico 23:6-8"
+    },
+    {
+     "nome": "Primícias",
+     "quando": "Na semana da Páscoa",
+     "texto": "Os primeiros feixes da colheita",
+     "ref": "Levítico 23:9-14"
+    },
+    {
+     "nome": "Semanas, ou Pentecostes",
+     "quando": "Cinquenta dias depois",
+     "texto": "Gratidão pela colheita",
+     "ref": "Levítico 23:15-22"
+    },
+    {
+     "nome": "Trombetas",
+     "quando": "Setembro ou outubro",
+     "texto": "Descanso e convocação",
+     "ref": "Levítico 23:23-25"
+    },
+    {
+     "nome": "Dia da expiação",
+     "quando": "No décimo dia do mesmo mês",
+     "texto": "O perdão do povo",
+     "ref": "Levítico 16:29-34"
+    },
+    {
+     "nome": "Tabernáculos",
+     "quando": "Cinco dias depois",
+     "texto": "Os anos em tendas no deserto",
+     "ref": "Levítico 23:33-43"
+    },
+    {
+     "nome": "Purim",
+     "quando": "Fevereiro ou março",
+     "texto": "O livramento no tempo de Ester",
+     "ref": "Ester 9:20-28"
+    }
+   ]
+  },
+  {
+   "id": "juizes",
+   "titulo": "Os juízes",
+   "nota": "Os doze líderes do livro, na ordem em que aparecem. Abimeleque tomou o poder e não conta como juiz.",
+   "itens": [
+    {
+     "nome": "Otniel",
+     "texto": "Contra a Mesopotâmia",
+     "ref": "Juízes 3:7-11"
+    },
+    {
+     "nome": "Eúde",
+     "texto": "Contra Moabe",
+     "ref": "Juízes 3:12-30"
+    },
+    {
+     "nome": "Sangar",
+     "texto": "Contra os filisteus",
+     "ref": "Juízes 3:31"
+    },
+    {
+     "nome": "Débora",
+     "texto": "Com Baraque, contra os cananeus",
+     "ref": "Juízes 4:4-10"
+    },
+    {
+     "nome": "Gideão",
+     "texto": "Com trezentos homens, contra Midiã",
+     "ref": "Juízes 7:1-8"
+    },
+    {
+     "nome": "Tolá",
+     "texto": "Julgou vinte e três anos",
+     "ref": "Juízes 10:1-2"
+    },
+    {
+     "nome": "Jair",
+     "texto": "Julgou vinte e dois anos",
+     "ref": "Juízes 10:3-5"
+    },
+    {
+     "nome": "Jefté",
+     "texto": "Contra os amonitas",
+     "ref": "Juízes 11:29-33"
+    },
+    {
+     "nome": "Ibsã",
+     "texto": "Julgou sete anos",
+     "ref": "Juízes 12:8-10"
+    },
+    {
+     "nome": "Elom",
+     "texto": "Julgou dez anos",
+     "ref": "Juízes 12:11-12"
+    },
+    {
+     "nome": "Abdom",
+     "texto": "Julgou oito anos",
+     "ref": "Juízes 12:13-15"
+    },
+    {
+     "nome": "Sansão",
+     "texto": "Contra os filisteus",
+     "ref": "Juízes 13:24-25"
+    }
+   ]
+  },
+  {
+   "id": "eusou",
+   "titulo": "Os sete “Eu sou”",
+   "nota": "As imagens que Jesus usa para si no Evangelho de João.",
+   "itens": [
+    {
+     "nome": "Pão da vida",
+     "texto": "Depois de multiplicar os pães",
+     "ref": "João 6:35"
+    },
+    {
+     "nome": "Luz do mundo",
+     "texto": "No templo, em Jerusalém",
+     "ref": "João 8:12"
+    },
+    {
+     "nome": "Porta",
+     "texto": "Entrada segura para as ovelhas",
+     "ref": "João 10:9"
+    },
+    {
+     "nome": "Bom pastor",
+     "texto": "Dá a vida pelas ovelhas",
+     "ref": "João 10:11"
+    },
+    {
+     "nome": "Ressurreição e vida",
+     "texto": "Diante do luto de Marta",
+     "ref": "João 11:25"
+    },
+    {
+     "nome": "Caminho, verdade e vida",
+     "texto": "Na resposta a Tomé",
+     "ref": "João 14:6"
+    },
+    {
+     "nome": "Videira verdadeira",
+     "texto": "Na última noite com os discípulos",
+     "ref": "João 15:1"
+    }
+   ]
+  },
+  {
+   "id": "parabolas",
+   "titulo": "Parábolas de Jesus",
+   "nota": "As mais conhecidas. Várias aparecem em mais de um Evangelho.",
+   "itens": [
+    {
+     "nome": "Casa na rocha",
+     "texto": "Ouvir e praticar",
+     "ref": "Mateus 7:24-27"
+    },
+    {
+     "nome": "Semeador",
+     "texto": "Quatro respostas à Palavra",
+     "ref": "Mateus 13:1-23"
+    },
+    {
+     "nome": "Joio e trigo",
+     "texto": "Paciência até a colheita",
+     "ref": "Mateus 13:24-30"
+    },
+    {
+     "nome": "Grão de mostarda",
+     "texto": "O reino começa pequeno",
+     "ref": "Mateus 13:31-32"
+    },
+    {
+     "nome": "Tesouro e pérola",
+     "texto": "O reino vale tudo",
+     "ref": "Mateus 13:44-46"
+    },
+    {
+     "nome": "Servo sem compaixão",
+     "texto": "Perdoado que não perdoa",
+     "ref": "Mateus 18:23-35"
+    },
+    {
+     "nome": "Trabalhadores da vinha",
+     "texto": "Graça que incomoda",
+     "ref": "Mateus 20:1-16"
+    },
+    {
+     "nome": "Dois filhos",
+     "texto": "Dizer e fazer",
+     "ref": "Mateus 21:28-32"
+    },
+    {
+     "nome": "Lavradores maus",
+     "texto": "O filho rejeitado",
+     "ref": "Mateus 21:33-46"
+    },
+    {
+     "nome": "Banquete de casamento",
+     "texto": "Convite recusado",
+     "ref": "Mateus 22:1-14"
+    },
+    {
+     "nome": "Dez virgens",
+     "texto": "Estar preparado",
+     "ref": "Mateus 25:1-13"
+    },
+    {
+     "nome": "Talentos",
+     "texto": "Usar o que foi confiado",
+     "ref": "Mateus 25:14-30"
+    },
+    {
+     "nome": "Semente que cresce sozinha",
+     "texto": "Deus faz crescer",
+     "ref": "Marcos 4:26-29"
+    },
+    {
+     "nome": "Bom samaritano",
+     "texto": "Quem é o meu próximo",
+     "ref": "Lucas 10:25-37"
+    },
+    {
+     "nome": "Amigo à meia-noite",
+     "texto": "Insistir na oração",
+     "ref": "Lucas 11:5-8"
+    },
+    {
+     "nome": "Rico insensato",
+     "texto": "Celeiros cheios, alma vazia",
+     "ref": "Lucas 12:13-21"
+    },
+    {
+     "nome": "Figueira sem fruto",
+     "texto": "Mais um ano de prazo",
+     "ref": "Lucas 13:6-9"
+    },
+    {
+     "nome": "Ovelha perdida",
+     "texto": "O pastor que procura",
+     "ref": "Lucas 15:3-7"
+    },
+    {
+     "nome": "Moeda perdida",
+     "texto": "A busca dentro de casa",
+     "ref": "Lucas 15:8-10"
+    },
+    {
+     "nome": "Filho pródigo",
+     "texto": "O pai e os dois filhos",
+     "ref": "Lucas 15:11-32"
+    },
+    {
+     "nome": "Administrador esperto",
+     "texto": "Usar o dinheiro pensando no futuro",
+     "ref": "Lucas 16:1-13"
+    },
+    {
+     "nome": "Rico e Lázaro",
+     "texto": "Indiferença e eternidade",
+     "ref": "Lucas 16:19-31"
+    },
+    {
+     "nome": "Viúva e juiz",
+     "texto": "Orar sem desanimar",
+     "ref": "Lucas 18:1-8"
+    },
+    {
+     "nome": "Fariseu e cobrador de impostos",
+     "texto": "Quem volta justificado",
+     "ref": "Lucas 18:9-14"
+    }
+   ]
+  },
+  {
+   "id": "milagres",
+   "titulo": "Milagres de Jesus",
+   "nota": "Os principais, com um dos lugares em que aparecem.",
+   "itens": [
+    {
+     "nome": "Água em vinho",
+     "texto": "O primeiro sinal, em Caná",
+     "ref": "João 2:1-11"
+    },
+    {
+     "nome": "Filho do oficial",
+     "texto": "Cura à distância",
+     "ref": "João 4:46-54"
+    },
+    {
+     "nome": "Leproso",
+     "texto": "Jesus toca no intocável",
+     "ref": "Marcos 1:40-45"
+    },
+    {
+     "nome": "Servo do centurião",
+     "texto": "Uma fé que admira Jesus",
+     "ref": "Mateus 8:5-13"
+    },
+    {
+     "nome": "Sogra de Pedro",
+     "texto": "Curada, passa a servir",
+     "ref": "Marcos 1:29-31"
+    },
+    {
+     "nome": "Paralítico pelo telhado",
+     "texto": "Perdão antes da cura",
+     "ref": "Marcos 2:1-12"
+    },
+    {
+     "nome": "Paralítico de Betesda",
+     "texto": "Trinta e oito anos de espera",
+     "ref": "João 5:1-15"
+    },
+    {
+     "nome": "Mão atrofiada",
+     "texto": "Cura no sábado",
+     "ref": "Marcos 3:1-6"
+    },
+    {
+     "nome": "Filho da viúva de Naim",
+     "texto": "Vida no caminho do enterro",
+     "ref": "Lucas 7:11-17"
+    },
+    {
+     "nome": "Tempestade acalmada",
+     "texto": "Até o vento obedece",
+     "ref": "Marcos 4:35-41"
+    },
+    {
+     "nome": "Homem de Gerasa",
+     "texto": "Liberto de uma legião",
+     "ref": "Marcos 5:1-20"
+    },
+    {
+     "nome": "Mulher com hemorragia e filha de Jairo",
+     "texto": "Doze anos e doze anos",
+     "ref": "Marcos 5:21-43"
+    },
+    {
+     "nome": "Cinco mil alimentados",
+     "texto": "Cinco pães e dois peixes",
+     "ref": "João 6:1-14"
+    },
+    {
+     "nome": "Sobre as águas",
+     "texto": "Pedro vai e afunda",
+     "ref": "Mateus 14:22-33"
+    },
+    {
+     "nome": "Filha da mulher cananeia",
+     "texto": "Fé que insiste",
+     "ref": "Mateus 15:21-28"
+    },
+    {
+     "nome": "Surdo e gago",
+     "texto": "Abre-te",
+     "ref": "Marcos 7:31-37"
+    },
+    {
+     "nome": "Quatro mil alimentados",
+     "texto": "Em terra de gentios",
+     "ref": "Marcos 8:1-10"
+    },
+    {
+     "nome": "Cego de Betsaida",
+     "texto": "Cura em duas etapas",
+     "ref": "Marcos 8:22-26"
+    },
+    {
+     "nome": "Menino possesso",
+     "texto": "Ajuda a minha falta de fé",
+     "ref": "Marcos 9:14-29"
+    },
+    {
+     "nome": "Cego de nascença",
+     "texto": "Eu era cego e agora vejo",
+     "ref": "João 9:1-12"
+    },
+    {
+     "nome": "Mulher encurvada",
+     "texto": "Dezoito anos presa",
+     "ref": "Lucas 13:10-17"
+    },
+    {
+     "nome": "Dez leprosos",
+     "texto": "Só um volta",
+     "ref": "Lucas 17:11-19"
+    },
+    {
+     "nome": "Lázaro",
+     "texto": "Quatro dias no túmulo",
+     "ref": "João 11:38-44"
+    },
+    {
+     "nome": "Bartimeu",
+     "texto": "O cego que não se calou",
+     "ref": "Marcos 10:46-52"
+    },
+    {
+     "nome": "Orelha de Malco",
+     "texto": "Cura o inimigo na prisão",
+     "ref": "Lucas 22:49-51"
+    }
+   ]
+  },
+  {
+   "id": "paixao",
+   "titulo": "A última semana de Jesus",
+   "nota": "A ordem segue os quatro Evangelhos; alguns detalhes do calendário são discutidos.",
+   "itens": [
+    {
+     "nome": "Domingo",
+     "texto": "Entrada em Jerusalém",
+     "ref": "Mateus 21:1-11"
+    },
+    {
+     "nome": "Segunda",
+     "texto": "Purificação do templo",
+     "ref": "Marcos 11:12-19"
+    },
+    {
+     "nome": "Terça",
+     "texto": "Debates e ensino no templo",
+     "ref": "Marcos 11:27-33"
+    },
+    {
+     "nome": "Quarta",
+     "texto": "O acordo de Judas, que muitos colocam neste dia",
+     "ref": "Mateus 26:14-16"
+    },
+    {
+     "nome": "Quinta",
+     "texto": "Ceia, lavagem dos pés e Getsêmani",
+     "ref": "João 13:1-17"
+    },
+    {
+     "nome": "Sexta",
+     "texto": "Julgamento, cruz e sepultamento",
+     "ref": "Marcos 15:1-47"
+    },
+    {
+     "nome": "Sábado",
+     "texto": "Guarda no túmulo",
+     "ref": "Mateus 27:62-66"
+    },
+    {
+     "nome": "Domingo da ressurreição",
+     "texto": "O túmulo vazio",
+     "ref": "João 20:1-18"
+    }
+   ]
+  },
+  {
+   "id": "paulo",
+   "titulo": "As viagens de Paulo",
+   "nota": "Datas aproximadas.",
+   "itens": [
+    {
+     "nome": "Primeira viagem",
+     "quando": "46 a 48 d.C.",
+     "texto": "Chipre e sul da Galácia, com Barnabé",
+     "ref": "Atos 13-14"
+    },
+    {
+     "nome": "Concílio de Jerusalém",
+     "quando": "49 d.C.",
+     "texto": "Gentios aceitos sem circuncisão",
+     "ref": "Atos 15:1-35"
+    },
+    {
+     "nome": "Segunda viagem",
+     "quando": "49 a 52 d.C.",
+     "texto": "Filipos, Tessalônica, Atenas e Corinto, com Silas",
+     "ref": "Atos 15:36-41"
+    },
+    {
+     "nome": "Terceira viagem",
+     "quando": "53 a 57 d.C.",
+     "texto": "Cerca de três anos em Éfeso",
+     "ref": "Atos 19"
+    },
+    {
+     "nome": "Viagem a Roma",
+     "quando": "59 a 60 d.C.",
+     "texto": "Preso, naufraga em Malta",
+     "ref": "Atos 27-28"
+    }
+   ]
+  },
+  {
+   "id": "igrejas",
+   "titulo": "As sete igrejas",
+   "nota": "As cartas de Apocalipse 2 e 3.",
+   "itens": [
+    {
+     "nome": "Éfeso",
+     "texto": "Trabalha muito e deixou o primeiro amor",
+     "ref": "Apocalipse 2:1-7"
+    },
+    {
+     "nome": "Esmirna",
+     "texto": "Pobre e fiel; não recebe repreensão",
+     "ref": "Apocalipse 2:8-11"
+    },
+    {
+     "nome": "Pérgamo",
+     "texto": "Firme, mas tolera falso ensino",
+     "ref": "Apocalipse 2:12-17"
+    },
+    {
+     "nome": "Tiatira",
+     "texto": "Cresce em amor e tolera imoralidade",
+     "ref": "Apocalipse 2:18-29"
+    },
+    {
+     "nome": "Sardes",
+     "texto": "Fama de viva, mas está morta",
+     "ref": "Apocalipse 3:1-6"
+    },
+    {
+     "nome": "Filadélfia",
+     "texto": "Pouca força e porta aberta; não recebe repreensão",
+     "ref": "Apocalipse 3:7-13"
+    },
+    {
+     "nome": "Laodiceia",
+     "texto": "Morna, com Jesus à porta",
+     "ref": "Apocalipse 3:14-22"
+    }
+   ]
+  }
+ ]
+}

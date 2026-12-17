@@ -10,6 +10,7 @@ import {
   type Achado, type PalavraOriginal,
 } from "./estudo";
 import { Estudo, Interlinear, TextoKingJames } from "./EstudoVersiculo";
+import { PainelPanorama } from "./PainelPanorama";
 import {
   carregarVersao, emIngles, escreverLeitura, lerLeitura, trocarPrincipal, versoes,
   type Ao, type Leitura, type Versao,
@@ -71,6 +72,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
   const [leituraEm, setLeituraEm] = useState(() => lerLeitura(localStorage.getItem(CHAVE_LEITURA)));
   const [textos, setTextos] = useState<Textos>();
   const [estudando, setEstudando] = useState(false);
+  const [panorama, setPanorama] = useState(false);
   const [resultado, setResultado] = useState<{ busca: string; termos: string[]; achados: Achado[]; visiveis: number; versao: Versao }>();
   const [procurando, setProcurando] = useState(false);
   /** De onde a pessoa saiu ao seguir uma passagem do estudo. */
@@ -407,7 +409,12 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
         )}
         {leitura && local && !resultado && (
           <>
-            <h2>{nomeDoLivro(local.livro)} {local.capitulo}</h2>
+            <div className="leitura-titulo">
+              <h2>{nomeDoLivro(local.livro)} {local.capitulo}</h2>
+              <button type="button" className="botao" onClick={() => setPanorama(true)}>
+                <Icone nome="lista" /> Panorama
+              </button>
+            </div>
             {(principal === "jfaal" || leituraEm.ao === "jfaal") && (
               <p className="discreto aviso-versao">
                 A Almeida atualizada foi escrita com ajuda de inteligência artificial. Confira em outra Bíblia antes de pregar.
@@ -503,6 +510,9 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
       aoCriarMensagem={aoFechar ? undefined : () => void criarMensagem(`${nomeDoLivro(local.livro)} ${local.capitulo}:${ativo}`)}
     />
   );
+  const visaoGeral = panorama && local && (
+    <PainelPanorama livro={local.livro} ir={seguir} aoFechar={() => setPanorama(false)} />
+  );
   const janela = estudando && !larga && estudo && (
     <Dialogo rotulo="Estudo do versículo" classe="gaveta gaveta-estudo" aoFechar={() => setEstudando(false)}>
       <button type="button" className="botao-icone estudo-fechar" onClick={() => setEstudando(false)} aria-label="Fechar estudo">
@@ -512,7 +522,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
     </Dialogo>
   );
   return aoFechar ? (
-    <Dialogo rotulo="Bíblia" classe="gaveta" aoFechar={aoFechar}>{conteudo}{janela}</Dialogo>
+    <Dialogo rotulo="Bíblia" classe="gaveta" aoFechar={aoFechar}>{conteudo}{janela}{visaoGeral}</Dialogo>
   ) : (
     <>
       <main className={larga ? "biblia-tela com-estudo" : "biblia-tela"}>
@@ -528,6 +538,7 @@ export function PainelBiblia({ referencia, aoFechar, noTelao, aoProjetar }: {
         )}
       </main>
       {janela}
+      {visaoGeral}
     </>
   );
 }

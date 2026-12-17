@@ -1069,6 +1069,23 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 
 .aviso-versao { margin: 0 0.5rem 0.75rem; font-size: 0.9375rem; }
 
+/* Panorama bíblico */
+.leitura-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0.5rem 0.5rem; }
+.leitura-titulo h2 { margin: 0; }
+.leitura-titulo .botao { font-size: 1rem; }
+.panorama-topo { position: sticky; top: -1rem; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: -1rem -1rem 0.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem; background: var(--papel); }
+.panorama-topo h2 { margin: 0; }
+.panorama select { width: 100%; margin-top: 0.75rem; }
+.panorama .panorama-tema { margin: 1rem 0 0.75rem; font: 700 1.375rem/1.25 var(--titulo); }
+.panorama-ficha { margin: 0; }
+.panorama-ficha > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.4rem; border-top: 1px solid var(--linha); }
+.panorama-ficha dt { color: var(--tinta-2); }
+.panorama-ficha dd { margin: 0; }
+.quadro { border-bottom: 1px solid var(--linha); }
+.quadro summary { padding-block: 0.8rem; font-weight: 700; cursor: pointer; }
+.quadro-quando, .quadro-ref { display: block; color: var(--tinta-2); font-size: 0.9375em; }
+.quadro-item { padding: 0.6rem 0.75rem; }
+
 /* Séries e histórico */
 .filtro-serie { width: auto; max-width: 100%; margin-block: 0.6rem 0; }
 .lista-topo ~ .cartoes { margin-top: 1rem; }
