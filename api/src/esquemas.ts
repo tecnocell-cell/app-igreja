@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CARGOS, FUNCOES } from "./acessos.js";
+import { FORMAS } from "./financas.js";
 
 // Mensagens de validação em português.
 z.config(z.locales.pt());
@@ -269,3 +270,29 @@ export const inscricaoPush = z.strictObject({
   auth: z.string().regex(/^[\w-]{16,40}=*$/),
 });
 export const saidaPush = z.strictObject({ endpoint: enderecoPush });
+
+// Finanças. Os valores chegam em centavos, inteiros.
+const centavos = z.number().int("Valor inválido").positive("O valor precisa ser maior que zero").max(1_000_000_000, "Valor alto demais");
+const dataLancamento = z.iso.date("Data inválida").refine((v) => v >= "2000-01-01", "Data inválida");
+const descricao = texto(200).trim().min(3, "Descreva o lançamento");
+export const mes = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Mês inválido");
+export const lancamento = z.strictObject({
+  tipo: z.enum(["entrada", "saida"]),
+  data: dataLancamento,
+  valor: centavos,
+  categoria: texto(40),
+  forma: z.enum(FORMAS),
+  descricao,
+  conta_fixa_id: id.nullable().default(null),
+  // Até 650 KB do arquivo, que em base64 ficam perto de 870 mil letras.
+  comprovante: z.string().max(870_000, "O comprovante passou de 650 KB.").regex(/^[A-Za-z0-9+/=]+$/).nullable().default(null),
+});
+export const repasse = z.strictObject({ destino: id, data: dataLancamento, valor: centavos, forma: z.enum(FORMAS), descricao });
+export const estorno = z.strictObject({ motivo: texto(200).trim().min(5, "Explique o motivo do estorno") });
+export const reabertura = z.strictObject({ justificativa: texto(300).trim().min(10, "Explique por que o mês precisa ser reaberto") });
+export const contaFixa = z.strictObject({
+  descricao: texto(120).trim().min(3, "Descreva a conta"),
+  valor: centavos,
+  dia: z.number().int().min(1, "Dia inválido").max(31, "Dia inválido"),
+  categoria: texto(40),
+});

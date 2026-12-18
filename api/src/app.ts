@@ -13,6 +13,7 @@ import { acessoDe } from "./acessos.js";
 import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
+import { criarFinancas } from "./financas.js";
 import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
@@ -79,6 +80,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const { id, vinculo } = contaDe(res);
     return criarMural(db, { id, vinculo: vinculo! });
   };
+  const financasDe = (res: Response) => {
+    const { id, vinculo } = contaDe(res);
+    return criarFinancas(db, { id, vinculo: vinculo! });
+  };
   const igrejaDe = (res: Response) => {
     const { id, vinculo } = contaDe(res);
     return criarAdministracao(db, { id, vinculo: vinculo! });
@@ -103,6 +108,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   const api = express.Router();
   // Uma revista inteira vai de uma vez. Abaixo de 1 MB, que é o limite comum dos proxies.
   api.use("/revistas", express.json({ limit: "950kb" }));
+  // O lançamento leva junto a foto do recibo.
+  api.use("/caixas", express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -304,6 +311,51 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.get("/departamentos/:id", async (req, res) => {
     res.json(await muralDe(res).departamento(esquemas.id.parse(req.params.id)));
+  });
+  api.get("/financas", async (_req, res) => {
+    res.json(await financasDe(res).listar());
+  });
+  api.get("/caixas/:id", async (req, res) => {
+    res.json(await financasDe(res).mes(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.query.mes)));
+  });
+  api.get("/caixas/:id/resumo", async (req, res) => {
+    res.json(await financasDe(res).resumo(esquemas.id.parse(req.params.id)));
+  });
+  api.post("/caixas/:id/lancamentos", async (req, res) => {
+    res.status(201).json(await financasDe(res).lancar(esquemas.id.parse(req.params.id), esquemas.lancamento.parse(req.body)));
+  });
+  api.post("/caixas/:id/repasses", async (req, res) => {
+    await financasDe(res).repassar(esquemas.id.parse(req.params.id), esquemas.repasse.parse(req.body));
+    res.status(204).end();
+  });
+  api.post("/caixas/:id/fechamentos/:mes", async (req, res) => {
+    await financasDe(res).fechar(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.params.mes));
+    res.status(204).end();
+  });
+  api.post("/caixas/:id/fechamentos/:mes/aprovacao", async (req, res) => {
+    await financasDe(res).aprovar(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.params.mes));
+    res.status(204).end();
+  });
+  api.post("/caixas/:id/fechamentos/:mes/reabertura", async (req, res) => {
+    const { justificativa } = esquemas.reabertura.parse(req.body);
+    await financasDe(res).reabrir(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.params.mes), justificativa);
+    res.status(204).end();
+  });
+  api.post("/caixas/:id/contas-fixas", async (req, res) => {
+    res.status(201).json(await financasDe(res).novaContaFixa(esquemas.id.parse(req.params.id), esquemas.contaFixa.parse(req.body)));
+  });
+  api.delete("/contas-fixas/:id", async (req, res) => {
+    await financasDe(res).encerrarContaFixa(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/lancamentos/:id/estorno", async (req, res) => {
+    await financasDe(res).estornar(esquemas.id.parse(req.params.id), esquemas.estorno.parse(req.body).motivo);
+    res.status(204).end();
+  });
+  api.get("/lancamentos/:id/comprovante", async (req, res) => {
+    const { dados, tipo } = await financasDe(res).comprovante(esquemas.id.parse(req.params.id));
+    // Um PDF ou uma imagem enviada por alguém: aberta isolada, sem rodar nada no endereço do app.
+    res.set({ "Content-Type": tipo, "Content-Security-Policy": "sandbox", "Content-Disposition": "inline" }).send(dados);
   });
   api.put("/igreja/site", async (req, res) => {
     await salvarSite(db, contaDe(res).vinculo, esquemas.site.parse(req.body));

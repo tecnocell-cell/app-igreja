@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { temLancamentos } from "./financas.js";
 import { corrigir, type DadosFicha } from "./fichas.js";
 
 import { acesso, CARGOS, DE_CONGREGACAO, DE_DEPARTAMENTO, GERAIS, type Cargo, type Funcao, type FuncaoAtiva } from "./acessos.js";
@@ -233,6 +234,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       if (!c) throw naoAchou("Congregação");
       if (c.sede) throw new ErroHttp(409, "A sede não pode ser excluída.");
       if (c.pessoas) throw new ErroHttp(409, "Passe as pessoas desta congregação para outra antes de excluir.");
+      if (await temLancamentos(db, { congregacao: id })) throw new ErroHttp(409, "Esta congregação tem lançamentos nos caixas. O histórico financeiro não pode ser apagado.");
       await db.query("DELETE FROM congregacoes WHERE id = $1", [id]);
     },
 
@@ -256,6 +258,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
     },
     async excluirDepartamento(id: string) {
       exigirPresidente();
+      if (await temLancamentos(db, { departamento: id })) throw new ErroHttp(409, "Este departamento tem lançamentos nos caixas. O histórico financeiro não pode ser apagado.");
       const [d] = await db.query("DELETE FROM departamentos WHERE id = $1 AND igreja_id = $2 RETURNING id", [id, igreja.id]);
       if (!d) throw naoAchou("Departamento");
     },

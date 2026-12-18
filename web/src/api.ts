@@ -147,6 +147,92 @@ export const ESTADOS_CIVIS = { solteiro: "Solteiro(a)", casado: "Casado(a)", uni
 export const FORMAS_DE_RECEPCAO = { batismo: "Batismo", carta: "Carta de transferência", aclamacao: "Aclamação", outro: "Outra" } as const;
 export const MOTIVOS_DE_SAIDA = { transferido: "Transferido para outra igreja", desligado: "Desligado", falecido: "Falecido", a_pedido: "A pedido", outro: "Outro" } as const;
 export type MotivoSaida = keyof typeof MOTIVOS_DE_SAIDA;
+
+// Finanças. Os nomes repetem os do servidor (api/src/financas.ts).
+export const CATEGORIAS = {
+  entrada: {
+    ofertas: "Ofertas", contribuicoes: "Contribuições do departamento", vendas: "Vendas e cantina", eventos: "Eventos",
+    doacoes: "Doações", saldo_inicial: "Saldo inicial", outras: "Outras entradas", repasse: "Repasse entre caixas",
+  },
+  saida: {
+    materiais: "Materiais", lanches: "Lanches e alimentação", transporte: "Transporte", eventos: "Eventos",
+    missoes: "Missões e ação social", manutencao: "Manutenção e equipamentos", repasse_tesouraria: "Repasse à tesouraria da igreja",
+    outras: "Outras saídas", repasse: "Repasse entre caixas",
+  },
+} as const;
+export type TipoLancamento = keyof typeof CATEGORIAS;
+export const nomeDaCategoria = (tipo: TipoLancamento, c: string) => (CATEGORIAS[tipo] as Record<string, string>)[c] ?? c;
+export const FORMAS = { dinheiro: "Dinheiro", pix: "Pix", cartao: "Cartão", transferencia: "Transferência" } as const;
+export type Forma = keyof typeof FORMAS;
+export type PapelNoCaixa = "tesoureiro" | "lideranca" | "membro";
+export interface CaixaNaLista {
+  id: string;
+  congregacao_id: string;
+  departamento_id: string;
+  congregacao: string;
+  departamento: string;
+  papel: PapelNoCaixa;
+  /** null para o membro: ele só vê o que foi aprovado. */
+  saldo: number | null;
+  lancamentos: number | null;
+  ultimo_fechado: string | null;
+  aguardando: string | null;
+  ultimo_aprovado: string | null;
+  saldo_aprovado: number | null;
+  tesoureiro: string | null;
+  pode_aprovar: boolean;
+}
+export interface Lancamento {
+  id: string;
+  tipo: TipoLancamento;
+  data: string;
+  valor: number;
+  categoria: string;
+  forma: Forma;
+  descricao: string;
+  estorno_de: string | null;
+  conta_fixa_id: string | null;
+  comprovante_tipo: string | null;
+  lancado_por_nome: string;
+  lancado_em: string;
+  estornado: boolean;
+  repasse_com: string | null;
+}
+export interface ExtratoDoMes {
+  caixa: { id: string; congregacao: string; departamento: string; congregacao_id: string; departamento_id: string };
+  papel: PapelNoCaixa;
+  mes: string;
+  saldo_anterior: number;
+  entradas: number;
+  saidas: number;
+  saldo_final: number;
+  saldo_atual: number;
+  fechamento: { fechado_por: string; fechado_em: string; aprovado_por: string | null; aprovado_em: string | null } | null;
+  fechado_ate: string | null;
+  lancamentos: Lancamento[];
+  categorias: { tipo: TipoLancamento; categoria: string; total: number }[];
+  contas_fixas: { id: string; descricao: string; valor: number; dia: number; categoria: string; paga: boolean }[];
+  meses: { mes: string; fechado: boolean; aprovado: boolean }[];
+  historico: { acao: string; detalhes: Record<string, unknown>; em: string; autor: string | null }[];
+  /** Os outros caixas, para o repasse. Só para o tesoureiro. */
+  destinos: { id: string; nome: string }[];
+  pode: { lancar: boolean; fechar: boolean; aprovar: boolean; reabrir: boolean };
+}
+export interface ResumoDoCaixa {
+  caixa: { id: string; congregacao: string; departamento: string };
+  papel: PapelNoCaixa;
+  meses: { mes: string; entradas: number; saidas: number; saldo_final: number }[];
+}
+export interface NovoLancamento {
+  tipo: TipoLancamento;
+  data: string;
+  valor: number;
+  categoria: string;
+  forma: Forma;
+  descricao: string;
+  conta_fixa_id: string | null;
+  comprovante: string | null;
+}
 /** O que a pessoa preenche. Celular e CEP só com os números. */
 export interface DadosFicha {
   nome_completo: string;
@@ -426,6 +512,20 @@ export const api = {
   pessoas: (signal?: AbortSignal) => chamar<Pessoa[]>("GET", "/pessoas", undefined, { signal }),
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),
+  financas: (signal?: AbortSignal) => chamar<CaixaNaLista[]>("GET", "/financas", undefined, { signal }),
+  extrato: (id: string, mes: string, signal?: AbortSignal) => chamar<ExtratoDoMes>("GET", `/caixas/${id}?mes=${mes}`, undefined, { signal }),
+  resumoDoCaixa: (id: string, signal?: AbortSignal) => chamar<ResumoDoCaixa>("GET", `/caixas/${id}/resumo`, undefined, { signal }),
+  // A foto do recibo vai junto: em conexão fraca, leva mais que o prazo de sempre.
+  lancar: (id: string, l: NovoLancamento) => chamar<{ id: string }>("POST", `/caixas/${id}/lancamentos`, l, { prazo: 60_000 }),
+  repassar: (id: string, r: { destino: string; data: string; valor: number; forma: Forma; descricao: string }) =>
+    chamar<void>("POST", `/caixas/${id}/repasses`, r),
+  estornar: (lancamento: string, motivo: string) => chamar<void>("POST", `/lancamentos/${lancamento}/estorno`, { motivo }),
+  fecharMes: (id: string, mes: string) => chamar<void>("POST", `/caixas/${id}/fechamentos/${mes}`),
+  aprovarMes: (id: string, mes: string) => chamar<void>("POST", `/caixas/${id}/fechamentos/${mes}/aprovacao`),
+  reabrirMes: (id: string, mes: string, justificativa: string) => chamar<void>("POST", `/caixas/${id}/fechamentos/${mes}/reabertura`, { justificativa }),
+  novaContaFixa: (id: string, c: { descricao: string; valor: number; dia: number; categoria: string }) =>
+    chamar<{ id: string }>("POST", `/caixas/${id}/contas-fixas`, c),
+  encerrarContaFixa: (id: string) => chamar<void>("DELETE", `/contas-fixas/${id}`),
   minhaFicha: () => chamar<MinhaFicha>("GET", "/conta/ficha"),
   salvarMinhaFicha: (ficha: DadosFicha) => chamar<void>("PUT", "/conta/ficha", { ...ficha, termo: true }),
   excluirConta: (senha: string) => chamar<void>("DELETE", "/conta", { senha }),

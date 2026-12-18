@@ -68,6 +68,14 @@ export function acesso(quem: QuemPede) {
     prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
     /** Congregações, departamentos, nome e site da igreja. */
     administra: presidente,
+    /** Vê todos os caixas da igreja, só para ler e conferir. */
+    financasGerais: presidente || tem("tesouraria_geral"),
+    /** Os lançamentos de um caixa, com os comprovantes. O membro do departamento vê só o resumo dos meses aprovados. */
+    veCaixa: (c: string, d: string) => presidente || tem("tesouraria_geral") || dirige(c) || tem("lider", c, d) || tem("tesoureiro", c, d),
+    /** Lançar, estornar, repassar e fechar o mês: só o tesoureiro daquele caixa. */
+    lanca: (c: string, d: string) => tem("tesoureiro", c, d),
+    /** Aprovar o fechamento e reabrir um mês aprovado. */
+    aprovaCaixa: (c: string) => dirige(c),
     /** Quem pode dar ou tirar esta função, neste lugar. Ninguém mexe nas próprias. */
     nomeia(f: Funcao, c: string | null, alvo: string) {
       if (alvo === quem.id || f === "presidente") return false;

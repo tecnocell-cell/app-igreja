@@ -9,6 +9,7 @@ import {
 import { Secao } from "./Casca";
 import { Dialogo } from "./componentes";
 import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
+import { dinheiro, nomeDoMes, SecaoFinancas } from "./Financas";
 import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
@@ -92,6 +93,8 @@ export function TelaIgreja() {
           </p>
         )}
       </Secao>
+
+      <SecaoFinancas />
 
       {igreja && cuida && (
         <>
@@ -347,7 +350,7 @@ const dataLonga = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "lon
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 /** Abre uma página só com a tabela e chama a impressão (ou "Salvar como PDF"). */
-function imprimir(titulo: string, subtitulo: string, cabecalho: string[], linhas: string[][]) {
+export function imprimir(titulo: string, subtitulo: string, cabecalho: string[], linhas: string[][]) {
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const janela = window.open("", "_blank");
   if (!janela) return;
@@ -364,7 +367,7 @@ ${linhas.map((l) => `<tr>${l.map((c, i) => `<td${cabecalho[i] === "Assinatura" ?
 }
 
 /** Planilha com ";" e a marca de UTF-8, como o Excel em português abre sem estragar os acentos. */
-function baixarCsv(nome: string, cabecalho: string[], linhas: string[][]) {
+export function baixarCsv(nome: string, cabecalho: string[], linhas: string[][]) {
   const celula = (t: string) => (/[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
   const texto = "\ufeff" + [cabecalho, ...linhas].map((l) => l.map(celula).join(";")).join("\r\n");
   const a = document.createElement("a");
@@ -758,6 +761,11 @@ function Historico({ igreja }: { igreja: Igreja }) {
         return `suspendeu ${quem}`;
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
       case "termo": return "trocou o termo de consentimento";
+      case "caixa_fechado": return `fechou o caixa de ${nomeDoMes(String(d.mes))} (${dinheiro(Number(d.saldo_final))})`;
+      case "caixa_aprovado": return `aprovou o fechamento de ${nomeDoMes(String(d.mes))}`;
+      case "caixa_reaberto": return `reabriu o caixa de ${nomeDoMes(String(d.mes))}: “${String(d.justificativa)}”`;
+      case "estorno": return `estornou “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
+      case "repasse": return `repassou ${dinheiro(Number(d.valor))} de ${String(d.de)} para ${String(d.para)}`;
       case "retirada_por_desativacao": return `tirou as funções de ${quem} ao encerrar a membresia`;
       case "transferencia": return `transferiu ${quem} de ${nomeDaCongregacao(igreja, d.de as string)} para ${nomeDaCongregacao(igreja, d.para as string)}`;
       case "presidencia": return `passou a presidência para ${quem}`;

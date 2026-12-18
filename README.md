@@ -105,6 +105,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
 | `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas do cadastro que a pessoa cuida; aprovar, cargo, departamentos, transferir, suspender; recusar pedido |
 | `GET · PUT /api/conta/ficha` · `GET /api/conta/dados` · `DELETE /api/conta` | a própria ficha (com o aceite do termo), cópia dos dados, excluir a conta (com a senha) |
+| `GET /api/financas` · `GET /api/caixas/:id?mes=AAAA-MM` · `GET /api/caixas/:id/resumo` | caixas visíveis, extrato do mês, resumo dos meses aprovados |
+| `POST /api/caixas/:id/lancamentos` · `/repasses` · `/contas-fixas` · `POST /api/lancamentos/:id/estorno` | só o tesoureiro do caixa |
+| `POST /api/caixas/:id/fechamentos/:mes` · `/aprovacao` · `/reabertura` | o tesoureiro fecha; o dirigente aprova; reabrir pede justificativa |
+| `GET /api/lancamentos/:id/comprovante` | foto ou PDF do comprovante, para a liderança do caixa |
 | `PUT /api/pessoas/:id/ficha` · `PUT /api/igreja/termo` | a secretaria corrige a ficha; o pastor presidente troca o termo |
 | `POST /api/pessoas/:id/funcoes` · `DELETE /api/funcoes/:id` | dar e tirar funções (`{ "funcao", "congregacao_id", "departamento_id" }`) |
 | `POST /api/igreja/presidencia` · `GET /api/igreja/auditoria` | passar a presidência; histórico de mudanças (pastor presidente) |
@@ -143,6 +147,13 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   quem participa do departamento; os outros, nada. A secretaria corrige fichas, e o histórico guarda só o nome dos campos.
 - **Encerrar membresia** pede o motivo (transferido, desligado, falecido, a pedido, outro): a pessoa deixa de entrar e perde as
   funções, e a ficha fica no rol. Pode ser reativada. A pessoa baixa os próprios dados e pode excluir a conta (LGPD).
+- **Finanças** (`api/src/financas.ts`, testes em `api/test/financas.test.ts`): um caixa por departamento em cada
+  congregação. Só o tesoureiro do caixa lança; saída exige comprovante (a foto é reduzida no aparelho, até 650 KB);
+  nada se apaga, e o erro se corrige com estorno. Repasse entre caixas registra as duas pontas. O tesoureiro fecha o mês
+  (em ordem, e o mês trava) e o dirigente aprova, sem ser quem fechou; reabrir pede justificativa e fica no histórico.
+  Líder, dirigente, tesouraria geral e presidente conferem o extrato; o membro do departamento vê só o resumo dos meses
+  aprovados. Contas fixas lembram o que falta pagar no mês. Valores em centavos, saldo calculado no servidor. Congregação
+  ou departamento com lançamentos não pode ser apagado.
 - **Relatórios** na tela da Igreja: busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
   ou baixar em planilha (CSV); lista de assinatura.
 - **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
