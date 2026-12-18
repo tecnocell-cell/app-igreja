@@ -1416,3 +1416,36 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   .linha-horario > div:nth-child(2) { grid-area: 2 / 1; }
   .linha-horario > div:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
 }
+
+/* Ficha do membro */
+.entrada.entrada-ficha { width: min(100%, 40rem); }
+.ficha fieldset { display: grid; gap: 0.85rem; margin: 0; padding: 0; border: 0; }
+.ficha legend { padding: 0 0 0.5rem; font: 700 1.0625rem/1.3 var(--titulo); color: var(--mata); }
+.ficha-linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.5rem; }
+.ficha-linha.cidade { grid-template-columns: minmax(0, 1fr) 6rem; }
+.ficha-extra { display: grid; gap: 0.85rem; padding: 0.75rem 1rem; border: 1px solid var(--linha); border-radius: 12px; }
+.ficha-extra[open] { padding-bottom: 1rem; }
+.ficha-extra > summary, .termo > summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
+.ficha-extra[open] > summary { margin-bottom: 0.5rem; }
+.ficha-aceite { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 400; line-height: 1.45; }
+.ficha-aceite input { width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0.1rem 0 0; flex: none; }
+.termo { margin: 0.5rem 0 1rem; padding: 0.25rem 1rem; border-left: 3px solid var(--marca); background: var(--papel); border-radius: 0 12px 12px 0; }
+.termo p { margin: 0 0 0.75rem; line-height: 1.55; }
+.ficha-pessoa { display: grid; gap: 0.3rem; justify-items: start; margin: 0.5rem 0 1rem; padding: 0.85rem 1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.ficha-pessoa p { margin: 0; }
+.ficha-pessoa h3, .meus-dados h3 { margin: 0; font: 700 1.0625rem/1.3 var(--titulo); }
+.meus-dados { display: grid; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.meus-dados p { margin: 0; }
+.encerrar { margin: 0 0 1rem; padding: 0.85rem 1rem; border: 1px solid var(--perigo, #9b2c2c); border-radius: 12px; }
+.encerrar p { margin: 0; }
+.busca-pessoas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.busca-pessoas input { flex: 1 1 14rem; }
+.relatorio { display: grid; gap: 0.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--linha); }
+.relatorio:last-child { border-bottom: 0; }
+.relatorio p { margin: 0; }
+.aniversariantes { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.aniversariantes strong { display: inline-block; min-width: 1.75rem; color: var(--mata); }
+@media (max-width: 30rem) {
+  .ficha-linha { grid-template-columns: minmax(0, 1fr); }
+  .ficha-linha.cidade { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+}

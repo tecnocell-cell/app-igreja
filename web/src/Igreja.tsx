@@ -3,10 +3,12 @@ import { Link } from "react-router";
 import { acessoDe, descreverFuncao } from "./acessos";
 import {
   api, CARGOS, FUNCOES, FUNCOES_DE_DEPARTAMENTO, FUNCOES_GERAIS, NOMES_DAS_FUNCOES, SOBRE_AS_FUNCOES, textoDoErro,
-  type Cargo, type Conta, type EdicaoPessoa, type Funcao, type Igreja, type NovaFuncao, type Pessoa, type Registro,
+  type Cargo, type Conta, type EdicaoPessoa, type Funcao, type Igreja, type MotivoSaida, type NovaFuncao, type Pessoa, type Registro,
+  ESTADOS_CIVIS, FORMAS_DE_RECEPCAO, MOTIVOS_DE_SAIDA,
 } from "./api";
 import { Secao } from "./Casca";
 import { Dialogo } from "./componentes";
+import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
 import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
@@ -110,8 +112,11 @@ export function TelaIgreja() {
                 {pendentes.map((p) => (
                   <li key={p.id}>
                     <div>
-                      <strong>{p.nome || p.email}</strong>
-                      <span className="discreto">{p.nome && `${p.email} · `}{nomeDaCongregacao(p.congregacao_id)}, pediu em {dataCurta.format(new Date(p.entrou_em))}</span>
+                      <strong>{p.ficha?.nome_completo || p.nome || p.email}</strong>
+                      <span className="discreto">
+                        {[p.email, p.ficha && formatarCelular(p.ficha.celular), nomeDaCongregacao(p.congregacao_id)].filter(Boolean).join(" · ")}, pediu em {dataCurta.format(new Date(p.entrou_em))}
+                      </span>
+                      {p.ficha ? <span className="discreto">{enderecoEmLinha(p.ficha)}</span> : <span className="discreto">Ainda preenchendo a ficha.</span>}
                     </div>
                     {pode.aprova(p.congregacao_id) ? <div className="pessoas-acoes">
                       <Confirmar
@@ -119,7 +124,7 @@ export function TelaIgreja() {
                         pergunta={`Recusar o pedido de ${p.email}? A conta será apagada.`}
                         aoConfirmar={() => fazer(() => api.recusarPessoa(p.id))}
                       />
-                      <button type="button" className="botao principal" onClick={() => void fazer(() => api.editarPessoa(p.id, { situacao: "ativo" }))}>
+                      <button type="button" className="botao principal" disabled={!p.ficha} onClick={() => void fazer(() => api.editarPessoa(p.id, { situacao: "ativo" }))}>
                         Aprovar
                       </button>
                     </div> : <span className="discreto">Espera o dirigente</span>}
@@ -132,6 +137,7 @@ export function TelaIgreja() {
           </Secao>
 
           <ListaDePessoas pessoas={outras} igreja={igreja} eu={conta} recarregar={recarregar} />
+          <Relatorios pessoas={outras} igreja={igreja} />
         </>
       )}
 
@@ -177,6 +183,7 @@ export function TelaIgreja() {
           </Secao>
           <PassarPresidencia pessoas={outras} eu={conta.id} />
           <Historico igreja={igreja} />
+          <SecaoTermo />
           <Secao titulo="Nome da igreja">
             <div className="itens-igreja">
               <span><strong>{igreja.igreja.nome}</strong></span>
@@ -222,9 +229,21 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
 }) {
   const pode = acessoDe(eu);
   const [filtro, setFiltro] = useState("");
+  const [busca, setBusca] = useState("");
+  const [encerradas, setEncerradas] = useState(false);
   const [aberta, setAberta] = useState<string>();
   const congregacoes = [...new Set(pessoas.map((p) => p.congregacao_id))];
-  const vistas = pessoas.filter((p) => !filtro || p.congregacao_id === filtro);
+  const termo = semAcento(busca.trim());
+  const digitos = busca.replace(/\D/g, "");
+  const vistas = pessoas.filter(
+    (p) =>
+      (!filtro || p.congregacao_id === filtro) &&
+      (p.situacao === "desativado") === encerradas &&
+      (!termo ||
+        semAcento(`${p.nome} ${p.ficha?.nome_completo ?? ""} ${p.email}`).includes(termo) ||
+        (digitos.length >= 3 && (p.ficha?.celular ?? "").includes(digitos))),
+  );
+  const quantasEncerradas = pessoas.filter((p) => p.situacao === "desativado").length;
   const pessoa = pessoas.find((p) => p.id === aberta);
   return (
     <Secao
@@ -236,6 +255,16 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
         </select>
       ) : undefined}
     >
+      <div className="busca-pessoas">
+        <input type="search" aria-label="Buscar pessoa" placeholder="Buscar por nome, e-mail ou celular" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        {quantasEncerradas > 0 && (
+          <select aria-label="Situação" value={encerradas ? "s" : ""} onChange={(e) => setEncerradas(e.target.value === "s")}>
+            <option value="">Membros</option>
+            <option value="s">Membresia encerrada ({quantasEncerradas})</option>
+          </select>
+        )}
+      </div>
+      {!vistas.length && <p className="discreto">Ninguém encontrado.</p>}
       <ul className="pessoas">
         {vistas.map((p) => (
           <li key={p.id}>
@@ -247,6 +276,8 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
                   congregacoes.length > 1 && nomeDaCongregacao(igreja, p.congregacao_id),
                   ...p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false)),
                   p.situacao === "bloqueado" && "suspenso",
+                  p.saida_motivo && `saiu: ${MOTIVOS_DE_SAIDA[p.saida_motivo].toLowerCase()}${p.saida_em ? ` em ${dataCurta.format(new Date(`${p.saida_em}T12:00`))}` : ""}`,
+                  !p.ficha && "sem ficha",
                 ].filter(Boolean).join(" · ")}
               </span>
             </div>
@@ -263,6 +294,194 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
           aoFechar={() => setAberta(undefined)}
           recarregar={recarregar}
         />
+      )}
+    </Secao>
+  );
+}
+
+const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** A ficha na janela da pessoa: contatos para quem cuida do cadastro, e a correção. */
+function FichaDaPessoa({ pessoa, podeCorrigir, recarregar }: { pessoa: Pessoa; podeCorrigir: boolean; recarregar: () => void }) {
+  const [corrigindo, setCorrigindo] = useState(false);
+  const f = pessoa.ficha;
+  if (!f) return <p className="aviso">A pessoa ainda não preencheu a ficha. Ela preenche ao entrar no app.</p>;
+  if (corrigindo) {
+    return (
+      <section className="ficha-pessoa">
+        <h3>Corrigir a ficha</h3>
+        <p className="discreto">O termo continua sendo da pessoa. A correção fica no histórico, sem os valores.</p>
+        <FormularioFicha
+          inicial={f}
+          rotulo="Salvar a correção"
+          aoSalvar={async (dados) => {
+            await api.corrigirFicha(pessoa.id, dados);
+            setCorrigindo(false);
+            recarregar();
+          }}
+        />
+        <button type="button" className="botao-texto" onClick={() => setCorrigindo(false)}>Cancelar a correção</button>
+      </section>
+    );
+  }
+  const data = (d: string | null) => d && dataLonga.format(new Date(`${d}T12:00`));
+  const extras = [
+    f.nascimento && `Nascimento: ${data(f.nascimento)}`,
+    f.estado_civil && ESTADOS_CIVIS[f.estado_civil],
+    f.conversao && `Conversão: ${data(f.conversao)}`,
+    f.batismo && `Batismo: ${data(f.batismo)}${f.igreja_batismo ? ` (${f.igreja_batismo})` : ""}`,
+    f.membresia && `Membro desde ${data(f.membresia)}`,
+    f.forma_recepcao && `Recebido(a) por ${FORMAS_DE_RECEPCAO[f.forma_recepcao].toLowerCase()}`,
+  ].filter(Boolean);
+  return (
+    <section className="ficha-pessoa">
+      <p><strong>{f.nome_completo}</strong></p>
+      <p><a href={`tel:+55${f.celular}`}>{formatarCelular(f.celular)}</a> · <a href={`https://wa.me/55${f.celular}`} target="_blank" rel="noreferrer">WhatsApp</a></p>
+      <p className="discreto">{enderecoEmLinha(f)}</p>
+      {extras.length > 0 && <p className="discreto">{extras.join(" · ")}</p>}
+      {podeCorrigir && <button type="button" className="botao" onClick={() => setCorrigindo(true)}>Corrigir a ficha</button>}
+    </section>
+  );
+}
+const dataLonga = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+/** Abre uma página só com a tabela e chama a impressão (ou "Salvar como PDF"). */
+function imprimir(titulo: string, subtitulo: string, cabecalho: string[], linhas: string[][]) {
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const janela = window.open("", "_blank");
+  if (!janela) return;
+  janela.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(titulo)}</title>
+<style>body{font:12pt/1.4 Georgia,serif;margin:1.5cm;color:#111}h1{font-size:16pt;margin:0}p{margin:.2rem 0 1rem;color:#444}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #999;padding:.45rem .3rem;text-align:left;vertical-align:top}
+th{font-size:10pt;text-transform:uppercase;letter-spacing:.04em}td.assinatura{width:40%}</style></head><body>
+<h1>${esc(titulo)}</h1><p>${esc(subtitulo)}</p><table><thead><tr>${cabecalho.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+${linhas.map((l) => `<tr>${l.map((c, i) => `<td${cabecalho[i] === "Assinatura" ? ' class="assinatura"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("\n")}
+</tbody></table></body></html>`);
+  janela.document.close();
+  janela.focus();
+  janela.print();
+}
+
+/** Planilha com ";" e a marca de UTF-8, como o Excel em português abre sem estragar os acentos. */
+function baixarCsv(nome: string, cabecalho: string[], linhas: string[][]) {
+  const celula = (t: string) => (/[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+  const texto = "\ufeff" + [cabecalho, ...linhas].map((l) => l.map(celula).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
+  a.download = nome;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/** Aniversariantes do mês e as listas do rol, para imprimir ou levar para a planilha. */
+function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) {
+  const [mes, setMes] = useState(new Date().getMonth());
+  const membros = pessoas
+    .filter((p) => p.situacao !== "desativado")
+    .sort((a, b) => (a.ficha?.nome_completo || a.nome || a.email).localeCompare(b.ficha?.nome_completo || b.nome || b.email, "pt-BR"));
+  const nome = (p: Pessoa) => p.ficha?.nome_completo || p.nome || p.email;
+  const variasCongregacoes = new Set(membros.map((p) => p.congregacao_id)).size > 1;
+  const aniversariantes = membros
+    .filter((p) => p.ficha?.nascimento && Number(p.ficha.nascimento.slice(5, 7)) === mes + 1)
+    .sort((a, b) => a.ficha!.nascimento!.slice(8).localeCompare(b.ficha!.nascimento!.slice(8)));
+  const onde = variasCongregacoes ? "Todas as congregações que você acompanha" : nomeDaCongregacao(igreja, membros[0]?.congregacao_id ?? null);
+  const hoje = dataLonga.format(new Date());
+  const linhaMembro = (p: Pessoa) => [
+    nome(p), p.cargo, ...(variasCongregacoes ? [nomeDaCongregacao(igreja, p.congregacao_id)] : []),
+    p.ficha ? formatarCelular(p.ficha.celular) : "", p.ficha ? enderecoEmLinha(p.ficha) : "",
+  ];
+  const cabecalhoMembros = ["Nome", "Cargo", ...(variasCongregacoes ? ["Congregação"] : []), "Celular", "Endereço"];
+  return (
+    <Secao titulo="Relatórios">
+      <div className="relatorio">
+        <div className="itens-igreja">
+          <span><strong>Aniversariantes de</strong></span>
+          <select aria-label="Mês" value={mes} onChange={(e) => setMes(Number(e.target.value))}>
+            {MESES.map((m, i) => <option key={m} value={i}>{m}</option>)}
+          </select>
+          {aniversariantes.length > 0 && (
+            <button
+              type="button"
+              className="botao"
+              onClick={() => imprimir(`Aniversariantes de ${MESES[mes]}`, onde, ["Dia", "Nome", "Celular"],
+                aniversariantes.map((p) => [p.ficha!.nascimento!.slice(8), nome(p), formatarCelular(p.ficha!.celular)]))}
+            >
+              Imprimir
+            </button>
+          )}
+        </div>
+        {aniversariantes.length ? (
+          <ul className="aniversariantes">
+            {aniversariantes.map((p) => (
+              <li key={p.id}>
+                <strong>{Number(p.ficha!.nascimento!.slice(8))}</strong> {nome(p)}
+                {" · "}<a href={`https://wa.me/55${p.ficha!.celular}`} target="_blank" rel="noreferrer">{formatarCelular(p.ficha!.celular)}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="discreto">Ninguém com aniversário em {MESES[mes]} (só aparece quem informou a data de nascimento).</p>
+        )}
+      </div>
+      <div className="relatorio">
+        <p><strong>Rol de membros</strong> <span className="discreto">· {membros.length} {membros.length === 1 ? "pessoa" : "pessoas"}</span></p>
+        <div className="pessoas-acoes">
+          <button type="button" className="botao" onClick={() => imprimir("Rol de membros", `${onde} · ${hoje}`, cabecalhoMembros, membros.map(linhaMembro))}>
+            Imprimir a lista
+          </button>
+          <button type="button" className="botao" onClick={() => baixarCsv("rol-de-membros.csv", [...cabecalhoMembros, "E-mail", "Situação"],
+            membros.map((p) => [...linhaMembro(p), p.email, p.situacao === "bloqueado" ? "suspenso" : "ativo"]))}>
+            Baixar planilha
+          </button>
+          <button type="button" className="botao" onClick={() => imprimir("Lista de assinatura", `${onde} · ${hoje}`, ["Nome", "Assinatura"],
+            membros.filter((p) => p.situacao === "ativo").map((p) => [nome(p), ""]))}>
+            Lista de assinatura
+          </button>
+        </div>
+        <p className="discreto">A planilha e a lista impressa têm dados pessoais: guarde com cuidado e não compartilhe em grupos.</p>
+      </div>
+    </Secao>
+  );
+}
+
+/** O termo de consentimento da igreja. Trocar o texto pede um novo aceite de todos. */
+function SecaoTermo() {
+  const [texto, setTexto] = useState<string>();
+  const [editando, setEditando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [confirmando, setConfirmando] = useState(false);
+  useEffect(() => void api.minhaFicha().then((d) => setTexto(d.termo), (e) => setErro(textoDoErro(e))), []);
+  return (
+    <Secao titulo="Termo de consentimento" acao={!editando && texto !== undefined ? <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button> : undefined}>
+      <p className="discreto">É o texto que cada pessoa aceita ao preencher a ficha. Ao trocar, todos aceitam de novo no próximo acesso.</p>
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {editando && texto !== undefined && (
+        <form className="formulario" onSubmit={(e) => { e.preventDefault(); setConfirmando(true); }}>
+          <textarea aria-label="Texto do termo" rows={14} value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={10000} />
+          <div className="dialogo-acoes">
+            <button type="button" className="botao" onClick={() => setEditando(false)}>Cancelar</button>
+            <button className="botao principal">Salvar o termo</button>
+          </div>
+        </form>
+      )}
+      {confirmando && (
+        <Dialogo rotulo="Salvar o termo" aoFechar={() => setConfirmando(false)}>
+          <p>Salvar o termo novo? Todas as pessoas, você também, vão precisar aceitá-lo no próximo acesso.</p>
+          <div className="dialogo-acoes">
+            <button type="button" className="botao" onClick={() => setConfirmando(false)}>Cancelar</button>
+            <button
+              type="button"
+              className="botao principal"
+              onClick={() => {
+                setConfirmando(false);
+                api.salvarTermo(texto!).then(() => location.reload(), (e) => setErro(textoDoErro(e)));
+              }}
+            >
+              Salvar
+            </button>
+          </div>
+        </Dialogo>
       )}
     </Secao>
   );
@@ -294,6 +513,8 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
   const protegida = pessoa.funcoes.some((f) => FUNCOES_GERAIS.includes(f.funcao) || f.funcao === "dirigente");
   const mudaCadastro = !propria && (pode.presidente || !protegida);
   const suspende = mudaCadastro && pode.aprova(pessoa.congregacao_id);
+  const [encerrando, setEncerrando] = useState(false);
+  const [motivo, setMotivo] = useState<MotivoSaida | "">("");
   const cargos = CARGOS.filter((c) => c !== "Pastor presidente" || pode.presidente || pessoa.cargo === c);
 
   async function fazer(acao: () => Promise<unknown>, fechar = false) {
@@ -326,6 +547,29 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
       <h2>{pessoa.nome || pessoa.email}</h2>
       <p className="discreto">{pessoa.email}</p>
       {erro && <p className="aviso" role="alert">{erro}</p>}
+      <FichaDaPessoa pessoa={pessoa} podeCorrigir={mudaCadastro} recarregar={recarregar} />
+      {encerrando && (
+        <form
+          className="formulario encerrar"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (motivo) void fazer(() => api.editarPessoa(pessoa.id, { situacao: "desativado", motivo_saida: motivo }), true);
+          }}
+        >
+          <p>A pessoa deixa de entrar no app e perde as funções. A ficha continua guardada no rol, com o motivo.</p>
+          <div>
+            <label htmlFor="p-motivo">Motivo da saída</label>
+            <select id="p-motivo" value={motivo} onChange={(e) => setMotivo(e.target.value as MotivoSaida | "")} required>
+              <option value="">Escolha</option>
+              {Object.entries(MOTIVOS_DE_SAIDA).map(([v, n]) => <option key={v} value={v}>{n}</option>)}
+            </select>
+          </div>
+          <div className="dialogo-acoes">
+            <button type="button" className="botao" onClick={() => setEncerrando(false)}>Cancelar</button>
+            <button className="botao perigo" disabled={ocupado || !motivo}>Encerrar membresia</button>
+          </div>
+        </form>
+      )}
       <form className="formulario" onSubmit={salvar}>
         {mudaCadastro ? (
           <div className="formulario-dupla">
@@ -371,15 +615,23 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
           ))}
         </fieldset>
         <div className="dialogo-acoes">
-          {suspende && (
-            <button
-              type="button"
-              className="botao afastado"
-              disabled={ocupado}
-              onClick={() => void fazer(() => api.editarPessoa(pessoa.id, { situacao: pessoa.situacao === "bloqueado" ? "ativo" : "bloqueado" }), true)}
-            >
-              {pessoa.situacao === "bloqueado" ? "Devolver o acesso" : "Suspender o acesso"}
+          {suspende && pessoa.situacao === "desativado" && (
+            <button type="button" className="botao afastado" disabled={ocupado} onClick={() => void fazer(() => api.editarPessoa(pessoa.id, { situacao: "ativo" }), true)}>
+              Reativar membresia
             </button>
+          )}
+          {suspende && pessoa.situacao !== "desativado" && (
+            <>
+              <button
+                type="button"
+                className="botao afastado"
+                disabled={ocupado}
+                onClick={() => void fazer(() => api.editarPessoa(pessoa.id, { situacao: pessoa.situacao === "bloqueado" ? "ativo" : "bloqueado" }), true)}
+              >
+                {pessoa.situacao === "bloqueado" ? "Devolver o acesso" : "Suspender o acesso"}
+              </button>
+              {!encerrando && <button type="button" className="botao" disabled={ocupado} onClick={() => setEncerrando(true)}>Encerrar membresia</button>}
+            </>
           )}
           <button type="button" className="botao" onClick={aoFechar}>Fechar</button>
           <button className="botao principal" disabled={ocupado}>Salvar</button>
@@ -500,7 +752,13 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "nomeacao": return `deu a função ${funcao}${lugar(d) ? ` (${lugar(d)})` : ""} a ${quem}`;
       case "retirada": return `tirou a função ${funcao}${lugar(d) ? ` (${lugar(d)})` : ""} de ${quem}`;
       case "cargo": return `mudou o cargo de ${quem}: ${d.de} → ${d.para}`;
-      case "situacao": return d.para === "ativo" ? (d.de === "pendente" ? `aprovou a entrada de ${quem}` : `devolveu o acesso de ${quem}`) : `suspendeu ${quem}`;
+      case "situacao":
+        if (d.para === "desativado") return `encerrou a membresia de ${quem} (${MOTIVOS_DE_SAIDA[d.motivo as MotivoSaida]?.toLowerCase() ?? "sem motivo"})`;
+        if (d.para === "ativo") return d.de === "pendente" ? `aprovou a entrada de ${quem}` : d.de === "desativado" ? `reativou a membresia de ${quem}` : `devolveu o acesso de ${quem}`;
+        return `suspendeu ${quem}`;
+      case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
+      case "termo": return "trocou o termo de consentimento";
+      case "retirada_por_desativacao": return `tirou as funções de ${quem} ao encerrar a membresia`;
       case "transferencia": return `transferiu ${quem} de ${nomeDaCongregacao(igreja, d.de as string)} para ${nomeDaCongregacao(igreja, d.para as string)}`;
       case "presidencia": return `passou a presidência para ${quem}`;
       case "recusa": return "recusou um pedido de entrada";
@@ -515,7 +773,7 @@ function Historico({ igreja }: { igreja: Igreja }) {
         <ul className="historico">
           {registros.map((r, i) => (
             <li key={i}>
-              <span className="discreto">{dataHora.format(new Date(r.em))}</span> <strong>{r.autor ?? "Alguém"}</strong> {frase(r)}
+              <span className="discreto">{dataHora.format(new Date(r.em))}</span> {r.acao === "exclusao" ? "Uma pessoa excluiu a própria conta, a pedido dela." : <><strong>{r.autor ?? "Alguém"}</strong> {frase(r)}</>}
             </li>
           ))}
         </ul>

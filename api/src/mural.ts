@@ -158,16 +158,16 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
 
     /**
      * A página do departamento. A lista de quem participa é da liderança: o presidente vê todas as
-     * congregações; o dirigente e o líder, só a deles. Só o nome: contatos ficam com a secretaria.
+     * congregações; o dirigente e o líder, só a deles. Nome e celular; e-mail e endereço ficam com a secretaria.
      */
     async departamento(id: string) {
       const d = await exigirDepartamento(id);
       const lider = departamentos.some((x) => x.id === id && x.lider);
       const congs = [...new Set([...pode.dirigidas, ...funcoes.filter((f) => f.funcao === "lider" && f.departamento?.id === id).map((f) => f.congregacao!.id)])];
-      let pessoas: { nome: string; lider: boolean; congregacao: string }[] | null = null;
+      let pessoas: { nome: string; celular: string | null; lider: boolean; congregacao: string }[] | null = null;
       if (pode.presidente || congs.length) {
         pessoas = await db.query(
-          `SELECT u.nome, c.nome AS congregacao,
+          `SELECT u.nome, c.nome AS congregacao, (SELECT f.celular FROM fichas f WHERE f.usuario_id = m.usuario_id) AS celular,
                   EXISTS (SELECT 1 FROM funcoes f WHERE f.usuario_id = m.usuario_id AND f.funcao = 'lider'
                             AND f.departamento_id = $1 AND f.congregacao_id = m.congregacao_id) AS lider
              FROM membros m

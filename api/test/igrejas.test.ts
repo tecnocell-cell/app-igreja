@@ -6,6 +6,7 @@ import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 import { criarIgreja } from "../src/igrejas.js";
+import { preencherFicha } from "./cadastro.js";
 
 let db: Db;
 let servidor: Server;
@@ -20,6 +21,7 @@ before(async () => {
   });
   base = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/api`;
   admin = (await chamar("POST", "/conta", { email: "pastor@exemplo.com", senha: "12345678", igreja: "Igreja Esperança" }, "")).cookie;
+  await preencherFicha(base, admin);
 });
 after(async () => {
   servidor.closeAllConnections();
@@ -37,7 +39,12 @@ async function chamar(metodo: string, rota: string, corpo?: unknown, cookie = ad
   return { status: r.status, corpo: texto ? JSON.parse(texto) : null, cookie: r.headers.get("set-cookie")?.split(";")[0] ?? "" };
 }
 const igreja = async (cookie = admin) => (await chamar("GET", "/igreja", undefined, cookie)).corpo;
-const pedir = (email: string, convite: string) => chamar("POST", "/conta", { email, senha: "12345678", convite }, "");
+/** Cria a conta com o código e preenche a ficha, como a pessoa faz no app. */
+async function pedir(email: string, convite: string) {
+  const r = await chamar("POST", "/conta", { email, senha: "12345678", convite }, "");
+  if (r.status === 201) await preencherFicha(base, r.cookie);
+  return r;
+}
 const vinculo = async (cookie: string) => (await chamar("GET", "/conta", undefined, cookie)).corpo.conta.vinculo;
 
 test("a primeira conta cria a igreja, com a sede e os departamentos", async () => {

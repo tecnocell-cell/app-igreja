@@ -104,6 +104,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `POST /api/igreja/congregacoes` · `PATCH · DELETE /api/congregacoes/:id` · `POST /api/congregacoes/:id/convite` | congregações e troca do código |
 | `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
 | `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas do cadastro que a pessoa cuida; aprovar, cargo, departamentos, transferir, suspender; recusar pedido |
+| `GET · PUT /api/conta/ficha` · `GET /api/conta/dados` · `DELETE /api/conta` | a própria ficha (com o aceite do termo), cópia dos dados, excluir a conta (com a senha) |
+| `PUT /api/pessoas/:id/ficha` · `PUT /api/igreja/termo` | a secretaria corrige a ficha; o pastor presidente troca o termo |
 | `POST /api/pessoas/:id/funcoes` · `DELETE /api/funcoes/:id` | dar e tirar funções (`{ "funcao", "congregacao_id", "departamento_id" }`) |
 | `POST /api/igreja/presidencia` · `GET /api/igreja/auditoria` | passar a presidência; histórico de mudanças (pastor presidente) |
 | `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
@@ -133,6 +135,16 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   em cada congregação. Fora do alcance, a pessoa recebe "não encontrado", como se o registro não existisse.
 - Transferir de congregação tira as funções da congregação antiga. Nomeações, aprovações, cargos, transferências e
   suspensões ficam no histórico.
+- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): antes de qualquer tela, cada pessoa
+  preenche nome completo, celular, endereço com CEP e aceita o termo de consentimento; nascimento, estado civil, conversão,
+  batismo, membresia e forma de recepção são opcionais. O pedido de entrada só é aprovado com a ficha preenchida. Quem já
+  usava o app preenche no próximo acesso; se o pastor presidente troca o termo, todos aceitam de novo.
+- Quem vê os contatos: secretaria e dirigente da congregação (e o cadastro geral) veem tudo; o líder vê nome e celular de
+  quem participa do departamento; os outros, nada. A secretaria corrige fichas, e o histórico guarda só o nome dos campos.
+- **Encerrar membresia** pede o motivo (transferido, desligado, falecido, a pedido, outro): a pessoa deixa de entrar e perde as
+  funções, e a ficha fica no rol. Pode ser reativada. A pessoa baixa os próprios dados e pode excluir a conta (LGPD).
+- **Relatórios** na tela da Igreja: busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
+  ou baixar em planilha (CSV); lista de assinatura.
 - **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
   `/?convite=CÓDIGO`) e esperam a aprovação. Recusar apaga o pedido; suspender corta o acesso na hora, sem apagar nada.
 - **Outra igreja no mesmo servidor:** `npm run igreja -- "Nome da igreja"` mostra um código de uso único para a administração dela.

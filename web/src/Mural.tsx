@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { api, textoDoErro, type Departamento, type Escopo, type Publicacao } from "./api";
+import { formatarCelular } from "./Ficha";
 import { Secao } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 import { useConta } from "./Conta";
@@ -242,7 +243,10 @@ export function TelaDepartamento() {
                     <li key={`${p.nome}-${i}`}>
                       <div>
                         <strong>{p.nome || "Sem nome"}{p.lider && " · líder"}</strong>
-                        <span className="discreto">{p.congregacao}</span>
+                        <span className="discreto">
+                          {p.celular && <><a href={`https://wa.me/55${p.celular}`} target="_blank" rel="noreferrer">{formatarCelular(p.celular)}</a> · </>}
+                          {p.congregacao}
+                        </span>
                       </div>
                     </li>
                   ))}

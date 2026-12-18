@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { criarContas } from "../src/contas.js";
-import { cadastrar } from "./cadastro.js";
+import { cadastrar, preencherFicha } from "./cadastro.js";
 import { abrirPglite, abrirPostgres, migrar, type Db } from "../src/db.js";
 
 let db: Db;
@@ -27,6 +27,7 @@ before(async () => {
   await db.exec(`INSERT INTO mensagens (titulo) VALUES ('Antiga');
                  INSERT INTO marcacoes (livro, capitulo, versiculo, cor) VALUES ('GEN', 1, 1, 'rosa')`);
   cookieDaAna = (await chamar("POST", "/conta", ana)).cookie;
+  await preencherFicha(base, cookieDaAna);
 });
 
 after(async () => {

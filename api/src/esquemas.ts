@@ -61,6 +61,51 @@ function fusoValido(fuso: string) {
   }
 }
 export const nomePessoa = z.strictObject({ nome: texto(100).trim().min(1, "Informe o seu nome") });
+
+const UFS = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN",
+  "RO", "RR", "RS", "SC", "SE", "SP", "TO"] as const;
+export const ESTADOS_CIVIS = ["solteiro", "casado", "uniao_estavel", "divorciado", "viuvo"] as const;
+export const FORMAS_DE_RECEPCAO = ["batismo", "carta", "aclamacao", "outro"] as const;
+export const MOTIVOS_DE_SAIDA = ["transferido", "desligado", "falecido", "a_pedido", "outro"] as const;
+const so = (v: string) => v.replace(/\D/g, "");
+/** DDD e número, com ou sem o 55 do Brasil; guardado só com os dígitos. */
+const celular = z
+  .string()
+  .max(30)
+  .transform((v) => so(v).replace(/^55(?=\d{10,11}$)/, ""))
+  .refine((v) => /^[1-9][1-9]\d{8,9}$/.test(v) && (v.length === 10 || v[2] === "9"), "Celular inválido. Use o DDD e o número, como (11) 98765-4321");
+const cep = z.string().max(12).transform(so).refine((v) => v.length === 8, "CEP inválido. São 8 números");
+const obrigatorio = (max: number, falta: string) => texto(max).trim().min(1, falta);
+/** Data do calendário, sem hora; não pode estar no futuro. */
+const diaPassado = z.iso
+  .date("Data inválida")
+  .refine((v) => v >= "1900-01-01" && v <= new Date().toISOString().slice(0, 10), "Data fora do intervalo")
+  .nullable()
+  .default(null);
+const camposFicha = {
+  nome_completo: obrigatorio(150, "Informe o nome completo").refine((v) => /\S+\s+\S+/.test(v), "Informe o nome e o sobrenome"),
+  celular,
+  cep,
+  logradouro: obrigatorio(150, "Informe a rua"),
+  numero: obrigatorio(20, "Informe o número (ou s/n)"),
+  complemento: texto(80).trim().default(""),
+  bairro: obrigatorio(80, "Informe o bairro"),
+  cidade: obrigatorio(80, "Informe a cidade"),
+  uf: z.string().trim().toUpperCase().pipe(z.enum(UFS, "Estado inválido")),
+  nascimento: diaPassado,
+  estado_civil: z.enum(ESTADOS_CIVIS).nullable().default(null),
+  batismo: diaPassado,
+  membresia: diaPassado,
+  forma_recepcao: z.enum(FORMAS_DE_RECEPCAO).nullable().default(null),
+  conversao: diaPassado,
+  igreja_batismo: texto(150).trim().default(""),
+};
+/** A própria pessoa preenche e aceita o termo. */
+export const fichaPropria = z.strictObject({ ...camposFicha, termo: z.literal(true, "É preciso aceitar o termo para continuar") });
+/** A secretaria corrige a ficha de alguém; o termo continua sendo da pessoa. */
+export const fichaDeOutro = z.strictObject(camposFicha);
+export const termo = z.strictObject({ texto: texto(10_000).trim().min(50, "O termo está curto demais") });
+export const exclusao = z.strictObject({ senha: senhaAtual });
 export const novaPublicacao = z
   .strictObject({
     tipo: z.enum(["aviso", "evento"]),
@@ -108,7 +153,8 @@ export const nome = z.strictObject({ nome: texto(120).trim().min(1, "Informe o n
 export const edicaoPessoa = z
   .strictObject({
     cargo: z.enum(CARGOS),
-    situacao: z.enum(["ativo", "bloqueado"]),
+    situacao: z.enum(["ativo", "bloqueado", "desativado"]),
+    motivo_saida: z.enum(MOTIVOS_DE_SAIDA),
     congregacao_id: id,
     departamentos: z.array(id).max(100),
   })

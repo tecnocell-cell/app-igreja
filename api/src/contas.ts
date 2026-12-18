@@ -115,6 +115,22 @@ export function criarContas(db: Db) {
       });
     },
 
+    /**
+     * Exclusão pedida pela própria pessoa (LGPD): apaga a conta, a ficha e tudo o que é só dela.
+     * Os avisos que publicou ficam, sem autor. O pastor presidente passa a presidência antes.
+     */
+    async excluir(usuarioId: string, senha: string) {
+      const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
+      if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, "Senha incorreta.");
+      await db.tx(async (tx) => {
+        const [presidente] = await tx.query("SELECT 1 FROM funcoes WHERE usuario_id = $1 AND funcao = 'presidente'", [usuarioId]);
+        if (presidente) throw new ErroHttp(409, "Passe a presidência para outra pessoa antes de excluir a sua conta.");
+        const [m] = await tx.query<{ igreja_id: string }>("SELECT igreja_id FROM membros WHERE usuario_id = $1", [usuarioId]);
+        if (m) await tx.query("INSERT INTO auditoria (igreja_id, autor_id, acao) VALUES ($1, NULL, 'exclusao')", [m.igreja_id]);
+        await tx.query("DELETE FROM usuarios WHERE id = $1", [usuarioId]);
+      });
+    },
+
     /** Para quem esqueceu a senha (senha.ts). Desconecta todos os aparelhos. */
     async redefinirSenha(email: string, nova: string) {
       const hash = await gerarHash(nova);

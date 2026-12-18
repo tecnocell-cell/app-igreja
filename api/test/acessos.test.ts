@@ -7,6 +7,7 @@ import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 import { criarIgreja } from "../src/igrejas.js";
+import { FICHA as FICHA_BASE, preencherFicha } from "./cadastro.js";
 
 let db: Db;
 let servidor: Server;
@@ -43,6 +44,7 @@ async function pessoa(quem: Quem, congregacao: string, cargo: string, funcoes: o
   assert.equal(r.status, 201, quem);
   c[quem] = r.cookie;
   id[quem] = r.corpo.id;
+  await preencherFicha(base, r.cookie, { ...FICHA_BASE, nome_completo: `${quem} da Silva` });
   if (!aprovar) return;
   assert.equal(await status("PATCH", `/pessoas/${id[quem]}`, { situacao: "ativo", cargo }, "presidente"), 204, quem);
   for (const f of funcoes) assert.equal(await status("POST", `/pessoas/${id[quem]}/funcoes`, f, "presidente"), 204, `${quem} ${JSON.stringify(f)}`);
@@ -58,6 +60,7 @@ before(async () => {
   const r = await chamar("POST", "/conta", { email: "presidente@exemplo.com", senha: "12345678", igreja: "Igreja Central", nome: "presidente" }, "");
   c.presidente = r.cookie;
   id.presidente = r.corpo.id;
+  await preencherFicha(base, r.cookie);
   vila = (await chamar("POST", "/igreja/congregacoes", { nome: "Vila" }, "presidente")).corpo.id;
   monte = (await chamar("POST", "/igreja/congregacoes", { nome: "Monte" }, "presidente")).corpo.id;
   const ig = (await ver("/igreja", "presidente")).corpo;
@@ -230,6 +233,7 @@ test("transferir: só o cadastro geral; as funções da congregação antiga cae
 test("outra igreja no mesmo servidor não alcança nada desta", async () => {
   await db.tx((tx) => criarIgreja(tx, "Igreja Vizinha", "VIZINHA3"));
   const outro = (await chamar("POST", "/conta", { email: "pr.vizinha3@exemplo.com", senha: "12345678", convite: "VIZINHA3" }, "")).cookie;
+  await preencherFicha(base, outro);
   const funcaoDaqui = (await ver("/pessoas", "presidente")).corpo.find((p: { id: string }) => p.id === id.dirVila).funcoes[0].id;
   assert.equal((await chamar("DELETE", `/funcoes/${funcaoDaqui}`, undefined, outro)).status, 404);
   assert.equal((await chamar("POST", `/pessoas/${id.membroVila}/funcoes`, { funcao: "pregador", congregacao_id: vila }, outro)).status, 404);

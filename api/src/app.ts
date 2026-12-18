@@ -10,6 +10,7 @@ import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { acessoDe } from "./acessos.js";
+import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
@@ -220,6 +221,54 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
 
+  // A ficha vem antes de tudo: quem espera aprovação também preenche.
+  const vinculoDaConta = (res: Response) => {
+    const { vinculo } = contaDe(res);
+    if (!vinculo) throw new ErroHttp(404, "Conta sem igreja.");
+    return vinculo;
+  };
+  api.get("/conta/ficha", async (_req, res) => {
+    const { igreja } = vinculoDaConta(res);
+    const termo = await termoDe(db, igreja.id);
+    res.json({ ficha: await lerFicha(db, contaDe(res).id), termo: termo.texto, termo_em: termo.em, email: contaDe(res).email });
+  });
+  api.put("/conta/ficha", async (req, res) => {
+    const vinculo = vinculoDaConta(res);
+    if (vinculo.situacao === "desativado") throw new ErroHttp(403, "A sua membresia foi encerrada.");
+    const { termo: _, ...dados } = esquemas.fichaPropria.parse(req.body);
+    await salvarPropria(db, contaDe(res).id, dados);
+    // Quem ainda não tinha nome para a igreja passa a aparecer pelo nome completo.
+    if (!contaDe(res).nome) await contas.mudarNome(contaDe(res).id, dados.nome_completo.slice(0, 100));
+    res.status(204).end();
+  });
+  /** Uma cópia de tudo o que a igreja guarda sobre a pessoa (LGPD). */
+  api.get("/conta/dados", async (_req, res) => {
+    const { id, email, nome } = contaDe(res);
+    const vinculo = vinculoDaConta(res);
+    const publicacoes = await db.query(
+      "SELECT tipo, titulo, texto, inicio, local, criado_em FROM publicacoes WHERE autor_id = $1 ORDER BY criado_em",
+      [id],
+    );
+    res
+      .set("Content-Disposition", 'attachment; filename="meus-dados.json"')
+      .json({
+        gerado_em: new Date().toISOString(),
+        conta: { email, nome },
+        igreja: vinculo.igreja.nome,
+        congregacao: vinculo.congregacao.nome,
+        cargo: vinculo.cargo,
+        situacao: vinculo.situacao,
+        funcoes: vinculo.funcoes.map((f) => ({ funcao: f.funcao, congregacao: f.congregacao?.nome ?? null, departamento: f.departamento?.nome ?? null })),
+        departamentos: vinculo.departamentos.map((d) => d.nome),
+        ficha: await lerFicha(db, id),
+        publicacoes,
+      });
+  });
+  api.delete("/conta", async (req, res) => {
+    await contas.excluir(contaDe(res).id, esquemas.exclusao.parse(req.body).senha);
+    res.clearCookie(COOKIE, opcoesCookie).status(204).end();
+  });
+
   // Quem espera aprovação ou foi suspenso só mexe na própria conta. As ferramentas de preparo
   // ficam para pregadores e professores; a Bíblia, o panorama e os destaques são de todos.
   const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|projecao|revistas|licoes)(\/|$)/;
@@ -228,8 +277,11 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (vinculo?.situacao !== "ativo") {
       throw new ErroHttp(403, vinculo?.situacao === "bloqueado"
         ? "Seu acesso está suspenso. Fale com o pastor da sua congregação."
-        : "Seu cadastro ainda espera a aprovação do pastor da sua congregação.");
+        : vinculo?.situacao === "desativado"
+          ? "Sua membresia foi encerrada. Fale com a secretaria da igreja."
+          : "Seu cadastro ainda espera a aprovação do pastor da sua congregação.");
     }
+    if (!vinculo.ficha_completa) throw new ErroHttp(403, "Complete a sua ficha de membro para continuar.");
     const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
     if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
     next();
@@ -298,6 +350,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.patch("/pessoas/:id", async (req, res) => {
     await igrejaDe(res).editarPessoa(esquemas.id.parse(req.params.id), esquemas.edicaoPessoa.parse(req.body));
+    res.status(204).end();
+  });
+  api.put("/pessoas/:id/ficha", async (req, res) => {
+    await igrejaDe(res).editarFicha(esquemas.id.parse(req.params.id), esquemas.fichaDeOutro.parse(req.body));
+    res.status(204).end();
+  });
+  api.put("/igreja/termo", async (req, res) => {
+    await igrejaDe(res).salvarTermo(esquemas.termo.parse(req.body).texto);
     res.status(204).end();
   });
   api.post("/pessoas/:id/funcoes", async (req, res) => {

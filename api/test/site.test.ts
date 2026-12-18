@@ -3,6 +3,7 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
+import { preencherFicha } from "./cadastro.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 
 let db: Db;
@@ -31,8 +32,10 @@ before(async () => {
   base = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/api`;
   assert.equal((await chamar("GET", "/site", undefined, "")).status, 404);
   admin = (await chamar("POST", "/conta", { email: "adm@exemplo.com", senha: "12345678", igreja: "Igreja da Paz", nome: "Pr. Paulo" }, "")).cookie;
+  await preencherFicha(base, admin);
   const convite = (await chamar("GET", "/igreja")).corpo.congregacoes[0].convite;
   const m = await chamar("POST", "/conta", { email: "m@exemplo.com", senha: "12345678", convite, nome: "Maria" }, "");
+  await preencherFicha(base, m.cookie);
   await chamar("PATCH", `/pessoas/${m.corpo.id}`, { situacao: "ativo" });
   membro = m.cookie;
 });

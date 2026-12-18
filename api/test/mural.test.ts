@@ -5,6 +5,7 @@ import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 import { notificacaoDe } from "../src/mural.js";
+import { preencherFicha } from "./cadastro.js";
 
 let db: Db;
 let servidor: Server;
@@ -31,6 +32,7 @@ async function chamar(metodo: string, rota: string, corpo?: unknown, cookie = ad
 async function pessoa(nome: Quem, convite: string, mudanca: object, funcoes: object[] = []) {
   const r = await chamar("POST", "/conta", { email: `${nome}@exemplo.com`, senha: "12345678", convite, nome }, "");
   assert.equal(r.status, 201);
+  await preencherFicha(base, r.cookie);
   assert.equal((await chamar("PATCH", `/pessoas/${r.corpo.id}`, { situacao: "ativo", ...mudanca })).status, 204);
   for (const f of funcoes) assert.equal((await chamar("POST", `/pessoas/${r.corpo.id}/funcoes`, f)).status, 204);
   p[nome] = r.cookie;
@@ -44,6 +46,7 @@ before(async () => {
   });
   base = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/api`;
   admin = (await chamar("POST", "/conta", { email: "adm@exemplo.com", senha: "12345678", nome: "Pr. Presidente" }, "")).cookie;
+  await preencherFicha(base, admin);
   const novaId = (await chamar("POST", "/igreja/congregacoes", { nome: "Vila" })).corpo.id;
   const ig = (await chamar("GET", "/igreja")).corpo;
   sede = ig.congregacoes.find((c: { sede: boolean }) => c.sede);

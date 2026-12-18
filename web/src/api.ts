@@ -142,7 +142,35 @@ export const CARGOS = [
   "Pastor presidente", "Pastor", "Evangelista", "Missionário(a)", "Presbítero", "Diácono", "Diaconisa", "Cooperador(a)", "Membro", "Congregado",
 ] as const;
 export type Cargo = (typeof CARGOS)[number];
-export type Situacao = "pendente" | "ativo" | "bloqueado";
+export type Situacao = "pendente" | "ativo" | "bloqueado" | "desativado";
+export const ESTADOS_CIVIS = { solteiro: "Solteiro(a)", casado: "Casado(a)", uniao_estavel: "União estável", divorciado: "Divorciado(a)", viuvo: "Viúvo(a)" } as const;
+export const FORMAS_DE_RECEPCAO = { batismo: "Batismo", carta: "Carta de transferência", aclamacao: "Aclamação", outro: "Outra" } as const;
+export const MOTIVOS_DE_SAIDA = { transferido: "Transferido para outra igreja", desligado: "Desligado", falecido: "Falecido", a_pedido: "A pedido", outro: "Outro" } as const;
+export type MotivoSaida = keyof typeof MOTIVOS_DE_SAIDA;
+/** O que a pessoa preenche. Celular e CEP só com os números. */
+export interface DadosFicha {
+  nome_completo: string;
+  celular: string;
+  cep: string;
+  logradouro: string;
+  numero: string;
+  complemento: string;
+  bairro: string;
+  cidade: string;
+  uf: string;
+  nascimento: string | null;
+  estado_civil: keyof typeof ESTADOS_CIVIS | null;
+  batismo: string | null;
+  membresia: string | null;
+  forma_recepcao: keyof typeof FORMAS_DE_RECEPCAO | null;
+  conversao: string | null;
+  igreja_batismo: string;
+}
+export interface MinhaFicha {
+  ficha: (DadosFicha & { termo_aceito_em: string; atualizado_em: string }) | null;
+  termo: string;
+  email: string;
+}
 export interface FuncaoAtiva {
   id: string;
   funcao: Funcao;
@@ -154,6 +182,8 @@ export interface Vinculo {
   congregacao: { id: string; nome: string };
   cargo: Cargo;
   situacao: Situacao;
+  /** Ficha preenchida e termo em vigor aceito. */
+  ficha_completa: boolean;
   funcoes: FuncaoAtiva[];
   departamentos: { id: string; nome: string; lider: boolean }[];
 }
@@ -183,6 +213,10 @@ export interface Pessoa {
   entrou_em: string;
   departamentos: string[];
   funcoes: { id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }[];
+  /** null enquanto a pessoa não preencheu. */
+  ficha: (DadosFicha & { atualizado_em: string }) | null;
+  saida_motivo: MotivoSaida | null;
+  saida_em: string | null;
 }
 export interface NovaFuncao {
   funcao: Exclude<Funcao, "presidente">;
@@ -249,9 +283,12 @@ export interface Departamento {
   nome: string;
   lider: boolean;
   /** Só para a liderança. */
-  pessoas: { nome: string; lider: boolean; congregacao: string }[] | null;
+  pessoas: { nome: string; celular: string | null; lider: boolean; congregacao: string }[] | null;
 }
-export type EdicaoPessoa = Partial<Pick<Pessoa, "cargo" | "congregacao_id" | "departamentos">> & { situacao?: "ativo" | "bloqueado" };
+export type EdicaoPessoa = Partial<Pick<Pessoa, "cargo" | "congregacao_id" | "departamentos">> & {
+  situacao?: "ativo" | "bloqueado" | "desativado";
+  motivo_saida?: MotivoSaida;
+};
 
 export interface Verso {
   numero: number;
@@ -389,6 +426,11 @@ export const api = {
   pessoas: (signal?: AbortSignal) => chamar<Pessoa[]>("GET", "/pessoas", undefined, { signal }),
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),
+  minhaFicha: () => chamar<MinhaFicha>("GET", "/conta/ficha"),
+  salvarMinhaFicha: (ficha: DadosFicha) => chamar<void>("PUT", "/conta/ficha", { ...ficha, termo: true }),
+  excluirConta: (senha: string) => chamar<void>("DELETE", "/conta", { senha }),
+  corrigirFicha: (id: string, ficha: DadosFicha) => chamar<void>("PUT", `/pessoas/${id}/ficha`, ficha),
+  salvarTermo: (texto: string) => chamar<void>("PUT", "/igreja/termo", { texto }),
   nomear: (id: string, funcao: NovaFuncao) => chamar<void>("POST", `/pessoas/${id}/funcoes`, funcao),
   retirarFuncao: (id: string) => chamar<void>("DELETE", `/funcoes/${id}`),
   passarPresidencia: (usuario_id: string) => chamar<void>("POST", "/igreja/presidencia", { usuario_id }),

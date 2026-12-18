@@ -7,6 +7,7 @@ import { criarApp, type Opcoes } from "../src/app.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 import { ErroHttp } from "../src/erros.js";
 import type { MaterialDoVersiculo } from "../src/ia.js";
+import { preencherFicha } from "./cadastro.js";
 
 const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 const servidores: Server[] = [];
@@ -42,6 +43,7 @@ before(async () => {
     body: JSON.stringify({ email: "ana@exemplo.com", senha: "uma senha boa" }),
   });
   cookie = resposta.headers.get("set-cookie")!.split(";")[0]!;
+  await preencherFicha(comIa, cookie);
 });
 after(async () => {
   servidores.forEach((s) => s.close());

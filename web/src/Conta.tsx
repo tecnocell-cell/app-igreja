@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useState, Fra
 import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
 import { acessoDe, descreverFuncao } from "./acessos";
+import { JanelaMinhaFicha, TelaFicha } from "./Ficha";
 import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { desligarLembretes } from "./lembretes";
@@ -143,7 +144,10 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   // Visitantes caem no site da igreja; a área de membros fica em /entrar.
   if (!conta && caminho === "/" && !situacao.primeira && !conviteDoLink()) return <SiteIgreja />;
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
-  if (conta.vinculo?.situacao !== "ativo") return <TelaEspera conta={conta} />;
+  const v = conta.vinculo;
+  // A ficha vem antes de tudo, também para quem ainda espera a aprovação.
+  if (v && !v.ficha_completa && (v.situacao === "ativo" || v.situacao === "pendente")) return <TelaFicha conta={conta} />;
+  if (v?.situacao !== "ativo") return <TelaEspera conta={conta} />;
 
   return (
     <ContaAtual value={conta}>
@@ -174,6 +178,11 @@ function TelaEspera({ conta }: { conta: Conta }) {
         <>
           <h1>Acesso suspenso</h1>
           <p>O acesso de {conta.email} {v && `à ${v.congregacao.nome}`} está suspenso. Fale com o pastor da sua congregação.</p>
+        </>
+      ) : v?.situacao === "desativado" ? (
+        <>
+          <h1>Membresia encerrada</h1>
+          <p>A membresia de {conta.email} em {v.congregacao.nome} foi encerrada. Se for um engano, fale com a secretaria da igreja.</p>
         </>
       ) : (
         <>
@@ -387,6 +396,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
   const v = conta.vinculo;
   const [trocando, setTrocando] = useState(false);
   const [trocou, setTrocou] = useState(false);
+  const [ficha, setFicha] = useState(false);
   const [atual, setAtual] = useState("");
   const [nova, setNova] = useState("");
   const troca = useEnvio();
@@ -435,6 +445,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
           {saida.erro && <p className="aviso" role="alert">{saida.erro}</p>}
           <div className="dialogo-acoes">
             <button type="button" className="botao" onClick={aoFechar}>Fechar</button>
+            {v && <button type="button" className="botao" onClick={() => setFicha(true)}>Minha ficha</button>}
             <button
               type="button"
               className="botao"
@@ -469,6 +480,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
           </div>
         </>
       )}
+      {ficha && <JanelaMinhaFicha aoFechar={() => setFicha(false)} />}
     </Dialogo>
   );
 }
