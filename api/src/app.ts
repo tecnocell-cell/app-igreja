@@ -10,7 +10,7 @@ import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { criarAdministracao, nivel } from "./igrejas.js";
-import { criarMural } from "./mural.js";
+import { criarMural, notificacaoDe } from "./mural.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -203,7 +203,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   // Quem espera aprovação ou foi suspenso só mexe na própria conta. As ferramentas de preparo
   // ficam para pregadores e professores; a Bíblia, o panorama e os destaques são de todos.
-  const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|lembretes|projecao|revistas|licoes)(\/|$)/;
+  const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|projecao|revistas|licoes)(\/|$)/;
   api.use((req, res, next) => {
     const { vinculo } = contaDe(res);
     if (vinculo?.situacao !== "ativo") {
@@ -222,7 +222,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.json({ publicacoes: await mural.listar(departamento), escopos: await mural.escopos() });
   });
   api.post("/mural", async (req, res) => {
-    res.status(201).json(await muralDe(res).publicar(esquemas.novaPublicacao.parse(req.body)));
+    const nova = await muralDe(res).publicar(esquemas.novaPublicacao.parse(req.body));
+    res.status(201).json(nova);
+    // Depois de responder: quem publicou não espera a entrega a cada aparelho.
+    if (lembretes) void notificar(lembretes, nova.id);
   });
   api.delete("/mural/:id", async (req, res) => {
     await muralDe(res).apagar(esquemas.id.parse(req.params.id));
@@ -417,6 +420,15 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
 
+  async function notificar(lembretes: Lembretes, id: string) {
+    try {
+      const n = await notificacaoDe(db, id);
+      for (const usuario of n?.para ?? []) await lembretes.avisar(usuario, n!.aviso);
+    } catch (erro) {
+      console.error("Notificação do mural:", (erro as Error).message);
+    }
+  }
+
   const exigirLembretes = () => {
     if (!lembretes) throw new ErroHttp(503, "Os lembretes não estão configurados neste servidor.");
     return lembretes;
@@ -432,7 +444,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/lembretes/teste", async (_req, res) => {
     const { id } = contaDe(res);
     limiteTeste.contar(id);
-    const aviso = { titulo: "Lembretes ativados", corpo: "É assim que o Pregador vai avisar você.", url: "/agenda" };
+    const aviso = { titulo: "Notificações ativadas", corpo: "É assim que o Pregador vai avisar você.", url: "/" };
     const { enviados } = await exigirLembretes().avisar(id, aviso);
     if (!enviados) throw new ErroHttp(502, "O serviço de notificações não aceitou o teste. Tente de novo.");
     res.status(204).end();

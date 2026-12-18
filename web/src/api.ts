@@ -175,7 +175,10 @@ export interface Escopo {
   departamento_id: string | null;
   nome: string;
 }
-export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "congregacao_id" | "departamento_id">;
+export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "congregacao_id" | "departamento_id"> & {
+  /** Para a notificação dizer a hora do evento no fuso de quem publicou. */
+  fuso?: string;
+};
 export interface Departamento {
   id: string;
   nome: string;

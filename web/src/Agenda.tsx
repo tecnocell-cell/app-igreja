@@ -4,7 +4,7 @@ import { lerAgenda, listarMensagens } from "./acervo";
 import { api, textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { Confirmar, Dialogo, Icone } from "./componentes";
 import { jaPassou, jaPregadaEm, montarHistorico, pregacoesDe, semRepetir } from "./historico";
-import { desligarLembretes, ligarLembretes, situacaoLembretes, type SituacaoLembretes } from "./lembretes";
+import { Notificacoes } from "./Notificacoes";
 
 const diaEHora = new Intl.DateTimeFormat("pt-BR", {
   weekday: "short",
@@ -108,7 +108,7 @@ export function Agenda() {
         )}
 
         <Lista itens={proximos} aoEditar={(compromisso) => setFormulario({ compromisso })} />
-        <Lembretes />
+        <Notificacoes />
         </>}
         </div>
         </div>
@@ -383,73 +383,6 @@ function FormularioCompromisso({ compromisso, mensagemId, dia, agenda, aoFechar 
         </div>
       </form>
     </Dialogo>
-  );
-}
-
-const explicacoes: Record<SituacaoLembretes, string> = {
-  ligado: "Este aparelho recebe os lembretes, mesmo com o app fechado.",
-  desligado: "Este aparelho ainda não recebe os lembretes.",
-  bloqueado: "As notificações do Pregador estão bloqueadas. Libere nas configurações do navegador ou do aparelho.",
-  instalar: "No iPhone e no iPad, os lembretes só funcionam com o app instalado: no Safari, toque em Compartilhar e em Adicionar à Tela de Início.",
-  "sem-suporte": "Este navegador não recebe lembretes aqui. Ative em outro aparelho.",
-};
-
-function Lembretes() {
-  const [situacao, setSituacao] = useState<SituacaoLembretes>();
-  const [aviso, setAviso] = useState("");
-  const [erro, setErro] = useState("");
-  const [ocupado, setOcupado] = useState(false);
-
-  useEffect(() => void situacaoLembretes().then(setSituacao), []);
-
-  async function executar(acao: () => Promise<void>) {
-    setOcupado(true);
-    setErro("");
-    setAviso("");
-    try {
-      await acao();
-    } catch (e) {
-      setErro(textoDoErro(e));
-    } finally {
-      setSituacao(await situacaoLembretes());
-      setOcupado(false);
-    }
-  }
-  const testar = async () => {
-    await api.testarLembrete();
-    setAviso("Enviei um teste. Ele deve aparecer em instantes.");
-  };
-
-  if (!situacao) return null;
-  return (
-    <section className="lembretes">
-      <h2>Lembretes</h2>
-      <p className="discreto">{explicacoes[situacao]}</p>
-      {erro && <p className="aviso" role="alert">{erro}</p>}
-      {aviso && <p role="status">{aviso}</p>}
-      {situacao === "desligado" && (
-        <button
-          type="button"
-          className="botao"
-          disabled={ocupado}
-          onClick={() =>
-            executar(async () => {
-              const { chave_push } = await api.recursos();
-              if (!chave_push) throw new Error("Os lembretes não estão configurados neste servidor.");
-              if ((await ligarLembretes(chave_push)) === "ligado") await testar();
-            })
-          }
-        >
-          Receber neste aparelho
-        </button>
-      )}
-      {situacao === "ligado" && (
-        <div className="lembretes-acoes">
-          <button type="button" className="botao" disabled={ocupado} onClick={() => executar(testar)}>Enviar teste</button>
-          <button type="button" className="botao" disabled={ocupado} onClick={() => executar(desligarLembretes)}>Desligar</button>
-        </div>
-      )}
-    </section>
   );
 }
 

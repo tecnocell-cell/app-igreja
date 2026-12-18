@@ -5,6 +5,7 @@ import { Secao } from "./Casca";
 import { Dialogo } from "./componentes";
 import { cuidaDePessoas, useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
+import { Notificacoes } from "./Notificacoes";
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
@@ -63,6 +64,7 @@ export function TelaIgreja() {
       {!igreja && !erro && <p className="discreto">Carregando…</p>}
       <PedirNome />
       <Mural />
+      <Notificacoes />
 
       <Secao titulo="Seus departamentos">
         {v.departamentos.length ? (

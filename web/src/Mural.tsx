@@ -140,6 +140,7 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
         inicio: tipo === "evento" ? paraIso(inicio) : null,
         local: tipo === "evento" ? local : "",
         fixado: tipo === "aviso" && fixado,
+        fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
         congregacao_id: escopo.congregacao_id,
         departamento_id: escopo.departamento_id,
       });

@@ -1,6 +1,7 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import type { Vinculo } from "./igrejas.js";
+import { quando, type Aviso } from "./lembretes.js";
 
 export interface Publicacao {
   id: string;
@@ -30,6 +31,7 @@ export interface NovaPublicacao {
   inicio: string | null;
   local: string;
   fixado: boolean;
+  fuso: string;
   congregacao_id: string | null;
   departamento_id: string | null;
 }
@@ -122,10 +124,10 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
         if (!d) throw new ErroHttp(404, "Departamento não encontrado.");
       }
       const [p] = await db.query<{ id: string }>(
-        `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+        `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
         [igreja.id, nova.congregacao_id, nova.departamento_id, quem.id, nova.tipo, nova.titulo, nova.texto,
-          nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado],
+          nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado, nova.fuso],
       );
       return p!;
     },
@@ -161,3 +163,42 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
     },
   };
 }
+
+/**
+ * Quem recebe a notificação de uma publicação nova: quem é daquele lugar, menos quem publicou.
+ * Pastores e a administração só recebem o que é de um departamento quando participam dele, para não
+ * serem avisados de tudo.
+ */
+export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[]; aviso: Aviso } | undefined> {
+  const [p] = await db.query<{
+    igreja_id: string; congregacao_id: string | null; departamento_id: string | null; autor_id: string | null;
+    tipo: string; titulo: string; texto: string; inicio: Date | null; local: string; fuso: string; onde: string | null;
+  }>(
+    `SELECT p.igreja_id, p.congregacao_id, p.departamento_id, p.autor_id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fuso,
+            d.nome AS onde
+       FROM publicacoes p LEFT JOIN departamentos d ON d.id = p.departamento_id WHERE p.id = $1`,
+    [id],
+  );
+  if (!p) return undefined;
+  const para = await db.query<{ usuario_id: string }>(
+    `SELECT m.usuario_id FROM membros m
+      WHERE m.igreja_id = $1 AND m.situacao = 'ativo' AND m.usuario_id IS DISTINCT FROM $4::uuid
+        AND ($2::uuid IS NULL OR m.congregacao_id = $2)
+        AND ($3::uuid IS NULL OR EXISTS (
+              SELECT 1 FROM membros_departamentos md WHERE md.usuario_id = m.usuario_id AND md.departamento_id = $3))`,
+    [p.igreja_id, p.congregacao_id, p.departamento_id, p.autor_id],
+  );
+  const resumo = p.texto.replace(/\s+/g, " ").trim();
+  const corpo = p.tipo === "evento"
+    ? [quando(new Date(p.inicio!), p.fuso), p.local].filter(Boolean).join(" · ")
+    : resumo.length > 140 ? `${resumo.slice(0, 139)}…` : resumo;
+  return {
+    para: para.map((m) => m.usuario_id),
+    aviso: {
+      titulo: p.onde ? `${p.onde}: ${p.titulo}` : p.titulo,
+      corpo: corpo || (p.tipo === "evento" ? "Novo evento" : "Novo aviso"),
+      url: p.departamento_id ? `/departamentos/${p.departamento_id}` : "/igreja",
+    },
+  };
+}
+

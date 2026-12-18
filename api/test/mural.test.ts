@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
+import { notificacaoDe } from "../src/mural.js";
 
 let db: Db;
 let servidor: Server;
@@ -132,4 +133,26 @@ test("o nome aparece na lista de pessoas e pode ser trocado", async () => {
   assert.equal((await chamar("PUT", "/conta/nome", { nome: " " }, p.adulto)).status, 400);
   const nomes = (await chamar("GET", "/pessoas")).corpo.map((x: { nome: string }) => x.nome);
   assert.ok(nomes.includes("Adulto da Silva"));
+});
+
+test("a notificação vai para quem é do lugar, menos quem publicou", async () => {
+  const emails = new Map<string, string>(
+    (await chamar("GET", "/pessoas")).corpo.map((x: { id: string; email: string }) => [x.id, x.email.split("@")[0]]),
+  );
+  const quem = async (corpo: object, cookie = admin) => {
+    const { corpo: nova } = await chamar("POST", "/mural", corpo, cookie);
+    const n = (await notificacaoDe(db, nova.id))!;
+    return { para: n.para.map((id) => emails.get(id)).sort(), aviso: n.aviso };
+  };
+  const geral = await quem(aviso("Para todos", null, null));
+  assert.deepEqual(geral.para, ["adulto", "jovem", "jovemvila", "lider", "pastorvila"]);
+  assert.deepEqual(geral.aviso, { titulo: "Para todos", corpo: "Texto", url: "/igreja" });
+  const jov = await quem({ ...aviso("Ensaio", sede.id, jovens), tipo: "evento", inicio: "2030-03-02T22:30:00Z", local: "Salão",
+    fuso: "America/Sao_Paulo" }, p.lider);
+  assert.deepEqual(jov.para, ["jovem"]);
+  assert.equal(jov.aviso.titulo, "Jovens: Ensaio");
+  assert.match(jov.aviso.corpo, /19:30 · Salão$/);
+  assert.equal(jov.aviso.url, `/departamentos/${jovens}`);
+  assert.deepEqual((await quem(aviso("Só a Vila", vila.id, null), p.pastorvila)).para, ["jovemvila"]);
+  assert.equal((await chamar("POST", "/mural", { ...aviso("x", null, null), fuso: "Lua/Base" })).status, 400);
 });

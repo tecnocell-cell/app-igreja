@@ -126,6 +126,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   igreja, da congregação e dos departamentos dela; o pastor vê tudo da congregação, e a administração, tudo. Apaga quem
   publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
 - Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa é só para a liderança.
+- Quem liga as notificações (na tela da Igreja) recebe no aparelho cada aviso ou evento novo do seu lugar. Pastores e a
+  administração só recebem os de departamento quando participam dele. Quem publicou não recebe.
 - O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.
 
 ## Login

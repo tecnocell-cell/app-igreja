@@ -56,7 +56,7 @@ const enviarDeVerdade =
     }
   };
 
-function quando(inicio: Date, fuso: string) {
+export function quando(inicio: Date, fuso: string) {
   const opcoes = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" } as const;
   return new Intl.DateTimeFormat("pt-BR", { ...opcoes, timeZone: fuso }).format(inicio);
 }
