@@ -318,6 +318,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const congregacao = req.query.congregacao === undefined ? null : esquemas.id.parse(req.query.congregacao);
     res.json(await financasDe(res).consolidado(esquemas.mes.parse(req.query.mes), congregacao));
   });
+  api.get("/financas/relatorio", async (req, res) => {
+    const { lista, ...p } = esquemas.relatorio.parse(req.query);
+    res.json(await financasDe(res).relatorio({ ...p, lista: lista === "1" }));
+  });
   api.get("/caixas/:id", async (req, res) => {
     res.json(await financasDe(res).mes(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.query.mes)));
   });

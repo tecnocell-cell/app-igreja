@@ -169,6 +169,15 @@ export interface Deposito {
   valor: number;
 }
 
+export interface PedidoDeRelatorio {
+  de: string;
+  ate: string;
+  /** "igreja", uma congregação ou um caixa. Sem escolher, o mais amplo que a pessoa vê. */
+  onde?: string;
+  lugar?: "dinheiro" | "banco";
+  lista: boolean;
+}
+
 /** O mesmo dia no mês seguinte; se ele não existir, o último. */
 export function proximoVencimento(vencimento: string, dia: number) {
   const ano = Number(vencimento.slice(0, 4));
@@ -464,6 +473,99 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
           aprovar: !!f && !f.aprovado_em && pode.aprovaCaixa(cx.congregacao_id) && f.fechado_por !== quem.id,
           reabrir: !!f && trava === mes && (f.aprovado_em ? pode.aprovaCaixa(cx.congregacao_id) : tesoureiro || pode.aprovaCaixa(cx.congregacao_id)),
         },
+      };
+    },
+
+    /**
+     * Um período (até um ano) de um caixa, de uma congregação ou da igreja toda.
+     * O que entra num caixa e sai de outro dentro da mesma soma não conta; o mesmo vale para depósito e saque,
+     * a não ser quando se olha só o banco ou só o dinheiro em mãos: aí eles são movimento de verdade.
+     */
+    async relatorio({ de, ate, onde, lugar, lista }: PedidoDeRelatorio) {
+      await garantirCaixas();
+      const caixas = (
+        await db.query<Caixa>(
+          `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, ${NOME_DO_CAIXA} AS departamento, c.sede
+             FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id LEFT JOIN departamentos d ON d.id = cx.departamento_id
+            WHERE cx.igreja_id = $1::uuid ORDER BY c.sede DESC, c.nome, d.nome NULLS FIRST`,
+          [igreja],
+        )
+      ).filter((c) => pode.veCaixa(c.congregacao_id, c.departamento_id));
+      if (!caixas.length) throw new ErroHttp(403, "Os relatórios são do tesoureiro e da liderança.");
+      const congregacoes = [...new Map(caixas.filter((c) => pode.veConsolidado(c.congregacao_id)).map((c) => [c.congregacao_id, c.congregacao]))];
+      const opcoes = [
+        ...(pode.financasGerais ? [{ id: "igreja", tipo: "igreja" as const, nome: "Igreja toda", tesouraria: false }] : []),
+        ...congregacoes.map(([id, nome]) => ({ id, tipo: "congregacao" as const, nome, tesouraria: false })),
+        ...caixas.map((c) => ({ id: c.id, tipo: "caixa" as const, nome: `${c.departamento} · ${c.congregacao}`, tesouraria: !c.departamento_id })),
+      ];
+      const alvo = onde ? opcoes.find((o) => o.id === onde) : opcoes[0]!;
+      if (!alvo) throw new ErroHttp(404, "Caixa ou congregação não encontrados.");
+      if (lugar && !alvo.tesouraria) throw new ErroHttp(400, "Só a tesouraria separa o dinheiro do banco.");
+
+      const ids = caixas.filter((c) => alvo.tipo === "igreja" || (alvo.tipo === "congregacao" ? c.congregacao_id : c.id) === alvo.id).map((c) => c.id);
+      const noLugar = (t: string) => `($2::text IS NULL OR (${t}.forma = 'dinheiro') = ($2::text = 'dinheiro'))`;
+      const [antes] = await db.query<{ saldo: number }>(
+        `SELECT coalesce(sum(${SINAL}), 0)::float8 AS saldo FROM lancamentos l WHERE l.caixa_id = ANY($1::uuid[]) AND ${noLugar("l")} AND l.data < $3::date`,
+        [ids, lugar ?? null, de],
+      );
+      // `natureza` e `valor`: o estorno de uma entrada é uma entrada negativa, como nos outros totais.
+      const linhas = await db.query<{
+        id: string; caixa_id: string; data: string; natureza: Tipo; valor: number; categoria: string; forma: Forma; descricao: string;
+        estorno: boolean; estornado: boolean;
+      }>(
+        `SELECT l.id, l.caixa_id, to_char(l.data, 'YYYY-MM-DD') AS data,
+                CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS natureza,
+                (CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS valor,
+                l.categoria, l.forma, l.descricao, l.estorno_de IS NOT NULL AS estorno,
+                EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS estornado
+           FROM lancamentos l
+          WHERE l.caixa_id = ANY($1::uuid[]) AND ${noLugar("l")} AND l.data BETWEEN $3::date AND $4::date
+            AND NOT EXISTS (SELECT 1 FROM lancamentos o WHERE o.repasse_id = l.repasse_id AND o.id <> l.id
+                               AND o.caixa_id = ANY($1::uuid[]) AND ${noLugar("o")})
+          ORDER BY l.data, l.lancado_em, l.id`,
+        [ids, lugar ?? null, de, ate],
+      );
+      const [falta] = await db.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM (
+           SELECT DISTINCT l.caixa_id, date_trunc('month', l.data)::date AS mes FROM lancamentos l
+            WHERE l.caixa_id = ANY($1::uuid[]) AND l.data BETWEEN $2::date AND $3::date) m
+          WHERE NOT EXISTS (SELECT 1 FROM fechamentos f WHERE f.caixa_id = m.caixa_id AND f.mes = m.mes AND f.aprovado_em IS NOT NULL)`,
+        [ids, de, ate],
+      );
+
+      const meses = new Map<string, { mes: string; entradas: number; saidas: number }>();
+      const categorias = new Map<string, { tipo: Tipo; categoria: string; total: number }>();
+      let [entradas, saidas] = [0, 0];
+      for (const l of linhas) {
+        const mes = l.data.slice(0, 7);
+        const m = meses.get(mes) ?? { mes, entradas: 0, saidas: 0 };
+        meses.set(mes, m);
+        if (l.natureza === "entrada") [m.entradas, entradas] = [m.entradas + l.valor, entradas + l.valor];
+        else [m.saidas, saidas] = [m.saidas + l.valor, saidas + l.valor];
+        const chave = `${l.natureza} ${l.categoria}`;
+        const c = categorias.get(chave) ?? { tipo: l.natureza, categoria: l.categoria, total: 0 };
+        categorias.set(chave, c);
+        c.total += l.valor;
+      }
+      const nomes = new Map(caixas.map((c) => [c.id, alvo.tipo === "congregacao" ? c.departamento : `${c.departamento} · ${c.congregacao}`]));
+      return {
+        igreja: quem.vinculo.igreja.nome,
+        onde: alvo,
+        /** O que a pessoa pode escolher ver. */
+        opcoes,
+        de,
+        ate,
+        lugar: lugar ?? null,
+        saldo_anterior: antes!.saldo,
+        entradas,
+        saidas,
+        saldo_final: antes!.saldo + entradas - saidas,
+        /** Caixas com mês ainda sem aprovação no período: os valores podem mudar. */
+        sem_aprovacao: falta!.n,
+        meses: [...meses.values()],
+        categorias: [...categorias.values()].filter((c) => c.total !== 0).sort((a, b) => a.tipo.localeCompare(b.tipo) || b.total - a.total),
+        /** Só quando pedida. */
+        lancamentos: lista ? linhas.map(({ caixa_id, ...l }) => ({ ...l, caixa: nomes.get(caixa_id)! })) : [],
       };
     },
 

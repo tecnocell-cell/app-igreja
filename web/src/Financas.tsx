@@ -92,7 +92,10 @@ export function TelaFinancas() {
         <Link className="voltar" to="/igreja"><Icone nome="voltar" /> Igreja</Link>
         <h1>Finanças</h1>
         <p className="discreto">A tesouraria de cada congregação e o caixa de cada departamento.</p>
-        {veConsolidado && <Link className="botao" to="/financas/consolidado">Ver o consolidado</Link>}
+        <div className="acoes-caixa">
+          {veConsolidado && <Link className="botao" to="/financas/consolidado">Ver o consolidado</Link>}
+          {caixas?.some((c) => c.papel !== "membro") && <Link className="botao" to="/financas/relatorios">Relatórios</Link>}
+        </div>
       </header>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!caixas && !erro && <p className="discreto">Carregando…</p>}
@@ -326,6 +329,7 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         {e.pode.aprovar && <button type="button" className="botao principal" disabled={ocupado} onClick={() => void fazer(() => api.aprovarMes(e.caixa.id, e.mes))}>Aprovar o fechamento</button>}
         {e.pode.reabrir && <button type="button" className="botao" onClick={() => setJanela({ tipo: "reabrir" })}>Reabrir o mês</button>}
         <Link className="botao" to={`/financas/${e.caixa.id}/prestacao?mes=${e.mes}`}>Prestação de contas</Link>
+        <Link className="botao" to={`/financas/relatorios?onde=${e.caixa.id}&mes=${e.mes}`}>Relatórios</Link>
       </div>
 
       {e.saldos && <ContasAPagar extrato={e} ocupado={ocupado} fazer={fazer} recarregar={recarregar} />}

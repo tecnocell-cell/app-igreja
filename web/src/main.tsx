@@ -17,6 +17,7 @@ import { TelaIgreja } from "./Igreja";
 import { TelaDepartamento } from "./Mural";
 import { PrestacaoConsolidada, PrestacaoDoCaixa, TelaConsolidado } from "./Consolidado";
 import { TelaCaixa, TelaFinancas } from "./Financas";
+import { TelaRelatorios } from "./RelatoriosFinancas";
 import { ImportarPregacao } from "./ImportarPregacao";
 import { ImportarRevista } from "./ImportarRevista";
 import { Inicio } from "./Inicio";
@@ -98,6 +99,7 @@ function AppComConta() {
           <Route path="/financas/consolidado" element={<TelaConsolidado />} />
           <Route path="/financas/:id" element={<TelaCaixa />} />
         </Route>
+        <Route path="/financas/relatorios" element={<TelaRelatorios />} />
         <Route path="/financas/consolidado/prestacao" element={<PrestacaoConsolidada />} />
         <Route path="/financas/:id/prestacao" element={<PrestacaoDoCaixa />} />
         <Route path="/mensagens/:id" element={preparo(<RotaEditor />)} />

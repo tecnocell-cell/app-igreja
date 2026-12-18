@@ -1501,7 +1501,10 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .alternar label:has(input:focus-visible) { outline: 3px solid var(--marca); outline-offset: -3px; }
 
 /* Consolidado e prestação de contas */
-.financas > header .botao { margin-top: 0.75rem; }
+.financas > header .acoes-caixa { margin-bottom: 0; }
+.relatorio-escolhas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; }
+.relatorio-escolhas label:not(.marcar) { display: grid; gap: 0.3rem; font-weight: 700; }
+.relatorio-escolhas .marcar { grid-column: 1 / -1; }
 .escolha-congregacao { display: grid; gap: 0.3rem; max-width: 24rem; margin-bottom: 0.75rem; }
 .soma-congregacao { margin: 0.75rem 0 0; font-variant-numeric: tabular-nums; }
 .contas > header { padding-bottom: 0.75rem; border-bottom: 2px solid var(--mata); }

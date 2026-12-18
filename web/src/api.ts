@@ -292,6 +292,28 @@ export interface Consolidado {
   categorias: ExtratoDoMes["categorias"];
   total: TotaisDoMes;
 }
+export interface Relatorio {
+  igreja: string;
+  onde: { id: string; tipo: "igreja" | "congregacao" | "caixa"; nome: string; tesouraria: boolean };
+  opcoes: Relatorio["onde"][];
+  de: string;
+  ate: string;
+  lugar: "dinheiro" | "banco" | null;
+  saldo_anterior: number;
+  entradas: number;
+  saidas: number;
+  saldo_final: number;
+  /** Caixas e meses do período ainda sem aprovação. */
+  sem_aprovacao: number;
+  /** Só os que tiveram movimento. */
+  meses: { mes: string; entradas: number; saidas: number }[];
+  categorias: ExtratoDoMes["categorias"];
+  /** O estorno de uma entrada vem como entrada negativa. Vazia quando não foi pedida. */
+  lancamentos: {
+    id: string; data: string; natureza: TipoLancamento; valor: number; categoria: string; forma: Forma; descricao: string;
+    estorno: boolean; estornado: boolean; caixa: string;
+  }[];
+}
 export interface NovoLancamento {
   tipo: TipoLancamento;
   data: string;
@@ -584,6 +606,10 @@ export const api = {
   financas: (signal?: AbortSignal) => chamar<CaixaNaLista[]>("GET", "/financas", undefined, { signal }),
   consolidado: (mes: string, congregacao: string, signal?: AbortSignal) =>
     chamar<Consolidado>("GET", `/financas/consolidado?mes=${mes}${congregacao && `&congregacao=${congregacao}`}`, undefined, { signal }),
+  relatorio: ({ de, ate, onde, lugar, lista }: { de: string; ate: string; onde: string; lugar: string; lista: boolean }, signal?: AbortSignal) =>
+    chamar<Relatorio>(
+      "GET", `/financas/relatorio?${new URLSearchParams({ de, ate, ...(onde && { onde }), ...(lugar && { lugar }), ...(lista && { lista: "1" }) })}`, undefined, { signal },
+    ),
   extrato: (id: string, mes: string, signal?: AbortSignal) => chamar<ExtratoDoMes>("GET", `/caixas/${id}?mes=${mes}`, undefined, { signal }),
   resumoDoCaixa: (id: string, signal?: AbortSignal) => chamar<ResumoDoCaixa>("GET", `/caixas/${id}/resumo`, undefined, { signal }),
   // A foto do recibo vai junto: em conexão fraca, leva mais que o prazo de sempre.

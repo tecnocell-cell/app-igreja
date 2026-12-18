@@ -276,6 +276,17 @@ const centavos = z.number().int("Valor inválido").positive("O valor precisa ser
 const dataLancamento = z.iso.date("Data inválida").refine((v) => v >= "2000-01-01", "Data inválida");
 const descricao = texto(200).trim().min(3, "Descreva o lançamento");
 export const mes = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Mês inválido");
+const umDia = 86_400_000;
+export const relatorio = z
+  .object({
+    de: dataLancamento,
+    ate: dataLancamento,
+    onde: z.union([z.literal("igreja"), id]).optional(),
+    lugar: z.enum(["dinheiro", "banco"]).optional(),
+    lista: z.literal("1").optional(),
+  })
+  .refine((p) => p.de <= p.ate, { message: "A data final vem antes da inicial", path: ["ate"] })
+  .refine((p) => Date.parse(p.ate) - Date.parse(p.de) < 366 * umDia, { message: "Escolha um período de até um ano", path: ["ate"] });
 export const lancamento = z.strictObject({
   tipo: z.enum(["entrada", "saida"]),
   data: dataLancamento,

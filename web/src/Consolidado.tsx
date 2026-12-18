@@ -151,7 +151,11 @@ function Categorias({ lista }: { lista: { tipo: TipoLancamento; categoria: strin
 const dataPorExtenso = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "America/Sao_Paulo" });
 
 /** A página do documento: na tela mostra como sai no papel; o PDF sai pela janela de impressão do aparelho. */
-function Documento({ voltar, rotuloVoltar, arquivo, erro, opcoes, children }: {
+export function Documento({ titulo = "Prestação de contas", voltar, rotuloVoltar, arquivo, erro, escolhas, opcoes, botoes, children }: {
+  titulo?: string;
+  /** O que define o documento: fica na tela mesmo enquanto ele carrega. */
+  escolhas?: ReactNode;
+  botoes?: ReactNode;
   voltar: string;
   rotuloVoltar: string;
   arquivo?: string;
@@ -173,7 +177,8 @@ function Documento({ voltar, rotuloVoltar, arquivo, erro, opcoes, children }: {
       </header>
       <main className="pagina exportar">
         <div className="exportar-opcoes">
-          <h1>Prestação de contas</h1>
+          <h1>{titulo}</h1>
+          {escolhas}
           {erro && <p className="aviso" role="alert">{erro}</p>}
           {!arquivo && !erro && <p className="discreto">Carregando…</p>}
           {arquivo && (
@@ -181,6 +186,7 @@ function Documento({ voltar, rotuloVoltar, arquivo, erro, opcoes, children }: {
               {opcoes}
               <div className="exportar-botoes">
                 <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou salvar em PDF</button>
+                {botoes}
               </div>
               <p className="discreto">Para o PDF, escolha “Salvar como PDF” na janela de impressão.</p>
             </section>

@@ -368,8 +368,10 @@ ${linhas.map((l) => `<tr>${l.map((c, i) => `<td${cabecalho[i] === "Assinatura" ?
 
 /** Planilha com ";" e a marca de UTF-8, como o Excel em português abre sem estragar os acentos. */
 export function baixarCsv(nome: string, cabecalho: string[], linhas: string[][]) {
-  const celula = (t: string) => (/[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
-  const texto = "\ufeff" + [cabecalho, ...linhas].map((l) => l.map(celula).join(";")).join("\r\n");
+  // Um texto que começa com "=" ou "+" viraria fórmula ao abrir a planilha; o apóstrofo o mantém como texto.
+  const seguro = (t: string) => (/^[=+@\t\r]|^-(?![\d,]+$)/.test(t) ? `'${t}` : t);
+  const celula = (bruto: string, t = seguro(bruto)) => (/[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+  const texto = "\ufeff" + [cabecalho, ...linhas].map((l) => l.map((t) => celula(t)).join(";")).join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
   a.download = nome;
