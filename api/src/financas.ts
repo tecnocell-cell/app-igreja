@@ -167,16 +167,19 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     return f;
   }
 
+  /** Cada departamento tem um caixa em cada congregação, mesmo antes do primeiro lançamento. */
+  const garantirCaixas = () =>
+    db.query(
+      `INSERT INTO caixas (igreja_id, congregacao_id, departamento_id)
+       SELECT c.igreja_id, c.id, d.id FROM congregacoes c JOIN departamentos d ON d.igreja_id = c.igreja_id
+        WHERE c.igreja_id = $1::uuid ON CONFLICT DO NOTHING`,
+      [igreja],
+    );
+
   return {
     /** Os caixas que a pessoa vê, com o papel dela em cada um. */
     async listar() {
-      // Cada departamento tem um caixa em cada congregação, mesmo antes do primeiro lançamento.
-      await db.query(
-        `INSERT INTO caixas (igreja_id, congregacao_id, departamento_id)
-         SELECT c.igreja_id, c.id, d.id FROM congregacoes c JOIN departamentos d ON d.igreja_id = c.igreja_id
-          WHERE c.igreja_id = $1::uuid ON CONFLICT DO NOTHING`,
-        [igreja],
-      );
+      await garantirCaixas();
       const caixas = await db.query<Caixa & {
         sede: boolean; saldo: number; lancamentos: number; ultimo_fechado: string | null; aguardando: string | null; tesoureiro: string | null;
         ultimo_aprovado: string | null; saldo_aprovado: number | null;
@@ -297,6 +300,93 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
           aprovar: !!f && !f.aprovado_em && pode.aprovaCaixa(cx.congregacao_id) && f.fechado_por !== quem.id,
           reabrir: !!f && trava === mes && (f.aprovado_em ? pode.aprovaCaixa(cx.congregacao_id) : tesoureiro || pode.aprovaCaixa(cx.congregacao_id)),
         },
+      };
+    },
+
+    /**
+     * A soma dos caixas no mês: de uma congregação, ou da igreja toda (sem `pedida`, para quem tem as finanças gerais).
+     * Um repasse entre dois caixas da mesma soma só muda o dinheiro de lugar: não conta como entrada nem como saída dela.
+     */
+    async consolidado(mes: string, pedida: string | null) {
+      if (!pode.financasGerais && !pode.dirigidas.length) {
+        throw new ErroHttp(403, "O consolidado é do dirigente da congregação, da tesouraria geral e do pastor presidente.");
+      }
+      const opcoes = (
+        await db.query<{ id: string; nome: string }>("SELECT id, nome FROM congregacoes WHERE igreja_id = $1::uuid ORDER BY sede DESC, nome", [igreja])
+      ).filter((c) => pode.veConsolidado(c.id));
+      const alvo = pedida ?? (pode.financasGerais ? null : pode.dirigidas[0]!);
+      const congregacao = alvo === null ? null : opcoes.find((c) => c.id === alvo);
+      if (congregacao === undefined) throw new ErroHttp(404, "Congregação não encontrada.");
+
+      await garantirCaixas();
+      const inicio = `${mes}-01`;
+      const caixas = await db.query<{
+        id: string; congregacao_id: string; departamento: string; saldo_anterior: number; entradas: number; saidas: number;
+        movimentos: number; fechado: boolean; aprovado: boolean;
+      }>(
+        `SELECT cx.id, cx.congregacao_id, d.nome AS departamento,
+                coalesce(sum(${SINAL}) FILTER (WHERE l.data < $2::date), 0)::float8 AS saldo_anterior,
+                coalesce(sum(${ENTRA}) FILTER (WHERE ${NO_MES("l.data", "$2")}), 0)::float8 AS entradas,
+                coalesce(sum(${SAI}) FILTER (WHERE ${NO_MES("l.data", "$2")}), 0)::float8 AS saidas,
+                (count(l.id) FILTER (WHERE ${NO_MES("l.data", "$2")}))::int AS movimentos,
+                f.mes IS NOT NULL AS fechado, f.aprovado_em IS NOT NULL AS aprovado
+           FROM caixas cx JOIN departamentos d ON d.id = cx.departamento_id
+           LEFT JOIN lancamentos l ON l.caixa_id = cx.id
+           LEFT JOIN fechamentos f ON f.caixa_id = cx.id AND f.mes = $2::date
+          WHERE cx.igreja_id = $1::uuid AND ($3::uuid IS NULL OR cx.congregacao_id = $3::uuid)
+          GROUP BY cx.id, d.nome, f.mes, f.aprovado_em ORDER BY d.nome`,
+        [igreja, inicio, alvo],
+      );
+      // O estorno de um repasse desconta do mês em que foi feito, como nos outros totais.
+      const repasses = await db.query<{ de: string; para: string; total: number }>(
+        `SELECT cs.congregacao_id AS de, ce.congregacao_id AS para,
+                sum(CASE WHEN s.estorno_de IS NULL THEN s.valor ELSE -s.valor END)::float8 AS total
+           FROM lancamentos s JOIN caixas cs ON cs.id = s.caixa_id
+           JOIN lancamentos e ON e.repasse_id = s.repasse_id AND e.tipo = 'entrada' JOIN caixas ce ON ce.id = e.caixa_id
+          WHERE cs.igreja_id = $1::uuid AND s.tipo = 'saida' AND ${NO_MES("s.data", "$2")} GROUP BY 1, 2`,
+        [igreja, inicio],
+      );
+      const categorias = await db.query<{ tipo: Tipo; categoria: string; total: number }>(
+        `SELECT CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS tipo,
+                l.categoria, sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS total
+           FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id
+          WHERE cx.igreja_id = $1::uuid AND ($3::uuid IS NULL OR cx.congregacao_id = $3::uuid) AND ${NO_MES("l.data", "$2")}
+            AND NOT EXISTS (SELECT 1 FROM lancamentos o JOIN caixas ox ON ox.id = o.caixa_id
+                             WHERE o.repasse_id = l.repasse_id AND o.id <> l.id AND ($3::uuid IS NULL OR ox.congregacao_id = $3::uuid))
+          GROUP BY 1, 2 HAVING sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END) <> 0 ORDER BY 1, 3 DESC`,
+        [igreja, inicio, alvo],
+      );
+
+      /** Soma as linhas e tira o que só passou de um caixa a outro dentro delas. */
+      const somar = (linhas: { saldo_anterior: number; entradas: number; saidas: number }[], internos: number) => {
+        const soma = (campo: "saldo_anterior" | "entradas" | "saidas") => linhas.reduce((t, l) => t + l[campo], 0);
+        const [anterior, entradas, saidas] = [soma("saldo_anterior"), soma("entradas") - internos, soma("saidas") - internos];
+        return { repasses: internos, saldo_anterior: anterior, entradas, saidas, saldo_final: anterior + entradas - saidas };
+      };
+      const congregacoes = opcoes
+        .filter((c) => alvo === null || c.id === alvo)
+        .map((c) => {
+          const daqui = caixas
+            .filter((x) => x.congregacao_id === c.id)
+            .map(({ congregacao_id: _, movimentos, fechado, aprovado, ...x }) => ({
+              ...x,
+              saldo_final: x.saldo_anterior + x.entradas - x.saidas,
+              situacao: aprovado ? ("aprovado" as const) : fechado ? ("fechado" as const) : movimentos ? ("aberto" as const) : ("sem_movimento" as const),
+            }));
+          const internos = repasses.filter((r) => r.de === c.id && r.para === c.id).reduce((t, r) => t + r.total, 0);
+          return { id: c.id, nome: c.nome, caixas: daqui, ...somar(daqui, internos) };
+        });
+      const entreElas = alvo === null ? repasses.filter((r) => r.de !== r.para).reduce((t, r) => t + r.total, 0) : 0;
+      return {
+        igreja: quem.vinculo.igreja.nome,
+        mes,
+        congregacao: congregacao && { id: congregacao.id, nome: congregacao.nome },
+        /** O que a pessoa pode escolher ver. */
+        opcoes,
+        ve_igreja_toda: pode.financasGerais,
+        congregacoes,
+        categorias,
+        total: somar(congregacoes, entreElas),
       };
     },
 

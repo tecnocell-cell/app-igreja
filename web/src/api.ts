@@ -223,6 +223,29 @@ export interface ResumoDoCaixa {
   papel: PapelNoCaixa;
   meses: { mes: string; entradas: number; saidas: number; saldo_final: number }[];
 }
+export interface TotaisDoMes {
+  /** O que só passou de um caixa a outro dentro desta soma: já descontado das entradas e das saídas. */
+  repasses: number;
+  saldo_anterior: number;
+  entradas: number;
+  saidas: number;
+  saldo_final: number;
+}
+export interface Consolidado {
+  igreja: string;
+  mes: string;
+  /** null quando é a igreja toda. */
+  congregacao: { id: string; nome: string } | null;
+  opcoes: { id: string; nome: string }[];
+  ve_igreja_toda: boolean;
+  congregacoes: (TotaisDoMes & {
+    id: string;
+    nome: string;
+    caixas: (Omit<TotaisDoMes, "repasses"> & { id: string; departamento: string; situacao: "aprovado" | "fechado" | "aberto" | "sem_movimento" })[];
+  })[];
+  categorias: ExtratoDoMes["categorias"];
+  total: TotaisDoMes;
+}
 export interface NovoLancamento {
   tipo: TipoLancamento;
   data: string;
@@ -513,6 +536,8 @@ export const api = {
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),
   financas: (signal?: AbortSignal) => chamar<CaixaNaLista[]>("GET", "/financas", undefined, { signal }),
+  consolidado: (mes: string, congregacao: string, signal?: AbortSignal) =>
+    chamar<Consolidado>("GET", `/financas/consolidado?mes=${mes}${congregacao && `&congregacao=${congregacao}`}`, undefined, { signal }),
   extrato: (id: string, mes: string, signal?: AbortSignal) => chamar<ExtratoDoMes>("GET", `/caixas/${id}?mes=${mes}`, undefined, { signal }),
   resumoDoCaixa: (id: string, signal?: AbortSignal) => chamar<ResumoDoCaixa>("GET", `/caixas/${id}/resumo`, undefined, { signal }),
   // A foto do recibo vai junto: em conexão fraca, leva mais que o prazo de sempre.

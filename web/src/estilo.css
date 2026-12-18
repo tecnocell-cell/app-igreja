@@ -200,8 +200,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 
 /* Entrar e conta */
-.entrada { width: min(100%, 26rem); }
-.entrada > h1 { padding-top: 0.5rem; }
+.pagina.entrada { width: min(100%, 26rem); }
+.pagina.entrada > h1 { padding-top: 0.5rem; }
 .entrada-marca { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
 .formulario { display: grid; gap: 1rem; }
 .formulario .aviso { margin: 0; }
@@ -1497,3 +1497,30 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .alternar label.ativo { background: var(--mata); color: var(--sobre-mata); }
 .alternar input { position: absolute; opacity: 0; pointer-events: none; }
 .alternar label:has(input:focus-visible) { outline: 3px solid var(--marca); outline-offset: -3px; }
+
+/* Consolidado e prestação de contas */
+.financas > header .botao { margin-top: 0.75rem; }
+.escolha-congregacao { display: grid; gap: 0.3rem; max-width: 24rem; margin-bottom: 0.75rem; }
+.soma-congregacao { margin: 0.75rem 0 0; font-variant-numeric: tabular-nums; }
+.contas > header { padding-bottom: 0.75rem; border-bottom: 2px solid var(--mata); }
+.contas-igreja { font-weight: 700; }
+.contas table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.contas th, .contas td { padding: 0.4rem 0.35rem; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.contas thead th { font-size: 0.8125rem; color: var(--tinta-2); }
+.contas .valor { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.contas .grupo th { padding-top: 1rem; color: var(--mata); }
+.contas .soma > * { border-top: 1px solid var(--tinta); font-weight: 700; }
+.contas .desconto { color: var(--tinta-2); font-style: italic; }
+.contas .contas-totais { max-width: 24rem; margin-bottom: 0.75rem; }
+.contas .contas-totais th { font-weight: 400; }
+.contas .contas-totais .soma th { font-weight: 700; }
+.folha-rolagem { overflow-x: auto; overflow-wrap: normal; }
+.folha-rolagem + p { margin-top: 0.5rem; }
+.contas-assinaturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 3.5rem 2.5rem; margin: 5rem 0 1.5rem; }
+.contas-assinaturas p { padding-top: 0.4rem; border-top: 1px solid var(--tinta); text-align: center; }
+@media print {
+  .folha-rolagem { overflow: visible; }
+  .contas table { font-size: 10pt; }
+  .contas thead { display: table-header-group; }
+  .contas tr, .contas > footer, .contas .categorias > div { break-inside: avoid; }
+}

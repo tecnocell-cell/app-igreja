@@ -6,7 +6,8 @@ import {
 } from "./api";
 import { Secao } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
-import { imprimir } from "./Igreja";
+import { acessoDe } from "./acessos";
+import { useConta } from "./Conta";
 
 // ── Valores e datas ──────────────────────────────────────────────────────────
 
@@ -25,14 +26,14 @@ const digitandoValor = (t: string) => {
   const [r = "", ...resto] = t.replace(/[^\d,]/g, "").split(",");
   return resto.length ? `${r},${resto.join("").slice(0, 2)}` : r;
 };
-const hojeNoBrasil = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+export const hojeNoBrasil = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export const nomeDoMes = (mes: string) => `${MESES[Number(mes.slice(5, 7)) - 1]} de ${mes.slice(0, 4)}`;
-function outroMes(mes: string, n: number) {
+export function outroMes(mes: string, n: number) {
   const total = Number(mes.slice(0, 4)) * 12 + Number(mes.slice(5, 7)) - 1 + n;
   return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
 }
-const diaCurto = (data: string) => `${data.slice(8, 10)}/${data.slice(5, 7)}`;
+export const diaCurto = (data: string) => `${data.slice(8, 10)}/${data.slice(5, 7)}`;
 const dataHora = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 /**
@@ -72,6 +73,7 @@ const PAPEIS = { tesoureiro: "Você é o tesoureiro", lideranca: "Você confere 
 
 /** Os caixas que a pessoa vê, por congregação. */
 export function TelaFinancas() {
+  const { veConsolidado } = acessoDe(useConta());
   const [caixas, setCaixas] = useState<CaixaNaLista[]>();
   const [erro, setErro] = useState("");
   useEffect(() => {
@@ -88,6 +90,7 @@ export function TelaFinancas() {
         <Link className="voltar" to="/igreja"><Icone nome="voltar" /> Igreja</Link>
         <h1>Finanças</h1>
         <p className="discreto">O caixa de cada departamento, em cada congregação.</p>
+        {veConsolidado && <Link className="botao" to="/financas/consolidado">Ver o consolidado</Link>}
       </header>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!caixas && !erro && <p className="discreto">Carregando…</p>}
@@ -264,20 +267,6 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
       ? "Este mês ficou para trás de um fechamento."
       : "Mês aberto.";
 
-  function imprimirExtrato() {
-    const titulo = `Extrato · ${e.caixa.departamento} · ${e.caixa.congregacao}`;
-    const sub = [
-      nomeDoMes(e.mes), `Saldo anterior ${dinheiro(e.saldo_anterior)}`, `Entradas ${dinheiro(e.entradas)}`,
-      `Saídas ${dinheiro(e.saidas)}`, `Saldo final ${dinheiro(e.saldo_final)}`, situacao,
-    ].join(" · ");
-    imprimir(titulo, sub, ["Dia", "Descrição", "Categoria", "Forma", "Entrada", "Saída"],
-      e.lancamentos.map((l) => [
-        diaCurto(l.data), `${l.descricao}${l.repasse_com ? ` (${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com})` : ""}${l.estornado ? " [estornado]" : ""}`,
-        nomeDaCategoria(l.estorno_de ? (l.tipo === "entrada" ? "saida" : "entrada") : l.tipo, l.categoria), FORMAS[l.forma],
-        l.tipo === "entrada" ? dinheiro(l.valor) : "", l.tipo === "saida" ? dinheiro(l.valor) : "",
-      ]));
-  }
-
   return (
     <>
       <nav className="meses" aria-label="Mês">
@@ -308,7 +297,7 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         {e.pode.fechar && <button type="button" className="botao" onClick={() => setJanela({ tipo: "fechar" })}>Fechar o mês</button>}
         {e.pode.aprovar && <button type="button" className="botao principal" disabled={ocupado} onClick={() => void fazer(() => api.aprovarMes(e.caixa.id, e.mes))}>Aprovar o fechamento</button>}
         {e.pode.reabrir && <button type="button" className="botao" onClick={() => setJanela({ tipo: "reabrir" })}>Reabrir o mês</button>}
-        {e.lancamentos.length > 0 && <button type="button" className="botao" onClick={imprimirExtrato}>Imprimir o extrato</button>}
+        <Link className="botao" to={`/financas/${e.caixa.id}/prestacao?mes=${e.mes}`}>Prestação de contas</Link>
       </div>
 
       <Secao titulo="Lançamentos">

@@ -106,6 +106,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas do cadastro que a pessoa cuida; aprovar, cargo, departamentos, transferir, suspender; recusar pedido |
 | `GET · PUT /api/conta/ficha` · `GET /api/conta/dados` · `DELETE /api/conta` | a própria ficha (com o aceite do termo), cópia dos dados, excluir a conta (com a senha) |
 | `GET /api/financas` · `GET /api/caixas/:id?mes=AAAA-MM` · `GET /api/caixas/:id/resumo` | caixas visíveis, extrato do mês, resumo dos meses aprovados |
+| `GET /api/financas/consolidado?mes=AAAA-MM&congregacao=` | a soma dos caixas: o dirigente vê a dele; sem `congregacao`, a igreja toda (tesouraria geral e presidente) |
 | `POST /api/caixas/:id/lancamentos` · `/repasses` · `/contas-fixas` · `POST /api/lancamentos/:id/estorno` | só o tesoureiro do caixa |
 | `POST /api/caixas/:id/fechamentos/:mes` · `/aprovacao` · `/reabertura` | o tesoureiro fecha; o dirigente aprova; reabrir pede justificativa |
 | `GET /api/lancamentos/:id/comprovante` | foto ou PDF do comprovante, para a liderança do caixa |
@@ -154,6 +155,9 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   Líder, dirigente, tesouraria geral e presidente conferem o extrato; o membro do departamento vê só o resumo dos meses
   aprovados. Contas fixas lembram o que falta pagar no mês. Valores em centavos, saldo calculado no servidor. Congregação
   ou departamento com lançamentos não pode ser apagado.
+- **Consolidado e prestação de contas** (`web/src/Consolidado.tsx`): a soma dos caixas no mês, da congregação (dirigente)
+  ou da igreja toda (tesouraria geral e presidente). Repasse entre caixas da mesma soma não conta como entrada nem saída.
+  O documento do caixa ou do consolidado sai em PDF pela janela de impressão e avisa quando ainda falta aprovação.
 - **Relatórios** na tela da Igreja: busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
   ou baixar em planilha (CSV); lista de assinatura.
 - **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link

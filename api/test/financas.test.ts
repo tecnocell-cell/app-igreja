@@ -273,6 +273,72 @@ test("contas fixas lembram o que falta pagar no mês", async () => {
   assert.equal((await extrato(jovensVila)).contas_fixas.length, 0);
 });
 
+test("consolidado: o dirigente vê o da congregação dele; a igreja toda, só a tesouraria geral e o presidente", async () => {
+  const rota = (cg?: string) => `/financas/consolidado?mes=${MES}${cg ? `&congregacao=${cg}` : ""}`;
+  for (const quem of ["presidente", "tesGeral"] as const) {
+    const t = (await ver(rota(), quem)).corpo;
+    assert.equal(t.congregacao, null, quem);
+    assert.equal(t.congregacoes.length, 3);
+    assert.equal((await ver(rota(vila), quem)).corpo.congregacoes.length, 1);
+  }
+  const doDirigente = (await ver(rota(), "dirVila")).corpo;
+  assert.equal(doDirigente.congregacao.id, vila, "sem escolher, abre a dele");
+  assert.deepEqual(doDirigente.opcoes.map((o: { id: string }) => o.id), [vila]);
+  assert.equal(doDirigente.ve_igreja_toda, false);
+  assert.equal((await ver(rota(sede), "dirVila")).status, 404, "a de outra congregação");
+  assert.equal((await ver(rota(vila), "dirSede")).status, 404);
+  for (const quem of ["secVila", "liderVila", "tesVila", "membroVila", "foraVila"] as const) {
+    assert.equal((await ver(rota(), quem)).status, 403, quem);
+    assert.equal((await ver(rota(vila), quem)).status, 403, quem);
+  }
+  assert.equal((await ver("/financas/consolidado?mes=2026-13", "presidente")).status, 400);
+});
+
+test("consolidado: as somas batem, e o repasse não conta duas vezes", async () => {
+  interface Soma { repasses: number; saldo_anterior: number; entradas: number; saidas: number; saldo_final: number }
+  type Cons = { total: Soma; congregacoes: (Soma & { id: string; caixas: (Soma & { id: string; situacao: string })[] })[]; categorias: { tipo: string; categoria: string; total: number }[] };
+  const ler = async (cg?: string): Promise<Cons> => (await ver(`/financas/consolidado?mes=${MES}${cg ? `&congregacao=${cg}` : ""}`, "presidente")).corpo;
+  const conferir = (x: Cons) => {
+    const soma = (ls: Soma[], k: keyof Soma) => ls.reduce((t, l) => t + l[k], 0);
+    for (const g of x.congregacoes) {
+      assert.equal(g.entradas, soma(g.caixas, "entradas") - g.repasses);
+      assert.equal(g.saidas, soma(g.caixas, "saidas") - g.repasses);
+      assert.equal(g.saldo_final, soma(g.caixas, "saldo_final"));
+    }
+    assert.equal(x.total.saldo_final, soma(x.congregacoes, "saldo_final"));
+    for (const [tipo, campo] of [["entrada", "entradas"], ["saida", "saidas"]] as const) {
+      assert.equal(x.categorias.filter((k) => k.tipo === tipo).reduce((t, k) => t + k.total, 0), x.total[campo], `as categorias somam as ${campo}`);
+    }
+  };
+  // O repasse estornado no mesmo mês já não aparece em lugar nenhum.
+  const [antes, vilaAntes, sedeAntes] = [await ler(), await ler(vila), await ler(sede)];
+  [antes, vilaAntes, sedeAntes].forEach(conferir);
+  assert.equal(antes.total.repasses, 0);
+  assert.ok(!antes.categorias.some((k) => k.categoria === "repasse"));
+
+  // Um repasse entre congregações e outro entre dois caixas da sede.
+  const r = { data: hoje(), forma: "pix", descricao: "Ajuda para o congresso" };
+  assert.equal(await status("POST", `/caixas/${jovensVila}/repasses`, { ...r, destino: jovensSede, valor: 4_000 }, "tesVila"), 204);
+  assert.equal(await status("POST", `/caixas/${jovensSede}/repasses`, { ...r, destino: missoesSede, valor: 1_500 }, "tesSede"), 204);
+  const [depois, vilaDepois, sedeDepois] = [await ler(), await ler(vila), await ler(sede)];
+  [depois, vilaDepois, sedeDepois].forEach(conferir);
+  assert.deepEqual({ ...depois.total, repasses: 0 }, antes.total, "na igreja toda, nada entrou nem saiu");
+  assert.equal(depois.total.repasses, 4_000, "entre congregações");
+  assert.equal(vilaDepois.total.saidas, vilaAntes.total.saidas + 4_000, "para a Vila, saiu");
+  assert.equal(sedeDepois.total.entradas, sedeAntes.total.entradas + 4_000, "para a sede, entrou; o repasse interno não soma");
+  assert.equal(sedeDepois.congregacoes[0]!.repasses, 1_500);
+  assert.equal(sedeDepois.categorias.find((k) => k.categoria === "repasse" && k.tipo === "entrada")?.total, 4_000);
+
+  // Confere com o extrato do próprio caixa, e mostra em que pé está cada um.
+  const e = await extrato(jovensVila);
+  const naSoma = vilaDepois.congregacoes[0]!.caixas.find((x) => x.id === jovensVila)!;
+  assert.deepEqual([naSoma.saldo_anterior, naSoma.entradas, naSoma.saidas, naSoma.saldo_final], [e.saldo_anterior, e.entradas, e.saidas, e.saldo_final]);
+  assert.equal(naSoma.situacao, "aberto");
+  const passado = (await ver(`/financas/consolidado?mes=${mesAtras(1)}&congregacao=${sede}`, "dirSede")).corpo as Cons;
+  assert.equal(passado.congregacoes[0]!.caixas.find((x) => x.id === missoesSede)!.situacao, "aprovado");
+  assert.equal(passado.congregacoes[0]!.caixas.find((x) => x.id === jovensSede)!.situacao, "sem_movimento");
+});
+
 test("o histórico financeiro não se apaga junto com o departamento", async () => {
   assert.equal(await status("DELETE", `/departamentos/${jovens}`, undefined, "presidente"), 409);
   assert.equal(await status("DELETE", `/congregacoes/${vila}`, undefined, "presidente"), 409);

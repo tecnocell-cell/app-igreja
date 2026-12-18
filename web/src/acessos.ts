@@ -21,6 +21,8 @@ export function acessoDe(conta: Conta) {
     aprova: (c: string) => cadastroGeral || dirige(c),
     transfere: cadastroGeral,
     prepara: presidente || tem("dirigente") || tem("pregador"),
+    /** A soma dos caixas da congregação ou da igreja toda. */
+    veConsolidado: presidente || tem("tesouraria_geral") || tem("dirigente"),
     /** Quem pode dar ou tirar esta função neste lugar. */
     nomeia: (f: Funcao, c: string | null, alvo: string) => {
       if (alvo === conta.id || f === "presidente") return false;

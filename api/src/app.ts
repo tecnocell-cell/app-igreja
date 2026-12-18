@@ -315,6 +315,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/financas", async (_req, res) => {
     res.json(await financasDe(res).listar());
   });
+  api.get("/financas/consolidado", async (req, res) => {
+    const congregacao = req.query.congregacao === undefined ? null : esquemas.id.parse(req.query.congregacao);
+    res.json(await financasDe(res).consolidado(esquemas.mes.parse(req.query.mes), congregacao));
+  });
   api.get("/caixas/:id", async (req, res) => {
     res.json(await financasDe(res).mes(esquemas.id.parse(req.params.id), esquemas.mes.parse(req.query.mes)));
   });

@@ -70,6 +70,8 @@ export function acesso(quem: QuemPede) {
     administra: presidente,
     /** Vê todos os caixas da igreja, só para ler e conferir. */
     financasGerais: presidente || tem("tesouraria_geral"),
+    /** A soma dos caixas de uma congregação. A da igreja toda é só de quem tem as finanças gerais. */
+    veConsolidado: (c: string) => presidente || tem("tesouraria_geral") || dirige(c),
     /** Os lançamentos de um caixa, com os comprovantes. O membro do departamento vê só o resumo dos meses aprovados. */
     veCaixa: (c: string, d: string) => presidente || tem("tesouraria_geral") || dirige(c) || tem("lider", c, d) || tem("tesoureiro", c, d),
     /** Lançar, estornar, repassar e fechar o mês: só o tesoureiro daquele caixa. */
