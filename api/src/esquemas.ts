@@ -275,6 +275,7 @@ export const saidaPush = z.strictObject({ endpoint: enderecoPush });
 const centavos = z.number().int("Valor inválido").positive("O valor precisa ser maior que zero").max(1_000_000_000, "Valor alto demais");
 const dataLancamento = z.iso.date("Data inválida").refine((v) => v >= "2000-01-01", "Data inválida");
 const descricao = texto(200).trim().min(3, "Descreva o lançamento");
+export const ano = z.string().regex(/^20\d{2}$/, "Ano inválido");
 export const mes = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Mês inválido");
 const umDia = 86_400_000;
 export const relatorio = z
@@ -295,6 +296,7 @@ export const lancamento = z.strictObject({
   forma: z.enum(FORMAS),
   descricao,
   conta_fixa_id: id.nullable().default(null),
+  contribuinte: id.nullable().default(null),
   // Até 650 KB do arquivo, que em base64 ficam perto de 870 mil letras.
   comprovante: z.string().max(870_000, "O comprovante passou de 650 KB.").regex(/^[A-Za-z0-9+/=]+$/).nullable().default(null),
 });

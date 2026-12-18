@@ -70,6 +70,26 @@ export function semDescricao(entradas: Relatorio["lancamentos"]) {
   return [...grupos.values()].filter((g) => g.valor !== 0);
 }
 
+/**
+ * Dízimos, ofertas e parecidas, somados por pessoa, em ordem alfabética. O que não tem nome fica numa linha só, no fim;
+ * o que tem nome mas não pode ser mostrado a quem está vendo, em outra.
+ */
+export function porPessoa(lancamentos: Relatorio["lancamentos"]) {
+  const grupos = new Map<string, { id: string; nome: string; vezes: number; total: number; categorias: Map<string, number> }>();
+  for (const l of lancamentos.filter((x) => x.contribuicao)) {
+    const { id, nome } = l.contribuinte ?? (l.identificado ? { id: "~reservado", nome: "Nome reservado" } : { id: "~sem", nome: "Sem nome" });
+    const g = grupos.get(id) ?? { id, nome, vezes: 0, total: 0, categorias: new Map() };
+    grupos.set(id, g);
+    // O estorno desfaz uma contribuição: nem ele nem ela contam como vez.
+    if (!l.estorno && !l.estornado) g.vezes += 1;
+    g.total += l.valor;
+    g.categorias.set(l.categoria, (g.categorias.get(l.categoria) ?? 0) + l.valor);
+  }
+  return [...grupos.values()]
+    .filter((g) => g.vezes > 0 || g.total !== 0)
+    .sort((a, b) => Number(a.id.startsWith("~")) - Number(b.id.startsWith("~")) || a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
 /** Centavos → "1234,56", como a planilha em português entende. */
 export const numeroDePlanilha = (centavos: number) => (centavos / 100).toFixed(2).replace(".", ",");
 /** "12,5%" do total; vazio quando não há total. */

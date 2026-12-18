@@ -150,7 +150,7 @@ test("a notificação vai para quem é do lugar, menos quem publicou", async () 
   };
   const geral = await quem(aviso("Para todos", null, null));
   assert.deepEqual(geral.para, ["adulto", "jovem", "jovemvila", "lider", "pastorvila"]);
-  assert.deepEqual(geral.aviso, { titulo: "Para todos", corpo: "Texto", url: "/igreja" });
+  assert.deepEqual(geral.aviso, { titulo: "Para todos", corpo: "Texto", url: "/mural" });
   const jov = await quem({ ...aviso("Ensaio", sede.id, jovens), tipo: "evento", inicio: "2030-03-02T22:30:00Z", local: "Salão",
     fuso: "America/Sao_Paulo" }, p.lider);
   assert.deepEqual(jov.para, ["jovem"]);

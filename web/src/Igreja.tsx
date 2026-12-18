@@ -6,32 +6,32 @@ import {
   type Cargo, type Conta, type EdicaoPessoa, type Funcao, type Igreja, type MotivoSaida, type NovaFuncao, type Pessoa, type Registro,
   ESTADOS_CIVIS, FORMAS_DE_RECEPCAO, MOTIVOS_DE_SAIDA,
 } from "./api";
-import { Secao } from "./Casca";
+import { Secao, Topo } from "./Casca";
 import { Dialogo } from "./componentes";
 import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
-import { dinheiro, nomeDoMes, SecaoFinancas } from "./Financas";
+import { dinheiro, nomeDoMes } from "./Financas";
 import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
+import { usePendencias } from "./Pendencias";
 import { SecaoSite } from "./Site";
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
-/**
- * A igreja de quem está conectado. A secretaria e quem dirige cuidam das pessoas da sua congregação;
- * o pastor presidente, de tudo.
- */
-export function TelaIgreja() {
+/** A igreja e, para quem cuida do cadastro, as pessoas. Depois de cada mudança, lê de novo. */
+function useIgreja() {
   const conta = useConta();
-  const v = conta.vinculo!;
   const pode = acessoDe(conta);
-  const admin = pode.presidente;
   const cuida = pode.cuidaDePessoas;
+  const { atualizar } = usePendencias();
   const [igreja, setIgreja] = useState<Igreja>();
   const [pessoas, setPessoas] = useState<Pessoa[]>([]);
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0);
-  const recarregar = useCallback(() => setVersao((n) => n + 1), []);
+  const recarregar = useCallback(() => {
+    setVersao((n) => n + 1);
+    atualizar();
+  }, [atualizar]);
 
   useEffect(() => {
     const controle = new AbortController();
@@ -39,7 +39,6 @@ export function TelaIgreja() {
       ([i, p]) => {
         setIgreja(i);
         setPessoas(p);
-        setErro("");
       },
       (e) => !controle.signal.aborted && setErro(textoDoErro(e)),
     );
@@ -59,56 +58,98 @@ export function TelaIgreja() {
     },
     [recarregar],
   );
+  return { conta, pode, igreja, pessoas, erro, recarregar, fazer };
+}
+type Dados = ReturnType<typeof useIgreja>;
 
-  const pendentes = pessoas.filter((p) => p.situacao === "pendente");
-  const outras = pessoas.filter((p) => p.situacao !== "pendente");
-  const nomeDaCongregacao = (id: string) => igreja?.congregacoes.find((c) => c.id === id)?.nome ?? "";
-
+/** A moldura de cada página: o topo, o erro e a espera. */
+function Pagina({ d, children, ...topo }: { d: Dados; children: (igreja: Igreja) => ReactNode } & Parameters<typeof Topo>[0]) {
   return (
     <main className="pagina pagina-larga igreja">
-      <header>
-        <h1>{igreja?.igreja.nome ?? v.igreja.nome}</h1>
-        <p className="discreto">
-          {v.cargo} em {v.congregacao.nome}
-          {v.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== v.cargo).map((f) => ` · ${descreverFuncao(f, false)}`).join("")}
-        </p>
-      </header>
-      {erro && <p className="aviso" role="alert">{erro}</p>}
-      {!igreja && !erro && <p className="discreto">Carregando…</p>}
+      <Topo {...topo} />
+      {d.erro && <p className="aviso" role="alert">{d.erro}</p>}
+      {d.igreja ? children(d.igreja) : !d.erro && <p className="discreto">Carregando…</p>}
+    </main>
+  );
+}
+
+// ── Minha igreja ────────────────────────────────────────────────────────────
+
+export function TelaMural() {
+  const { igreja, congregacao } = useConta().vinculo!;
+  return (
+    <main className="pagina pagina-larga igreja">
+      <Topo titulo="Avisos e agenda" sobre={`${congregacao.nome} · ${igreja.nome}`} />
       <PedirNome />
       <Mural />
       <Notificacoes />
+    </main>
+  );
+}
 
-      <Secao titulo="Seus departamentos">
-        {v.departamentos.length ? (
-          <ul className="etiquetas">
-            {v.departamentos.map((d) => (
-              <li key={d.id}><Link to={`/departamentos/${d.id}`}>{d.nome}{d.lider && <strong> · líder</strong>}</Link></li>
+/** Os departamentos da pessoa; para o pastor presidente, todos, com a manutenção. */
+export function TelaDepartamentos() {
+  const d = useIgreja();
+  const meus = d.conta.vinculo!.departamentos;
+  const { presidente } = d.pode;
+  return (
+    <Pagina
+      d={d}
+      titulo="Departamentos"
+      sobre={presidente ? "Todos os departamentos da igreja." : "Os departamentos de que você participa."}
+      acoes={presidente && <NovoNome rotulo="Novo departamento" aoCriar={(nome) => d.fazer(() => api.novoDepartamento(nome))} />}
+    >
+      {(igreja) => presidente ? (
+        <table className="tabela">
+          <thead><tr><th>Departamento</th><th>Pessoas</th><th><span className="so-leitor">Ações</span></th></tr></thead>
+          <tbody>
+            {igreja.departamentos.map((x) => (
+              <tr key={x.id}>
+                <td><Link to={`/departamentos/${x.id}`}>{x.nome}</Link></td>
+                <td data-rotulo="Pessoas">{x.pessoas}</td>
+                <td className="tabela-acoes">
+                  <Renomear atual={x.nome} aoSalvar={(nome) => d.fazer(() => api.renomearDepartamento(x.id, nome))} />
+                  <Confirmar rotulo="Excluir" pergunta={`Excluir o departamento ${x.nome}? As pessoas continuam na igreja.`} aoConfirmar={() => d.fazer(() => api.excluirDepartamento(x.id))} />
+                </td>
+              </tr>
             ))}
-          </ul>
-        ) : (
-          <p className="discreto">
-            Você ainda não participa de nenhum departamento.{" "}
-            {cuida ? "Para se incluir, toque em Ver no seu nome, em Pessoas." : "A secretaria da sua congregação inclui você."}
-          </p>
-        )}
-      </Secao>
+          </tbody>
+        </table>
+      ) : meus.length ? (
+        <table className="tabela">
+          <thead><tr><th>Departamento</th><th>Sua participação</th></tr></thead>
+          <tbody>
+            {meus.map((x) => <tr key={x.id}><td><Link to={`/departamentos/${x.id}`}>{x.nome}</Link></td><td>{x.lider ? "Líder" : "Participante"}</td></tr>)}
+          </tbody>
+        </table>
+      ) : (
+        <p className="discreto">
+          Você ainda não participa de nenhum departamento.{" "}
+          {d.pode.cuidaDePessoas ? "Para se incluir, abra o seu nome em Pessoas." : "A secretaria da sua congregação inclui você."}
+        </p>
+      )}
+    </Pagina>
+  );
+}
 
-      <SecaoFinancas />
+// ── Secretaria ──────────────────────────────────────────────────────────────
 
-      {igreja && cuida && (
+export function TelaPessoas() {
+  const d = useIgreja();
+  return (
+    <Pagina d={d} titulo="Pessoas" sobre="O cadastro de membros, com cargo, departamentos e funções." acoes={<Link className="botao principal" to="/pessoas/pedidos">Convidar</Link>}>
+      {(igreja) => <ListaDePessoas pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} eu={d.conta} recarregar={d.recarregar} />}
+    </Pagina>
+  );
+}
+
+export function TelaPedidos() {
+  const d = useIgreja();
+  const pendentes = d.pessoas.filter((p) => p.situacao === "pendente");
+  return (
+    <Pagina d={d} titulo="Pedidos e convites" sobre="Quem quer entrar e o código que você passa para quem vai entrar.">
+      {(igreja) => (
         <>
-          <Secao titulo="Convidar pessoas">
-            <p className="discreto">
-              Passe o código ou o link para quem vai entrar. A pessoa cria a conta, e o pedido aparece aqui para o dirigente aprovar.
-            </p>
-            <ul className="convites">
-              {igreja.congregacoes.filter((c) => c.convite).map((c) => (
-                <Convite key={c.id} nome={c.nome} codigo={c.convite!} aoTrocar={() => fazer(() => api.novoConvite(c.id))} />
-              ))}
-            </ul>
-          </Secao>
-
           <Secao titulo={`Pedidos de entrada${pendentes.length ? ` (${pendentes.length})` : ""}`}>
             {pendentes.length ? (
               <ul className="pessoas">
@@ -117,17 +158,13 @@ export function TelaIgreja() {
                     <div>
                       <strong>{p.ficha?.nome_completo || p.nome || p.email}</strong>
                       <span className="discreto">
-                        {[p.email, p.ficha && formatarCelular(p.ficha.celular), nomeDaCongregacao(p.congregacao_id)].filter(Boolean).join(" · ")}, pediu em {dataCurta.format(new Date(p.entrou_em))}
+                        {[p.email, p.ficha && formatarCelular(p.ficha.celular), nomeDaCongregacao(igreja, p.congregacao_id)].filter(Boolean).join(" · ")}, pediu em {dataCurta.format(new Date(p.entrou_em))}
                       </span>
                       {p.ficha ? <span className="discreto">{enderecoEmLinha(p.ficha)}</span> : <span className="discreto">Ainda preenchendo a ficha.</span>}
                     </div>
-                    {pode.aprova(p.congregacao_id) ? <div className="pessoas-acoes">
-                      <Confirmar
-                        rotulo="Recusar"
-                        pergunta={`Recusar o pedido de ${p.email}? A conta será apagada.`}
-                        aoConfirmar={() => fazer(() => api.recusarPessoa(p.id))}
-                      />
-                      <button type="button" className="botao principal" disabled={!p.ficha} onClick={() => void fazer(() => api.editarPessoa(p.id, { situacao: "ativo" }))}>
+                    {d.pode.aprova(p.congregacao_id) ? <div className="pessoas-acoes">
+                      <Confirmar rotulo="Recusar" pergunta={`Recusar o pedido de ${p.email}? A conta será apagada.`} aoConfirmar={() => d.fazer(() => api.recusarPessoa(p.id))} />
+                      <button type="button" className="botao principal" disabled={!p.ficha} onClick={() => void d.fazer(() => api.editarPessoa(p.id, { situacao: "ativo" }))}>
                         Aprovar
                       </button>
                     </div> : <span className="discreto">Espera o dirigente</span>}
@@ -138,64 +175,87 @@ export function TelaIgreja() {
               <p className="discreto">Nenhum pedido esperando.</p>
             )}
           </Secao>
-
-          <ListaDePessoas pessoas={outras} igreja={igreja} eu={conta} recarregar={recarregar} />
-          <Relatorios pessoas={outras} igreja={igreja} />
+          <Secao titulo="Convidar pessoas">
+            <p className="discreto">Passe o código ou o link para quem vai entrar. A pessoa cria a conta, e o pedido aparece aqui para o dirigente aprovar.</p>
+            <ul className="convites">
+              {igreja.congregacoes.filter((c) => c.convite).map((c) => (
+                <Convite key={c.id} nome={c.nome} codigo={c.convite!} aoTrocar={() => d.fazer(() => api.novoConvite(c.id))} />
+              ))}
+            </ul>
+          </Secao>
         </>
       )}
+    </Pagina>
+  );
+}
 
-      {igreja && admin && (
+export function TelaListas() {
+  const d = useIgreja();
+  return (
+    <Pagina d={d} titulo="Listas e aniversários" sobre="Para imprimir ou levar para a planilha.">
+      {(igreja) => <Relatorios pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} />}
+    </Pagina>
+  );
+}
+
+// ── Administração ───────────────────────────────────────────────────────────
+
+export function TelaCongregacoes() {
+  const d = useIgreja();
+  return (
+    <Pagina d={d} titulo="Congregações" sobre="A sede e as congregações da igreja." acoes={<NovoNome rotulo="Nova congregação" aoCriar={(nome) => d.fazer(() => api.novaCongregacao(nome))} />}>
+      {(igreja) => (
+        <table className="tabela">
+          <thead><tr><th>Congregação</th><th>Dirigente</th><th>Pessoas</th><th><span className="so-leitor">Ações</span></th></tr></thead>
+          <tbody>
+            {igreja.congregacoes.map((c) => (
+              <tr key={c.id}>
+                <td><strong>{c.nome}</strong>{c.sede && <span className="etiqueta">Sede</span>}</td>
+                <td data-rotulo="Dirigente">{c.dirigente ?? <span className="discreto">Sem dirigente</span>}</td>
+                <td data-rotulo="Pessoas">{c.pessoas}</td>
+                <td className="tabela-acoes">
+                  <Renomear atual={c.nome} aoSalvar={(nome) => d.fazer(() => api.renomearCongregacao(c.id, nome))} />
+                  {!c.sede && <Confirmar rotulo="Excluir" pergunta={`Excluir ${c.nome}?`} aoConfirmar={() => d.fazer(() => api.excluirCongregacao(c.id))} />}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Pagina>
+  );
+}
+
+export function TelaSite() {
+  return <main className="pagina pagina-larga igreja"><SecaoSite /></main>;
+}
+export function TelaTermo() {
+  return <main className="pagina pagina-larga igreja"><SecaoTermo /></main>;
+}
+export function TelaHistorico() {
+  const d = useIgreja();
+  return (
+    <Pagina d={d} titulo="Histórico de mudanças" sobre="Quem aprovou, nomeou, transferiu ou suspendeu, e quando.">
+      {(igreja) => <Historico igreja={igreja} />}
+    </Pagina>
+  );
+}
+export function TelaDadosDaIgreja() {
+  const d = useIgreja();
+  return (
+    <Pagina d={d} titulo="Dados da igreja">
+      {(igreja) => (
         <>
-          <SecaoSite />
-          <Secao titulo="Congregações" acao={<NovoNome rotulo="Nova congregação" aoCriar={(nome) => fazer(() => api.novaCongregacao(nome))} />}>
-            <ul className="itens-igreja">
-              {igreja.congregacoes.map((c) => (
-                <li key={c.id}>
-                  <span>
-                    <strong>{c.nome}</strong>
-                    <span className="discreto">
-                      {" · "}{c.sede ? "sede · " : ""}{c.pessoas === 1 ? "1 pessoa" : `${c.pessoas} pessoas`}
-                      {" · "}{c.dirigente ? `dirigente: ${c.dirigente}` : "sem dirigente"}
-                    </span>
-                  </span>
-                  <Renomear atual={c.nome} aoSalvar={(nome) => fazer(() => api.renomearCongregacao(c.id, nome))} />
-                  {!c.sede && (
-                    <Confirmar rotulo="Excluir" pergunta={`Excluir ${c.nome}?`} aoConfirmar={() => fazer(() => api.excluirCongregacao(c.id))} />
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Secao>
-          <Secao titulo="Departamentos" acao={<NovoNome rotulo="Novo departamento" aoCriar={(nome) => fazer(() => api.novoDepartamento(nome))} />}>
-            <ul className="itens-igreja">
-              {igreja.departamentos.map((d) => (
-                <li key={d.id}>
-                  <span>
-                    <Link to={`/departamentos/${d.id}`}><strong>{d.nome}</strong></Link>
-                    <span className="discreto"> · {d.pessoas === 1 ? "1 pessoa" : `${d.pessoas} pessoas`}</span>
-                  </span>
-                  <Renomear atual={d.nome} aoSalvar={(nome) => fazer(() => api.renomearDepartamento(d.id, nome))} />
-                  <Confirmar
-                    rotulo="Excluir"
-                    pergunta={`Excluir o departamento ${d.nome}? As pessoas continuam na igreja.`}
-                    aoConfirmar={() => fazer(() => api.excluirDepartamento(d.id))}
-                  />
-                </li>
-              ))}
-            </ul>
-          </Secao>
-          <PassarPresidencia pessoas={outras} eu={conta.id} />
-          <Historico igreja={igreja} />
-          <SecaoTermo />
           <Secao titulo="Nome da igreja">
             <div className="itens-igreja">
               <span><strong>{igreja.igreja.nome}</strong></span>
-              <Renomear atual={igreja.igreja.nome} aoSalvar={(nome) => fazer(() => api.renomearIgreja(nome))} />
+              <Renomear atual={igreja.igreja.nome} aoSalvar={(nome) => d.fazer(() => api.renomearIgreja(nome))} />
             </div>
           </Secao>
+          <PassarPresidencia pessoas={d.pessoas} eu={d.conta.id} />
         </>
       )}
-    </main>
+    </Pagina>
   );
 }
 
@@ -249,17 +309,15 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
   const quantasEncerradas = pessoas.filter((p) => p.situacao === "desativado").length;
   const pessoa = pessoas.find((p) => p.id === aberta);
   return (
-    <Secao
-      titulo="Pessoas"
-      acao={congregacoes.length > 1 ? (
-        <select aria-label="Congregação" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
-          <option value="">Todas as congregações</option>
-          {igreja.congregacoes.filter((c) => congregacoes.includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
-        </select>
-      ) : undefined}
-    >
+    <>
       <div className="busca-pessoas">
         <input type="search" aria-label="Buscar pessoa" placeholder="Buscar por nome, e-mail ou celular" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        {congregacoes.length > 1 && (
+          <select aria-label="Congregação" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+            <option value="">Todas as congregações</option>
+            {igreja.congregacoes.filter((c) => congregacoes.includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+          </select>
+        )}
         {quantasEncerradas > 0 && (
           <select aria-label="Situação" value={encerradas ? "s" : ""} onChange={(e) => setEncerradas(e.target.value === "s")}>
             <option value="">Membros</option>
@@ -267,27 +325,31 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
           </select>
         )}
       </div>
-      {!vistas.length && <p className="discreto">Ninguém encontrado.</p>}
-      <ul className="pessoas">
-        {vistas.map((p) => (
-          <li key={p.id}>
-            <div>
-              <strong>{p.nome || p.email}</strong>
-              <span className="discreto">
-                {[
-                  p.cargo,
-                  congregacoes.length > 1 && nomeDaCongregacao(igreja, p.congregacao_id),
-                  ...p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false)),
-                  p.situacao === "bloqueado" && "suspenso",
-                  p.saida_motivo && `saiu: ${MOTIVOS_DE_SAIDA[p.saida_motivo].toLowerCase()}${p.saida_em ? ` em ${dataCurta.format(new Date(`${p.saida_em}T12:00`))}` : ""}`,
-                  !p.ficha && "sem ficha",
-                ].filter(Boolean).join(" · ")}
-              </span>
-            </div>
-            <button type="button" className="botao" onClick={() => setAberta(p.id)}>{p.id === eu.id ? "Ver" : "Mudar"}</button>
-          </li>
-        ))}
-      </ul>
+      {!vistas.length ? <p className="discreto">Ninguém encontrado.</p> : (
+        <table className="tabela">
+          <thead>
+            <tr><th>Nome</th><th>Cargo e funções</th>{congregacoes.length > 1 && <th>Congregação</th>}<th>Situação</th><th><span className="so-leitor">Ações</span></th></tr>
+          </thead>
+          <tbody>
+            {vistas.map((p) => {
+              const funcoes = p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false));
+              return (
+                <tr key={p.id}>
+                  <td><strong>{p.nome || p.email}</strong></td>
+                  <td>{[p.cargo, ...funcoes].join(" · ")}</td>
+                  {congregacoes.length > 1 && <td>{nomeDaCongregacao(igreja, p.congregacao_id)}</td>}
+                  <td>
+                    {p.situacao === "bloqueado" ? <span className="etiqueta alerta">Suspenso</span>
+                      : p.saida_motivo ? `Saiu: ${MOTIVOS_DE_SAIDA[p.saida_motivo].toLowerCase()}${p.saida_em ? ` em ${dataCurta.format(new Date(`${p.saida_em}T12:00`))}` : ""}`
+                        : !p.ficha ? <span className="etiqueta alerta">Sem ficha</span> : <span className="etiqueta">Ativo</span>}
+                  </td>
+                  <td className="tabela-acoes"><button type="button" className="botao" aria-label={`Abrir ${p.nome || p.email}`} onClick={() => setAberta(p.id)}>Abrir</button></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
       {pessoa && (
         <EditarPessoa
           pessoa={pessoa}
@@ -298,7 +360,7 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
           recarregar={recarregar}
         />
       )}
-    </Secao>
+    </>
   );
 }
 
@@ -398,7 +460,7 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
   ];
   const cabecalhoMembros = ["Nome", "Cargo", ...(variasCongregacoes ? ["Congregação"] : []), "Celular", "Endereço"];
   return (
-    <Secao titulo="Relatórios">
+    <>
       <div className="relatorio">
         <div className="itens-igreja">
           <span><strong>Aniversariantes de</strong></span>
@@ -446,7 +508,7 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
         </div>
         <p className="discreto">A planilha e a lista impressa têm dados pessoais: guarde com cuidado e não compartilhe em grupos.</p>
       </div>
-    </Secao>
+    </>
   );
 }
 
@@ -458,8 +520,13 @@ function SecaoTermo() {
   const [confirmando, setConfirmando] = useState(false);
   useEffect(() => void api.minhaFicha().then((d) => setTexto(d.termo), (e) => setErro(textoDoErro(e))), []);
   return (
-    <Secao titulo="Termo de consentimento" acao={!editando && texto !== undefined ? <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button> : undefined}>
-      <p className="discreto">É o texto que cada pessoa aceita ao preencher a ficha. Ao trocar, todos aceitam de novo no próximo acesso.</p>
+    <>
+      <Topo
+        titulo="Termo de consentimento"
+        sobre="É o texto que cada pessoa aceita ao preencher a ficha. Ao trocar, todos são lembrados de aceitar de novo."
+        acoes={!editando && texto !== undefined && <button type="button" className="botao principal" onClick={() => setEditando(true)}>Editar</button>}
+      />
+      {!editando && texto !== undefined && <p className="termo-texto">{texto}</p>}
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {editando && texto !== undefined && (
         <form className="formulario" onSubmit={(e) => { e.preventDefault(); setConfirmando(true); }}>
@@ -488,7 +555,7 @@ function SecaoTermo() {
           </div>
         </Dialogo>
       )}
-    </Secao>
+    </>
   );
 }
 
@@ -737,13 +804,11 @@ function Funcoes({ pessoa, igreja, pode, ocupado, fazer }: {
 function Historico({ igreja }: { igreja: Igreja }) {
   const [registros, setRegistros] = useState<Registro[]>();
   const [erro, setErro] = useState("");
-  const [aberto, setAberto] = useState(false);
   useEffect(() => {
-    if (!aberto) return;
     const controle = new AbortController();
     api.auditoria(controle.signal).then(setRegistros, (e) => !controle.signal.aborted && setErro(textoDoErro(e)));
     return () => controle.abort();
-  }, [aberto]);
+  }, []);
   const lugar = (d: Record<string, unknown>) => {
     const dep = igreja.departamentos.find((x) => x.id === d.departamento)?.nome;
     const cong = nomeDaCongregacao(igreja, (d.congregacao as string) ?? null);
@@ -779,10 +844,9 @@ function Historico({ igreja }: { igreja: Igreja }) {
     }
   };
   return (
-    <Secao titulo="Histórico de mudanças" acao={<button type="button" className="botao" onClick={() => setAberto(!aberto)}>{aberto ? "Esconder" : "Ver"}</button>}>
-      {!aberto && <p className="discreto">Quem aprovou, nomeou, transferiu ou suspendeu, e quando.</p>}
-      {aberto && erro && <p className="aviso" role="alert">{erro}</p>}
-      {aberto && registros && (registros.length ? (
+    <>
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {registros && (registros.length ? (
         <ul className="historico">
           {registros.map((r, i) => (
             <li key={i}>
@@ -791,7 +855,7 @@ function Historico({ igreja }: { igreja: Igreja }) {
           ))}
         </ul>
       ) : <p className="discreto">Nada ainda.</p>)}
-    </Secao>
+    </>
   );
 }
 const dataHora = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });

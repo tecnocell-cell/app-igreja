@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { api, textoDoErro, type DadosSite, type Horario, type Site } from "./api";
-import { Secao } from "./Casca";
+import { Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 
 /* O site da igreja: a página que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
@@ -224,17 +224,17 @@ export function SecaoSite() {
   const site = useSite();
   const [editando, setEditando] = useState(false);
   return (
-    <Secao titulo="Site da igreja">
-      <p className="discreto">
-        É a primeira página para quem abre o endereço do app sem entrar: apresentação, horários, agenda e contatos. Para um evento
-        aparecer lá, marque "Mostrar no site" ao publicar.
-      </p>
+    <>
+      <Topo
+        titulo="Site da igreja"
+        sobre={'É a primeira página para quem abre o endereço do app sem entrar: apresentação, horários, agenda e contatos. Para um evento aparecer lá, marque "Mostrar no site" ao publicar.'}
+      />
       <div className="dialogo-acoes inicio">
         <Link className="botao" to="/site">Ver o site</Link>
         <button type="button" className="botao principal" disabled={!site} onClick={() => setEditando(true)}>Editar o site</button>
       </div>
       {editando && site && <EditarSite site={site} aoFechar={() => setEditando(false)} />}
-    </Secao>
+    </>
   );
 }
 

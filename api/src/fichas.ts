@@ -10,18 +10,18 @@ export interface Ficha extends DadosFicha {
 }
 
 /**
- * Texto padrão do termo de consentimento. A igreja pode trocar (tela da Igreja, pastor presidente).
+ * Texto padrão do termo de consentimento. A igreja pode trocar (Administração → Termo, pastor presidente).
  * Escrito para a LGPD: diz o que é guardado, para quê, quem vê e como pedir a exclusão.
  */
-export const TERMO_PADRAO = `Ao preencher esta ficha, você autoriza a igreja a guardar os seus dados de cadastro: nome completo, celular, e-mail, endereço e, se você informar, data de nascimento, estado civil, data de batismo e data de membresia.
+export const TERMO_PADRAO = `Ao preencher esta ficha, você autoriza a igreja a guardar os seus dados de cadastro: nome completo, celular, e-mail, endereço e, se você informar, data de nascimento, estado civil, data de batismo e data de membresia. A igreja também pode guardar os dízimos e as ofertas que você entregar identificados.
 
 Para que servem: manter o rol de membros, avisar sobre cultos, eventos e atividades dos departamentos, e cuidar da vida da igreja.
 
-Quem vê: só a liderança que precisa. A secretaria e o dirigente da sua congregação veem os seus contatos e o endereço; o líder do departamento de que você participa vê o seu nome e o celular. Os outros membros não veem os seus dados. A participação numa igreja revela a sua fé, que a lei trata como dado sensível; por isso o acesso é restrito.
+Quem vê: só a liderança que precisa. A secretaria e o dirigente da sua congregação veem os seus contatos e o endereço; o líder do departamento de que você participa vê o seu nome e o celular. O nome de quem contribui só é visto pelo tesoureiro daquele caixa, pela tesouraria geral e pelo pastor presidente. Os outros membros não veem os seus dados. A participação numa igreja revela a sua fé, que a lei trata como dado sensível; por isso o acesso é restrito.
 
 Os seus dados não são vendidos nem passados a terceiros.
 
-Você pode, a qualquer momento: corrigir os seus contatos, baixar uma cópia dos seus dados e pedir a exclusão da sua conta, na tela Conta. Se a sua membresia for encerrada, a ficha deixa de ser usada e só é apagada se você pedir.`;
+Você pode, a qualquer momento: corrigir os seus contatos, baixar uma cópia dos seus dados e pedir a exclusão da sua conta, na tela Conta. Ao excluir a conta, as suas contribuições ficam no caixa sem o seu nome. Se a sua membresia for encerrada, a ficha deixa de ser usada e só é apagada se você pedir.`;
 
 export const CAMPOS_FICHA = [
   "nome_completo", "celular", "cep", "logradouro", "numero", "complemento", "bairro", "cidade", "uf",

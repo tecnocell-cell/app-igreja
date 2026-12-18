@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import {
-  api, categoriasPara, FORMAS, nomeDaCategoria, textoDoErro,
+  api, categoriasPara, FORMAS, IDENTIFICAVEIS, nomeDaCategoria, textoDoErro,
   type CaixaNaLista, type ExtratoDoMes, type Forma, type Lancamento, type ResumoDoCaixa, type TipoLancamento,
 } from "./api";
-import { Secao } from "./Casca";
+import { Secao, Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
-import { acessoDe } from "./acessos";
-import { useConta } from "./Conta";
+import { usePendencias } from "./Pendencias";
 import { ContasAPagar, JanelaDeposito } from "./Tesouraria";
 
 // ── Valores e datas ──────────────────────────────────────────────────────────
@@ -74,7 +73,6 @@ const PAPEIS = { tesoureiro: "Você é o tesoureiro", lideranca: "Você confere 
 
 /** Os caixas que a pessoa vê, por congregação. */
 export function TelaFinancas() {
-  const { veConsolidado } = acessoDe(useConta());
   const [caixas, setCaixas] = useState<CaixaNaLista[]>();
   const [erro, setErro] = useState("");
   useEffect(() => {
@@ -83,103 +81,52 @@ export function TelaFinancas() {
     return () => controle.abort();
   }, []);
   const congregacoes = [...new Map((caixas ?? []).map((c) => [c.congregacao_id, c.congregacao])).entries()];
-  const aprovar = (caixas ?? []).filter((c) => c.pode_aprovar);
-  const decidir = (caixas ?? []).filter((c) => c.contas_a_decidir > 0);
+  const acompanha = (caixas ?? []).filter((c) => c.papel !== "membro");
+  const aprovar = acompanha.filter((c) => c.pode_aprovar).length;
+  const decidir = acompanha.reduce((t, c) => t + c.contas_a_decidir, 0);
+  const vencidas = acompanha.reduce((t, c) => t + c.contas_vencidas, 0);
 
   return (
     <main className="pagina pagina-larga igreja financas">
-      <header>
-        <Link className="voltar" to="/igreja"><Icone nome="voltar" /> Igreja</Link>
-        <h1>Finanças</h1>
-        <p className="discreto">A tesouraria de cada congregação e o caixa de cada departamento.</p>
-        <div className="acoes-caixa">
-          {veConsolidado && <Link className="botao" to="/financas/consolidado">Ver o consolidado</Link>}
-          {caixas?.some((c) => c.papel !== "membro") && <Link className="botao" to="/financas/relatorios">Relatórios</Link>}
-        </div>
-      </header>
+      <Topo titulo={acompanha.length || !caixas ? "Caixas" : "Caixa do departamento"} sobre={acompanha.length || !caixas ? "A tesouraria de cada congregação e o caixa de cada departamento." : "O resumo dos meses que o dirigente já aprovou."} />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!caixas && !erro && <p className="discreto">Carregando…</p>}
       {caixas && !caixas.length && <p className="discreto">Você não acompanha nenhum caixa.</p>}
-      {aprovar.length > 0 && (
-        <p className="aviso">
-          <span>
-          {aprovar.length === 1 ? "Um fechamento espera" : `${aprovar.length} fechamentos esperam`} a sua aprovação:{" "}
-          {aprovar.map((c, i) => (
-            <span key={c.id}>{i > 0 && ", "}<Link to={`/financas/${c.id}?mes=${c.aguardando}`}>{c.departamento} ({c.congregacao})</Link></span>
-          ))}
-          .
-          </span>
-        </p>
+      {acompanha.length > 0 && (
+        <dl className="totais">
+          <div className="total-final"><dt>{acompanha.length === 1 ? "Saldo do caixa" : `Saldo dos ${acompanha.length} caixas`}</dt><dd>{dinheiro(acompanha.reduce((t, c) => t + (c.saldo ?? 0), 0))}</dd></div>
+          <div><dt>Fechamentos para você aprovar</dt><dd>{aprovar}</dd></div>
+          <div><dt>Contas para você aprovar</dt><dd>{decidir}</dd></div>
+          <div><dt>Contas vencidas</dt><dd className={vencidas ? "saida" : undefined}>{vencidas}</dd></div>
+        </dl>
       )}
-      {decidir.length > 0 && (
-        <p className="aviso">
-          <span>
-          Contas a pagar esperam a sua aprovação:{" "}
-          {decidir.map((c, i) => (
-            <span key={c.id}>{i > 0 && ", "}<Link to={`/financas/${c.id}`}>{c.departamento} ({c.congregacao}): {c.contas_a_decidir}</Link></span>
-          ))}
-          .
-          </span>
-        </p>
-      )}
-      {congregacoes.map(([id, nome]) => {
-        const daqui = caixas!.filter((c) => c.congregacao_id === id);
-        return (
-          <Secao key={id} titulo={nome}>
-            <ul className="caixas">
-              {daqui.map((c) => (
-                <li key={c.id}>
-                  <Link to={`/financas/${c.id}`}>
-                    <span>
-                      <strong>{c.departamento}</strong>
-                      <span className="discreto">
-                        {c.papel === "membro"
-                          ? c.ultimo_aprovado ? `Aprovado até ${nomeDoMes(c.ultimo_aprovado)}` : "Nenhum mês aprovado ainda"
-                          : [c.tesoureiro ? `Tesoureiro: ${c.tesoureiro}` : "Sem tesoureiro", c.aguardando && `${nomeDoMes(c.aguardando)} espera aprovação`,
-                              c.contas_vencidas && (c.contas_vencidas === 1 ? "1 conta vencida" : `${c.contas_vencidas} contas vencidas`)]
-                              .filter(Boolean).join(" · ")}
-                      </span>
-                    </span>
-                    <span className="caixa-saldo">
-                      {c.papel === "membro" ? (c.saldo_aprovado !== null ? dinheiro(c.saldo_aprovado) : "") : c.lancamentos ? dinheiro(c.saldo!) : "sem lançamentos"}
-                    </span>
-                  </Link>
-                </li>
+      {congregacoes.map(([id, nome]) => (
+        <Secao key={id} titulo={nome}>
+          <table className="tabela">
+            <thead><tr><th>Caixa</th><th>Tesoureiro</th><th>Situação</th><th className="valor">Saldo</th></tr></thead>
+            <tbody>
+              {caixas!.filter((c) => c.congregacao_id === id).map((c) => (
+                <tr key={c.id}>
+                  <td><Link to={`/financas/${c.id}`}>{c.departamento}</Link></td>
+                  <td data-rotulo="Tesoureiro">{c.papel === "membro" ? "" : c.tesoureiro ?? <span className="discreto">Sem tesoureiro</span>}</td>
+                  <td>
+                    {c.papel === "membro" ? (c.ultimo_aprovado ? `Aprovado até ${nomeDoMes(c.ultimo_aprovado)}` : "Nenhum mês aprovado ainda") : (
+                      <>
+                        {c.aguardando && <Link className="etiqueta alerta" to={`/financas/${c.id}?mes=${c.aguardando}`}>{nomeDoMes(c.aguardando)} espera aprovação</Link>}
+                        {c.contas_a_decidir > 0 && <Link className="etiqueta alerta" to={`/financas/${c.id}?aba=contas`}>{c.contas_a_decidir === 1 ? "1 conta para aprovar" : `${c.contas_a_decidir} contas para aprovar`}</Link>}
+                        {c.contas_vencidas > 0 && <Link className="etiqueta alerta" to={`/financas/${c.id}?aba=contas`}>{c.contas_vencidas === 1 ? "1 conta vencida" : `${c.contas_vencidas} contas vencidas`}</Link>}
+                        {!c.aguardando && !c.contas_a_decidir && !c.contas_vencidas && <span className="discreto">{c.lancamentos ? "Em dia" : "Sem lançamentos"}</span>}
+                      </>
+                    )}
+                  </td>
+                  <td className="valor">{c.papel === "membro" ? c.saldo_aprovado !== null && dinheiro(c.saldo_aprovado) : dinheiro(c.saldo ?? 0)}</td>
+                </tr>
               ))}
-            </ul>
-          </Secao>
-        );
-      })}
+            </tbody>
+          </table>
+        </Secao>
+      ))}
     </main>
-  );
-}
-
-/** Na tela da Igreja: a entrada para os caixas, para quem tem algum. */
-export function SecaoFinancas() {
-  const [caixas, setCaixas] = useState<CaixaNaLista[]>();
-  useEffect(() => {
-    const controle = new AbortController();
-    api.financas(controle.signal).then(setCaixas, () => {});
-    return () => controle.abort();
-  }, []);
-  if (!caixas?.length) return null;
-  const meus = caixas.filter((c) => c.papel === "tesoureiro");
-  const aprovar = caixas.filter((c) => c.pode_aprovar).length;
-  const decidir = caixas.reduce((t, c) => t + c.contas_a_decidir, 0);
-  const vencidas = meus.reduce((t, c) => t + c.contas_vencidas, 0);
-  return (
-    <Secao titulo="Finanças" acao={<Link className="botao" to="/financas">Abrir os caixas</Link>}>
-      <p className="discreto">
-        {meus.length
-          ? `Você é tesoureiro de ${meus.map((c) => `${c.departamento} (${c.congregacao})`).join(", ")}.`
-          : caixas.every((c) => c.papel === "membro")
-            ? "Veja o resumo do caixa dos seus departamentos."
-            : `Você acompanha ${caixas.length === 1 ? "um caixa" : `${caixas.length} caixas`}.`}
-        {aprovar > 0 && <strong> {aprovar === 1 ? "Um fechamento espera" : `${aprovar} fechamentos esperam`} a sua aprovação.</strong>}
-        {decidir > 0 && <strong> {decidir === 1 ? "Uma conta a pagar espera" : `${decidir} contas a pagar esperam`} a sua aprovação.</strong>}
-        {vencidas > 0 && <strong> {vencidas === 1 ? "Uma conta está vencida" : `${vencidas} contas estão vencidas`}.</strong>}
-      </p>
-    </Secao>
   );
 }
 
@@ -193,7 +140,11 @@ export function TelaCaixa() {
   const [resumo, setResumo] = useState<ResumoDoCaixa>();
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0);
-  const recarregar = useCallback(() => setVersao((v) => v + 1), []);
+  const { atualizar } = usePendencias();
+  const recarregar = useCallback(() => {
+    setVersao((v) => v + 1);
+    atualizar();
+  }, [atualizar]);
 
   useEffect(() => {
     const controle = new AbortController();
@@ -213,16 +164,16 @@ export function TelaCaixa() {
   const titulo = extrato?.caixa ?? resumo?.caixa;
   return (
     <main className="pagina pagina-larga igreja financas">
-      <header>
-        <Link className="voltar" to="/financas"><Icone nome="voltar" /> Finanças</Link>
-        <h1>{titulo ? `${titulo.departamento} · ${titulo.congregacao}` : "Caixa"}</h1>
-        {(extrato || resumo) && <p className="discreto">{PAPEIS[(extrato ?? resumo)!.papel]}</p>}
-      </header>
+      <Topo
+        voltar={{ para: "/financas", nome: "Caixas" }}
+        titulo={titulo ? `${titulo.departamento} · ${titulo.congregacao}` : "Caixa"}
+        sobre={(extrato || resumo) && PAPEIS[(extrato ?? resumo)!.papel]}
+      />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!extrato && !resumo && !erro && <p className="discreto">Carregando…</p>}
       {resumo && <Resumo resumo={resumo} />}
       {extrato && extrato.mes === mes && (
-        <Extrato extrato={extrato} irPara={(m) => setBusca({ mes: m })} recarregar={recarregar} />
+        <Extrato extrato={extrato} aba={busca.get("aba") ?? ""} irPara={(m, aba) => setBusca({ mes: m, ...(aba && { aba }) }, { replace: m === mes })} recarregar={recarregar} />
       )}
     </main>
   );
@@ -253,6 +204,9 @@ function Resumo({ resumo }: { resumo: ResumoDoCaixa }) {
   );
 }
 
+/** No celular as abas rolam de lado: a escolhida fica à vista. */
+const mostrarAba = (botao: HTMLElement | null) => botao?.parentElement?.scrollTo({ left: botao.offsetLeft - botao.parentElement.offsetLeft - 40 });
+
 type Janela =
   | { tipo: "lancar"; inicial?: Partial<{ tipo: TipoLancamento; categoria: string; valor: number; descricao: string; conta_fixa_id: string }> }
   | { tipo: "repasse" }
@@ -263,7 +217,7 @@ type Janela =
   | { tipo: "fechar" }
   | null;
 
-function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; irPara: (mes: string) => void; recarregar: () => void }) {
+function Extrato({ extrato: e, aba: pedida, irPara: ir, recarregar }: { extrato: ExtratoDoMes; aba: string; irPara: (mes: string, aba: string) => void; recarregar: () => void }) {
   const [janela, setJanela] = useState<Janela>(null);
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -283,6 +237,15 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
     setOcupado(false);
   }
   const fechar = () => setJanela(null);
+  const temContas = !!e.saldos || tesoureiro || e.contas_fixas.length > 0;
+  const abas = [
+    { id: "", nome: `Lançamentos (${e.lancamentos.length})` },
+    ...(temContas ? [{ id: "contas", nome: e.saldos ? `Contas a pagar (${e.contas_a_pagar.length})` : `Contas do mês (${e.contas_fixas.length})` }] : []),
+    { id: "categorias", nome: "Por categoria" },
+    { id: "historico", nome: "Histórico" },
+  ];
+  const aba = abas.some((a) => a.id === pedida) ? pedida : "";
+  const irPara = (m: string) => ir(m, aba);
   const situacao = e.fechamento
     ? e.fechamento.aprovado_em
       ? `Fechado por ${e.fechamento.fechado_por} e aprovado por ${e.fechamento.aprovado_por} em ${dataHora.format(new Date(e.fechamento.aprovado_em))}.`
@@ -309,13 +272,9 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         <div><dt>Entradas</dt><dd className="entrada">{dinheiro(e.entradas)}</dd></div>
         <div><dt>Saídas</dt><dd className="saida">{dinheiro(e.saidas)}</dd></div>
         <div className="total-final"><dt>Saldo do mês</dt><dd>{dinheiro(e.saldo_final)}</dd></div>
+        {e.saldos && <div><dt>No banco</dt><dd>{dinheiro(e.saldos.banco)}</dd></div>}
+        {e.saldos && <div><dt>Em dinheiro</dt><dd>{dinheiro(e.saldos.dinheiro)}</dd></div>}
       </dl>
-      {e.saldos && (
-        <dl className="totais">
-          <div><dt>No banco</dt><dd>{dinheiro(e.saldos.banco)}</dd></div>
-          <div><dt>Em dinheiro</dt><dd>{dinheiro(e.saldos.dinheiro)}</dd></div>
-        </dl>
-      )}
       <p className={e.fechamento && !e.fechamento.aprovado_em ? "aviso" : "discreto"}>
         {situacao} {e.mes !== atual && <>Saldo hoje: <strong>{dinheiro(e.saldo_atual)}</strong>.</>}
       </p>
@@ -332,9 +291,13 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         <Link className="botao" to={`/financas/relatorios?onde=${e.caixa.id}&mes=${e.mes}`}>Relatórios</Link>
       </div>
 
-      {e.saldos && <ContasAPagar extrato={e} ocupado={ocupado} fazer={fazer} recarregar={recarregar} />}
+      <nav className="abas-pagina" aria-label="Partes do caixa">
+        {abas.map((a) => <button key={a.id} type="button" ref={a.id === aba ? mostrarAba : undefined} aria-current={a.id === aba ? "true" : undefined} onClick={() => ir(e.mes, a.id)}>{a.nome}</button>)}
+      </nav>
 
-      <Secao titulo="Lançamentos">
+      {aba === "contas" && e.saldos && <ContasAPagar extrato={e} ocupado={ocupado} fazer={fazer} recarregar={recarregar} />}
+
+      {aba === "" && <Secao titulo="Lançamentos">
         {e.lancamentos.length ? (
           <ul className="lancamentos">
             {e.lancamentos.map((l) => (
@@ -349,9 +312,10 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         ) : (
           <p className="discreto">Nenhum lançamento em {nomeDoMes(e.mes)}.</p>
         )}
-      </Secao>
+      </Secao>}
 
-      {e.categorias.length > 0 && (
+      {aba === "categorias" && !e.categorias.length && <p className="discreto">Nada lançado em {nomeDoMes(e.mes)}.</p>}
+      {aba === "categorias" && e.categorias.length > 0 && (
         <Secao titulo="Por categoria">
           <div className="categorias">
             {(["entrada", "saida"] as const).map((tipo) => {
@@ -369,7 +333,7 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         </Secao>
       )}
 
-      {!e.saldos && (tesoureiro || e.contas_fixas.length > 0) && (
+      {aba === "contas" && !e.saldos && (
         <Secao titulo="Contas do mês" acao={tesoureiro ? <button type="button" className="botao" onClick={() => setJanela({ tipo: "conta" })}>Nova conta fixa</button> : undefined}>
           {e.contas_fixas.length ? (
             <ul className="lancamentos">
@@ -400,7 +364,8 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         </Secao>
       )}
 
-      {e.historico.length > 0 && (
+      {aba === "historico" && !e.historico.length && <p className="discreto">Nenhum fechamento, estorno ou repasse ainda.</p>}
+      {aba === "historico" && e.historico.length > 0 && (
         <Secao titulo="Histórico do caixa">
           <ul className="historico">
             {e.historico.map((h, i) => (
@@ -466,6 +431,7 @@ function LinhaLancamento({ l, podeEstornar, aoEstornar }: { l: Lancamento; podeE
             nomeDaCategoria(tipoDaCategoria, l.categoria),
             l.categoria !== "deposito" && l.repasse_com && `${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com}`,
             FORMAS[l.forma],
+            l.identificado && (l.contribuinte ? `de ${l.contribuinte}` : "com o nome guardado na tesouraria"),
             `lançado por ${l.lancado_por_nome}`,
             l.estornado && "estornado",
           ].filter(Boolean).join(" · ")}
@@ -546,6 +512,15 @@ function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
   const [forma, setForma] = useState<Forma>("dinheiro");
   const [descricao, setDescricao] = useState(inicial?.descricao ?? "");
   const [arquivo, setArquivo] = useState<File | null>(null);
+  const [contribuinte, setContribuinte] = useState("");
+  const [pessoas, setPessoas] = useState<{ id: string; nome: string }[]>();
+  const podeTerNome = tipo === "entrada" && IDENTIFICAVEIS.includes(categoria);
+  useEffect(() => {
+    if (!podeTerNome || pessoas) return;
+    const controle = new AbortController();
+    api.contribuintes(e.caixa.id, controle.signal).then(setPessoas, (f) => !controle.signal.aborted && setErro(textoDoErro(f)));
+    return () => controle.abort();
+  }, [podeTerNome, pessoas, e.caixa.id]);
   const { enviando, erro, setErro, enviar } = useEnvio(aoFechar);
   const categorias = categoriasPara(tipo, !!e.saldos);
 
@@ -560,7 +535,7 @@ function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
             if (!(centavos > 0)) throw new Error("Informe o valor.");
             if (tipo === "saida" && !arquivo) throw new Error("Anexe o comprovante da saída: uma foto do recibo ou o PDF.");
             const comprovante = arquivo ? await lerComprovante(arquivo) : null;
-            await api.lancar(e.caixa.id, { tipo, data, valor: centavos, categoria, forma, descricao, conta_fixa_id: inicial?.conta_fixa_id ?? null, comprovante });
+            await api.lancar(e.caixa.id, { tipo, data, valor: centavos, categoria, forma, descricao, conta_fixa_id: inicial?.conta_fixa_id ?? null, contribuinte: (podeTerNome && contribuinte) || null, comprovante });
             aoSalvar();
           })
         }
@@ -607,6 +582,16 @@ function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
             </select>
           </div>
         </div>
+        {podeTerNome && (
+          <div>
+            <label htmlFor={`${id}-contribuinte`}>Quem contribuiu (opcional)</label>
+            <select id={`${id}-contribuinte`} value={contribuinte} onChange={(ev) => setContribuinte(ev.target.value)}>
+              <option value="">Sem nome</option>
+              {pessoas?.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
+            </select>
+            <p className="discreto">Não escreva o nome na descrição: ela é vista por quem confere o caixa. Escolhido aqui, o nome só aparece para você, a tesouraria geral, o pastor presidente e a própria pessoa.</p>
+          </div>
+        )}
         <div>
           <label htmlFor={`${id}-comprovante`}>Comprovante {tipo === "saida" ? "(obrigatório)" : "(opcional)"}</label>
           <input id={`${id}-comprovante`} type="file" accept="image/*,application/pdf" onChange={(ev) => setArquivo(ev.target.files?.[0] ?? null)} />

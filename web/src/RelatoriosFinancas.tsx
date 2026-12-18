@@ -4,7 +4,7 @@ import { api, FORMAS, nomeDaCategoria, textoDoErro, type Relatorio } from "./api
 import { Documento } from "./Consolidado";
 import { diaCurto, dinheiro, hojeNoBrasil, nomeDoMes, outroMes } from "./Financas";
 import { baixarCsv } from "./Igreja";
-import { compararCategorias, mesesComSaldo, numeroDePlanilha as num, periodos, porcento, semDescricao } from "./relatorios";
+import { compararCategorias, mesesComSaldo, numeroDePlanilha as num, periodos, porcento, porPessoa, semDescricao } from "./relatorios";
 
 /** Todos os relatórios numa tela só: a escolha fica no alto, e embaixo, o papel como vai sair. */
 
@@ -14,6 +14,7 @@ const TIPOS = {
   extrato: "Extrato por período",
   categorias: "Entradas e saídas por categoria",
   entradas: "Entradas do período",
+  pessoas: "Contribuições por pessoa",
 } as const;
 type Tipo = keyof typeof TIPOS;
 const LUGARES = { dinheiro: "Em dinheiro", banco: "No banco" } as const;
@@ -39,11 +40,12 @@ function CampoData({ rotulo, valor, max, aoMudar }: { rotulo: string; valor: str
   );
 }
 
-export function TelaRelatorios() {
+/** `pessoas`: o relatório de contribuições por pessoa tem página própria, só para quem pode saber os nomes. */
+export function TelaRelatorios({ pessoas = false }: { pessoas?: boolean }) {
   const [busca, setBusca] = useSearchParams();
   const hoje = hojeNoBrasil();
   const pedido = busca.get("tipo") ?? "mes";
-  const tipo: Tipo = pedido in TIPOS ? (pedido as Tipo) : "mes";
+  const tipo: Tipo = pessoas ? "pessoas" : pedido in TIPOS && pedido !== "pessoas" ? (pedido as Tipo) : "mes";
   const onde = busca.get("onde") ?? "";
   const mes = busca.get("mes") ?? hoje.slice(0, 7);
   const ano = busca.get("ano") ?? hoje.slice(0, 4);
@@ -91,30 +93,30 @@ export function TelaRelatorios() {
   const partes = r && (compara ? antes && Resumo({ r, antes, anual: tipo === "ano", parcial: p!.parcial })
     : tipo === "extrato" ? Extrato({ r, variosCaixas })
       : tipo === "categorias" ? PorCategoria({ r })
-        : Entradas({ r, variosCaixas, comNomes }));
+        : tipo === "pessoas" ? PorPessoa({ r })
+          : Entradas({ r, variosCaixas, comNomes }));
   const nome = r && `${TIPOS[tipo]} - ${r.onde.nome} - ${tipo === "mes" ? mes : tipo === "ano" ? ano : `${de} a ${ate}`}`.replace(/ · /g, " ");
   const anoAtual = Number(hoje.slice(0, 4));
 
   return (
     <Documento
-      titulo="Relatórios"
-      voltar="/financas"
-      rotuloVoltar="Finanças"
+      titulo={pessoas ? TIPOS.pessoas : "Relatórios"}
+      sobre={pessoas ? "Quem contribuiu no período, para a conferência da tesouraria." : "Escolha o relatório, o lugar e o período. Todos imprimem e baixam em planilha."}
       erro={erro}
       arquivo={partes ? nome : undefined}
       escolhas={
         <section className="relatorio-escolhas">
-          <label>
+          {!pessoas && <label>
             Relatório
             <select value={tipo} onChange={(e) => mudar({ tipo: e.target.value })}>
-              {Object.entries(TIPOS).map(([v, n]) => <option key={v} value={v}>{n}</option>)}
+              {Object.entries(TIPOS).filter(([v]) => v !== "pessoas").map(([v, n]) => <option key={v} value={v}>{n}</option>)}
             </select>
-          </label>
+          </label>}
           {opcoes.length > 0 && (
             <label>
               De onde
               <select value={alvo?.id ?? ""} onChange={(e) => mudar({ onde: e.target.value, lugar: "" })}>
-                {opcoes.map((o) => <option key={o.id} value={o.id}>{o.tipo === "congregacao" ? `${o.nome}, todos os caixas` : o.nome}</option>)}
+                {opcoes.filter((o) => tipo !== "pessoas" || o.ve_nomes || o.id === alvo?.id).map((o) => <option key={o.id} value={o.id}>{o.tipo === "congregacao" ? `${o.nome}, todos os caixas` : o.nome}</option>)}
               </select>
             </label>
           )}
@@ -153,7 +155,7 @@ export function TelaRelatorios() {
           {tipo === "entradas" && (
             <label className="marcar">
               <input type="checkbox" checked={comNomes} onChange={(e) => mudar({ nomes: e.target.checked ? "1" : "" })} />
-              Mostrar as descrições, que podem ter nomes
+              {alvo?.ve_nomes ? "Mostrar os nomes e as descrições" : "Mostrar as descrições"}
             </label>
           )}
         </section>
@@ -323,24 +325,59 @@ function PorCategoria({ r }: { r: Relatorio }): Partes {
   };
 }
 
+function PorPessoa({ r }: { r: Relatorio }): Partes {
+  const pessoas = porPessoa(r.lancamentos);
+  const categorias = [...new Set(pessoas.flatMap((p) => [...p.categorias.keys()]))];
+  const total = pessoas.reduce((t, p) => t + p.total, 0);
+  return {
+    papel: (
+      <section>
+        {!r.onde.ve_nomes ? <p>Os nomes ficam com o tesoureiro do caixa, a tesouraria geral e o pastor presidente.</p> : pessoas.length ? (
+          <div className="folha-rolagem">
+            <table>
+              <thead><tr><th>Pessoa</th><th className="valor">Vezes</th>{categorias.map((c) => <th key={c} className="valor">{nomeDaCategoria("entrada", c)}</th>)}<th className="valor">Total</th></tr></thead>
+              <tbody>
+                {pessoas.map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.nome}</td><td className="valor">{p.vezes}</td>
+                    {categorias.map((c) => <td key={c} className="valor">{p.categorias.get(c) ? dinheiro(p.categorias.get(c)!) : ""}</td>)}
+                    <td className="valor">{dinheiro(p.total)}</td>
+                  </tr>
+                ))}
+                <tr className="soma"><td colSpan={2 + categorias.length}>Total</td><td className="valor">{dinheiro(total)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="discreto">Nenhuma contribuição neste período.</p>}
+        {r.onde.ve_nomes && <p className="discreto">Dízimos, ofertas, campanhas, doações e contribuições. Este relatório tem dados pessoais: guarde com cuidado e não compartilhe em grupos.</p>}
+      </section>
+    ),
+    planilha: {
+      cabecalho: ["Pessoa", "Vezes", ...categorias.map((c) => nomeDaCategoria("entrada", c)), "Total"],
+      linhas: r.onde.ve_nomes ? pessoas.map((p) => [p.nome, String(p.vezes), ...categorias.map((c) => num(p.categorias.get(c) ?? 0)), num(p.total)]) : [],
+    },
+  };
+}
+
 function Entradas({ r, variosCaixas, comNomes }: { r: Relatorio; variosCaixas: boolean; comNomes: boolean }): Partes {
   const todas = r.lancamentos.filter((l) => l.natureza === "entrada");
-  const linhas = comNomes ? todas.map((l) => ({ ...l, texto: l.descricao + (l.estornado ? " [estornado]" : "") })) : semDescricao(todas).map((l) => ({ ...l, texto: "" }));
+  const linhas = comNomes ? todas.map((l) => ({ ...l, texto: l.descricao + (l.estornado ? " [estornado]" : "") })) : semDescricao(todas).map((l) => ({ ...l, texto: "", contribuinte: null }));
+  const comQuem = comNomes && r.onde.ve_nomes;
   return {
     papel: (
       <section>
         {linhas.length ? (
           <div className="folha-rolagem">
             <table>
-              <thead><tr><th>Dia</th>{variosCaixas && <th>Caixa</th>}{comNomes && <th>Descrição</th>}<th>Categoria</th><th>Forma</th><th className="valor">Valor</th></tr></thead>
+              <thead><tr><th>Dia</th>{variosCaixas && <th>Caixa</th>}{comQuem && <th>Quem contribuiu</th>}{comNomes && <th>Descrição</th>}<th>Categoria</th><th>Forma</th><th className="valor">Valor</th></tr></thead>
               <tbody>
                 {linhas.map((l, i) => (
                   <tr key={i}>
-                    <td>{diaCurto(l.data)}</td>{variosCaixas && <td>{l.caixa}</td>}{comNomes && <td>{l.texto}</td>}
+                    <td>{diaCurto(l.data)}</td>{variosCaixas && <td>{l.caixa}</td>}{comQuem && <td>{l.contribuinte?.nome}</td>}{comNomes && <td>{l.texto}</td>}
                     <td>{nomeDaCategoria("entrada", l.categoria)}</td><td>{FORMAS[l.forma]}</td><td className="valor">{dinheiro(l.valor)}</td>
                   </tr>
                 ))}
-                <tr className="soma"><td colSpan={3 + Number(variosCaixas) + Number(comNomes)}>Total</td><td className="valor">{dinheiro(r.entradas)}</td></tr>
+                <tr className="soma"><td colSpan={3 + Number(variosCaixas) + Number(comNomes) + Number(comQuem)}>Total</td><td className="valor">{dinheiro(r.entradas)}</td></tr>
               </tbody>
             </table>
           </div>
@@ -349,8 +386,8 @@ function Entradas({ r, variosCaixas, comNomes }: { r: Relatorio; variosCaixas: b
       </section>
     ),
     planilha: {
-      cabecalho: ["Data", "Caixa", ...(comNomes ? ["Descrição"] : []), "Categoria", "Forma", "Valor"],
-      linhas: linhas.map((l) => [data(l.data), l.caixa, ...(comNomes ? [l.texto] : []), nomeDaCategoria("entrada", l.categoria), FORMAS[l.forma], num(l.valor)]),
+      cabecalho: ["Data", "Caixa", ...(comQuem ? ["Quem contribuiu"] : []), ...(comNomes ? ["Descrição"] : []), "Categoria", "Forma", "Valor"],
+      linhas: linhas.map((l) => [data(l.data), l.caixa, ...(comQuem ? [l.contribuinte?.nome ?? ""] : []), ...(comNomes ? [l.texto] : []), nomeDaCategoria("entrada", l.categoria), FORMAS[l.forma], num(l.valor)]),
     },
   };
 }

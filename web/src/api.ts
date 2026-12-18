@@ -180,6 +180,8 @@ const DA_TESOURARIA: Record<TipoLancamento, readonly string[]> = {
     "missoes", "eventos", "transporte", "materiais", "administracao", "tarifas", "impostos", "outras",
   ],
 };
+/** As entradas que podem levar o nome de quem contribuiu. */
+export const IDENTIFICAVEIS: readonly string[] = ["dizimos", "ofertas", "campanhas", "doacoes", "contribuicoes"];
 export const categoriasPara = (tipo: TipoLancamento, tesouraria: boolean) =>
   (tesouraria ? DA_TESOURARIA : DO_DEPARTAMENTO)[tipo].map((c) => [c, nomeDaCategoria(tipo, c)] as const);
 export const FORMAS = { dinheiro: "Dinheiro", pix: "Pix", cartao: "Cartão", transferencia: "Transferência" } as const;
@@ -239,6 +241,16 @@ export interface Lancamento {
   lancado_em: string;
   estornado: boolean;
   repasse_com: string | null;
+  /** Foi lançada no nome de alguém. */
+  identificado: boolean;
+  /** O nome, para quem pode saber. */
+  contribuinte: string | null;
+}
+export interface MinhasContribuicoes {
+  ano: string;
+  anos: string[];
+  total: number;
+  contribuicoes: { data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }[];
 }
 export interface ExtratoDoMes {
   caixa: { id: string; congregacao: string; departamento: string; congregacao_id: string; departamento_id: string | null };
@@ -294,7 +306,7 @@ export interface Consolidado {
 }
 export interface Relatorio {
   igreja: string;
-  onde: { id: string; tipo: "igreja" | "congregacao" | "caixa"; nome: string; tesouraria: boolean };
+  onde: { id: string; tipo: "igreja" | "congregacao" | "caixa"; nome: string; tesouraria: boolean; ve_nomes: boolean };
   opcoes: Relatorio["onde"][];
   de: string;
   ate: string;
@@ -312,6 +324,10 @@ export interface Relatorio {
   lancamentos: {
     id: string; data: string; natureza: TipoLancamento; valor: number; categoria: string; forma: Forma; descricao: string;
     estorno: boolean; estornado: boolean; caixa: string;
+    /** Dízimo, oferta e parecidas: as que podem ter nome. */
+    contribuicao: boolean;
+    identificado: boolean;
+    contribuinte: { id: string; nome: string } | null;
   }[];
 }
 export interface NovoLancamento {
@@ -322,6 +338,7 @@ export interface NovoLancamento {
   forma: Forma;
   descricao: string;
   conta_fixa_id: string | null;
+  contribuinte: string | null;
   comprovante: string | null;
 }
 /** O que a pessoa preenche. Celular e CEP só com os números. */
@@ -612,6 +629,8 @@ export const api = {
     ),
   extrato: (id: string, mes: string, signal?: AbortSignal) => chamar<ExtratoDoMes>("GET", `/caixas/${id}?mes=${mes}`, undefined, { signal }),
   resumoDoCaixa: (id: string, signal?: AbortSignal) => chamar<ResumoDoCaixa>("GET", `/caixas/${id}/resumo`, undefined, { signal }),
+  contribuintes: (caixa: string, signal?: AbortSignal) => chamar<{ id: string; nome: string }[]>("GET", `/caixas/${caixa}/contribuintes`, undefined, { signal }),
+  minhasContribuicoes: (ano: string, signal?: AbortSignal) => chamar<MinhasContribuicoes>("GET", `/financas/minhas-contribuicoes?ano=${ano}`, undefined, { signal }),
   // A foto do recibo vai junto: em conexão fraca, leva mais que o prazo de sempre.
   lancar: (id: string, l: NovoLancamento) => chamar<{ id: string }>("POST", `/caixas/${id}/lancamentos`, l, { prazo: 60_000 }),
   repassar: (id: string, r: { destino: string; data: string; valor: number; forma: Forma; descricao: string }) =>

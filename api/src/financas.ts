@@ -72,6 +72,8 @@ const DA_TESOURARIA: Record<Tipo, readonly string[]> = {
     "missoes", "eventos", "transporte", "materiais", "administracao", "tarifas", "impostos", "outras",
   ],
 };
+/** As entradas que podem levar o nome de quem contribuiu. As mesmas da migração 018. */
+const IDENTIFICAVEIS: readonly string[] = ["dizimos", "ofertas", "campanhas", "doacoes", "contribuicoes"];
 function exigirCategoria(cx: { departamento_id: string | null }, tipo: Tipo, categoria: string) {
   if ((cx.departamento_id ? DO_DEPARTAMENTO : DA_TESOURARIA)[tipo].includes(categoria)) return;
   throw new ErroHttp(400, categoria === "repasse_tesouraria"
@@ -113,6 +115,8 @@ const ENTRA = "CASE WHEN l.categoria = 'deposito' THEN 0 WHEN l.tipo = 'entrada'
 const SAI = "CASE WHEN l.categoria = 'deposito' THEN 0 WHEN l.tipo = 'saida' AND l.estorno_de IS NULL THEN l.valor WHEN l.tipo = 'entrada' AND l.estorno_de IS NOT NULL THEN -l.valor ELSE 0 END";
 const NO_MES = (col: string, mes: string) => `${col} >= ${mes}::date AND ${col} < (${mes}::date + interval '1 month')`;
 
+const NOME_DA_PESSOA = "coalesce(nullif(fi.nome_completo, ''), nullif(u.nome, ''), 'Pessoa sem nome')";
+const CONTRIBUINTE = `(SELECT ${NOME_DA_PESSOA} FROM usuarios u LEFT JOIN fichas fi ON fi.usuario_id = u.id WHERE u.id = l.contribuinte)`;
 const NOME_DO_CAIXA = "coalesce(d.nome, 'Tesouraria')";
 
 export type Papel = "tesoureiro" | "lideranca" | "membro";
@@ -134,6 +138,7 @@ export interface NovoLancamento {
   forma: Forma;
   descricao: string;
   conta_fixa_id: string | null;
+  contribuinte: string | null;
   comprovante: string | null;
 }
 export interface NovoRepasse {
@@ -267,13 +272,25 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
   async function inserir(tx: Executor, id: string, d: Omit<NovoLancamento, "comprovante">, comprovante: ReturnType<typeof lerComprovante>) {
     const [l] = await tx.query<{ id: string }>(
       `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, conta_fixa_id, comprovante, comprovante_tipo,
-                                lancado_por, lancado_por_nome)
-       VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8::uuid, $9, $10, $11, $12) RETURNING id`,
+                                lancado_por, lancado_por_nome, contribuinte)
+       VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8::uuid, $9, $10, $11, $12, $13::uuid) RETURNING id`,
       [id, d.tipo, d.data, d.valor, d.categoria, d.forma, d.descricao, d.conta_fixa_id, comprovante?.dados ?? null, comprovante?.tipo ?? null,
-        quem.id, await meuNome(tx)],
+        quem.id, await meuNome(tx), d.contribuinte],
     );
     return l!;
   }
+
+  const minhas = (ano: string | null) =>
+    db.query<{ data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }>(
+      `SELECT to_char(l.data, 'YYYY-MM-DD') AS data, (CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS valor, l.categoria, l.forma,
+              ${NOME_DO_CAIXA} || ' · ' || c.nome AS caixa, l.estorno_de IS NOT NULL AS estorno
+         FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id JOIN congregacoes c ON c.id = cx.congregacao_id
+         LEFT JOIN departamentos d ON d.id = cx.departamento_id
+        WHERE l.contribuinte = $1::uuid AND cx.igreja_id = $2::uuid AND ($3::text IS NULL OR to_char(l.data, 'YYYY') = $3::text)
+          AND NOT EXISTS (SELECT 1 FROM lancamentos o WHERE (o.estorno_de = l.id OR o.id = l.estorno_de) AND to_char(o.data, 'YYYY') = to_char(l.data, 'YYYY'))
+        ORDER BY l.data, l.lancado_em`,
+      [quem.id, igreja, ano],
+    );
 
   // Contas a pagar. Paga é a que tem um lançamento que não foi estornado.
   const PAGA = "(p.lancamento_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = p.lancamento_id))";
@@ -378,16 +395,20 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
            FROM lancamentos l WHERE l.caixa_id = $1`,
         [id, inicio],
       );
-      const lancamentos = await db.query(
+      const veNomes = pode.veNomes(cx.congregacao_id, cx.departamento_id, cx.sede);
+      const lidos = await db.query<{ id: string; comprovante_tipo: string | null; contribuinte: string | null; identificado: boolean }>(
         `SELECT l.id, l.tipo, to_char(l.data, 'YYYY-MM-DD') AS data, l.valor::float8 AS valor, l.categoria, l.forma, l.descricao,
                 l.estorno_de, l.conta_fixa_id, l.comprovante_tipo, l.lancado_por_nome, l.lancado_em,
                 EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS estornado,
                 (SELECT c2.nome || ' · ' || coalesce(d2.nome, 'Tesouraria') FROM lancamentos o JOIN caixas x ON x.id = o.caixa_id
                    JOIN congregacoes c2 ON c2.id = x.congregacao_id LEFT JOIN departamentos d2 ON d2.id = x.departamento_id
-                  WHERE o.repasse_id = l.repasse_id AND o.caixa_id <> l.caixa_id LIMIT 1) AS repasse_com
+                  WHERE o.repasse_id = l.repasse_id AND o.caixa_id <> l.caixa_id LIMIT 1) AS repasse_com,
+                l.contribuinte IS NOT NULL AS identificado, ${CONTRIBUINTE} AS contribuinte
            FROM lancamentos l WHERE l.caixa_id = $1 AND ${NO_MES("l.data", "$2")} ORDER BY l.data, l.lancado_em`,
         [id, inicio],
       );
+      // O comprovante de uma contribuição traz o nome de quem pagou: fica com quem pode saber o nome.
+      const lancamentos = lidos.map((l) => (l.identificado && !veNomes ? { ...l, contribuinte: null, comprovante_tipo: null } : l));
       const categorias = await db.query<{ tipo: Tipo; categoria: string; total: number }>(
         `SELECT CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS tipo,
                 l.categoria, sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS total
@@ -492,11 +513,14 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         )
       ).filter((c) => pode.veCaixa(c.congregacao_id, c.departamento_id));
       if (!caixas.length) throw new ErroHttp(403, "Os relatórios são do tesoureiro e da liderança.");
+      const veNomes = (c: Caixa) => pode.veNomes(c.congregacao_id, c.departamento_id, c.sede);
       const congregacoes = [...new Map(caixas.filter((c) => pode.veConsolidado(c.congregacao_id)).map((c) => [c.congregacao_id, c.congregacao]))];
       const opcoes = [
-        ...(pode.financasGerais ? [{ id: "igreja", tipo: "igreja" as const, nome: "Igreja toda", tesouraria: false }] : []),
-        ...congregacoes.map(([id, nome]) => ({ id, tipo: "congregacao" as const, nome, tesouraria: false })),
-        ...caixas.map((c) => ({ id: c.id, tipo: "caixa" as const, nome: `${c.departamento} · ${c.congregacao}`, tesouraria: !c.departamento_id })),
+        ...(pode.financasGerais ? [{ id: "igreja", tipo: "igreja" as const, nome: "Igreja toda", tesouraria: false, ve_nomes: true }] : []),
+        ...congregacoes.map(([id, nome]) => ({
+          id, tipo: "congregacao" as const, nome, tesouraria: false, ve_nomes: caixas.some((c) => c.congregacao_id === id && veNomes(c)),
+        })),
+        ...caixas.map((c) => ({ id: c.id, tipo: "caixa" as const, nome: `${c.departamento} · ${c.congregacao}`, tesouraria: !c.departamento_id, ve_nomes: veNomes(c) })),
       ];
       const alvo = onde ? opcoes.find((o) => o.id === onde) : opcoes[0]!;
       if (!alvo) throw new ErroHttp(404, "Caixa ou congregação não encontrados.");
@@ -511,13 +535,14 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
       // `natureza` e `valor`: o estorno de uma entrada é uma entrada negativa, como nos outros totais.
       const linhas = await db.query<{
         id: string; caixa_id: string; data: string; natureza: Tipo; valor: number; categoria: string; forma: Forma; descricao: string;
-        estorno: boolean; estornado: boolean;
+        estorno: boolean; estornado: boolean; contribuinte_id: string | null; contribuinte: string | null;
       }>(
         `SELECT l.id, l.caixa_id, to_char(l.data, 'YYYY-MM-DD') AS data,
                 CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS natureza,
                 (CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS valor,
                 l.categoria, l.forma, l.descricao, l.estorno_de IS NOT NULL AS estorno,
-                EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS estornado
+                EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS estornado,
+                l.contribuinte AS contribuinte_id, ${CONTRIBUINTE} AS contribuinte
            FROM lancamentos l
           WHERE l.caixa_id = ANY($1::uuid[]) AND ${noLugar("l")} AND l.data BETWEEN $3::date AND $4::date
             AND NOT EXISTS (SELECT 1 FROM lancamentos o WHERE o.repasse_id = l.repasse_id AND o.id <> l.id
@@ -547,6 +572,7 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         categorias.set(chave, c);
         c.total += l.valor;
       }
+      const comNomes = new Set(caixas.filter(veNomes).map((c) => c.id));
       const nomes = new Map(caixas.map((c) => [c.id, alvo.tipo === "congregacao" ? c.departamento : `${c.departamento} · ${c.congregacao}`]));
       return {
         igreja: quem.vinculo.igreja.nome,
@@ -565,7 +591,14 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         meses: [...meses.values()],
         categorias: [...categorias.values()].filter((c) => c.total !== 0).sort((a, b) => a.tipo.localeCompare(b.tipo) || b.total - a.total),
         /** Só quando pedida. */
-        lancamentos: lista ? linhas.map(({ caixa_id, ...l }) => ({ ...l, caixa: nomes.get(caixa_id)! })) : [],
+        lancamentos: lista ? linhas.map(({ caixa_id, contribuinte_id, contribuinte, ...l }) => ({
+          ...l,
+          caixa: nomes.get(caixa_id)!,
+          /** Dízimo, oferta e parecidas: as que podem ter nome. */
+          contribuicao: l.natureza === "entrada" && IDENTIFICAVEIS.includes(l.categoria),
+          identificado: contribuinte_id !== null,
+          contribuinte: contribuinte_id && comNomes.has(caixa_id) ? { id: contribuinte_id, nome: contribuinte! } : null,
+        })) : [],
       };
     },
 
@@ -682,10 +715,40 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
           const [cf] = await tx.query("SELECT 1 FROM contas_fixas WHERE id = $1::uuid AND caixa_id = $2::uuid AND ativa", [d.conta_fixa_id, id]);
           if (!cf) throw new ErroHttp(404, "Conta fixa não encontrada.");
         }
+        if (d.contribuinte) {
+          if (d.tipo !== "entrada" || !IDENTIFICAVEIS.includes(d.categoria)) throw new ErroHttp(400, "Só dízimos, ofertas e doações levam o nome da pessoa.");
+          const [p] = await tx.query("SELECT 1 FROM membros WHERE usuario_id = $1::uuid AND igreja_id = $2::uuid AND congregacao_id = $3::uuid AND situacao = 'ativo'", [
+            d.contribuinte, igreja, cx.congregacao_id,
+          ]);
+          if (!p) throw new ErroHttp(404, "Pessoa não encontrada nesta congregação.");
+        }
         if (d.tipo === "saida") await exigirSaldo(tx, cx, d.valor, d.forma);
         return inserir(tx, id, d, comprovante);
       });
     },
+
+    /** Os nomes que o tesoureiro pode escolher ao lançar: as pessoas ativas da congregação do caixa, e nada além do nome. */
+    async contribuintes(id: string) {
+      const cx = await exigirTesoureiro(db, id);
+      return db.query<{ id: string; nome: string }>(
+        `SELECT u.id, ${NOME_DA_PESSOA} AS nome FROM membros m JOIN usuarios u ON u.id = m.usuario_id LEFT JOIN fichas fi ON fi.usuario_id = u.id
+          WHERE m.igreja_id = $1::uuid AND m.congregacao_id = $2::uuid AND m.situacao = 'ativo' ORDER BY 2, 1`,
+        [igreja, cx.congregacao_id],
+      );
+    },
+
+    /** O que a própria pessoa contribuiu no ano. Um engano desfeito no mesmo ano não aparece; o de outro ano, sim, descontando. */
+    async minhasContribuicoes(ano: string) {
+      const contribuicoes = await minhas(ano);
+      const anos = await db.query<{ ano: string }>(
+        `SELECT DISTINCT to_char(l.data, 'YYYY') AS ano FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id
+          WHERE l.contribuinte = $1::uuid AND cx.igreja_id = $2::uuid ORDER BY 1 DESC`,
+        [quem.id, igreja],
+      );
+      return { ano, anos: anos.map((a) => a.ano), total: contribuicoes.reduce((t, l) => t + l.valor, 0), contribuicoes };
+    },
+    /** Para a cópia dos dados da pessoa (LGPD). */
+    todasAsMinhasContribuicoes: () => minhas(null),
 
     /** Leva o dinheiro em mãos ao banco, ou o contrário. O saldo do caixa não muda. */
     async depositar(id: string, d: Deposito) {
@@ -722,12 +785,12 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         );
         if (!l) throw new ErroHttp(404, "Lançamento não encontrado.");
         const pontas = l.repasse_id
-          ? await tx.query<{ id: string; caixa_id: string; tipo: Tipo; valor: number; categoria: string; forma: Forma }>(
+          ? await tx.query<{ id: string; caixa_id: string; tipo: Tipo; valor: number; categoria: string; forma: Forma; contribuinte?: string | null }>(
               "SELECT id, caixa_id, tipo, valor::float8 AS valor, categoria, forma FROM lancamentos WHERE repasse_id = $1 ORDER BY tipo DESC",
               [l.repasse_id],
             )
-          : await tx.query<{ id: string; caixa_id: string; tipo: Tipo; valor: number; categoria: string; forma: Forma }>(
-              "SELECT id, caixa_id, tipo, valor::float8 AS valor, categoria, forma FROM lancamentos WHERE id = $1",
+          : await tx.query<{ id: string; caixa_id: string; tipo: Tipo; valor: number; categoria: string; forma: Forma; contribuinte?: string | null }>(
+              "SELECT id, caixa_id, tipo, valor::float8 AS valor, categoria, forma, contribuinte FROM lancamentos WHERE id = $1",
               [lancamentoId],
             );
         // No repasse, quem desfaz é o tesoureiro do caixa que enviou (a ponta de saída vem primeiro).
@@ -748,9 +811,9 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         const nome = await meuNome(tx);
         for (const p of pontas) {
           await tx.query(
-            `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, estorno_de, repasse_id, lancado_por, lancado_por_nome)
-             VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8, $9::uuid, $10, $11)`,
-            [p.caixa_id, p.tipo === "entrada" ? "saida" : "entrada", data, p.valor, p.categoria, p.forma, `Estorno: ${motivo}`, p.id, repasse, quem.id, nome],
+            `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, estorno_de, repasse_id, lancado_por, lancado_por_nome, contribuinte)
+             VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8, $9::uuid, $10, $11, $12::uuid)`,
+            [p.caixa_id, p.tipo === "entrada" ? "saida" : "entrada", data, p.valor, p.categoria, p.forma, `Estorno: ${motivo}`, p.id, repasse, quem.id, nome, p.contribuinte ?? null],
           );
         }
         await registrar(tx, "estorno", origem.caixa_id, { valor: l.valor, descricao: l.descricao, motivo });
@@ -850,13 +913,14 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     },
 
     async comprovante(lancamentoId: string) {
-      const [l] = await db.query<{ caixa_id: string; comprovante: Uint8Array | null; comprovante_tipo: string | null }>(
-        `SELECT l.caixa_id, l.comprovante, l.comprovante_tipo FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id
+      const [l] = await db.query<{ caixa_id: string; comprovante: Uint8Array | null; comprovante_tipo: string | null; identificado: boolean }>(
+        `SELECT l.caixa_id, l.comprovante, l.comprovante_tipo, l.contribuinte IS NOT NULL AS identificado FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id
           WHERE l.id = $1::uuid AND cx.igreja_id = $2::uuid`,
         [lancamentoId, igreja],
       );
       const cx = l && (await caixaDe(db, l.caixa_id).catch(() => null));
       if (!l || !cx || cx.papel === "membro" || !l.comprovante || !l.comprovante_tipo) throw new ErroHttp(404, "Comprovante não encontrado.");
+      if (l.identificado && !pode.veNomes(cx.congregacao_id, cx.departamento_id, cx.sede)) throw new ErroHttp(404, "Comprovante não encontrado.");
       return { dados: Buffer.from(l.comprovante), tipo: l.comprovante_tipo };
     },
 
@@ -935,7 +999,7 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         await exigirSaldo(tx, cx, conta.valor, p.forma);
         const descricao = conta.favorecido ? `${conta.descricao} (${conta.favorecido})` : conta.descricao;
         const l = await inserir(
-          tx, cx.id, { tipo: "saida", data: p.data, valor: conta.valor, categoria: conta.categoria, forma: p.forma, descricao, conta_fixa_id: null }, comprovante,
+          tx, cx.id, { tipo: "saida", data: p.data, valor: conta.valor, categoria: conta.categoria, forma: p.forma, descricao, conta_fixa_id: null, contribuinte: null }, comprovante,
         );
         let proxima = conta.proxima_id;
         if (conta.repete_dia && !proxima) {

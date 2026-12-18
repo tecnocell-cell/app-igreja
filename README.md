@@ -108,6 +108,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET /api/financas` · `GET /api/caixas/:id?mes=AAAA-MM` · `GET /api/caixas/:id/resumo` | caixas visíveis, extrato do mês, resumo dos meses aprovados |
 | `GET /api/financas/consolidado?mes=AAAA-MM&congregacao=` | a soma dos caixas: o dirigente vê a dele; sem `congregacao`, a igreja toda (tesouraria geral e presidente) |
 | `GET /api/financas/relatorio?de=&ate=&onde=&lugar=&lista=1` | um período (até um ano) de um caixa, de uma congregação ou da igreja toda, dentro do que a pessoa confere |
+| `GET /api/caixas/:id/contribuintes` · `GET /api/financas/minhas-contribuicoes?ano=` | os nomes para o tesoureiro escolher; o que a própria pessoa contribuiu no ano |
 | `POST /api/caixas/:id/lancamentos` · `/repasses` · `/contas-fixas` · `POST /api/lancamentos/:id/estorno` | só o tesoureiro do caixa |
 | `POST /api/caixas/:id/fechamentos/:mes` · `/aprovacao` · `/reabertura` | o tesoureiro fecha; o dirigente aprova; reabrir pede justificativa |
 | `POST /api/caixas/:id/depositos` · `/contas-a-pagar` · `PUT · DELETE /api/contas-a-pagar/:id` · `POST …/decisao` · `…/pagamento` | tesouraria: banco e dinheiro; conta lançada e paga pelo tesoureiro, aprovada pelo dirigente |
@@ -169,7 +170,15 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   ano comparados com o período anterior (o que está em curso, até o mesmo dia), extrato por período, por categoria, e entradas
   com ou sem as descrições. Todos imprimem e baixam em planilha (CSV). Estorno desconta; repasse de dentro da soma, depósito e
   saque não contam, a não ser no extrato só do banco ou só do dinheiro.
-- **Relatórios** na tela da Igreja: busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
+- **Contribuições por pessoa** (testes em `api/test/contribuicoes.test.ts`): dízimo, oferta, campanha, doação ou contribuição
+  pode levar o nome de uma pessoa ativa da congregação do caixa. O nome só aparece para o tesoureiro daquele caixa, a tesouraria
+  geral, o presidente e a própria pessoa (tela Minhas contribuições e cópia dos dados). Dirigente e líder conferem o valor,
+  sem o nome e sem o comprovante, que o revelaria. O estorno leva o mesmo nome. Quem exclui a conta deixa o valor sem nome.
+- **Menu e acesso** (`web/src/menu.ts`, testes em `web/test/menu.test.ts`): um mapa só diz quais áreas e páginas existem e quem
+  pode abrir cada uma. Dele saem o menu lateral com submenus, a barra do celular e o bloqueio de quem digita o endereço. O que
+  a pessoa não pode abrir não aparece. Quem protege os dados continua sendo o servidor (`api/src/acessos.ts`): ao mudar uma
+  regra, mude nos dois. Os números ao lado do menu são o que espera por aquela pessoa.
+- **Relatórios** do cadastro (Secretaria → Pessoas e Listas e aniversários): busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
   ou baixar em planilha (CSV); lista de assinatura.
 - **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
   `/?convite=CÓDIGO`) e esperam a aprovação. Recusar apaga o pedido; suspender corta o acesso na hora, sem apagar nada.
@@ -186,9 +195,9 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   o dirigente e o líder, cada um na sua congregação.
 - **Site da igreja:** quem abre o endereço sem entrar vê o site: apresentação, horários dos cultos, os eventos marcados
   "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só o
-  pastor presidente edita (tela da Igreja → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
+  pastor presidente edita (Administração → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
   Visitantes veem a primeira igreja criada neste servidor.
-- Quem liga as notificações (na tela da Igreja) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o
+- Quem liga as notificações (em Minha igreja → Avisos e agenda) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o
   presidente só recebem os de departamento quando participam dele. Quem publicou não recebe.
 - O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.
 

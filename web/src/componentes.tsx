@@ -1,6 +1,10 @@
 import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 
 const desenhos = {
+  caixa: "M3 7h15a3 3 0 013 3v7a3 3 0 01-3 3H3zM3 7l11-3v3M16.5 13.5h.01",
+  grafico: "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",
+  recibo: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+  pessoas: "M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.4-3.6 3-5.5 6.5-5.5s6.1 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18 14.9c2 .7 3.2 2.400 3.500 5.100",
   inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
   lista: "M5 4h14v16H5zM9 9h6M9 13h6",
   agenda: "M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7",

@@ -9,6 +9,7 @@ import { Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
 import { AvisoFicha } from "./Ficha";
 import { Mural, PedirNome } from "./Mural";
+import { PrecisaDeVoce } from "./Pendencias";
 import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
@@ -33,6 +34,7 @@ function InicioDeMembro() {
         <h1>{saudacao()}</h1>
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
+      <PrecisaDeVoce />
       <section className="destaque fundo-noite">
         <p>{v.congregacao.nome} · {v.igreja.nome}</p>
         <h2>Leia e estude a Palavra</h2>
@@ -46,7 +48,7 @@ function InicioDeMembro() {
       <AvisoFicha />
       <div className="inicio-colunas">
         <Mural resumo />
-        <Secao titulo="Seus departamentos" acao={<Link to="/igreja">Ver a igreja</Link>}>
+        <Secao titulo="Seus departamentos" acao={<Link to="/departamentos">Ver todos</Link>}>
           {v.departamentos.length ? (
             <ul className="etiquetas">
               {v.departamentos.map((d) => (
@@ -107,6 +109,7 @@ function InicioDePregador() {
         <h1>{saudacao()}</h1>
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
+      <PrecisaDeVoce />
 
       {erro && (
         <div className="aviso" role="alert">

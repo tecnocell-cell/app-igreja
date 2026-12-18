@@ -21,6 +21,12 @@ export function acessoDe(conta: Conta) {
     aprova: (c: string) => cadastroGeral || dirige(c),
     transfere: cadastroGeral,
     prepara: presidente || tem("dirigente") || tem("pregador"),
+    /** Participa de algum departamento: vê o resumo aprovado do caixa dele. */
+    participa: (v?.departamentos.length ?? 0) > 0,
+    /** Acompanha os lançamentos de algum caixa. */
+    veCaixas: presidente || ["tesouraria_geral", "dirigente", "lider", "tesoureiro", "tesoureiro_congregacao"].some((f) => tem(f as Funcao)),
+    /** Sabe quem contribuiu, em algum caixa. */
+    veNomes: presidente || ["tesouraria_geral", "tesoureiro", "tesoureiro_congregacao"].some((f) => tem(f as Funcao)),
     /** A soma dos caixas da congregação ou da igreja toda. */
     veConsolidado: presidente || tem("tesouraria_geral") || tem("dirigente"),
     /** Quem pode dar ou tirar esta função neste lugar. */

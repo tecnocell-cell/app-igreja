@@ -219,7 +219,7 @@ export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[
     aviso: {
       titulo: p.onde ? `${p.onde}: ${p.titulo}` : p.titulo,
       corpo: corpo || (p.tipo === "evento" ? "Novo evento" : "Novo aviso"),
-      url: p.departamento_id ? `/departamentos/${p.departamento_id}` : "/igreja",
+      url: p.departamento_id ? `/departamentos/${p.departamento_id}` : "/mural",
     },
   };
 }

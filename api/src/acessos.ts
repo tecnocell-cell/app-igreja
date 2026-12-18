@@ -48,6 +48,8 @@ export function acesso(quem: QuemPede) {
   const dirige = (c: string | null | undefined) => presidente || (!!c && tem("dirigente", c));
   /** Congregações em que a pessoa vê tudo: a que ela dirige. O presidente vê todas (tratado à parte). */
   const dirigidas = quem.funcoes.filter((f) => f.funcao === "dirigente").map((f) => f.congregacao!.id);
+  const lanca = (c: string, d: string | null, sede: boolean) =>
+    d ? tem("tesoureiro", c, d) : tem("tesoureiro_congregacao", c) || (sede && tem("tesouraria_geral"));
 
   return {
     tem,
@@ -80,8 +82,9 @@ export function acesso(quem: QuemPede) {
      * Lançar, estornar, repassar e fechar o mês: só o tesoureiro daquele caixa.
      * Sem departamento, é a tesouraria da congregação; a da sede é também da tesouraria geral.
      */
-    lanca: (c: string, d: string | null, sede: boolean) =>
-      d ? tem("tesoureiro", c, d) : tem("tesoureiro_congregacao", c) || (sede && tem("tesouraria_geral")),
+    lanca,
+    /** Saber quem contribuiu. O dirigente e o líder conferem os valores, sem o nome. */
+    veNomes: (c: string, d: string | null, sede: boolean) => presidente || tem("tesouraria_geral") || lanca(c, d, sede),
     /** Aprovar o fechamento e reabrir um mês aprovado. */
     aprovaCaixa: (c: string) => dirige(c),
     /** Quem pode dar ou tirar esta função, neste lugar. Ninguém mexe nas próprias. */

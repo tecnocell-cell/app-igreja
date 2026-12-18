@@ -269,6 +269,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         departamentos: vinculo.departamentos.map((d) => d.nome),
         ficha: await lerFicha(db, id),
         publicacoes,
+        contribuicoes: await financasDe(res).todasAsMinhasContribuicoes(),
       });
   });
   api.delete("/conta", async (req, res) => {
@@ -317,6 +318,12 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/financas/consolidado", async (req, res) => {
     const congregacao = req.query.congregacao === undefined ? null : esquemas.id.parse(req.query.congregacao);
     res.json(await financasDe(res).consolidado(esquemas.mes.parse(req.query.mes), congregacao));
+  });
+  api.get("/financas/minhas-contribuicoes", async (req, res) => {
+    res.json(await financasDe(res).minhasContribuicoes(esquemas.ano.parse(req.query.ano)));
+  });
+  api.get("/caixas/:id/contribuintes", async (req, res) => {
+    res.json(await financasDe(res).contribuintes(esquemas.id.parse(req.params.id)));
   });
   api.get("/financas/relatorio", async (req, res) => {
     const { lista, ...p } = esquemas.relatorio.parse(req.query);

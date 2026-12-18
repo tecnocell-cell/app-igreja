@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compararCategorias, mesesComSaldo, numeroDePlanilha, periodos, porcento, semDescricao } from "../src/relatorios";
+import { compararCategorias, mesesComSaldo, numeroDePlanilha, periodos, porcento, porPessoa, semDescricao } from "../src/relatorios";
 
 test("período que já acabou compara com o anterior inteiro; o que está em curso, até o mesmo dia", () => {
   assert.deepEqual(periodos("2026-03", "2026-12-18"), {
@@ -31,10 +31,21 @@ test("a comparação junta as categorias dos dois períodos", () => {
 
 test("sem nomes, as entradas do dia são somadas, e o que foi estornado some", () => {
   const l = (descricao: string, valor: number, extra = {}) =>
-    ({ id: descricao, data: "2026-12-06", natureza: "entrada" as const, valor, categoria: "dizimos", forma: "pix" as const, descricao, estorno: false, estornado: false, caixa: "Tesouraria", ...extra });
+    ({ id: descricao, data: "2026-12-06", natureza: "entrada" as const, valor, categoria: "dizimos", forma: "pix" as const, descricao, estorno: false, estornado: false, caixa: "Tesouraria", contribuicao: true, identificado: false, contribuinte: null, ...extra });
   const r = semDescricao([l("Dízimo de Maria", 100), l("Dízimo de José", 50), l("Errado", 30, { forma: "dinheiro" }), l("Estorno", -30, { forma: "dinheiro" })]);
   assert.deepEqual(r, [{ data: "2026-12-06", caixa: "Tesouraria", categoria: "dizimos", forma: "pix", valor: 150 }]);
   assert.ok(!JSON.stringify(r).includes("Maria"));
+});
+
+test("por pessoa: soma, separa xarás, e deixa o que não tem nome no fim", () => {
+  const l = (valor: number, pessoa: string | null, extra = {}) => ({
+    id: String(valor), data: "2026-12-06", natureza: "entrada" as const, valor, categoria: "dizimos", forma: "pix" as const, descricao: "", estorno: false,
+    estornado: false, caixa: "Tesouraria", contribuicao: true, identificado: pessoa !== null, contribuinte: pessoa ? { id: pessoa, nome: "Maria" } : null, ...extra,
+  });
+  const r = porPessoa([l(5, null), l(100, "a"), l(50, "a", { categoria: "ofertas" }), l(70, "b"), l(30, "b", { estornado: true }), l(-30, "b", { estorno: true }),
+    l(9, "c", { contribuinte: null }), l(500, null, { contribuicao: false, categoria: "eventos" })]);
+  assert.deepEqual(r.map((g) => [g.nome, g.vezes, g.total]), [["Maria", 2, 150], ["Maria", 1, 70], ["Nome reservado", 1, 9], ["Sem nome", 1, 5]]);
+  assert.equal(r[0]!.categorias.get("ofertas"), 50);
 });
 
 test("números para a planilha", () => {

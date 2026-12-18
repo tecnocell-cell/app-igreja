@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { api, textoDoErro, type Departamento, type Escopo, type Publicacao } from "./api";
 import { formatarCelular } from "./Ficha";
-import { Secao } from "./Casca";
+import { Secao, Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 import { useConta } from "./Conta";
 import { Confirmar } from "./Igreja";
@@ -50,7 +50,7 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
   const publicar = dados.escopos.length > 0 && !resumo && (
     <button type="button" className="botao" onClick={() => setEscrevendo(true)}><Icone nome="mais" /> Publicar</button>
   );
-  const verTudo = resumo && <Link to="/igreja">Ver tudo</Link>;
+  const verTudo = resumo && <Link to="/mural">Ver tudo</Link>;
 
   return (
     <>
@@ -226,11 +226,11 @@ export function TelaDepartamento() {
 
   return (
     <main className="pagina pagina-larga igreja">
-      <header>
-        <Link className="voltar" to="/igreja"><Icone nome="voltar" /> Igreja</Link>
-        <h1>{dep?.nome ?? "Departamento"}</h1>
-        {dep && <p className="discreto">{dep.lider ? "Você é líder deste departamento" : conta.vinculo!.congregacao.nome}</p>}
-      </header>
+      <Topo
+        voltar={{ para: "/departamentos", nome: "Departamentos" }}
+        titulo={dep?.nome ?? "Departamento"}
+        sobre={dep && (dep.lider ? "Você é líder deste departamento" : conta.vinculo!.congregacao.nome)}
+      />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {dep && (
         <>
@@ -252,7 +252,7 @@ export function TelaDepartamento() {
                   ))}
                 </ul>
               ) : (
-                <p className="discreto">Ninguém ainda. O pastor inclui as pessoas na tela da Igreja.</p>
+                <p className="discreto">Ninguém ainda. A secretaria inclui as pessoas em Pessoas.</p>
               )}
             </Secao>
           )}

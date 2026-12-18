@@ -1,8 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { api, FORMAS, nomeDaCategoria, textoDoErro, type Consolidado, type ExtratoDoMes, type TipoLancamento, type TotaisDoMes } from "./api";
-import { Secao } from "./Casca";
-import { Icone } from "./componentes";
+import { Secao, Topo } from "./Casca";
 import { useConta } from "./Conta";
 import { diaCurto, dinheiro, hojeNoBrasil, nomeDoMes, outroMes } from "./Financas";
 
@@ -49,11 +48,11 @@ export function TelaConsolidado() {
 
   return (
     <main className="pagina pagina-larga igreja financas">
-      <header>
-        <Link className="voltar" to="/financas"><Icone nome="voltar" /> Finanças</Link>
-        <h1>Consolidado</h1>
-        <p className="discreto">{dados ? dados.congregacao?.nome ?? `${dados.igreja}, todas as congregações` : "A soma dos caixas no mês."}</p>
-      </header>
+      <Topo
+        titulo="Consolidado"
+        sobre={dados ? dados.congregacao?.nome ?? `${dados.igreja}, todas as congregações` : "A soma dos caixas no mês."}
+        acoes={dados && <Link className="botao principal" to={`/financas/consolidado/prestacao?${busca}`}>Prestação de contas</Link>}
+      />
       {escolha && escolha.opcoes.length > 1 && (
         <label className="escolha-congregacao">
           Congregação
@@ -85,9 +84,6 @@ export function TelaConsolidado() {
               Os valores ainda podem mudar: {contar(faltam.length, "caixa não foi aprovado", "caixas não foram aprovados")} em {nomeDoMes(mes)}.
             </p>
           )}
-          <div className="acoes-caixa">
-            <Link className="botao principal" to={`/financas/consolidado/prestacao?${busca}`}>Prestação de contas</Link>
-          </div>
           {dados.congregacoes.map((g) => {
             const linhas = g.caixas.filter(temAlgo);
             return (
@@ -151,13 +147,15 @@ function Categorias({ lista }: { lista: { tipo: TipoLancamento; categoria: strin
 const dataPorExtenso = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "America/Sao_Paulo" });
 
 /** A página do documento: na tela mostra como sai no papel; o PDF sai pela janela de impressão do aparelho. */
-export function Documento({ titulo = "Prestação de contas", voltar, rotuloVoltar, arquivo, erro, escolhas, opcoes, botoes, children }: {
+export function Documento({ titulo = "Prestação de contas", sobre, voltar, rotuloVoltar, arquivo, erro, escolhas, opcoes, botoes, children }: {
   titulo?: string;
+  sobre?: string;
   /** O que define o documento: fica na tela mesmo enquanto ele carrega. */
   escolhas?: ReactNode;
   botoes?: ReactNode;
-  voltar: string;
-  rotuloVoltar: string;
+  /** Só para o documento que se abre de dentro de outra página. */
+  voltar?: string;
+  rotuloVoltar?: string;
   arquivo?: string;
   erro: string;
   opcoes?: ReactNode;
@@ -171,13 +169,9 @@ export function Documento({ titulo = "Prestação de contas", voltar, rotuloVolt
     return () => void (document.title = antes);
   }, [arquivo]);
   return (
-    <>
-      <header className="barra">
-        <Link className="voltar" to={voltar}><Icone nome="voltar" /> {rotuloVoltar}</Link>
-      </header>
-      <main className="pagina exportar">
+      <main className="pagina pagina-larga exportar">
         <div className="exportar-opcoes">
-          <h1>{titulo}</h1>
+          <Topo titulo={titulo} sobre={sobre} voltar={voltar ? { para: voltar, nome: rotuloVoltar ?? "Voltar" } : undefined} />
           {escolhas}
           {erro && <p className="aviso" role="alert">{erro}</p>}
           {!arquivo && !erro && <p className="discreto">Carregando…</p>}
@@ -195,7 +189,6 @@ export function Documento({ titulo = "Prestação de contas", voltar, rotuloVolt
         {/* Papel é sempre claro, mesmo com o aparelho no tema escuro. */}
         {arquivo && <article className="folha contas tema-claro" aria-label="Como vai ficar no papel">{children}</article>}
       </main>
-    </>
   );
 }
 
