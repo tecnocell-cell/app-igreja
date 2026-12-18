@@ -1325,7 +1325,9 @@ input.codigo { text-transform: uppercase; letter-spacing: 0.12em; }
 .pedir-nome { display: grid; gap: 0.5rem; }
 .pedir-nome label { margin: 0; font-weight: 700; }
 .pedir-nome .campo-senha { grid-template-columns: minmax(0, 1fr) auto; }
-.inicio-colunas > .pedir-nome { grid-column: 1 / -1; }
+.inicio-colunas > .pedir-nome, .inicio-colunas > .aviso-ficha { grid-column: 1 / -1; }
+.aviso-ficha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.aviso-ficha p { flex: 1 1 18rem; margin: 0; }
 
 /* Marca da igreja: logotipo ou iniciais, e o nome */
 .marca { display: inline-flex; align-items: center; gap: 0.65rem; min-width: 0; color: inherit; font: 700 1.0625rem/1.2 var(--titulo); letter-spacing: -0.01em; }

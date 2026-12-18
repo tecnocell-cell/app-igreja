@@ -228,7 +228,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
 
-  // A ficha vem antes de tudo: quem espera aprovação também preenche.
+  // A ficha faz parte do pedido de entrada. Quem já foi aceito usa o app e completa a ficha quando puder.
   const vinculoDaConta = (res: Response) => {
     const { vinculo } = contaDe(res);
     if (!vinculo) throw new ErroHttp(404, "Conta sem igreja.");
@@ -288,7 +288,6 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
           ? "Sua membresia foi encerrada. Fale com a secretaria da igreja."
           : "Seu cadastro ainda espera a aprovação do pastor da sua congregação.");
     }
-    if (!vinculo.ficha_completa) throw new ErroHttp(403, "Complete a sua ficha de membro para continuar.");
     const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
     if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
     next();

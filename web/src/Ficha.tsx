@@ -3,6 +3,7 @@ import {
   api, ESTADOS_CIVIS, FORMAS_DE_RECEPCAO, textoDoErro, type Conta, type DadosFicha, type MinhaFicha,
 } from "./api";
 import { Dialogo } from "./componentes";
+import { useConta } from "./Conta";
 import { Marca } from "./Site";
 
 const UFS = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN",
@@ -44,7 +45,9 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
 }) {
   const id = useId();
   const [f, setF] = useState<DadosFicha>(() => {
-    const base = { ...VAZIA, ...(inicial ?? {}) };
+    // A ficha guardada traz também as datas de aceite e de mudança, que são do servidor e não voltam no envio.
+    const campos = Object.entries(inicial ?? {}).filter(([nome]) => nome in VAZIA);
+    const base: DadosFicha = { ...VAZIA, ...Object.fromEntries(campos) };
     return { ...base, celular: formatarCelular(base.celular), cep: formatarCep(base.cep) };
   });
   const [extra, setExtra] = useState(false);
@@ -224,7 +227,10 @@ function Termo({ texto }: { texto: string }) {
 }
 
 /** Antes de qualquer outra tela: a ficha obrigatória e o termo. Quem espera aprovação também passa por aqui. */
-export function TelaFicha({ conta }: { conta: Conta }) {
+const ACEITE = "Li e aceito o termo de consentimento: autorizo a igreja a guardar estes dados para o cuidado dos membros.";
+
+/** Parte do pedido de entrada: quem já foi aceito não passa por aqui. */
+export function TelaFicha({ conta, aoSair }: { conta: Conta; aoSair: () => void }) {
   const [dados, setDados] = useState<MinhaFicha>();
   const [erro, setErro] = useState("");
   useEffect(() => void api.minhaFicha().then(setDados, (e) => setErro(textoDoErro(e))), []);
@@ -233,11 +239,15 @@ export function TelaFicha({ conta }: { conta: Conta }) {
   return (
     <main className="pagina entrada entrada-ficha">
       <p className="entrada-marca"><Marca nome={v.igreja.nome} /></p>
-      <h1>{renovando ? "Confirme a sua ficha" : "Sua ficha de membro"}</h1>
+      <h1>{renovando ? "Confirme a sua ficha" : "Complete o seu cadastro"}</h1>
       <p className="discreto">
         {renovando
           ? "A igreja atualizou o termo de consentimento. Confira os seus dados e aceite o termo novo para continuar."
-          : <>Antes de começar, preencha os seus dados para a secretaria de <strong>{v.congregacao.nome}</strong>. Só a liderança que precisa vê os seus contatos.</>}
+          : <>Para pedir a sua entrada em <strong>{v.congregacao.nome}</strong>, preencha os seus dados. Depois, o pastor aprova e o app abre. Só a liderança que precisa vê os seus contatos.</>}
+      </p>
+      <p>
+        Você entrou como <strong>{conta.email}</strong>.{" "}
+        <button type="button" className="botao-texto" onClick={aoSair}>Sair e entrar com outra conta</button>
       </p>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!dados && !erro && <p className="discreto">Carregando…</p>}
@@ -248,7 +258,7 @@ export function TelaFicha({ conta }: { conta: Conta }) {
             inicial={dados.ficha}
             email={dados.email}
             rotulo="Salvar e continuar"
-            rodape={"Li e aceito o termo de consentimento: autorizo a igreja a guardar estes dados para o cuidado dos membros."}
+            rodape={ACEITE}
             aoSalvar={async (f) => {
               await api.salvarMinhaFicha(f);
               location.reload();
@@ -260,30 +270,49 @@ export function TelaFicha({ conta }: { conta: Conta }) {
   );
 }
 
+/** No início: lembra quem já usa o app de completar a ficha, sem impedir nada. */
+export function AvisoFicha() {
+  const conta = useConta();
+  const [aberta, setAberta] = useState(false);
+  if (!conta.vinculo || conta.vinculo.ficha_completa) return null;
+  return (
+    <div className="nota aviso-ficha">
+      <p><strong>Falta completar ou confirmar a sua ficha de membro.</strong> Confira os dados e aceite o termo de consentimento.</p>
+      <button type="button" className="botao" onClick={() => setAberta(true)}>Abrir a ficha</button>
+      {aberta && <JanelaMinhaFicha aoFechar={() => setAberta(false)} />}
+    </div>
+  );
+}
+
 /** Na tela Conta: corrigir os próprios dados, baixar uma cópia e excluir a conta. */
 export function JanelaMinhaFicha({ aoFechar }: { aoFechar: () => void }) {
   const [dados, setDados] = useState<MinhaFicha>();
   const [erro, setErro] = useState("");
   const [salvo, setSalvo] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  // Falta a ficha, ou o termo mudou: ao salvar, a pessoa lê e aceita o termo.
+  const [falta] = useState(!useConta().vinculo?.ficha_completa);
   useEffect(() => void api.minhaFicha().then(setDados, (e) => setErro(textoDoErro(e))), []);
   return (
     <Dialogo rotulo="Minha ficha" aoFechar={aoFechar}>
       <h2>Minha ficha</h2>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {salvo && <p role="status">Ficha salva.</p>}
+      {dados && falta && <Termo texto={dados.termo} />}
       {dados && (
         <FormularioFicha
           key={dados.ficha?.atualizado_em}
           inicial={dados.ficha}
           email={dados.email}
+          rodape={falta ? ACEITE : undefined}
           aoSalvar={async (f) => {
             await api.salvarMinhaFicha(f);
+            if (falta) location.reload();
             setSalvo(true);
           }}
         />
       )}
-      {dados && <Termo texto={dados.termo} />}
+      {dados && !falta && <Termo texto={dados.termo} />}
       <section className="meus-dados">
         <h3>Seus dados</h3>
         <p className="discreto">Você pode baixar uma cópia de tudo o que a igreja guarda sobre você, ou excluir a sua conta.</p>

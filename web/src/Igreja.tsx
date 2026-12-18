@@ -470,7 +470,7 @@ function SecaoTermo() {
       )}
       {confirmando && (
         <Dialogo rotulo="Salvar o termo" aoFechar={() => setConfirmando(false)}>
-          <p>Salvar o termo novo? Todas as pessoas, você também, vão precisar aceitá-lo no próximo acesso.</p>
+          <p>Salvar o termo novo? Todas as pessoas, você também, vão ver um lembrete no início para ler e aceitar o termo novo.</p>
           <div className="dialogo-acoes">
             <button type="button" className="botao" onClick={() => setConfirmando(false)}>Cancelar</button>
             <button

@@ -19,7 +19,7 @@ export interface Vinculo {
   congregacao: { id: string; nome: string };
   cargo: Cargo;
   situacao: Situacao;
-  /** Ficha preenchida e termo em vigor aceito. Sem isso, a pessoa só completa a ficha. */
+  /** Ficha preenchida e termo em vigor aceito. Sem isso, o app lembra a pessoa de completar. */
   ficha_completa: boolean;
   funcoes: FuncaoAtiva[];
   /** Os departamentos de que a pessoa participa; `lider` quando lidera o da própria congregação. */

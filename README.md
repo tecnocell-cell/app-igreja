@@ -140,10 +140,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   em cada congregação. Fora do alcance, a pessoa recebe "não encontrado", como se o registro não existisse.
 - Transferir de congregação tira as funções da congregação antiga. Nomeações, aprovações, cargos, transferências e
   suspensões ficam no histórico.
-- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): antes de qualquer tela, cada pessoa
+- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): faz parte do pedido de entrada. A pessoa nova
   preenche nome completo, celular, endereço com CEP e aceita o termo de consentimento; nascimento, estado civil, conversão,
   batismo, membresia e forma de recepção são opcionais. O pedido de entrada só é aprovado com a ficha preenchida. Quem já
-  usava o app preenche no próximo acesso; se o pastor presidente troca o termo, todos aceitam de novo.
+  foi aceito faz login e entra direto: sem a ficha, ou com o termo trocado, o início só mostra um lembrete.
 - Quem vê os contatos: secretaria e dirigente da congregação (e o cadastro geral) veem tudo; o líder vê nome e celular de
   quem participa do departamento; os outros, nada. A secretaria corrige fichas, e o histórico guarda só o nome dos campos.
 - **Encerrar membresia** pede o motivo (transferido, desligado, falecido, a pedido, outro): a pessoa deixa de entrar e perde as

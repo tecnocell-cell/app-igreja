@@ -7,6 +7,7 @@ import { CartaoMensagem, capaDe, NovaMensagem, resumoDe } from "./CartaoMensagem
 import { Secao } from "./Casca";
 import { Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
+import { AvisoFicha } from "./Ficha";
 import { Mural, PedirNome } from "./Mural";
 import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
@@ -42,6 +43,7 @@ function InicioDeMembro() {
         </div>
       </section>
       <PedirNome />
+      <AvisoFicha />
       <div className="inicio-colunas">
         <Mural resumo />
         <Secao titulo="Seus departamentos" acao={<Link to="/igreja">Ver a igreja</Link>}>
@@ -156,6 +158,7 @@ function InicioDePregador() {
       {mensagens && (
         <div className="inicio-colunas">
           <PedirNome />
+          <AvisoFicha />
           <Mural resumo />
           {outras.length > 0 && (
             <Secao titulo="Mensagens recentes" acao={<Link to="/mensagens">Ver todas</Link>}>

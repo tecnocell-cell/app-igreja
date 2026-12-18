@@ -145,8 +145,8 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   if (!conta && caminho === "/" && !situacao.primeira && !conviteDoLink()) return <SiteIgreja />;
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
   const v = conta.vinculo;
-  // A ficha vem antes de tudo, também para quem ainda espera a aprovação.
-  if (v && !v.ficha_completa && (v.situacao === "ativo" || v.situacao === "pendente")) return <TelaFicha conta={conta} />;
+  // A ficha faz parte do pedido de entrada. Quem já foi aceito entra direto, e o início lembra da ficha.
+  if (v?.situacao === "pendente" && !v.ficha_completa) return <TelaFicha conta={conta} aoSair={() => void sairDaConta().catch((e) => alert(textoDoErro(e)))} />;
   if (v?.situacao !== "ativo") return <TelaEspera conta={conta} />;
 
   return (
@@ -165,6 +165,13 @@ export function ExigeConta({ children }: { children: ReactNode }) {
       )}
     </ContaAtual>
   );
+}
+
+async function sairDaConta() {
+  await api.sair();
+  await local.limpar();
+  avisarAbas("");
+  location.assign("/entrar");
 }
 
 /** Quem pediu para entrar e ainda não foi aprovado, ou foi suspenso. */
@@ -195,12 +202,7 @@ function TelaEspera({ conta }: { conta: Conta }) {
       )}
       {saida.erro && <p className="aviso" role="alert">{saida.erro}</p>}
       <div className="dialogo-acoes">
-        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, async () => {
-          await api.sair();
-          await local.limpar();
-          avisarAbas("");
-          location.assign("/");
-        })}>Sair</button>
+        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, sairDaConta)}>Sair</button>
         <button type="button" className="botao principal" onClick={() => location.reload()}>Já fui aprovado</button>
       </div>
     </main>
@@ -223,6 +225,7 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
         {situacao.primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> Pregador</span> : <Marca />}
       </p>
       <h1>{criando ? "Criar conta" : "Entrar"}</h1>
+      {!criando && <p className="discreto">Para membros, obreiros, pregadores, líderes e pastores que já têm conta.</p>}
       {situacao.primeira && criando && (
         <p className="discreto">Esta é a primeira conta: ela cria a igreja e fica com a administração. Se já havia mensagens neste sistema, elas ficam com você.</p>
       )}
@@ -231,7 +234,7 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       )}
       <Formulario key={modo} modo={modo} primeira={situacao.primeira} aoEntrar={aoEntrar} />
       <button type="button" className="botao-texto" onClick={() => setModo(criando ? "entrar" : "criar")}>
-        {criando ? "Já tenho conta" : "Criar uma conta"}
+        {criando ? "Já tenho conta: entrar" : "Sou novo: fazer meu cadastro"}
       </button>
       {!criando && (
         <button type="button" className="botao-texto" aria-expanded={ajuda} onClick={() => setAjuda(!ajuda)}>

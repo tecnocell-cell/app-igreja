@@ -95,7 +95,7 @@ export function SiteIgreja() {
     return (
       <main className="pagina vazio">
         <p className="discreto">Carregando…</p>
-        <Link className="botao" to="/entrar">Área de membros</Link>
+        <Link className="botao" to="/entrar">Entrar</Link>
       </main>
     );
   }
@@ -119,7 +119,7 @@ export function SiteIgreja() {
           {eventos.length > 0 && <a href="#agenda">Agenda</a>}
           {temContato && <a href="#contato">Contato</a>}
         </nav>
-        <Link className="botao site-entrar" to="/entrar"><Icone nome="entrar" /> Área de membros</Link>
+        <Link className="botao site-entrar" to="/entrar"><Icone nome="entrar" /> Entrar</Link>
       </header>
 
       <main>

@@ -57,13 +57,11 @@ after(async () => {
   await db.close();
 });
 
-test("sem a ficha, só a própria conta; com ela, o app abre", async () => {
+test("quem já é da igreja entra sem a ficha, e ela continua conferida ao salvar", async () => {
   const p = de("presidente");
   const v = (await p("GET", "/conta")).corpo.conta.vinculo;
   assert.equal(v.ficha_completa, false);
-  const bloqueado = await p("GET", "/igreja");
-  assert.equal(bloqueado.status, 403);
-  assert.match(bloqueado.corpo.erro, /ficha/);
+  assert.equal((await p("GET", "/igreja")).status, 200, "a ficha não tranca a porta de quem já foi aceito");
   const vazia = (await p("GET", "/conta/ficha")).corpo;
   assert.equal(vazia.ficha, null);
   assert.match(vazia.termo, /dado sensível/);
@@ -97,6 +95,7 @@ test("o pedido só é aprovado depois que a pessoa preenche a ficha", async () =
   const r = await chamar("POST", "/conta", { email: "novo@exemplo.com", senha: "12345678", convite: convite[sede] }, "");
   const aprovar = () => de("presidente")("PATCH", `/pessoas/${r.corpo.id}`, { situacao: "ativo" });
   assert.equal((await aprovar()).status, 409);
+  assert.equal((await chamar("GET", "/igreja", undefined, r.cookie)).status, 403, "quem espera aprovação não entra");
   assert.equal((await chamar("PUT", "/conta/ficha", ficha("Novo Membro"), r.cookie)).status, 204, "pendente também preenche");
   assert.equal((await aprovar()).status, 204);
   assert.equal((await chamar("GET", "/mural", undefined, r.cookie)).status, 200);
@@ -147,12 +146,14 @@ test("trocar o termo pede um novo aceite de todos", async () => {
   const texto = "Termo novo da igreja. ".repeat(5);
   assert.equal((await de("dirVila")("PUT", "/igreja/termo", { texto })).status, 403);
   assert.equal((await de("presidente")("PUT", "/igreja/termo", { texto })).status, 204);
-  assert.equal((await de("membroVila")("GET", "/mural")).status, 403);
+  const completa = async () => (await de("membroVila")("GET", "/conta")).corpo.conta.vinculo.ficha_completa;
+  assert.equal(await completa(), false);
+  assert.equal((await de("membroVila")("GET", "/mural")).status, 200, "é um lembrete: ninguém fica trancado para fora");
   const atual = (await de("membroVila")("GET", "/conta/ficha")).corpo;
   assert.equal(atual.termo, texto.trim());
   const { termo_aceito_em: _, atualizado_em: __, ...dados } = atual.ficha;
   assert.equal((await de("membroVila")("PUT", "/conta/ficha", { ...dados, termo: true })).status, 204);
-  assert.equal((await de("membroVila")("GET", "/mural")).status, 200);
+  assert.equal(await completa(), true);
   for (const quem of ["presidente", "dirVila", "secVila", "liderVila", "membroSede", "tesGeral"] as const) {
     assert.equal((await de(quem)("PUT", "/conta/ficha", ficha(`${quem} Silva`))).status, 204);
   }
