@@ -132,6 +132,8 @@ export interface Vinculo {
 export interface Conta {
   id: string;
   email: string;
+  /** Como aparece para a igreja. Vazio em quem entrou antes de existir. */
+  nome: string;
   vinculo: Vinculo | null;
 }
 export interface SituacaoConta {
@@ -146,11 +148,40 @@ export interface Igreja {
 export interface Pessoa {
   id: string;
   email: string;
+  nome: string;
   papel: Papel;
   situacao: Situacao;
   congregacao_id: string;
   entrou_em: string;
   departamentos: { id: string; lider: boolean }[];
+}
+export interface Publicacao {
+  id: string;
+  tipo: "aviso" | "evento";
+  titulo: string;
+  texto: string;
+  inicio: string | null;
+  local: string;
+  fixado: boolean;
+  criado_em: string;
+  congregacao_id: string | null;
+  departamento_id: string | null;
+  onde: string;
+  autor: string;
+  pode_apagar: boolean;
+}
+export interface Escopo {
+  congregacao_id: string | null;
+  departamento_id: string | null;
+  nome: string;
+}
+export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "congregacao_id" | "departamento_id">;
+export interface Departamento {
+  id: string;
+  nome: string;
+  lider: boolean;
+  /** Só para a liderança. */
+  pessoas: { nome: string; email: string; lider: boolean; congregacao: string }[] | null;
 }
 export type EdicaoPessoa = Partial<Pick<Pessoa, "papel" | "congregacao_id" | "departamentos">> & { situacao?: "ativo" | "bloqueado" };
 
@@ -266,8 +297,14 @@ export interface PedidoDeCriacao {
 export const api = {
   situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
   /** `convite` é o código da congregação; `igreja`, o nome, só para a primeira conta do sistema. */
-  criarConta: (email: string, senha: string, extras: { convite?: string; igreja?: string }) =>
+  criarConta: (email: string, senha: string, extras: { convite?: string; igreja?: string; nome?: string }) =>
     chamar<Conta>("POST", "/conta", { email, senha, ...extras }),
+  mudarNome: (nome: string) => chamar<void>("PUT", "/conta/nome", { nome }),
+  mural: (departamento?: string, signal?: AbortSignal) =>
+    chamar<{ publicacoes: Publicacao[]; escopos: Escopo[] }>("GET", `/mural${departamento ? `?departamento=${departamento}` : ""}`, undefined, { signal }),
+  publicar: (nova: NovaPublicacao) => chamar<{ id: string }>("POST", "/mural", nova),
+  apagarPublicacao: (id: string) => chamar<void>("DELETE", `/mural/${id}`),
+  departamento: (id: string, signal?: AbortSignal) => chamar<Departamento>("GET", `/departamentos/${id}`, undefined, { signal }),
   igreja: (signal?: AbortSignal) => chamar<Igreja>("GET", "/igreja", undefined, { signal }),
   renomearIgreja: (nome: string) => chamar<void>("PATCH", "/igreja", { nome }),
   novaCongregacao: (nome: string) => chamar<{ id: string }>("POST", "/igreja/congregacoes", { nome }),

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "react-router";
 import { api, NOMES_DOS_PAPEIS, PAPEIS, textoDoErro, type Igreja, type Papel, type Pessoa } from "./api";
 import { Secao } from "./Casca";
 import { Dialogo } from "./componentes";
 import { cuidaDePessoas, useConta } from "./Conta";
+import { Mural, PedirNome } from "./Mural";
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
@@ -59,12 +61,14 @@ export function TelaIgreja() {
       </header>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!igreja && !erro && <p className="discreto">Carregando…</p>}
+      <PedirNome />
+      <Mural />
 
       <Secao titulo="Seus departamentos">
         {v.departamentos.length ? (
           <ul className="etiquetas">
             {v.departamentos.map((d) => (
-              <li key={d.id}>{d.nome}{d.lider && <strong> · líder</strong>}</li>
+              <li key={d.id}><Link to={`/departamentos/${d.id}`}>{d.nome}{d.lider && <strong> · líder</strong>}</Link></li>
             ))}
           </ul>
         ) : (
@@ -94,8 +98,8 @@ export function TelaIgreja() {
                 {pendentes.map((p) => (
                   <li key={p.id}>
                     <div>
-                      <strong>{p.email}</strong>
-                      <span className="discreto">{nomeDaCongregacao(p.congregacao_id)}, pediu em {dataCurta.format(new Date(p.entrou_em))}</span>
+                      <strong>{p.nome || p.email}</strong>
+                      <span className="discreto">{p.nome && `${p.email} · `}{nomeDaCongregacao(p.congregacao_id)}, pediu em {dataCurta.format(new Date(p.entrou_em))}</span>
                     </div>
                     <div className="pessoas-acoes">
                       <Confirmar
@@ -148,7 +152,7 @@ export function TelaIgreja() {
               {igreja.departamentos.map((d) => (
                 <li key={d.id}>
                   <span>
-                    <strong>{d.nome}</strong>
+                    <Link to={`/departamentos/${d.id}`}><strong>{d.nome}</strong></Link>
                     <span className="discreto"> · {d.pessoas === 1 ? "1 pessoa" : `${d.pessoas} pessoas`}</span>
                   </span>
                   <Renomear atual={d.nome} aoSalvar={(nome) => fazer(() => api.renomearDepartamento(d.id, nome))} />
@@ -224,9 +228,10 @@ function ListaDePessoas({ pessoas, igreja, admin, eu, aoMudar }: {
         {vistas.map((p) => (
           <li key={p.id}>
             <div>
-              <strong>{p.email}</strong>
+              <strong>{p.nome || p.email}</strong>
               <span className="discreto">
                 {[
+                  p.nome && p.email,
                   NOMES_DOS_PAPEIS[p.papel],
                   admin && congregacao(p.congregacao_id),
                   p.departamentos.map((d) => nomeDe(d.id) + (d.lider ? " (líder)" : "")).join(", "),
@@ -288,8 +293,9 @@ function EditarPessoa({ pessoa, igreja, admin, propria, aoFechar, aoSalvar }: {
   }
 
   return (
-    <Dialogo rotulo={pessoa.email} aoFechar={aoFechar}>
-      <h2>{pessoa.email}</h2>
+    <Dialogo rotulo={pessoa.nome || pessoa.email} aoFechar={aoFechar}>
+      <h2>{pessoa.nome || pessoa.email}</h2>
+      {pessoa.nome && <p className="discreto">{pessoa.email}</p>}
       <form className="formulario" onSubmit={(e) => void salvar(e)}>
         {mudaAcesso ? (
           <div className="formulario-dupla">
@@ -350,7 +356,7 @@ function EditarPessoa({ pessoa, igreja, admin, propria, aoFechar, aoSalvar }: {
   );
 }
 
-function Confirmar({ rotulo, pergunta, aoConfirmar }: { rotulo: string; pergunta: string; aoConfirmar: () => void }) {
+export function Confirmar({ rotulo, pergunta, aoConfirmar }: { rotulo: string; pergunta: string; aoConfirmar: () => void }) {
   const [aberto, setAberto] = useState(false);
   return (
     <>

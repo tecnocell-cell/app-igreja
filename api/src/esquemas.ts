@@ -50,7 +50,21 @@ export const novaConta = z.strictObject({
   senha: senhaNova,
   convite: z.string().max(40).optional(),
   igreja: texto(120).trim().optional(),
+  nome: texto(100).trim().optional(),
 });
+export const nomePessoa = z.strictObject({ nome: texto(100).trim().min(1, "Informe o seu nome") });
+export const novaPublicacao = z
+  .strictObject({
+    tipo: z.enum(["aviso", "evento"]),
+    titulo: texto(150).trim().min(1, "Informe o título"),
+    texto: texto(5_000).default(""),
+    inicio: z.iso.datetime({ offset: true }).nullable().default(null),
+    local: texto(150).trim().default(""),
+    fixado: z.boolean().default(false),
+    congregacao_id: id.nullable(),
+    departamento_id: id.nullable(),
+  })
+  .refine((p) => p.tipo === "aviso" || p.inicio, { message: "Informe a data do evento", path: ["inicio"] });
 export const nome = z.strictObject({ nome: texto(120).trim().min(1, "Informe o nome") });
 export const edicaoPessoa = z
   .strictObject({

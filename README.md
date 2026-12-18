@@ -38,6 +38,7 @@ api/  Express 5 + TypeScript
   src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/mural.ts      avisos e agenda da igreja, por congregação e departamento
   src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
   src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
   src/app.ts        rotas e tratamento de erros; serve web/dist
@@ -52,6 +53,7 @@ web/  React + Vite + vite-plugin-pwa
   src/TextoFormatado.tsx, silabas.ts    texto justificado do púlpito, com subtítulos e citações destacados
   src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
   src/CriarPregacao.tsx                 pedido de rascunho pelo tema
+  src/Mural.tsx                         avisos, agenda e a página de cada departamento
   src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, congregações e departamentos
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
@@ -100,6 +102,9 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `POST /api/igreja/congregacoes` · `PATCH · DELETE /api/congregacoes/:id` · `POST /api/congregacoes/:id/convite` | congregações e troca do código |
 | `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
 | `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas que o pastor ou a administração cuidam; aprovar, mudar acesso, suspender; recusar pedido |
+| `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
+| `GET /api/departamentos/:id` | página do departamento; as pessoas só para a liderança |
+| `PUT /api/conta/nome` | mudar o próprio nome |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
 | `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
@@ -116,6 +121,12 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 - **Outra igreja no mesmo servidor:** `npm run igreja -- "Nome da igreja"` mostra um código de uso único para a administração dela.
 - Quem já usava o app antes disto entra em "Minha igreja": a conta mais antiga fica na administração e as outras como pregadores.
 - As pregações, os destaques e o cronograma continuam pessoais.
+- **Avisos e agenda:** a administração publica para a igreja toda, uma congregação ou um departamento em todas; o pastor, na
+  congregação dele e nos departamentos dela; o líder, no departamento dele, na congregação dele. Cada pessoa vê o que é da
+  igreja, da congregação e dos departamentos dela; o pastor vê tudo da congregação, e a administração, tudo. Apaga quem
+  publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
+- Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa é só para a liderança.
+- O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.
 
 ## Login
 

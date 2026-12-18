@@ -10,6 +10,7 @@ import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { criarAdministracao, nivel } from "./igrejas.js";
+import { criarMural } from "./mural.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -71,6 +72,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   const contaDe = (res: Response) => res.locals.conta as Conta;
   const repoDe = (res: Response) => criarRepositorio(db, contaDe(res).id);
+  const muralDe = (res: Response) => {
+    const { id, vinculo } = contaDe(res);
+    return criarMural(db, { id, vinculo: vinculo! });
+  };
   const igrejaDe = (res: Response) => {
     const { id, vinculo } = contaDe(res);
     return criarAdministracao(db, { id, vinculo: vinculo! });
@@ -191,6 +196,11 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
 
+  api.put("/conta/nome", async (req, res) => {
+    await contas.mudarNome(contaDe(res).id, esquemas.nomePessoa.parse(req.body).nome);
+    res.status(204).end();
+  });
+
   // Quem espera aprovação ou foi suspenso só mexe na própria conta. As ferramentas de preparo
   // ficam para pregadores e professores; a Bíblia, o panorama e os destaques são de todos.
   const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|lembretes|projecao|revistas|licoes)(\/|$)/;
@@ -206,6 +216,21 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     next();
   });
 
+  api.get("/mural", async (req, res) => {
+    const departamento = req.query.departamento === undefined ? undefined : esquemas.id.parse(req.query.departamento);
+    const mural = muralDe(res);
+    res.json({ publicacoes: await mural.listar(departamento), escopos: await mural.escopos() });
+  });
+  api.post("/mural", async (req, res) => {
+    res.status(201).json(await muralDe(res).publicar(esquemas.novaPublicacao.parse(req.body)));
+  });
+  api.delete("/mural/:id", async (req, res) => {
+    await muralDe(res).apagar(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.get("/departamentos/:id", async (req, res) => {
+    res.json(await muralDe(res).departamento(esquemas.id.parse(req.params.id)));
+  });
   api.get("/igreja", async (_req, res) => {
     res.json(await igrejaDe(res).ver());
   });

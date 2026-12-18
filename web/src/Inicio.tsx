@@ -7,6 +7,7 @@ import { CartaoMensagem, capaDe, NovaMensagem, resumoDe } from "./CartaoMensagem
 import { Secao } from "./Casca";
 import { Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
+import { Mural, PedirNome } from "./Mural";
 import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
@@ -40,11 +41,15 @@ function InicioDeMembro() {
           <Link className="botao" to="/panorama">Panorama bíblico</Link>
         </div>
       </section>
+      <PedirNome />
       <div className="inicio-colunas">
+        <Mural resumo />
         <Secao titulo="Seus departamentos" acao={<Link to="/igreja">Ver a igreja</Link>}>
           {v.departamentos.length ? (
             <ul className="etiquetas">
-              {v.departamentos.map((d) => <li key={d.id}>{d.nome}{d.lider && <strong> · líder</strong>}</li>)}
+              {v.departamentos.map((d) => (
+                <li key={d.id}><Link to={`/departamentos/${d.id}`}>{d.nome}{d.lider && <strong> · líder</strong>}</Link></li>
+              ))}
             </ul>
           ) : (
             <p className="discreto">Você ainda não participa de nenhum departamento.</p>
@@ -150,6 +155,8 @@ function InicioDePregador() {
 
       {mensagens && (
         <div className="inicio-colunas">
+          <PedirNome />
+          <Mural resumo />
           {outras.length > 0 && (
             <Secao titulo="Mensagens recentes" acao={<Link to="/mensagens">Ver todas</Link>}>
               <ul className="cartoes">{outras.map((m) => <CartaoMensagem key={m.id} mensagem={m} />)}</ul>

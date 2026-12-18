@@ -89,6 +89,7 @@ export async function vincularNovaConta(
 export interface Pessoa {
   id: string;
   email: string;
+  nome: string;
   papel: Papel;
   situacao: Situacao;
   congregacao_id: string;
@@ -201,9 +202,9 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       if (!admin && papel !== "pastor") throw new ErroHttp(403, "Só o pastor e a administração veem a lista de pessoas.");
       const filtro = admin ? "m.igreja_id = $1" : "m.congregacao_id = $1";
       const pessoas = await db.query<Omit<Pessoa, "departamentos">>(
-        `SELECT u.id, u.email, m.papel, m.situacao, m.congregacao_id, m.entrou_em
+        `SELECT u.id, u.email, u.nome, m.papel, m.situacao, m.congregacao_id, m.entrou_em
            FROM membros m JOIN usuarios u ON u.id = m.usuario_id WHERE ${filtro}
-          ORDER BY m.situacao = 'pendente' DESC, u.email`,
+          ORDER BY m.situacao = 'pendente' DESC, coalesce(nullif(u.nome, ''), u.email)`,
         [admin ? igreja.id : congregacao.id],
       );
       const ligacoes = await db.query<{ usuario_id: string; id: string; lider: boolean }>(

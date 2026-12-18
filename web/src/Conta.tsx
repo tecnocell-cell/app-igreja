@@ -246,6 +246,7 @@ function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
   const [senha, setSenha] = useState("");
   const [convite, setConvite] = useState(conviteDoLink);
   const [igreja, setIgreja] = useState("");
+  const [nome, setNome] = useState("");
   const { enviando, erro, enviar } = useEnvio();
   const id = useId();
   const criando = modo === "criar";
@@ -255,7 +256,7 @@ function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
       className="formulario"
       onSubmit={(e) =>
         enviar(e, async () =>
-          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja } : { convite }) : api.entrar(email, senha))),
+          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja, nome } : { convite, nome }) : api.entrar(email, senha))),
         )
       }
     >
@@ -263,6 +264,12 @@ function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
         <div>
           <label htmlFor={`${id}-igreja`}>Nome da igreja</label>
           <input id={`${id}-igreja`} maxLength={120} required autoComplete="organization" value={igreja} onChange={(e) => setIgreja(e.target.value)} />
+        </div>
+      )}
+      {criando && (
+        <div>
+          <label htmlFor={`${id}-nome`}>Seu nome</label>
+          <input id={`${id}-nome`} maxLength={100} required autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} />
         </div>
       )}
       {criando && !primeira && (
@@ -382,6 +389,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
   return (
     <Dialogo rotulo="Conta" aoFechar={aoFechar}>
       <h2>Conta</h2>
+      {conta.nome && <p><strong>{conta.nome}</strong></p>}
       <p>{conta.email}</p>
       {v && (
         <p className="discreto">

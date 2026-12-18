@@ -14,6 +14,7 @@ import { Escola } from "./Escola";
 import { Exportar } from "./Exportar";
 import { CriarPregacao } from "./CriarPregacao";
 import { TelaIgreja } from "./Igreja";
+import { TelaDepartamento } from "./Mural";
 import { ImportarPregacao } from "./ImportarPregacao";
 import { ImportarRevista } from "./ImportarRevista";
 import { Inicio } from "./Inicio";
@@ -89,6 +90,7 @@ function AppComConta() {
           <Route path="/escola" element={preparo(<Escola />)} />
           <Route path="/agenda" element={preparo(<Agenda />)} />
           <Route path="/igreja" element={<TelaIgreja />} />
+          <Route path="/departamentos/:id" element={<TelaDepartamento />} />
         </Route>
         <Route path="/mensagens/:id" element={preparo(<RotaEditor />)} />
         <Route path="/mensagens/:id/slides" element={preparo(<RotaSlides />)} />
