@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { criarApp } from "../src/app.js";
 import { montarRascunho, NOMES_DOS_LIVROS } from "../src/criacao.js";
+import { cadastrar } from "./cadastro.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 import { criarCriadorComIa, criarImportadorComIa } from "../src/ia.js";
 import { chamadas, dividir, montar, separarSemIa, type TopicoDoPlano } from "../src/importacao.js";
@@ -147,7 +148,7 @@ async function chamar(metodo: string, rota: string, corpo?: unknown, { quem = co
   });
   return { status: r.status, corpo: await r.json().catch(() => null), cookie: r.headers.get("set-cookie")?.split(";")[0] ?? "" };
 }
-const novaConta = async (email: string) => (await chamar("POST", "/conta", { email, senha: "12345678" }, { quem: "" })).cookie;
+const novaConta = async (email: string) => (await cadastrar(db, base, email)).cookie;
 const total = async () => (await chamar("GET", "/mensagens")).corpo.length;
 
 test("rota: importa sem IA, com slides e texto original, só para quem importou", async () => {

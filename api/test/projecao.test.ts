@@ -3,6 +3,7 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
+import { cadastrar } from "./cadastro.js";
 import { abrirPglite, migrar, type Db } from "../src/db.js";
 
 let db: Db;
@@ -36,7 +37,7 @@ async function chamar(metodo: string, rota: string, corpo?: unknown, cookie = an
   return { status: r.status, corpo: texto ? JSON.parse(texto) : null, cookie: r.headers.get("set-cookie")?.split(";")[0] ?? "" };
 }
 
-const novaConta = async (email: string) => (await chamar("POST", "/conta", { email, senha: "12345678" }, "")).cookie;
+const novaConta = async (email: string) => (await cadastrar(db, base, email)).cookie;
 
 async function novaMensagem(cookie = ana) {
   const { corpo: m } = await chamar("POST", "/mensagens", { titulo: "Graça", texto_base: "2 Co 12:9" }, cookie);

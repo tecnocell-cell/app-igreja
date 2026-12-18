@@ -9,6 +9,7 @@ import { ErroHttp } from "./erros.js";
 import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
+import { criarAdministracao, nivel } from "./igrejas.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -19,7 +20,6 @@ import { escrever, Transmissao } from "./transmissao.js";
 
 export interface Opcoes {
   pastaWeb?: string;
-  cadastroFechado?: boolean;
   /** Só envia o cookie de login por HTTPS. */
   cookieSeguro?: boolean;
   /** Quantos proxies confiáveis ficam na frente da API. */
@@ -43,8 +43,8 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, cadastroFechado = false, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
-  const contas = criarContas(db, cadastroFechado);
+  const { pastaWeb, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const contas = criarContas(db);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
   const limiteEndereco = new Limite(60, QUINZE_MINUTOS);
@@ -71,6 +71,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   const contaDe = (res: Response) => res.locals.conta as Conta;
   const repoDe = (res: Response) => criarRepositorio(db, contaDe(res).id);
+  const igrejaDe = (res: Response) => {
+    const { id, vinculo } = contaDe(res);
+    return criarAdministracao(db, { id, vinculo: vinculo! });
+  };
 
   const opcoesCookie = { httpOnly: true, sameSite: "lax", secure: cookieSeguro, path: "/" } as const;
   const enviarCookie = (res: Response, token: string) =>
@@ -184,6 +188,65 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     limiteConta.contar(id);
     await contas.trocarSenha(id, atual, nova, tokenDe(req)!);
     limiteConta.zerar(id);
+    res.status(204).end();
+  });
+
+  // Quem espera aprovação ou foi suspenso só mexe na própria conta. As ferramentas de preparo
+  // ficam para pregadores e professores; a Bíblia, o panorama e os destaques são de todos.
+  const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|lembretes|projecao|revistas|licoes)(\/|$)/;
+  api.use((req, res, next) => {
+    const { vinculo } = contaDe(res);
+    if (vinculo?.situacao !== "ativo") {
+      throw new ErroHttp(403, vinculo?.situacao === "bloqueado"
+        ? "Seu acesso está suspenso. Fale com o pastor da sua congregação."
+        : "Seu cadastro ainda espera a aprovação do pastor da sua congregação.");
+    }
+    const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
+    if (prepara && nivel(vinculo.papel) < nivel("pregador")) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
+    next();
+  });
+
+  api.get("/igreja", async (_req, res) => {
+    res.json(await igrejaDe(res).ver());
+  });
+  api.patch("/igreja", async (req, res) => {
+    await igrejaDe(res).renomear(esquemas.nome.parse(req.body).nome);
+    res.status(204).end();
+  });
+  api.post("/igreja/congregacoes", async (req, res) => {
+    res.status(201).json(await igrejaDe(res).novaCongregacao(esquemas.nome.parse(req.body).nome));
+  });
+  api.patch("/congregacoes/:id", async (req, res) => {
+    await igrejaDe(res).renomearCongregacao(esquemas.id.parse(req.params.id), esquemas.nome.parse(req.body).nome);
+    res.status(204).end();
+  });
+  api.post("/congregacoes/:id/convite", async (req, res) => {
+    res.json(await igrejaDe(res).novoConvite(esquemas.id.parse(req.params.id)));
+  });
+  api.delete("/congregacoes/:id", async (req, res) => {
+    await igrejaDe(res).excluirCongregacao(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/igreja/departamentos", async (req, res) => {
+    res.status(201).json(await igrejaDe(res).novoDepartamento(esquemas.nome.parse(req.body).nome));
+  });
+  api.patch("/departamentos/:id", async (req, res) => {
+    await igrejaDe(res).renomearDepartamento(esquemas.id.parse(req.params.id), esquemas.nome.parse(req.body).nome);
+    res.status(204).end();
+  });
+  api.delete("/departamentos/:id", async (req, res) => {
+    await igrejaDe(res).excluirDepartamento(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.get("/pessoas", async (_req, res) => {
+    res.json(await igrejaDe(res).pessoas());
+  });
+  api.patch("/pessoas/:id", async (req, res) => {
+    await igrejaDe(res).editarPessoa(esquemas.id.parse(req.params.id), esquemas.edicaoPessoa.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/pessoas/:id", async (req, res) => {
+    await igrejaDe(res).recusar(esquemas.id.parse(req.params.id));
     res.status(204).end();
   });
 
@@ -384,7 +447,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/explicacoes/:livro/:capitulo/:versiculo", async (req, res) => {
     const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
     const explicacao = (await explicacoes.guardada(livro, capitulo, versiculo)) ?? null;
-    res.json({ explicacao, pode_gerar: explicacoes.disponivel });
+    // Cada explicação custa dinheiro: quem pede são os pregadores e professores.
+    const pode_gerar = explicacoes.disponivel && nivel(contaDe(res).vinculo!.papel) >= nivel("pregador");
+    res.json({ explicacao, pode_gerar });
   });
   api.post("/explicacoes/:livro/:capitulo/:versiculo", async (req, res) => {
     const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);

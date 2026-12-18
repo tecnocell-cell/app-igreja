@@ -22,7 +22,7 @@ async function redefinir() {
   const db = await abrirBanco();
   try {
     await migrar(db);
-    if (!(await criarContas(db, true).redefinirSenha(lido.data, senha))) return `Não há conta com o e-mail ${lido.data}.`;
+    if (!(await criarContas(db).redefinirSenha(lido.data, senha))) return `Não há conta com o e-mail ${lido.data}.`;
   } finally {
     await db.close();
   }

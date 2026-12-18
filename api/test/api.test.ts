@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
 import { criarContas } from "../src/contas.js";
+import { cadastrar } from "./cadastro.js";
 import { abrirPglite, abrirPostgres, migrar, type Db } from "../src/db.js";
 
 let db: Db;
@@ -176,7 +177,6 @@ test("sem login, só a situação da conta responde", async () => {
   assert.deepEqual((await chamar("GET", "/conta", undefined, "")).corpo, {
     conta: null,
     primeira: false,
-    cadastro_aberto: true,
   });
   assert.equal((await chamar("GET", "/conta")).corpo.conta.email, ana.email);
 });
@@ -184,13 +184,13 @@ test("sem login, só a situação da conta responde", async () => {
 test("a primeira conta assume os dados antigos; as outras começam vazias", async () => {
   assert.equal((await chamar("GET", "/mensagens?busca=Antiga")).corpo.length, 1);
   assert.deepEqual((await chamar("GET", "/marcacoes/GEN/1")).corpo, [{ versiculo: 1, cor: "rosa" }]);
-  const { cookie } = await chamar("POST", "/conta", { email: "vazia@exemplo.com", senha: "12345678" }, "");
+  const { cookie } = await cadastrar(db, base, "vazia@exemplo.com");
   assert.deepEqual((await chamar("GET", "/mensagens", undefined, cookie)).corpo, []);
   assert.deepEqual((await chamar("GET", "/marcacoes/GEN/1", undefined, cookie)).corpo, []);
 });
 
 test("uma pessoa não lê nem altera o que é de outra", async () => {
-  const { cookie: bia } = await chamar("POST", "/conta", { email: "bia@exemplo.com", senha: "senha-da-bia" }, "");
+  const { cookie: bia } = await cadastrar(db, base, "bia@exemplo.com", "senha-da-bia");
   const { id, ids } = await mensagemCom("A", "B");
   for (const [metodo, rota, corpo] of [
     ["GET", `/mensagens/${id}`, undefined],
@@ -245,7 +245,7 @@ test("senha errada e conta inexistente dão a mesma resposta", async () => {
 
 test("trava depois de muitas senhas erradas, mesmo ao mesmo tempo", async () => {
   const alvo = { email: "alvo@exemplo.com", senha: "senha-certa" };
-  await chamar("POST", "/conta", alvo, "");
+  await cadastrar(db, base, alvo.email, alvo.senha);
   const tentativas = await Promise.all(
     Array.from({ length: 12 }, () => chamar("POST", "/conta/entrar", { ...alvo, senha: "errada" }, "")),
   );
@@ -256,7 +256,7 @@ test("trava depois de muitas senhas erradas, mesmo ao mesmo tempo", async () => 
 
 test("trocar a senha exige a atual e desconecta os outros aparelhos", async () => {
   const davi = { email: "davi@exemplo.com", senha: "senha-antiga" };
-  const celular = (await chamar("POST", "/conta", davi, "")).cookie;
+  const celular = (await cadastrar(db, base, davi.email, davi.senha)).cookie;
   const tablet = (await chamar("POST", "/conta/entrar", davi, "")).cookie;
   const trocar = (atual: string) => chamar("PUT", "/conta/senha", { atual, nova: "senha-nova" }, tablet);
   assert.equal((await trocar("errada")).status, 403);
@@ -266,13 +266,13 @@ test("trocar a senha exige a atual e desconecta os outros aparelhos", async () =
   assert.equal((await chamar("POST", "/conta/entrar", davi, "")).status, 403);
   assert.equal((await chamar("POST", "/conta/entrar", { ...davi, senha: "senha-nova" }, "")).status, 200);
 
-  assert.equal(await criarContas(db, true).redefinirSenha(davi.email, "outra-senha"), true);
+  assert.equal(await criarContas(db).redefinirSenha(davi.email, "outra-senha"), true);
   assert.equal((await chamar("GET", "/mensagens", undefined, tablet)).status, 401);
-  assert.equal(await criarContas(db, true).redefinirSenha("ninguem@exemplo.com", "outra-senha"), false);
+  assert.equal(await criarContas(db).redefinirSenha("ninguem@exemplo.com", "outra-senha"), false);
 });
 
 test("sessão vencida não vale; sessão em uso é renovada", async () => {
-  const { cookie, corpo } = await chamar("POST", "/conta", { email: "eva@exemplo.com", senha: "12345678" }, "");
+  const { cookie, corpo } = await cadastrar(db, base, "eva@exemplo.com");
   const validade = (dias: number) =>
     db.query("UPDATE sessoes_login SET expira_em = now() + $2 * interval '1 day' WHERE usuario_id = $1", [corpo.id, dias]);
   assert.equal((await chamar("GET", "/mensagens", undefined, cookie)).setCookie, "");
@@ -288,17 +288,20 @@ test("recusa alterações vindas de outro site", async () => {
   assert.equal((await chamar("POST", "/mensagens", { titulo: "x" }, cookieDaAna, deFora)).status, 403);
 });
 
-test("com o cadastro fechado, só a primeira conta pode ser criada, uma única vez", async () => {
+test("sem código de convite, só a primeira conta pode ser criada, uma única vez", async () => {
   const outro = await abrirPglite();
   try {
     await migrar(outro);
-    const contas = criarContas(outro, true);
-    assert.deepEqual(await contas.situacao(), { primeira: true, cadastro_aberto: true });
+    const contas = criarContas(outro);
+    assert.deepEqual(await contas.situacao(), { primeira: true });
     const resultados = await Promise.allSettled(
-      ["a", "b", "c"].map((n) => contas.criar({ email: `${n}@exemplo.com`, senha: "12345678" })),
+      ["a", "b", "c"].map((n) => contas.criar({ email: `${n}@exemplo.com`, senha: "12345678", igreja: "Igreja Teste" })),
     );
+    const criada = resultados.find((r) => r.status === "fulfilled");
     assert.equal(resultados.filter((r) => r.status === "fulfilled").length, 1);
-    assert.deepEqual(await contas.situacao(), { primeira: false, cadastro_aberto: false });
+    assert.equal(criada?.value.conta.vinculo?.papel, "admin");
+    assert.equal(criada?.value.conta.vinculo?.igreja.nome, "Igreja Teste");
+    assert.deepEqual(await contas.situacao(), { primeira: false });
   } finally {
     await outro.close();
   }

@@ -21,7 +21,6 @@ const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 
 const app = criarApp(db, {
   pastaWeb: fileURLToPath(new URL("../../web/dist", import.meta.url)),
-  cadastroFechado: process.env.CADASTRO === "fechado",
   cookieSeguro: process.env.NODE_ENV === "production",
   proxies: Number(process.env.PROXIES ?? 0),
   gerarComIa: temChave ? criarGeradorComIa(process.env.IA_MODELO) : undefined,

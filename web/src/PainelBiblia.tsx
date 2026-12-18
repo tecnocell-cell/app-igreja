@@ -5,6 +5,7 @@ import { api, textoDoErro, type Cor, type Verso } from "./api";
 import { carregarLivro, lerReferencia, livros, nomeDoLivro, type Capitulos, type Local } from "./biblia";
 import { BaixarEstudo } from "./BaixarEstudo";
 import { Dialogo, Icone } from "./componentes";
+import { podePreparar, useConta } from "./Conta";
 import {
   destacarTermos, escreverReferencia, originalDoCapitulo, procurarNaBiblia,
   type Achado, type PalavraOriginal,
@@ -61,6 +62,7 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
   /** Só existe com uma projeção em andamento. */
   aoProjetar?: (referencia: string, versos: Verso[]) => void;
 }) {
+  const prepara = podePreparar(useConta());
   const [leitura, setLeitura] = useState<{ local: Local; capitulos: Capitulos }>();
   const [busca, setBusca] = useState("");
   const [aviso, setAviso] = useState("");
@@ -504,7 +506,7 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
       versiculo={ativo}
       texto={textoAtivo}
       ir={seguir}
-      aoCriarMensagem={aoFechar ? undefined : () => void criarMensagem(`${nomeDoLivro(local.livro)} ${local.capitulo}:${ativo}`)}
+      aoCriarMensagem={aoFechar || !prepara ? undefined : () => void criarMensagem(`${nomeDoLivro(local.livro)} ${local.capitulo}:${ativo}`)}
     />
   );
   const visaoGeral = panorama && local && (

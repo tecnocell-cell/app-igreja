@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, textoDoErro, type Explicacao } from "./api";
 import { nomeDoLivro, type Local } from "./biblia";
 import { Icone } from "./componentes";
+import { podePreparar, useConta } from "./Conta";
 import {
   carregarLexico, emHebraico, escreverReferencia, MAXIMO_DE_OCORRENCIAS, ondeAparece, originalDoCapitulo, referenciasDe,
   type Lexico, type PalavraOriginal,
@@ -102,6 +103,7 @@ function ExplicacaoDoVersiculo({ livro, capitulo, versiculo }: { livro: string; 
   const [guardada, tentar] = useCarga(
     useCallback(() => api.explicacao(livro, capitulo, versiculo), [livro, capitulo, versiculo]),
   );
+  const conta = useConta();
   const [nova, setNova] = useState<Explicacao>();
   const [gerando, setGerando] = useState(false);
   const [erro, setErro] = useState("");
@@ -138,6 +140,9 @@ function ExplicacaoDoVersiculo({ livro, capitulo, versiculo }: { livro: string; 
     );
   }
   if (!guardada.dados) return <p className="discreto">Carregando…</p>;
+  if (!guardada.dados.pode_gerar && !podePreparar(conta)) {
+    return <p className="discreto">Este versículo ainda não tem explicação. As explicações são pedidas por pregadores e professores.</p>;
+  }
   if (!guardada.dados.pode_gerar) {
     return <p className="discreto">A explicação usa inteligência artificial, que ainda não está ligada neste servidor. O restante do estudo funciona sem ela.</p>;
   }

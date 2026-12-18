@@ -11,7 +11,8 @@
     "start": "npm run start -w api",
     "test": "npm run test -w api && npm run test -w web",
     "typecheck": "npm run typecheck -w api && npm run typecheck -w web",
-    "senha": "npm run senha -w api --"
+    "senha": "npm run senha -w api --",
+    "igreja": "npm run igreja -w api --"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PAPEIS } from "./igrejas.js";
 
 // Mensagens de validação em português.
 z.config(z.locales.pt());
@@ -44,7 +45,22 @@ export const corMarcacao = z.strictObject({ cor: z.enum(["amarelo", "verde", "ro
 export const email = z.string().trim().toLowerCase().max(254).pipe(z.email("E-mail inválido"));
 const senhaNova = z.string().min(8, "A senha precisa ter pelo menos 8 caracteres").max(200);
 const senhaAtual = z.string().min(1, "Informe a senha").max(200);
-export const novaConta = z.strictObject({ email, senha: senhaNova });
+export const novaConta = z.strictObject({
+  email,
+  senha: senhaNova,
+  convite: z.string().max(40).optional(),
+  igreja: texto(120).trim().optional(),
+});
+export const nome = z.strictObject({ nome: texto(120).trim().min(1, "Informe o nome") });
+export const edicaoPessoa = z
+  .strictObject({
+    papel: z.enum(PAPEIS),
+    situacao: z.enum(["ativo", "bloqueado"]),
+    congregacao_id: id,
+    departamentos: z.array(z.strictObject({ id, lider: z.boolean() })).max(100),
+  })
+  .partial()
+  .refine(naoVazio, semCampos);
 export const entrada = z.strictObject({ email, senha: senhaAtual });
 export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
 

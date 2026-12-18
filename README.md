@@ -38,6 +38,7 @@ api/  Express 5 + TypeScript
   src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
   src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
   src/app.ts        rotas e tratamento de erros; serve web/dist
 web/  React + Vite + vite-plugin-pwa
@@ -51,6 +52,7 @@ web/  React + Vite + vite-plugin-pwa
   src/TextoFormatado.tsx, silabas.ts    texto justificado do púlpito, com subtítulos e citações destacados
   src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
   src/CriarPregacao.tsx                 pedido de rascunho pelo tema
+  src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, congregações e departamentos
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
   src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
@@ -94,9 +96,26 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET · POST /api/revistas` · `PATCH · DELETE /api/revistas/:id` | revistas com o resumo das lições, criar com lições, editar, excluir |
 | `POST /api/revistas/:id/licoes` · `GET · PATCH · DELETE /api/licoes/:id` | juntar lições, ler com o texto, editar, excluir |
 | `GET · PUT /api/plano-estudo` | cronograma e andamento do panorama |
+| `GET · PATCH /api/igreja` | a igreja da pessoa, com congregações (o código só para quem aprova) e departamentos; renomear |
+| `POST /api/igreja/congregacoes` · `PATCH · DELETE /api/congregacoes/:id` · `POST /api/congregacoes/:id/convite` | congregações e troca do código |
+| `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
+| `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas que o pastor ou a administração cuidam; aprovar, mudar acesso, suspender; recusar pedido |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
 | `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
+
+## Igrejas e níveis
+
+- **Igreja (sede) → congregações → pessoas.** Os departamentos são da igreja; cada pessoa participa deles na própria congregação
+  e pode ser líder. Uma igreja nunca vê nada de outra, mesmo no mesmo servidor.
+- **Níveis:** membro (Bíblia, panorama, estudo, destaques, igreja), pregador ou professor (também mensagens, slides, telão,
+  agenda, Escola Bíblica e explicações por IA), pastor da congregação (aprova entradas e cuida das pessoas dela, até pregador)
+  e administração da igreja (tudo, inclusive congregações, departamentos e pastores). Ninguém muda o próprio acesso.
+- **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
+  `/?convite=CÓDIGO`) e esperam a aprovação. Recusar apaga o pedido; suspender corta o acesso na hora, sem apagar nada.
+- **Outra igreja no mesmo servidor:** `npm run igreja -- "Nome da igreja"` mostra um código de uso único para a administração dela.
+- Quem já usava o app antes disto entra em "Minha igreja": a conta mais antiga fica na administração e as outras como pregadores.
+- As pregações, os destaques e o cronograma continuam pessoais.
 
 ## Login
 
@@ -105,7 +124,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 - O login dura 90 dias sem uso e se renova quando o app é usado. Trocar a senha desconecta os outros aparelhos.
 - A senha é guardada com scrypt e a sessão num cookie que a página não consegue ler; o banco guarda só o resumo do token.
 - Dez senhas erradas em 15 minutos travam aquele e-mail naquele endereço. A contagem fica na memória de um processo só.
-- A primeira conta criada assume o que foi feito antes de existir login.
+- A primeira conta criada assume o que foi feito antes de existir login e cria a igreja.
 - O e-mail não é confirmado, e não há envio de e-mail: senha esquecida se resolve com `npm run senha`.
 
 ## Telão
@@ -249,7 +268,7 @@ foi pregada, o formulário avisa.
 ## Antes de publicar
 
 - Use HTTPS: instalar em tablet ou celular exige, e com `NODE_ENV=production` o login só funciona com ele.
-- Crie a sua conta logo após publicar. Depois, `CADASTRO=fechado` impede que desconhecidos criem outras.
+- Crie a sua conta logo após publicar: a primeira conta cria a igreja e fica com a administração. Depois, só entra quem tem código de convite.
 - Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
 - Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
 - O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.

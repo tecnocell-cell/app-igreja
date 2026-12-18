@@ -5,6 +5,7 @@ const desenhos = {
   lista: "M5 4h14v16H5zM9 9h6M9 13h6",
   agenda: "M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7",
   conta: "M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c1-3.5 4-5 7.5-5s6.5 1.5 7.5 5",
+  igreja: "M12 2.5v4.5M10 4.5h4M4.5 21V11.5L12 7l7.5 4.5V21zM10 21v-5h4v5",
   criar: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M6 4v4M4 6h4",
   importar: "M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16",
   exportar: "M12 15V4M7.5 8.5L12 4l4.5 4.5M4 19h16",

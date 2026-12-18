@@ -3,6 +3,7 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import { criarApp } from "../src/app.js";
+import { cadastrar } from "./cadastro.js";
 import { abrirPglite, abrirPostgres, migrar, type Db } from "../src/db.js";
 
 let db: Db;
@@ -19,8 +20,8 @@ before(async () => {
     servidor = criarApp(db).listen(0, "127.0.0.1", () => pronto());
   });
   base = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}/api`;
-  ana = (await chamar("POST", "/conta", { email: "ana.escola@exemplo.com", senha: "senha-da-ana" })).cookie;
-  beto = (await chamar("POST", "/conta", { email: "beto.escola@exemplo.com", senha: "senha-do-beto" })).cookie;
+  ana = (await cadastrar(db, base, "ana.escola@exemplo.com")).cookie;
+  beto = (await cadastrar(db, base, "beto.escola@exemplo.com")).cookie;
 });
 after(async () => {
   servidor.closeAllConnections();

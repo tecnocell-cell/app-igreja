@@ -1,15 +1,24 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
 import { conferirSenha, gerarHash } from "./senhas.js";
 
 export interface Conta {
   id: string;
   email: string;
+  /** A igreja, a congregação e o papel. Só falta em conta apagada no meio do caminho. */
+  vinculo: Vinculo | null;
 }
 export interface Credenciais {
   email: string;
   senha: string;
+}
+export interface Cadastro extends Credenciais {
+  /** Código da congregação, ou o de administração de uma igreja nova. */
+  convite?: string;
+  /** Nome da igreja, usado só pela primeira conta do sistema. */
+  igreja?: string;
 }
 
 export const DIAS_DE_SESSAO = 90;
@@ -27,29 +36,29 @@ async function abrirSessao(ex: Executor, usuarioId: string) {
   return token;
 }
 
-export function criarContas(db: Db, cadastroFechado: boolean) {
+export function criarContas(db: Db) {
   const haContas = async (ex: Executor) =>
     (await ex.query<{ ha: boolean }>("SELECT EXISTS (SELECT 1 FROM usuarios) AS ha"))[0]!.ha;
 
   return {
-    /** Com o cadastro fechado, ainda é possível criar a primeira conta. */
+    /** A primeira conta cria a igreja; as outras entram com código de convite. */
     async situacao() {
-      const primeira = !(await haContas(db));
-      return { primeira, cadastro_aberto: primeira || !cadastroFechado };
+      return { primeira: !(await haContas(db)) };
     },
 
-    async criar({ email, senha }: Credenciais) {
+    async criar({ email, senha, convite, igreja }: Cadastro) {
       const hash = await gerarHash(senha);
       return db.tx(async (tx) => {
         // Uma criação por vez: só uma conta pode ser a primeira.
         await tx.exec("LOCK TABLE usuarios IN SHARE ROW EXCLUSIVE MODE");
         const primeira = !(await haContas(tx));
-        if (!primeira && cadastroFechado) throw new ErroHttp(403, "O cadastro de novas contas está fechado.");
-        const [conta] = await tx.query<Conta>(
+        const [usuario] = await tx.query<Omit<Conta, "vinculo">>(
           "INSERT INTO usuarios (email, senha_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id, email",
           [email, hash],
         );
-        if (!conta) throw new ErroHttp(409, "Já existe uma conta com este e-mail.");
+        if (!usuario) throw new ErroHttp(409, "Já existe uma conta com este e-mail.");
+        await vincularNovaConta(tx, usuario.id, { primeira, convite, igreja });
+        const conta: Conta = { ...usuario, vinculo: await vinculoDe(tx, usuario.id) };
         if (primeira) {
           await tx.query("UPDATE mensagens SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
           await tx.query("UPDATE marcacoes SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
@@ -59,18 +68,18 @@ export function criarContas(db: Db, cadastroFechado: boolean) {
     },
 
     async entrar({ email, senha }: Credenciais) {
-      const [usuario] = await db.query<Conta & { senha_hash: string }>(
+      const [usuario] = await db.query<{ id: string; email: string; senha_hash: string }>(
         "SELECT id, email, senha_hash FROM usuarios WHERE email = $1",
         [email],
       );
       if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, "E-mail ou senha incorretos.");
-      const conta: Conta = { id: usuario!.id, email: usuario!.email };
+      const conta: Conta = { id: usuario!.id, email: usuario!.email, vinculo: await vinculoDe(db, usuario!.id) };
       return { conta, token: await abrirSessao(db, conta.id) };
     },
 
     /** Diz de quem é o token. `renovada` avisa que a validade foi estendida (no máximo uma vez por dia). */
     async daSessao(token: string) {
-      const [linha] = await db.query<Conta & { renovar: boolean }>(
+      const [linha] = await db.query<{ id: string; email: string; renovar: boolean }>(
         `SELECT u.id, u.email, s.expira_em < now() + ${VALIDADE} - interval '1 day' AS renovar
            FROM sessoes_login s JOIN usuarios u ON u.id = s.usuario_id
           WHERE s.token_hash = $1 AND s.expira_em > now()`,
@@ -80,7 +89,8 @@ export function criarContas(db: Db, cadastroFechado: boolean) {
       if (linha.renovar) {
         await db.query(`UPDATE sessoes_login SET expira_em = now() + ${VALIDADE} WHERE token_hash = $1`, [resumo(token)]);
       }
-      return { conta: { id: linha.id, email: linha.email } satisfies Conta, renovada: linha.renovar };
+      const conta: Conta = { id: linha.id, email: linha.email, vinculo: await vinculoDe(db, linha.id) };
+      return { conta, renovada: linha.renovar };
     },
 
     async sair(token: string) {
@@ -102,7 +112,7 @@ export function criarContas(db: Db, cadastroFechado: boolean) {
     async redefinirSenha(email: string, nova: string) {
       const hash = await gerarHash(nova);
       return db.tx(async (tx) => {
-        const [usuario] = await tx.query<Conta>(
+        const [usuario] = await tx.query<{ id: string }>(
           "UPDATE usuarios SET senha_hash = $2 WHERE email = $1 RETURNING id, email",
           [email, hash],
         );

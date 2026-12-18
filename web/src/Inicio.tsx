@@ -6,6 +6,7 @@ import { textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { CartaoMensagem, capaDe, NovaMensagem, resumoDe } from "./CartaoMensagem";
 import { Secao } from "./Casca";
 import { Icone } from "./componentes";
+import { podePreparar, useConta } from "./Conta";
 import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
@@ -18,6 +19,43 @@ function saudacao() {
 }
 
 export function Inicio() {
+  return podePreparar(useConta()) ? <InicioDePregador /> : <InicioDeMembro />;
+}
+
+/** Para quem não prega nem dá aula: a leitura, o estudo e a igreja. */
+function InicioDeMembro() {
+  const v = useConta().vinculo!;
+  return (
+    <main className="pagina pagina-larga">
+      <header className="inicio-topo">
+        <h1>{saudacao()}</h1>
+        <p className="discreto">{hoje.format(new Date())}</p>
+      </header>
+      <section className="destaque fundo-alvorada">
+        <p>{v.congregacao.nome} · {v.igreja.nome}</p>
+        <h2>Leia e estude a Palavra</h2>
+        <p>A Bíblia completa, com estudo de cada versículo, e o panorama bíblico com cronograma de leitura.</p>
+        <div className="destaque-acoes">
+          <Link className="botao principal" to="/biblia"><Icone nome="biblia" /> Abrir a Bíblia</Link>
+          <Link className="botao" to="/panorama">Panorama bíblico</Link>
+        </div>
+      </section>
+      <div className="inicio-colunas">
+        <Secao titulo="Seus departamentos" acao={<Link to="/igreja">Ver a igreja</Link>}>
+          {v.departamentos.length ? (
+            <ul className="etiquetas">
+              {v.departamentos.map((d) => <li key={d.id}>{d.nome}{d.lider && <strong> · líder</strong>}</li>)}
+            </ul>
+          ) : (
+            <p className="discreto">Você ainda não participa de nenhum departamento.</p>
+          )}
+        </Secao>
+      </div>
+    </main>
+  );
+}
+
+function InicioDePregador() {
   const [mensagens, setMensagens] = useState<MensagemResumo[]>();
   const [agenda, setAgenda] = useState<Compromisso[]>([]);
   const [doAparelho, setDoAparelho] = useState(false);

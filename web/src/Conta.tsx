@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useState, Fragment, type FormEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
-import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
+import { aoPerderSessao, api, definirConta, NOMES_DOS_PAPEIS, PAPEIS, semServidor, textoDoErro, type Conta, type Papel, type SituacaoConta } from "./api";
 import { Dialogo } from "./componentes";
 import { desligarLembretes } from "./lembretes";
 import { local } from "./local";
@@ -10,6 +10,17 @@ import { VersaoNova } from "./VersaoNova";
 
 const CHAVE_ABAS = "pregador:conta";
 const ContaAtual = createContext<Conta | undefined>(undefined);
+
+/** Quem está conectado. Só dentro de ExigeConta, onde a conta já está ativa. */
+export const useConta = () => useContext(ContaAtual)!;
+const alcanca = (conta: Conta, papel: Papel) => PAPEIS.indexOf(conta.vinculo?.papel ?? "membro") >= PAPEIS.indexOf(papel);
+/** Pregadores, professores e quem está acima: as ferramentas de preparo. */
+export const podePreparar = (conta: Conta) => alcanca(conta, "pregador");
+/** Pastores e a administração: aprovar entradas e cuidar das pessoas. */
+export const cuidaDePessoas = (conta: Conta) => alcanca(conta, "pastor");
+
+/** O código pode vir no link de convite: /?convite=ABCD2345. */
+const conviteDoLink = () => new URLSearchParams(location.search).get("convite") ?? "";
 
 /** Avisa as outras abas de quem está conectado (ver o ouvinte de "storage"). */
 function avisarAbas(id: string) {
@@ -41,7 +52,7 @@ async function descobrirConta(): Promise<SituacaoConta> {
     const conta = semServidor(erro) ? await local.lerValor<Conta>(CONTA_GUARDADA) : undefined;
     if (!conta) throw erro;
     definirConta(conta);
-    return { conta, primeira: false, cadastro_aberto: false };
+    return { conta, primeira: false };
   }
 }
 
@@ -127,6 +138,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   }
 
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
+  if (conta.vinculo?.situacao !== "ativo") return <TelaEspera conta={conta} />;
 
   return (
     <ContaAtual value={conta}>
@@ -146,8 +158,45 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   );
 }
 
+/** Quem pediu para entrar e ainda não foi aprovado, ou foi suspenso. */
+function TelaEspera({ conta }: { conta: Conta }) {
+  const saida = useEnvio();
+  const v = conta.vinculo;
+  return (
+    <main className="pagina entrada">
+      <p className="entrada-marca">
+        <img src="/icone.svg" alt="" width="40" height="40" /> Pregador
+      </p>
+      {v?.situacao === "bloqueado" ? (
+        <>
+          <h1>Acesso suspenso</h1>
+          <p>O acesso de {conta.email} {v && `à ${v.congregacao.nome}`} está suspenso. Fale com o pastor da sua congregação.</p>
+        </>
+      ) : (
+        <>
+          <h1>Quase lá</h1>
+          <p>
+            Seu pedido para entrar {v ? <>em <strong>{v.congregacao.nome}</strong> ({v.igreja.nome})</> : "na igreja"} foi enviado. Assim que o
+            pastor aprovar, o app abre para você.
+          </p>
+        </>
+      )}
+      {saida.erro && <p className="aviso" role="alert">{saida.erro}</p>}
+      <div className="dialogo-acoes">
+        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, async () => {
+          await api.sair();
+          await local.limpar();
+          avisarAbas("");
+          location.assign("/");
+        })}>Sair</button>
+        <button type="button" className="botao principal" onClick={() => location.reload()}>Já fui aprovado</button>
+      </div>
+    </main>
+  );
+}
+
 function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar: (conta: Conta) => Promise<void> }) {
-  const [modo, setModo] = useState<Modo>(situacao.primeira ? "criar" : "entrar");
+  const [modo, setModo] = useState<Modo>(situacao.primeira || conviteDoLink() ? "criar" : "entrar");
   const [ajuda, setAjuda] = useState(false);
   const criando = modo === "criar";
   return (
@@ -161,14 +210,15 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       </p>
       <h1>{criando ? "Criar conta" : "Entrar"}</h1>
       {situacao.primeira && criando && (
-        <p className="discreto">Esta é a primeira conta. Se já havia mensagens neste sistema, elas ficam com você.</p>
+        <p className="discreto">Esta é a primeira conta: ela cria a igreja e fica com a administração. Se já havia mensagens neste sistema, elas ficam com você.</p>
       )}
-      <Formulario key={modo} modo={modo} aoEntrar={aoEntrar} />
-      {situacao.cadastro_aberto && (
-        <button type="button" className="botao-texto" onClick={() => setModo(criando ? "entrar" : "criar")}>
-          {criando ? "Já tenho conta" : "Criar uma conta"}
-        </button>
+      {!situacao.primeira && criando && (
+        <p className="discreto">Use o código de convite que o pastor da sua congregação passar. Depois de criar a conta, espere ele aprovar.</p>
       )}
+      <Formulario key={modo} modo={modo} primeira={situacao.primeira} aoEntrar={aoEntrar} />
+      <button type="button" className="botao-texto" onClick={() => setModo(criando ? "entrar" : "criar")}>
+        {criando ? "Já tenho conta" : "Criar uma conta"}
+      </button>
       {!criando && (
         <button type="button" className="botao-texto" aria-expanded={ajuda} onClick={() => setAjuda(!ajuda)}>
           Esqueci a senha
@@ -186,13 +236,16 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
 
 type Modo = "entrar" | "criar";
 
-function Formulario({ modo, emailFixo, aoEntrar }: {
+function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
   modo: Modo;
   emailFixo?: string;
+  primeira?: boolean;
   aoEntrar: (conta: Conta) => Promise<void>;
 }) {
   const [email, setEmail] = useState(emailFixo ?? "");
   const [senha, setSenha] = useState("");
+  const [convite, setConvite] = useState(conviteDoLink);
+  const [igreja, setIgreja] = useState("");
   const { enviando, erro, enviar } = useEnvio();
   const id = useId();
   const criando = modo === "criar";
@@ -201,9 +254,33 @@ function Formulario({ modo, emailFixo, aoEntrar }: {
     <form
       className="formulario"
       onSubmit={(e) =>
-        enviar(e, async () => aoEntrar(await (criando ? api.criarConta(email, senha) : api.entrar(email, senha))))
+        enviar(e, async () =>
+          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja } : { convite }) : api.entrar(email, senha))),
+        )
       }
     >
+      {criando && primeira && (
+        <div>
+          <label htmlFor={`${id}-igreja`}>Nome da igreja</label>
+          <input id={`${id}-igreja`} maxLength={120} required autoComplete="organization" value={igreja} onChange={(e) => setIgreja(e.target.value)} />
+        </div>
+      )}
+      {criando && !primeira && (
+        <div>
+          <label htmlFor={`${id}-convite`}>Código de convite</label>
+          <input
+            id={`${id}-convite`}
+            className="codigo"
+            maxLength={40}
+            required
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            value={convite}
+            onChange={(e) => setConvite(e.target.value)}
+          />
+        </div>
+      )}
       <div>
         <label htmlFor={`${id}-email`}>E-mail</label>
         <input
@@ -292,6 +369,7 @@ function descreverGuardado({ mensagens, biblia }: { mensagens: number; biblia: b
 
 export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
   const conta = useContext(ContaAtual)!;
+  const v = conta.vinculo;
   const [trocando, setTrocando] = useState(false);
   const [trocou, setTrocou] = useState(false);
   const [atual, setAtual] = useState("");
@@ -305,6 +383,11 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
     <Dialogo rotulo="Conta" aoFechar={aoFechar}>
       <h2>Conta</h2>
       <p>{conta.email}</p>
+      {v && (
+        <p className="discreto">
+          {NOMES_DOS_PAPEIS[v.papel]} em {v.congregacao.nome}, {v.igreja.nome}.
+        </p>
+      )}
       {trocando ? (
         <form
           className="formulario"
