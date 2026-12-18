@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Dialogo, Icone } from "./componentes";
 import { JanelaConta, podePreparar, useConta } from "./Conta";
+import { Marca, useTituloDaIgreja } from "./Site";
 import { VersaoNova } from "./VersaoNova";
 
 type Destino = { para: string; nome: string; icone: Parameters<typeof Icone>[0]["nome"]; soLargo?: boolean };
@@ -27,7 +28,9 @@ function destinosDe(prepara: boolean): Destino[] {
 export function Casca() {
   const [conta, setConta] = useState(false);
   const [mais, setMais] = useState(false);
-  const prepara = podePreparar(useConta());
+  const minhaConta = useConta();
+  const prepara = podePreparar(minhaConta);
+  useTituloDaIgreja();
   const destinos = destinosDe(prepara);
   const caminho = useLocation().pathname;
   const emMais = destinos.some((d) => d.soLargo && d.para === caminho);
@@ -35,7 +38,7 @@ export function Casca() {
     <div className="casca">
       <nav className="menu" aria-label="Principal">
         <Link className="menu-marca" to="/">
-          <img src="/icone.svg" alt="" width="36" height="36" /> Pregador
+          <Marca nome={minhaConta.vinculo?.igreja.nome} />
         </Link>
         {destinos.map(({ para, nome, icone, soLargo }) => (
           <NavLink key={para} to={para} end={para === "/"} className={soLargo ? "so-largo" : undefined}>

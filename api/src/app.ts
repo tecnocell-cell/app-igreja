@@ -11,6 +11,7 @@ import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { criarAdministracao, nivel } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
+import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -124,6 +125,23 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (sessao?.renovada) enviarCookie(res, token!);
     res.json({ conta: sessao?.conta ?? null, ...(await contas.situacao()) });
   });
+  // Público: o site da igreja. Quem entrou vê o da sua igreja; visitantes, o da primeira deste servidor.
+  const igrejaDaVisita = async (req: Request) => {
+    const token = tokenDe(req);
+    return (token ? await contas.daSessao(token) : undefined)?.conta.vinculo?.igreja.id;
+  };
+  api.get("/site", async (req, res) => {
+    const site = await lerSite(db, await igrejaDaVisita(req));
+    if (!site) throw new ErroHttp(404, "Este servidor ainda não tem igreja.");
+    res.json(site);
+  });
+  api.get("/site/logo", async (req, res) => {
+    const logo = await lerLogo(db, await igrejaDaVisita(req));
+    if (!logo) throw new ErroHttp(404, "Sem logotipo.");
+    // O endereço leva a versão (?v=), então pode ficar guardado; "private" porque varia com quem entrou.
+    res.set({ "Content-Type": logo.tipo, "Cache-Control": "private, max-age=604800" }).send(logo.dados);
+  });
+
   api.post("/conta", async (req, res) => {
     const dados = esquemas.novaConta.parse(req.body);
     limiteEndereco.contar(req.ip ?? "");
@@ -233,6 +251,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.get("/departamentos/:id", async (req, res) => {
     res.json(await muralDe(res).departamento(esquemas.id.parse(req.params.id)));
+  });
+  api.put("/igreja/site", async (req, res) => {
+    await salvarSite(db, contaDe(res).vinculo, esquemas.site.parse(req.body));
+    res.status(204).end();
+  });
+  api.put("/igreja/logo", async (req, res) => {
+    await salvarLogo(db, contaDe(res).vinculo, esquemas.logo.parse(req.body).dados);
+    res.status(204).end();
   });
   api.get("/igreja", async (_req, res) => {
     res.json(await igrejaDe(res).ver());

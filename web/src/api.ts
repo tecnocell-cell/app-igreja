@@ -163,6 +163,8 @@ export interface Publicacao {
   inicio: string | null;
   local: string;
   fixado: boolean;
+  /** Evento que aparece também no site, para visitantes. */
+  publica: boolean;
   criado_em: string;
   congregacao_id: string | null;
   departamento_id: string | null;
@@ -175,10 +177,32 @@ export interface Escopo {
   departamento_id: string | null;
   nome: string;
 }
-export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "congregacao_id" | "departamento_id"> & {
+export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "publica" | "congregacao_id" | "departamento_id"> & {
   /** Para a notificação dizer a hora do evento no fuso de quem publicou. */
   fuso?: string;
 };
+export interface Horario {
+  dia: string;
+  hora: string;
+  nome: string;
+}
+/** O que a administração escreve para o site. */
+export interface DadosSite {
+  apresentacao: string;
+  horarios: Horario[];
+  endereco: string;
+  whatsapp: string;
+  instagram: string;
+  youtube: string;
+  facebook: string;
+  email: string;
+}
+export interface Site extends DadosSite {
+  nome: string;
+  /** Versão do logotipo; null quando não há. */
+  logo: string | null;
+  eventos: { titulo: string; texto: string; inicio: string; local: string; onde: string }[];
+}
 export interface Departamento {
   id: string;
   nome: string;
@@ -310,6 +334,10 @@ export const api = {
   departamento: (id: string, signal?: AbortSignal) => chamar<Departamento>("GET", `/departamentos/${id}`, undefined, { signal }),
   igreja: (signal?: AbortSignal) => chamar<Igreja>("GET", "/igreja", undefined, { signal }),
   renomearIgreja: (nome: string) => chamar<void>("PATCH", "/igreja", { nome }),
+  site: (signal?: AbortSignal) => chamar<Site>("GET", "/site", undefined, { signal }),
+  salvarSite: (dados: DadosSite) => chamar<void>("PUT", "/igreja/site", dados),
+  /** Imagem em base64, sem o "data:" do começo; null tira o logotipo. */
+  salvarLogo: (dados: string | null) => chamar<void>("PUT", "/igreja/logo", { dados }),
   novaCongregacao: (nome: string) => chamar<{ id: string }>("POST", "/igreja/congregacoes", { nome }),
   renomearCongregacao: (id: string, nome: string) => chamar<void>("PATCH", `/congregacoes/${id}`, { nome }),
   novoConvite: (id: string) => chamar<{ convite: string }>("POST", `/congregacoes/${id}/convite`),

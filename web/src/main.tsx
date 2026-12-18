@@ -4,7 +4,7 @@ import "./fontes.css";
 import "./estilo.css";
 import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchParams } from "react-router";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from "react-router";
 import { Agenda } from "./Agenda";
 import { Casca } from "./Casca";
 import { ExigeConta, podePreparar, useConta } from "./Conta";
@@ -25,6 +25,7 @@ import { PainelBiblia } from "./PainelBiblia";
 import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
+import { SiteIgreja } from "./Site";
 
 function RotaEditor() {
   const { id } = useParams();
@@ -100,6 +101,7 @@ function AppComConta() {
         <Route path="/criar" element={preparo(<CriarPregacao />)} />
         <Route path="/importar" element={preparo(<ImportarPregacao />)} />
         <Route path="/mensagens/:id/pregar" element={preparo(<RotaPregacao />)} />
+        <Route path="/entrar" element={<Navigate to="/" replace />} />
         <Route
           path="*"
           element={
@@ -123,6 +125,8 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         {/* O telão fica fora do login: ele entra com o código da projeção. */}
         <Route path="/telao" element={<Protecao telao><Telao /></Protecao>} />
+        {/* O site também abre para quem já entrou, pelo link na tela da igreja. */}
+        <Route path="/site" element={<Protecao><SiteIgreja /></Protecao>} />
         <Route path="*" element={<Protecao><AppComConta /></Protecao>} />
       </Routes>
     </BrowserRouter>

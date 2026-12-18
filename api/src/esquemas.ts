@@ -69,11 +69,41 @@ export const novaPublicacao = z
     inicio: z.iso.datetime({ offset: true }).nullable().default(null),
     local: texto(150).trim().default(""),
     fixado: z.boolean().default(false),
+    publica: z.boolean().default(false),
     fuso: z.string().max(60).refine(fusoValido, "Fuso horário inválido").default("America/Sao_Paulo"),
     congregacao_id: id.nullable(),
     departamento_id: id.nullable(),
   })
-  .refine((p) => p.tipo === "aviso" || p.inicio, { message: "Informe a data do evento", path: ["inicio"] });
+  .refine((p) => p.tipo === "aviso" || p.inicio, { message: "Informe a data do evento", path: ["inicio"] })
+  .refine((p) => p.tipo === "evento" || !p.publica, { message: "Só eventos aparecem no site", path: ["publica"] });
+
+/** Um link de rede social: só https. "@igreja" vira o endereço do Instagram. */
+const link = (perfil?: string) =>
+  texto(300)
+    .trim()
+    .transform((v) => (perfil && /^@?[\w.]+$/.test(v) ? `${perfil}${v.replace(/^@/, "")}` : v))
+    .refine((v) => v === "" || /^https:\/\/[^\s"'<>]+$/i.test(v), "Use o link completo, começando com https://");
+export const site = z.strictObject({
+  apresentacao: texto(2_000).trim().default(""),
+  horarios: z
+    .array(
+      z.strictObject({
+        dia: texto(40).trim().min(1, "Informe o dia"),
+        hora: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Hora inválida"),
+        nome: texto(80).trim().default(""),
+      }),
+    )
+    .max(20)
+    .default([]),
+  endereco: texto(300).trim().default(""),
+  whatsapp: z.string().trim().max(25).regex(/^\+?[\d\s().-]*$/, "Use só os números do WhatsApp").default(""),
+  instagram: link("https://www.instagram.com/").default(""),
+  youtube: link().default(""),
+  facebook: link().default(""),
+  email: z.union([z.literal(""), z.email("E-mail inválido")]).default(""),
+});
+// Já reduzido no aparelho; 250 kB de texto base64 cabem no limite das chamadas.
+export const logo = z.strictObject({ dados: z.string().max(250_000).regex(/^[A-Za-z0-9+/=]+$/).nullable() });
 export const nome = z.strictObject({ nome: texto(120).trim().min(1, "Informe o nome") });
 export const edicaoPessoa = z
   .strictObject({

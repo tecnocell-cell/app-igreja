@@ -6,6 +6,7 @@ import { Dialogo } from "./componentes";
 import { cuidaDePessoas, useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
+import { SecaoSite } from "./Site";
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
@@ -133,6 +134,7 @@ export function TelaIgreja() {
 
       {igreja && admin && (
         <>
+          <SecaoSite />
           <Secao titulo="Congregações" acao={<NovoNome rotulo="Nova congregação" aoCriar={(nome) => fazer(() => api.novaCongregacao(nome))} />}>
             <ul className="itens-igreja">
               {igreja.congregacoes.map((c) => (

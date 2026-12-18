@@ -2,10 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useId, useState, Fra
 import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
 import { aoPerderSessao, api, definirConta, NOMES_DOS_PAPEIS, PAPEIS, semServidor, textoDoErro, type Conta, type Papel, type SituacaoConta } from "./api";
-import { Dialogo } from "./componentes";
+import { Dialogo, Icone } from "./componentes";
 import { desligarLembretes } from "./lembretes";
 import { local } from "./local";
 import { aguardarSalvamentos, enviarGuardados } from "./salvamento";
+import { Marca, recarregarSite, SiteIgreja, useTituloDaIgreja } from "./Site";
 import { VersaoNova } from "./VersaoNova";
 
 const CHAVE_ABAS = "pregador:conta";
@@ -63,7 +64,8 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   const [tentativa, setTentativa] = useState(0);
   const [expirou, setExpirou] = useState(false);
   const [entradas, setEntradas] = useState(0);
-  const pregando = useLocation().pathname.endsWith("/pregar");
+  const caminho = useLocation().pathname;
+  const pregando = caminho.endsWith("/pregar");
   const conta = situacao?.conta;
 
   useEffect(() => {
@@ -108,6 +110,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
 
   const entrou = useCallback(async (nova: Conta) => {
     await assumirConta(nova);
+    recarregarSite();
     setSituacao((s) => s && { ...s, conta: nova });
     setExpirou(false);
     setEntradas((n) => n + 1);
@@ -137,6 +140,8 @@ export function ExigeConta({ children }: { children: ReactNode }) {
     );
   }
 
+  // Visitantes caem no site da igreja; a área de membros fica em /entrar.
+  if (!conta && caminho === "/" && !situacao.primeira && !conviteDoLink()) return <SiteIgreja />;
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
   if (conta.vinculo?.situacao !== "ativo") return <TelaEspera conta={conta} />;
 
@@ -164,9 +169,7 @@ function TelaEspera({ conta }: { conta: Conta }) {
   const v = conta.vinculo;
   return (
     <main className="pagina entrada">
-      <p className="entrada-marca">
-        <img src="/icone.svg" alt="" width="40" height="40" /> Pregador
-      </p>
+      <p className="entrada-marca"><Marca nome={v?.igreja.nome} /></p>
       {v?.situacao === "bloqueado" ? (
         <>
           <h1>Acesso suspenso</h1>
@@ -199,14 +202,16 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
   const [modo, setModo] = useState<Modo>(situacao.primeira || conviteDoLink() ? "criar" : "entrar");
   const [ajuda, setAjuda] = useState(false);
   const criando = modo === "criar";
+  useTituloDaIgreja("Área de membros");
   return (
     <div className="entrada-tela">
-    <aside className="entrada-cena fundo-alvorada">
-      <p>Prepare, pregue e projete do mesmo lugar.</p>
+    <aside className="entrada-cena">
+      <p className="entrada-sobre">Área de membros</p>
+      <p>Avisos, agenda, a Bíblia e o preparo das mensagens, num só lugar.</p>
     </aside>
     <main className="pagina entrada">
       <p className="entrada-marca">
-        <img src="/icone.svg" alt="" width="40" height="40" /> Pregador
+        {situacao.primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> Pregador</span> : <Marca />}
       </p>
       <h1>{criando ? "Criar conta" : "Entrar"}</h1>
       {situacao.primeira && criando && (
@@ -227,7 +232,10 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       {!criando && ajuda && (
         <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>
       )}
-      <Link className="botao entrada-telao" to="/telao">Usar esta tela como telão</Link>
+      <div className="entrada-rodape">
+        {!situacao.primeira && <Link to="/"><Icone nome="voltar" /> Voltar ao site</Link>}
+        <Link to="/telao">Usar esta tela como telão</Link>
+      </div>
       <VersaoNova />
     </main>
     </div>

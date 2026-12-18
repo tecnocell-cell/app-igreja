@@ -39,6 +39,7 @@ api/  Express 5 + TypeScript
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
   src/mural.ts      avisos e agenda da igreja, por congregação e departamento
+  src/site.ts       o site público: apresentação, horários, contatos, logotipo e eventos públicos
   src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
   src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
   src/app.ts        rotas e tratamento de erros; serve web/dist
@@ -54,6 +55,7 @@ web/  React + Vite + vite-plugin-pwa
   src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
   src/CriarPregacao.tsx                 pedido de rascunho pelo tema
   src/Mural.tsx                         avisos, agenda e a página de cada departamento
+  src/Site.tsx                          o site da igreja, a marca (logotipo e nome) e a edição do site
   src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, congregações e departamentos
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
@@ -105,6 +107,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
 | `GET /api/departamentos/:id` | página do departamento; as pessoas só para a liderança |
 | `PUT /api/conta/nome` | mudar o próprio nome |
+| `GET /api/site` · `GET /api/site/logo` | o site da igreja, sem login |
+| `PUT /api/igreja/site` · `PUT /api/igreja/logo` | editar o site e o logotipo (administração) |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
 | `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
@@ -126,6 +130,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   igreja, da congregação e dos departamentos dela; o pastor vê tudo da congregação, e a administração, tudo. Apaga quem
   publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
 - Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa é só para a liderança.
+- **Site da igreja:** quem abre o endereço sem entrar vê o site: apresentação, horários dos cultos, os eventos marcados
+  "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só a
+  administração edita (tela da Igreja → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
+  Visitantes veem a primeira igreja criada neste servidor.
 - Quem liga as notificações (na tela da Igreja) recebe no aparelho cada aviso ou evento novo do seu lugar. Pastores e a
   administração só recebem os de departamento quando participam dele. Quem publicou não recebe.
 - O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.

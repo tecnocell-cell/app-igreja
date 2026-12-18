@@ -92,7 +92,7 @@ function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; 
   return (
     <li className={p.fixado ? "fixado" : undefined}>
       {evento ? (
-        <p className="mural-data">{quando.format(new Date(p.inicio!))}{p.local && ` · ${p.local}`}</p>
+        <p className="mural-data">{quando.format(new Date(p.inicio!))}{p.local && ` · ${p.local}`}{p.publica && " · No site"}</p>
       ) : (
         <p className="mural-data">{p.fixado ? "Fixado · " : ""}{diaDoAviso.format(new Date(p.criado_em))}</p>
       )}
@@ -123,6 +123,7 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
   const [inicio, setInicio] = useState("");
   const [local, setLocal] = useState("");
   const [fixado, setFixado] = useState(false);
+  const [publica, setPublica] = useState(false);
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const escopo = opcoes[onde] ?? opcoes[0];
@@ -140,6 +141,7 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
         inicio: tipo === "evento" ? paraIso(inicio) : null,
         local: tipo === "evento" ? local : "",
         fixado: tipo === "aviso" && fixado,
+        publica: tipo === "evento" && publica,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
         congregacao_id: escopo.congregacao_id,
         departamento_id: escopo.departamento_id,
@@ -192,6 +194,11 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
         {tipo === "aviso" && (
           <label className="marcar">
             <input type="checkbox" checked={fixado} onChange={(e) => setFixado(e.target.checked)} /> Fixar no alto
+          </label>
+        )}
+        {tipo === "evento" && (
+          <label className="marcar">
+            <input type="checkbox" checked={publica} onChange={(e) => setPublica(e.target.checked)} /> Mostrar também no site, para visitantes
           </label>
         )}
         {erro && <p className="aviso" role="alert">{erro}</p>}

@@ -26,6 +26,14 @@ const desenhos = {
   iniciar: "M8 5l11 7-11 7z",
   pausar: "M8 5v14M16 5v14",
   arrastar: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
+  relogio: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+  local: "M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
+  conversa: "M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1.1z",
+  camera: "M4 8a4 4 0 014-4h8a4 4 0 014 4v8a4 4 0 01-4 4H8a4 4 0 01-4-4zM12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM17 7h.01",
+  video: "M3 6h18v12H3zM10 9.5v5l4.5-2.5z",
+  email: "M3 6h18v12H3zM3 7l9 6.5L21 7",
+  facebook: "M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.5 1.5-1.5H18V3h-3c-3 0-4.5 1.5-4.5 4.5v2H7.5V13h3v8",
+  entrar: "M10 4H5v16h5M14 8l4 4-4 4M18 12H9",
 };
 
 export function Icone({ nome }: { nome: keyof typeof desenhos }) {

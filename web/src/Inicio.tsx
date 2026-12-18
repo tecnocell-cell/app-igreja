@@ -32,7 +32,7 @@ function InicioDeMembro() {
         <h1>{saudacao()}</h1>
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
-      <section className="destaque fundo-alvorada">
+      <section className="destaque fundo-noite">
         <p>{v.congregacao.nome} · {v.igreja.nome}</p>
         <h2>Leia e estude a Palavra</h2>
         <p>A Bíblia completa, com estudo de cada versículo, e o panorama bíblico com cronograma de leitura.</p>
@@ -133,7 +133,7 @@ function InicioDePregador() {
         </section>
       )}
       {mensagens?.length === 0 && (
-        <section className="destaque fundo-mata">
+        <section className="destaque fundo-noite">
           <h2>Prepare a sua primeira mensagem</h2>
           <p>Comece do zero, peça um rascunho pelo tema ou traga uma pregação que você já escreveu.</p>
           <div className="destaque-acoes">

@@ -11,6 +11,7 @@ export interface Publicacao {
   inicio: string | null;
   local: string;
   fixado: boolean;
+  publica: boolean;
   criado_em: string;
   congregacao_id: string | null;
   departamento_id: string | null;
@@ -31,6 +32,7 @@ export interface NovaPublicacao {
   inicio: string | null;
   local: string;
   fixado: boolean;
+  publica: boolean;
   fuso: string;
   congregacao_id: string | null;
   departamento_id: string | null;
@@ -91,7 +93,7 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
     async listar(departamentoId?: string): Promise<Publicacao[]> {
       if (departamentoId) await exigirDepartamento(departamentoId);
       const linhas = await db.query<Omit<Publicacao, "onde" | "autor" | "pode_apagar"> & { cn: string | null; dn: string | null; autor_id: string | null; autor: string | null }>(
-        `SELECT p.id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fixado, p.criado_em, p.congregacao_id, p.departamento_id,
+        `SELECT p.id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fixado, p.publica, p.criado_em, p.congregacao_id, p.departamento_id,
                 c.nome AS cn, d.nome AS dn, p.autor_id, u.nome AS autor
            FROM publicacoes p
            LEFT JOIN congregacoes c ON c.id = p.congregacao_id
@@ -124,10 +126,10 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
         if (!d) throw new ErroHttp(404, "Departamento não encontrado.");
       }
       const [p] = await db.query<{ id: string }>(
-        `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
+        `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso, publica)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
         [igreja.id, nova.congregacao_id, nova.departamento_id, quem.id, nova.tipo, nova.titulo, nova.texto,
-          nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado, nova.fuso],
+          nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado, nova.fuso, nova.tipo === "evento" && nova.publica],
       );
       return p!;
     },
