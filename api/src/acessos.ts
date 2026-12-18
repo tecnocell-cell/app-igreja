@@ -4,14 +4,15 @@
  * Cargo (Pastor, Presbítero, Diácono...) é só informação na ficha. O que abre as telas são as funções,
  * cada uma com o seu alcance:
  * - igreja toda: pastor presidente, secretaria geral, tesouraria geral;
- * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador;
+ * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador,
+ *   tesoureiro da congregação (dízimos, ofertas e despesas);
  * - um departamento numa congregação: líder, tesoureiro.
  */
 
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
-export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador"];
+export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao"];
 export const DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
 
 /** A igreja pode ter outros; esta é a lista de partida. */
@@ -68,14 +69,19 @@ export function acesso(quem: QuemPede) {
     prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
     /** Congregações, departamentos, nome e site da igreja. */
     administra: presidente,
-    /** Vê todos os caixas da igreja, só para ler e conferir. */
+    /** Vê todos os caixas da igreja. */
     financasGerais: presidente || tem("tesouraria_geral"),
     /** A soma dos caixas de uma congregação. A da igreja toda é só de quem tem as finanças gerais. */
     veConsolidado: (c: string) => presidente || tem("tesouraria_geral") || dirige(c),
-    /** Os lançamentos de um caixa, com os comprovantes. O membro do departamento vê só o resumo dos meses aprovados. */
-    veCaixa: (c: string, d: string) => presidente || tem("tesouraria_geral") || dirige(c) || tem("lider", c, d) || tem("tesoureiro", c, d),
-    /** Lançar, estornar, repassar e fechar o mês: só o tesoureiro daquele caixa. */
-    lanca: (c: string, d: string) => tem("tesoureiro", c, d),
+    /** Os lançamentos de um caixa, com os comprovantes. O membro do departamento vê só o resumo dos meses aprovados; a tesouraria, não. */
+    veCaixa: (c: string, d: string | null) =>
+      presidente || tem("tesouraria_geral") || dirige(c) || (d ? tem("lider", c, d) || tem("tesoureiro", c, d) : tem("tesoureiro_congregacao", c)),
+    /**
+     * Lançar, estornar, repassar e fechar o mês: só o tesoureiro daquele caixa.
+     * Sem departamento, é a tesouraria da congregação; a da sede é também da tesouraria geral.
+     */
+    lanca: (c: string, d: string | null, sede: boolean) =>
+      d ? tem("tesoureiro", c, d) : tem("tesoureiro_congregacao", c) || (sede && tem("tesouraria_geral")),
     /** Aprovar o fechamento e reabrir um mês aprovado. */
     aprovaCaixa: (c: string) => dirige(c),
     /** Quem pode dar ou tirar esta função, neste lugar. Ninguém mexe nas próprias. */
@@ -99,5 +105,6 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   secretario: "Secretário",
   pregador: "Pregador / professor",
   lider: "Líder",
+  tesoureiro_congregacao: "Tesoureiro da congregação",
   tesoureiro: "Tesoureiro",
 };

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import {
-  api, CATEGORIAS, FORMAS, nomeDaCategoria, textoDoErro,
+  api, categoriasPara, FORMAS, nomeDaCategoria, textoDoErro,
   type CaixaNaLista, type ExtratoDoMes, type Forma, type Lancamento, type ResumoDoCaixa, type TipoLancamento,
 } from "./api";
 import { Secao } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 import { acessoDe } from "./acessos";
 import { useConta } from "./Conta";
+import { ContasAPagar, JanelaDeposito } from "./Tesouraria";
 
 // ── Valores e datas ──────────────────────────────────────────────────────────
 
@@ -40,7 +41,7 @@ const dataHora = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "shor
  * A foto do recibo, reduzida no aparelho até caber no envio (a câmera do celular passa de 3 MB).
  * O PDF vai como está, se for pequeno.
  */
-async function lerComprovante(arquivo: File): Promise<string> {
+export async function lerComprovante(arquivo: File): Promise<string> {
   if (arquivo.type === "application/pdf") {
     if (arquivo.size > 650_000) throw new Error("O PDF passou de 650 KB. Tire uma foto do recibo em vez de enviar o PDF.");
     const bytes = new Uint8Array(await arquivo.arrayBuffer());
@@ -83,13 +84,14 @@ export function TelaFinancas() {
   }, []);
   const congregacoes = [...new Map((caixas ?? []).map((c) => [c.congregacao_id, c.congregacao])).entries()];
   const aprovar = (caixas ?? []).filter((c) => c.pode_aprovar);
+  const decidir = (caixas ?? []).filter((c) => c.contas_a_decidir > 0);
 
   return (
     <main className="pagina pagina-larga igreja financas">
       <header>
         <Link className="voltar" to="/igreja"><Icone nome="voltar" /> Igreja</Link>
         <h1>Finanças</h1>
-        <p className="discreto">O caixa de cada departamento, em cada congregação.</p>
+        <p className="discreto">A tesouraria de cada congregação e o caixa de cada departamento.</p>
         {veConsolidado && <Link className="botao" to="/financas/consolidado">Ver o consolidado</Link>}
       </header>
       {erro && <p className="aviso" role="alert">{erro}</p>}
@@ -97,11 +99,24 @@ export function TelaFinancas() {
       {caixas && !caixas.length && <p className="discreto">Você não acompanha nenhum caixa.</p>}
       {aprovar.length > 0 && (
         <p className="aviso">
+          <span>
           {aprovar.length === 1 ? "Um fechamento espera" : `${aprovar.length} fechamentos esperam`} a sua aprovação:{" "}
           {aprovar.map((c, i) => (
             <span key={c.id}>{i > 0 && ", "}<Link to={`/financas/${c.id}?mes=${c.aguardando}`}>{c.departamento} ({c.congregacao})</Link></span>
           ))}
           .
+          </span>
+        </p>
+      )}
+      {decidir.length > 0 && (
+        <p className="aviso">
+          <span>
+          Contas a pagar esperam a sua aprovação:{" "}
+          {decidir.map((c, i) => (
+            <span key={c.id}>{i > 0 && ", "}<Link to={`/financas/${c.id}`}>{c.departamento} ({c.congregacao}): {c.contas_a_decidir}</Link></span>
+          ))}
+          .
+          </span>
         </p>
       )}
       {congregacoes.map(([id, nome]) => {
@@ -117,7 +132,8 @@ export function TelaFinancas() {
                       <span className="discreto">
                         {c.papel === "membro"
                           ? c.ultimo_aprovado ? `Aprovado até ${nomeDoMes(c.ultimo_aprovado)}` : "Nenhum mês aprovado ainda"
-                          : [c.tesoureiro ? `Tesoureiro: ${c.tesoureiro}` : "Sem tesoureiro", c.aguardando && `${nomeDoMes(c.aguardando)} espera aprovação`]
+                          : [c.tesoureiro ? `Tesoureiro: ${c.tesoureiro}` : "Sem tesoureiro", c.aguardando && `${nomeDoMes(c.aguardando)} espera aprovação`,
+                              c.contas_vencidas && (c.contas_vencidas === 1 ? "1 conta vencida" : `${c.contas_vencidas} contas vencidas`)]
                               .filter(Boolean).join(" · ")}
                       </span>
                     </span>
@@ -146,6 +162,8 @@ export function SecaoFinancas() {
   if (!caixas?.length) return null;
   const meus = caixas.filter((c) => c.papel === "tesoureiro");
   const aprovar = caixas.filter((c) => c.pode_aprovar).length;
+  const decidir = caixas.reduce((t, c) => t + c.contas_a_decidir, 0);
+  const vencidas = meus.reduce((t, c) => t + c.contas_vencidas, 0);
   return (
     <Secao titulo="Finanças" acao={<Link className="botao" to="/financas">Abrir os caixas</Link>}>
       <p className="discreto">
@@ -155,6 +173,8 @@ export function SecaoFinancas() {
             ? "Veja o resumo do caixa dos seus departamentos."
             : `Você acompanha ${caixas.length === 1 ? "um caixa" : `${caixas.length} caixas`}.`}
         {aprovar > 0 && <strong> {aprovar === 1 ? "Um fechamento espera" : `${aprovar} fechamentos esperam`} a sua aprovação.</strong>}
+        {decidir > 0 && <strong> {decidir === 1 ? "Uma conta a pagar espera" : `${decidir} contas a pagar esperam`} a sua aprovação.</strong>}
+        {vencidas > 0 && <strong> {vencidas === 1 ? "Uma conta está vencida" : `${vencidas} contas estão vencidas`}.</strong>}
       </p>
     </Secao>
   );
@@ -233,6 +253,7 @@ function Resumo({ resumo }: { resumo: ResumoDoCaixa }) {
 type Janela =
   | { tipo: "lancar"; inicial?: Partial<{ tipo: TipoLancamento; categoria: string; valor: number; descricao: string; conta_fixa_id: string }> }
   | { tipo: "repasse" }
+  | { tipo: "deposito" }
   | { tipo: "estorno"; lancamento: Lancamento }
   | { tipo: "reabrir" }
   | { tipo: "conta" }
@@ -286,6 +307,12 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         <div><dt>Saídas</dt><dd className="saida">{dinheiro(e.saidas)}</dd></div>
         <div className="total-final"><dt>Saldo do mês</dt><dd>{dinheiro(e.saldo_final)}</dd></div>
       </dl>
+      {e.saldos && (
+        <dl className="totais">
+          <div><dt>No banco</dt><dd>{dinheiro(e.saldos.banco)}</dd></div>
+          <div><dt>Em dinheiro</dt><dd>{dinheiro(e.saldos.dinheiro)}</dd></div>
+        </dl>
+      )}
       <p className={e.fechamento && !e.fechamento.aprovado_em ? "aviso" : "discreto"}>
         {situacao} {e.mes !== atual && <>Saldo hoje: <strong>{dinheiro(e.saldo_atual)}</strong>.</>}
       </p>
@@ -294,11 +321,14 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
       <div className="acoes-caixa">
         {e.pode.lancar && <button type="button" className="botao principal" onClick={() => setJanela({ tipo: "lancar" })}>Novo lançamento</button>}
         {e.pode.lancar && e.destinos.length > 0 && <button type="button" className="botao" onClick={() => setJanela({ tipo: "repasse" })}>Repassar a outro caixa</button>}
+        {e.pode.lancar && e.saldos && <button type="button" className="botao" onClick={() => setJanela({ tipo: "deposito" })}>Depósito ou saque</button>}
         {e.pode.fechar && <button type="button" className="botao" onClick={() => setJanela({ tipo: "fechar" })}>Fechar o mês</button>}
         {e.pode.aprovar && <button type="button" className="botao principal" disabled={ocupado} onClick={() => void fazer(() => api.aprovarMes(e.caixa.id, e.mes))}>Aprovar o fechamento</button>}
         {e.pode.reabrir && <button type="button" className="botao" onClick={() => setJanela({ tipo: "reabrir" })}>Reabrir o mês</button>}
         <Link className="botao" to={`/financas/${e.caixa.id}/prestacao?mes=${e.mes}`}>Prestação de contas</Link>
       </div>
+
+      {e.saldos && <ContasAPagar extrato={e} ocupado={ocupado} fazer={fazer} recarregar={recarregar} />}
 
       <Secao titulo="Lançamentos">
         {e.lancamentos.length ? (
@@ -307,7 +337,7 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
               <LinhaLancamento
                 key={l.id}
                 l={l}
-                podeEstornar={tesoureiro && !l.estornado && !l.estorno_de && (!l.repasse_com || l.tipo === "saida") && e.mes <= atual}
+                podeEstornar={tesoureiro && !l.estornado && !l.estorno_de && ((!l.repasse_com && l.categoria !== "deposito") || l.tipo === "saida") && e.mes <= atual}
                 aoEstornar={() => setJanela({ tipo: "estorno", lancamento: l })}
               />
             ))}
@@ -335,7 +365,7 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
         </Secao>
       )}
 
-      {(tesoureiro || e.contas_fixas.length > 0) && (
+      {!e.saldos && (tesoureiro || e.contas_fixas.length > 0) && (
         <Secao titulo="Contas do mês" acao={tesoureiro ? <button type="button" className="botao" onClick={() => setJanela({ tipo: "conta" })}>Nova conta fixa</button> : undefined}>
           {e.contas_fixas.length ? (
             <ul className="lancamentos">
@@ -378,10 +408,11 @@ function Extrato({ extrato: e, irPara, recarregar }: { extrato: ExtratoDoMes; ir
 
       {janela?.tipo === "lancar" && <JanelaLancamento extrato={e} inicial={janela.inicial} aoFechar={fechar} aoSalvar={recarregar} />}
       {janela?.tipo === "repasse" && <JanelaRepasse extrato={e} aoFechar={fechar} aoSalvar={recarregar} />}
+      {janela?.tipo === "deposito" && <JanelaDeposito extrato={e} aoFechar={fechar} aoSalvar={recarregar} />}
       {janela?.tipo === "estorno" && (
         <JanelaTexto
           titulo="Estornar lançamento"
-          explicacao={<>O lançamento <strong>{janela.lancamento.descricao}</strong> ({dinheiro(janela.lancamento.valor)}) continua no extrato, e um estorno com a data de hoje desfaz o valor.{janela.lancamento.repasse_com && " No repasse, as duas pontas são desfeitas."}</>}
+          explicacao={<>O lançamento <strong>{janela.lancamento.descricao}</strong> ({dinheiro(janela.lancamento.valor)}) continua no extrato, e um estorno com a data de hoje desfaz o valor.{(janela.lancamento.repasse_com || janela.lancamento.categoria === "deposito") && " Os dois lados são desfeitos."}</>}
           rotulo="Motivo do estorno"
           minimo={5}
           botao="Estornar"
@@ -429,7 +460,7 @@ function LinhaLancamento({ l, podeEstornar, aoEstornar }: { l: Lancamento; podeE
         <span className="discreto">
           {[
             nomeDaCategoria(tipoDaCategoria, l.categoria),
-            l.repasse_com && `${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com}`,
+            l.categoria !== "deposito" && l.repasse_com && `${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com}`,
             FORMAS[l.forma],
             `lançado por ${l.lancado_por_nome}`,
             l.estornado && "estornado",
@@ -456,13 +487,16 @@ function fraseDoCaixa(h: ExtratoDoMes["historico"][number]) {
     case "caixa_reaberto": return `reabriu ${mes}${d.estava_aprovado ? " (já aprovado)" : ""}: “${String(d.justificativa)}”`;
     case "estorno": return `estornou “${String(d.descricao)}” (${dinheiro(Number(d.valor))}): ${String(d.motivo)}`;
     case "repasse": return `repassou ${dinheiro(Number(d.valor))} para ${String(d.para)}`;
+    case "conta_aprovada": return `aprovou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
+    case "conta_recusada": return `recusou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))}): ${String(d.motivo)}`;
+    case "conta_cancelada": return `cancelou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
     default: return h.acao;
   }
 }
 
 // ── Janelas ─────────────────────────────────────────────────────────────────
 
-function useEnvio(aoFechar: () => void) {
+export function useEnvio(aoFechar: () => void) {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   async function enviar(evento: FormEvent, acao: () => Promise<unknown>) {
@@ -481,9 +515,9 @@ function useEnvio(aoFechar: () => void) {
 }
 
 /** A menor data aceita: o dia seguinte ao último mês fechado. */
-const primeiroDiaAberto = (fechadoAte: string | null) => (fechadoAte ? `${outroMes(fechadoAte, 1)}-01` : "2000-01-01");
+export const primeiroDiaAberto = (fechadoAte: string | null) => (fechadoAte ? `${outroMes(fechadoAte, 1)}-01` : "2000-01-01");
 
-function CampoValor({ id, valor, aoMudar }: { id: string; valor: string; aoMudar: (v: string) => void }) {
+export function CampoValor({ id, valor, aoMudar }: { id: string; valor: string; aoMudar: (v: string) => void }) {
   return (
     <div className="campo-valor">
       <span aria-hidden="true">R$</span>
@@ -491,7 +525,7 @@ function CampoValor({ id, valor, aoMudar }: { id: string; valor: string; aoMudar
     </div>
   );
 }
-const valorParaCampo = (centavos?: number) => (centavos ? (centavos / 100).toFixed(2).replace(".", ",") : "");
+export const valorParaCampo = (centavos?: number) => (centavos ? (centavos / 100).toFixed(2).replace(".", ",") : "");
 
 function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
   extrato: ExtratoDoMes;
@@ -509,7 +543,7 @@ function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
   const [descricao, setDescricao] = useState(inicial?.descricao ?? "");
   const [arquivo, setArquivo] = useState<File | null>(null);
   const { enviando, erro, setErro, enviar } = useEnvio(aoFechar);
-  const categorias = Object.entries(CATEGORIAS[tipo]).filter(([c]) => c !== "repasse");
+  const categorias = categoriasPara(tipo, !!e.saldos);
 
   return (
     <Dialogo rotulo="Novo lançamento" aoFechar={aoFechar}>
@@ -550,7 +584,9 @@ function JanelaLancamento({ extrato: e, inicial, aoFechar, aoSalvar }: {
         <div>
           <label htmlFor={`${id}-descricao`}>Descrição</label>
           <input id={`${id}-descricao`} value={descricao} onChange={(ev) => setDescricao(ev.target.value)} maxLength={200} required minLength={3}
-            placeholder={tipo === "entrada" ? "Ex.: oferta do culto de jovens" : "Ex.: lanche do ensaio"} />
+            placeholder={e.saldos
+              ? tipo === "entrada" ? "Ex.: dízimos do culto de domingo" : "Ex.: material de limpeza"
+              : tipo === "entrada" ? "Ex.: oferta do culto de jovens" : "Ex.: lanche do ensaio"} />
         </div>
         <div className="formulario-dupla">
           <div>
@@ -685,7 +721,7 @@ function JanelaContaFixa({ caixa, aoFechar, aoSalvar }: { caixa: string; aoFecha
           <label htmlFor={`${id}-categoria`}>Categoria</label>
           <select id={`${id}-categoria`} value={categoria} onChange={(ev) => setCategoria(ev.target.value)} required>
             <option value="">Escolha</option>
-            {Object.entries(CATEGORIAS.saida).filter(([c]) => c !== "repasse").map(([v, n]) => <option key={v} value={v}>{n}</option>)}
+            {categoriasPara("saida", false).map(([v, n]) => <option key={v} value={v}>{n}</option>)}
           </select>
         </div>
         {erro && <p className="aviso" role="alert">{erro}</p>}

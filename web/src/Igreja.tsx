@@ -766,6 +766,9 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "caixa_reaberto": return `reabriu o caixa de ${nomeDoMes(String(d.mes))}: “${String(d.justificativa)}”`;
       case "estorno": return `estornou “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
       case "repasse": return `repassou ${dinheiro(Number(d.valor))} de ${String(d.de)} para ${String(d.para)}`;
+      case "conta_aprovada": return `aprovou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
+      case "conta_recusada": return `recusou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
+      case "conta_cancelada": return `cancelou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
       case "retirada_por_desativacao": return `tirou as funções de ${quem} ao encerrar a membresia`;
       case "transferencia": return `transferiu ${quem} de ${nomeDaCongregacao(igreja, d.de as string)} para ${nomeDaCongregacao(igreja, d.para as string)}`;
       case "presidencia": return `passou a presidência para ${quem}`;

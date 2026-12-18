@@ -290,6 +290,19 @@ export const lancamento = z.strictObject({
 export const repasse = z.strictObject({ destino: id, data: dataLancamento, valor: centavos, forma: z.enum(FORMAS), descricao });
 export const estorno = z.strictObject({ motivo: texto(200).trim().min(5, "Explique o motivo do estorno") });
 export const reabertura = z.strictObject({ justificativa: texto(300).trim().min(10, "Explique por que o mês precisa ser reaberto") });
+export const deposito = z.strictObject({ sentido: z.enum(["deposito", "saque"]), data: dataLancamento, valor: centavos });
+export const contaAPagar = z.strictObject({
+  descricao: texto(120).trim().min(3, "Descreva a conta"),
+  favorecido: texto(70).trim().default(""),
+  valor: centavos,
+  vencimento: dataLancamento.refine((v) => v <= "2100-12-31", "Data inválida"),
+  categoria: texto(40),
+  repete: z.boolean().default(false),
+});
+export const decisaoDaConta = z
+  .strictObject({ aprovada: z.boolean(), motivo: texto(300).trim().default("") })
+  .refine((d) => d.aprovada || d.motivo.length >= 5, { message: "Explique por que a conta foi recusada", path: ["motivo"] });
+export const pagamento = z.strictObject({ data: dataLancamento, forma: z.enum(FORMAS), comprovante: lancamento.shape.comprovante });
 export const contaFixa = z.strictObject({
   descricao: texto(120).trim().min(3, "Descreva a conta"),
   valor: centavos,

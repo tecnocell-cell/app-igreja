@@ -109,7 +109,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   // Uma revista inteira vai de uma vez. Abaixo de 1 MB, que é o limite comum dos proxies.
   api.use("/revistas", express.json({ limit: "950kb" }));
   // O lançamento leva junto a foto do recibo.
-  api.use("/caixas", express.json({ limit: "950kb" }));
+  api.use(["/caixas", "/contas-a-pagar"], express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -346,6 +346,29 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.post("/caixas/:id/contas-fixas", async (req, res) => {
     res.status(201).json(await financasDe(res).novaContaFixa(esquemas.id.parse(req.params.id), esquemas.contaFixa.parse(req.body)));
+  });
+  api.post("/caixas/:id/depositos", async (req, res) => {
+    await financasDe(res).depositar(esquemas.id.parse(req.params.id), esquemas.deposito.parse(req.body));
+    res.status(204).end();
+  });
+  api.post("/caixas/:id/contas-a-pagar", async (req, res) => {
+    res.status(201).json(await financasDe(res).novaConta(esquemas.id.parse(req.params.id), esquemas.contaAPagar.parse(req.body)));
+  });
+  api.put("/contas-a-pagar/:id", async (req, res) => {
+    await financasDe(res).editarConta(esquemas.id.parse(req.params.id), esquemas.contaAPagar.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/contas-a-pagar/:id", async (req, res) => {
+    await financasDe(res).cancelarConta(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/contas-a-pagar/:id/decisao", async (req, res) => {
+    const { aprovada, motivo } = esquemas.decisaoDaConta.parse(req.body);
+    await financasDe(res).decidirConta(esquemas.id.parse(req.params.id), aprovada, motivo);
+    res.status(204).end();
+  });
+  api.post("/contas-a-pagar/:id/pagamento", async (req, res) => {
+    res.status(201).json(await financasDe(res).pagarConta(esquemas.id.parse(req.params.id), esquemas.pagamento.parse(req.body)));
   });
   api.delete("/contas-fixas/:id", async (req, res) => {
     await financasDe(res).encerrarContaFixa(esquemas.id.parse(req.params.id));

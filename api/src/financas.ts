@@ -5,7 +5,8 @@ import { acessoDe } from "./acessos.js";
 import type { Vinculo } from "./igrejas.js";
 
 /**
- * O caixa de cada departamento em cada congregação.
+ * Os caixas: um de cada departamento em cada congregação, e a tesouraria de cada congregação (dízimos, ofertas e
+ * despesas), que é o caixa sem departamento.
  *
  * Regras de tesouraria:
  * - só o tesoureiro do caixa lança; a liderança (líder, dirigente, tesouraria geral, presidente) confere;
@@ -13,12 +14,16 @@ import type { Vinculo } from "./igrejas.js";
  * - saída só com comprovante (foto ou PDF);
  * - o tesoureiro fecha o mês e ele trava; o dirigente aprova, e não pode ser quem fechou;
  * - o membro do departamento vê só o resumo dos meses aprovados.
+ * - na tesouraria, o dinheiro em mãos e o do banco têm saldos separados, e a conta a pagar é aprovada por outra pessoa
+ *   antes do pagamento.
  * Os valores andam em centavos, e todo saldo é calculado aqui, nunca no aparelho.
  */
 
 export const CATEGORIAS = {
   entrada: {
+    dizimos: "Dízimos",
     ofertas: "Ofertas",
+    campanhas: "Campanhas e construção",
     contribuicoes: "Contribuições do departamento",
     vendas: "Vendas e cantina",
     eventos: "Eventos",
@@ -26,8 +31,22 @@ export const CATEGORIAS = {
     saldo_inicial: "Saldo inicial",
     outras: "Outras entradas",
     repasse: "Repasse entre caixas",
+    deposito: "Depósito ou saque",
   },
   saida: {
+    sustento_pastoral: "Sustento pastoral",
+    pessoal: "Funcionários e encargos",
+    aluguel: "Aluguel",
+    energia: "Energia elétrica",
+    agua: "Água",
+    internet: "Internet e telefone",
+    limpeza: "Limpeza",
+    obras: "Construção e reforma",
+    culto: "Culto e Santa Ceia",
+    ensino: "Ensino bíblico",
+    administracao: "Escritório e contabilidade",
+    tarifas: "Tarifas do banco",
+    impostos: "Impostos e taxas",
     materiais: "Materiais",
     lanches: "Lanches e alimentação",
     transporte: "Transporte",
@@ -37,9 +56,28 @@ export const CATEGORIAS = {
     repasse_tesouraria: "Repasse à tesouraria da igreja",
     outras: "Outras saídas",
     repasse: "Repasse entre caixas",
+    deposito: "Depósito ou saque",
   },
 } as const;
 export type Tipo = keyof typeof CATEGORIAS;
+/** As que se escolhem em cada tipo de caixa. Repasse e depósito têm caminho próprio. */
+const DO_DEPARTAMENTO: Record<Tipo, readonly string[]> = {
+  entrada: ["ofertas", "contribuicoes", "vendas", "eventos", "doacoes", "saldo_inicial", "outras"],
+  saida: ["materiais", "lanches", "transporte", "eventos", "missoes", "manutencao", "outras"],
+};
+const DA_TESOURARIA: Record<Tipo, readonly string[]> = {
+  entrada: ["dizimos", "ofertas", "campanhas", "doacoes", "eventos", "saldo_inicial", "outras"],
+  saida: [
+    "sustento_pastoral", "pessoal", "aluguel", "energia", "agua", "internet", "limpeza", "manutencao", "obras", "culto", "ensino",
+    "missoes", "eventos", "transporte", "materiais", "administracao", "tarifas", "impostos", "outras",
+  ],
+};
+function exigirCategoria(cx: { departamento_id: string | null }, tipo: Tipo, categoria: string) {
+  if ((cx.departamento_id ? DO_DEPARTAMENTO : DA_TESOURARIA)[tipo].includes(categoria)) return;
+  throw new ErroHttp(400, categoria === "repasse_tesouraria"
+    ? "Para mandar dinheiro à tesouraria, use Repassar a outro caixa."
+    : `Escolha uma categoria de ${tipo === "entrada" ? "entrada" : "saída"} da lista.`);
+}
 export const FORMAS = ["dinheiro", "pix", "cartao", "transferencia"] as const;
 export type Forma = (typeof FORMAS)[number];
 
@@ -69,18 +107,23 @@ function lerComprovante(base64: string | null) {
 }
 
 // Somas: o estorno de uma entrada diminui as entradas (e não aumenta as saídas), e vice-versa.
+// Depósito e saque só trocam o dinheiro de lugar dentro do caixa: não são entrada nem saída.
 const SINAL = "CASE l.tipo WHEN 'entrada' THEN l.valor ELSE -l.valor END";
-const ENTRA = "CASE WHEN l.tipo = 'entrada' AND l.estorno_de IS NULL THEN l.valor WHEN l.tipo = 'saida' AND l.estorno_de IS NOT NULL THEN -l.valor ELSE 0 END";
-const SAI = "CASE WHEN l.tipo = 'saida' AND l.estorno_de IS NULL THEN l.valor WHEN l.tipo = 'entrada' AND l.estorno_de IS NOT NULL THEN -l.valor ELSE 0 END";
+const ENTRA = "CASE WHEN l.categoria = 'deposito' THEN 0 WHEN l.tipo = 'entrada' AND l.estorno_de IS NULL THEN l.valor WHEN l.tipo = 'saida' AND l.estorno_de IS NOT NULL THEN -l.valor ELSE 0 END";
+const SAI = "CASE WHEN l.categoria = 'deposito' THEN 0 WHEN l.tipo = 'saida' AND l.estorno_de IS NULL THEN l.valor WHEN l.tipo = 'entrada' AND l.estorno_de IS NOT NULL THEN -l.valor ELSE 0 END";
 const NO_MES = (col: string, mes: string) => `${col} >= ${mes}::date AND ${col} < (${mes}::date + interval '1 month')`;
+
+const NOME_DO_CAIXA = "coalesce(d.nome, 'Tesouraria')";
 
 export type Papel = "tesoureiro" | "lideranca" | "membro";
 interface Caixa {
   id: string;
   congregacao_id: string;
-  departamento_id: string;
+  /** null na tesouraria da congregação. */
+  departamento_id: string | null;
   congregacao: string;
   departamento: string;
+  sede: boolean;
 }
 
 export interface NovoLancamento {
@@ -107,12 +150,41 @@ export interface NovaContaFixa {
   categoria: string;
 }
 
+export interface NovaConta {
+  descricao: string;
+  favorecido: string;
+  valor: number;
+  vencimento: string;
+  categoria: string;
+  repete: boolean;
+}
+export interface Pagamento {
+  data: string;
+  forma: Forma;
+  comprovante: string | null;
+}
+export interface Deposito {
+  sentido: "deposito" | "saque";
+  data: string;
+  valor: number;
+}
+
+/** O mesmo dia no mês seguinte; se ele não existir, o último. */
+export function proximoVencimento(vencimento: string, dia: number) {
+  const ano = Number(vencimento.slice(0, 4));
+  const mes = Number(vencimento.slice(5, 7)); // já é o seguinte, contando de zero
+  const ultimo = new Date(Date.UTC(ano, mes + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(ano, mes, Math.min(dia, ultimo))).toISOString().slice(0, 10);
+}
+
 export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
   const igreja = quem.vinculo.igreja.id;
   const pode = acessoDe(quem.id, quem.vinculo);
   const participa = (c: string, d: string) => quem.vinculo.congregacao.id === c && quem.vinculo.departamentos.some((x) => x.id === d);
-  const papelEm = (c: string, d: string): Papel | null =>
-    pode.lanca(c, d) ? "tesoureiro" : pode.veCaixa(c, d) ? "lideranca" : participa(c, d) ? "membro" : null;
+  const papelEm = (cx: { congregacao_id: string; departamento_id: string | null; sede: boolean }): Papel | null => {
+    const { congregacao_id: c, departamento_id: d } = cx;
+    return pode.lanca(c, d, cx.sede) ? "tesoureiro" : pode.veCaixa(c, d) ? "lideranca" : d && participa(c, d) ? "membro" : null;
+  };
 
   const registrar = (ex: Executor, acao: string, caixa: string, detalhes: object) =>
     ex.query("INSERT INTO auditoria (igreja_id, autor_id, caixa_id, acao, detalhes) VALUES ($1, $2, $3, $4, $5::jsonb)", [
@@ -124,12 +196,12 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
   /** O caixa, se for desta igreja e a pessoa tiver algo a ver com ele. Senão, 404. */
   async function caixaDe(ex: Executor, id: string) {
     const [c] = await ex.query<Caixa>(
-      `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, d.nome AS departamento
-         FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id JOIN departamentos d ON d.id = cx.departamento_id
+      `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, ${NOME_DO_CAIXA} AS departamento, c.sede
+         FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id LEFT JOIN departamentos d ON d.id = cx.departamento_id
         WHERE cx.id = $1::uuid AND cx.igreja_id = $2::uuid`,
       [id, igreja],
     );
-    const papel = c && papelEm(c.congregacao_id, c.departamento_id);
+    const papel = c && papelEm(c);
     if (!c || !papel) throw new ErroHttp(404, "Caixa não encontrado.");
     return { ...c, papel };
   }
@@ -152,8 +224,24 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
   }
   const saldo = async (ex: Executor, caixa: string) =>
     (await ex.query<{ saldo: number }>(`SELECT coalesce(sum(${SINAL}), 0)::float8 AS saldo FROM lancamentos l WHERE l.caixa_id = $1`, [caixa]))[0]!.saldo;
-  async function exigirSaldo(ex: Executor, caixa: string, valor: number) {
-    if ((await saldo(ex, caixa)) < valor) throw new ErroHttp(409, "O caixa não tem saldo para esta saída. Confira o valor ou lance antes a entrada.");
+  /** O que há em mãos e no banco, até o fim do mês pedido (ou no total). */
+  const saldosPorLugar = async (ex: Executor, caixa: string, mes: string | null) =>
+    (await ex.query<{ dinheiro: number; banco: number }>(
+      `SELECT coalesce(sum(${SINAL}) FILTER (WHERE l.forma = 'dinheiro'), 0)::float8 AS dinheiro,
+              coalesce(sum(${SINAL}) FILTER (WHERE l.forma <> 'dinheiro'), 0)::float8 AS banco
+         FROM lancamentos l WHERE l.caixa_id = $1 AND ($2::date IS NULL OR l.data < ($2::date + interval '1 month'))`,
+      [caixa, mes && `${mes}-01`],
+    ))[0]!;
+  async function exigirSaldo(ex: Executor, cx: Caixa, valor: number, forma: Forma) {
+    if (!cx.departamento_id) {
+      const s = await saldosPorLugar(ex, cx.id, null);
+      const lugar = forma === "dinheiro" ? "dinheiro" : "banco";
+      if (s[lugar] >= valor) return;
+      throw new ErroHttp(409, lugar === "dinheiro"
+        ? "Não há dinheiro em mãos para esta saída. Confira a forma de pagamento, ou registre antes o saque."
+        : "Não há saldo no banco para esta saída. Confira a forma de pagamento, ou registre antes o depósito.");
+    }
+    if ((await saldo(ex, cx.id)) < valor) throw new ErroHttp(409, "O caixa não tem saldo para esta saída. Confira o valor ou lance antes a entrada.");
   }
   async function fechamentoDe(ex: Executor, caixa: string, mes: string) {
     const [f] = await ex.query<{
@@ -167,12 +255,61 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     return f;
   }
 
-  /** Cada departamento tem um caixa em cada congregação, mesmo antes do primeiro lançamento. */
+  async function inserir(tx: Executor, id: string, d: Omit<NovoLancamento, "comprovante">, comprovante: ReturnType<typeof lerComprovante>) {
+    const [l] = await tx.query<{ id: string }>(
+      `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, conta_fixa_id, comprovante, comprovante_tipo,
+                                lancado_por, lancado_por_nome)
+       VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8::uuid, $9, $10, $11, $12) RETURNING id`,
+      [id, d.tipo, d.data, d.valor, d.categoria, d.forma, d.descricao, d.conta_fixa_id, comprovante?.dados ?? null, comprovante?.tipo ?? null,
+        quem.id, await meuNome(tx)],
+    );
+    return l!;
+  }
+
+  // Contas a pagar. Paga é a que tem um lançamento que não foi estornado.
+  const PAGA = "(p.lancamento_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = p.lancamento_id))";
+  interface Conta {
+    id: string; caixa_id: string; descricao: string; favorecido: string; valor: number; vencimento: string; categoria: string;
+    repete_dia: number | null; decisao: "aprovada" | "recusada" | "cancelada" | null; criada_por: string | null; proxima_id: string | null; paga: boolean;
+  }
+  /** Uma conta em aberto e o caixa dela, já travado. Quem não vê o caixa recebe 404. */
+  async function contaDe(tx: Executor, contaId: string) {
+    const ler = async () =>
+      (await tx.query<Conta>(
+        `SELECT p.id, p.caixa_id, p.descricao, p.favorecido, p.valor::float8 AS valor, to_char(p.vencimento, 'YYYY-MM-DD') AS vencimento, p.categoria,
+                p.repete_dia, p.decisao, p.criada_por, p.proxima_id, ${PAGA} AS paga
+           FROM contas_a_pagar p JOIN caixas cx ON cx.id = p.caixa_id WHERE p.id = $1::uuid AND cx.igreja_id = $2::uuid`,
+        [contaId, igreja],
+      ))[0];
+    const antes = await ler();
+    const cx = antes && (await caixaDe(tx, antes.caixa_id).catch(() => null));
+    if (!antes || !cx) throw new ErroHttp(404, "Conta não encontrada.");
+    await travar(tx, [cx.id]);
+    const conta = (await ler())!;
+    if (conta.paga) throw new ErroHttp(409, "Esta conta já foi paga. Para desfazer, estorne o pagamento.");
+    if (conta.decisao === "cancelada") throw new ErroHttp(409, "Esta conta foi cancelada.");
+    return { conta, cx };
+  }
+  const soTesoureiro = (cx: { papel: Papel }) => {
+    if (cx.papel !== "tesoureiro") throw new ErroHttp(403, "Só o tesoureiro deste caixa cuida das contas a pagar.");
+  };
+  async function criarConta(tx: Executor, caixa: string, c: Omit<NovaConta, "repete">, dia: number | null) {
+    const [n] = await tx.query<{ id: string }>(
+      `INSERT INTO contas_a_pagar (caixa_id, descricao, favorecido, valor, vencimento, categoria, repete_dia, criada_por, criada_por_nome)
+       VALUES ($1, $2, $3, $4, $5::date, $6, $7, $8, $9) RETURNING id`,
+      [caixa, c.descricao, c.favorecido, c.valor, c.vencimento, c.categoria, dia, quem.id, await meuNome(tx)],
+    );
+    return n!;
+  }
+
+  /** Cada departamento tem um caixa em cada congregação, e cada congregação, a tesouraria, mesmo antes do primeiro lançamento. */
   const garantirCaixas = () =>
     db.query(
       `INSERT INTO caixas (igreja_id, congregacao_id, departamento_id)
        SELECT c.igreja_id, c.id, d.id FROM congregacoes c JOIN departamentos d ON d.igreja_id = c.igreja_id
-        WHERE c.igreja_id = $1::uuid ON CONFLICT DO NOTHING`,
+        WHERE c.igreja_id = $1::uuid
+       UNION ALL SELECT igreja_id, id, NULL::uuid FROM congregacoes WHERE igreja_id = $1::uuid
+       ON CONFLICT DO NOTHING`,
       [igreja],
     );
 
@@ -181,10 +318,15 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     async listar() {
       await garantirCaixas();
       const caixas = await db.query<Caixa & {
-        sede: boolean; saldo: number; lancamentos: number; ultimo_fechado: string | null; aguardando: string | null; tesoureiro: string | null;
+        contas_aguardando: number; contas_a_decidir: number; contas_vencidas: number; saldo: number; lancamentos: number; ultimo_fechado: string | null; aguardando: string | null; tesoureiro: string | null;
         ultimo_aprovado: string | null; saldo_aprovado: number | null;
       }>(
-        `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, d.nome AS departamento, c.sede,
+        `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, ${NOME_DO_CAIXA} AS departamento, c.sede,
+                (SELECT count(*)::int FROM contas_a_pagar p WHERE p.caixa_id = cx.id AND p.decisao IS NULL) AS contas_aguardando,
+                (SELECT count(*)::int FROM contas_a_pagar p WHERE p.caixa_id = cx.id AND p.decisao IS NULL
+                    AND p.criada_por IS DISTINCT FROM $3::uuid) AS contas_a_decidir,
+                (SELECT count(*)::int FROM contas_a_pagar p WHERE p.caixa_id = cx.id AND p.vencimento < $2::date
+                    AND coalesce(p.decisao, 'aprovada') = 'aprovada' AND NOT ${PAGA}) AS contas_vencidas,
                 coalesce((SELECT sum(${SINAL}) FROM lancamentos l WHERE l.caixa_id = cx.id), 0)::float8 AS saldo,
                 (SELECT count(*)::int FROM lancamentos l WHERE l.caixa_id = cx.id) AS lancamentos,
                 (SELECT to_char(max(mes), 'YYYY-MM') FROM fechamentos f WHERE f.caixa_id = cx.id) AS ultimo_fechado,
@@ -192,22 +334,26 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
                 (SELECT to_char(max(mes), 'YYYY-MM') FROM fechamentos f WHERE f.caixa_id = cx.id AND f.aprovado_em IS NOT NULL) AS ultimo_aprovado,
                 (SELECT f.saldo_final::float8 FROM fechamentos f WHERE f.caixa_id = cx.id AND f.aprovado_em IS NOT NULL ORDER BY f.mes DESC LIMIT 1) AS saldo_aprovado,
                 (SELECT string_agg(coalesce(nullif(u.nome, ''), u.email), ', ') FROM funcoes fn JOIN usuarios u ON u.id = fn.usuario_id
-                  WHERE fn.funcao = 'tesoureiro' AND fn.congregacao_id = cx.congregacao_id AND fn.departamento_id = cx.departamento_id) AS tesoureiro
-           FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id JOIN departamentos d ON d.id = cx.departamento_id
-          WHERE cx.igreja_id = $1::uuid ORDER BY c.sede DESC, c.nome, d.nome`,
-        [igreja],
+                  WHERE CASE WHEN cx.departamento_id IS NOT NULL
+                    THEN fn.funcao = 'tesoureiro' AND fn.congregacao_id = cx.congregacao_id AND fn.departamento_id = cx.departamento_id
+                    ELSE (fn.funcao = 'tesoureiro_congregacao' AND fn.congregacao_id = cx.congregacao_id)
+                      OR (c.sede AND fn.funcao = 'tesouraria_geral' AND fn.igreja_id = cx.igreja_id) END) AS tesoureiro
+           FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id LEFT JOIN departamentos d ON d.id = cx.departamento_id
+          WHERE cx.igreja_id = $1::uuid ORDER BY c.sede DESC, c.nome, d.nome NULLS FIRST`,
+        [igreja, hoje(), quem.id],
       );
       type Item = Omit<(typeof caixas)[number], "sede" | "saldo" | "lancamentos"> & {
         papel: Papel; saldo: number | null; lancamentos: number | null; pode_aprovar: boolean;
       };
-      return caixas.flatMap(({ sede: _, ...c }): Item[] => {
-        const papel = papelEm(c.congregacao_id, c.departamento_id);
+      return caixas.flatMap(({ sede, ...c }): Item[] => {
+        const papel = papelEm({ ...c, sede });
         if (!papel) return [];
         // O membro só sabe do que foi aprovado.
         if (papel === "membro") {
           return [{ ...c, papel, saldo: null, lancamentos: null, ultimo_fechado: null, aguardando: null, pode_aprovar: false }];
         }
-        return [{ ...c, papel, pode_aprovar: !!c.aguardando && pode.aprovaCaixa(c.congregacao_id) }];
+        const aprova = pode.aprovaCaixa(c.congregacao_id);
+        return [{ ...c, papel, pode_aprovar: !!c.aguardando && aprova, contas_a_decidir: aprova ? c.contas_a_decidir : 0 }];
       });
     },
 
@@ -227,8 +373,8 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         `SELECT l.id, l.tipo, to_char(l.data, 'YYYY-MM-DD') AS data, l.valor::float8 AS valor, l.categoria, l.forma, l.descricao,
                 l.estorno_de, l.conta_fixa_id, l.comprovante_tipo, l.lancado_por_nome, l.lancado_em,
                 EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS estornado,
-                (SELECT c2.nome || ' · ' || d2.nome FROM lancamentos o JOIN caixas x ON x.id = o.caixa_id
-                   JOIN congregacoes c2 ON c2.id = x.congregacao_id JOIN departamentos d2 ON d2.id = x.departamento_id
+                (SELECT c2.nome || ' · ' || coalesce(d2.nome, 'Tesouraria') FROM lancamentos o JOIN caixas x ON x.id = o.caixa_id
+                   JOIN congregacoes c2 ON c2.id = x.congregacao_id LEFT JOIN departamentos d2 ON d2.id = x.departamento_id
                   WHERE o.repasse_id = l.repasse_id AND o.caixa_id <> l.caixa_id LIMIT 1) AS repasse_com
            FROM lancamentos l WHERE l.caixa_id = $1 AND ${NO_MES("l.data", "$2")} ORDER BY l.data, l.lancado_em`,
         [id, inicio],
@@ -236,7 +382,7 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
       const categorias = await db.query<{ tipo: Tipo; categoria: string; total: number }>(
         `SELECT CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS tipo,
                 l.categoria, sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS total
-           FROM lancamentos l WHERE l.caixa_id = $1 AND ${NO_MES("l.data", "$2")}
+           FROM lancamentos l WHERE l.caixa_id = $1 AND ${NO_MES("l.data", "$2")} AND l.categoria <> 'deposito'
           GROUP BY 1, 2 HAVING sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END) <> 0 ORDER BY 1, 3 DESC`,
         [id, inicio],
       );
@@ -246,6 +392,17 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
                            AND NOT EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id)) AS paga
            FROM contas_fixas f WHERE f.caixa_id = $1 AND f.ativa ORDER BY f.dia, f.descricao`,
         [id, inicio],
+      );
+      // Todas as que estão em aberto, de qualquer mês: uma conta vencida não some ao virar a página.
+      const contas = cx.departamento_id ? [] : await db.query<{
+        id: string; descricao: string; favorecido: string; valor: number; vencimento: string; categoria: string; repete: boolean; vencida: boolean;
+        decisao: "aprovada" | "recusada" | null; motivo: string | null; criada_por: string | null; criada_por_nome: string; decidida_por_nome: string | null;
+      }>(
+        `SELECT p.id, p.descricao, p.favorecido, p.valor::float8 AS valor, to_char(p.vencimento, 'YYYY-MM-DD') AS vencimento, p.categoria,
+                p.repete_dia IS NOT NULL AS repete, p.vencimento < $2::date AS vencida, p.decisao, p.motivo, p.criada_por, p.criada_por_nome, p.decidida_por_nome
+           FROM contas_a_pagar p WHERE p.caixa_id = $1 AND p.decisao IS DISTINCT FROM 'cancelada' AND NOT ${PAGA}
+          ORDER BY p.vencimento, p.descricao`,
+        [id, hoje()],
       );
       const meses = await db.query<{ mes: string; fechado: boolean; aprovado: boolean }>(
         `SELECT m.mes, f.mes IS NOT NULL AS fechado, f.aprovado_em IS NOT NULL AS aprovado
@@ -268,9 +425,9 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
       // Para onde o tesoureiro pode repassar: só os nomes dos outros caixas, sem saldo.
       const destinos = tesoureiro
         ? await db.query<{ id: string; nome: string }>(
-            `SELECT cx.id, c.nome || ' · ' || d.nome AS nome FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id
-               JOIN departamentos d ON d.id = cx.departamento_id WHERE cx.igreja_id = $1::uuid AND cx.id <> $2::uuid
-              ORDER BY c.sede DESC, c.nome, d.nome`,
+            `SELECT cx.id, c.nome || ' · ' || ${NOME_DO_CAIXA} AS nome FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id
+               LEFT JOIN departamentos d ON d.id = cx.departamento_id WHERE cx.igreja_id = $1::uuid AND cx.id <> $2::uuid
+              ORDER BY c.sede DESC, c.nome, d.nome NULLS FIRST`,
             [igreja, id],
           )
         : [];
@@ -291,6 +448,13 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         lancamentos,
         categorias,
         contas_fixas,
+        /** Só na tesouraria: o que há em mãos e no banco no fim do mês, e as contas em aberto. */
+        saldos: cx.departamento_id ? null : await saldosPorLugar(db, id, mes),
+        contas_a_pagar: contas.map(({ decisao, criada_por, ...p }) => ({
+          ...p,
+          situacao: decisao ?? ("aguardando" as const),
+          pode_decidir: !decisao && pode.aprovaCaixa(cx.congregacao_id) && criada_por !== quem.id,
+        })),
         meses,
         historico,
         destinos,
@@ -324,17 +488,17 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         id: string; congregacao_id: string; departamento: string; saldo_anterior: number; entradas: number; saidas: number;
         movimentos: number; fechado: boolean; aprovado: boolean;
       }>(
-        `SELECT cx.id, cx.congregacao_id, d.nome AS departamento,
+        `SELECT cx.id, cx.congregacao_id, ${NOME_DO_CAIXA} AS departamento,
                 coalesce(sum(${SINAL}) FILTER (WHERE l.data < $2::date), 0)::float8 AS saldo_anterior,
                 coalesce(sum(${ENTRA}) FILTER (WHERE ${NO_MES("l.data", "$2")}), 0)::float8 AS entradas,
                 coalesce(sum(${SAI}) FILTER (WHERE ${NO_MES("l.data", "$2")}), 0)::float8 AS saidas,
                 (count(l.id) FILTER (WHERE ${NO_MES("l.data", "$2")}))::int AS movimentos,
                 f.mes IS NOT NULL AS fechado, f.aprovado_em IS NOT NULL AS aprovado
-           FROM caixas cx JOIN departamentos d ON d.id = cx.departamento_id
+           FROM caixas cx LEFT JOIN departamentos d ON d.id = cx.departamento_id
            LEFT JOIN lancamentos l ON l.caixa_id = cx.id
            LEFT JOIN fechamentos f ON f.caixa_id = cx.id AND f.mes = $2::date
           WHERE cx.igreja_id = $1::uuid AND ($3::uuid IS NULL OR cx.congregacao_id = $3::uuid)
-          GROUP BY cx.id, d.nome, f.mes, f.aprovado_em ORDER BY d.nome`,
+          GROUP BY cx.id, d.nome, f.mes, f.aprovado_em ORDER BY d.nome NULLS FIRST`,
         [igreja, inicio, alvo],
       );
       // O estorno de um repasse desconta do mês em que foi feito, como nos outros totais.
@@ -343,7 +507,7 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
                 sum(CASE WHEN s.estorno_de IS NULL THEN s.valor ELSE -s.valor END)::float8 AS total
            FROM lancamentos s JOIN caixas cs ON cs.id = s.caixa_id
            JOIN lancamentos e ON e.repasse_id = s.repasse_id AND e.tipo = 'entrada' JOIN caixas ce ON ce.id = e.caixa_id
-          WHERE cs.igreja_id = $1::uuid AND s.tipo = 'saida' AND ${NO_MES("s.data", "$2")} GROUP BY 1, 2`,
+          WHERE cs.igreja_id = $1::uuid AND s.tipo = 'saida' AND s.categoria <> 'deposito' AND ${NO_MES("s.data", "$2")} GROUP BY 1, 2`,
         [igreja, inicio],
       );
       const categorias = await db.query<{ tipo: Tipo; categoria: string; total: number }>(
@@ -405,10 +569,10 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
 
     async lancar(id: string, d: NovoLancamento) {
       const comprovante = lerComprovante(d.comprovante);
-      if (!(d.categoria in CATEGORIAS[d.tipo]) || d.categoria === "repasse") throw new ErroHttp(400, "Escolha uma categoria da lista.");
       if (d.tipo === "saida" && !comprovante) throw new ErroHttp(400, "Anexe o comprovante da saída: uma foto do recibo ou o PDF.");
       return db.tx(async (tx) => {
-        await exigirTesoureiro(tx, id);
+        const cx = await exigirTesoureiro(tx, id);
+        exigirCategoria(cx, d.tipo, d.categoria);
         await travar(tx, [id]);
         await exigirAberto(tx, id, d.data);
         if (d.conta_fixa_id) {
@@ -416,15 +580,33 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
           const [cf] = await tx.query("SELECT 1 FROM contas_fixas WHERE id = $1::uuid AND caixa_id = $2::uuid AND ativa", [d.conta_fixa_id, id]);
           if (!cf) throw new ErroHttp(404, "Conta fixa não encontrada.");
         }
-        if (d.tipo === "saida") await exigirSaldo(tx, id, d.valor);
-        const [l] = await tx.query<{ id: string }>(
-          `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, conta_fixa_id, comprovante, comprovante_tipo,
-                                    lancado_por, lancado_por_nome)
-           VALUES ($1, $2, $3::date, $4, $5, $6, $7, $8::uuid, $9, $10, $11, $12) RETURNING id`,
-          [id, d.tipo, d.data, d.valor, d.categoria, d.forma, d.descricao, d.conta_fixa_id, comprovante?.dados ?? null, comprovante?.tipo ?? null,
-            quem.id, await meuNome(tx)],
-        );
-        return l!;
+        if (d.tipo === "saida") await exigirSaldo(tx, cx, d.valor, d.forma);
+        return inserir(tx, id, d, comprovante);
+      });
+    },
+
+    /** Leva o dinheiro em mãos ao banco, ou o contrário. O saldo do caixa não muda. */
+    async depositar(id: string, d: Deposito) {
+      return db.tx(async (tx) => {
+        const cx = await exigirTesoureiro(tx, id);
+        if (cx.departamento_id) throw new ErroHttp(409, "Só a tesouraria separa o dinheiro do banco.");
+        await travar(tx, [id]);
+        await exigirAberto(tx, id, d.data);
+        const deposito = d.sentido === "deposito";
+        const [sai, entra]: [Forma, Forma] = deposito ? ["dinheiro", "transferencia"] : ["transferencia", "dinheiro"];
+        const s = await saldosPorLugar(tx, id, null);
+        if ((deposito ? s.dinheiro : s.banco) < d.valor) {
+          throw new ErroHttp(409, deposito ? "O depósito é maior que o dinheiro em mãos." : "O saque é maior que o saldo no banco.");
+        }
+        const par = randomUUID();
+        const nome = await meuNome(tx);
+        for (const [tipo, forma] of [["saida", sai], ["entrada", entra]] as const) {
+          await tx.query(
+            `INSERT INTO lancamentos (caixa_id, tipo, data, valor, categoria, forma, descricao, repasse_id, lancado_por, lancado_por_nome)
+             VALUES ($1, $2, $3::date, $4, 'deposito', $5, $6, $7, $8, $9)`,
+            [id, tipo, d.data, d.valor, forma, deposito ? "Depósito no banco" : "Saque do banco", par, quem.id, nome],
+          );
+        }
       });
     },
 
@@ -479,8 +661,8 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
       return db.tx(async (tx) => {
         const cx = await exigirTesoureiro(tx, id);
         const [destino] = await tx.query<{ nome: string }>(
-          `SELECT c.nome || ' · ' || d.nome AS nome FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id
-             JOIN departamentos d ON d.id = cx.departamento_id WHERE cx.id = $1::uuid AND cx.igreja_id = $2::uuid`,
+          `SELECT c.nome || ' · ' || ${NOME_DO_CAIXA} AS nome FROM caixas cx JOIN congregacoes c ON c.id = cx.congregacao_id
+             LEFT JOIN departamentos d ON d.id = cx.departamento_id WHERE cx.id = $1::uuid AND cx.igreja_id = $2::uuid`,
           [r.destino, igreja],
         );
         if (!destino) throw new ErroHttp(404, "Caixa de destino não encontrado.");
@@ -489,7 +671,7 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         await exigirAberto(tx, r.destino, r.data).catch(() => {
           throw new ErroHttp(409, `O caixa ${destino.nome} está fechado nesse mês. Use uma data depois do último fechamento dele.`);
         });
-        await exigirSaldo(tx, id, r.valor);
+        await exigirSaldo(tx, cx, r.valor, r.forma);
         const repasse = randomUUID();
         const nome = await meuNome(tx);
         for (const [caixa, tipo] of [[id, "saida"], [r.destino, "entrada"]] as const) {
@@ -577,13 +759,90 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     },
 
     async novaContaFixa(id: string, c: NovaContaFixa) {
-      if (!(c.categoria in CATEGORIAS.saida) || c.categoria === "repasse") throw new ErroHttp(400, "Escolha uma categoria de saída da lista.");
-      await exigirTesoureiro(db, id);
+      const cx = await exigirTesoureiro(db, id);
+      if (!cx.departamento_id) throw new ErroHttp(409, "Na tesouraria, use as contas a pagar.");
+      exigirCategoria(cx, "saida", c.categoria);
       const [n] = await db.query<{ id: string }>(
         "INSERT INTO contas_fixas (caixa_id, descricao, valor, dia, categoria) VALUES ($1, $2, $3, $4, $5) RETURNING id",
         [id, c.descricao, c.valor, c.dia, c.categoria],
       );
       return n!;
+    },
+    async novaConta(id: string, c: NovaConta) {
+      return db.tx(async (tx) => {
+        const cx = await caixaDe(tx, id);
+        soTesoureiro(cx);
+        if (cx.departamento_id) throw new ErroHttp(409, "As contas a pagar ficam na tesouraria da congregação.");
+        exigirCategoria(cx, "saida", c.categoria);
+        return criarConta(tx, id, c, c.repete ? Number(c.vencimento.slice(8)) : null);
+      });
+    },
+    /** Mudar uma conta em aberto (a luz deste mês veio outro valor) pede uma aprovação nova. */
+    async editarConta(contaId: string, c: NovaConta) {
+      await db.tx(async (tx) => {
+        const { conta, cx } = await contaDe(tx, contaId);
+        soTesoureiro(cx);
+        exigirCategoria(cx, "saida", c.categoria);
+        // Mudar só o valor não perde o dia combinado, que o mês curto pode ter adiantado.
+        const dia = c.repete ? (c.vencimento === conta.vencimento && conta.repete_dia) || Number(c.vencimento.slice(8)) : null;
+        await tx.query(
+          `UPDATE contas_a_pagar SET descricao = $2, favorecido = $3, valor = $4, vencimento = $5::date, categoria = $6, repete_dia = $7,
+                  criada_por = $8, criada_por_nome = $9, lancamento_id = NULL,
+                  decisao = NULL, motivo = NULL, decidida_por = NULL, decidida_por_nome = NULL, decidida_em = NULL
+            WHERE id = $1`,
+          [contaId, c.descricao, c.favorecido, c.valor, c.vencimento, c.categoria, dia, quem.id, await meuNome(tx)],
+        );
+      });
+    },
+    /** O dirigente aprova ou recusa. Quem lançou a conta não decide. */
+    async decidirConta(contaId: string, aprovada: boolean, motivo: string) {
+      await db.tx(async (tx) => {
+        const { conta, cx } = await contaDe(tx, contaId);
+        if (!pode.aprovaCaixa(cx.congregacao_id)) throw new ErroHttp(403, "Só o dirigente da congregação aprova as contas.");
+        if (conta.criada_por === quem.id) throw new ErroHttp(409, "Quem lançou a conta não aprova a própria conta.");
+        if (conta.decisao) throw new ErroHttp(409, `Esta conta já foi ${conta.decisao}.`);
+        await tx.query(
+          "UPDATE contas_a_pagar SET decisao = $2, motivo = $3, decidida_por = $4, decidida_por_nome = $5, decidida_em = clock_timestamp() WHERE id = $1",
+          [contaId, aprovada ? "aprovada" : "recusada", aprovada ? null : motivo, quem.id, await meuNome(tx)],
+        );
+        await registrar(tx, aprovada ? "conta_aprovada" : "conta_recusada", cx.id, { descricao: conta.descricao, valor: conta.valor, ...(!aprovada && { motivo }) });
+      });
+    },
+    /** Desistir de uma conta em aberto. Se ela repete, as próximas também deixam de vir. */
+    async cancelarConta(contaId: string) {
+      await db.tx(async (tx) => {
+        const { conta, cx } = await contaDe(tx, contaId);
+        soTesoureiro(cx);
+        await tx.query(
+          `UPDATE contas_a_pagar SET decisao = 'cancelada', lancamento_id = NULL, decidida_por = $2, decidida_por_nome = $3,
+                  decidida_em = clock_timestamp() WHERE id = $1`,
+          [contaId, quem.id, await meuNome(tx)],
+        );
+        await registrar(tx, "conta_cancelada", cx.id, { descricao: conta.descricao, valor: conta.valor });
+      });
+    },
+    /** Vira uma saída comum no caixa, com o comprovante. Se a conta repete, a do mês seguinte já fica à espera de aprovação. */
+    async pagarConta(contaId: string, p: Pagamento) {
+      const comprovante = lerComprovante(p.comprovante);
+      if (!comprovante) throw new ErroHttp(400, "Anexe o comprovante do pagamento: uma foto do recibo ou o PDF.");
+      return db.tx(async (tx) => {
+        const { conta, cx } = await contaDe(tx, contaId);
+        soTesoureiro(cx);
+        if (conta.decisao !== "aprovada") throw new ErroHttp(409, "Esta conta ainda não foi aprovada.");
+        await exigirAberto(tx, cx.id, p.data);
+        await exigirSaldo(tx, cx, conta.valor, p.forma);
+        const descricao = conta.favorecido ? `${conta.descricao} (${conta.favorecido})` : conta.descricao;
+        const l = await inserir(
+          tx, cx.id, { tipo: "saida", data: p.data, valor: conta.valor, categoria: conta.categoria, forma: p.forma, descricao, conta_fixa_id: null }, comprovante,
+        );
+        let proxima = conta.proxima_id;
+        if (conta.repete_dia && !proxima) {
+          const vencimento = proximoVencimento(conta.vencimento, conta.repete_dia);
+          proxima = (await criarConta(tx, cx.id, { ...conta, vencimento }, conta.repete_dia)).id;
+        }
+        await tx.query("UPDATE contas_a_pagar SET lancamento_id = $2::uuid, proxima_id = $3::uuid WHERE id = $1", [contaId, l.id, proxima]);
+        return l;
+      });
     },
     async encerrarContaFixa(contaId: string) {
       const [c] = await db.query<{ caixa_id: string }>(
@@ -601,6 +860,8 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
 export async function temLancamentos(ex: Executor, onde: { congregacao?: string; departamento?: string }) {
   const [r] = await ex.query<{ tem: boolean }>(
     `SELECT EXISTS (SELECT 1 FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id
+                     WHERE ($1::uuid IS NULL OR cx.congregacao_id = $1::uuid) AND ($2::uuid IS NULL OR cx.departamento_id = $2::uuid))
+         OR EXISTS (SELECT 1 FROM contas_a_pagar p JOIN caixas cx ON cx.id = p.caixa_id
                      WHERE ($1::uuid IS NULL OR cx.congregacao_id = $1::uuid) AND ($2::uuid IS NULL OR cx.departamento_id = $2::uuid)) AS tem`,
     [onde.congregacao ?? null, onde.departamento ?? null],
   );

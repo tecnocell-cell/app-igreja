@@ -109,6 +109,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET /api/financas/consolidado?mes=AAAA-MM&congregacao=` | a soma dos caixas: o dirigente vê a dele; sem `congregacao`, a igreja toda (tesouraria geral e presidente) |
 | `POST /api/caixas/:id/lancamentos` · `/repasses` · `/contas-fixas` · `POST /api/lancamentos/:id/estorno` | só o tesoureiro do caixa |
 | `POST /api/caixas/:id/fechamentos/:mes` · `/aprovacao` · `/reabertura` | o tesoureiro fecha; o dirigente aprova; reabrir pede justificativa |
+| `POST /api/caixas/:id/depositos` · `/contas-a-pagar` · `PUT · DELETE /api/contas-a-pagar/:id` · `POST …/decisao` · `…/pagamento` | tesouraria: banco e dinheiro; conta lançada e paga pelo tesoureiro, aprovada pelo dirigente |
 | `GET /api/lancamentos/:id/comprovante` | foto ou PDF do comprovante, para a liderança do caixa |
 | `PUT /api/pessoas/:id/ficha` · `PUT /api/igreja/termo` | a secretaria corrige a ficha; o pastor presidente troca o termo |
 | `POST /api/pessoas/:id/funcoes` · `DELETE /api/funcoes/:id` | dar e tirar funções (`{ "funcao", "congregacao_id", "departamento_id" }`) |
@@ -129,10 +130,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 - **Cargo e acesso são coisas separadas.** O cargo (Pastor, Presbítero, Diácono, Membro...) fica na ficha e não abre nada.
   O que abre são as funções, cada uma com o seu alcance (regras em `api/src/acessos.ts`, testes em `api/test/acessos.test.ts`):
   - igreja toda: **pastor presidente** (tudo: congregações, departamentos, site, nomeações, histórico), **secretaria geral**
-    (cadastro de todas as congregações: aprova, transfere), **tesouraria geral** (finanças, na etapa 3);
+    (cadastro de todas as congregações: aprova, transfere), **tesouraria geral** (lança na tesouraria da sede e confere todos os caixas);
   - uma congregação: **dirigente** (o pastor congregacional ou o responsável pelo templo sede: aprova entradas, nomeia a
     liderança dela, publica), **secretário** (cadastro e convites, sem aprovar), **pregador** (mensagens, slides, telão,
-    Escola Bíblica e explicações por IA);
+    Escola Bíblica e explicações por IA), **tesoureiro da congregação** (dízimos, ofertas, despesas e contas a pagar);
   - um departamento numa congregação: **líder** (publica no departamento e vê quem participa) e **tesoureiro**.
   - Sem função, a pessoa usa a Bíblia, o panorama, o estudo, os destaques e a igreja.
 - Ninguém muda o próprio cargo nem as próprias funções. Quem dirige ou tem função geral só o pastor presidente muda. A
@@ -155,6 +156,11 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   Líder, dirigente, tesouraria geral e presidente conferem o extrato; o membro do departamento vê só o resumo dos meses
   aprovados. Contas fixas lembram o que falta pagar no mês. Valores em centavos, saldo calculado no servidor. Congregação
   ou departamento com lançamentos não pode ser apagado.
+- **Tesouraria da igreja** (o caixa sem departamento; testes em `api/test/tesouraria.test.ts`): uma por congregação, com
+  categorias próprias. Só a veem o tesoureiro da congregação, o dirigente, a tesouraria geral e o presidente; membros e
+  departamentos, não. Dinheiro em mãos e banco (Pix, cartão, transferência) têm saldos separados; depósito e saque não contam
+  como entrada nem saída. Conta a pagar: o tesoureiro lança, o dirigente ou o presidente aprova (nunca quem lançou), e só então
+  ela é paga, com comprovante. A que repete cria a do mês seguinte no pagamento; estornar o pagamento a reabre.
 - **Consolidado e prestação de contas** (`web/src/Consolidado.tsx`): a soma dos caixas no mês, da congregação (dirigente)
   ou da igreja toda (tesouraria geral e presidente). Repasse entre caixas da mesma soma não conta como entrada nem saída.
   O documento do caixa ou do consolidado sai em PDF pela janela de impressão e avisa quando ainda falta aprovação.

@@ -270,6 +270,7 @@ export function PrestacaoDoCaixa() {
           <Cabecalho igreja={conta.vinculo?.igreja.nome ?? ""} onde={`${e.caixa.departamento} · ${e.caixa.congregacao}`} mes={e.mes} />
           <section>
             <Totais t={e} />
+            {e.saldos && <p>No banco: {dinheiro(e.saldos.banco)}. Em dinheiro: {dinheiro(e.saldos.dinheiro)}.</p>}
             <p>
               {f?.aprovado_em
                 ? `Mês fechado por ${f.fechado_por} e aprovado por ${f.aprovado_por} em ${dataPorExtenso.format(new Date(f.aprovado_em))}.`
@@ -291,7 +292,7 @@ export function PrestacaoDoCaixa() {
                         <td>{diaCurto(l.data)}</td>
                         <td>
                           {l.descricao}
-                          {l.repasse_com && ` (${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com})`}
+                          {l.categoria !== "deposito" && l.repasse_com && ` (${l.tipo === "saida" ? "para" : "de"} ${l.repasse_com})`}
                           {l.estornado && " [estornado]"}
                         </td>
                         <td>{FORMAS[l.forma]}</td>
@@ -302,6 +303,9 @@ export function PrestacaoDoCaixa() {
                   </tbody>
                 </table>
               </div>
+              {e.lancamentos.some((l) => l.categoria === "deposito") && (
+                <p className="discreto">Depósito e saque só mudam o dinheiro de lugar. Por isso não contam nos totais.</p>
+              )}
               {e.lancamentos.some((l) => l.estorno_de) && (
                 <p className="discreto">O estorno desfaz um lançamento. Por isso ele desconta do total de entradas ou de saídas, em vez de somar no outro lado.</p>
               )}

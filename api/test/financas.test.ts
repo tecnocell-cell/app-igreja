@@ -112,9 +112,9 @@ test("lista de caixas: cada um vê só os seus, e o membro não vê saldo", asyn
   const lista = async (quem: Quem) =>
     ((await ver("/financas", quem)).corpo as { id: string; papel: string; saldo: number | null }[]).map((x) => `${x.id === jovensVila ? "JV" : x.id}:${x.papel}`);
   const departamentos = (await ver("/igreja", "presidente")).corpo.departamentos.length;
-  assert.equal((await ver("/financas", "presidente")).corpo.length, departamentos * 3, "um caixa por departamento em cada congregação");
-  assert.equal((await ver("/financas", "tesGeral")).corpo.length, departamentos * 3);
-  assert.equal((await ver("/financas", "dirVila")).corpo.length, departamentos, "o dirigente vê os caixas da congregação dele");
+  assert.equal((await ver("/financas", "presidente")).corpo.length, (departamentos + 1) * 3, "um por departamento e a tesouraria, em cada congregação");
+  assert.equal((await ver("/financas", "tesGeral")).corpo.length, (departamentos + 1) * 3);
+  assert.equal((await ver("/financas", "dirVila")).corpo.length, departamentos + 1, "o dirigente vê os caixas da congregação dele");
   assert.deepEqual(await lista("tesVila"), ["JV:tesoureiro"]);
   assert.deepEqual(await lista("liderVila"), ["JV:lideranca"]);
   assert.deepEqual(await lista("membroVila"), ["JV:membro"]);

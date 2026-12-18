@@ -113,7 +113,7 @@ export interface Explicacao {
 }
 
 /** As mesmas de api/src/acessos.ts. O servidor decide; aqui só se escolhe o que mostrar. */
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   presidente: "Pastor presidente",
@@ -122,6 +122,7 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   dirigente: "Dirigente",
   secretario: "Secretário(a)",
   pregador: "Pregador / professor",
+  tesoureiro_congregacao: "Tesoureiro(a) da congregação",
   lider: "Líder",
   tesoureiro: "Tesoureiro(a)",
 };
@@ -129,10 +130,11 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
 export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
   presidente: "Cuida da igreja toda: congregações, departamentos, site e nomeações.",
   secretaria_geral: "Vê e cuida do cadastro de todas as congregações; aprova entradas e transfere pessoas.",
-  tesouraria_geral: "Acompanha as finanças de todas as congregações.",
+  tesouraria_geral: "Cuida da tesouraria da sede e acompanha as finanças de todas as congregações.",
   dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural.",
   secretario: "Cuida do cadastro da congregação e dos convites, sem aprovar entradas.",
   pregador: "Usa as ferramentas de preparo: mensagens, Escola Bíblica e telão.",
+  tesoureiro_congregacao: "Cuida da tesouraria da congregação: dízimos, ofertas, despesas e contas a pagar.",
   lider: "Publica no mural do departamento e vê quem participa dele, na própria congregação.",
   tesoureiro: "Cuida do caixa do departamento, na própria congregação.",
 };
@@ -151,24 +153,43 @@ export type MotivoSaida = keyof typeof MOTIVOS_DE_SAIDA;
 // Finanças. Os nomes repetem os do servidor (api/src/financas.ts).
 export const CATEGORIAS = {
   entrada: {
-    ofertas: "Ofertas", contribuicoes: "Contribuições do departamento", vendas: "Vendas e cantina", eventos: "Eventos",
+    dizimos: "Dízimos", ofertas: "Ofertas", campanhas: "Campanhas e construção", contribuicoes: "Contribuições do departamento", vendas: "Vendas e cantina", eventos: "Eventos",
     doacoes: "Doações", saldo_inicial: "Saldo inicial", outras: "Outras entradas", repasse: "Repasse entre caixas",
+    deposito: "Depósito ou saque",
   },
   saida: {
+    sustento_pastoral: "Sustento pastoral", pessoal: "Funcionários e encargos", aluguel: "Aluguel", energia: "Energia elétrica",
+    agua: "Água", internet: "Internet e telefone", limpeza: "Limpeza", obras: "Construção e reforma", culto: "Culto e Santa Ceia",
+    ensino: "Ensino bíblico", administracao: "Escritório e contabilidade", tarifas: "Tarifas do banco", impostos: "Impostos e taxas",
     materiais: "Materiais", lanches: "Lanches e alimentação", transporte: "Transporte", eventos: "Eventos",
     missoes: "Missões e ação social", manutencao: "Manutenção e equipamentos", repasse_tesouraria: "Repasse à tesouraria da igreja",
-    outras: "Outras saídas", repasse: "Repasse entre caixas",
+    outras: "Outras saídas", repasse: "Repasse entre caixas", deposito: "Depósito ou saque",
   },
 } as const;
 export type TipoLancamento = keyof typeof CATEGORIAS;
 export const nomeDaCategoria = (tipo: TipoLancamento, c: string) => (CATEGORIAS[tipo] as Record<string, string>)[c] ?? c;
+/** As categorias que se escolhem em cada tipo de caixa, na ordem da lista. */
+const DO_DEPARTAMENTO: Record<TipoLancamento, readonly string[]> = {
+  entrada: ["ofertas", "contribuicoes", "vendas", "eventos", "doacoes", "saldo_inicial", "outras"],
+  saida: ["materiais", "lanches", "transporte", "eventos", "missoes", "manutencao", "outras"],
+};
+const DA_TESOURARIA: Record<TipoLancamento, readonly string[]> = {
+  entrada: ["dizimos", "ofertas", "campanhas", "doacoes", "eventos", "saldo_inicial", "outras"],
+  saida: [
+    "sustento_pastoral", "pessoal", "aluguel", "energia", "agua", "internet", "limpeza", "manutencao", "obras", "culto", "ensino",
+    "missoes", "eventos", "transporte", "materiais", "administracao", "tarifas", "impostos", "outras",
+  ],
+};
+export const categoriasPara = (tipo: TipoLancamento, tesouraria: boolean) =>
+  (tesouraria ? DA_TESOURARIA : DO_DEPARTAMENTO)[tipo].map((c) => [c, nomeDaCategoria(tipo, c)] as const);
 export const FORMAS = { dinheiro: "Dinheiro", pix: "Pix", cartao: "Cartão", transferencia: "Transferência" } as const;
 export type Forma = keyof typeof FORMAS;
 export type PapelNoCaixa = "tesoureiro" | "lideranca" | "membro";
 export interface CaixaNaLista {
   id: string;
   congregacao_id: string;
-  departamento_id: string;
+  /** null na tesouraria da congregação. */
+  departamento_id: string | null;
   congregacao: string;
   departamento: string;
   papel: PapelNoCaixa;
@@ -181,6 +202,27 @@ export interface CaixaNaLista {
   saldo_aprovado: number | null;
   tesoureiro: string | null;
   pode_aprovar: boolean;
+  contas_aguardando: number;
+  /** As que esperam a decisão de quem está vendo. */
+  contas_a_decidir: number;
+  contas_vencidas: number;
+}
+export interface DadosConta {
+  descricao: string;
+  favorecido: string;
+  valor: number;
+  vencimento: string;
+  categoria: string;
+  repete: boolean;
+}
+export interface ContaAPagar extends DadosConta {
+  id: string;
+  vencida: boolean;
+  situacao: "aguardando" | "aprovada" | "recusada";
+  motivo: string | null;
+  criada_por_nome: string;
+  decidida_por_nome: string | null;
+  pode_decidir: boolean;
 }
 export interface Lancamento {
   id: string;
@@ -199,7 +241,7 @@ export interface Lancamento {
   repasse_com: string | null;
 }
 export interface ExtratoDoMes {
-  caixa: { id: string; congregacao: string; departamento: string; congregacao_id: string; departamento_id: string };
+  caixa: { id: string; congregacao: string; departamento: string; congregacao_id: string; departamento_id: string | null };
   papel: PapelNoCaixa;
   mes: string;
   saldo_anterior: number;
@@ -212,6 +254,10 @@ export interface ExtratoDoMes {
   lancamentos: Lancamento[];
   categorias: { tipo: TipoLancamento; categoria: string; total: number }[];
   contas_fixas: { id: string; descricao: string; valor: number; dia: number; categoria: string; paga: boolean }[];
+  /** Só na tesouraria: em mãos e no banco, no fim do mês. */
+  saldos: { dinheiro: number; banco: number } | null;
+  /** Todas as que estão em aberto, de qualquer mês. Vazia nos departamentos. */
+  contas_a_pagar: ContaAPagar[];
   meses: { mes: string; fechado: boolean; aprovado: boolean }[];
   historico: { acao: string; detalhes: Record<string, unknown>; em: string; autor: string | null }[];
   /** Os outros caixas, para o repasse. Só para o tesoureiro. */
@@ -550,6 +596,13 @@ export const api = {
   reabrirMes: (id: string, mes: string, justificativa: string) => chamar<void>("POST", `/caixas/${id}/fechamentos/${mes}/reabertura`, { justificativa }),
   novaContaFixa: (id: string, c: { descricao: string; valor: number; dia: number; categoria: string }) =>
     chamar<{ id: string }>("POST", `/caixas/${id}/contas-fixas`, c),
+  depositar: (id: string, d: { sentido: "deposito" | "saque"; data: string; valor: number }) => chamar<void>("POST", `/caixas/${id}/depositos`, d),
+  novaConta: (caixa: string, c: DadosConta) => chamar<{ id: string }>("POST", `/caixas/${caixa}/contas-a-pagar`, c),
+  editarConta: (id: string, c: DadosConta) => chamar<void>("PUT", `/contas-a-pagar/${id}`, c),
+  cancelarConta: (id: string) => chamar<void>("DELETE", `/contas-a-pagar/${id}`),
+  decidirConta: (id: string, aprovada: boolean, motivo = "") => chamar<void>("POST", `/contas-a-pagar/${id}/decisao`, { aprovada, motivo }),
+  pagarConta: (id: string, p: { data: string; forma: Forma; comprovante: string }) =>
+    chamar<{ id: string }>("POST", `/contas-a-pagar/${id}/pagamento`, p, { prazo: 60_000 }),
   encerrarContaFixa: (id: string) => chamar<void>("DELETE", `/contas-fixas/${id}`),
   minhaFicha: () => chamar<MinhaFicha>("GET", "/conta/ficha"),
   salvarMinhaFicha: (ficha: DadosFicha) => chamar<void>("PUT", "/conta/ficha", { ...ficha, termo: true }),
