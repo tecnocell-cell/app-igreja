@@ -1,0 +1,93 @@
+/**
+ * Quem pode o quê, e onde. É a única fonte das regras de acesso: as rotas e as consultas perguntam aqui.
+ *
+ * Cargo (Pastor, Presbítero, Diácono...) é só informação na ficha. O que abre as telas são as funções,
+ * cada uma com o seu alcance:
+ * - igreja toda: pastor presidente, secretaria geral, tesouraria geral;
+ * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador;
+ * - um departamento numa congregação: líder, tesoureiro.
+ */
+
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "lider", "tesoureiro"] as const;
+export type Funcao = (typeof FUNCOES)[number];
+export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
+export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador"];
+export const DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
+
+/** A igreja pode ter outros; esta é a lista de partida. */
+export const CARGOS = [
+  "Pastor presidente", "Pastor", "Evangelista", "Missionário(a)", "Presbítero", "Diácono", "Diaconisa", "Cooperador(a)", "Membro", "Congregado",
+] as const;
+export type Cargo = (typeof CARGOS)[number];
+
+export interface FuncaoAtiva {
+  id: string;
+  funcao: Funcao;
+  congregacao: { id: string; nome: string } | null;
+  departamento: { id: string; nome: string } | null;
+}
+
+/** O mínimo que as regras precisam saber de quem está pedindo. */
+export interface QuemPede {
+  id: string;
+  congregacao: { id: string };
+  funcoes: Pick<FuncaoAtiva, "funcao" | "congregacao" | "departamento">[];
+}
+
+export function acesso(quem: QuemPede) {
+  const tem = (f: Funcao, congregacao?: string | null, departamento?: string | null) =>
+    quem.funcoes.some(
+      (x) =>
+        x.funcao === f &&
+        (congregacao === undefined || (x.congregacao?.id ?? null) === congregacao) &&
+        (departamento === undefined || (x.departamento?.id ?? null) === departamento),
+    );
+  const presidente = tem("presidente");
+  const secretariaGeral = tem("secretaria_geral");
+  const dirige = (c: string | null | undefined) => presidente || (!!c && tem("dirigente", c));
+  /** Congregações em que a pessoa vê tudo: a que ela dirige. O presidente vê todas (tratado à parte). */
+  const dirigidas = quem.funcoes.filter((f) => f.funcao === "dirigente").map((f) => f.congregacao!.id);
+
+  return {
+    tem,
+    presidente,
+    /** Vê o cadastro de todas as congregações. */
+    cadastroGeral: presidente || secretariaGeral,
+    dirige,
+    dirigidas,
+    /** Ficha das pessoas desta congregação: ver, convidar, mudar cargo e departamentos. */
+    cuidaCadastro: (c: string) => presidente || secretariaGeral || dirige(c) || tem("secretario", c),
+    /** Congregações cujo cadastro a pessoa cuida, além das gerais. */
+    congregacoesDoCadastro: [...new Set(quem.funcoes.filter((f) => f.funcao === "dirigente" || f.funcao === "secretario").map((f) => f.congregacao!.id))],
+    /** Aprovar a entrada, suspender e devolver o acesso. */
+    aprova: (c: string) => presidente || secretariaGeral || dirige(c),
+    /** Trocar alguém de congregação. */
+    transfere: presidente || secretariaGeral,
+    lidera: (c: string, d: string) => dirige(c) || tem("lider", c, d),
+    /** As ferramentas de preparo: mensagens, Escola, telão. */
+    prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
+    /** Congregações, departamentos, nome e site da igreja. */
+    administra: presidente,
+    /** Quem pode dar ou tirar esta função, neste lugar. Ninguém mexe nas próprias. */
+    nomeia(f: Funcao, c: string | null, alvo: string) {
+      if (alvo === quem.id || f === "presidente") return false;
+      if (presidente) return true;
+      if (GERAIS.includes(f) || f === "dirigente") return false;
+      return !!c && tem("dirigente", c);
+    },
+  };
+}
+export type Acesso = ReturnType<typeof acesso>;
+export const acessoDe = (id: string, vinculo: { congregacao: { id: string }; funcoes: QuemPede["funcoes"] }) =>
+  acesso({ id, congregacao: vinculo.congregacao, funcoes: vinculo.funcoes });
+
+export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
+  presidente: "Pastor presidente",
+  secretaria_geral: "Secretaria geral",
+  tesouraria_geral: "Tesouraria geral",
+  dirigente: "Dirigente",
+  secretario: "Secretário",
+  pregador: "Pregador / professor",
+  lider: "Líder",
+  tesoureiro: "Tesoureiro",
+};

@@ -1,5 +1,6 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { acessoDe } from "./acessos.js";
 import type { Vinculo } from "./igrejas.js";
 
 export interface Horario {
@@ -55,7 +56,8 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<Site | undefin
 }
 
 function soAdmin(vinculo: Vinculo | null | undefined) {
-  if (vinculo?.papel !== "admin") throw new ErroHttp(403, "Só a administração da igreja muda o site.");
+  // O id não importa aqui: a regra só olha as funções.
+  if (!vinculo || !acessoDe("", vinculo).administra) throw new ErroHttp(403, "Só o pastor presidente muda o site.");
   return vinculo.igreja.id;
 }
 

@@ -13,7 +13,11 @@ export async function cadastrar(db: Db, base: string, email: string, senha = "12
   });
   const corpo = await r.json();
   if (r.status === 201) {
-    await db.query("UPDATE membros SET situacao = 'ativo', papel = 'pregador' WHERE usuario_id = $1 AND situacao = 'pendente'", [corpo.id]);
+    await db.query("UPDATE membros SET situacao = 'ativo' WHERE usuario_id = $1 AND situacao = 'pendente'", [corpo.id]);
+    await db.query(
+      "INSERT INTO funcoes (igreja_id, usuario_id, funcao, congregacao_id) SELECT igreja_id, usuario_id, 'pregador', congregacao_id FROM membros WHERE usuario_id = $1",
+      [corpo.id],
+    );
   }
   return { status: r.status, corpo, cookie: r.headers.get("set-cookie")?.split(";")[0] ?? "" };
 }

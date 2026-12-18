@@ -28,10 +28,11 @@ async function chamar(metodo: string, rota: string, corpo?: unknown, cookie = ad
 }
 
 /** Entra com o convite e a administração ajusta o acesso. */
-async function pessoa(nome: Quem, convite: string, mudanca: object) {
+async function pessoa(nome: Quem, convite: string, mudanca: object, funcoes: object[] = []) {
   const r = await chamar("POST", "/conta", { email: `${nome}@exemplo.com`, senha: "12345678", convite, nome }, "");
   assert.equal(r.status, 201);
   assert.equal((await chamar("PATCH", `/pessoas/${r.corpo.id}`, { situacao: "ativo", ...mudanca })).status, 204);
+  for (const f of funcoes) assert.equal((await chamar("POST", `/pessoas/${r.corpo.id}/funcoes`, f)).status, 204);
   p[nome] = r.cookie;
 }
 
@@ -49,11 +50,11 @@ before(async () => {
   vila = ig.congregacoes.find((c: { id: string }) => c.id === novaId);
   jovens = ig.departamentos.find((d: { nome: string }) => d.nome === "Jovens").id;
   missoes = ig.departamentos.find((d: { nome: string }) => d.nome === "Missões").id;
-  await pessoa("pastorvila", sede.convite, { papel: "pastor", congregacao_id: vila.id });
-  await pessoa("lider", sede.convite, { departamentos: [{ id: jovens, lider: true }] });
-  await pessoa("jovem", sede.convite, { departamentos: [{ id: jovens, lider: false }] });
+  await pessoa("pastorvila", sede.convite, { cargo: "Pastor", congregacao_id: vila.id }, [{ funcao: "dirigente", congregacao_id: vila.id }]);
+  await pessoa("lider", sede.convite, { departamentos: [jovens] }, [{ funcao: "lider", congregacao_id: sede.id, departamento_id: jovens }]);
+  await pessoa("jovem", sede.convite, { departamentos: [jovens] });
   await pessoa("adulto", sede.convite, {});
-  await pessoa("jovemvila", sede.convite, { congregacao_id: vila.id, departamentos: [{ id: jovens, lider: false }] });
+  await pessoa("jovemvila", sede.convite, { congregacao_id: vila.id, departamentos: [jovens] });
 });
 after(async () => {
   servidor.closeAllConnections();

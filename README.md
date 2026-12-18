@@ -56,7 +56,7 @@ web/  React + Vite + vite-plugin-pwa
   src/CriarPregacao.tsx                 pedido de rascunho pelo tema
   src/Mural.tsx                         avisos, agenda e a página de cada departamento
   src/Site.tsx                          o site da igreja, a marca (logotipo e nome) e a edição do site
-  src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, congregações e departamentos
+  src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, funções, congregações e departamentos
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
   src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
@@ -103,39 +103,55 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET · PATCH /api/igreja` | a igreja da pessoa, com congregações (o código só para quem aprova) e departamentos; renomear |
 | `POST /api/igreja/congregacoes` · `PATCH · DELETE /api/congregacoes/:id` · `POST /api/congregacoes/:id/convite` | congregações e troca do código |
 | `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
-| `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas que o pastor ou a administração cuidam; aprovar, mudar acesso, suspender; recusar pedido |
+| `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas do cadastro que a pessoa cuida; aprovar, cargo, departamentos, transferir, suspender; recusar pedido |
+| `POST /api/pessoas/:id/funcoes` · `DELETE /api/funcoes/:id` | dar e tirar funções (`{ "funcao", "congregacao_id", "departamento_id" }`) |
+| `POST /api/igreja/presidencia` · `GET /api/igreja/auditoria` | passar a presidência; histórico de mudanças (pastor presidente) |
 | `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
 | `GET /api/departamentos/:id` | página do departamento; as pessoas só para a liderança |
 | `PUT /api/conta/nome` | mudar o próprio nome |
 | `GET /api/site` · `GET /api/site/logo` | o site da igreja, sem login |
-| `PUT /api/igreja/site` · `PUT /api/igreja/logo` | editar o site e o logotipo (administração) |
+| `PUT /api/igreja/site` · `PUT /api/igreja/logo` | editar o site e o logotipo (pastor presidente) |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
 | `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
 
-## Igrejas e níveis
+## Igrejas, cargos e funções
 
-- **Igreja (sede) → congregações → pessoas.** Os departamentos são da igreja; cada pessoa participa deles na própria congregação
-  e pode ser líder. Uma igreja nunca vê nada de outra, mesmo no mesmo servidor.
-- **Níveis:** membro (Bíblia, panorama, estudo, destaques, igreja), pregador ou professor (também mensagens, slides, telão,
-  agenda, Escola Bíblica e explicações por IA), pastor da congregação (aprova entradas e cuida das pessoas dela, até pregador)
-  e administração da igreja (tudo, inclusive congregações, departamentos e pastores). Ninguém muda o próprio acesso.
+- **Igreja (sede) → congregações → pessoas.** Os departamentos são da igreja; cada pessoa participa deles na própria
+  congregação. Uma igreja nunca vê nada de outra, mesmo no mesmo servidor.
+- **Cargo e acesso são coisas separadas.** O cargo (Pastor, Presbítero, Diácono, Membro...) fica na ficha e não abre nada.
+  O que abre são as funções, cada uma com o seu alcance (regras em `api/src/acessos.ts`, testes em `api/test/acessos.test.ts`):
+  - igreja toda: **pastor presidente** (tudo: congregações, departamentos, site, nomeações, histórico), **secretaria geral**
+    (cadastro de todas as congregações: aprova, transfere), **tesouraria geral** (finanças, na etapa 3);
+  - uma congregação: **dirigente** (o pastor congregacional ou o responsável pelo templo sede: aprova entradas, nomeia a
+    liderança dela, publica), **secretário** (cadastro e convites, sem aprovar), **pregador** (mensagens, slides, telão,
+    Escola Bíblica e explicações por IA);
+  - um departamento numa congregação: **líder** (publica no departamento e vê quem participa) e **tesoureiro**.
+  - Sem função, a pessoa usa a Bíblia, o panorama, o estudo, os destaques e a igreja.
+- Ninguém muda o próprio cargo nem as próprias funções. Quem dirige ou tem função geral só o pastor presidente muda. A
+  presidência só passa por transferência feita pelo presidente. Um dirigente por congregação; um tesoureiro por departamento
+  em cada congregação. Fora do alcance, a pessoa recebe "não encontrado", como se o registro não existisse.
+- Transferir de congregação tira as funções da congregação antiga. Nomeações, aprovações, cargos, transferências e
+  suspensões ficam no histórico.
 - **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
   `/?convite=CÓDIGO`) e esperam a aprovação. Recusar apaga o pedido; suspender corta o acesso na hora, sem apagar nada.
 - **Outra igreja no mesmo servidor:** `npm run igreja -- "Nome da igreja"` mostra um código de uso único para a administração dela.
-- Quem já usava o app antes disto entra em "Minha igreja": a conta mais antiga fica na administração e as outras como pregadores.
+- Quem já usava o app antes disto entra em "Minha igreja": a conta mais antiga vira o pastor presidente e as outras ficam
+  como pregadores. Na migração 014, os níveis antigos viram funções: administração → presidente (a mais antiga) ou
+  secretaria geral; pastor → dirigente da congregação (o mais antigo) ou secretário; líder → líder no departamento.
 - As pregações, os destaques e o cronograma continuam pessoais.
-- **Avisos e agenda:** a administração publica para a igreja toda, uma congregação ou um departamento em todas; o pastor, na
-  congregação dele e nos departamentos dela; o líder, no departamento dele, na congregação dele. Cada pessoa vê o que é da
-  igreja, da congregação e dos departamentos dela; o pastor vê tudo da congregação, e a administração, tudo. Apaga quem
+- **Avisos e agenda:** o pastor presidente publica para a igreja toda, uma congregação ou um departamento em todas; o
+  dirigente, na congregação dele e nos departamentos dela; o líder, no departamento dele, na congregação dele. Cada pessoa vê
+  o que é da igreja, da congregação e dos departamentos dela; o dirigente vê tudo da congregação, e o presidente, tudo. Apaga quem
   publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
-- Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa é só para a liderança.
+- Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa (só nomes) é para o presidente,
+  o dirigente e o líder, cada um na sua congregação.
 - **Site da igreja:** quem abre o endereço sem entrar vê o site: apresentação, horários dos cultos, os eventos marcados
-  "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só a
-  administração edita (tela da Igreja → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
+  "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só o
+  pastor presidente edita (tela da Igreja → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
   Visitantes veem a primeira igreja criada neste servidor.
-- Quem liga as notificações (na tela da Igreja) recebe no aparelho cada aviso ou evento novo do seu lugar. Pastores e a
-  administração só recebem os de departamento quando participam dele. Quem publicou não recebe.
+- Quem liga as notificações (na tela da Igreja) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o
+  presidente só recebem os de departamento quando participam dele. Quem publicou não recebe.
 - O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.
 
 ## Login

@@ -2,12 +2,10 @@ import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
 
-/** Em ordem: cada papel pode tudo o que os anteriores podem. */
-export const PAPEIS = ["membro", "pregador", "pastor", "admin"] as const;
-export type Papel = (typeof PAPEIS)[number];
+import { acesso, CARGOS, DE_CONGREGACAO, DE_DEPARTAMENTO, GERAIS, type Cargo, type Funcao, type FuncaoAtiva } from "./acessos.js";
+
 export const SITUACOES = ["pendente", "ativo", "bloqueado"] as const;
 export type Situacao = (typeof SITUACOES)[number];
-export const nivel = (papel: Papel) => PAPEIS.indexOf(papel);
 
 /** Cada igreja muda a lista depois. A migração 010 usa a mesma. */
 export const DEPARTAMENTOS_INICIAIS = [
@@ -17,8 +15,10 @@ export const DEPARTAMENTOS_INICIAIS = [
 export interface Vinculo {
   igreja: { id: string; nome: string };
   congregacao: { id: string; nome: string };
-  papel: Papel;
+  cargo: Cargo;
   situacao: Situacao;
+  funcoes: FuncaoAtiva[];
+  /** Os departamentos de que a pessoa participa; `lider` quando lidera o da própria congregação. */
   departamentos: { id: string; nome: string; lider: boolean }[];
 }
 
@@ -30,19 +30,38 @@ export function novoCodigo() {
 export const codigoLimpo = (codigo: string) => codigo.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 export async function vinculoDe(ex: Executor, usuarioId: string): Promise<Vinculo | null> {
-  const [m] = await ex.query<{ papel: Papel; situacao: Situacao; ig: string; ign: string; co: string; con: string }>(
-    `SELECT m.papel, m.situacao, i.id AS ig, i.nome AS ign, c.id AS co, c.nome AS con
+  const [m] = await ex.query<{ cargo: Cargo; situacao: Situacao; ig: string; ign: string; co: string; con: string }>(
+    `SELECT m.cargo, m.situacao, i.id AS ig, i.nome AS ign, c.id AS co, c.nome AS con
        FROM membros m JOIN igrejas i ON i.id = m.igreja_id JOIN congregacoes c ON c.id = m.congregacao_id
       WHERE m.usuario_id = $1`,
     [usuarioId],
   );
   if (!m) return null;
-  const departamentos = await ex.query<Vinculo["departamentos"][number]>(
-    `SELECT d.id, d.nome, md.lider FROM membros_departamentos md JOIN departamentos d ON d.id = md.departamento_id
+  const funcoes = (
+    await ex.query<{ id: string; funcao: Funcao; ci: string | null; cn: string | null; di: string | null; dn: string | null }>(
+      `SELECT f.id, f.funcao, c.id AS ci, c.nome AS cn, d.id AS di, d.nome AS dn
+         FROM funcoes f LEFT JOIN congregacoes c ON c.id = f.congregacao_id LEFT JOIN departamentos d ON d.id = f.departamento_id
+        WHERE f.usuario_id = $1 ORDER BY f.criado_em`,
+      [usuarioId],
+    )
+  ).map((f) => ({
+    id: f.id,
+    funcao: f.funcao,
+    congregacao: f.ci ? { id: f.ci, nome: f.cn! } : null,
+    departamento: f.di ? { id: f.di, nome: f.dn! } : null,
+  }));
+  const participa = await ex.query<{ id: string; nome: string }>(
+    `SELECT d.id, d.nome FROM membros_departamentos md JOIN departamentos d ON d.id = md.departamento_id
       WHERE md.usuario_id = $1 ORDER BY d.nome`,
     [usuarioId],
   );
-  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, papel: m.papel, situacao: m.situacao, departamentos };
+  const lidera = (d: string) => funcoes.some((f) => f.funcao === "lider" && f.congregacao?.id === m.co && f.departamento?.id === d);
+  // Quem lidera um departamento sem participar dele também o vê na lista.
+  const extras = funcoes
+    .filter((f) => f.funcao === "lider" && f.congregacao?.id === m.co && !participa.some((d) => d.id === f.departamento!.id))
+    .map((f) => f.departamento!);
+  const departamentos = [...participa, ...extras].map((d) => ({ ...d, lider: lidera(d.id) })).sort((a, b) => a.nome.localeCompare(b.nome));
+  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, cargo: m.cargo, situacao: m.situacao, funcoes, departamentos };
 }
 
 /** Cria a igreja com a sede e os departamentos de sempre. */
@@ -65,13 +84,19 @@ export async function vincularNovaConta(
   usuarioId: string,
   { primeira, convite, igreja }: { primeira: boolean; convite?: string; igreja?: string },
 ) {
-  const entrar = (igrejaId: string, congregacaoId: string, papel: Papel, situacao: Situacao) =>
-    tx.query("INSERT INTO membros (usuario_id, igreja_id, congregacao_id, papel, situacao) VALUES ($1, $2, $3, $4, $5)", [
-      usuarioId, igrejaId, congregacaoId, papel, situacao,
+  const entrar = (igrejaId: string, congregacaoId: string, situacao: Situacao) =>
+    tx.query("INSERT INTO membros (usuario_id, igreja_id, congregacao_id, situacao) VALUES ($1, $2, $3, $4)", [
+      usuarioId, igrejaId, congregacaoId, situacao,
     ]);
+  /** Quem abre uma igreja é o pastor presidente dela. */
+  const presidir = async (igrejaId: string, sede: string) => {
+    await entrar(igrejaId, sede, "ativo");
+    await tx.query("UPDATE membros SET cargo = 'Pastor presidente' WHERE usuario_id = $1", [usuarioId]);
+    await tx.query("INSERT INTO funcoes (igreja_id, usuario_id, funcao) VALUES ($1, $2, 'presidente')", [igrejaId, usuarioId]);
+  };
   if (primeira) {
     const nova = await criarIgreja(tx, igreja || "Minha igreja");
-    return entrar(nova.igreja, nova.sede, "admin", "ativo");
+    return presidir(nova.igreja, nova.sede);
   }
   const codigo = codigoLimpo(convite ?? "");
   if (!codigo) throw new ErroHttp(403, "Para criar a conta, peça o código de convite à sua congregação.");
@@ -80,80 +105,108 @@ export async function vincularNovaConta(
       WHERE i.convite_admin = $1 AND c.igreja_id = i.id AND c.sede RETURNING i.id AS igreja, c.id AS sede`,
     [codigo],
   );
-  if (admin) return entrar(admin.igreja, admin.sede, "admin", "ativo");
+  if (admin) return presidir(admin.igreja, admin.sede);
   const [congregacao] = await tx.query<{ id: string; igreja_id: string }>("SELECT id, igreja_id FROM congregacoes WHERE convite = $1", [codigo]);
   if (!congregacao) throw new ErroHttp(404, "Código de convite não encontrado. Confira com o pastor da sua congregação.");
-  return entrar(congregacao.igreja_id, congregacao.id, "membro", "pendente");
+  return entrar(congregacao.igreja_id, congregacao.id, "pendente");
 }
 
 export interface Pessoa {
   id: string;
   email: string;
   nome: string;
-  papel: Papel;
+  cargo: Cargo;
   situacao: Situacao;
   congregacao_id: string;
   entrou_em: string;
-  departamentos: { id: string; lider: boolean }[];
+  departamentos: string[];
+  funcoes: { id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }[];
 }
 export interface EdicaoPessoa {
-  papel?: Papel;
+  cargo?: Cargo;
   situacao?: "ativo" | "bloqueado";
   congregacao_id?: string;
-  departamentos?: { id: string; lider: boolean }[];
+  departamentos?: string[];
+}
+export interface NovaFuncao {
+  funcao: Exclude<Funcao, "presidente">;
+  congregacao_id: string | null;
+  departamento_id: string | null;
 }
 
 /** O que a pessoa conectada pode ver e mudar na igreja dela. Só para quem está ativo. */
 export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo }) {
-  const { igreja, congregacao, papel } = quem.vinculo;
-  const admin = papel === "admin";
-  const cuida = (congregacaoId: string) => admin || (papel === "pastor" && congregacaoId === congregacao.id);
-  const exigirAdmin = () => {
-    if (!admin) throw new ErroHttp(403, "Só a administração da igreja pode fazer isto.");
+  const { igreja } = quem.vinculo;
+  const pode = acesso({ id: quem.id, congregacao: quem.vinculo.congregacao, funcoes: quem.vinculo.funcoes });
+  const exigirPresidente = () => {
+    if (!pode.administra) throw new ErroHttp(403, "Só o pastor presidente pode fazer isto.");
   };
   const naoAchou = (o: string) => new ErroHttp(404, `${o} não encontrado.`);
   const nomeRepetido = (erro: unknown, oque: string): never => {
     if ((erro as { code?: string }).code === "23505") throw new ErroHttp(409, `Já existe ${oque} com este nome.`);
     throw erro;
   };
+  const registrar = (ex: Executor, acao: string, alvo: string | null, detalhes: object = {}) =>
+    ex.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao, detalhes) VALUES ($1, $2, $3, $4, $5::jsonb)", [
+      igreja.id, quem.id, alvo, acao, JSON.stringify(detalhes),
+    ]);
+  /** A pessoa, se for desta igreja. */
+  async function alvoDe(ex: Executor, id: string, travar = false) {
+    const [alvo] = await ex.query<{ congregacao_id: string; situacao: Situacao; cargo: Cargo }>(
+      `SELECT congregacao_id, situacao, cargo FROM membros WHERE usuario_id = $1 AND igreja_id = $2${travar ? " FOR UPDATE" : ""}`,
+      [id, igreja.id],
+    );
+    const funcoes = alvo ? await ex.query<{ funcao: Funcao }>("SELECT funcao FROM funcoes WHERE usuario_id = $1", [id]) : [];
+    // Quem tem função na igreja toda ou dirige uma congregação só é mudado pelo pastor presidente.
+    const protegido = funcoes.some((f) => GERAIS.includes(f.funcao) || f.funcao === "dirigente");
+    return alvo && { ...alvo, protegido };
+  }
 
   return {
     async ver() {
-      const congregacoes = await db.query<{ id: string; nome: string; sede: boolean; convite?: string; pessoas: number }>(
-        `SELECT c.id, c.nome, c.sede, c.convite, (SELECT count(*)::int FROM membros m WHERE m.congregacao_id = c.id AND m.situacao = 'ativo') AS pessoas
+      const congregacoes = await db.query<{ id: string; nome: string; sede: boolean; convite?: string; pessoas: number; dirigente: string | null }>(
+        `SELECT c.id, c.nome, c.sede, c.convite,
+                (SELECT count(*)::int FROM membros m WHERE m.congregacao_id = c.id AND m.situacao = 'ativo') AS pessoas,
+                (SELECT coalesce(nullif(u.nome, ''), u.email) FROM funcoes f JOIN usuarios u ON u.id = f.usuario_id
+                  WHERE f.congregacao_id = c.id AND f.funcao = 'dirigente') AS dirigente
            FROM congregacoes c WHERE c.igreja_id = $1 ORDER BY c.sede DESC, c.nome`,
         [igreja.id],
       );
-      // O código só aparece para quem pode aprovar a entrada.
-      for (const c of congregacoes) if (!cuida(c.id)) delete c.convite;
+      // O código de convite fica com quem cuida do cadastro daquela congregação.
+      for (const c of congregacoes) if (!pode.cuidaCadastro(c.id)) delete c.convite;
       const departamentos = await db.query<{ id: string; nome: string; pessoas: number }>(
         `SELECT d.id, d.nome, (SELECT count(*)::int FROM membros_departamentos md WHERE md.departamento_id = d.id) AS pessoas
            FROM departamentos d WHERE d.igreja_id = $1 ORDER BY d.nome`,
         [igreja.id],
       );
       const [{ nome }] = (await db.query<{ nome: string }>("SELECT nome FROM igrejas WHERE id = $1", [igreja.id])) as [{ nome: string }];
-      return { igreja: { id: igreja.id, nome }, congregacoes, departamentos };
+      const [presidente] = await db.query<{ nome: string }>(
+        `SELECT coalesce(nullif(u.nome, ''), u.email) AS nome FROM funcoes f JOIN usuarios u ON u.id = f.usuario_id
+          WHERE f.igreja_id = $1 AND f.funcao = 'presidente'`,
+        [igreja.id],
+      );
+      return { igreja: { id: igreja.id, nome, presidente: presidente?.nome ?? null }, congregacoes, departamentos };
     },
 
     async renomear(nome: string) {
-      exigirAdmin();
+      exigirPresidente();
       await db.query("UPDATE igrejas SET nome = $2 WHERE id = $1", [igreja.id, nome]);
     },
 
     async novaCongregacao(nome: string) {
-      exigirAdmin();
+      exigirPresidente();
       const [c] = await db.query<{ id: string }>("INSERT INTO congregacoes (igreja_id, nome, convite) VALUES ($1, $2, $3) RETURNING id", [
         igreja.id, nome, novoCodigo(),
       ]);
       return c!;
     },
     async renomearCongregacao(id: string, nome: string) {
-      exigirAdmin();
+      exigirPresidente();
       const [c] = await db.query("UPDATE congregacoes SET nome = $3 WHERE id = $1 AND igreja_id = $2 RETURNING id", [id, igreja.id, nome]);
       if (!c) throw naoAchou("Congregação");
     },
     async novoConvite(id: string) {
-      if (!cuida(id)) throw new ErroHttp(403, "Só o pastor desta congregação ou a administração podem trocar o código.");
+      if (!pode.cuidaCadastro(id)) throw naoAchou("Congregação");
       const [c] = await db.query<{ convite: string }>(
         "UPDATE congregacoes SET convite = $3 WHERE id = $1 AND igreja_id = $2 RETURNING convite",
         [id, igreja.id, novoCodigo()],
@@ -162,7 +215,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       return c;
     },
     async excluirCongregacao(id: string) {
-      exigirAdmin();
+      exigirPresidente();
       const [c] = await db.query<{ sede: boolean; pessoas: number }>(
         "SELECT sede, (SELECT count(*)::int FROM membros WHERE congregacao_id = $1) AS pessoas FROM congregacoes WHERE id = $1 AND igreja_id = $2",
         [id, igreja.id],
@@ -174,7 +227,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
     },
 
     async novoDepartamento(nome: string) {
-      exigirAdmin();
+      exigirPresidente();
       try {
         const [d] = await db.query<{ id: string }>("INSERT INTO departamentos (igreja_id, nome) VALUES ($1, $2) RETURNING id", [igreja.id, nome]);
         return d!;
@@ -183,7 +236,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       }
     },
     async renomearDepartamento(id: string, nome: string) {
-      exigirAdmin();
+      exigirPresidente();
       try {
         const [d] = await db.query("UPDATE departamentos SET nome = $3 WHERE id = $1 AND igreja_id = $2 RETURNING id", [id, igreja.id, nome]);
         if (!d) throw naoAchou("Departamento");
@@ -192,82 +245,178 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       }
     },
     async excluirDepartamento(id: string) {
-      exigirAdmin();
+      exigirPresidente();
       const [d] = await db.query("DELETE FROM departamentos WHERE id = $1 AND igreja_id = $2 RETURNING id", [id, igreja.id]);
       if (!d) throw naoAchou("Departamento");
     },
 
-    /** A administração vê a igreja toda; o pastor, a congregação dele. */
+    /** O cadastro geral vê todas as congregações; dirigente e secretário, as deles. Os outros, ninguém. */
     async pessoas(): Promise<Pessoa[]> {
-      if (!admin && papel !== "pastor") throw new ErroHttp(403, "Só o pastor e a administração veem a lista de pessoas.");
-      const filtro = admin ? "m.igreja_id = $1" : "m.congregacao_id = $1";
-      const pessoas = await db.query<Omit<Pessoa, "departamentos">>(
-        `SELECT u.id, u.email, u.nome, m.papel, m.situacao, m.congregacao_id, m.entrou_em
+      if (!pode.cadastroGeral && !pode.congregacoesDoCadastro.length) {
+        throw new ErroHttp(403, "Só a secretaria e quem dirige a congregação veem a lista de pessoas.");
+      }
+      const filtro = "m.igreja_id = $1 AND ($2::uuid[] IS NULL OR m.congregacao_id = ANY($2::uuid[]))";
+      const parametros = [igreja.id, pode.cadastroGeral ? null : pode.congregacoesDoCadastro];
+      const pessoas = await db.query<Omit<Pessoa, "departamentos" | "funcoes">>(
+        `SELECT u.id, u.email, u.nome, m.cargo, m.situacao, m.congregacao_id, m.entrou_em
            FROM membros m JOIN usuarios u ON u.id = m.usuario_id WHERE ${filtro}
           ORDER BY m.situacao = 'pendente' DESC, coalesce(nullif(u.nome, ''), u.email)`,
-        [admin ? igreja.id : congregacao.id],
+        parametros,
       );
-      const ligacoes = await db.query<{ usuario_id: string; id: string; lider: boolean }>(
-        `SELECT md.usuario_id, md.departamento_id AS id, md.lider FROM membros_departamentos md
+      const ligacoes = await db.query<{ usuario_id: string; id: string }>(
+        `SELECT md.usuario_id, md.departamento_id AS id FROM membros_departamentos md
            JOIN membros m ON m.usuario_id = md.usuario_id WHERE ${filtro}`,
-        [admin ? igreja.id : congregacao.id],
+        parametros,
+      );
+      const funcoes = await db.query<Pessoa["funcoes"][number] & { usuario_id: string }>(
+        `SELECT f.usuario_id, f.id, f.funcao, f.congregacao_id, f.departamento_id FROM funcoes f
+           JOIN membros m ON m.usuario_id = f.usuario_id WHERE ${filtro} ORDER BY f.criado_em`,
+        parametros,
       );
       return pessoas.map((p) => ({
         ...p,
-        departamentos: ligacoes.filter((l) => l.usuario_id === p.id).map(({ id, lider }) => ({ id, lider })),
+        departamentos: ligacoes.filter((l) => l.usuario_id === p.id).map((l) => l.id),
+        funcoes: funcoes.filter((f) => f.usuario_id === p.id).map(({ usuario_id: _, ...f }) => f),
       }));
     },
 
     async editarPessoa(id: string, mudanca: EdicaoPessoa) {
-      const so = Object.keys(mudanca);
-      if (id === quem.id && so.some((c) => c !== "departamentos")) {
-        throw new ErroHttp(403, "Peça a outra pessoa da liderança para mudar o seu próprio acesso.");
+      const proprio = id === quem.id;
+      if (proprio && Object.keys(mudanca).some((c) => c !== "departamentos")) {
+        throw new ErroHttp(403, "Peça a outra pessoa da liderança para mudar o seu próprio cadastro.");
       }
       await db.tx(async (tx) => {
-        const [alvo] = await tx.query<{ papel: Papel; congregacao_id: string }>(
-          "SELECT papel, congregacao_id FROM membros WHERE usuario_id = $1 AND igreja_id = $2 FOR UPDATE",
-          [id, igreja.id],
-        );
-        if (!alvo || !cuida(alvo.congregacao_id)) throw naoAchou("Pessoa");
-        if (!admin) {
-          const acima = (p?: Papel) => p !== undefined && nivel(p) > nivel("pregador");
-          if (acima(alvo.papel) && id !== quem.id) throw new ErroHttp(403, "Só a administração muda o acesso de pastores.");
-          if (acima(mudanca.papel)) throw new ErroHttp(403, "Só a administração nomeia pastores e administradores.");
-          if (mudanca.congregacao_id) throw new ErroHttp(403, "Só a administração muda alguém de congregação.");
+        const alvo = await alvoDe(tx, id, true);
+        // Fora do alcance, a pessoa simplesmente não existe para quem pede.
+        if (!alvo || (!proprio && !pode.cuidaCadastro(alvo.congregacao_id))) throw naoAchou("Pessoa");
+        if (!proprio && alvo.protegido && !pode.presidente && (mudanca.cargo || mudanca.situacao || mudanca.congregacao_id)) {
+          throw new ErroHttp(403, "Só o pastor presidente muda o cadastro de quem dirige ou tem função na igreja toda.");
         }
-        if (mudanca.congregacao_id) {
+        if (mudanca.situacao && !pode.aprova(alvo.congregacao_id)) throw new ErroHttp(403, "Só quem dirige a congregação aprova ou suspende.");
+        if (mudanca.cargo === "Pastor presidente" && !pode.presidente) throw new ErroHttp(403, "Só o pastor presidente dá este cargo.");
+        if (mudanca.congregacao_id && mudanca.congregacao_id !== alvo.congregacao_id) {
+          if (!pode.transfere) throw new ErroHttp(403, "Só o pastor presidente ou a secretaria geral trocam alguém de congregação.");
           const [c] = await tx.query("SELECT 1 FROM congregacoes WHERE id = $1 AND igreja_id = $2", [mudanca.congregacao_id, igreja.id]);
           if (!c) throw naoAchou("Congregação");
+          // As funções eram da congregação antiga; só as ferramentas de preparo vão junto.
+          const saem = await tx.query<{ funcao: Funcao }>(
+            `DELETE FROM funcoes WHERE usuario_id = $1 AND congregacao_id IS NOT NULL AND funcao <> 'pregador' RETURNING funcao`,
+            [id],
+          );
+          await tx.query("UPDATE funcoes SET congregacao_id = $2 WHERE usuario_id = $1 AND funcao = 'pregador'", [id, mudanca.congregacao_id]);
+          await registrar(tx, "transferencia", id, { de: alvo.congregacao_id, para: mudanca.congregacao_id, funcoes_retiradas: saem.map((f) => f.funcao) });
         }
         await tx.query(
-          `UPDATE membros SET papel = coalesce($2, papel), situacao = coalesce($3, situacao), congregacao_id = coalesce($4, congregacao_id)
+          `UPDATE membros SET cargo = coalesce($2, cargo), situacao = coalesce($3, situacao), congregacao_id = coalesce($4, congregacao_id)
             WHERE usuario_id = $1`,
-          [id, mudanca.papel ?? null, mudanca.situacao ?? null, mudanca.congregacao_id ?? null],
+          [id, mudanca.cargo ?? null, mudanca.situacao ?? null, mudanca.congregacao_id ?? null],
         );
+        if (mudanca.cargo && mudanca.cargo !== alvo.cargo) await registrar(tx, "cargo", id, { de: alvo.cargo, para: mudanca.cargo });
+        if (mudanca.situacao && mudanca.situacao !== alvo.situacao) await registrar(tx, "situacao", id, { de: alvo.situacao, para: mudanca.situacao });
         if (mudanca.departamentos) {
-          const ids = mudanca.departamentos.map((d) => d.id);
+          const ids = [...new Set(mudanca.departamentos)];
           const validos = await tx.query<{ id: string }>("SELECT id FROM departamentos WHERE igreja_id = $1 AND id = ANY($2::uuid[])", [igreja.id, ids]);
-          if (validos.length !== new Set(ids).size) throw naoAchou("Departamento");
+          if (validos.length !== ids.length) throw naoAchou("Departamento");
           await tx.query("DELETE FROM membros_departamentos WHERE usuario_id = $1", [id]);
-          for (const d of mudanca.departamentos) {
-            await tx.query(
-              "INSERT INTO membros_departamentos (usuario_id, departamento_id, lider) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
-              [id, d.id, d.lider],
-            );
-          }
+          for (const d of ids) await tx.query("INSERT INTO membros_departamentos (usuario_id, departamento_id) VALUES ($1, $2)", [id, d]);
         }
+      });
+    },
+
+    /** Nomeia alguém para uma função. O alcance tem de bater com a função, e a pessoa, com o lugar. */
+    async nomear(id: string, nova: NovaFuncao) {
+      const { funcao } = nova;
+      const congregacao = GERAIS.includes(funcao) ? null : nova.congregacao_id;
+      const departamento = DE_DEPARTAMENTO.includes(funcao) ? nova.departamento_id : null;
+      if (DE_CONGREGACAO.includes(funcao) || DE_DEPARTAMENTO.includes(funcao)) {
+        if (!congregacao) throw new ErroHttp(400, "Escolha a congregação.");
+      }
+      if (DE_DEPARTAMENTO.includes(funcao) && !departamento) throw new ErroHttp(400, "Escolha o departamento.");
+      if (id === quem.id) throw new ErroHttp(403, "Peça a outra pessoa da liderança para mudar o seu próprio acesso.");
+      await db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Pessoa");
+        if (!pode.nomeia(funcao, congregacao, id)) throw new ErroHttp(403, "Você não pode dar esta função neste lugar.");
+        if (alvo.situacao !== "ativo") throw new ErroHttp(409, "Aprove a pessoa antes de dar uma função.");
+        if (congregacao && congregacao !== alvo.congregacao_id) {
+          throw new ErroHttp(409, "A pessoa é de outra congregação. Transfira-a antes de dar uma função lá.");
+        }
+        if (departamento) {
+          const [d] = await tx.query("SELECT 1 FROM departamentos WHERE id = $1 AND igreja_id = $2", [departamento, igreja.id]);
+          if (!d) throw naoAchou("Departamento");
+        }
+        try {
+          await tx.query(
+            `INSERT INTO funcoes (igreja_id, usuario_id, funcao, congregacao_id, departamento_id, nomeado_por)
+             VALUES ($1, $2, $3, $4, $5, $6)`,
+            [igreja.id, id, funcao, congregacao, departamento, quem.id],
+          );
+        } catch (e) {
+          if ((e as { code?: string }).code !== "23505") throw e;
+          throw new ErroHttp(409, funcao === "dirigente"
+            ? "Esta congregação já tem dirigente. Tire a função de quem dirige antes."
+            : funcao === "tesoureiro"
+              ? "Este departamento já tem tesoureiro nesta congregação. Tire a função do atual antes."
+              : "A pessoa já tem esta função.");
+        }
+        await registrar(tx, "nomeacao", id, { funcao, congregacao, departamento });
+      });
+    },
+
+    async retirarFuncao(funcaoId: string) {
+      await db.tx(async (tx) => {
+        const [f] = await tx.query<{ usuario_id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }>(
+          "SELECT usuario_id, funcao, congregacao_id, departamento_id FROM funcoes WHERE id = $1 AND igreja_id = $2",
+          [funcaoId, igreja.id],
+        );
+        const alvo = f && (await alvoDe(tx, f.usuario_id));
+        if (!f || !alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Função");
+        if (f.funcao === "presidente") throw new ErroHttp(403, "Para passar a presidência, use \"Passar a presidência\".");
+        if (!pode.nomeia(f.funcao, f.congregacao_id, f.usuario_id)) throw new ErroHttp(403, "Você não pode tirar esta função.");
+        await tx.query("DELETE FROM funcoes WHERE id = $1", [funcaoId]);
+        await registrar(tx, "retirada", f.usuario_id, { funcao: f.funcao, congregacao: f.congregacao_id, departamento: f.departamento_id });
+      });
+    },
+
+    /** O pastor presidente passa a presidência; ele continua membro, com o cargo que tinha. */
+    async passarPresidencia(id: string) {
+      exigirPresidente();
+      if (id === quem.id) throw new ErroHttp(409, "Você já é o pastor presidente.");
+      await db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo) throw naoAchou("Pessoa");
+        if (alvo.situacao !== "ativo") throw new ErroHttp(409, "A pessoa precisa estar com o cadastro ativo.");
+        await tx.query("DELETE FROM funcoes WHERE igreja_id = $1 AND funcao = 'presidente'", [igreja.id]);
+        await tx.query("INSERT INTO funcoes (igreja_id, usuario_id, funcao, nomeado_por) VALUES ($1, $2, 'presidente', $3)", [igreja.id, id, quem.id]);
+        await tx.query("UPDATE membros SET cargo = 'Pastor presidente' WHERE usuario_id = $1", [id]);
+        await tx.query("UPDATE membros SET cargo = 'Pastor' WHERE usuario_id = $1 AND cargo = 'Pastor presidente'", [quem.id]);
+        await registrar(tx, "presidencia", id, { anterior: quem.id });
       });
     },
 
     /** Recusa um pedido de entrada. A conta não tem nada dentro, e sai inteira. */
     async recusar(id: string) {
-      const [alvo] = await db.query<{ congregacao_id: string; situacao: Situacao }>(
-        "SELECT congregacao_id, situacao FROM membros WHERE usuario_id = $1 AND igreja_id = $2",
-        [id, igreja.id],
-      );
-      if (!alvo || !cuida(alvo.congregacao_id)) throw naoAchou("Pessoa");
+      const alvo = await alvoDe(db, id);
+      if (!alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Pessoa");
+      if (!pode.aprova(alvo.congregacao_id)) throw new ErroHttp(403, "Só quem dirige a congregação recusa pedidos.");
       if (alvo.situacao !== "pendente") throw new ErroHttp(409, "Só um pedido de entrada pode ser recusado. Para tirar o acesso, suspenda.");
-      await db.query("DELETE FROM usuarios WHERE id = $1", [id]);
+      await db.tx(async (tx) => {
+        await registrar(tx, "recusa", null, { usuario: id });
+        await tx.query("DELETE FROM usuarios WHERE id = $1", [id]);
+      });
+    },
+
+    /** O histórico de mudanças. Só o pastor presidente vê. */
+    async auditoria() {
+      exigirPresidente();
+      return db.query<{ acao: string; detalhes: object; em: string; autor: string | null; alvo: string | null }>(
+        `SELECT a.acao, a.detalhes, a.em, coalesce(nullif(ua.nome, ''), ua.email) AS autor, coalesce(nullif(ub.nome, ''), ub.email) AS alvo
+           FROM auditoria a LEFT JOIN usuarios ua ON ua.id = a.autor_id LEFT JOIN usuarios ub ON ub.id = a.alvo_id
+          WHERE a.igreja_id = $1 ORDER BY a.em DESC LIMIT 300`,
+        [igreja.id],
+      );
     },
   };
 }
+
+export { CARGOS };

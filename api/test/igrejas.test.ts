@@ -42,7 +42,8 @@ const vinculo = async (cookie: string) => (await chamar("GET", "/conta", undefin
 
 test("a primeira conta cria a igreja, com a sede e os departamentos", async () => {
   const v = await vinculo(admin);
-  assert.deepEqual([v.igreja.nome, v.congregacao.nome, v.papel, v.situacao], ["Igreja Esperança", "Sede", "admin", "ativo"]);
+  assert.deepEqual([v.igreja.nome, v.congregacao.nome, v.cargo, v.situacao], ["Igreja Esperança", "Sede", "Pastor presidente", "ativo"]);
+  assert.deepEqual(v.funcoes.map((f: { funcao: string }) => f.funcao), ["presidente"]);
   const { congregacoes, departamentos } = await igreja();
   assert.match(congregacoes[0].convite, /^[A-Z2-9]{8}$/);
   assert.deepEqual(departamentos.map((d: { nome: string }) => d.nome).sort(), [
@@ -63,71 +64,41 @@ test("sem código não entra; com código, espera a aprovação sem ver nada", a
 });
 
 test("membro usa a Bíblia, mas não as ferramentas de pregação nem a lista de pessoas", async () => {
-  const { convite } = (await igreja()).congregacoes[0];
-  const { cookie, corpo } = await pedir("maria@exemplo.com", convite);
+  const sede = (await igreja()).congregacoes[0];
+  const { cookie, corpo } = await pedir("maria@exemplo.com", sede.convite);
   assert.equal((await chamar("PATCH", `/pessoas/${corpo.id}`, { situacao: "ativo" })).status, 204);
-  assert.equal((await vinculo(cookie)).papel, "membro");
+  const v = await vinculo(cookie);
+  assert.deepEqual([v.cargo, v.funcoes], ["Membro", []]);
   assert.equal((await chamar("PUT", "/marcacoes/JOH/3/16", { cor: "verde" }, cookie)).status, 204);
   assert.equal((await chamar("GET", "/plano-estudo", undefined, cookie)).status, 200);
   for (const [metodo, rota] of [["GET", "/mensagens"], ["POST", "/mensagens"], ["GET", "/agenda"], ["GET", "/revistas"], ["GET", "/projecao"], ["POST", "/explicacoes/JOH/3/16"], ["GET", "/pessoas"]] as const) {
     assert.equal((await chamar(metodo, rota, metodo === "POST" ? { titulo: "x" } : undefined, cookie)).status, 403, `${metodo} ${rota}`);
   }
   const vista = await igreja(cookie);
-  assert.equal("convite" in vista.congregacoes[0], false, "o código fica com quem aprova");
-  assert.equal((await chamar("PATCH", `/pessoas/${corpo.id}`, { papel: "pregador" })).status, 204);
+  assert.equal("convite" in vista.congregacoes[0], false, "o código fica com quem cuida do cadastro");
+  assert.equal((await chamar("POST", `/pessoas/${corpo.id}/funcoes`, { funcao: "pregador", congregacao_id: sede.id })).status, 204);
   assert.equal((await chamar("GET", "/mensagens", undefined, cookie)).status, 200);
+  assert.equal((await chamar("PATCH", `/pessoas/${corpo.id}`, { cargo: "Diaconisa" })).status, 204);
+  assert.equal((await vinculo(cookie)).cargo, "Diaconisa", "o cargo é só informação; não abre nada");
 });
 
-test("departamentos: líder aparece no vínculo, nome repetido é recusado", async () => {
-  const { departamentos } = await igreja();
+test("departamentos: o líder aparece no vínculo, nome repetido é recusado", async () => {
+  const { departamentos, congregacoes } = await igreja();
+  const sede = congregacoes[0];
   const jovens = departamentos.find((d: { nome: string }) => d.nome === "Jovens");
   assert.equal((await chamar("POST", "/igreja/departamentos", { nome: "Jovens" })).status, 409);
   const louvor = (await chamar("POST", "/igreja/departamentos", { nome: "Louvor" })).corpo;
-  const { convite } = (await igreja()).congregacoes[0];
-  const { cookie, corpo } = await pedir("lucas@exemplo.com", convite);
+  const { cookie, corpo } = await pedir("lucas@exemplo.com", sede.convite);
   const mudar = (d: unknown) => chamar("PATCH", `/pessoas/${corpo.id}`, { situacao: "ativo", departamentos: d });
-  assert.equal((await mudar([{ id: jovens.id, lider: true }, { id: louvor.id, lider: false }])).status, 204);
+  assert.equal((await mudar([jovens.id, louvor.id])).status, 204);
+  assert.equal((await chamar("POST", `/pessoas/${corpo.id}/funcoes`, { funcao: "lider", congregacao_id: sede.id, departamento_id: jovens.id })).status, 204);
   assert.deepEqual((await vinculo(cookie)).departamentos, [
     { id: jovens.id, nome: "Jovens", lider: true },
     { id: louvor.id, nome: "Louvor", lider: false },
   ]);
-  assert.equal((await mudar([{ id: "00000000-0000-4000-8000-000000000000", lider: false }])).status, 404);
+  assert.equal((await mudar(["00000000-0000-4000-8000-000000000000"])).status, 404);
   assert.equal((await chamar("DELETE", `/departamentos/${louvor.id}`)).status, 204);
   assert.deepEqual((await vinculo(cookie)).departamentos.map((d: { nome: string }) => d.nome), ["Jovens"]);
-});
-
-test("o pastor cuida só da congregação dele e não nomeia pastores", async () => {
-  const nova = (await chamar("POST", "/igreja/congregacoes", { nome: "Congregação Vila Nova" })).corpo;
-  const vila = (await igreja()).congregacoes.find((c: { id: string }) => c.id === nova.id);
-  const sede = (await igreja()).congregacoes.find((c: { sede: boolean }) => c.sede);
-
-  // A administração nomeia o pastor e o muda para a congregação nova.
-  const pastor = await pedir("pr.vila@exemplo.com", sede.convite);
-  assert.equal((await chamar("PATCH", `/pessoas/${pastor.corpo.id}`, { situacao: "ativo", papel: "pastor", congregacao_id: vila.id })).status, 204);
-  const doPastor = await igreja(pastor.cookie);
-  assert.equal(doPastor.congregacoes.find((c: { id: string }) => c.id === vila.id).convite, vila.convite);
-  assert.equal("convite" in doPastor.congregacoes.find((c: { sede: boolean }) => c.sede), false);
-
-  const daVila = await pedir("ana.vila@exemplo.com", vila.convite);
-  const daSede = await pedir("rui.sede@exemplo.com", sede.convite);
-  const pessoas = (await chamar("GET", "/pessoas", undefined, pastor.cookie)).corpo.map((p: { email: string }) => p.email);
-  assert.deepEqual(pessoas.sort(), ["ana.vila@exemplo.com", "pr.vila@exemplo.com"]);
-
-  const pelo = (id: string, corpo: unknown) => chamar("PATCH", `/pessoas/${id}`, corpo, pastor.cookie);
-  assert.equal((await pelo(daSede.corpo.id, { situacao: "ativo" })).status, 404);
-  assert.equal((await pelo(daVila.corpo.id, { papel: "pastor" })).status, 403);
-  assert.equal((await pelo(daVila.corpo.id, { congregacao_id: sede.id })).status, 403);
-  assert.equal((await pelo(pastor.corpo.id, { papel: "admin" })).status, 403, "ninguém muda o próprio acesso");
-  assert.equal((await pelo(daVila.corpo.id, { situacao: "ativo", papel: "pregador" })).status, 204);
-  assert.equal((await vinculo(daVila.cookie)).congregacao.nome, "Congregação Vila Nova");
-
-  const novo = (await chamar("POST", `/congregacoes/${vila.id}/convite`, undefined, pastor.cookie)).corpo.convite;
-  assert.notEqual(novo, vila.convite);
-  assert.equal((await pedir("tarde@exemplo.com", vila.convite)).status, 404, "o código antigo deixa de valer");
-  assert.equal((await chamar("POST", `/congregacoes/${sede.id}/convite`, undefined, pastor.cookie)).status, 403);
-  assert.equal((await chamar("POST", "/igreja/congregacoes", { nome: "Outra" }, pastor.cookie)).status, 403);
-  assert.equal((await chamar("DELETE", `/congregacoes/${vila.id}`)).status, 409, "ainda tem gente");
-  assert.equal((await chamar("DELETE", `/congregacoes/${sede.id}`)).status, 409);
 });
 
 test("recusar apaga o pedido; suspender corta o acesso na hora", async () => {
@@ -137,10 +108,10 @@ test("recusar apaga o pedido; suspender corta o acesso na hora", async () => {
   assert.equal((await chamar("GET", "/conta", undefined, pedido.cookie)).corpo.conta, null);
 
   const pessoa = await pedir("paulo@exemplo.com", convite);
-  await chamar("PATCH", `/pessoas/${pessoa.corpo.id}`, { situacao: "ativo", papel: "pregador" });
+  await chamar("PATCH", `/pessoas/${pessoa.corpo.id}`, { situacao: "ativo" });
   assert.equal((await chamar("DELETE", `/pessoas/${pessoa.corpo.id}`)).status, 409, "quem já é ativo não é apagado");
   assert.equal((await chamar("PATCH", `/pessoas/${pessoa.corpo.id}`, { situacao: "bloqueado" })).status, 204);
-  const { status, corpo } = await chamar("GET", "/mensagens", undefined, pessoa.cookie);
+  const { status, corpo } = await chamar("GET", "/mural", undefined, pessoa.cookie);
   assert.equal(status, 403);
   assert.match(corpo.erro, /suspenso/);
 });
@@ -150,7 +121,7 @@ test("outra igreja no mesmo servidor fica separada; o código da administração
   const outro = await pedir("pr.vizinha@exemplo.com", "vizinha2");
   assert.equal(outro.status, 201);
   const v = await vinculo(outro.cookie);
-  assert.deepEqual([v.igreja.nome, v.papel, v.situacao], ["Igreja Vizinha", "admin", "ativo"]);
+  assert.deepEqual([v.igreja.nome, v.funcoes.map((f: { funcao: string }) => f.funcao), v.situacao], ["Igreja Vizinha", ["presidente"], "ativo"]);
   assert.equal((await pedir("segundo@exemplo.com", "VIZINHA2")).status, 404);
   const emails = (await chamar("GET", "/pessoas", undefined, outro.cookie)).corpo.map((p: { email: string }) => p.email);
   assert.deepEqual(emails, ["pr.vizinha@exemplo.com"]);
@@ -173,12 +144,13 @@ test("quem já usava o app vira a igreja: a conta mais antiga administra, as out
     await antigo.exec(`INSERT INTO usuarios (email, senha_hash, criado_em) VALUES
       ('segundo@exemplo.com', 'x', now()), ('primeiro@exemplo.com', 'x', now() - interval '1 day')`);
     await migrar(antigo);
-    const papeis = await antigo.query<{ email: string; papel: string; situacao: string }>(
-      "SELECT u.email, m.papel, m.situacao FROM membros m JOIN usuarios u ON u.id = m.usuario_id ORDER BY u.email",
+    const acessos = await antigo.query<{ email: string; cargo: string; situacao: string; funcoes: string }>(
+      `SELECT u.email, m.cargo, m.situacao, (SELECT string_agg(f.funcao, ',') FROM funcoes f WHERE f.usuario_id = m.usuario_id) AS funcoes
+         FROM membros m JOIN usuarios u ON u.id = m.usuario_id ORDER BY u.email`,
     );
-    assert.deepEqual(papeis, [
-      { email: "primeiro@exemplo.com", papel: "admin", situacao: "ativo" },
-      { email: "segundo@exemplo.com", papel: "pregador", situacao: "ativo" },
+    assert.deepEqual(acessos, [
+      { email: "primeiro@exemplo.com", cargo: "Pastor presidente", situacao: "ativo", funcoes: "presidente" },
+      { email: "segundo@exemplo.com", cargo: "Membro", situacao: "ativo", funcoes: "pregador" },
     ]);
     assert.equal((await antigo.query("SELECT 1 FROM departamentos")).length, 6);
   } finally {

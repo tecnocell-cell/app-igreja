@@ -299,7 +299,7 @@ test("sem código de convite, só a primeira conta pode ser criada, uma única v
     );
     const criada = resultados.find((r) => r.status === "fulfilled");
     assert.equal(resultados.filter((r) => r.status === "fulfilled").length, 1);
-    assert.equal(criada?.value.conta.vinculo?.papel, "admin");
+    assert.deepEqual(criada?.value.conta.vinculo?.funcoes.map((f) => f.funcao), ["presidente"]);
     assert.equal(criada?.value.conta.vinculo?.igreja.nome, "Igreja Teste");
     assert.deepEqual(await contas.situacao(), { primeira: false });
   } finally {

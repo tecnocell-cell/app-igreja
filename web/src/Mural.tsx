@@ -238,11 +238,11 @@ export function TelaDepartamento() {
             <Secao titulo={`Quem participa (${dep.pessoas.length})`}>
               {dep.pessoas.length ? (
                 <ul className="pessoas">
-                  {dep.pessoas.map((p) => (
-                    <li key={p.email}>
+                  {dep.pessoas.map((p, i) => (
+                    <li key={`${p.nome}-${i}`}>
                       <div>
-                        <strong>{p.nome || p.email}{p.lider && " · líder"}</strong>
-                        <span className="discreto">{[p.nome && p.email, p.congregacao].filter(Boolean).join(" · ")}</span>
+                        <strong>{p.nome || "Sem nome"}{p.lider && " · líder"}</strong>
+                        <span className="discreto">{p.congregacao}</span>
                       </div>
                     </li>
                   ))}

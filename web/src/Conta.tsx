@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useId, useState, Fragment, type FormEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
-import { aoPerderSessao, api, definirConta, NOMES_DOS_PAPEIS, PAPEIS, semServidor, textoDoErro, type Conta, type Papel, type SituacaoConta } from "./api";
+import { acessoDe, descreverFuncao } from "./acessos";
+import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { desligarLembretes } from "./lembretes";
 import { local } from "./local";
@@ -14,11 +15,10 @@ const ContaAtual = createContext<Conta | undefined>(undefined);
 
 /** Quem está conectado. Só dentro de ExigeConta, onde a conta já está ativa. */
 export const useConta = () => useContext(ContaAtual)!;
-const alcanca = (conta: Conta, papel: Papel) => PAPEIS.indexOf(conta.vinculo?.papel ?? "membro") >= PAPEIS.indexOf(papel);
-/** Pregadores, professores e quem está acima: as ferramentas de preparo. */
-export const podePreparar = (conta: Conta) => alcanca(conta, "pregador");
-/** Pastores e a administração: aprovar entradas e cuidar das pessoas. */
-export const cuidaDePessoas = (conta: Conta) => alcanca(conta, "pastor");
+/** Pregadores, dirigentes e o pastor presidente: as ferramentas de preparo. */
+export const podePreparar = (conta: Conta) => acessoDe(conta).prepara;
+/** Secretaria e quem dirige: aprovar entradas e cuidar das pessoas. */
+export const cuidaDePessoas = (conta: Conta) => acessoDe(conta).cuidaDePessoas;
 
 /** O código pode vir no link de convite: /?convite=ABCD2345. */
 const conviteDoLink = () => new URLSearchParams(location.search).get("convite") ?? "";
@@ -401,7 +401,10 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
       <p>{conta.email}</p>
       {v && (
         <p className="discreto">
-          {NOMES_DOS_PAPEIS[v.papel]} em {v.congregacao.nome}, {v.igreja.nome}.
+          {v.cargo} em {v.congregacao.nome}, {v.igreja.nome}.
+          {v.funcoes.some((f) => f.funcao !== "presidente") && (
+            <><br />{v.funcoes.filter((f) => f.funcao !== "presidente").map((f) => descreverFuncao(f)).join("; ")}.</>
+          )}
         </p>
       )}
       {trocando ? (

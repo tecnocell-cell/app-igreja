@@ -112,21 +112,49 @@ export interface Explicacao {
   contexto: string;
 }
 
-/** Em ordem: cada papel pode tudo o que os anteriores podem. */
-export const PAPEIS = ["membro", "pregador", "pastor", "admin"] as const;
-export type Papel = (typeof PAPEIS)[number];
-export const NOMES_DOS_PAPEIS: Record<Papel, string> = {
-  membro: "Membro",
-  pregador: "Pregador ou professor",
-  pastor: "Pastor da congregação",
-  admin: "Administração da igreja",
+/** As mesmas de api/src/acessos.ts. O servidor decide; aqui só se escolhe o que mostrar. */
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "lider", "tesoureiro"] as const;
+export type Funcao = (typeof FUNCOES)[number];
+export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
+  presidente: "Pastor presidente",
+  secretaria_geral: "Secretaria geral",
+  tesouraria_geral: "Tesouraria geral",
+  dirigente: "Dirigente",
+  secretario: "Secretário(a)",
+  pregador: "Pregador / professor",
+  lider: "Líder",
+  tesoureiro: "Tesoureiro(a)",
 };
+/** O que cada função permite, para explicar na hora de nomear. */
+export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
+  presidente: "Cuida da igreja toda: congregações, departamentos, site e nomeações.",
+  secretaria_geral: "Vê e cuida do cadastro de todas as congregações; aprova entradas e transfere pessoas.",
+  tesouraria_geral: "Acompanha as finanças de todas as congregações.",
+  dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural.",
+  secretario: "Cuida do cadastro da congregação e dos convites, sem aprovar entradas.",
+  pregador: "Usa as ferramentas de preparo: mensagens, Escola Bíblica e telão.",
+  lider: "Publica no mural do departamento e vê quem participa dele, na própria congregação.",
+  tesoureiro: "Cuida do caixa do departamento, na própria congregação.",
+};
+export const FUNCOES_GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
+export const FUNCOES_DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
+export const CARGOS = [
+  "Pastor presidente", "Pastor", "Evangelista", "Missionário(a)", "Presbítero", "Diácono", "Diaconisa", "Cooperador(a)", "Membro", "Congregado",
+] as const;
+export type Cargo = (typeof CARGOS)[number];
 export type Situacao = "pendente" | "ativo" | "bloqueado";
+export interface FuncaoAtiva {
+  id: string;
+  funcao: Funcao;
+  congregacao: { id: string; nome: string } | null;
+  departamento: { id: string; nome: string } | null;
+}
 export interface Vinculo {
   igreja: { id: string; nome: string };
   congregacao: { id: string; nome: string };
-  papel: Papel;
+  cargo: Cargo;
   situacao: Situacao;
+  funcoes: FuncaoAtiva[];
   departamentos: { id: string; nome: string; lider: boolean }[];
 }
 export interface Conta {
@@ -141,19 +169,32 @@ export interface SituacaoConta {
   primeira: boolean;
 }
 export interface Igreja {
-  igreja: { id: string; nome: string };
-  congregacoes: { id: string; nome: string; sede: boolean; convite?: string; pessoas: number }[];
+  igreja: { id: string; nome: string; presidente: string | null };
+  congregacoes: { id: string; nome: string; sede: boolean; convite?: string; pessoas: number; dirigente: string | null }[];
   departamentos: { id: string; nome: string; pessoas: number }[];
 }
 export interface Pessoa {
   id: string;
   email: string;
   nome: string;
-  papel: Papel;
+  cargo: Cargo;
   situacao: Situacao;
   congregacao_id: string;
   entrou_em: string;
-  departamentos: { id: string; lider: boolean }[];
+  departamentos: string[];
+  funcoes: { id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }[];
+}
+export interface NovaFuncao {
+  funcao: Exclude<Funcao, "presidente">;
+  congregacao_id: string | null;
+  departamento_id: string | null;
+}
+export interface Registro {
+  acao: string;
+  detalhes: Record<string, unknown>;
+  em: string;
+  autor: string | null;
+  alvo: string | null;
 }
 export interface Publicacao {
   id: string;
@@ -208,9 +249,9 @@ export interface Departamento {
   nome: string;
   lider: boolean;
   /** Só para a liderança. */
-  pessoas: { nome: string; email: string; lider: boolean; congregacao: string }[] | null;
+  pessoas: { nome: string; lider: boolean; congregacao: string }[] | null;
 }
-export type EdicaoPessoa = Partial<Pick<Pessoa, "papel" | "congregacao_id" | "departamentos">> & { situacao?: "ativo" | "bloqueado" };
+export type EdicaoPessoa = Partial<Pick<Pessoa, "cargo" | "congregacao_id" | "departamentos">> & { situacao?: "ativo" | "bloqueado" };
 
 export interface Verso {
   numero: number;
@@ -348,6 +389,10 @@ export const api = {
   pessoas: (signal?: AbortSignal) => chamar<Pessoa[]>("GET", "/pessoas", undefined, { signal }),
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),
+  nomear: (id: string, funcao: NovaFuncao) => chamar<void>("POST", `/pessoas/${id}/funcoes`, funcao),
+  retirarFuncao: (id: string) => chamar<void>("DELETE", `/funcoes/${id}`),
+  passarPresidencia: (usuario_id: string) => chamar<void>("POST", "/igreja/presidencia", { usuario_id }),
+  auditoria: (signal?: AbortSignal) => chamar<Registro[]>("GET", "/igreja/auditoria", undefined, { signal }),
   entrar: (email: string, senha: string) => chamar<Conta>("POST", "/conta/entrar", { email, senha }),
   sair: () => chamar<void>("POST", "/conta/sair"),
   trocarSenha: (atual: string, nova: string) => chamar<void>("PUT", "/conta/senha", { atual, nova }),

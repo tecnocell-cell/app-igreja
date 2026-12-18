@@ -9,7 +9,8 @@ import { ErroHttp } from "./erros.js";
 import { criarEscola } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
-import { criarAdministracao, nivel } from "./igrejas.js";
+import { acessoDe } from "./acessos.js";
+import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
 import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
@@ -230,7 +231,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         : "Seu cadastro ainda espera a aprovação do pastor da sua congregação.");
     }
     const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
-    if (prepara && nivel(vinculo.papel) < nivel("pregador")) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
+    if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
     next();
   });
 
@@ -298,6 +299,21 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.patch("/pessoas/:id", async (req, res) => {
     await igrejaDe(res).editarPessoa(esquemas.id.parse(req.params.id), esquemas.edicaoPessoa.parse(req.body));
     res.status(204).end();
+  });
+  api.post("/pessoas/:id/funcoes", async (req, res) => {
+    await igrejaDe(res).nomear(esquemas.id.parse(req.params.id), esquemas.novaFuncao.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/funcoes/:id", async (req, res) => {
+    await igrejaDe(res).retirarFuncao(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/igreja/presidencia", async (req, res) => {
+    await igrejaDe(res).passarPresidencia(esquemas.presidencia.parse(req.body).usuario_id);
+    res.status(204).end();
+  });
+  api.get("/igreja/auditoria", async (_req, res) => {
+    res.json(await igrejaDe(res).auditoria());
   });
   api.delete("/pessoas/:id", async (req, res) => {
     await igrejaDe(res).recusar(esquemas.id.parse(req.params.id));
@@ -511,7 +527,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const { livro, capitulo, versiculo } = esquemas.versiculoBiblia.parse(req.params);
     const explicacao = (await explicacoes.guardada(livro, capitulo, versiculo)) ?? null;
     // Cada explicação custa dinheiro: quem pede são os pregadores e professores.
-    const pode_gerar = explicacoes.disponivel && nivel(contaDe(res).vinculo!.papel) >= nivel("pregador");
+    const pode_gerar = explicacoes.disponivel && acessoDe(contaDe(res).id, contaDe(res).vinculo!).prepara;
     res.json({ explicacao, pode_gerar });
   });
   api.post("/explicacoes/:livro/:capitulo/:versiculo", async (req, res) => {

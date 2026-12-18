@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PAPEIS } from "./igrejas.js";
+import { CARGOS, FUNCOES } from "./acessos.js";
 
 // Mensagens de validação em português.
 z.config(z.locales.pt());
@@ -107,13 +107,19 @@ export const logo = z.strictObject({ dados: z.string().max(250_000).regex(/^[A-Z
 export const nome = z.strictObject({ nome: texto(120).trim().min(1, "Informe o nome") });
 export const edicaoPessoa = z
   .strictObject({
-    papel: z.enum(PAPEIS),
+    cargo: z.enum(CARGOS),
     situacao: z.enum(["ativo", "bloqueado"]),
     congregacao_id: id,
-    departamentos: z.array(z.strictObject({ id, lider: z.boolean() })).max(100),
+    departamentos: z.array(id).max(100),
   })
   .partial()
   .refine(naoVazio, semCampos);
+export const novaFuncao = z.strictObject({
+  funcao: z.enum(FUNCOES).exclude(["presidente"]),
+  congregacao_id: id.nullable().default(null),
+  departamento_id: id.nullable().default(null),
+});
+export const presidencia = z.strictObject({ usuario_id: id });
 export const entrada = z.strictObject({ email, senha: senhaAtual });
 export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
 

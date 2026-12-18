@@ -1,0 +1,39 @@
+import { FUNCOES_GERAIS, NOMES_DAS_FUNCOES, type Conta, type Funcao, type FuncaoAtiva } from "./api";
+
+/**
+ * O mesmo que api/src/acessos.ts, para decidir o que mostrar. Quem garante é o servidor:
+ * esconder um botão aqui não abre nem fecha nada.
+ */
+export function acessoDe(conta: Conta) {
+  const v = conta.vinculo;
+  const funcoes = v?.funcoes ?? [];
+  const tem = (f: Funcao, congregacao?: string) => funcoes.some((x) => x.funcao === f && (congregacao === undefined || x.congregacao?.id === congregacao));
+  const presidente = tem("presidente");
+  const cadastroGeral = presidente || tem("secretaria_geral");
+  const dirige = (c: string) => presidente || tem("dirigente", c);
+  return {
+    presidente,
+    cadastroGeral,
+    dirige,
+    cuidaCadastro: (c: string) => cadastroGeral || dirige(c) || tem("secretario", c),
+    /** Vê a lista de pessoas de alguma congregação. */
+    cuidaDePessoas: cadastroGeral || tem("dirigente") || tem("secretario"),
+    aprova: (c: string) => cadastroGeral || dirige(c),
+    transfere: cadastroGeral,
+    prepara: presidente || tem("dirigente") || tem("pregador"),
+    /** Quem pode dar ou tirar esta função neste lugar. */
+    nomeia: (f: Funcao, c: string | null, alvo: string) => {
+      if (alvo === conta.id || f === "presidente") return false;
+      if (presidente) return true;
+      if (FUNCOES_GERAIS.includes(f) || f === "dirigente") return false;
+      return !!c && tem("dirigente", c);
+    },
+  };
+}
+
+/** "Dirigente · Vila", "Líder de Jovens · Vila", "Secretaria geral". */
+export function descreverFuncao(f: Pick<FuncaoAtiva, "funcao" | "congregacao" | "departamento">, comCongregacao = true) {
+  const nome = NOMES_DAS_FUNCOES[f.funcao];
+  const onde = f.departamento ? `${nome} de ${f.departamento.nome}` : nome;
+  return comCongregacao && f.congregacao ? `${onde} · ${f.congregacao.nome}` : onde;
+}

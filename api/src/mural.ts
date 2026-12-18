@@ -1,5 +1,6 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { acessoDe } from "./acessos.js";
 import type { Vinculo } from "./igrejas.js";
 import { quando, type Aviso } from "./lembretes.js";
 
@@ -43,51 +44,62 @@ const AINDA_VALE = "now() - interval '6 hours'";
 
 /**
  * Quem vê: a igreja toda vê o que não tem congregação; a congregação, o que é dela; o departamento,
- * o que é dele. O pastor vê tudo da congregação dele, e a administração, tudo da igreja.
- * Quem publica: a administração em qualquer lugar; o pastor na congregação dele; o líder no departamento dele.
+ * o que é dele. Quem dirige uma congregação vê tudo dela, e o pastor presidente, tudo da igreja.
+ * Quem publica: o presidente em qualquer lugar; o dirigente na congregação dele e nos departamentos dela;
+ * o líder no departamento dele, na congregação dele.
  */
 export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
-  const { igreja, congregacao, papel, departamentos } = quem.vinculo;
-  const admin = papel === "admin";
-  const pastor = papel === "pastor";
+  const { igreja, congregacao, departamentos, funcoes } = quem.vinculo;
+  const pode = acessoDe(quem.id, quem.vinculo);
   const meus = departamentos.map((d) => d.id);
 
   const podePublicar = (c: string | null, d: string | null) => {
-    if (admin) return true;
-    if (c !== congregacao.id) return false;
-    if (d === null) return pastor;
-    return pastor || departamentos.some((x) => x.id === d && x.lider);
+    if (pode.presidente) return true;
+    if (!c) return false;
+    return d === null ? pode.dirige(c) : pode.lidera(c, d);
   };
 
-  /** Condição de quem vê, com os parâmetros $1 (igreja), $2 (congregação) e $3 (departamentos). */
-  // Os três parâmetros aparecem sempre, para o banco saber o tipo de cada um.
-  const visivel = "$2::uuid IS NOT NULL AND $3::uuid[] IS NOT NULL AND " + (admin
+  /**
+   * Condição de quem vê, com os parâmetros $1 (igreja), $2 (congregação da pessoa), $3 (departamentos dela)
+   * e $4 (congregações que ela dirige). Os quatro aparecem sempre, para o banco saber o tipo de cada um.
+   */
+  const visivel = "$2::uuid IS NOT NULL AND $3::uuid[] IS NOT NULL AND $4::uuid[] IS NOT NULL AND " + (pode.presidente
     ? "p.igreja_id = $1"
-    : pastor
-      ? "p.igreja_id = $1 AND (p.congregacao_id IS NULL OR p.congregacao_id = $2)"
-      : `p.igreja_id = $1 AND (p.congregacao_id IS NULL OR p.congregacao_id = $2)
-         AND (p.departamento_id IS NULL OR p.departamento_id = ANY($3::uuid[]))`);
+    : `p.igreja_id = $1 AND (p.congregacao_id IS NULL OR p.congregacao_id = $2 OR p.congregacao_id = ANY($4::uuid[]))
+       AND (p.departamento_id IS NULL OR p.departamento_id = ANY($3::uuid[])
+            OR (cardinality($4::uuid[]) > 0 AND (p.congregacao_id IS NULL OR p.congregacao_id = ANY($4::uuid[]))))`);
+  const parametros = [igreja.id, congregacao.id, meus, pode.dirigidas];
 
   async function exigirDepartamento(id: string) {
     const [d] = await db.query<{ id: string; nome: string }>("SELECT id, nome FROM departamentos WHERE id = $1 AND igreja_id = $2", [id, igreja.id]);
-    if (!d || !(admin || pastor || meus.includes(id))) throw new ErroHttp(404, "Departamento não encontrado.");
+    if (!d || !(pode.presidente || pode.dirigidas.length || meus.includes(id))) throw new ErroHttp(404, "Departamento não encontrado.");
     return d;
   }
 
   return {
     async escopos(): Promise<Escopo[]> {
-      const congs = await db.query<{ id: string; nome: string }>("SELECT id, nome FROM congregacoes WHERE igreja_id = $1 ORDER BY sede DESC, nome", [igreja.id]);
       const deps = await db.query<{ id: string; nome: string }>("SELECT id, nome FROM departamentos WHERE igreja_id = $1 ORDER BY nome", [igreja.id]);
-      if (admin) {
+      if (pode.presidente) {
+        const congs = await db.query<{ id: string; nome: string }>("SELECT id, nome FROM congregacoes WHERE igreja_id = $1 ORDER BY sede DESC, nome", [igreja.id]);
         return [
           { congregacao_id: null, departamento_id: null, nome: "Toda a igreja" },
           ...congs.map((c) => ({ congregacao_id: c.id, departamento_id: null, nome: c.nome })),
           ...deps.map((d) => ({ congregacao_id: null, departamento_id: d.id, nome: `${d.nome} (toda a igreja)` })),
         ];
       }
-      const daqui = (d: { id: string; nome: string }) => ({ congregacao_id: congregacao.id, departamento_id: d.id, nome: `${d.nome} · ${congregacao.nome}` });
-      if (pastor) return [{ congregacao_id: congregacao.id, departamento_id: null, nome: congregacao.nome }, ...deps.map(daqui)];
-      return departamentos.filter((d) => d.lider).map(daqui);
+      const lista: Escopo[] = [];
+      const juntar = (c: { id: string; nome: string }, d: { id: string; nome: string } | null) => {
+        if (lista.some((e) => e.congregacao_id === c.id && e.departamento_id === (d?.id ?? null))) return;
+        lista.push({ congregacao_id: c.id, departamento_id: d?.id ?? null, nome: d ? `${d.nome} · ${c.nome}` : c.nome });
+      };
+      for (const f of funcoes) {
+        if (f.funcao === "dirigente") {
+          juntar(f.congregacao!, null);
+          for (const d of deps) juntar(f.congregacao!, d);
+        }
+        if (f.funcao === "lider") juntar(f.congregacao!, f.departamento);
+      }
+      return lista;
     },
 
     async listar(departamentoId?: string): Promise<Publicacao[]> {
@@ -100,10 +112,10 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
            LEFT JOIN departamentos d ON d.id = p.departamento_id
            LEFT JOIN usuarios u ON u.id = p.autor_id
           WHERE ${visivel} AND (p.tipo = 'aviso' OR p.inicio > ${AINDA_VALE})
-            AND ($4::uuid IS NULL OR p.departamento_id = $4)
+            AND ($5::uuid IS NULL OR p.departamento_id = $5)
           ORDER BY p.tipo = 'evento', p.inicio, p.fixado DESC, p.criado_em DESC
           LIMIT 100`,
-        [igreja.id, congregacao.id, meus, departamentoId ?? null],
+        [...parametros, departamentoId ?? null],
       );
       return linhas.map(({ cn, dn, autor_id, autor, ...p }) => ({
         ...p,
@@ -136,29 +148,37 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
 
     async apagar(id: string) {
       const [p] = await db.query<{ congregacao_id: string | null; departamento_id: string | null; autor_id: string | null }>(
-        `SELECT p.congregacao_id, p.departamento_id, p.autor_id FROM publicacoes p WHERE p.id = $4 AND ${visivel}`,
-        [igreja.id, congregacao.id, meus, id],
+        `SELECT p.congregacao_id, p.departamento_id, p.autor_id FROM publicacoes p WHERE p.id = $5 AND ${visivel}`,
+        [...parametros, id],
       );
       if (!p) throw new ErroHttp(404, "Publicação não encontrada.");
       if (p.autor_id !== quem.id && !podePublicar(p.congregacao_id, p.departamento_id)) throw new ErroHttp(403, "Só quem publicou ou a liderança apaga.");
       await db.query("DELETE FROM publicacoes WHERE id = $1", [id]);
     },
 
-    /** A página do departamento. A lista de pessoas é só para a liderança. */
+    /**
+     * A página do departamento. A lista de quem participa é da liderança: o presidente vê todas as
+     * congregações; o dirigente e o líder, só a deles. Só o nome: contatos ficam com a secretaria.
+     */
     async departamento(id: string) {
       const d = await exigirDepartamento(id);
       const lider = departamentos.some((x) => x.id === id && x.lider);
-      let pessoas: { nome: string; email: string; lider: boolean; congregacao: string }[] | null = null;
-      if (admin || pastor || lider) {
+      const congs = [...new Set([...pode.dirigidas, ...funcoes.filter((f) => f.funcao === "lider" && f.departamento?.id === id).map((f) => f.congregacao!.id)])];
+      let pessoas: { nome: string; lider: boolean; congregacao: string }[] | null = null;
+      if (pode.presidente || congs.length) {
         pessoas = await db.query(
-          `SELECT u.nome, u.email, md.lider, c.nome AS congregacao
-             FROM membros_departamentos md
-             JOIN membros m ON m.usuario_id = md.usuario_id
-             JOIN usuarios u ON u.id = md.usuario_id
+          `SELECT u.nome, c.nome AS congregacao,
+                  EXISTS (SELECT 1 FROM funcoes f WHERE f.usuario_id = m.usuario_id AND f.funcao = 'lider'
+                            AND f.departamento_id = $1 AND f.congregacao_id = m.congregacao_id) AS lider
+             FROM membros m
+             JOIN usuarios u ON u.id = m.usuario_id
              JOIN congregacoes c ON c.id = m.congregacao_id
-            WHERE md.departamento_id = $1 AND m.situacao = 'ativo' AND ($2::uuid IS NULL OR m.congregacao_id = $2)
-            ORDER BY md.lider DESC, coalesce(nullif(u.nome, ''), u.email)`,
-          [id, admin ? null : congregacao.id],
+            WHERE m.situacao = 'ativo' AND ($2::boolean OR m.congregacao_id = ANY($3::uuid[]))
+              AND (EXISTS (SELECT 1 FROM membros_departamentos md WHERE md.usuario_id = m.usuario_id AND md.departamento_id = $1)
+                   OR EXISTS (SELECT 1 FROM funcoes f WHERE f.usuario_id = m.usuario_id AND f.funcao = 'lider'
+                                AND f.departamento_id = $1 AND f.congregacao_id = m.congregacao_id))
+            ORDER BY lider DESC, u.nome`,
+          [id, pode.presidente, congs],
         );
       }
       return { ...d, lider, pessoas };
