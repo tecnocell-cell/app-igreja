@@ -64,6 +64,7 @@ web/  React + Vite + vite-plugin-pwa
   src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
   src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
   src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
+  src/LicaoDaSemana.tsx, ApoioDaLicao.tsx   a lição para os alunos e o material de apoio do professor (IA)
   src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
   src/referencias.ts   acha as passagens no texto da lição ("Jo 3.16", "Gn 12.1-3; 15.6")
   src/TelaMapas.tsx, MapaDoLivro.tsx, mapas.ts   Mapas da Bíblia, uma página por livro
@@ -285,6 +286,16 @@ do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levant
 - A IA indica as passagens por livro, capítulo e versículo; o servidor busca o texto em `web/public/biblia` e descarta a passagem
   que não existe. O que ela escreve em volta não é conferido: a tela e as notas avisam que é um rascunho.
 - O pedido fica nas notas do primeiro tópico.
+
+## Escola Bíblica: lição da semana e material de apoio
+
+- O professor marca "Mostrar para a congregação" na revista (`revistas.compartilhada`, começa desligado). As pessoas aprovadas da
+  congregação dele veem em `/licao-da-semana` só título, data, leitura e texto áureo das lições com data. O texto é da editora, e
+  as notas e o apoio são do professor: `licoesDaCongregacao`, em `api/src/escola.ts`, é a única saída e não lê esses campos.
+- A lição da vez é a de hoje ou a próxima. Quando a última data passa, a revista sai da página.
+- "Material de apoio" (resumo, contexto, perguntas e aplicações) usa IA: só com `ANTHROPIC_API_KEY`, no mesmo limite de 20 por
+  hora. Vão para a IA título, leitura, texto áureo e texto da lição; as notas não. O resultado fica em `licoes.apoio`, e
+  "Escrever de novo" faz outro pedido, que também é cobrado.
 
 ## Importar pregação
 

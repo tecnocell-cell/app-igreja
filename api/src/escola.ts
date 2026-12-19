@@ -1,5 +1,6 @@
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import type { Apoio, MaterialDaLicao } from "./ia.js";
 
 export interface CamposLicao {
   titulo: string;
@@ -11,9 +12,9 @@ export interface CamposLicao {
   dada: boolean;
 }
 export type NovaLicao = Pick<CamposLicao, "titulo" | "texto"> & Partial<CamposLicao>;
-export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: Date };
+export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: Date; apoio: Apoio | null };
 /** O texto fica de fora: uma revista inteira passa de 200 mil letras. */
-export type LicaoResumo = Omit<Licao, "texto" | "notas">;
+export type LicaoResumo = Omit<Licao, "texto" | "notas" | "apoio">;
 export interface CamposRevista {
   titulo: string;
   turma: string;
@@ -22,11 +23,42 @@ export interface CamposRevista {
   comentarista: string;
 }
 export type NovaRevista = Pick<CamposRevista, "titulo" | "turma"> & Partial<CamposRevista>;
-export type Revista = CamposRevista & { id: string; licoes: LicaoResumo[] };
+export type Revista = CamposRevista & { id: string; compartilhada: boolean; licoes: LicaoResumo[] };
+
+/** O que os alunos veem. O texto da lição é da editora, e as notas e o apoio são do professor: nunca saem por aqui. */
+export interface RevistaDaClasse {
+  id: string;
+  titulo: string;
+  turma: string;
+  professor: string;
+  licoes: { id: string; titulo: string; data: string; texto_aureo: string; leitura: string }[];
+}
+
+/** As revistas que os professores desta congregação escolheram mostrar, com as lições que têm data. */
+export async function licoesDaCongregacao(db: Db, congregacaoId: string): Promise<RevistaDaClasse[]> {
+  const linhas = await db.query<Omit<RevistaDaClasse, "licoes"> & { licao_id: string; licao: string; data: string; texto_aureo: string; leitura: string }>(
+    `SELECT r.id, r.titulo, r.turma, u.nome AS professor, l.id AS licao_id, l.titulo AS licao, l.data::text AS data, l.texto_aureo, l.leitura
+       FROM revistas r
+       JOIN usuarios u ON u.id = r.usuario_id
+       JOIN membros m ON m.usuario_id = r.usuario_id AND m.situacao = 'ativo' AND m.congregacao_id = $1
+       JOIN licoes l ON l.revista_id = r.id AND l.data IS NOT NULL
+      WHERE r.compartilhada
+        AND EXISTS (SELECT 1 FROM funcoes f WHERE f.usuario_id = r.usuario_id AND f.funcao IN ('presidente', 'dirigente', 'pregador'))
+      ORDER BY r.turma, r.criado_em, r.id, l.data, l.ordem`,
+    [congregacaoId],
+  );
+  const revistas = new Map<string, RevistaDaClasse>();
+  for (const { licao_id, licao, data, texto_aureo, leitura, ...r } of linhas) {
+    const revista = revistas.get(r.id) ?? { ...r, professor: r.professor ?? "", licoes: [] };
+    revista.licoes.push({ id: licao_id, titulo: licao, data, texto_aureo, leitura });
+    revistas.set(r.id, revista);
+  }
+  return [...revistas.values()];
+}
 
 // A data vai como texto: virar Date no servidor poderia mudar o dia por causa do fuso.
 const RESUMO = "l.id, l.revista_id, l.ordem, l.titulo, l.data::text AS data, l.texto_aureo, l.leitura, l.dada, l.atualizado_em";
-const COMPLETA = `${RESUMO}, l.texto, l.notas`;
+const COMPLETA = `${RESUMO}, l.texto, l.notas, l.apoio`;
 const MAXIMO_POR_REVISTA = 200;
 
 const revistaNaoEncontrada = () => new ErroHttp(404, "Revista não encontrada");
@@ -45,7 +77,7 @@ export function criarEscola(db: Db, usuarioId: string) {
     const filtro = id ? " AND r.id = $2" : "";
     const valores = id ? [usuarioId, id] : [usuarioId];
     const revistas = await ex.query<Omit<Revista, "licoes">>(
-      `SELECT r.id, r.titulo, r.turma, r.tema, r.trimestre, r.comentarista FROM revistas r WHERE r.usuario_id = $1${filtro} ORDER BY r.criado_em DESC, r.id`,
+      `SELECT r.id, r.titulo, r.turma, r.tema, r.trimestre, r.comentarista, r.compartilhada FROM revistas r WHERE r.usuario_id = $1${filtro} ORDER BY r.criado_em DESC, r.id`,
       valores,
     );
     const licoes = await ex.query<LicaoResumo>(
@@ -104,7 +136,7 @@ export function criarEscola(db: Db, usuarioId: string) {
       });
     },
 
-    async editar(id: string, campos: Partial<CamposRevista>) {
+    async editar(id: string, campos: Partial<CamposRevista & { compartilhada: boolean }>) {
       const { sql, valores } = atribuicoes(campos, 3);
       const [linha] = await db.query(`UPDATE revistas SET ${sql} WHERE id = $1 AND usuario_id = $2 RETURNING id`, [id, usuarioId, ...valores]);
       if (!linha) throw revistaNaoEncontrada();
@@ -122,6 +154,20 @@ export function criarEscola(db: Db, usuarioId: string) {
         `UPDATE licoes SET ${sql}, atualizado_em = now()
           WHERE id = $1 AND revista_id IN (SELECT id FROM revistas WHERE usuario_id = $2) RETURNING id`,
         [id, usuarioId, ...valores],
+      );
+      if (!linha) throw licaoNaoEncontrada();
+      return obter(db, id);
+    },
+
+    /** Escreve o material de apoio e guarda no lugar do anterior. As notas do professor não vão para a IA. */
+    async escreverApoio(id: string, escrever: (material: MaterialDaLicao) => Promise<Apoio>) {
+      const { titulo, leitura, texto_aureo, texto } = await obter(db, id);
+      const apoio = await escrever({ titulo, leitura, texto_aureo, texto });
+      const [linha] = await db.query(
+        `UPDATE licoes SET apoio = $3::jsonb
+          WHERE id = $1 AND revista_id IN (SELECT id FROM revistas WHERE usuario_id = $2) RETURNING id`,
+        // O PostgreSQL não guarda o caractere nulo, nem escrito por extenso no JSON.
+        [id, usuarioId, JSON.stringify(apoio, (_, valor: unknown) => limpar(valor))],
       );
       if (!linha) throw licaoNaoEncontrada();
       return obter(db, id);

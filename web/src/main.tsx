@@ -11,6 +11,7 @@ import { ExigeConta } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
 import { EditorSlides } from "./EditorSlides";
 import { Escola, TelaRevista } from "./Escola";
+import { TelaLicaoDaSemana } from "./LicaoDaSemana";
 import { Exportar } from "./Exportar";
 import { CriarPregacao } from "./CriarPregacao";
 import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, TelaListas, TelaMural, TelaPedidos, TelaPessoas, TelaSite, TelaTermo } from "./Igreja";
@@ -92,6 +93,7 @@ function AppComConta() {
           <Route path="/panorama/mapas" element={<TelaMapas />} />
           <Route path="/panorama/mapas/:id" element={<RotaMapa />} />
           <Route path="/panorama/:etapa" element={<RotaEtapa />} />
+          <Route path="/licao-da-semana" element={<TelaLicaoDaSemana />} />
           <Route path="/escola" element={<Escola />} />
           <Route path="/escola/revistas/:id" element={<RotaRevista />} />
           <Route path="/agenda" element={<Agenda />} />

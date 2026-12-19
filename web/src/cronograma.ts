@@ -17,6 +17,10 @@ export const trimestreDe = (dia: string) => `${Math.ceil(Number(dia.slice(5, 7))
 
 export const proximoDomingo = (hoje = hojeLocal()) => somarDias(hoje, (7 - diaDaSemana(hoje)) % 7);
 
+/** A aula da vez: a de hoje ou a próxima. Numa revista que já terminou, nenhuma. */
+export const licaoDaSemana = <T extends { data: string }>(licoes: T[], hoje: string): T | undefined =>
+  licoes.filter((l) => l.data >= hoje).sort((a, b) => a.data.localeCompare(b.data))[0];
+
 /** Dá a cada etapa que falta o próximo dia de estudo, a partir do início. */
 export function montarDatas(etapas: string[], feitas: string[], inicio: string, dias: number[]): Record<string, string> {
   if (!dias.length) return {};

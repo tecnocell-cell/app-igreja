@@ -6,7 +6,7 @@ import { criarAgenda } from "./agenda.js";
 import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
-import { criarEscola } from "./escola.js";
+import { criarEscola, licoesDaCongregacao } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { acessoDe } from "./acessos.js";
@@ -15,7 +15,7 @@ import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
 import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
-import { slidesDosTopicos, type Criador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
+import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
 import { Limite } from "./limite.js";
@@ -40,6 +40,8 @@ export interface Opcoes {
   /** Sem ele, não há rascunho de pregação a partir do tema. */
   criarComIa?: Criador;
   explicarComIa?: Explicador;
+  /** Sem ele, a lição fica sem material de apoio novo. */
+  apoiarComIa?: Apoiador;
   /** Pasta com os textos da Bíblia, de onde sai o material da explicação. */
   pastaBiblia?: string;
   lembretes?: Lembretes;
@@ -52,7 +54,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, pastaMaterial, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, pastaMaterial, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -609,6 +611,26 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.get("/licoes/:id", async (req, res) => {
     res.json(await escolaDe(res).obter(esquemas.id.parse(req.params.id)));
+  });
+  /** O professor pede o material de apoio da aula. Um pedido por lição de cada vez: cada um é cobrado. */
+  const apoiosEmAndamento = new Set<string>();
+  api.post("/licoes/:id/apoio", async (req, res) => {
+    const id = esquemas.id.parse(req.params.id);
+    const escola = escolaDe(res);
+    await escola.obter(id);
+    if (!apoiarComIa) throw new ErroHttp(503, "A IA não está configurada neste servidor.");
+    if (apoiosEmAndamento.has(id)) throw new ErroHttp(409, "O material desta lição já está sendo escrito. Espere um pouco e abra a lição de novo.");
+    limiteIa.contar(contaDe(res).id);
+    apoiosEmAndamento.add(id);
+    try {
+      res.json(await escola.escreverApoio(id, apoiarComIa));
+    } finally {
+      apoiosEmAndamento.delete(id);
+    }
+  });
+  /** Para os alunos: qualquer pessoa aprovada, só da própria congregação. */
+  api.get("/licoes-da-semana", async (_req, res) => {
+    res.json(await licoesDaCongregacao(db, contaDe(res).vinculo!.congregacao.id));
   });
   api.patch("/licoes/:id", async (req, res) => {
     res.json(await escolaDe(res).editarLicao(esquemas.id.parse(req.params.id), esquemas.edicaoLicao.parse(req.body)));

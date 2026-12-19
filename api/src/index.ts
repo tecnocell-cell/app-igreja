@@ -4,7 +4,7 @@ import { host, porta } from "./ambiente.js";
 import { criarApp } from "./app.js";
 import { criarContas } from "./contas.js";
 import { abrirBanco, migrar } from "./db.js";
-import { criarCriadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
+import { criarCriadorComIa, criarApoiadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
 import { codigoLimpo, novoCodigo } from "./igrejas.js";
 import { criarLembretes } from "./lembretes.js";
 
@@ -49,6 +49,7 @@ const app = criarApp(db, {
   importarComIa: temChave ? criarImportadorComIa(process.env.IA_MODELO) : undefined,
   criarComIa: temChave ? criarCriadorComIa(pastaBiblia, process.env.IA_MODELO) : undefined,
   explicarComIa: temChave ? criarExplicadorComIa(process.env.IA_MODELO) : undefined,
+  apoiarComIa: temChave ? criarApoiadorComIa(process.env.IA_MODELO) : undefined,
   pastaBiblia,
   lembretes,
 });

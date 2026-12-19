@@ -231,7 +231,7 @@ const camposRevista = { titulo: texto(200).trim().min(1, "Informe o nome da revi
 const detalhesRevista = { tema: texto(200).trim().optional(), trimestre: texto(40).trim().optional(), comentarista: texto(100).trim().optional() };
 export const novasLicoes = z.strictObject({ licoes: z.array(novaLicao).min(1, "Escolha ao menos uma lição").max(100) });
 export const novaRevista = novasLicoes.extend({ ...camposRevista, ...detalhesRevista });
-export const edicaoRevista = z.strictObject({ ...camposRevista, ...detalhesRevista }).partial().refine(naoVazio, semCampos);
+export const edicaoRevista = z.strictObject({ ...camposRevista, ...detalhesRevista, compartilhada: z.boolean() }).partial().refine(naoVazio, semCampos);
 export const edicaoLicao = z.strictObject(camposLicao).partial().refine(naoVazio, semCampos);
 
 /** As etapas são as de web/public/biblia/panorama.json. */

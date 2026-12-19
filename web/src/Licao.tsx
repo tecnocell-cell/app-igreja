@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { obterLicao } from "./acervo";
+import { ApoioDaLicao } from "./ApoioDaLicao";
 import { api, textoDoErro, type CamposLicao, type Licao } from "./api";
-import { separarReferencias } from "./biblia";
 import { AreaTexto, Confirmar, Icone } from "./componentes";
 import { dataLonga } from "./cronograma";
+import { Leituras } from "./LicaoDaSemana";
 import { PainelBiblia } from "./PainelBiblia";
-import { comecoDoTrecho, localDoTrecho } from "./panorama";
 import { TextoComPassagens, TextoFormatado } from "./TextoFormatado";
 
 /** A lição como o professor usa na aula: leitura, texto e anotações próprias. */
@@ -116,25 +116,11 @@ export function TelaLicao({ id }: { id: string }) {
             {licao.leitura && (
               <section>
                 <h2>Leitura bíblica</h2>
-                <div className="licao-leituras">
-                  {separarReferencias(licao.leitura).map((r) =>
-                    localDoTrecho(r.referencia) ? (
-                      <button
-                        key={r.rotulo}
-                        type="button"
-                        className="botao"
-                        onClick={() => setPassagem(comecoDoTrecho(r.referencia))}
-                      >
-                        <Icone nome="biblia" /> {r.rotulo}
-                      </button>
-                    ) : (
-                      <p key={r.rotulo}>{r.rotulo}</p>
-                    ),
-                  )}
-                </div>
+                <Leituras leitura={licao.leitura} aoAbrir={setPassagem} />
               </section>
             )}
             <TextoFormatado texto={licao.texto} aoAbrir={setPassagem} />
+            <ApoioDaLicao licao={licao} semConexao={doAparelho} aoMudar={setLicao} aoAbrir={setPassagem} />
             <section>
               <label htmlFor="licao-notas">Minhas anotações para a aula</label>
               <AreaTexto id="licao-notas" valor={notas} aoMudar={setNotas} maxLength={50_000} placeholder="Perguntas, exemplos, avisos para a classe" />

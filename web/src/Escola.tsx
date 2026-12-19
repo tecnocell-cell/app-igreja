@@ -164,6 +164,7 @@ export function TelaRevista({ id }: { id: string }) {
             </dl>
           </div>
           <ProximaAula revistas={[revista]} />
+          <Compartilhar revista={revista} aoMudar={recarregar} aoFalhar={setErro} />
           <section>
             <h2>Lições</h2>
             {revista.licoes.length > 0
@@ -189,6 +190,35 @@ export function TelaRevista({ id }: { id: string }) {
         </Confirmar>
       )}
     </main>
+  );
+}
+
+/** Começa desligado: só o professor decide mostrar a revista dele. */
+function Compartilhar({ revista, aoMudar, aoFalhar }: { revista: Revista; aoMudar: () => void; aoFalhar: (erro: string) => void }) {
+  const [salvando, setSalvando] = useState(false);
+  async function mudar(compartilhada: boolean) {
+    setSalvando(true);
+    try {
+      await api.editarRevista(revista.id, { compartilhada });
+      aoMudar();
+    } catch (e) {
+      aoFalhar(textoDoErro(e));
+    } finally {
+      setSalvando(false);
+    }
+  }
+  const semData = revista.licoes.filter((l) => !l.data).length;
+  return (
+    <section>
+      <label className="marcar">
+        <input type="checkbox" checked={revista.compartilhada ?? false} disabled={salvando} onChange={(e) => void mudar(e.target.checked)} />
+        Mostrar para a congregação
+      </label>
+      <p className="discreto">
+        Na página “Lição da semana”, as pessoas da sua congregação veem o título, a data, a leitura bíblica e o texto áureo. O texto da lição e as suas anotações continuam só com você.
+        {revista.compartilhada && semData > 0 && ` ${semData === 1 ? "Uma lição está sem data e não aparece" : `${semData} lições estão sem data e não aparecem`} para elas.`}
+      </p>
+    </section>
   );
 }
 

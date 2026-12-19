@@ -67,8 +67,15 @@ export interface CamposLicao {
   notas: string;
   dada: boolean;
 }
-export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: string };
-export type LicaoResumo = Omit<Licao, "texto" | "notas">;
+/** O que a IA escreveu para o professor. */
+export interface Apoio {
+  resumo: string;
+  contexto: string;
+  perguntas: { pergunta: string; resposta: string }[];
+  aplicacoes: string[];
+}
+export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: string; apoio?: Apoio | null };
+export type LicaoResumo = Omit<Licao, "texto" | "notas" | "apoio">;
 export type NovaLicao = Pick<CamposLicao, "titulo" | "texto"> & Partial<CamposLicao>;
 export interface CamposRevista {
   titulo: string;
@@ -79,8 +86,13 @@ export interface CamposRevista {
   trimestre: string;
   comentarista: string;
 }
+/** O que os alunos veem de uma revista que o professor escolheu mostrar. */
+export interface LicaoDaClasse { id: string; titulo: string; data: string; texto_aureo: string; leitura: string }
+export interface RevistaDaClasse { id: string; titulo: string; turma: string; professor: string; licoes: LicaoDaClasse[] }
 export interface Revista extends CamposRevista {
   id: string;
+  /** A congregação vê título, data, leitura e texto áureo das lições. */
+  compartilhada?: boolean;
   licoes: LicaoResumo[];
 }
 
@@ -708,10 +720,13 @@ export const api = {
     chamar<Revista>("POST", "/revistas", campos, { prazo: 60_000 }),
   juntarLicoes: (revistaId: string, licoes: NovaLicao[]) =>
     chamar<Revista>("POST", `/revistas/${revistaId}/licoes`, { licoes }, { prazo: 60_000 }),
-  editarRevista: (id: string, campos: CamposRevista) => chamar<Revista>("PATCH", `/revistas/${id}`, campos),
+  editarRevista: (id: string, campos: Partial<CamposRevista> & { compartilhada?: boolean }) => chamar<Revista>("PATCH", `/revistas/${id}`, campos),
   excluirRevista: (id: string) => chamar<void>("DELETE", `/revistas/${id}`),
   licao: (id: string, signal?: AbortSignal, prazo?: number) => chamar<Licao>("GET", `/licoes/${id}`, undefined, { signal, prazo }),
   editarLicao: (id: string, campos: Partial<CamposLicao>) => chamar<Licao>("PATCH", `/licoes/${id}`, campos),
+  /** A IA pode levar mais de um minuto. */
+  escreverApoio: (id: string) => chamar<Licao>("POST", `/licoes/${id}/apoio`, undefined, { prazo: 260_000 }),
+  licoesDaSemana: (signal?: AbortSignal) => chamar<RevistaDaClasse[]>("GET", "/licoes-da-semana", undefined, { signal }),
   excluirLicao: (id: string) => chamar<void>("DELETE", `/licoes/${id}`),
   recursos: () => chamar<Recursos>("GET", "/recursos"),
   agenda: (signal?: AbortSignal, prazo?: number) =>

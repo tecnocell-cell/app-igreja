@@ -1684,3 +1684,20 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   body.imprimindo-mapa > * { display: none !important; }
   body.imprimindo-mapa > .folha-mapa { display: block !important; width: 100%; height: 100vh; max-height: 296mm; border-radius: 0; object-fit: contain; }
 }
+
+/* Escola Bíblica: a lição da semana, para os alunos, e o material de apoio do professor */
+.classe { display: grid; gap: 1rem; margin-bottom: 1.25rem; padding: 1.1rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.classe header, .classe .aureo, .classe > div { display: grid; gap: 0.4rem; }
+.classe p, .classe h2, .classe h3 { margin: 0; }
+.classe h3 { font-size: 1rem; }
+.classe-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.classe-licoes, .classe-resumo { display: grid; gap: 0.5rem; margin: 0; padding: 0.5rem 0 0; list-style: none; }
+.classe-licoes li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.5rem; }
+.classe-licoes [aria-current] { font-weight: 700; }
+.classe-resumo { padding: 0; }
+.classe-resumo li { display: grid; }
+.classe summary, .apoio summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
+.apoio details { border-bottom: 1px solid var(--linha); }
+.apoio details > ol, .apoio details > ul { margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
+.apoio details > ol { list-style: decimal; }
+.apoio details li { display: list-item; margin-bottom: 0.75rem; }

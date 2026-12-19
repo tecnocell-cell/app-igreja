@@ -8,6 +8,7 @@ import { Secao } from "./Casca";
 import { Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
 import { AvisoFicha } from "./Ficha";
+import { ConviteDaLicao } from "./LicaoDaSemana";
 import { Mural, PedirNome } from "./Mural";
 import { PrecisaDeVoce } from "./Pendencias";
 import { jaPassou } from "./historico";
@@ -44,6 +45,7 @@ function InicioDeMembro() {
           <Link className="botao" to="/panorama">Panorama bíblico</Link>
         </div>
       </section>
+      <ConviteDaLicao />
       <PedirNome />
       <AvisoFicha />
       <div className="inicio-colunas">

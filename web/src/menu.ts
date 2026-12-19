@@ -26,6 +26,7 @@ const GRUPOS: GrupoDoMenu[] = [
     id: "estudo", titulo: "Estudo", icone: "biblia", itens: [
       { para: "/biblia", nome: "Bíblia", icone: "biblia" },
       { para: "/panorama", nome: "Panorama bíblico", icone: "panorama" },
+      { para: "/licao-da-semana", nome: "Lição da semana", icone: "escola" },
     ],
   },
   {
