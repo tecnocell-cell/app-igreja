@@ -1,9 +1,21 @@
+import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { host, porta } from "./ambiente.js";
 import { criarApp } from "./app.js";
 import { abrirBanco, migrar } from "./db.js";
 import { criarCriadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
 import { criarLembretes } from "./lembretes.js";
+
+// O banco embutido é uma pasta que só um programa pode abrir por vez. Se a porta já está em uso, o app já está ligado:
+// sai antes de tocar nos dados.
+await new Promise<void>((seguir) => {
+  const teste = createServer();
+  teste.once("error", (erro: NodeJS.ErrnoException) => {
+    console.error(erro.code === "EADDRINUSE" ? `A porta ${porta} já está em uso. O app já deve estar ligado.` : erro.message);
+    process.exit(1);
+  });
+  teste.listen(porta, host, () => teste.close(() => seguir()));
+});
 
 const db = await abrirBanco();
 const novas = await migrar(db);

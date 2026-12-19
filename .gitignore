@@ -1,6 +1,28 @@
+# Dependências e compilados
 node_modules/
 dist/
 dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Senhas e chaves
 .env
-api/.dados/
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados da igreja e cópias do banco
+.dados/
+.dados-*/
+backup*/
+*.dump
+*.backup
+*.sql.gz
+
+# Registros e temporários
 *.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,447 @@
+# Guia de desenvolvimento
+
+App (PWA) para organizar mensagens em tópicos e pregar a partir do tablet ou celular.
+
+**Situação:** as 5 fases estão prontas (mensagens e tópicos, Modo Pregação, cronômetro, Bíblia, telão, uso sem internet, agenda, slides e exportação), mais login e importação de pregações prontas.
+
+## Rodar
+
+```powershell
+npm install
+npm run dev
+```
+
+Abra http://localhost:5190 e crie sua conta. Sem configurar nada, os dados ficam num Postgres embutido (PGlite) em `api/.dados`.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | API (3400) e web (5190) com recarga automática |
+| `npm test` | Testes da API (banco em memória, IA e notificações falsas), do uso sem internet, do telão, das referências bíblicas, do cronômetro e dos arquivos exportados |
+| `npm run build` | Compila tudo |
+| `npm start` | Serve API e app compilado em http://localhost:3400 (é aqui que o PWA é instalável) |
+| `Abrir Pregador.cmd` | No Windows, com dois cliques: liga o app e abre no navegador. Fechar a janela desliga |
+| `npm run senha -- pessoa@exemplo.com` | Cria uma senha nova para quem esqueceu a sua (com o banco embutido, feche o app antes) |
+
+Para usar um PostgreSQL de verdade, copie `api/.env.example` para `api/.env` e preencha `DATABASE_URL`.
+As migrações rodam sozinhas ao iniciar. Com `NODE_ENV=production`, `DATABASE_URL` é obrigatória.
+
+## Arquitetura
+
+```
+api/  Express 5 + TypeScript
+  migrations/       SQL puro, aplicado em ordem e registrado em _migracoes
+  src/db.ts         mesma interface para PostgreSQL (pg) e PGlite
+  src/esquemas.ts   validação da entrada (zod)
+  src/repositorio.ts  consultas e regras de ordem dos tópicos, sempre de um só usuário
+  src/contas.ts, senhas.ts, limite.ts   contas, sessões, scrypt e limite de tentativas
+  src/projecao.ts, transmissao.ts   estado do telão e avisos ao vivo (Server-Sent Events)
+  src/agenda.ts, lembretes.ts   compromissos e notificações (Web Push)
+  src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
+  src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
+  src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/mural.ts      avisos e agenda da igreja, por congregação e departamento
+  src/site.ts       o site público: apresentação, horários, contatos, logotipo e eventos públicos
+  src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
+  src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
+  src/app.ts        rotas e tratamento de erros; serve web/dist
+web/  React + Vite + vite-plugin-pwa
+  src/Conta.tsx       entrar, criar conta, trocar senha, entrar de novo sem perder o texto
+  src/salvamento.ts   salvamento automático com nova tentativa
+  src/local.ts, acervo.ts   cópias no aparelho (IndexedDB) e leituras que recorrem a elas sem servidor
+  src/Agenda.tsx, lembretes.ts   agenda e notificações deste aparelho
+  src/EditorSlides.tsx, SlideTela.tsx   editor de slides; o mesmo desenho serve à prévia e ao telão
+  src/Casca.tsx, Inicio.tsx             menu das telas principais e a tela de início
+  src/CartaoMensagem.tsx                cartão com capa, usado no início e na lista
+  src/TextoFormatado.tsx, silabas.ts    texto justificado do púlpito, com subtítulos e citações destacados
+  src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
+  src/CriarPregacao.tsx                 pedido de rascunho pelo tema
+  src/Mural.tsx                         avisos, agenda e a página de cada departamento
+  src/Site.tsx                          o site da igreja, a marca (logotipo e nome) e a edição do site
+  src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, funções, congregações e departamentos
+  public/lembretes-sw.js   mostra os lembretes com o app fechado
+  src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
+  src/ModoPregacao.tsx, cronometro.ts   tela do púlpito e tempo
+  src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
+  src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
+  src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
+  src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
+  src/VersaoNova.tsx  aviso de versão nova, com o botão de atualizar
+  src/Telao.tsx, ControleTelao.tsx      tela do projetor e o controle dela no púlpito
+  src/fluxo.ts        recebe os avisos ao vivo e se reconecta sozinho
+  public/biblia/      texto bíblico, um JSON por livro
+  public/estudo/      outras Bíblias, original, léxico e passagens ligadas (gerados; não edite à mão)
+scripts/gerar-cenarios.py               desenha os fundos de public/fundos (Python com numpy, scipy e pillow)
+scripts/importar-biblia.mjs             gera public/biblia a partir do arquivo do eBible
+scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as fontes estão no começo do arquivo)
+```
+
+**Tabelas:** `explicacoes` (uma por versículo, comum a todas as contas); `usuarios` 1:1 `planos_estudo`, 1:N `revistas` (1:N `licoes`), `sessoes_login`, `mensagens`, `marcacoes`, `compromissos` e `inscricoes_push` (um por aparelho); `mensagens` 1:N `topicos` e `slides` (com `ordem` única por mensagem; o slide pode apontar um tópico), 1:N `compromissos` e 1:N `sessoes_projecao` (uma ativa por usuário).
+
+| Rota | |
+| --- | --- |
+| `GET /api/conta` · `POST /api/conta` | quem está conectado (público), criar conta |
+| `POST /api/conta/entrar` · `POST /api/conta/sair` · `PUT /api/conta/senha` | entrar, sair, trocar senha |
+| `GET /api/mensagens?busca=` · `POST /api/mensagens` | listar e criar |
+| `GET · PATCH · DELETE /api/mensagens/:id` | ler (com tópicos), editar, excluir |
+| `POST /api/mensagens/:id/topicos` | adicionar no fim |
+| `PUT /api/mensagens/:id/topicos/ordem` | reordenar: `{ "ids": [...] }` com todos os tópicos |
+| `PATCH · DELETE /api/topicos/:id` | editar, excluir |
+| `GET · POST · PUT · DELETE /api/projecao` | ler, iniciar (`{ "mensagem_id" }`), mudar o que o telão mostra, encerrar |
+| `GET · POST /api/explicacoes/:livro/:capitulo/:versiculo` | explicação guardada, pedir à IA |
+| `GET /api/projecao/eventos` | avisos ao vivo para quem prega |
+| `POST /api/telao/parear` | público: troca o código de 6 números pelo `id` da projeção |
+| `GET /api/telao/:id` · `GET /api/telao/:id/eventos` · `POST /api/telao/:id/pulso` | público: slide atual, avisos ao vivo, sinal de vida |
+| `POST /api/mensagens/importar` | cria mensagem, tópicos e slides: `{ "texto", "com_ia" }` |
+| `POST /api/mensagens/criar-pelo-tema` | pede à IA um rascunho: `{ "tema", "texto", "publico", "objetivo", "minutos" }` |
+| `POST /api/mensagens/:id/slides` · `PUT /api/mensagens/:id/slides/ordem` | adicionar slide, reordenar |
+| `POST /api/mensagens/:id/slides/rascunho` | troca todos os slides: `{ "com_ia": true }` ou `false` |
+| `PATCH · DELETE /api/slides/:id` | editar, excluir |
+| `GET · POST /api/agenda` · `PUT · DELETE /api/agenda/:id` | compromissos |
+| `PUT · DELETE /api/lembretes/aparelho` · `POST /api/lembretes/teste` | ligar e desligar lembretes no aparelho, enviar teste |
+| `GET · POST /api/revistas` · `PATCH · DELETE /api/revistas/:id` | revistas com o resumo das lições, criar com lições, editar, excluir |
+| `POST /api/revistas/:id/licoes` · `GET · PATCH · DELETE /api/licoes/:id` | juntar lições, ler com o texto, editar, excluir |
+| `GET · PUT /api/plano-estudo` | cronograma e andamento do panorama |
+| `GET · PATCH /api/igreja` | a igreja da pessoa, com congregações (o código só para quem aprova) e departamentos; renomear |
+| `POST /api/igreja/congregacoes` · `PATCH · DELETE /api/congregacoes/:id` · `POST /api/congregacoes/:id/convite` | congregações e troca do código |
+| `POST /api/igreja/departamentos` · `PATCH · DELETE /api/departamentos/:id` | departamentos |
+| `GET /api/pessoas` · `PATCH · DELETE /api/pessoas/:id` | pessoas do cadastro que a pessoa cuida; aprovar, cargo, departamentos, transferir, suspender; recusar pedido |
+| `GET · PUT /api/conta/ficha` · `GET /api/conta/dados` · `DELETE /api/conta` | a própria ficha (com o aceite do termo), cópia dos dados, excluir a conta (com a senha) |
+| `GET /api/financas` · `GET /api/caixas/:id?mes=AAAA-MM` · `GET /api/caixas/:id/resumo` | caixas visíveis, extrato do mês, resumo dos meses aprovados |
+| `GET /api/financas/consolidado?mes=AAAA-MM&congregacao=` | a soma dos caixas: o dirigente vê a dele; sem `congregacao`, a igreja toda (tesouraria geral e presidente) |
+| `GET /api/financas/relatorio?de=&ate=&onde=&lugar=&lista=1` | um período (até um ano) de um caixa, de uma congregação ou da igreja toda, dentro do que a pessoa confere |
+| `GET /api/caixas/:id/contribuintes` · `GET /api/financas/minhas-contribuicoes?ano=` | os nomes para o tesoureiro escolher; o que a própria pessoa contribuiu no ano |
+| `POST /api/caixas/:id/lancamentos` · `/repasses` · `/contas-fixas` · `POST /api/lancamentos/:id/estorno` | só o tesoureiro do caixa |
+| `POST /api/caixas/:id/fechamentos/:mes` · `/aprovacao` · `/reabertura` | o tesoureiro fecha; o dirigente aprova; reabrir pede justificativa |
+| `POST /api/caixas/:id/depositos` · `/contas-a-pagar` · `PUT · DELETE /api/contas-a-pagar/:id` · `POST …/decisao` · `…/pagamento` | tesouraria: banco e dinheiro; conta lançada e paga pelo tesoureiro, aprovada pelo dirigente |
+| `GET /api/lancamentos/:id/comprovante` | foto ou PDF do comprovante, para a liderança do caixa |
+| `PUT /api/pessoas/:id/ficha` · `PUT /api/igreja/termo` | a secretaria corrige a ficha; o pastor presidente troca o termo |
+| `POST /api/pessoas/:id/funcoes` · `DELETE /api/funcoes/:id` | dar e tirar funções (`{ "funcao", "congregacao_id", "departamento_id" }`) |
+| `POST /api/igreja/presidencia` · `GET /api/igreja/auditoria` | passar a presidência; histórico de mudanças (pastor presidente) |
+| `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
+| `GET /api/departamentos/:id` | página do departamento; as pessoas só para a liderança |
+| `PUT /api/conta/nome` | mudar o próprio nome |
+| `GET /api/site` · `GET /api/site/logo` | o site da igreja, sem login |
+| `PUT /api/igreja/site` · `PUT /api/igreja/logo` | editar o site e o logotipo (pastor presidente) |
+| `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
+| `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
+| `PUT · DELETE /api/marcacoes/:livro/:capitulo/:versiculo` | destacar (`{ "cor": "amarelo" }`, `verde` ou `rosa`), tirar |
+
+## Igrejas, cargos e funções
+
+- **Igreja (sede) → congregações → pessoas.** Os departamentos são da igreja; cada pessoa participa deles na própria
+  congregação. Uma igreja nunca vê nada de outra, mesmo no mesmo servidor.
+- **Cargo e acesso são coisas separadas.** O cargo (Pastor, Presbítero, Diácono, Membro...) fica na ficha e não abre nada.
+  O que abre são as funções, cada uma com o seu alcance (regras em `api/src/acessos.ts`, testes em `api/test/acessos.test.ts`):
+  - igreja toda: **pastor presidente** (tudo: congregações, departamentos, site, nomeações, histórico), **secretaria geral**
+    (cadastro de todas as congregações: aprova, transfere), **tesouraria geral** (lança na tesouraria da sede e confere todos os caixas);
+  - uma congregação: **dirigente** (o pastor congregacional ou o responsável pelo templo sede: aprova entradas, nomeia a
+    liderança dela, publica), **secretário** (cadastro e convites, sem aprovar), **pregador** (mensagens, slides, telão,
+    Escola Bíblica e explicações por IA), **tesoureiro da congregação** (dízimos, ofertas, despesas e contas a pagar);
+  - um departamento numa congregação: **líder** (publica no departamento e vê quem participa) e **tesoureiro**.
+  - Sem função, a pessoa usa a Bíblia, o panorama, o estudo, os destaques e a igreja.
+- Ninguém muda o próprio cargo nem as próprias funções. Quem dirige ou tem função geral só o pastor presidente muda. A
+  presidência só passa por transferência feita pelo presidente. Um dirigente por congregação; um tesoureiro por departamento
+  em cada congregação. Fora do alcance, a pessoa recebe "não encontrado", como se o registro não existisse.
+- Transferir de congregação tira as funções da congregação antiga. Nomeações, aprovações, cargos, transferências e
+  suspensões ficam no histórico.
+- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): faz parte do pedido de entrada. A pessoa nova
+  preenche nome completo, celular, endereço com CEP e aceita o termo de consentimento; nascimento, estado civil, conversão,
+  batismo, membresia e forma de recepção são opcionais. O pedido de entrada só é aprovado com a ficha preenchida. Quem já
+  foi aceito faz login e entra direto: sem a ficha, ou com o termo trocado, o início só mostra um lembrete.
+- Quem vê os contatos: secretaria e dirigente da congregação (e o cadastro geral) veem tudo; o líder vê nome e celular de
+  quem participa do departamento; os outros, nada. A secretaria corrige fichas, e o histórico guarda só o nome dos campos.
+- **Encerrar membresia** pede o motivo (transferido, desligado, falecido, a pedido, outro): a pessoa deixa de entrar e perde as
+  funções, e a ficha fica no rol. Pode ser reativada. A pessoa baixa os próprios dados e pode excluir a conta (LGPD).
+- **Finanças** (`api/src/financas.ts`, testes em `api/test/financas.test.ts`): um caixa por departamento em cada
+  congregação. Só o tesoureiro do caixa lança; saída exige comprovante (a foto é reduzida no aparelho, até 650 KB);
+  nada se apaga, e o erro se corrige com estorno. Repasse entre caixas registra as duas pontas. O tesoureiro fecha o mês
+  (em ordem, e o mês trava) e o dirigente aprova, sem ser quem fechou; reabrir pede justificativa e fica no histórico.
+  Líder, dirigente, tesouraria geral e presidente conferem o extrato; o membro do departamento vê só o resumo dos meses
+  aprovados. Contas fixas lembram o que falta pagar no mês. Valores em centavos, saldo calculado no servidor. Congregação
+  ou departamento com lançamentos não pode ser apagado.
+- **Tesouraria da igreja** (o caixa sem departamento; testes em `api/test/tesouraria.test.ts`): uma por congregação, com
+  categorias próprias. Só a veem o tesoureiro da congregação, o dirigente, a tesouraria geral e o presidente; membros e
+  departamentos, não. Dinheiro em mãos e banco (Pix, cartão, transferência) têm saldos separados; depósito e saque não contam
+  como entrada nem saída. Conta a pagar: o tesoureiro lança, o dirigente ou o presidente aprova (nunca quem lançou), e só então
+  ela é paga, com comprovante. A que repete cria a do mês seguinte no pagamento; estornar o pagamento a reabre.
+- **Consolidado e prestação de contas** (`web/src/Consolidado.tsx`): a soma dos caixas no mês, da congregação (dirigente)
+  ou da igreja toda (tesouraria geral e presidente). Repasse entre caixas da mesma soma não conta como entrada nem saída.
+  O documento do caixa ou do consolidado sai em PDF pela janela de impressão e avisa quando ainda falta aprovação.
+- **Relatórios das finanças** (`web/src/RelatoriosFinancas.tsx`, testes em `api/test/relatorios.test.ts`): resumo do mês e do
+  ano comparados com o período anterior (o que está em curso, até o mesmo dia), extrato por período, por categoria, e entradas
+  com ou sem as descrições. Todos imprimem e baixam em planilha (CSV). Estorno desconta; repasse de dentro da soma, depósito e
+  saque não contam, a não ser no extrato só do banco ou só do dinheiro.
+- **Contribuições por pessoa** (testes em `api/test/contribuicoes.test.ts`): dízimo, oferta, campanha, doação ou contribuição
+  pode levar o nome de uma pessoa ativa da congregação do caixa. O nome só aparece para o tesoureiro daquele caixa, a tesouraria
+  geral, o presidente e a própria pessoa (tela Minhas contribuições e cópia dos dados). Dirigente e líder conferem o valor,
+  sem o nome e sem o comprovante, que o revelaria. O estorno leva o mesmo nome. Quem exclui a conta deixa o valor sem nome.
+- **Menu e acesso** (`web/src/menu.ts`, testes em `web/test/menu.test.ts`): um mapa só diz quais áreas e páginas existem e quem
+  pode abrir cada uma. Dele saem o menu lateral com submenus, a barra do celular e o bloqueio de quem digita o endereço. O que
+  a pessoa não pode abrir não aparece. Quem protege os dados continua sendo o servidor (`api/src/acessos.ts`): ao mudar uma
+  regra, mude nos dois. Os números ao lado do menu são o que espera por aquela pessoa.
+- **Relatórios** do cadastro (Secretaria → Pessoas e Listas e aniversários): busca por nome, e-mail ou celular; aniversariantes do mês; rol de membros para imprimir
+  ou baixar em planilha (CSV); lista de assinatura.
+- **Entrada:** a primeira conta do servidor cria a igreja. As outras usam o código de convite da congregação (ou o link
+  `/?convite=CÓDIGO`) e esperam a aprovação. Recusar apaga o pedido; suspender corta o acesso na hora, sem apagar nada.
+- **Outra igreja no mesmo servidor:** `npm run igreja -- "Nome da igreja"` mostra um código de uso único para a administração dela.
+- Quem já usava o app antes disto entra em "Minha igreja": a conta mais antiga vira o pastor presidente e as outras ficam
+  como pregadores. Na migração 014, os níveis antigos viram funções: administração → presidente (a mais antiga) ou
+  secretaria geral; pastor → dirigente da congregação (o mais antigo) ou secretário; líder → líder no departamento.
+- As pregações, os destaques e o cronograma continuam pessoais.
+- **Avisos e agenda:** o pastor presidente publica para a igreja toda, uma congregação ou um departamento em todas; o
+  dirigente, na congregação dele e nos departamentos dela; o líder, no departamento dele, na congregação dele. Cada pessoa vê
+  o que é da igreja, da congregação e dos departamentos dela; o dirigente vê tudo da congregação, e o presidente, tudo. Apaga quem
+  publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
+- Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa (só nomes) é para o presidente,
+  o dirigente e o líder, cada um na sua congregação.
+- **Site da igreja:** quem abre o endereço sem entrar vê o site: apresentação, horários dos cultos, os eventos marcados
+  "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só o
+  pastor presidente edita (Administração → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
+  Visitantes veem a primeira igreja criada neste servidor.
+- Quem liga as notificações (em Minha igreja → Avisos e agenda) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o
+  presidente só recebem os de departamento quando participam dele. Quem publicou não recebe.
+- O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.
+
+## Login
+
+- Cada conta só vê as próprias mensagens e destaques; o que é de outra pessoa responde 404. Fora `/api/conta`,
+  `/api/conta/entrar`, `/api/conta/sair` e `/api/saude`, toda rota responde 401 sem login.
+- O login dura 90 dias sem uso e se renova quando o app é usado. Trocar a senha desconecta os outros aparelhos.
+- A senha é guardada com scrypt e a sessão num cookie que a página não consegue ler; o banco guarda só o resumo do token.
+- Dez senhas erradas em 15 minutos travam aquele e-mail naquele endereço. A contagem fica na memória de um processo só.
+- A primeira conta criada assume o que foi feito antes de existir login e cria a igreja.
+- O e-mail não é confirmado, e não há envio de e-mail: senha esquecida se resolve com `npm run senha`.
+
+## Telão
+
+- O estado fica no servidor (`sessoes_projecao`), e o telão recebe sempre o estado inteiro com um número de versão. Por isso
+  uma reconexão, uma recarga ou um aviso fora de ordem não deixam o telão num slide errado.
+- O telão recebe só o slide ou, sem slides, título, versículo base e frase-chave do tópico, ou o versículo projetado. Notas, observação, aplicação
+  e ilustração não passam por esse caminho.
+- O servidor manda um pulso a cada 15 s. Sem pulso por 35 s o telão se reconecta; sem resposta por 40 s o púlpito mostra que
+  ele sumiu. Durante a queda, o último slide continua na tela.
+- O código vale 12 horas desde a última mudança. Trocar de mensagem mantém o telão pareado.
+- Texto editado durante a projeção aparece no telão na próxima troca de slide.
+- As conexões ficam na memória de um processo só: rode uma única instância da API.
+
+## Sem internet
+
+- Com conexão, abrir a lista guarda no aparelho todas as mensagens, os destaques e a agenda. A Bíblia inteira (4 MB) vem
+  com o app na primeira visita. Em "Conta" aparece o que está guardado.
+- Sem servidor dá para abrir o app, ler, editar textos, usar o Modo Pregação e a Bíblia. O que foi editado fica no
+  aparelho e é enviado sozinho quando o app estiver aberto e a conexão voltar.
+- Precisam do servidor: criar, excluir e reordenar, mexer na agenda, destacar versículos, gerar slides e o telão.
+- Se o mesmo campo for editado em dois aparelhos, vale o que chegar por último ao servidor.
+- "Sair" apaga as cópias do aparelho. Edições que ainda não foram enviadas ficam e seguem quando a mesma conta entrar.
+- Só funciona com HTTPS ou em `localhost`, porque depende do service worker, e não em `npm run dev`.
+
+## Agenda e lembretes
+
+- O servidor confere os lembretes a cada 30 s e envia a todos os aparelhos que os ligaram. Se ele estava desligado na hora,
+  envia ao voltar, desde que o compromisso não tenha começado. Com o servidor desligado, nenhum lembrete sai.
+- No iPhone e no iPad, só com o app instalado na Tela de Início. Exige HTTPS ou `localhost`.
+- A notificação passa pelo serviço do navegador (Google, Apple, Mozilla ou Microsoft), com o conteúdo cifrado.
+- As chaves que assinam os envios são criadas sozinhas e ficam em `configuracoes`. Apagá-las desliga todos os aparelhos.
+
+## Slides e IA
+
+- Um tópico com slides aparece no telão pelo primeiro deles; "Próximo slide" passa aos outros. Sem slides, nada muda.
+- "Criar pelos tópicos" não usa IA. "Criar com IA" só aparece com `ANTHROPIC_API_KEY` em `api/.env`:
+  crie a chave em https://platform.claude.com (o uso é cobrado à parte) e reinicie o servidor.
+- O modelo é o `claude-opus-5-5`, ou o que estiver em `IA_MODELO`. Limite de 20 rascunhos por hora por conta.
+- A IA recebe título, texto base e tópicos. As notas e o e-mail da conta não são enviados.
+- Se um filtro de segurança barrar o pedido por engano, a Anthropic tenta outro modelo na mesma chamada (`fallbacks`).
+
+## Exportar
+
+Na mensagem, em "Levar para fora", toque em "Exportar". Tudo é montado no aparelho (`web/src/exportacao.ts`), funciona sem
+internet e não envia nada.
+
+- **Esboço:** impressão ou PDF, pela janela de impressão do aparelho, e Word. As notas só entram se a pessoa marcar.
+- **Slides:** PowerPoint com texto editável e os fundos do telão, ou só o texto, um slide por bloco. As notas nunca entram.
+- No celular abre a janela de compartilhar; no computador, baixa.
+
+### Holyrics (planejado, não feito)
+
+Hoje os slides podem ser levados pelos arquivos acima. Para mandar ao vivo, o [API Server](https://github.com/holyrics/API-Server)
+do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levantado na documentação:
+
+- `ShowVerse` mostra um versículo pela referência; `ShowQuickPresentation` mostra texto avulso.
+- Na rede local a conexão é sem HTTPS, e o navegador impede um app em HTTPS de chamá-la. Os caminhos são o serviço do
+  próprio Holyrics na internet (`api.holyrics.com.br`, com chave) chamado pela nossa API, ou um programa pequeno no
+  computador do projetor.
+- O token teria de ficar guardado no servidor, por conta, e nunca no aparelho.
+- O ponto de encaixe é `publicar`, em `api/src/app.ts`, por onde passa toda troca do telão.
+
+## Criar pelo tema
+
+- Só funciona com `ANTHROPIC_API_KEY`. A pessoa informa tema ou texto bíblico, público, objetivo e tempo, e recebe uma mensagem
+  com introdução, pontos, conclusão e slides. Conta no mesmo limite por hora dos slides com IA.
+- A IA indica as passagens por livro, capítulo e versículo; o servidor busca o texto em `web/public/biblia` e descarta a passagem
+  que não existe. O que ela escreve em volta não é conferido: a tela e as notas avisam que é um rascunho.
+- O pedido fica nas notas do primeiro tópico.
+
+## Importar pregação
+
+- Aceita texto colado, PDF, Word (.docx) e .txt, até 80 mil letras. O arquivo é lido no aparelho; só o texto vai ao servidor.
+- Com IA, o texto inteiro segue para a Anthropic, e a tela avisa antes. Ela só indica em que campo entra cada trecho numerado;
+  o servidor copia o trecho original. Títulos, frases-chave e slides podem ter palavras dela.
+- Uma referência com números que não estão no texto é descartada. O que não foi classificado vai para as notas, e o texto
+  original fica em `mensagens.texto_original`.
+- Sem IA, separa por títulos (numerados, em maiúsculas, "Introdução", "Conclusão") e por "Aplicação:" e "Ilustração:".
+- Não lê fotos, páginas escaneadas, PDF com senha nem .doc antigo. Os rascunhos por hora são os mesmos dos slides com IA.
+
+- "Ver o original" guarda o texto como veio, com "Importar de novo" para refazer a divisão numa mensagem nova.
+
+## Visual
+
+- Títulos em Archivo e texto em Atkinson Hyperlegible, as duas servidas pelo próprio app. Cores em variáveis no começo de `estilo.css`.
+- O app segue o tema claro ou escuro do aparelho. O púlpito começa escuro, e a escolha fica em Ajustes.
+- Os oito cenários são próprios, gerados por script. O véu de cada `.fundo-*` mantém pelo menos 4:1 de contraste nos textos grandes.
+
+## Bíblia
+
+Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil
+(`web/public/biblia/LICENCA.txt`). O crédito aparece no fim de cada capítulo e precisa continuar lá.
+
+Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
+
+- **Nova Bíblia Viva** (Biblica® Open Nova Bíblia Viva 2007): CC BY-SA 4.0. O aviso de direitos da Biblica precisa
+  continuar no app.
+- **Almeida atualizada (JFAAL)**: CC BY 3.0 BR, feita pelo autor principalmente com IA a partir da Almeida de 1911. Em 49
+  versículos com defeito entrou a Bíblia Livre. A leitura avisa para conferir antes de pregar, porque a comparação
+  automática não pega erros de sentido.
+- **Original hebraico e grego** com transliteração, número de Strong e léxico: STEP Bible, CC BY 4.0. O grego é o do Texto
+  Recebido, a base da King James e da Bíblia Livre.
+- **Passagens ligadas**: OpenBible.info, CC BY, as 12 mais votadas de cada versículo.
+
+A King James em português (BKJ Fiel 1611) é uma tradução moderna da BV Books, com direitos reservados: só entra com
+autorização por escrito. Com ela, o texto vira mais uma pasta de JSON e uma opção em `leituras`, em `PainelBiblia.tsx`.
+
+O português embaixo de cada palavra original foi calculado comparando os textos, sem revisão humana. Só aparece quando a
+ligação se repete na Bíblia; nos outros casos entra, em itálico, a tradução mais comum dela, ou nada. O app não mostra inglês.
+
+A explicação do versículo usa a mesma chave de IA dos slides e conta no mesmo limite por hora. Ela recebe o versículo, os
+vizinhos e as palavras originais, e fica guardada para todas as contas. Para refazer uma, apague a linha em
+`explicacoes`.
+
+A Bíblia em português vem com o app. As outras Bíblias e o material de estudo (25 MB) fica no aparelho conforme é aberto, ou inteiro pelo
+botão no fim do capítulo.
+
+Qualquer texto pode ser o principal, com outro ao lado (`web/src/versoes.ts`). Todos seguem a numeração da Bíblia Livre, e
+`scripts/importar-traducoes.mjs` acerta os capítulos que fogem dela. O telão e a busca usam o texto principal. Só entram
+traduções em português de hoje: a Almeida de 1911 e a King James em inglês saíram. `scripts/corrigir-livre.mjs` corrige os erros
+de digitação da fonte da Bíblia Livre; rode de novo se ela for baixada outra vez.
+
+A "Tradução Brasileira de 1917" que circula como domínio público é a edição de 2010 da SBB (os Salmos são idênticos), que tem
+direitos reservados. Por isso ficou de fora, como a NVI, a ARA e a NVT.
+
+### Panorama
+
+O botão "Panorama", no alto da leitura, abre a visão geral do livro (autor, data, resumo, contexto, divisão, versículos, Jesus no
+livro e ideias para pregar). O menu "Panorama" tem tudo, em etapas (um livro com os seus temas, ou só temas) e em duas ordens, a da
+Bíblia e a dos fatos (`etapas` e `ordens` no arquivo). O conteúdo está em `web/public/biblia/panorama.json` e pode ser editado
+direto. As ilustrações são próprias, em SVG, em `web/src/figuras.tsx`, ligadas pelo `id` do quadro. `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
+de um teólogo. Não copie para ele textos de e-books ou Bíblias de estudo.
+
+## Histórico e séries
+
+A série é um nome na mensagem (`mensagens.serie`); a ordem vem das datas na agenda. O histórico é a própria agenda: o que
+passou da data conta como pregado. As regras estão em `web/src/historico.ts`. Ao marcar uma mensagem num lugar onde ela já
+foi pregada, o formulário avisa.
+
+## Antes de publicar
+
+- Use HTTPS: instalar em tablet ou celular exige, e com `NODE_ENV=production` o login só funciona com ele.
+- Crie a sua conta logo após publicar: a primeira conta cria a igreja e fica com a administração. Depois, só entra quem tem código de convite.
+- Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
+- Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
+- O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
+
+## Testar a Fase 5
+
+1. **Duas telas:** inicie a projeção no celular e abra o telão no computador do projetor. Avance com um passador ou com as
+   setas: num tópico com mais de um slide, avançar mostra todos antes de ir ao próximo. "F" no telão liga a tela cheia.
+2. **Atalhos:** no púlpito, em Ajustes, abra "Teclado e passador de slides" e experimente cada um. O botão de tela preta do
+   passador também funciona. Segurar a tecla não dispara vários avanços.
+3. **Contraste:** em Ajustes, compare "Escura" e "Preta" com a luz do templo apagada.
+4. **Estabilidade:** com tudo ligado, desligue o Wi-Fi do celular e depois o do computador, e religue. O cronômetro não para e
+   o telão volta sozinho para o tópico certo.
+5. **Exportar:** gere o PDF, o Word e o PowerPoint e abra cada um. Confira que as notas só aparecem se você marcou.
+
+Medido neste computador, com púlpito e telão na mesma máquina: de 9 a 39 ms da tecla à troca no telão; 7 ms no servidor para
+avisar 5 telas. Numa rede de verdade, soma-se o tempo do Wi-Fi.
+
+## Testar a Bíblia
+
+1. Em Bíblia, busque "João 3:16" e depois uma palavra, como "perdoar". Entre aspas, a busca é pela frase exata.
+2. Troque o texto para "Nova Bíblia Viva" e "Com o original".
+3. Toque num versículo e em "Estudar" (em telas largas, o estudo já aparece ao lado). Toque numa palavra original e numa
+   passagem ligada; "Voltar a" devolve você ao versículo de onde saiu.
+4. Toque em "Criar mensagem com este texto". No púlpito, abra a Bíblia e confira que o estudo também está lá.
+5. No fim do capítulo, toque em "Baixar", desligue a internet e repita. A explicação por IA é a única parte que pede conexão.
+
+## Testar a importação
+
+1. No início, toque em "Importar pregação", cole um texto com "Introdução", "1. …", "2. …" e "Conclusão" e prepare.
+2. Confira os tópicos, o aviso do que ficou em branco, as notas e "Texto original da importação", no fim da página.
+3. Repita com um PDF e um Word seus. Com a chave da IA em `api/.env`, compare com "Preparar com IA".
+
+## Testar a Fase 4
+
+Use `npm run build` e `npm start`, em http://localhost:3400. O uso sem internet e os lembretes não funcionam em `npm run dev`.
+
+1. **Sem internet:** abra a lista, espere uns segundos e veja em "Conta" o que está guardado. Pare o servidor e recarregue:
+   as mensagens continuam lá. Edite um texto ("Salvo só neste aparelho"), feche, reabra, pregue e procure um versículo.
+   Ligue o servidor de novo: em até 30 s a edição chega a ele.
+2. **Agenda:** numa mensagem, toque em "Marcar data" e salve. Em "Agenda", toque em "Receber neste aparelho" e aceite: chega
+   uma notificação de teste. Marque algo para daqui a 32 minutos com lembrete de 30 e feche o app: o aviso chega em 2 minutos.
+3. **Slides:** numa mensagem com tópicos, toque em "Criar slides" e em "Criar pelos tópicos". Mude texto e fundo, adicione,
+   mova e exclua slides. Inicie a projeção: o telão acompanha, e "Próximo slide" aparece nos tópicos que têm mais de um.
+4. **IA:** ponha a chave em `api/.env`, reinicie e use "Refazer todos" e "Criar com IA".
+
+## Testar a Fase 3
+
+1. Numa mensagem com tópicos, toque em "Pregar", no ícone do telão e em "Iniciar projeção".
+2. Em outra janela, abra http://localhost:5190/telao e digite o código. O telão mostra o título da mensagem.
+3. Avance os tópicos: o telão acompanha. Abra a Bíblia num versículo e toque em "Projetar". "Mostrar tópico" volta.
+4. Use "Tela preta" e troque de tópico: o telão continua preto até "Mostrar tópico".
+5. Pare o servidor. O telão mantém o slide e, depois de 5 s, mostra "Reconectando…"; o púlpito continua funcionando.
+   Troque de tópico e ligue o servidor: o telão vai sozinho para o tópico certo.
+6. Recarregue o telão: ele volta sem pedir o código. "Encerrar projeção" o leva de volta à tela do código.
+
+Com dois aparelhos na mesma rede Wi-Fi (só para teste em rede de confiança, porque sem HTTPS a senha passa aberta):
+
+```powershell
+npm run build
+$env:HOST = "0.0.0.0"; npm start
+```
+
+Descubra o IP deste computador com `ipconfig` e abra `http://IP:3400` nos dois. O Windows pode pedir para liberar o
+Node.js no firewall. Use o IP também neste computador: o QR Code repete o endereço em que o app foi aberto, e `localhost`
+não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apagar sozinha.
+
+## Testar o login
+
+1. Crie a primeira conta: as mensagens que você já tinha aparecem nela.
+2. Em outro navegador (ou janela anônima), crie outra conta: a lista começa vazia. Abrir nela o endereço de uma mensagem
+   da primeira mostra "Esta mensagem não existe mais".
+3. Entre com a primeira conta nos dois navegadores e, em um deles, troque a senha em "Conta". No outro, edite uma
+   mensagem: o app pede para entrar de novo e depois salva o que você escreveu.
+4. Feche o app, rode `npm run senha -- seu@email` e entre com a senha mostrada.
+
+## Testar a Fase 1
+
+1. Crie uma mensagem, preencha texto base e duração; o topo deve mostrar "Salvo".
+2. Adicione três tópicos e mude a ordem pela alça e pelas setas. Recarregue: a ordem continua.
+3. Pare a API, edite um campo ("Salvo só neste aparelho"), ligue a API de novo: o texto é salvo sozinho.
+4. Rode `npm run build` e `npm start`, abra http://localhost:3400 no Chrome e use "Instalar Pregador".
+
+## Testar a Fase 2
+
+1. Numa mensagem de 1 minuto com tópicos, toque em "Pregar" e depois no tempo. Ele fica amarelo aos 30 s, laranja aos 48 s
+   e vermelho piscando ao passar de 1 min.
+2. Recarregue a página: o tópico e o cronômetro continuam de onde estavam.
+3. Avance com o botão da direita, com as setas do teclado ou com um passador de slides. Num tópico longo, ele vira "Continuar".
+4. Toque no versículo base: a Bíblia abre nele. Toque num versículo para destacar e feche com X, Esc ou tocando fora.
+5. Busque "Sl 23", "1 Co 13:4-7" e "Judas 3".
