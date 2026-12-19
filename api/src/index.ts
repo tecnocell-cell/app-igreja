@@ -2,8 +2,10 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { host, porta } from "./ambiente.js";
 import { criarApp } from "./app.js";
+import { criarContas } from "./contas.js";
 import { abrirBanco, migrar } from "./db.js";
 import { criarCriadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
+import { codigoLimpo, novoCodigo } from "./igrejas.js";
 import { criarLembretes } from "./lembretes.js";
 
 // O banco embutido é uma pasta que só um programa pode abrir por vez. Se a porta já está em uso, o app já está ligado:
@@ -21,6 +23,12 @@ const db = await abrirBanco();
 const novas = await migrar(db);
 if (novas.length) console.log(`Migrações aplicadas: ${novas.join(", ")}`);
 
+// Sem nenhuma conta, quem chegasse primeiro ficaria com a presidência. O código só aparece aqui, no servidor, e muda a
+// cada vez que o app é ligado, até a primeira conta existir.
+const { primeira } = await criarContas(db).situacao();
+const codigoDeInstalacao = codigoLimpo(process.env.CODIGO_INSTALACAO ?? "") || novoCodigo();
+if (primeira) console.log(`Ainda não há contas. Código de instalação, para criar a do pastor presidente: ${codigoDeInstalacao}`);
+
 const lembretes = await criarLembretes(db, process.env.CONTATO_PUSH ?? "https://example.com");
 const mandarLembretes = () =>
   void lembretes.enviarDevidos().catch((erro: Error) => console.error("Lembretes:", erro.message));
@@ -33,6 +41,7 @@ const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 
 const app = criarApp(db, {
   pastaWeb: fileURLToPath(new URL("../../web/dist", import.meta.url)),
+  codigoDeInstalacao,
   cookieSeguro: process.env.NODE_ENV === "production",
   proxies: Number(process.env.PROXIES ?? 0),
   gerarComIa: temChave ? criarGeradorComIa(process.env.IA_MODELO) : undefined,

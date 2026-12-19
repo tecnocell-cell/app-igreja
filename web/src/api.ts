@@ -595,7 +595,7 @@ export interface PedidoDeCriacao {
 
 export const api = {
   situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
-  /** `convite` é o código da congregação; `igreja`, o nome, só para a primeira conta do sistema. */
+  /** `convite` é o código da congregação (na primeira conta, o de instalação); `igreja`, o nome, só para a primeira conta do sistema. */
   criarConta: (email: string, senha: string, extras: { convite?: string; igreja?: string; nome?: string }) =>
     chamar<Conta>("POST", "/conta", { email, senha, ...extras }),
   mudarNome: (nome: string) => chamar<void>("PUT", "/conta/nome", { nome }),

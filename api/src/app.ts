@@ -25,6 +25,8 @@ import { escrever, Transmissao } from "./transmissao.js";
 
 export interface Opcoes {
   pastaWeb?: string;
+  /** O que a primeira conta, a da presidência, precisa informar. */
+  codigoDeInstalacao?: string;
   /** Só envia o cookie de login por HTTPS. */
   cookieSeguro?: boolean;
   /** Quantos proxies confiáveis ficam na frente da API. */
@@ -48,8 +50,8 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
-  const contas = criarContas(db);
+  const { pastaWeb, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
   const limiteEndereco = new Limite(60, QUINZE_MINUTOS);
@@ -174,36 +176,6 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.clearCookie(COOKIE, opcoesCookie).status(204).end();
   });
 
-  // O telão não tem login: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
-  const projecaoPublica = async (req: Request) => {
-    const projecao = await projecoes.porId(esquemas.id.parse(req.params.id));
-    if (!projecao) throw new ErroHttp(404, "A projeção terminou.");
-    return projecao;
-  };
-  api.post("/telao/parear", async (req, res) => {
-    const { codigo } = esquemas.codigoProjecao.parse(req.body);
-    limiteCodigo.contar(req.ip ?? "");
-    const projecao = await projecoes.porCodigo(codigo);
-    if (!projecao) throw new ErroHttp(404, "Código não encontrado. Confira no aparelho de quem prega.");
-    res.json({ id: projecao.id });
-  });
-  api.get("/telao/:id", async (req, res) => {
-    res.json(paraTelao(await projecaoPublica(req)));
-  });
-  api.get("/telao/:id/eventos", async (req, res) => {
-    const aparelho = esquemas.aparelho.parse(req.query.aparelho);
-    const { id } = await projecaoPublica(req);
-    transmissao.abrir(id, "telao", aparelho, req, res);
-    // Lido depois de abrir: uma mudança no meio do caminho chega pelo canal, e a versão decide qual vale.
-    const atual = await projecoes.porId(id);
-    if (atual) escrever(res, "slide", paraTelao(atual));
-    else transmissao.encerrar(id);
-  });
-  api.post("/telao/:id/pulso", (req, res) => {
-    const viu = transmissao.visto(esquemas.id.parse(req.params.id), esquemas.aparelho.parse(req.query.aparelho));
-    res.status(viu ? 204 : 410).end();
-  });
-
   // Daqui para baixo, só com login.
   api.use(async (req, res, next) => {
     const token = tokenDe(req);
@@ -292,6 +264,36 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
     if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
     next();
+  });
+
+  // O telão é de quem já entrou, com qualquer função: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
+  const projecaoPublica = async (req: Request) => {
+    const projecao = await projecoes.porId(esquemas.id.parse(req.params.id));
+    if (!projecao) throw new ErroHttp(404, "A projeção terminou.");
+    return projecao;
+  };
+  api.post("/telao/parear", async (req, res) => {
+    const { codigo } = esquemas.codigoProjecao.parse(req.body);
+    limiteCodigo.contar(req.ip ?? "");
+    const projecao = await projecoes.porCodigo(codigo);
+    if (!projecao) throw new ErroHttp(404, "Código não encontrado. Confira no aparelho de quem prega.");
+    res.json({ id: projecao.id });
+  });
+  api.get("/telao/:id", async (req, res) => {
+    res.json(paraTelao(await projecaoPublica(req)));
+  });
+  api.get("/telao/:id/eventos", async (req, res) => {
+    const aparelho = esquemas.aparelho.parse(req.query.aparelho);
+    const { id } = await projecaoPublica(req);
+    transmissao.abrir(id, "telao", aparelho, req, res);
+    // Lido depois de abrir: uma mudança no meio do caminho chega pelo canal, e a versão decide qual vale.
+    const atual = await projecoes.porId(id);
+    if (atual) escrever(res, "slide", paraTelao(atual));
+    else transmissao.encerrar(id);
+  });
+  api.post("/telao/:id/pulso", (req, res) => {
+    const viu = transmissao.visto(esquemas.id.parse(req.params.id), esquemas.aparelho.parse(req.query.aparelho));
+    res.status(viu ? 204 : 410).end();
   });
 
   api.get("/mural", async (req, res) => {

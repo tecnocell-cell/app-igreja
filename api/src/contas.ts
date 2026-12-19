@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
-import { vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
+import { codigoLimpo, vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
 import { conferirSenha, gerarHash } from "./senhas.js";
 
 export interface Conta {
@@ -17,7 +17,7 @@ export interface Credenciais {
   senha: string;
 }
 export interface Cadastro extends Credenciais {
-  /** Código da congregação, ou o de administração de uma igreja nova. */
+  /** Código da congregação, o de administração de uma igreja nova ou, na primeira conta, o de instalação. */
   convite?: string;
   /** Nome da igreja, usado só pela primeira conta do sistema. */
   igreja?: string;
@@ -39,7 +39,8 @@ async function abrirSessao(ex: Executor, usuarioId: string) {
   return token;
 }
 
-export function criarContas(db: Db) {
+/** `codigoDeInstalacao`: o que a primeira conta precisa informar. Só quem cuida do servidor o vê. */
+export function criarContas(db: Db, codigoDeInstalacao?: string) {
   const haContas = async (ex: Executor) =>
     (await ex.query<{ ha: boolean }>("SELECT EXISTS (SELECT 1 FROM usuarios) AS ha"))[0]!.ha;
 
@@ -55,6 +56,9 @@ export function criarContas(db: Db) {
         // Uma criação por vez: só uma conta pode ser a primeira.
         await tx.exec("LOCK TABLE usuarios IN SHARE ROW EXCLUSIVE MODE");
         const primeira = !(await haContas(tx));
+        if (primeira && codigoDeInstalacao && codigoLimpo(convite ?? "") !== codigoLimpo(codigoDeInstalacao)) {
+          throw new ErroHttp(403, "Código de instalação incorreto. Ele aparece no servidor, quando o app é ligado.");
+        }
         const [usuario] = await tx.query<Omit<Conta, "vinculo">>(
           "INSERT INTO usuarios (email, senha_hash, nome) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING RETURNING id, email, nome",
           [email, hash, nome],

@@ -251,7 +251,7 @@ export function JanelaTelao({ telao, topicoId, aoFechar }: {
           <p className="telao-situacao" role="status"><Sinal telao={telao} /> {situacao(telao)}</p>
           <div className="pareamento">
             <div>
-              <span>No computador do projetor, abra</span>
+              <span>No computador do projetor, entre com uma conta e abra</span>
               <strong>{location.host}<wbr />/telao</strong>
               <span>e digite</span>
               <strong className="codigo">{telao.codigo.slice(0, 3)} {telao.codigo.slice(3)}</strong>

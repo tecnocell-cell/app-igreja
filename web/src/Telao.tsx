@@ -36,7 +36,7 @@ function prepararFundos() {
   });
 }
 
-/** Tela do computador do projetor. Não tem login: entra com o código e só recebe os slides. */
+/** Tela do computador do projetor. Pede login e o código de quem prega, e só recebe os slides. */
 export function Telao() {
   // Quem chega com um código no endereço (QR Code) quer aquela projeção, não a última que esta tela mostrou.
   const [codigo] = useState(() => /^#(\d{6})$/.exec(location.hash)?.[1]);

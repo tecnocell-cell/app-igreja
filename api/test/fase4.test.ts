@@ -180,10 +180,10 @@ test("o telão mostra o slide e, se ele for excluído, passa ao tópico dele", a
   const { corpo: slide } = await chamar("POST", `/mensagens/${id}/slides`, { titulo: "S", texto: "t", topico_id: topicos[0] });
   const { corpo: alheio } = await chamar("POST", `/mensagens/${outra.id}/slides`, {});
   const { corpo: p } = await chamar("POST", "/projecao", { mensagem_id: id });
-  const { corpo: t } = await chamar("POST", "/telao/parear", { codigo: p.codigo }, "");
+  const { corpo: t } = await chamar("POST", "/telao/parear", { codigo: p.codigo });
   const mostrar = (slide_id: string) => chamar("PUT", "/projecao", { apagado: false, conteudo: { tipo: "slide", slide_id } });
   assert.deepEqual((await mostrar(slide.id)).corpo.conteudo, { tipo: "slide", slide_id: slide.id });
-  const noTelao = async () => (await chamar("GET", `/telao/${t.id}`, undefined, "")).corpo.slide;
+  const noTelao = async () => (await chamar("GET", `/telao/${t.id}`, undefined)).corpo.slide;
   assert.deepEqual(await noTelao(), { tipo: "slide", titulo: "S", subtitulo: "", texto: "t", fundo: "mata" });
   assert.equal((await mostrar(alheio.id)).status, 409);
   await chamar("DELETE", `/slides/${slide.id}`);

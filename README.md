@@ -40,7 +40,12 @@ npm run build
 npm start
 ```
 
-Abra http://localhost:3400. A primeira conta criada cria a igreja e fica com a presidência.
+Abra http://localhost:3400. A primeira conta cria a igreja e fica com a presidência. Ela pede o
+**código de instalação**, que o app mostra no terminal ao ligar enquanto não houver contas. Num servidor com systemd:
+
+```bash
+journalctl -u app-igreja -n 20 --no-pager
+```
 
 | Comando | O que faz |
 | --- | --- |
@@ -65,7 +70,7 @@ DATABASE_URL=postgres://usuario:senha@localhost:5432/banco
 ```
 
 O app precisa ficar atrás de **HTTPS**: sem isso, o login em produção, as notificações e a instalação no celular não
-funcionam. As migrações do banco rodam sozinhas ao iniciar. Crie a sua conta logo após publicar.
+funcionam. As migrações do banco rodam sozinhas ao iniciar. A primeira conta só é criada com o código de instalação.
 
 **Nunca envie para o repositório** o arquivo `.env`, a pasta `api/.dados` nem cópias do banco: eles têm senhas e dados de membros.
 

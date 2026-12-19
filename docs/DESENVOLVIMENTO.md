@@ -89,8 +89,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET · POST · PUT · DELETE /api/projecao` | ler, iniciar (`{ "mensagem_id" }`), mudar o que o telão mostra, encerrar |
 | `GET · POST /api/explicacoes/:livro/:capitulo/:versiculo` | explicação guardada, pedir à IA |
 | `GET /api/projecao/eventos` | avisos ao vivo para quem prega |
-| `POST /api/telao/parear` | público: troca o código de 6 números pelo `id` da projeção |
-| `GET /api/telao/:id` · `GET /api/telao/:id/eventos` · `POST /api/telao/:id/pulso` | público: slide atual, avisos ao vivo, sinal de vida |
+| `POST /api/telao/parear` | para quem entrou: troca o código de 6 números pelo `id` da projeção |
+| `GET /api/telao/:id` · `GET /api/telao/:id/eventos` · `POST /api/telao/:id/pulso` | para quem entrou: slide atual, avisos ao vivo, sinal de vida |
 | `POST /api/mensagens/importar` | cria mensagem, tópicos e slides: `{ "texto", "com_ia" }` |
 | `POST /api/mensagens/criar-pelo-tema` | pede à IA um rascunho: `{ "tema", "texto", "publico", "objetivo", "minutos" }` |
 | `POST /api/mensagens/:id/slides` · `PUT /api/mensagens/:id/slides/ordem` | adicionar slide, reordenar |
@@ -214,6 +214,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 
 ## Telão
 
+- O computador do projetor precisa entrar com uma conta ativa, de qualquer função, e depois digitar o código de quem prega. Sem
+  login, `/telao` mostra a tela de entrar. No menu, o item fica em Pregação e ensino.
 - O estado fica no servidor (`sessoes_projecao`), e o telão recebe sempre o estado inteiro com um número de versão. Por isso
   uma reconexão, uma recarga ou um aviso fora de ordem não deixam o telão num slide errado.
 - O telão recebe só o slide ou, sem slides, título, versículo base e frase-chave do tópico, ou o versículo projetado. Notas, observação, aplicação
@@ -353,7 +355,7 @@ foi pregada, o formulário avisa.
 ## Antes de publicar
 
 - Use HTTPS: instalar em tablet ou celular exige, e com `NODE_ENV=production` o login só funciona com ele.
-- Crie a sua conta logo após publicar: a primeira conta cria a igreja e fica com a administração. Depois, só entra quem tem código de convite.
+- A primeira conta cria a igreja e fica com a presidência. Ela pede o código de instalação, mostrado no registro do servidor ao ligar (ou definido em `CODIGO_INSTALACAO`). Depois, só entra quem tem código de convite.
 - Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
 - Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
 - O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
@@ -403,7 +405,7 @@ Use `npm run build` e `npm start`, em http://localhost:3400. O uso sem internet 
 ## Testar a Fase 3
 
 1. Numa mensagem com tópicos, toque em "Pregar", no ícone do telão e em "Iniciar projeção".
-2. Em outra janela, abra http://localhost:5190/telao e digite o código. O telão mostra o título da mensagem.
+2. Em outra janela, entre com uma conta, abra http://localhost:5190/telao e digite o código. O telão mostra o título da mensagem.
 3. Avance os tópicos: o telão acompanha. Abra a Bíblia num versículo e toque em "Projetar". "Mostrar tópico" volta.
 4. Use "Tela preta" e troque de tópico: o telão continua preto até "Mostrar tópico".
 5. Pare o servidor. O telão mantém o slide e, depois de 5 s, mostra "Reconectando…"; o púlpito continua funcionando.
@@ -423,7 +425,7 @@ não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apa
 
 ## Testar o login
 
-1. Crie a primeira conta: as mensagens que você já tinha aparecem nela.
+1. Crie a primeira conta, com o código de instalação que aparece no terminal: as mensagens que você já tinha aparecem nela.
 2. Em outro navegador (ou janela anônima), crie outra conta: a lista começa vazia. Abrir nela o endereço de uma mensagem
    da primeira mostra "Esta mensagem não existe mais".
 3. Entre com a primeira conta nos dois navegadores e, em um deles, troque a senha em "Conta". No outro, edite uma

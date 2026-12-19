@@ -289,6 +289,24 @@ test("recusa alterações vindas de outro site", async () => {
   assert.equal((await chamar("POST", "/mensagens", { titulo: "x" }, cookieDaAna, deFora)).status, 403);
 });
 
+test("com código de instalação, a primeira conta só nasce para quem o informa", async () => {
+  const outro = await abrirPglite();
+  try {
+    await migrar(outro);
+    const contas = criarContas(outro, "ABCD2345");
+    const pedido = { email: "a@exemplo.com", senha: "12345678", igreja: "Igreja Teste" };
+    await assert.rejects(contas.criar(pedido), { status: 403 });
+    await assert.rejects(contas.criar({ ...pedido, convite: "ABCD2346" }), { status: 403 });
+    assert.deepEqual(await contas.situacao(), { primeira: true });
+    const { conta } = await contas.criar({ ...pedido, convite: "abcd-2345" });
+    assert.deepEqual(conta.vinculo?.funcoes.map((f) => f.funcao), ["presidente"]);
+    // Depois da primeira, o código de instalação não vale mais nada.
+    await assert.rejects(contas.criar({ ...pedido, email: "b@exemplo.com", convite: "ABCD2345" }), { status: 404 });
+  } finally {
+    await outro.close();
+  }
+});
+
 test("sem código de convite, só a primeira conta pode ser criada, uma única vez", async () => {
   const outro = await abrirPglite();
   try {

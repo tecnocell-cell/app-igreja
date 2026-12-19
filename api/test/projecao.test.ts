@@ -50,7 +50,7 @@ async function novaMensagem(cookie = ana) {
 }
 
 /** Abre um fluxo ao vivo e entrega os avisos um a um. */
-async function ouvir(rota: string, cookie = "") {
+async function ouvir(rota: string, cookie = ana) {
   const controle = new AbortController();
   const r = await fetch(base + rota, { headers: { Cookie: cookie }, signal: controle.signal });
   if (!r.ok) return { status: r.status, fechar() {}, proximo: () => Promise.reject(new Error("fechado")) };
@@ -73,7 +73,7 @@ async function ouvir(rota: string, cookie = "") {
   return { status: r.status, proximo, fechar: () => controle.abort() };
 }
 
-const parear = async (codigo: string) => (await chamar("POST", "/telao/parear", { codigo }, "")).corpo.id as string;
+const parear = async (codigo: string) => (await chamar("POST", "/telao/parear", { codigo })).corpo.id as string;
 const mostrar = (conteudo: object, apagado = false, cookie = ana) => chamar("PUT", "/projecao", { apagado, conteudo }, cookie);
 
 test("pareia pelo código e acompanha capa, tópico, versículo e tela preta", async () => {
@@ -122,10 +122,10 @@ test("quem prega sabe quantas telas há, e a reconexão não conta em dobro", as
   const outra = await ouvir(`/telao/${telaoId}/eventos?aparelho=telao-bbbb`);
   assert.equal((await controle.proximo("telas"))!.dados.telas, 2);
 
-  assert.equal((await chamar("POST", `/telao/${telaoId}/pulso?aparelho=telao-bbbb`, undefined, "")).status, 204);
+  assert.equal((await chamar("POST", `/telao/${telaoId}/pulso?aparelho=telao-bbbb`, undefined)).status, 204);
   outra.fechar();
   assert.equal((await controle.proximo("telas"))!.dados.telas, 1);
-  assert.equal((await chamar("POST", `/telao/${telaoId}/pulso?aparelho=telao-bbbb`, undefined, "")).status, 410);
+  assert.equal((await chamar("POST", `/telao/${telaoId}/pulso?aparelho=telao-bbbb`, undefined)).status, 410);
   antiga.fechar();
   nova.fechar();
   controle.fechar();
@@ -164,9 +164,9 @@ test("encerrar, ou excluir a mensagem, avisa o telão e invalida o código", asy
     assert.equal((await encerrar(id)).status, 204);
     assert.equal((await telao.proximo())!.evento, "fim");
     assert.equal(await telao.proximo(), undefined);
-    assert.equal((await chamar("GET", `/telao/${telaoId}`, undefined, "")).status, 404);
+    assert.equal((await chamar("GET", `/telao/${telaoId}`, undefined)).status, 404);
     assert.equal((await ouvir(`/telao/${telaoId}/eventos?aparelho=telao-0001`)).status, 404);
-    assert.equal((await chamar("POST", "/telao/parear", { codigo: corpo.codigo }, "")).status, 404);
+    assert.equal((await chamar("POST", "/telao/parear", { codigo: corpo.codigo })).status, 404);
     assert.equal((await chamar("GET", "/projecao")).corpo, null);
     assert.equal((await mostrar({ tipo: "capa" })).status, 404);
   }
@@ -177,7 +177,7 @@ test("projeção vencida deixa de valer e dá lugar a outra", async () => {
   const { corpo } = await chamar("POST", "/projecao", { mensagem_id: id });
   await db.query("UPDATE sessoes_projecao SET expira_em = now() - interval '1 minute' WHERE ativa");
   assert.equal((await chamar("GET", "/projecao")).corpo, null);
-  assert.equal((await chamar("POST", "/telao/parear", { codigo: corpo.codigo }, "")).status, 404);
+  assert.equal((await chamar("POST", "/telao/parear", { codigo: corpo.codigo })).status, 404);
   const nova = await Promise.all([1, 2, 3].map(() => chamar("POST", "/projecao", { mensagem_id: id })));
   assert.equal(new Set(nova.map((n) => n.corpo.codigo)).size, 1);
 });
@@ -194,7 +194,27 @@ test("uma pessoa não comanda nem projeta o que é de outra", async () => {
   await chamar("DELETE", "/projecao", undefined, bia);
   assert.equal((await chamar("GET", "/projecao")).corpo.mensagem_id, id);
   assert.equal((await chamar("GET", "/projecao", undefined, "")).status, 401);
-  assert.equal((await ouvir("/projecao/eventos?aparelho=tablet-01")).status, 401);
+  assert.equal((await ouvir("/projecao/eventos?aparelho=tablet-01", "")).status, 401);
+});
+
+test("o telão só abre para quem entrou e já foi aprovado; não precisa ser pregador", async () => {
+  const { id } = await novaMensagem();
+  const { corpo } = await chamar("POST", "/projecao", { mensagem_id: id });
+  const telaoId = await parear(corpo.codigo);
+  const tentar = async (cookie: string) => [
+    (await chamar("POST", "/telao/parear", { codigo: corpo.codigo }, cookie)).status,
+    (await chamar("GET", `/telao/${telaoId}`, undefined, cookie)).status,
+    (await chamar("POST", `/telao/${telaoId}/pulso?aparelho=telao-cccc`, undefined, cookie)).status,
+  ];
+  assert.deepEqual(await tentar(""), [401, 401, 401]);
+  assert.equal((await ouvir(`/telao/${telaoId}/eventos?aparelho=telao-cccc`, "")).status, 401);
+
+  const caio = await novaConta("caio@exemplo.com");
+  const situacao = (s: string) => db.query("UPDATE membros SET situacao = $1 WHERE usuario_id = (SELECT id FROM usuarios WHERE email = 'caio@exemplo.com')", [s]);
+  await db.query("DELETE FROM funcoes WHERE usuario_id = (SELECT id FROM usuarios WHERE email = 'caio@exemplo.com')");
+  assert.deepEqual(await tentar(caio), [200, 200, 410]);
+  await situacao("bloqueado");
+  assert.deepEqual(await tentar(caio), [403, 403, 403]);
 });
 
 test("recusa estados inválidos e trava quem fica chutando códigos", async () => {
@@ -202,9 +222,9 @@ test("recusa estados inválidos e trava quem fica chutando códigos", async () =
   await chamar("POST", "/projecao", { mensagem_id: id });
   assert.equal((await mostrar({ tipo: "html", html: "x" })).status, 400);
   assert.equal((await mostrar({ tipo: "versiculo", referencia: "x", versos: [] })).status, 400);
-  assert.equal((await chamar("POST", "/telao/parear", { codigo: "12a456" }, "")).status, 400);
+  assert.equal((await chamar("POST", "/telao/parear", { codigo: "12a456" })).status, 400);
   const respostas = await Promise.all(
-    Array.from({ length: 31 }, () => chamar("POST", "/telao/parear", { codigo: "000000" }, "")),
+    Array.from({ length: 31 }, () => chamar("POST", "/telao/parear", { codigo: "000000" })),
   );
   assert.ok(respostas.some((r) => r.status === 429));
 });

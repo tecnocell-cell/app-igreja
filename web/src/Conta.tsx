@@ -66,7 +66,8 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   const [expirou, setExpirou] = useState(false);
   const [entradas, setEntradas] = useState(0);
   const caminho = useLocation().pathname;
-  const pregando = caminho.endsWith("/pregar");
+  // No púlpito e no telão, nada aparece por cima.
+  const pregando = caminho.endsWith("/pregar") || caminho === "/telao";
   const conta = situacao?.conta;
 
   useEffect(() => {
@@ -227,7 +228,7 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       <h1>{criando ? "Criar conta" : "Entrar"}</h1>
       {!criando && <p className="discreto">Para membros, obreiros, pregadores, líderes e pastores que já têm conta.</p>}
       {situacao.primeira && criando && (
-        <p className="discreto">Esta é a primeira conta: ela cria a igreja e fica com a administração. Se já havia mensagens neste sistema, elas ficam com você.</p>
+        <p className="discreto">Esta é a primeira conta: ela cria a igreja e fica com a presidência. O código de instalação aparece no servidor, quando o app é ligado. Se já havia mensagens neste sistema, elas ficam com você.</p>
       )}
       {!situacao.primeira && criando && (
         <p className="discreto">Use o código de convite que o pastor da sua congregação passar. Depois de criar a conta, espere ele aprovar.</p>
@@ -244,10 +245,11 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       {!criando && ajuda && (
         <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>
       )}
-      <div className="entrada-rodape">
-        {!situacao.primeira && <Link to="/"><Icone nome="voltar" /> Voltar ao site</Link>}
-        <Link to="/telao">Usar esta tela como telão</Link>
-      </div>
+      {!situacao.primeira && (
+        <div className="entrada-rodape">
+          <Link to="/"><Icone nome="voltar" /> Voltar ao site</Link>
+        </div>
+      )}
       <VersaoNova />
     </main>
     </div>
@@ -276,7 +278,7 @@ function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
       className="formulario"
       onSubmit={(e) =>
         enviar(e, async () =>
-          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja, nome } : { convite, nome }) : api.entrar(email, senha))),
+          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja, nome, convite } : { convite, nome }) : api.entrar(email, senha))),
         )
       }
     >
@@ -292,9 +294,9 @@ function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
           <input id={`${id}-nome`} maxLength={100} required autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} />
         </div>
       )}
-      {criando && !primeira && (
+      {criando && (
         <div>
-          <label htmlFor={`${id}-convite`}>Código de convite</label>
+          <label htmlFor={`${id}-convite`}>{primeira ? "Código de instalação" : "Código de convite"}</label>
           <input
             id={`${id}-convite`}
             className="codigo"

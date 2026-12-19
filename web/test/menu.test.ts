@@ -21,7 +21,7 @@ const pessoa = (funcoes: Funcao[], departamentos: object[] = []) =>
 
 const ESTUDO = ["/", "/biblia", "/panorama"];
 const IGREJA = ["/mural", "/departamentos", "/contribuicoes"];
-const ENSINO = ["/mensagens", "/escola", "/agenda"];
+const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
 const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/pessoas/relatorios"];
 const ADMINISTRACAO = ["congregacoes", "site", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
 const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;

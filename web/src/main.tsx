@@ -135,8 +135,8 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        {/* O telão fica fora do login: ele entra com o código da projeção. */}
-        <Route path="/telao" element={<Protecao telao><Telao /></Protecao>} />
+        {/* Em tela cheia, sem o menu. Pede login e, depois, o código da projeção. */}
+        <Route path="/telao" element={<Protecao telao><ExigeConta><Telao /></ExigeConta></Protecao>} />
         {/* O site também abre para quem já entrou, pelo link na tela da igreja. */}
         <Route path="/site" element={<Protecao><SiteIgreja /></Protecao>} />
         <Route path="*" element={<Protecao><AppComConta /></Protecao>} />
