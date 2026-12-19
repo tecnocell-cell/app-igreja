@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Db, Executor } from "./db.js";
+import type { Executor } from "./db.js";
 import type { fichaDeOutro } from "./esquemas.js";
 
 /** O que a pessoa preenche. Celular e CEP só com os números. */
@@ -47,8 +47,8 @@ export async function termoDe(ex: Executor, igrejaId: string) {
 const valores = (d: DadosFicha) => CAMPOS_FICHA.map((c) => d[c] ?? null);
 
 /** A pessoa preenche ou corrige a própria ficha, aceitando o termo em vigor. */
-export async function salvarPropria(db: Db, usuarioId: string, dados: DadosFicha) {
-  await db.query(
+export async function salvarPropria(ex: Executor, usuarioId: string, dados: DadosFicha) {
+  await ex.query(
     `INSERT INTO fichas (usuario_id, ${CAMPOS_FICHA.join(", ")}, termo_aceito_em)
      VALUES ($1, ${CAMPOS_FICHA.map((_, i) => `$${i + 2}`).join(", ")}, now())
      ON CONFLICT (usuario_id) DO UPDATE SET ${CAMPOS_FICHA.map((c) => `${c} = excluded.${c}`).join(", ")},

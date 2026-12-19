@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useState, Fra
 import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
 import { acessoDe, descreverFuncao } from "./acessos";
-import { JanelaMinhaFicha, TelaFicha } from "./Ficha";
+import { ACEITE, FormularioFicha, JanelaMinhaFicha, TelaFicha, Termo } from "./Ficha";
 import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { desligarLembretes } from "./lembretes";
@@ -160,7 +160,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
         <Dialogo rotulo="Entre de novo" aoFechar={() => setExpirou(false)}>
           <h2>Entre de novo</h2>
           <p>Sua conexão com a conta terminou. O que você escreveu continua aqui e será salvo em seguida.</p>
-          <Formulario modo="entrar" emailFixo={conta.email} aoEntrar={entrou} />
+          <Formulario emailFixo={conta.email} aoEntrar={entrou} />
           <button type="button" className="botao-texto" onClick={() => location.assign("/")}>Usar outra conta</button>
         </Dialogo>
       )}
@@ -211,10 +211,10 @@ function TelaEspera({ conta }: { conta: Conta }) {
 }
 
 function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar: (conta: Conta) => Promise<void> }) {
-  const [modo, setModo] = useState<Modo>(situacao.primeira || conviteDoLink() ? "criar" : "entrar");
+  const [criando, setCriando] = useState(situacao.primeira || !!conviteDoLink());
   const [ajuda, setAjuda] = useState(false);
-  const criando = modo === "criar";
   useTituloDaIgreja("Área de membros");
+  if (criando) return <TelaCadastro primeira={situacao.primeira} aoEntrar={aoEntrar} aoVoltar={() => setCriando(false)} />;
   return (
     <div className="entrada-tela">
     <aside className="entrada-cena">
@@ -222,29 +222,15 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       <p>Avisos, agenda, a Bíblia e o preparo das mensagens, num só lugar.</p>
     </aside>
     <main className="pagina entrada">
-      <p className="entrada-marca">
-        {situacao.primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> Pregador</span> : <Marca />}
-      </p>
-      <h1>{criando ? "Criar conta" : "Entrar"}</h1>
-      {!criando && <p className="discreto">Para membros, obreiros, pregadores, líderes e pastores que já têm conta.</p>}
-      {situacao.primeira && criando && (
-        <p className="discreto">Esta é a primeira conta: ela cria a igreja e fica com a presidência. O código de instalação aparece no servidor, quando o app é ligado. Se já havia mensagens neste sistema, elas ficam com você.</p>
-      )}
-      {!situacao.primeira && criando && (
-        <p className="discreto">Use o código de convite que o pastor da sua congregação passar. Depois de criar a conta, espere ele aprovar.</p>
-      )}
-      <Formulario key={modo} modo={modo} primeira={situacao.primeira} aoEntrar={aoEntrar} />
-      <button type="button" className="botao-texto" onClick={() => setModo(criando ? "entrar" : "criar")}>
-        {criando ? "Já tenho conta: entrar" : "Sou novo: fazer meu cadastro"}
+      <p className="entrada-marca"><MarcaDaEntrada primeira={situacao.primeira} /></p>
+      <h1>Entrar</h1>
+      <p className="discreto">Para membros, obreiros, pregadores, líderes e pastores que já têm conta.</p>
+      <Formulario aoEntrar={aoEntrar} />
+      <button type="button" className="botao-texto" onClick={() => setCriando(true)}>Sou novo: fazer meu cadastro</button>
+      <button type="button" className="botao-texto" aria-expanded={ajuda} onClick={() => setAjuda(!ajuda)}>
+        Esqueci a senha
       </button>
-      {!criando && (
-        <button type="button" className="botao-texto" aria-expanded={ajuda} onClick={() => setAjuda(!ajuda)}>
-          Esqueci a senha
-        </button>
-      )}
-      {!criando && ajuda && (
-        <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>
-      )}
+      {ajuda && <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>}
       {!situacao.primeira && (
         <div className="entrada-rodape">
           <Link to="/"><Icone nome="voltar" /> Voltar ao site</Link>
@@ -256,79 +242,126 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
   );
 }
 
-type Modo = "entrar" | "criar";
+const MarcaDaEntrada = ({ primeira }: { primeira: boolean }) =>
+  primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> Pregador</span> : <Marca />;
 
-function Formulario({ modo, emailFixo, primeira = false, aoEntrar }: {
-  modo: Modo;
-  emailFixo?: string;
-  primeira?: boolean;
-  aoEntrar: (conta: Conta) => Promise<void>;
-}) {
-  const [email, setEmail] = useState(emailFixo ?? "");
-  const [senha, setSenha] = useState("");
-  const [convite, setConvite] = useState(conviteDoLink);
+type Convite = Awaited<ReturnType<typeof api.lerConvite>>;
+
+/** A conta e a ficha de membro, num formulário só. O código vem primeiro: ele diz a congregação e traz o termo. */
+function TelaCadastro({ primeira, aoEntrar, aoVoltar }: { primeira: boolean; aoEntrar: (conta: Conta) => Promise<void>; aoVoltar: () => void }) {
+  const [codigo, setCodigo] = useState(conviteDoLink);
+  const [convite, setConvite] = useState<Convite>();
+  const [erroDoCodigo, setErroDoCodigo] = useState("");
   const [igreja, setIgreja] = useState("");
-  const [nome, setNome] = useState("");
-  const { enviando, erro, enviar } = useEnvio();
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
   const id = useId();
-  const criando = modo === "criar";
+  const nomeDoCodigo = primeira ? "código de instalação" : "código de convite";
+  const limpo = codigo.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  // Oito letras é o tamanho de sempre; com a pausa, um código de outro tamanho também é conferido.
+  useEffect(() => {
+    setConvite(undefined);
+    setErroDoCodigo("");
+    if (!limpo) return;
+    let saiu = false;
+    const relogio = setTimeout(() => {
+      api.lerConvite(limpo).then((c) => !saiu && setConvite(c), (e) => !saiu && setErroDoCodigo(textoDoErro(e)));
+    }, limpo.length === 8 ? 0 : 1200);
+    return () => {
+      saiu = true;
+      clearTimeout(relogio);
+    };
+  }, [limpo]);
 
   return (
-    <form
-      className="formulario"
-      onSubmit={(e) =>
-        enviar(e, async () =>
-          aoEntrar(await (criando ? api.criarConta(email, senha, primeira ? { igreja, nome, convite } : { convite, nome }) : api.entrar(email, senha))),
-        )
-      }
-    >
-      {criando && primeira && (
-        <div>
-          <label htmlFor={`${id}-igreja`}>Nome da igreja</label>
-          <input id={`${id}-igreja`} maxLength={120} required autoComplete="organization" value={igreja} onChange={(e) => setIgreja(e.target.value)} />
-        </div>
-      )}
-      {criando && (
-        <div>
-          <label htmlFor={`${id}-nome`}>Seu nome</label>
-          <input id={`${id}-nome`} maxLength={100} required autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} />
-        </div>
-      )}
-      {criando && (
-        <div>
-          <label htmlFor={`${id}-convite`}>{primeira ? "Código de instalação" : "Código de convite"}</label>
-          <input
-            id={`${id}-convite`}
-            className="codigo"
-            maxLength={40}
-            required
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            value={convite}
-            onChange={(e) => setConvite(e.target.value)}
-          />
-        </div>
-      )}
-      <div>
-        <label htmlFor={`${id}-email`}>E-mail</label>
-        <input
-          id={`${id}-email`}
-          type="email"
-          name="email"
-          autoComplete="username"
-          autoCapitalize="none"
-          maxLength={254}
-          required
-          readOnly={emailFixo !== undefined}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-      <CampoSenha rotulo="Senha" nova={criando} valor={senha} aoMudar={setSenha} />
+    <main className="pagina entrada entrada-ficha">
+      <p className="entrada-marca"><MarcaDaEntrada primeira={primeira} /></p>
+      <h1>Fazer meu cadastro</h1>
+      <p className="discreto">
+        {primeira
+          ? "Esta é a primeira conta: ela cria a igreja e fica com a presidência. O código de instalação aparece no servidor, quando o app é ligado. Se já havia mensagens neste sistema, elas ficam com você."
+          : "Preencha os seus dados para pedir a entrada na igreja. Depois que a liderança aprovar, o app abre para você. Só a liderança que precisa vê os seus contatos."}
+      </p>
+      <button type="button" className="botao-texto" onClick={aoVoltar}>Já tenho conta: entrar</button>
+      <FormularioFicha
+        inicial={null}
+        rotulo={primeira ? "Criar conta" : "Enviar cadastro"}
+        espera={convite ? undefined : `Informe o ${nomeDoCodigo}, no começo do formulário, para ler o termo de consentimento e enviar.`}
+        rodape={convite && ACEITE}
+        termo={convite && <Termo texto={convite.termo} />}
+        antes={
+          <fieldset>
+            <legend>Sua conta</legend>
+            <div>
+              <label htmlFor={`${id}-convite`}>{primeira ? "Código de instalação" : "Código de convite"}</label>
+              <input
+                id={`${id}-convite`}
+                className="codigo"
+                maxLength={40}
+                required
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-describedby={`${id}-situacao`}
+                value={codigo}
+                onChange={(e) => setCodigo(e.target.value)}
+              />
+              <p id={`${id}-situacao`} className={erroDoCodigo ? "aviso" : "discreto dica"} role="status">
+                {erroDoCodigo ||
+                  (convite?.congregacao ? `Você vai entrar em ${convite.congregacao} (${convite.igreja}).`
+                    : convite ? "Código conferido."
+                      : primeira ? "Está no servidor, onde o app foi ligado." : "Quem passa o código é o pastor ou a secretaria da sua congregação.")}
+              </p>
+            </div>
+            {primeira && (
+              <div>
+                <label htmlFor={`${id}-igreja`}>Nome da igreja</label>
+                <input id={`${id}-igreja`} maxLength={120} required autoComplete="organization" value={igreja} onChange={(e) => setIgreja(e.target.value)} />
+              </div>
+            )}
+            <CampoEmail valor={email} aoMudar={setEmail} />
+            <CampoSenha rotulo="Crie uma senha" nova valor={senha} aoMudar={setSenha} />
+          </fieldset>
+        }
+        aoSalvar={async (ficha) => aoEntrar(await api.criarConta(email, senha, { convite: limpo, ficha, ...(primeira && { igreja }) }))}
+      />
+    </main>
+  );
+}
+
+function Formulario({ emailFixo, aoEntrar }: { emailFixo?: string; aoEntrar: (conta: Conta) => Promise<void> }) {
+  const [email, setEmail] = useState(emailFixo ?? "");
+  const [senha, setSenha] = useState("");
+  const { enviando, erro, enviar } = useEnvio();
+  return (
+    <form className="formulario" onSubmit={(e) => enviar(e, async () => aoEntrar(await api.entrar(email, senha)))}>
+      <CampoEmail valor={email} fixo={emailFixo !== undefined} aoMudar={setEmail} />
+      <CampoSenha rotulo="Senha" nova={false} valor={senha} aoMudar={setSenha} />
       {erro && <p className="aviso" role="alert">{erro}</p>}
-      <button className="botao principal" disabled={enviando}>{criando ? "Criar conta" : "Entrar"}</button>
+      <button className="botao principal" disabled={enviando}>Entrar</button>
     </form>
+  );
+}
+
+function CampoEmail({ valor, fixo = false, aoMudar }: { valor: string; fixo?: boolean; aoMudar: (valor: string) => void }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id}>E-mail</label>
+      <input
+        id={id}
+        type="email"
+        name="email"
+        autoComplete="username"
+        autoCapitalize="none"
+        maxLength={254}
+        required
+        readOnly={fixo}
+        value={valor}
+        onChange={(e) => aoMudar(e.target.value)}
+      />
+    </div>
   );
 }
 

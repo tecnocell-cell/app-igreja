@@ -144,8 +144,9 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   em cada congregação. Fora do alcance, a pessoa recebe "não encontrado", como se o registro não existisse.
 - Transferir de congregação tira as funções da congregação antiga. Nomeações, aprovações, cargos, transferências e
   suspensões ficam no histórico.
-- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): faz parte do pedido de entrada. A pessoa nova
-  preenche nome completo, celular, endereço com CEP e aceita o termo de consentimento; nascimento, estado civil, conversão,
+- **Ficha do membro** (`api/src/fichas.ts`, testes em `api/test/fichas.test.ts`): faz parte do pedido de entrada, no mesmo
+  formulário que cria a conta (`TelaCadastro`, em `web/src/Conta.tsx`). O código de convite é conferido antes, em
+  `POST /api/conta/convite`, e traz a congregação e o termo. A pessoa nova preenche nome completo, celular, endereço com CEP e aceita o termo de consentimento; nascimento, estado civil, conversão,
   batismo, membresia e forma de recepção são opcionais. O pedido de entrada só é aprovado com a ficha preenchida. Quem já
   foi aceito faz login e entra direto: sem a ficha, ou com o termo trocado, o início só mostra um lembrete.
 - Quem vê os contatos: secretaria e dirigente da congregação (e o cadastro geral) veem tudo; o líder vê nome e celular de

@@ -1,7 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
-import { codigoLimpo, vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
+import { salvarPropria, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
+import { codigoLimpo, lerConvite, vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
 import { conferirSenha, gerarHash } from "./senhas.js";
 
 export interface Conta {
@@ -22,6 +23,8 @@ export interface Cadastro extends Credenciais {
   /** Nome da igreja, usado só pela primeira conta do sistema. */
   igreja?: string;
   nome?: string;
+  /** Preenchida no próprio cadastro, com o termo aceito. */
+  ficha?: DadosFicha;
 }
 
 export const DIAS_DE_SESSAO = 90;
@@ -44,27 +47,39 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
   const haContas = async (ex: Executor) =>
     (await ex.query<{ ha: boolean }>("SELECT EXISTS (SELECT 1 FROM usuarios) AS ha"))[0]!.ha;
 
+  const conferirInstalacao = (codigo: string) => {
+    if (codigoDeInstalacao && codigoLimpo(codigo) !== codigoLimpo(codigoDeInstalacao)) {
+      throw new ErroHttp(403, "Código de instalação incorreto. Ele aparece no servidor, quando o app é ligado.");
+    }
+  };
+
   return {
+    /** Confere o código antes do cadastro. Na primeira conta ainda não há igreja, e vale o termo padrão. */
+    async convite(codigo: string): Promise<{ igreja: string | null; congregacao: string | null; termo: string }> {
+      if (await haContas(db)) return lerConvite(db, codigo);
+      conferirInstalacao(codigo);
+      return { igreja: null, congregacao: null, termo: TERMO_PADRAO };
+    },
+
     /** A primeira conta cria a igreja; as outras entram com código de convite. */
     async situacao() {
       return { primeira: !(await haContas(db)) };
     },
 
-    async criar({ email, senha, convite, igreja, nome = "" }: Cadastro) {
+    async criar({ email, senha, convite, igreja, ficha, nome = ficha?.nome_completo.slice(0, 100) ?? "" }: Cadastro) {
       const hash = await gerarHash(senha);
       return db.tx(async (tx) => {
         // Uma criação por vez: só uma conta pode ser a primeira.
         await tx.exec("LOCK TABLE usuarios IN SHARE ROW EXCLUSIVE MODE");
         const primeira = !(await haContas(tx));
-        if (primeira && codigoDeInstalacao && codigoLimpo(convite ?? "") !== codigoLimpo(codigoDeInstalacao)) {
-          throw new ErroHttp(403, "Código de instalação incorreto. Ele aparece no servidor, quando o app é ligado.");
-        }
+        if (primeira) conferirInstalacao(convite ?? "");
         const [usuario] = await tx.query<Omit<Conta, "vinculo">>(
           "INSERT INTO usuarios (email, senha_hash, nome) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING RETURNING id, email, nome",
           [email, hash, nome],
         );
         if (!usuario) throw new ErroHttp(409, "Já existe uma conta com este e-mail.");
         await vincularNovaConta(tx, usuario.id, { primeira, convite, igreja });
+        if (ficha) await salvarPropria(tx, usuario.id, ficha);
         const conta: Conta = { ...usuario, vinculo: await vinculoDe(tx, usuario.id) };
         if (primeira) {
           await tx.query("UPDATE mensagens SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);

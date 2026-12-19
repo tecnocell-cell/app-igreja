@@ -55,6 +55,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
   const limiteEndereco = new Limite(60, QUINZE_MINUTOS);
+  const limiteConvite = new Limite(60, QUINZE_MINUTOS);
 
   // Seis dígitos são fáceis de testar um a um; este limite torna a busca inviável. Acertar não zera a
   // contagem, senão bastaria intercalar um código próprio.
@@ -159,6 +160,12 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const { conta, token } = await contas.criar(dados);
     enviarCookie(res, token);
     res.status(201).json(conta);
+  });
+  // Público: o código diz em que congregação a pessoa vai entrar e mostra o termo, antes de criar a conta.
+  api.post("/conta/convite", async (req, res) => {
+    const { codigo } = esquemas.convite.parse(req.body);
+    limiteConvite.contar(req.ip ?? "");
+    res.json(await contas.convite(codigo));
   });
   api.post("/conta/entrar", async (req, res) => {
     const dados = esquemas.entrada.parse(req.body);

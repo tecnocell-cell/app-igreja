@@ -30,14 +30,18 @@ const VAZIA: DadosFicha = {
   nome_completo: "", celular: "", cep: "", logradouro: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "",
   nascimento: null, estado_civil: null, batismo: null, membresia: null, forma_recepcao: null, conversao: null, igreja_batismo: "",
 };
-const opcionalPreenchido = (f: DadosFicha) =>
-  [f.nascimento, f.estado_civil, f.batismo, f.membresia, f.forma_recepcao, f.conversao, f.igreja_batismo].some(Boolean);
 
 /** Os campos da ficha. A própria pessoa e a secretaria usam o mesmo formulário. */
-export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Salvar" }: {
+export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, aoSalvar, rotulo = "Salvar" }: {
   inicial: DadosFicha | null;
   /** Só para mostrar: o e-mail é o login e não muda aqui. */
   email?: string;
+  /** Campos que vêm antes, no mesmo formulário (a conta, no cadastro). */
+  antes?: ReactNode;
+  /** Por que ainda não dá para enviar. */
+  espera?: string;
+  /** O termo, logo acima do aceite. */
+  termo?: ReactNode;
   /** O texto do aceite do termo, com a caixa de marcar. Sem ele, não há aceite (a secretaria corrigindo). */
   rodape?: ReactNode;
   aoSalvar: (dados: DadosFicha) => Promise<void>;
@@ -50,7 +54,6 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
     const base: DadosFicha = { ...VAZIA, ...Object.fromEntries(campos) };
     return { ...base, celular: formatarCelular(base.celular), cep: formatarCep(base.cep) };
   });
-  const [extra, setExtra] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [aceite, setAceite] = useState(false);
@@ -82,6 +85,7 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
 
   return (
     <form className="formulario ficha" onSubmit={(e) => void salvar(e)}>
+      {antes}
       <fieldset>
         <legend>Dados pessoais</legend>
         <div>
@@ -159,8 +163,8 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
         </div>
       </fieldset>
 
-      <details className="ficha-extra" open={extra || opcionalPreenchido(f)} onToggle={(e) => setExtra(e.currentTarget.open)}>
-        <summary>Vida cristã e família (opcional)</summary>
+      <fieldset>
+        <legend>Vida cristã e família <span className="discreto">(preencha o que souber)</span></legend>
         <div className="ficha-linha">
           <div>
             <label htmlFor={`${id}-nascimento`}>Nascimento</label>
@@ -201,8 +205,10 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
             </select>
           </div>
         </div>
-      </details>
+      </fieldset>
 
+      {espera && <p className="discreto">{espera}</p>}
+      {termo}
       {rodape && (
         <label className="ficha-aceite">
           <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} required />
@@ -211,13 +217,13 @@ export function FormularioFicha({ inicial, email, rodape, aoSalvar, rotulo = "Sa
       )}
       {erro && <p className="aviso" role="alert">{erro}</p>}
       <div className="dialogo-acoes">
-        <button className="botao principal" disabled={enviando || (rodape !== undefined && !aceite)}>{enviando ? "Salvando…" : rotulo}</button>
+        <button className="botao principal" disabled={enviando || !!espera || (rodape !== undefined && !aceite)}>{enviando ? "Salvando…" : rotulo}</button>
       </div>
     </form>
   );
 }
 
-function Termo({ texto }: { texto: string }) {
+export function Termo({ texto }: { texto: string }) {
   return (
     <details className="termo">
       <summary>Ler o termo de consentimento</summary>
@@ -227,7 +233,7 @@ function Termo({ texto }: { texto: string }) {
 }
 
 /** Antes de qualquer outra tela: a ficha obrigatória e o termo. Quem espera aprovação também passa por aqui. */
-const ACEITE = "Li e aceito o termo de consentimento: autorizo a igreja a guardar estes dados para o cuidado dos membros.";
+export const ACEITE = "Li e aceito o termo de consentimento: autorizo a igreja a guardar estes dados para o cuidado dos membros.";
 
 /** Parte do pedido de entrada: quem já foi aceito não passa por aqui. */
 export function TelaFicha({ conta, aoSair }: { conta: Conta; aoSair: () => void }) {

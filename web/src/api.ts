@@ -596,8 +596,10 @@ export interface PedidoDeCriacao {
 export const api = {
   situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
   /** `convite` é o código da congregação (na primeira conta, o de instalação); `igreja`, o nome, só para a primeira conta do sistema. */
-  criarConta: (email: string, senha: string, extras: { convite?: string; igreja?: string; nome?: string }) =>
-    chamar<Conta>("POST", "/conta", { email, senha, ...extras }),
+  criarConta: (email: string, senha: string, extras: { convite: string; igreja?: string; ficha: DadosFicha }) =>
+    chamar<Conta>("POST", "/conta", { email, senha, ...extras, ficha: { ...extras.ficha, termo: true } }),
+  /** Para onde o código leva (nada, na primeira conta) e o termo a aceitar. */
+  lerConvite: (codigo: string) => chamar<{ igreja: string | null; congregacao: string | null; termo: string }>("POST", "/conta/convite", { codigo }),
   mudarNome: (nome: string) => chamar<void>("PUT", "/conta/nome", { nome }),
   mural: (departamento?: string, signal?: AbortSignal) =>
     chamar<{ publicacoes: Publicacao[]; escopos: Escopo[] }>("GET", `/mural${departamento ? `?departamento=${departamento}` : ""}`, undefined, { signal }),

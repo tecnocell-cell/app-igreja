@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import { temLancamentos } from "./financas.js";
-import { corrigir, type DadosFicha } from "./fichas.js";
+import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 
 import { acesso, CARGOS, DE_CONGREGACAO, DE_DEPARTAMENTO, GERAIS, type Cargo, type Funcao, type FuncaoAtiva } from "./acessos.js";
 
@@ -80,6 +80,18 @@ export async function criarIgreja(ex: Executor, nome: string, conviteAdmin: stri
   return { igreja: igreja!.id, sede: sede!.id };
 }
 
+/** Para onde o código leva, e o termo que a pessoa aceita ao se cadastrar. O código de administração leva à sede. */
+export async function lerConvite(ex: Executor, convite: string) {
+  const [c] = await ex.query<{ igreja: string; congregacao: string; termo: string | null }>(
+    `SELECT i.nome AS igreja, c.nome AS congregacao, i.termo FROM congregacoes c JOIN igrejas i ON i.id = c.igreja_id
+      WHERE c.convite = $1 OR (c.sede AND i.convite_admin = $1)`,
+    [codigoLimpo(convite)],
+  );
+  if (!c) throw new ErroHttp(404, CONVITE_ERRADO);
+  return { ...c, termo: c.termo ?? TERMO_PADRAO };
+}
+const CONVITE_ERRADO = "Código de convite não encontrado. Confira com o pastor da sua congregação.";
+
 /**
  * Liga a conta recém-criada a uma igreja, dentro da mesma transação. A primeira conta do sistema
  * cria a igreja; as outras precisam de um código.
@@ -112,7 +124,7 @@ export async function vincularNovaConta(
   );
   if (admin) return presidir(admin.igreja, admin.sede);
   const [congregacao] = await tx.query<{ id: string; igreja_id: string }>("SELECT id, igreja_id FROM congregacoes WHERE convite = $1", [codigo]);
-  if (!congregacao) throw new ErroHttp(404, "Código de convite não encontrado. Confira com o pastor da sua congregação.");
+  if (!congregacao) throw new ErroHttp(404, CONVITE_ERRADO);
   return entrar(congregacao.igreja_id, congregacao.id, "pendente");
 }
 

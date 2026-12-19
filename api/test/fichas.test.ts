@@ -193,3 +193,26 @@ test("LGPD: a pessoa baixa os próprios dados e pode excluir a conta", async () 
   const historico = (await de("presidente")("GET", "/igreja/auditoria")).corpo as { acao: string }[];
   assert.ok(historico.some((h) => h.acao === "exclusao"));
 });
+
+test("o cadastro leva a conta e a ficha juntas; sem a ficha certa, a conta não nasce", async () => {
+  const [sedeAgora] = await db.query<{ nome: string; convite: string }>("SELECT nome, convite FROM congregacoes WHERE sede");
+  const lido = await chamar("POST", "/conta/convite", { codigo: sedeAgora!.convite.toLowerCase() }, "");
+  assert.equal(lido.status, 200);
+  assert.equal(lido.corpo.congregacao, sedeAgora!.nome);
+  assert.ok(lido.corpo.termo.length > 50);
+  assert.equal((await chamar("POST", "/conta/convite", { codigo: "ZZZZ9999" }, "")).status, 404);
+
+  const pedido = { email: "nova@exemplo.com", senha: "12345678", convite: sedeAgora!.convite };
+  const completa = ficha("Nova Pessoa", { nascimento: "1990-05-10", batismo: "2010-01-02", igreja_batismo: "Outra igreja" });
+  assert.equal((await chamar("POST", "/conta", { ...pedido, ficha: { ...completa, celular: "123" } }, "")).status, 400);
+  assert.equal((await chamar("POST", "/conta", { ...pedido, ficha: { ...completa, termo: false } }, "")).status, 400);
+  assert.equal((await chamar("POST", "/conta", { ...pedido, convite: "ZZZZ9999", ficha: completa }, "")).status, 404);
+
+  const r = await chamar("POST", "/conta", { ...pedido, ficha: completa }, "");
+  assert.equal(r.status, 201);
+  assert.equal(r.corpo.nome, "Nova Pessoa");
+  assert.deepEqual([r.corpo.vinculo.situacao, r.corpo.vinculo.ficha_completa], ["pendente", true]);
+  const minha = (await chamar("GET", "/conta/ficha", undefined, r.cookie)).corpo.ficha;
+  assert.deepEqual([minha.nascimento, minha.batismo, minha.igreja_batismo], ["1990-05-10", "2010-01-02", "Outra igreja"]);
+  assert.equal((await chamar("GET", "/mural", undefined, r.cookie)).status, 403);
+});

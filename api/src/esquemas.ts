@@ -46,13 +46,6 @@ export const corMarcacao = z.strictObject({ cor: z.enum(["amarelo", "verde", "ro
 export const email = z.string().trim().toLowerCase().max(254).pipe(z.email("E-mail inválido"));
 const senhaNova = z.string().min(8, "A senha precisa ter pelo menos 8 caracteres").max(200);
 const senhaAtual = z.string().min(1, "Informe a senha").max(200);
-export const novaConta = z.strictObject({
-  email,
-  senha: senhaNova,
-  convite: z.string().max(40).optional(),
-  igreja: texto(120).trim().optional(),
-  nome: texto(100).trim().optional(),
-});
 function fusoValido(fuso: string) {
   try {
     new Intl.DateTimeFormat("pt-BR", { timeZone: fuso });
@@ -103,6 +96,16 @@ const camposFicha = {
 };
 /** A própria pessoa preenche e aceita o termo. */
 export const fichaPropria = z.strictObject({ ...camposFicha, termo: z.literal(true, "É preciso aceitar o termo para continuar") });
+export const novaConta = z.strictObject({
+  email,
+  senha: senhaNova,
+  convite: z.string().max(40).optional(),
+  igreja: texto(120).trim().optional(),
+  nome: texto(100).trim().optional(),
+  // O termo aceito é conferido e não é guardado: o que fica é a data do aceite.
+  ficha: fichaPropria.transform(({ termo: _, ...dados }) => dados).optional(),
+});
+export const convite = z.strictObject({ codigo: z.string().trim().min(1, "Informe o código").max(40) });
 /** A secretaria corrige a ficha de alguém; o termo continua sendo da pessoa. */
 export const fichaDeOutro = z.strictObject(camposFicha);
 export const termo = z.strictObject({ texto: texto(10_000).trim().min(50, "O termo está curto demais") });
