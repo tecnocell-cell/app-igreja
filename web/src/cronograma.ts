@@ -12,6 +12,9 @@ export function hojeLocal(agora = new Date()) {
   return `${agora.getFullYear()}-${dois(agora.getMonth() + 1)}-${dois(agora.getDate())}`;
 }
 
+/** O trimestre da Escola Bíblica em que o dia cai, como as revistas escrevem. */
+export const trimestreDe = (dia: string) => `${Math.ceil(Number(dia.slice(5, 7)) / 3)}º trimestre de ${dia.slice(0, 4)}`;
+
 export const proximoDomingo = (hoje = hojeLocal()) => somarDias(hoje, (7 - diaDaSemana(hoje)) % 7);
 
 /** Dá a cada etapa que falta o próximo dia de estudo, a partir do início. */

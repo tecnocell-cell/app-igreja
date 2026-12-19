@@ -6583,6 +6583,80 @@
    ]
   },
   {
+   "id": "discursos",
+   "titulo": "Os discursos de Moisés",
+   "nota": "Moisés está às portas da terra e não vai entrar. Ele conta a história de novo, para a geração que não viu o Sinai de perto.",
+   "itens": [
+    {
+     "nome": "Lembrar o caminho",
+     "texto": "Moisés recorda os quarenta anos e mostra que Deus cuidou do povo em cada parada.",
+     "ref": "Deuteronômio 1:30-31"
+    },
+    {
+     "nome": "O Sinai",
+     "texto": "Repete os Dez Mandamentos para os que eram crianças ou nem tinham nascido.",
+     "ref": "Deuteronômio 5:6-21"
+    },
+    {
+     "nome": "Ensinar em casa",
+     "texto": "A palavra deve estar na conversa da família, ao sentar, andar, deitar e levantar.",
+     "ref": "Deuteronômio 6:6-9"
+    },
+    {
+     "nome": "A lição do deserto",
+     "texto": "A fome e o maná ensinaram que não se vive só de pão.",
+     "ref": "Deuteronômio 8:2-3"
+    },
+    {
+     "nome": "A escolha",
+     "texto": "Vida ou morte, bênção ou maldição. Moisés pede: escolham a vida.",
+     "ref": "Deuteronômio 30:19-20"
+    },
+    {
+     "nome": "A passagem de comando",
+     "texto": "Josué assume diante de todo o povo.",
+     "ref": "Deuteronômio 31:7-8"
+    },
+    {
+     "nome": "A despedida",
+     "texto": "Moisés vê a terra do alto do monte Nebo e morre ali.",
+     "ref": "Deuteronômio 34:1-5"
+    }
+   ]
+  },
+  {
+   "id": "ouve",
+   "titulo": "“Ouve, Israel”",
+   "nota": "O trecho de Deuteronômio 6:4-5 se chama Shemá, que quer dizer “ouve”. Judeus o recitam até hoje.",
+   "itens": [
+    {
+     "nome": "Deus é um só",
+     "texto": "Israel não divide a adoração entre vários deuses.",
+     "ref": "Deuteronômio 6:4"
+    },
+    {
+     "nome": "Amar com tudo",
+     "texto": "De todo o coração, de toda a alma e com toda a força.",
+     "ref": "Deuteronômio 6:5"
+    },
+    {
+     "nome": "Guardar no coração",
+     "texto": "Antes de ensinar aos filhos, os pais guardam a palavra em si.",
+     "ref": "Deuteronômio 6:6"
+    },
+    {
+     "nome": "O perigo da fartura",
+     "texto": "Com casa cheia e barriga cheia, o povo podia esquecer quem o libertou.",
+     "ref": "Deuteronômio 6:10-12"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Perguntaram a ele qual era o maior mandamento, e a resposta veio daqui.",
+     "ref": "Marcos 12:29-30"
+    }
+   ]
+  },
+  {
    "id": "refugio",
    "titulo": "As cidades de refúgio",
    "nota": "Seis cidades para quem matasse alguém sem querer. A pessoa ficava protegida da vingança até o julgamento.",
@@ -6719,6 +6793,53 @@
    ]
   },
   {
+   "id": "resgate",
+   "titulo": "Boaz, o resgatador",
+   "nota": "Pela lei, um parente próximo podia comprar de volta a terra da família e cuidar de quem ficou sem amparo.",
+   "itens": [
+    {
+     "nome": "A perda",
+     "texto": "Noemi perde o marido e os dois filhos em Moabe.",
+     "ref": "Rute 1:3-5"
+    },
+    {
+     "nome": "A lealdade",
+     "texto": "Rute não larga a sogra e escolhe o povo e o Deus dela.",
+     "ref": "Rute 1:16-17"
+    },
+    {
+     "nome": "A sobra da colheita",
+     "texto": "A lei mandava deixar espigas para o pobre e o estrangeiro. Rute vive disso.",
+     "ref": "Levítico 19:9-10"
+    },
+    {
+     "nome": "O encontro",
+     "texto": "Ela vai parar no campo de Boaz, parente do marido de Noemi.",
+     "ref": "Rute 2:3"
+    },
+    {
+     "nome": "O pedido",
+     "texto": "Rute pede a Boaz que a proteja como resgatador.",
+     "ref": "Rute 3:9"
+    },
+    {
+     "nome": "O resgate",
+     "texto": "Na porta da cidade, diante de testemunhas, Boaz compra a terra e se casa com Rute.",
+     "ref": "Rute 4:9-10"
+    },
+    {
+     "nome": "O neto",
+     "texto": "Nasce Obede, avô de Davi.",
+     "ref": "Rute 4:16-17"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Rute, a moabita, aparece na lista dos antepassados de Jesus.",
+     "ref": "Mateus 1:5"
+    }
+   ]
+  },
+  {
    "id": "davi",
    "titulo": "Davi e Jesus",
    "nota": "Jesus é chamado de Filho de Davi. Davi falhou; o seu descendente, não.",
@@ -6752,6 +6873,85 @@
      "nome": "A promessa",
      "texto": "Deus daria a um filho dele o trono para sempre.",
      "ref": "Lucas 1:31-33"
+    }
+   ]
+  },
+  {
+   "id": "alianca-davi",
+   "titulo": "A aliança de Deus com Davi",
+   "nota": "Davi queria construir uma casa para Deus. Deus respondeu que faria uma casa para Davi: uma família de reis.",
+   "itens": [
+    {
+     "nome": "O desejo de Davi",
+     "texto": "Ele mora em palácio, e a arca, numa tenda.",
+     "ref": "2 Samuel 7:1-2"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "Quem constrói é Deus.",
+     "ref": "2 Samuel 7:11"
+    },
+    {
+     "nome": "O filho",
+     "texto": "Um descendente construirá o templo e terá Deus como pai.",
+     "ref": "2 Samuel 7:12-14"
+    },
+    {
+     "nome": "O trono",
+     "texto": "A promessa é de um reino para sempre.",
+     "ref": "2 Samuel 7:16"
+    },
+    {
+     "nome": "A oração de Davi",
+     "texto": "Ele se senta diante de Deus, admirado com tanta bondade.",
+     "ref": "2 Samuel 7:18-19"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "O anjo diz a Maria que o filho dela receberá o trono de Davi.",
+     "ref": "Lucas 1:32-33"
+    }
+   ]
+  },
+  {
+   "id": "queda-davi",
+   "titulo": "A queda de Davi e suas marcas",
+   "nota": "O livro não esconde o pecado do maior rei de Israel. O perdão veio, e as consequências também.",
+   "itens": [
+    {
+     "nome": "O olhar",
+     "texto": "Na época da guerra, Davi fica em Jerusalém e vê Bate-Seba.",
+     "ref": "2 Samuel 11:1-3"
+    },
+    {
+     "nome": "O crime",
+     "texto": "Para esconder o adultério, manda pôr Urias na linha de frente.",
+     "ref": "2 Samuel 11:14-15"
+    },
+    {
+     "nome": "O profeta",
+     "texto": "Natã conta a história da ovelhinha e diz: esse homem é você.",
+     "ref": "2 Samuel 12:7"
+    },
+    {
+     "nome": "A confissão",
+     "texto": "Davi não se defende: “Pequei contra o Senhor”.",
+     "ref": "2 Samuel 12:13"
+    },
+    {
+     "nome": "A família ferida",
+     "texto": "Violência e morte entre os próprios filhos.",
+     "ref": "2 Samuel 13:28-29"
+    },
+    {
+     "nome": "A revolta",
+     "texto": "Absalão toma Jerusalém, e o pai foge chorando.",
+     "ref": "2 Samuel 15:30"
+    },
+    {
+     "nome": "O luto",
+     "texto": "Davi chora o filho que lutou contra ele.",
+     "ref": "2 Samuel 18:33"
     }
    ]
   },
@@ -7290,6 +7490,233 @@
    ]
   },
   {
+   "id": "arca-jerusalem",
+   "titulo": "A arca chega a Jerusalém",
+   "nota": "A arca era o sinal da presença de Deus. Davi quis trazê-la, mas aprendeu que boa vontade não dispensa obediência.",
+   "itens": [
+    {
+     "nome": "A primeira tentativa",
+     "texto": "A arca vai num carro de boi, e não nos ombros dos levitas.",
+     "ref": "1 Crônicas 13:7"
+    },
+    {
+     "nome": "A morte de Uzá",
+     "texto": "Ele estende a mão para segurar a arca. Davi fica com medo.",
+     "ref": "1 Crônicas 13:9-12"
+    },
+    {
+     "nome": "A espera",
+     "texto": "A arca passa três meses na casa de Obede-Edom, e Deus abençoa a família.",
+     "ref": "1 Crônicas 13:14"
+    },
+    {
+     "nome": "O jeito certo",
+     "texto": "Os levitas a carregam com varas, como Moisés mandou.",
+     "ref": "1 Crônicas 15:15"
+    },
+    {
+     "nome": "A festa",
+     "texto": "Cantores, instrumentos e muita alegria.",
+     "ref": "1 Crônicas 15:16"
+    },
+    {
+     "nome": "O cântico",
+     "texto": "Davi entrega a Asafe um salmo de gratidão.",
+     "ref": "1 Crônicas 16:7-10"
+    }
+   ]
+  },
+  {
+   "id": "templo-planejado",
+   "titulo": "O templo que Davi preparou",
+   "nota": "Davi não construiu o templo, mas deixou quase tudo pronto para Salomão.",
+   "itens": [
+    {
+     "nome": "O lugar",
+     "texto": "A eira de Ornã, comprada pelo preço justo.",
+     "ref": "1 Crônicas 21:24-25"
+    },
+    {
+     "nome": "O motivo",
+     "texto": "Davi derramou muito sangue em guerras; o filho será homem de paz.",
+     "ref": "1 Crônicas 22:8-9"
+    },
+    {
+     "nome": "Os materiais",
+     "texto": "Ouro, prata, bronze, ferro, madeira e pedra.",
+     "ref": "1 Crônicas 22:14"
+    },
+    {
+     "nome": "As pessoas",
+     "texto": "Levitas, cantores e porteiros são organizados em turnos.",
+     "ref": "1 Crônicas 23:3-5"
+    },
+    {
+     "nome": "A planta",
+     "texto": "Davi entrega o projeto ao filho.",
+     "ref": "1 Crônicas 28:11-12"
+    },
+    {
+     "nome": "As ofertas",
+     "texto": "O povo dá com alegria, e Davi reconhece: tudo vem de Deus.",
+     "ref": "1 Crônicas 29:9-14"
+    }
+   ]
+  },
+  {
+   "id": "reformas",
+   "titulo": "Reis que trouxeram o povo de volta",
+   "nota": "Crônicas olha para o reino de Judá e mostra o que acontece quando um rei busca a Deus.",
+   "itens": [
+    {
+     "nome": "Asa",
+     "texto": "Tira os ídolos e renova a aliança.",
+     "ref": "2 Crônicas 15:8-12"
+    },
+    {
+     "nome": "Josafá",
+     "texto": "Manda ensinar a lei nas cidades e vence uma guerra cantando.",
+     "ref": "2 Crônicas 20:21-22"
+    },
+    {
+     "nome": "Joás",
+     "texto": "Conserta o templo com as ofertas do povo.",
+     "ref": "2 Crônicas 24:4-5"
+    },
+    {
+     "nome": "Ezequias",
+     "texto": "Reabre as portas do templo e chama todos para a Páscoa.",
+     "ref": "2 Crônicas 29:3"
+    },
+    {
+     "nome": "Manassés",
+     "texto": "Um dos piores reis se humilha na prisão e é ouvido.",
+     "ref": "2 Crônicas 33:12-13"
+    },
+    {
+     "nome": "Josias",
+     "texto": "Acham o livro da lei, e o rei rasga a roupa ao ouvir.",
+     "ref": "2 Crônicas 34:18-19"
+    },
+    {
+     "nome": "O convite",
+     "texto": "Se o meu povo se humilhar e orar, eu ouvirei dos céus.",
+     "ref": "2 Crônicas 7:14"
+    }
+   ]
+  },
+  {
+   "id": "templo-salomao",
+   "titulo": "A dedicação do templo",
+   "nota": "Sete anos de obra terminam com uma oração e com a glória de Deus enchendo a casa.",
+   "itens": [
+    {
+     "nome": "A construção",
+     "texto": "Começa no monte Moriá, em Jerusalém.",
+     "ref": "2 Crônicas 3:1"
+    },
+    {
+     "nome": "A nuvem",
+     "texto": "A glória enche o templo, e os sacerdotes não conseguem ficar de pé.",
+     "ref": "2 Crônicas 5:13-14"
+    },
+    {
+     "nome": "A oração",
+     "texto": "Salomão sabe que nem os céus podem conter Deus.",
+     "ref": "2 Crônicas 6:18"
+    },
+    {
+     "nome": "O estrangeiro",
+     "texto": "Ele pede por quem vier de longe para orar ali.",
+     "ref": "2 Crônicas 6:32-33"
+    },
+    {
+     "nome": "O fogo",
+     "texto": "Desce do céu, e o povo se curva.",
+     "ref": "2 Crônicas 7:1-3"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Ele falou do próprio corpo como o templo.",
+     "ref": "João 2:19-21"
+    }
+   ]
+  },
+  {
+   "id": "reconstrucao-templo",
+   "titulo": "A reconstrução do templo",
+   "nota": "Foram cerca de vinte anos entre a volta e a casa pronta, com oposição no meio do caminho.",
+   "itens": [
+    {
+     "nome": "O decreto",
+     "texto": "Ciro, rei da Pérsia, libera a volta e devolve os utensílios do templo.",
+     "ref": "Esdras 1:2-3"
+    },
+    {
+     "nome": "O altar primeiro",
+     "texto": "Antes das paredes, o povo volta a adorar.",
+     "ref": "Esdras 3:2-3"
+    },
+    {
+     "nome": "O alicerce",
+     "texto": "Uns choram, outros gritam de alegria. Não dava para separar os sons.",
+     "ref": "Esdras 3:12-13"
+    },
+    {
+     "nome": "A oposição",
+     "texto": "Os vizinhos desanimam o povo, e a obra para.",
+     "ref": "Esdras 4:4-5"
+    },
+    {
+     "nome": "Os profetas",
+     "texto": "Ageu e Zacarias animam todos a recomeçar.",
+     "ref": "Esdras 5:1-2"
+    },
+    {
+     "nome": "A conclusão",
+     "texto": "O templo fica pronto no sexto ano de Dario.",
+     "ref": "Esdras 6:15"
+    }
+   ]
+  },
+  {
+   "id": "esdras",
+   "titulo": "Esdras, o mestre da lei",
+   "nota": "Ele chega quase sessenta anos depois do templo pronto. A casa estava de pé; faltava cuidar do povo.",
+   "itens": [
+    {
+     "nome": "O propósito",
+     "texto": "Estudar a lei, viver a lei e ensinar a lei, nessa ordem.",
+     "ref": "Esdras 7:10"
+    },
+    {
+     "nome": "A viagem",
+     "texto": "Teve vergonha de pedir soldados ao rei; preferiu jejuar e orar.",
+     "ref": "Esdras 8:21-23"
+    },
+    {
+     "nome": "A chegada",
+     "texto": "Deus guardou o grupo pelo caminho.",
+     "ref": "Esdras 8:31"
+    },
+    {
+     "nome": "A tristeza",
+     "texto": "Ao saber da mistura com a idolatria, rasga a roupa e se senta calado.",
+     "ref": "Esdras 9:3-4"
+    },
+    {
+     "nome": "A oração",
+     "texto": "Ele diz “nossas culpas”, embora não tivesse feito aquilo.",
+     "ref": "Esdras 9:6"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "O povo chora e decide mudar.",
+     "ref": "Esdras 10:1-4"
+    }
+   ]
+  },
+  {
    "id": "volta",
    "titulo": "A volta em três fases",
    "nota": "Templo, Palavra e muros: cada líder cuidou de uma parte.",
@@ -7432,6 +7859,710 @@
    ]
   },
   {
+   "id": "viradas",
+   "titulo": "As viradas do livro de Ester",
+   "nota": "O nome de Deus não aparece no livro, mas tudo muda de lugar no momento certo.",
+   "itens": [
+    {
+     "nome": "A órfã vira rainha",
+     "texto": "Criada pelo primo Mardoqueu, Ester é escolhida pelo rei.",
+     "ref": "Ester 2:7"
+    },
+    {
+     "nome": "O plano de morte",
+     "texto": "Hamã consegue um decreto contra todos os judeus.",
+     "ref": "Ester 3:13"
+    },
+    {
+     "nome": "A coragem",
+     "texto": "Talvez você tenha chegado a rainha para um momento como este.",
+     "ref": "Ester 4:14"
+    },
+    {
+     "nome": "O jejum",
+     "texto": "Ester pede três dias de jejum e arrisca a vida.",
+     "ref": "Ester 4:16"
+    },
+    {
+     "nome": "A noite sem sono",
+     "texto": "O rei manda ler as crônicas e descobre que deve a vida a Mardoqueu.",
+     "ref": "Ester 6:1-3"
+    },
+    {
+     "nome": "A forca",
+     "texto": "Hamã morre na forca que preparou para Mardoqueu.",
+     "ref": "Ester 7:10"
+    },
+    {
+     "nome": "A festa",
+     "texto": "O dia do luto vira festa, o Purim, lembrado até hoje.",
+     "ref": "Ester 9:22"
+    }
+   ]
+  },
+  {
+   "id": "amigos",
+   "titulo": "Os amigos de Jó",
+   "nota": "Eles acertaram quando ficaram calados ao lado dele. Erraram quando começaram a explicar.",
+   "itens": [
+    {
+     "nome": "O silêncio",
+     "texto": "Sete dias sentados no chão, sem dizer nada.",
+     "ref": "Jó 2:11-13"
+    },
+    {
+     "nome": "Elifaz",
+     "texto": "Diz que inocente não perece: Jó deve ter pecado.",
+     "ref": "Jó 4:7-8"
+    },
+    {
+     "nome": "Bildade",
+     "texto": "Sugere que os filhos morreram por culpa deles.",
+     "ref": "Jó 8:4"
+    },
+    {
+     "nome": "Zofar",
+     "texto": "Acha que Jó merecia até mais.",
+     "ref": "Jó 11:6"
+    },
+    {
+     "nome": "Eliú",
+     "texto": "Mais novo, fala por último. Diz que Deus também ensina pelo sofrimento.",
+     "ref": "Jó 36:15"
+    },
+    {
+     "nome": "A correção",
+     "texto": "Deus diz que os três amigos não falaram dele o que era certo.",
+     "ref": "Jó 42:7"
+    },
+    {
+     "nome": "A intercessão",
+     "texto": "Jó ora pelos amigos, e Deus muda a sorte dele.",
+     "ref": "Jó 42:10"
+    }
+   ]
+  },
+  {
+   "id": "respostas-jo",
+   "titulo": "O caminho de Jó",
+   "nota": "A pergunta “por quê?” não é respondida. Jó recebe outra coisa: um encontro com Deus.",
+   "itens": [
+    {
+     "nome": "Quem era",
+     "texto": "Homem íntegro, que temia a Deus.",
+     "ref": "Jó 1:1"
+    },
+    {
+     "nome": "A perda",
+     "texto": "Bens e filhos num só dia. Depois, a saúde.",
+     "ref": "Jó 1:20-21"
+    },
+    {
+     "nome": "O lamento",
+     "texto": "Ele amaldiçoa o dia em que nasceu.",
+     "ref": "Jó 3:1-3"
+    },
+    {
+     "nome": "A esperança",
+     "texto": "“Eu sei que o meu Redentor vive.”",
+     "ref": "Jó 19:25"
+    },
+    {
+     "nome": "A voz de Deus",
+     "texto": "Do meio da tempestade, Deus pergunta: onde você estava quando criei a terra?",
+     "ref": "Jó 38:1-4"
+    },
+    {
+     "nome": "O encontro",
+     "texto": "Antes Jó só ouvia falar; agora os olhos dele veem.",
+     "ref": "Jó 42:5"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Tiago lembra a paciência de Jó e a compaixão do Senhor.",
+     "ref": "Tiago 5:11"
+    }
+   ]
+  },
+  {
+   "id": "tipos-salmos",
+   "titulo": "Tipos de salmo",
+   "nota": "Cada estação da alma tem um salmo. Conhecer o tipo ajuda a orar com ele.",
+   "itens": [
+    {
+     "nome": "Louvor",
+     "texto": "Celebra quem Deus é.",
+     "ref": "Salmos 145:1-3"
+    },
+    {
+     "nome": "Lamento",
+     "texto": "Leva a dor a Deus sem disfarce.",
+     "ref": "Salmos 13:1-2"
+    },
+    {
+     "nome": "Confiança",
+     "texto": "Descansa no cuidado dele.",
+     "ref": "Salmos 23:1-4"
+    },
+    {
+     "nome": "Gratidão",
+     "texto": "Conta o que Deus já fez.",
+     "ref": "Salmos 30:1-3"
+    },
+    {
+     "nome": "Arrependimento",
+     "texto": "Confessa e pede um coração limpo.",
+     "ref": "Salmos 51:1-10"
+    },
+    {
+     "nome": "Sabedoria",
+     "texto": "Mostra dois caminhos, o do justo e o do mau.",
+     "ref": "Salmos 1:1-6"
+    },
+    {
+     "nome": "Reais",
+     "texto": "Falam do rei, e o Novo Testamento vê neles o Messias.",
+     "ref": "Salmos 2:6-8"
+    },
+    {
+     "nome": "Subida",
+     "texto": "Cantados no caminho de Jerusalém, do 120 ao 134.",
+     "ref": "Salmos 121:1-2"
+    }
+   ]
+  },
+  {
+   "id": "messianicos",
+   "titulo": "Jesus nos Salmos",
+   "nota": "Jesus disse que os Salmos falavam dele. Estes são alguns dos trechos que o Novo Testamento aponta.",
+   "itens": [
+    {
+     "nome": "O Filho",
+     "texto": "“Você é meu Filho.” Citado em Atos 13:33.",
+     "ref": "Salmos 2:7"
+    },
+    {
+     "nome": "A ressurreição",
+     "texto": "Deus não deixa o seu Santo na sepultura. Citado em Atos 2:27.",
+     "ref": "Salmos 16:10"
+    },
+    {
+     "nome": "O abandono",
+     "texto": "“Deus meu, Deus meu, por que me abandonaste?” Dito na cruz.",
+     "ref": "Salmos 22:1"
+    },
+    {
+     "nome": "As roupas",
+     "texto": "Os soldados as repartem por sorteio.",
+     "ref": "Salmos 22:18"
+    },
+    {
+     "nome": "A traição",
+     "texto": "O amigo que comia com ele se volta contra ele. Citado em João 13:18.",
+     "ref": "Salmos 41:9"
+    },
+    {
+     "nome": "O Senhor à direita",
+     "texto": "O salmo mais citado no Novo Testamento.",
+     "ref": "Salmos 110:1"
+    },
+    {
+     "nome": "A pedra rejeitada",
+     "texto": "Ela se torna a principal.",
+     "ref": "Salmos 118:22"
+    }
+   ]
+  },
+  {
+   "id": "autores-salmos",
+   "titulo": "Quem escreveu os Salmos",
+   "nota": "Os títulos antigos indicam os autores. Muitos salmos não dizem quem os escreveu.",
+   "itens": [
+    {
+     "nome": "Davi",
+     "texto": "O nome que mais aparece: 73 salmos nos títulos hebraicos.",
+     "ref": "Salmos 3"
+    },
+    {
+     "nome": "Asafe",
+     "texto": "Chefe dos cantores no tempo de Davi. Doze salmos.",
+     "ref": "Salmos 73"
+    },
+    {
+     "nome": "Filhos de Corá",
+     "texto": "Família de levitas que cantava no templo.",
+     "ref": "Salmos 42"
+    },
+    {
+     "nome": "Salomão",
+     "texto": "Dois salmos trazem o nome dele.",
+     "ref": "Salmos 127"
+    },
+    {
+     "nome": "Moisés",
+     "texto": "Autor do salmo que fala da vida breve.",
+     "ref": "Salmos 90"
+    },
+    {
+     "nome": "Etã",
+     "texto": "Canta a aliança com Davi e pergunta por ela.",
+     "ref": "Salmos 89"
+    },
+    {
+     "nome": "Hemã",
+     "texto": "O salmo mais escuro do livro, e mesmo assim uma oração.",
+     "ref": "Salmos 88"
+    }
+   ]
+  },
+  {
+   "id": "dois-caminhos",
+   "titulo": "O sábio e o tolo",
+   "nota": "Provérbios compara duas formas de viver. Os provérbios ensinam como a vida costuma funcionar; não são garantias automáticas.",
+   "itens": [
+    {
+     "nome": "O começo",
+     "texto": "O temor do Senhor é o princípio do conhecimento.",
+     "ref": "Provérbios 1:7"
+    },
+    {
+     "nome": "Ao ser corrigido",
+     "texto": "O sábio aprende; o tolo se irrita.",
+     "ref": "Provérbios 9:8-9"
+    },
+    {
+     "nome": "Com a raiva",
+     "texto": "O tolo solta tudo; o sábio se segura.",
+     "ref": "Provérbios 29:11"
+    },
+    {
+     "nome": "Com os amigos",
+     "texto": "Quem anda com sábios fica sábio.",
+     "ref": "Provérbios 13:20"
+    },
+    {
+     "nome": "Com o orgulho",
+     "texto": "A soberba vem antes da queda.",
+     "ref": "Provérbios 16:18"
+    },
+    {
+     "nome": "Com Deus",
+     "texto": "O sábio confia no Senhor e não só no próprio entendimento.",
+     "ref": "Provérbios 3:5-6"
+    }
+   ]
+  },
+  {
+   "id": "temas-proverbios",
+   "titulo": "Conselhos para o dia a dia",
+   "nota": "O livro passa por quase tudo que fazemos numa semana comum.",
+   "itens": [
+    {
+     "nome": "A língua",
+     "texto": "A resposta branda acalma a ira.",
+     "ref": "Provérbios 15:1"
+    },
+    {
+     "nome": "O trabalho",
+     "texto": "A formiga ensina o preguiçoso.",
+     "ref": "Provérbios 6:6-8"
+    },
+    {
+     "nome": "O dinheiro",
+     "texto": "Melhor pouco com justiça do que muito sem ela.",
+     "ref": "Provérbios 16:8"
+    },
+    {
+     "nome": "O próximo",
+     "texto": "Quem ajuda o pobre empresta a Deus.",
+     "ref": "Provérbios 19:17"
+    },
+    {
+     "nome": "A amizade",
+     "texto": "O amigo ama em todo tempo.",
+     "ref": "Provérbios 17:17"
+    },
+    {
+     "nome": "Os filhos",
+     "texto": "Ensinar cedo o caminho.",
+     "ref": "Provérbios 22:6"
+    },
+    {
+     "nome": "O coração",
+     "texto": "Guardar o coração, porque dele sai a vida.",
+     "ref": "Provérbios 4:23"
+    },
+    {
+     "nome": "Os planos",
+     "texto": "A pessoa planeja, e Deus dirige os passos.",
+     "ref": "Provérbios 16:9"
+    },
+    {
+     "nome": "A mulher de valor",
+     "texto": "Trabalha, cuida, ensina e teme a Deus.",
+     "ref": "Provérbios 31:30"
+    }
+   ]
+  },
+  {
+   "id": "vaidade",
+   "titulo": "O que Salomão experimentou",
+   "nota": "A palavra “vaidade” traduz um termo hebraico que lembra sopro ou vapor: aparece e some. A tradição atribui o livro a Salomão.",
+   "itens": [
+    {
+     "nome": "A sabedoria",
+     "texto": "Quem aumenta o saber aumenta a dor.",
+     "ref": "Eclesiastes 1:18"
+    },
+    {
+     "nome": "O prazer",
+     "texto": "Riso, vinho e festa não encheram o coração.",
+     "ref": "Eclesiastes 2:1-3"
+    },
+    {
+     "nome": "As obras",
+     "texto": "Casas, jardins e tanques, e no fim, vento.",
+     "ref": "Eclesiastes 2:4-11"
+    },
+    {
+     "nome": "O trabalho",
+     "texto": "Outro vai ficar com tudo o que ele juntou.",
+     "ref": "Eclesiastes 2:18-19"
+    },
+    {
+     "nome": "O dinheiro",
+     "texto": "Quem ama o dinheiro nunca se satisfaz.",
+     "ref": "Eclesiastes 5:10"
+    },
+    {
+     "nome": "A conclusão",
+     "texto": "Teme a Deus e guarda os mandamentos.",
+     "ref": "Eclesiastes 12:13"
+    }
+   ]
+  },
+  {
+   "id": "tempo-de-tudo",
+   "titulo": "Tempo para tudo",
+   "nota": "O poema do capítulo 3 põe lado a lado os opostos da vida. Nem tudo está na nossa mão.",
+   "itens": [
+    {
+     "nome": "Nascer e morrer",
+     "texto": "O começo e o fim não dependem de nós.",
+     "ref": "Eclesiastes 3:2"
+    },
+    {
+     "nome": "Chorar e rir",
+     "texto": "As duas coisas têm lugar.",
+     "ref": "Eclesiastes 3:4"
+    },
+    {
+     "nome": "Calar e falar",
+     "texto": "Sabedoria é conhecer a hora.",
+     "ref": "Eclesiastes 3:7"
+    },
+    {
+     "nome": "A eternidade",
+     "texto": "Deus a pôs no coração humano, mas não vemos a obra inteira.",
+     "ref": "Eclesiastes 3:11"
+    },
+    {
+     "nome": "O presente de Deus",
+     "texto": "Comer, beber e ver o bem do trabalho.",
+     "ref": "Eclesiastes 3:12-13"
+    },
+    {
+     "nome": "A juventude",
+     "texto": "Lembrar do Criador antes que cheguem os dias difíceis.",
+     "ref": "Eclesiastes 12:1"
+    }
+   ]
+  },
+  {
+   "id": "leituras-cantares",
+   "titulo": "Três jeitos de ler Cânticos",
+   "nota": "É uma coleção de poemas de amor. Judeus e cristãos leram o livro de mais de uma forma.",
+   "itens": [
+    {
+     "nome": "Amor de casal",
+     "texto": "A leitura mais direta: o namoro e o casamento como presente de Deus.",
+     "ref": "Cânticos 4:9-10"
+    },
+    {
+     "nome": "Deus e Israel",
+     "texto": "A leitura judaica antiga, porque os profetas falam de Deus como marido.",
+     "ref": "Isaías 54:5"
+    },
+    {
+     "nome": "Cristo e a Igreja",
+     "texto": "Muitos cristãos veem aqui um retrato desse amor.",
+     "ref": "Efésios 5:25-27"
+    },
+    {
+     "nome": "A paciência",
+     "texto": "Um refrão pede: não despertem o amor antes da hora.",
+     "ref": "Cânticos 2:7"
+    },
+    {
+     "nome": "A entrega",
+     "texto": "“O meu amado é meu, e eu sou dele.”",
+     "ref": "Cânticos 2:16"
+    },
+    {
+     "nome": "As raposinhas",
+     "texto": "Coisas pequenas estragam a vinha em flor.",
+     "ref": "Cânticos 2:15"
+    },
+    {
+     "nome": "A força do amor",
+     "texto": "Forte como a morte; as águas não o apagam.",
+     "ref": "Cânticos 8:6-7"
+    }
+   ]
+  },
+  {
+   "id": "servo",
+   "titulo": "O Servo do Senhor",
+   "nota": "Quatro poemas de Isaías falam de um Servo que sofre para salvar. O Novo Testamento reconhece nele Jesus.",
+   "itens": [
+    {
+     "nome": "Primeiro poema",
+     "texto": "Ele traz justiça sem gritar e não quebra a cana rachada.",
+     "ref": "Isaías 42:1-4"
+    },
+    {
+     "nome": "Segundo poema",
+     "texto": "Será luz para as nações.",
+     "ref": "Isaías 49:5-6"
+    },
+    {
+     "nome": "Terceiro poema",
+     "texto": "Oferece as costas aos que batem.",
+     "ref": "Isaías 50:4-7"
+    },
+    {
+     "nome": "Quarto poema",
+     "texto": "Foi ferido pelos nossos pecados.",
+     "ref": "Isaías 53:4-6"
+    },
+    {
+     "nome": "O silêncio",
+     "texto": "Como ovelha muda, não abriu a boca.",
+     "ref": "Isaías 53:7"
+    },
+    {
+     "nome": "A vitória",
+     "texto": "Depois do sofrimento, verá o fruto.",
+     "ref": "Isaías 53:10-11"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Filipe parte deste texto para anunciar Jesus ao etíope.",
+     "ref": "Atos 8:32-35"
+    }
+   ]
+  },
+  {
+   "id": "chamado-isaias",
+   "titulo": "O chamado de Isaías",
+   "nota": "No ano em que o rei morreu, o profeta viu o Rei que não morre.",
+   "itens": [
+    {
+     "nome": "A visão",
+     "texto": "O Senhor num trono alto.",
+     "ref": "Isaías 6:1"
+    },
+    {
+     "nome": "O canto",
+     "texto": "Santo, santo, santo.",
+     "ref": "Isaías 6:3"
+    },
+    {
+     "nome": "A confissão",
+     "texto": "“Sou homem de lábios impuros.”",
+     "ref": "Isaías 6:5"
+    },
+    {
+     "nome": "O perdão",
+     "texto": "Uma brasa do altar toca a boca dele.",
+     "ref": "Isaías 6:6-7"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "“Eis-me aqui, envia-me.”",
+     "ref": "Isaías 6:8"
+    },
+    {
+     "nome": "A missão difícil",
+     "texto": "Muitos ouviriam sem entender.",
+     "ref": "Isaías 6:9-10"
+    }
+   ]
+  },
+  {
+   "id": "promessas-isaias",
+   "titulo": "Promessas que chegam a Jesus",
+   "nota": "Isaías escreveu cerca de sete séculos antes de Cristo.",
+   "itens": [
+    {
+     "nome": "O nascimento",
+     "texto": "A virgem terá um filho, Emanuel.",
+     "ref": "Isaías 7:14"
+    },
+    {
+     "nome": "Os nomes",
+     "texto": "Maravilhoso Conselheiro, Deus Forte, Príncipe da Paz.",
+     "ref": "Isaías 9:6"
+    },
+    {
+     "nome": "A família",
+     "texto": "Um ramo do tronco de Jessé, pai de Davi.",
+     "ref": "Isaías 11:1-2"
+    },
+    {
+     "nome": "O mensageiro",
+     "texto": "A voz que clama: preparem o caminho.",
+     "ref": "Isaías 40:3"
+    },
+    {
+     "nome": "A missão",
+     "texto": "Boas-novas aos pobres. Jesus leu este trecho em Nazaré.",
+     "ref": "Isaías 61:1-2"
+    },
+    {
+     "nome": "O fim",
+     "texto": "Novos céus e nova terra.",
+     "ref": "Isaías 65:17"
+    }
+   ]
+  },
+  {
+   "id": "sinais-jeremias",
+   "titulo": "Mensagens que se podiam ver",
+   "nota": "Deus mandou Jeremias usar objetos e gestos. O povo talvez esquecesse um discurso, mas não uma cena.",
+   "itens": [
+    {
+     "nome": "O cinto de linho",
+     "texto": "Escondido e estragado, como o orgulho de Judá.",
+     "ref": "Jeremias 13:7-9"
+    },
+    {
+     "nome": "O oleiro",
+     "texto": "O barro que se estragou vira outro vaso na mão dele.",
+     "ref": "Jeremias 18:3-6"
+    },
+    {
+     "nome": "O vaso quebrado",
+     "texto": "Um vaso partido em público: assim ficaria a cidade.",
+     "ref": "Jeremias 19:10-11"
+    },
+    {
+     "nome": "Os figos",
+     "texto": "Bons e ruins, como os que foram e os que ficaram.",
+     "ref": "Jeremias 24:3-7"
+    },
+    {
+     "nome": "O jugo",
+     "texto": "O profeta anda com uma canga: aceitem o domínio da Babilônia.",
+     "ref": "Jeremias 27:2-8"
+    },
+    {
+     "nome": "O campo comprado",
+     "texto": "Com a cidade cercada, ele compra terra: ainda haverá futuro.",
+     "ref": "Jeremias 32:9-15"
+    }
+   ]
+  },
+  {
+   "id": "vida-jeremias",
+   "titulo": "A vida de Jeremias",
+   "nota": "Pregou por uns quarenta anos e viu quase ninguém mudar. Continuou fiel.",
+   "itens": [
+    {
+     "nome": "Chamado cedo",
+     "texto": "Deus o conhecia antes de ele nascer.",
+     "ref": "Jeremias 1:5-7"
+    },
+    {
+     "nome": "Sozinho",
+     "texto": "Deus o manda não se casar, como sinal.",
+     "ref": "Jeremias 16:2"
+    },
+    {
+     "nome": "Preso ao tronco",
+     "texto": "Um sacerdote manda bater nele.",
+     "ref": "Jeremias 20:1-2"
+    },
+    {
+     "nome": "A crise",
+     "texto": "Quis parar, mas a palavra ardia como fogo nos ossos.",
+     "ref": "Jeremias 20:9"
+    },
+    {
+     "nome": "O livro queimado",
+     "texto": "O rei corta e queima o rolo; Jeremias dita outro.",
+     "ref": "Jeremias 36:23-28"
+    },
+    {
+     "nome": "No poço",
+     "texto": "Afunda na lama até ser tirado por Ebede-Meleque.",
+     "ref": "Jeremias 38:6-13"
+    },
+    {
+     "nome": "A nova aliança",
+     "texto": "A lei escrita no coração.",
+     "ref": "Jeremias 31:31-33"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Na ceia, ele fala da nova aliança no seu sangue.",
+     "ref": "Lucas 22:20"
+    }
+   ]
+  },
+  {
+   "id": "poema-dor",
+   "titulo": "Como o lamento foi escrito",
+   "nota": "São cinco poemas sobre a queda de Jerusalém. Os quatro primeiros seguem a ordem do alfabeto hebraico, como quem conta a dor de A a Z.",
+   "itens": [
+    {
+     "nome": "Primeiro poema",
+     "texto": "A cidade cheia agora está sozinha.",
+     "ref": "Lamentações 1:1"
+    },
+    {
+     "nome": "Segundo poema",
+     "texto": "O dia da ira do Senhor.",
+     "ref": "Lamentações 2:1"
+    },
+    {
+     "nome": "Terceiro poema",
+     "texto": "No centro do livro, a esperança.",
+     "ref": "Lamentações 3:21-23"
+    },
+    {
+     "nome": "Quarto poema",
+     "texto": "A fome e o horror do cerco.",
+     "ref": "Lamentações 4:4"
+    },
+    {
+     "nome": "Quinto poema",
+     "texto": "A oração da comunidade: faze-nos voltar.",
+     "ref": "Lamentações 5:21"
+    },
+    {
+     "nome": "Esperar",
+     "texto": "É bom esperar em silêncio a salvação do Senhor.",
+     "ref": "Lamentações 3:25-26"
+    },
+    {
+     "nome": "Voltar",
+     "texto": "Examinar os caminhos e voltar para Deus.",
+     "ref": "Lamentações 3:40-41"
+    }
+   ]
+  },
+  {
    "id": "coracao",
    "titulo": "Coração de pedra, coração de carne",
    "nota": "A promessa central de Ezequiel 36.",
@@ -7549,6 +8680,159 @@
    ]
   },
   {
+   "id": "gafanhotos",
+   "titulo": "Da praga à promessa",
+   "nota": "Uma nuvem de gafanhotos acabou com a colheita. Joel viu nela um aviso maior.",
+   "itens": [
+    {
+     "nome": "A praga",
+     "texto": "O que um deixou, o outro comeu.",
+     "ref": "Joel 1:4"
+    },
+    {
+     "nome": "O chamado",
+     "texto": "Chorar, jejuar e reunir todo o povo.",
+     "ref": "Joel 1:13-14"
+    },
+    {
+     "nome": "O dia do Senhor",
+     "texto": "Dia grande e terrível. Quem o pode suportar?",
+     "ref": "Joel 2:11"
+    },
+    {
+     "nome": "A volta",
+     "texto": "Rasguem o coração, e não as roupas.",
+     "ref": "Joel 2:12-13"
+    },
+    {
+     "nome": "A restauração",
+     "texto": "Deus devolve os anos que o gafanhoto comeu.",
+     "ref": "Joel 2:25"
+    },
+    {
+     "nome": "O Espírito",
+     "texto": "Derramado sobre filhos, filhas, velhos e jovens.",
+     "ref": "Joel 2:28-29"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "No Pentecostes, Pedro diz: é isto que Joel anunciou.",
+     "ref": "Atos 2:16-18"
+    }
+   ]
+  },
+  {
+   "id": "visoes-amos",
+   "titulo": "As visões de Amós",
+   "nota": "Amós era criador de ovelhas no sul e foi enviado ao norte, num tempo de riqueza e injustiça.",
+   "itens": [
+    {
+     "nome": "Gafanhotos",
+     "texto": "Amós intercede, e Deus volta atrás.",
+     "ref": "Amós 7:1-3"
+    },
+    {
+     "nome": "Fogo",
+     "texto": "Outra vez ele pede por Israel.",
+     "ref": "Amós 7:4-6"
+    },
+    {
+     "nome": "O prumo",
+     "texto": "A linha do pedreiro mostra a parede torta.",
+     "ref": "Amós 7:7-8"
+    },
+    {
+     "nome": "Frutos maduros",
+     "texto": "O fim chegou para Israel.",
+     "ref": "Amós 8:1-2"
+    },
+    {
+     "nome": "O altar",
+     "texto": "Ninguém escapa do juízo.",
+     "ref": "Amós 9:1"
+    },
+    {
+     "nome": "A tenda de Davi",
+     "texto": "O livro fecha com a promessa de levantar o que caiu.",
+     "ref": "Amós 9:11"
+    }
+   ]
+  },
+  {
+   "id": "justica-amos",
+   "titulo": "O que Deus cobrava",
+   "nota": "O culto estava cheio, e a rua, cheia de injustiça.",
+   "itens": [
+    {
+     "nome": "O pobre vendido",
+     "texto": "Trocavam gente por um par de sandálias.",
+     "ref": "Amós 2:6-7"
+    },
+    {
+     "nome": "O luxo indiferente",
+     "texto": "Viviam no conforto sem se importar com a ruína do povo.",
+     "ref": "Amós 6:4-6"
+    },
+    {
+     "nome": "A balança falsa",
+     "texto": "Diminuíam a medida e aumentavam o preço.",
+     "ref": "Amós 8:4-6"
+    },
+    {
+     "nome": "O culto vazio",
+     "texto": "Deus recusa as festas e os cânticos.",
+     "ref": "Amós 5:21-23"
+    },
+    {
+     "nome": "O pedido",
+     "texto": "Que a justiça corra como um rio.",
+     "ref": "Amós 5:24"
+    },
+    {
+     "nome": "O convite",
+     "texto": "Busquem o bem, e não o mal, para viver.",
+     "ref": "Amós 5:14"
+    }
+   ]
+  },
+  {
+   "id": "edom",
+   "titulo": "Edom, o irmão que não ajudou",
+   "nota": "Edom vem de Esaú, e Israel, de Jacó. Quando Jerusalém caiu, o irmão ficou do lado dos inimigos.",
+   "itens": [
+    {
+     "nome": "Dois irmãos",
+     "texto": "A briga começou ainda na barriga de Rebeca.",
+     "ref": "Gênesis 25:22-26"
+    },
+    {
+     "nome": "O orgulho",
+     "texto": "Moravam nas alturas das rochas e se achavam seguros.",
+     "ref": "Obadias 1:3-4"
+    },
+    {
+     "nome": "A omissão",
+     "texto": "Ficaram olhando, como um dos inimigos.",
+     "ref": "Obadias 1:11"
+    },
+    {
+     "nome": "A traição",
+     "texto": "Barraram os fugitivos na encruzilhada.",
+     "ref": "Obadias 1:14"
+    },
+    {
+     "nome": "A medida",
+     "texto": "Como você fez, farão com você.",
+     "ref": "Obadias 1:15"
+    },
+    {
+     "nome": "O final",
+     "texto": "O reino será do Senhor.",
+     "ref": "Obadias 1:21"
+    }
+   ]
+  },
+  {
    "id": "jonas",
    "titulo": "O caminho de Jonas",
    "nota": "Deus mandou para o leste, e ele comprou passagem para o oeste. O lugar de Társis é discutido; muitos pensam na Espanha.",
@@ -7588,6 +8872,307 @@
      "nome": "Jesus em foco",
      "texto": "Jesus comparou os três dias de Jonas com a sua morte e ressurreição.",
      "ref": "Mateus 12:39-41"
+    }
+   ]
+  },
+  {
+   "id": "justica-miqueias",
+   "titulo": "O que o Senhor pede",
+   "nota": "Miqueias, do interior, falou aos grandes de Samaria e de Jerusalém.",
+   "itens": [
+    {
+     "nome": "A cobiça",
+     "texto": "Planejam o mal na cama e o fazem de manhã.",
+     "ref": "Miqueias 2:1-2"
+    },
+    {
+     "nome": "Os líderes",
+     "texto": "Julgam por suborno e ensinam por pagamento.",
+     "ref": "Miqueias 3:11"
+    },
+    {
+     "nome": "A pergunta",
+     "texto": "Com que me apresentarei ao Senhor?",
+     "ref": "Miqueias 6:6-7"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "Praticar a justiça, amar a misericórdia e andar humildemente com Deus.",
+     "ref": "Miqueias 6:8"
+    },
+    {
+     "nome": "O perdão",
+     "texto": "Lança os pecados no fundo do mar.",
+     "ref": "Miqueias 7:18-19"
+    }
+   ]
+  },
+  {
+   "id": "belem",
+   "titulo": "De Belém sairá o Rei",
+   "nota": "Cerca de sete séculos antes, o profeta dá o nome da cidade.",
+   "itens": [
+    {
+     "nome": "A cidade pequena",
+     "texto": "De Belém sairá o que vai governar Israel.",
+     "ref": "Miqueias 5:2"
+    },
+    {
+     "nome": "O pastor",
+     "texto": "Ele vai cuidar do rebanho na força do Senhor.",
+     "ref": "Miqueias 5:4"
+    },
+    {
+     "nome": "A paz",
+     "texto": "As espadas viram enxadas.",
+     "ref": "Miqueias 4:3"
+    },
+    {
+     "nome": "A consulta",
+     "texto": "Os estudiosos citam Miqueias a Herodes.",
+     "ref": "Mateus 2:4-6"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Maria e José vão a Belém por causa do recenseamento, e ele nasce ali.",
+     "ref": "Lucas 2:4-7"
+    }
+   ]
+  },
+  {
+   "id": "ninive",
+   "titulo": "Nínive, cem anos depois de Jonas",
+   "nota": "Nínive tinha se arrependido com Jonas. Depois voltou à violência, e desta vez não há “quarenta dias”.",
+   "itens": [
+    {
+     "nome": "Antes",
+     "texto": "Com Jonas, a cidade creu em Deus e jejuou.",
+     "ref": "Jonas 3:5"
+    },
+    {
+     "nome": "Deus é paciente",
+     "texto": "Tarda em irar-se, mas não trata o culpado como inocente.",
+     "ref": "Naum 1:3"
+    },
+    {
+     "nome": "Deus é abrigo",
+     "texto": "É bom, fortaleza no dia da angústia.",
+     "ref": "Naum 1:7"
+    },
+    {
+     "nome": "A boa notícia",
+     "texto": "Os pés de quem anuncia a paz.",
+     "ref": "Naum 1:15"
+    },
+    {
+     "nome": "A cidade de sangue",
+     "texto": "Cheia de mentira e roubo.",
+     "ref": "Naum 3:1"
+    },
+    {
+     "nome": "A queda",
+     "texto": "Todos os que ouvem batem palmas, porque todos sofreram com ela.",
+     "ref": "Naum 3:19"
+    }
+   ]
+  },
+  {
+   "id": "perguntas-habacuque",
+   "titulo": "A conversa de Habacuque com Deus",
+   "nota": "Aqui o profeta não fala ao povo em nome de Deus. Ele leva as suas perguntas a Deus.",
+   "itens": [
+    {
+     "nome": "Primeira pergunta",
+     "texto": "Até quando vou clamar sem que me ouças?",
+     "ref": "Habacuque 1:2-4"
+    },
+    {
+     "nome": "Primeira resposta",
+     "texto": "Deus vai usar os babilônios.",
+     "ref": "Habacuque 1:5-6"
+    },
+    {
+     "nome": "Segunda pergunta",
+     "texto": "Como pode usar um povo pior do que nós?",
+     "ref": "Habacuque 1:13"
+    },
+    {
+     "nome": "A espera",
+     "texto": "Ele sobe à torre de vigia para ver o que Deus dirá.",
+     "ref": "Habacuque 2:1"
+    },
+    {
+     "nome": "Segunda resposta",
+     "texto": "O justo viverá pela sua fé.",
+     "ref": "Habacuque 2:4"
+    },
+    {
+     "nome": "A fé",
+     "texto": "Ainda que a figueira não floresça, ele se alegra no Senhor.",
+     "ref": "Habacuque 3:17-18"
+    },
+    {
+     "nome": "Em Paulo",
+     "texto": "Esta frase abre a explicação do evangelho aos romanos.",
+     "ref": "Romanos 1:17"
+    }
+   ]
+  },
+  {
+   "id": "dia-senhor",
+   "titulo": "O dia do Senhor em Sofonias",
+   "nota": "O livro começa com o juízo mais duro e termina com Deus cantando.",
+   "itens": [
+    {
+     "nome": "O aviso",
+     "texto": "O grande dia está perto.",
+     "ref": "Sofonias 1:14-15"
+    },
+    {
+     "nome": "Os acomodados",
+     "texto": "Os que dizem: o Senhor não faz bem nem mal.",
+     "ref": "Sofonias 1:12"
+    },
+    {
+     "nome": "A ilusão",
+     "texto": "Prata e ouro não livram ninguém.",
+     "ref": "Sofonias 1:18"
+    },
+    {
+     "nome": "O convite",
+     "texto": "Busquem o Senhor, busquem a humildade.",
+     "ref": "Sofonias 2:3"
+    },
+    {
+     "nome": "O povo humilde",
+     "texto": "Deus deixa um povo simples que confia nele.",
+     "ref": "Sofonias 3:12"
+    },
+    {
+     "nome": "O canto",
+     "texto": "Deus se alegra com o seu povo e canta.",
+     "ref": "Sofonias 3:17"
+    }
+   ]
+  },
+  {
+   "id": "mensagens-ageu",
+   "titulo": "Quatro mensagens em quatro meses",
+   "nota": "O templo estava parado havia mais de quinze anos. Ageu data cada recado, e o povo voltou ao trabalho em menos de um mês.",
+   "itens": [
+    {
+     "nome": "Primeira mensagem",
+     "texto": "A casa de vocês está pronta, e a minha, em ruínas.",
+     "ref": "Ageu 1:3-4"
+    },
+    {
+     "nome": "O exame",
+     "texto": "Semearam muito e colheram pouco. Pensem nisso.",
+     "ref": "Ageu 1:5-7"
+    },
+    {
+     "nome": "A reação",
+     "texto": "O povo obedece e recomeça.",
+     "ref": "Ageu 1:12-14"
+    },
+    {
+     "nome": "Segunda mensagem",
+     "texto": "Coragem: a glória desta casa será maior.",
+     "ref": "Ageu 2:4-9"
+    },
+    {
+     "nome": "Terceira mensagem",
+     "texto": "A partir de hoje eu abençoo vocês.",
+     "ref": "Ageu 2:18-19"
+    },
+    {
+     "nome": "Quarta mensagem",
+     "texto": "Zorobabel é como o anel de selar na mão de Deus.",
+     "ref": "Ageu 2:23"
+    }
+   ]
+  },
+  {
+   "id": "visoes-zacarias",
+   "titulo": "As visões da noite",
+   "nota": "Numa só noite, oito visões dizem ao povo que Deus não se esqueceu de Jerusalém.",
+   "itens": [
+    {
+     "nome": "Os cavalos",
+     "texto": "Percorrem a terra; Deus ainda ama Sião.",
+     "ref": "Zacarias 1:8-14"
+    },
+    {
+     "nome": "Chifres e ferreiros",
+     "texto": "Os que feriram Judá serão derrubados.",
+     "ref": "Zacarias 1:18-21"
+    },
+    {
+     "nome": "A corda de medir",
+     "texto": "Jerusalém ficará sem muros, e Deus será o muro de fogo.",
+     "ref": "Zacarias 2:1-5"
+    },
+    {
+     "nome": "As roupas de Josué",
+     "texto": "O sumo sacerdote recebe vestes limpas.",
+     "ref": "Zacarias 3:3-4"
+    },
+    {
+     "nome": "O candelabro",
+     "texto": "Não por força nem por poder, mas pelo meu Espírito.",
+     "ref": "Zacarias 4:2-6"
+    },
+    {
+     "nome": "O rolo que voa",
+     "texto": "A maldição alcança o ladrão e o que jura falso.",
+     "ref": "Zacarias 5:1-4"
+    },
+    {
+     "nome": "A mulher no cesto",
+     "texto": "A maldade é levada para longe.",
+     "ref": "Zacarias 5:5-11"
+    },
+    {
+     "nome": "Os quatro carros",
+     "texto": "Saem por toda a terra a mando de Deus.",
+     "ref": "Zacarias 6:1-8"
+    }
+   ]
+  },
+  {
+   "id": "messias-zacarias",
+   "titulo": "O Messias em Zacarias",
+   "nota": "Os Evangelhos voltam a este livro ao contar a última semana de Jesus.",
+   "itens": [
+    {
+     "nome": "O Rei humilde",
+     "texto": "Vem montado num jumento.",
+     "ref": "Zacarias 9:9"
+    },
+    {
+     "nome": "A entrada",
+     "texto": "Jesus entra em Jerusalém assim.",
+     "ref": "Mateus 21:4-5"
+    },
+    {
+     "nome": "Trinta moedas",
+     "texto": "O preço pago pelo pastor.",
+     "ref": "Zacarias 11:12-13"
+    },
+    {
+     "nome": "O traspassado",
+     "texto": "Olharão para aquele a quem traspassaram.",
+     "ref": "Zacarias 12:10"
+    },
+    {
+     "nome": "A fonte",
+     "texto": "Aberta para limpar o pecado.",
+     "ref": "Zacarias 13:1"
+    },
+    {
+     "nome": "O pastor ferido",
+     "texto": "As ovelhas se espalham. Jesus cita isto na noite da prisão.",
+     "ref": "Zacarias 13:7"
     }
    ]
   },
@@ -8141,6 +9726,221 @@
      "nome": "Como pregar",
      "texto": "Gente ferida, de fora e improvável entrou na história do Salvador.",
      "ref": "Mateus 1:1-17"
+    }
+   ]
+  },
+  {
+   "id": "dia-cafarnaum",
+   "titulo": "Um dia com Jesus em Cafarnaum",
+   "nota": "Marcos conta rápido, e “logo” é a palavra dele. O primeiro capítulo mostra um dia inteiro de Jesus.",
+   "itens": [
+    {
+     "nome": "Na sinagoga",
+     "texto": "Ensina com autoridade, e todos se admiram.",
+     "ref": "Marcos 1:21-22"
+    },
+    {
+     "nome": "O espírito mau",
+     "texto": "Obedece à ordem de sair.",
+     "ref": "Marcos 1:23-26"
+    },
+    {
+     "nome": "Na casa de Pedro",
+     "texto": "Jesus pega a sogra dele pela mão, e a febre passa.",
+     "ref": "Marcos 1:29-31"
+    },
+    {
+     "nome": "À tarde",
+     "texto": "A cidade toda se junta à porta.",
+     "ref": "Marcos 1:32-34"
+    },
+    {
+     "nome": "De madrugada",
+     "texto": "Ainda escuro, ele sai sozinho para orar.",
+     "ref": "Marcos 1:35"
+    },
+    {
+     "nome": "A decisão",
+     "texto": "Todos o procuram, e ele segue para outras cidades.",
+     "ref": "Marcos 1:36-38"
+    }
+   ]
+  },
+  {
+   "id": "servo-marcos",
+   "titulo": "O Filho do Homem que veio servir",
+   "nota": "Três vezes Jesus anuncia a cruz. Três vezes os discípulos não entendem, e ele ensina de novo.",
+   "itens": [
+    {
+     "nome": "A pergunta",
+     "texto": "Quem vocês dizem que eu sou?",
+     "ref": "Marcos 8:29"
+    },
+    {
+     "nome": "Primeiro anúncio",
+     "texto": "Pedro repreende Jesus e é repreendido.",
+     "ref": "Marcos 8:31-33"
+    },
+    {
+     "nome": "A lição",
+     "texto": "Negar a si mesmo e tomar a cruz.",
+     "ref": "Marcos 8:34-35"
+    },
+    {
+     "nome": "Segundo anúncio",
+     "texto": "Eles discutiam quem era o maior.",
+     "ref": "Marcos 9:31-34"
+    },
+    {
+     "nome": "A lição da criança",
+     "texto": "Quem quer ser o primeiro seja o servo de todos.",
+     "ref": "Marcos 9:35-37"
+    },
+    {
+     "nome": "Terceiro anúncio",
+     "texto": "Tiago e João pedem os lugares de honra.",
+     "ref": "Marcos 10:33-37"
+    },
+    {
+     "nome": "O centro do livro",
+     "texto": "Veio para servir e dar a vida em resgate de muitos.",
+     "ref": "Marcos 10:45"
+    },
+    {
+     "nome": "Aos pés da cruz",
+     "texto": "Um oficial romano reconhece o Filho de Deus.",
+     "ref": "Marcos 15:39"
+    }
+   ]
+  },
+  {
+   "id": "cancoes-natal",
+   "titulo": "As canções do nascimento",
+   "nota": "Os dois primeiros capítulos de Lucas são cheios de louvor. Algumas canções ficaram conhecidas pelo nome em latim.",
+   "itens": [
+    {
+     "nome": "Isabel",
+     "texto": "Bendita é você entre as mulheres.",
+     "ref": "Lucas 1:41-42"
+    },
+    {
+     "nome": "Maria",
+     "texto": "O Magnificat: a minha alma engrandece ao Senhor.",
+     "ref": "Lucas 1:46-49"
+    },
+    {
+     "nome": "Zacarias",
+     "texto": "O Benedictus: bendito o Senhor, que visitou o seu povo.",
+     "ref": "Lucas 1:68-69"
+    },
+    {
+     "nome": "Os anjos",
+     "texto": "Glória a Deus nas alturas.",
+     "ref": "Lucas 2:13-14"
+    },
+    {
+     "nome": "Simeão",
+     "texto": "Meus olhos já viram a tua salvação.",
+     "ref": "Lucas 2:28-32"
+    },
+    {
+     "nome": "Ana",
+     "texto": "Viúva idosa, fala do menino a todos.",
+     "ref": "Lucas 2:36-38"
+    }
+   ]
+  },
+  {
+   "id": "excluidos",
+   "titulo": "Os que Jesus aproximou",
+   "nota": "Lucas repara em quem ficava do lado de fora.",
+   "itens": [
+    {
+     "nome": "Os pastores",
+     "texto": "São os primeiros a saber do nascimento.",
+     "ref": "Lucas 2:8-11"
+    },
+    {
+     "nome": "O leproso",
+     "texto": "Jesus toca nele.",
+     "ref": "Lucas 5:12-13"
+    },
+    {
+     "nome": "A viúva de Naim",
+     "texto": "Ele se compadece e devolve o filho.",
+     "ref": "Lucas 7:12-15"
+    },
+    {
+     "nome": "A mulher perdoada",
+     "texto": "Chora aos pés dele na casa do fariseu.",
+     "ref": "Lucas 7:37-48"
+    },
+    {
+     "nome": "As discípulas",
+     "texto": "Mulheres acompanham e sustentam o grupo.",
+     "ref": "Lucas 8:1-3"
+    },
+    {
+     "nome": "O samaritano",
+     "texto": "O estrangeiro é o exemplo de amor.",
+     "ref": "Lucas 10:33-37"
+    },
+    {
+     "nome": "Os dez leprosos",
+     "texto": "Só um volta para agradecer, e era samaritano.",
+     "ref": "Lucas 17:15-16"
+    },
+    {
+     "nome": "Zaqueu",
+     "texto": "Veio buscar e salvar o que estava perdido.",
+     "ref": "Lucas 19:9-10"
+    },
+    {
+     "nome": "O ladrão na cruz",
+     "texto": "“Hoje você estará comigo no paraíso.”",
+     "ref": "Lucas 23:42-43"
+    }
+   ]
+  },
+  {
+   "id": "oracao-lucas",
+   "titulo": "Jesus em oração",
+   "nota": "Lucas mostra Jesus orando antes dos grandes momentos.",
+   "itens": [
+    {
+     "nome": "No batismo",
+     "texto": "O céu se abre enquanto ele ora.",
+     "ref": "Lucas 3:21-22"
+    },
+    {
+     "nome": "No meio da correria",
+     "texto": "Retirava-se para lugares desertos.",
+     "ref": "Lucas 5:15-16"
+    },
+    {
+     "nome": "Antes de escolher os doze",
+     "texto": "Uma noite inteira.",
+     "ref": "Lucas 6:12-13"
+    },
+    {
+     "nome": "Na transfiguração",
+     "texto": "O rosto dele muda enquanto ora.",
+     "ref": "Lucas 9:28-29"
+    },
+    {
+     "nome": "Ao ensinar",
+     "texto": "“Senhor, ensina-nos a orar.”",
+     "ref": "Lucas 11:1"
+    },
+    {
+     "nome": "No Getsêmani",
+     "texto": "Não a minha vontade, mas a tua.",
+     "ref": "Lucas 22:41-42"
+    },
+    {
+     "nome": "Na cruz",
+     "texto": "“Pai, nas tuas mãos entrego o meu espírito.”",
+     "ref": "Lucas 23:46"
     }
    ]
   },
@@ -8872,6 +10672,211 @@
    ]
   },
   {
+   "id": "problemas-corinto",
+   "titulo": "Os problemas de Corinto",
+   "nota": "Uma igreja cheia de dons e de confusão. Paulo responde caso por caso, e sempre volta a Cristo.",
+   "itens": [
+    {
+     "nome": "Partidos",
+     "texto": "Eu sou de Paulo, eu sou de Apolo. Cristo está dividido?",
+     "ref": "1 Coríntios 1:12-13"
+    },
+    {
+     "nome": "Imoralidade",
+     "texto": "Toleravam o que nem os de fora aceitavam.",
+     "ref": "1 Coríntios 5:1-2"
+    },
+    {
+     "nome": "Processos",
+     "texto": "Irmão contra irmão no tribunal.",
+     "ref": "1 Coríntios 6:5-7"
+    },
+    {
+     "nome": "Casamento",
+     "texto": "Conselhos para casados, solteiros e viúvas.",
+     "ref": "1 Coríntios 7:7-9"
+    },
+    {
+     "nome": "Comida de ídolos",
+     "texto": "A liberdade não pode fazer o irmão tropeçar.",
+     "ref": "1 Coríntios 8:9"
+    },
+    {
+     "nome": "A ceia",
+     "texto": "Uns passavam fome, e outros se embriagavam.",
+     "ref": "1 Coríntios 11:20-22"
+    },
+    {
+     "nome": "Os dons",
+     "texto": "Um só corpo, muitos membros.",
+     "ref": "1 Coríntios 12:12"
+    },
+    {
+     "nome": "A ressurreição",
+     "texto": "Se Cristo não ressuscitou, a fé é vazia.",
+     "ref": "1 Coríntios 15:14"
+    }
+   ]
+  },
+  {
+   "id": "amor-corintios",
+   "titulo": "O caminho mais excelente",
+   "nota": "O capítulo 13 fica entre dois capítulos sobre dons. Sem amor, nenhum deles vale.",
+   "itens": [
+    {
+     "nome": "Sem amor",
+     "texto": "Línguas, profecia e fé viram barulho.",
+     "ref": "1 Coríntios 13:1-2"
+    },
+    {
+     "nome": "O que ele é",
+     "texto": "Paciente e bondoso.",
+     "ref": "1 Coríntios 13:4"
+    },
+    {
+     "nome": "O que ele não faz",
+     "texto": "Não busca o próprio interesse nem guarda rancor.",
+     "ref": "1 Coríntios 13:5"
+    },
+    {
+     "nome": "O que ele suporta",
+     "texto": "Tudo sofre, tudo crê, tudo espera.",
+     "ref": "1 Coríntios 13:7"
+    },
+    {
+     "nome": "Quanto dura",
+     "texto": "O amor nunca acaba.",
+     "ref": "1 Coríntios 13:8"
+    },
+    {
+     "nome": "O maior",
+     "texto": "Fé, esperança e amor; o maior é o amor.",
+     "ref": "1 Coríntios 13:13"
+    }
+   ]
+  },
+  {
+   "id": "ressurreicao",
+   "titulo": "A ressurreição em 1 Coríntios 15",
+   "nota": "O texto mais longo da Bíblia sobre o assunto, escrito poucas décadas depois dos fatos.",
+   "itens": [
+    {
+     "nome": "O evangelho",
+     "texto": "Morreu, foi sepultado e ressuscitou.",
+     "ref": "1 Coríntios 15:3-4"
+    },
+    {
+     "nome": "As testemunhas",
+     "texto": "Mais de quinhentos irmãos, a maioria ainda viva.",
+     "ref": "1 Coríntios 15:5-8"
+    },
+    {
+     "nome": "As primícias",
+     "texto": "Ele é o primeiro de uma colheita.",
+     "ref": "1 Coríntios 15:20"
+    },
+    {
+     "nome": "Adão e Cristo",
+     "texto": "Em um todos morrem; no outro, a vida.",
+     "ref": "1 Coríntios 15:21-22"
+    },
+    {
+     "nome": "A semente",
+     "texto": "Semeia-se um corpo fraco, e ele ressuscita com poder.",
+     "ref": "1 Coríntios 15:42-44"
+    },
+    {
+     "nome": "A vitória",
+     "texto": "Onde está, ó morte, a sua vitória?",
+     "ref": "1 Coríntios 15:54-57"
+    },
+    {
+     "nome": "Na prática",
+     "texto": "Por isso, sejam firmes: o trabalho no Senhor não é em vão.",
+     "ref": "1 Coríntios 15:58"
+    }
+   ]
+  },
+  {
+   "id": "fraqueza",
+   "titulo": "Força na fraqueza",
+   "nota": "É a carta mais pessoal de Paulo. Ele conta as dores para mostrar de onde vem a força.",
+   "itens": [
+    {
+     "nome": "O consolo",
+     "texto": "Deus nos consola para consolarmos outros.",
+     "ref": "2 Coríntios 1:3-4"
+    },
+    {
+     "nome": "Vasos de barro",
+     "texto": "O tesouro está em potes frágeis.",
+     "ref": "2 Coríntios 4:7"
+    },
+    {
+     "nome": "Abatidos, não destruídos",
+     "texto": "Apertados de todos os lados, mas não esmagados.",
+     "ref": "2 Coríntios 4:8-9"
+    },
+    {
+     "nome": "O que se vê",
+     "texto": "É passageiro; o que não se vê é eterno.",
+     "ref": "2 Coríntios 4:17-18"
+    },
+    {
+     "nome": "O currículo",
+     "texto": "Prisões, açoites, naufrágios e o cuidado com as igrejas.",
+     "ref": "2 Coríntios 11:24-28"
+    },
+    {
+     "nome": "O espinho",
+     "texto": "Pediu três vezes que fosse tirado.",
+     "ref": "2 Coríntios 12:7-8"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "A minha graça basta para você.",
+     "ref": "2 Coríntios 12:9"
+    }
+   ]
+  },
+  {
+   "id": "oferta",
+   "titulo": "A oferta para Jerusalém",
+   "nota": "Paulo pede ajuda aos irmãos pobres da Judeia. Aqui está o ensino mais longo sobre contribuir.",
+   "itens": [
+    {
+     "nome": "O exemplo",
+     "texto": "Os macedônios deram com alegria, mesmo na pobreza.",
+     "ref": "2 Coríntios 8:1-3"
+    },
+    {
+     "nome": "O primeiro passo",
+     "texto": "Deram primeiro a si mesmos ao Senhor.",
+     "ref": "2 Coríntios 8:5"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Sendo rico, fez-se pobre por nós.",
+     "ref": "2 Coríntios 8:9"
+    },
+    {
+     "nome": "A vontade",
+     "texto": "Cada um dê como propôs no coração, sem obrigação.",
+     "ref": "2 Coríntios 9:7"
+    },
+    {
+     "nome": "O cuidado",
+     "texto": "A oferta é levada por pessoas de confiança, às claras.",
+     "ref": "2 Coríntios 8:20-21"
+    },
+    {
+     "nome": "O resultado",
+     "texto": "Supre a necessidade e gera gratidão a Deus.",
+     "ref": "2 Coríntios 9:12"
+    }
+   ]
+  },
+  {
    "id": "fruto",
    "titulo": "O fruto do Espírito",
    "nota": "Gálatas 5:22-23 fala em fruto, no singular: um cacho, e não nove frutos para escolher.",
@@ -8962,6 +10967,1112 @@
      "nome": "Oração",
      "texto": "Sem figura de arma, mas presente em todo o tempo",
      "ref": "Efésios 6:18"
+    }
+   ]
+  },
+  {
+   "id": "hino-cristo",
+   "titulo": "O hino de Cristo",
+   "nota": "Paulo pede humildade à igreja e dá o maior exemplo. Muitos estudiosos acham que este trecho já era cantado.",
+   "itens": [
+    {
+     "nome": "A atitude",
+     "texto": "Tenham o mesmo sentimento de Cristo.",
+     "ref": "Filipenses 2:5"
+    },
+    {
+     "nome": "Era Deus",
+     "texto": "Não se agarrou à sua igualdade com Deus.",
+     "ref": "Filipenses 2:6"
+    },
+    {
+     "nome": "Fez-se servo",
+     "texto": "Esvaziou-se e nasceu como homem.",
+     "ref": "Filipenses 2:7"
+    },
+    {
+     "nome": "Foi até a cruz",
+     "texto": "Obediente até a morte.",
+     "ref": "Filipenses 2:8"
+    },
+    {
+     "nome": "Foi exaltado",
+     "texto": "Recebeu o nome acima de todo nome.",
+     "ref": "Filipenses 2:9"
+    },
+    {
+     "nome": "Todo joelho",
+     "texto": "Nos céus, na terra e debaixo da terra.",
+     "ref": "Filipenses 2:10-11"
+    }
+   ]
+  },
+  {
+   "id": "alegria",
+   "titulo": "Alegria dentro da prisão",
+   "nota": "Paulo está preso, e mesmo assim a carta fala de alegria do começo ao fim.",
+   "itens": [
+    {
+     "nome": "Nas orações",
+     "texto": "Ora pela igreja com alegria.",
+     "ref": "Filipenses 1:3-4"
+    },
+    {
+     "nome": "Na prisão",
+     "texto": "As correntes ajudaram a espalhar o evangelho.",
+     "ref": "Filipenses 1:12-14"
+    },
+    {
+     "nome": "Diante da morte",
+     "texto": "Viver é Cristo, e morrer é lucro.",
+     "ref": "Filipenses 1:21"
+    },
+    {
+     "nome": "Na corrida",
+     "texto": "Esquece o que ficou para trás e segue para o alvo.",
+     "ref": "Filipenses 3:13-14"
+    },
+    {
+     "nome": "Na ansiedade",
+     "texto": "Levem tudo a Deus em oração.",
+     "ref": "Filipenses 4:6-7"
+    },
+    {
+     "nome": "Na falta",
+     "texto": "Aprendeu a viver contente em qualquer situação.",
+     "ref": "Filipenses 4:11-13"
+    }
+   ]
+  },
+  {
+   "id": "supremacia",
+   "titulo": "Cristo acima de tudo",
+   "nota": "Alguns em Colossos queriam somar regras e visões a Cristo. Paulo mostra que ele basta.",
+   "itens": [
+    {
+     "nome": "Imagem de Deus",
+     "texto": "Nele vemos o Deus invisível.",
+     "ref": "Colossenses 1:15"
+    },
+    {
+     "nome": "Criador",
+     "texto": "Tudo foi criado por ele e para ele.",
+     "ref": "Colossenses 1:16"
+    },
+    {
+     "nome": "Sustentador",
+     "texto": "Nele tudo se mantém.",
+     "ref": "Colossenses 1:17"
+    },
+    {
+     "nome": "Cabeça da Igreja",
+     "texto": "O primeiro em tudo.",
+     "ref": "Colossenses 1:18"
+    },
+    {
+     "nome": "Reconciliador",
+     "texto": "Fez a paz pelo sangue da cruz.",
+     "ref": "Colossenses 1:19-20"
+    },
+    {
+     "nome": "Plenitude",
+     "texto": "Em Cristo vocês estão completos.",
+     "ref": "Colossenses 2:9-10"
+    },
+    {
+     "nome": "A dívida",
+     "texto": "O escrito contra nós foi pregado na cruz.",
+     "ref": "Colossenses 2:14"
+    }
+   ]
+  },
+  {
+   "id": "roupa-nova",
+   "titulo": "A roupa nova",
+   "nota": "Paulo compara a nova vida com trocar de roupa.",
+   "itens": [
+    {
+     "nome": "Olhar para cima",
+     "texto": "Busquem as coisas do alto.",
+     "ref": "Colossenses 3:1-2"
+    },
+    {
+     "nome": "Tirar",
+     "texto": "Ira, maldade, mentira e palavras sujas.",
+     "ref": "Colossenses 3:8-9"
+    },
+    {
+     "nome": "Vestir",
+     "texto": "Compaixão, bondade, humildade e paciência.",
+     "ref": "Colossenses 3:12"
+    },
+    {
+     "nome": "Perdoar",
+     "texto": "Como o Senhor perdoou vocês.",
+     "ref": "Colossenses 3:13"
+    },
+    {
+     "nome": "O cinto",
+     "texto": "Por cima de tudo, o amor.",
+     "ref": "Colossenses 3:14"
+    },
+    {
+     "nome": "No trabalho",
+     "texto": "Façam tudo de coração, como para o Senhor.",
+     "ref": "Colossenses 3:23"
+    }
+   ]
+  },
+  {
+   "id": "volta-jesus",
+   "titulo": "A volta de Jesus",
+   "nota": "A igreja sofria por irmãos que já tinham morrido. Cada capítulo da carta termina lembrando que Jesus vem.",
+   "itens": [
+    {
+     "nome": "A espera",
+     "texto": "Deixaram os ídolos e esperam dos céus o Filho.",
+     "ref": "1 Tessalonicenses 1:9-10"
+    },
+    {
+     "nome": "Os que dormem",
+     "texto": "Não fiquem tristes como quem não tem esperança.",
+     "ref": "1 Tessalonicenses 4:13-14"
+    },
+    {
+     "nome": "O encontro",
+     "texto": "Os mortos em Cristo ressuscitam primeiro.",
+     "ref": "1 Tessalonicenses 4:16-17"
+    },
+    {
+     "nome": "O consolo",
+     "texto": "Consolem uns aos outros com isto.",
+     "ref": "1 Tessalonicenses 4:18"
+    },
+    {
+     "nome": "O dia",
+     "texto": "Vem como ladrão de noite.",
+     "ref": "1 Tessalonicenses 5:2"
+    },
+    {
+     "nome": "Como esperar",
+     "texto": "Acordados e sóbrios.",
+     "ref": "1 Tessalonicenses 5:5-6"
+    }
+   ]
+  },
+  {
+   "id": "conselhos-tessalonica",
+   "titulo": "Conselhos curtos",
+   "nota": "No fim da carta, Paulo junta ordens que cabem na memória.",
+   "itens": [
+    {
+     "nome": "Alegria",
+     "texto": "Estejam sempre alegres.",
+     "ref": "1 Tessalonicenses 5:16"
+    },
+    {
+     "nome": "Oração",
+     "texto": "Orem sem parar.",
+     "ref": "1 Tessalonicenses 5:17"
+    },
+    {
+     "nome": "Gratidão",
+     "texto": "Deem graças em tudo.",
+     "ref": "1 Tessalonicenses 5:18"
+    },
+    {
+     "nome": "Cuidado",
+     "texto": "Animem os abatidos, amparem os fracos, tenham paciência.",
+     "ref": "1 Tessalonicenses 5:14"
+    },
+    {
+     "nome": "Discernimento",
+     "texto": "Examinem tudo e fiquem com o que é bom.",
+     "ref": "1 Tessalonicenses 5:21"
+    },
+    {
+     "nome": "Trabalho",
+     "texto": "Vivam com calma e trabalhem com as próprias mãos.",
+     "ref": "1 Tessalonicenses 4:11"
+    }
+   ]
+  },
+  {
+   "id": "dia-tessalonica",
+   "titulo": "O que eles precisavam ouvir",
+   "nota": "Alguém espalhou que o dia do Senhor já tinha chegado. Uns se assustaram, outros pararam de trabalhar.",
+   "itens": [
+    {
+     "nome": "Na perseguição",
+     "texto": "A fé e o amor deles cresciam mesmo assim.",
+     "ref": "2 Tessalonicenses 1:3-4"
+    },
+    {
+     "nome": "O boato",
+     "texto": "Não se abalem com cartas ou mensagens falsas.",
+     "ref": "2 Tessalonicenses 2:1-2"
+    },
+    {
+     "nome": "Antes do dia",
+     "texto": "Vem a rebeldia e aparece o homem do pecado. Os cristãos entendem os detalhes de formas diferentes.",
+     "ref": "2 Tessalonicenses 2:3-4"
+    },
+    {
+     "nome": "O fim do mal",
+     "texto": "O Senhor o destrói com o sopro da boca.",
+     "ref": "2 Tessalonicenses 2:8"
+    },
+    {
+     "nome": "Firmeza",
+     "texto": "Guardem o ensino que receberam.",
+     "ref": "2 Tessalonicenses 2:15"
+    },
+    {
+     "nome": "O trabalho",
+     "texto": "Quem não quer trabalhar também não coma.",
+     "ref": "2 Tessalonicenses 3:10-12"
+    },
+    {
+     "nome": "O bem",
+     "texto": "Não se cansem de fazer o bem.",
+     "ref": "2 Tessalonicenses 3:13"
+    }
+   ]
+  },
+  {
+   "id": "lideranca",
+   "titulo": "Quem cuida da igreja",
+   "nota": "Paulo deixou Timóteo em Éfeso para pôr a casa em ordem. O que ele pede dos líderes é, quase tudo, caráter.",
+   "itens": [
+    {
+     "nome": "Vida",
+     "texto": "Irrepreensível, equilibrado e hospitaleiro.",
+     "ref": "1 Timóteo 3:2"
+    },
+    {
+     "nome": "Temperamento",
+     "texto": "Nem violento, nem briguento, nem apegado a dinheiro.",
+     "ref": "1 Timóteo 3:3"
+    },
+    {
+     "nome": "Casa",
+     "texto": "Quem não cuida da própria família não cuida da igreja.",
+     "ref": "1 Timóteo 3:4-5"
+    },
+    {
+     "nome": "Maturidade",
+     "texto": "Não pode ser novo na fé, para não se encher de orgulho.",
+     "ref": "1 Timóteo 3:6"
+    },
+    {
+     "nome": "Diáconos",
+     "texto": "Sérios, de uma só palavra e provados antes.",
+     "ref": "1 Timóteo 3:8-10"
+    },
+    {
+     "nome": "Reconhecimento",
+     "texto": "O trabalhador merece o seu salário.",
+     "ref": "1 Timóteo 5:17-18"
+    }
+   ]
+  },
+  {
+   "id": "conselhos-timoteo",
+   "titulo": "Conselhos a um líder jovem",
+   "nota": "Timóteo era jovem e tímido. Paulo o trata como filho.",
+   "itens": [
+    {
+     "nome": "O exemplo",
+     "texto": "Ninguém despreze você por ser jovem.",
+     "ref": "1 Timóteo 4:12"
+    },
+    {
+     "nome": "O treino",
+     "texto": "Exercite-se na piedade.",
+     "ref": "1 Timóteo 4:7-8"
+    },
+    {
+     "nome": "O cuidado de si",
+     "texto": "Cuide de você e do ensino.",
+     "ref": "1 Timóteo 4:16"
+    },
+    {
+     "nome": "As pessoas",
+     "texto": "Trate os idosos como pais e os jovens como irmãos.",
+     "ref": "1 Timóteo 5:1-2"
+    },
+    {
+     "nome": "O dinheiro",
+     "texto": "O amor ao dinheiro é raiz de todo tipo de mal.",
+     "ref": "1 Timóteo 6:9-10"
+    },
+    {
+     "nome": "O bom combate",
+     "texto": "Combata o bom combate da fé.",
+     "ref": "1 Timóteo 6:12"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Um só mediador entre Deus e as pessoas.",
+     "ref": "1 Timóteo 2:5-6"
+    }
+   ]
+  },
+  {
+   "id": "imagens-timoteo",
+   "titulo": "Imagens para quem serve",
+   "nota": "Paulo está preso em Roma e sabe que vai morrer. Esta é, ao que tudo indica, a sua última carta.",
+   "itens": [
+    {
+     "nome": "O filho",
+     "texto": "A fé veio da avó Loide e da mãe Eunice.",
+     "ref": "2 Timóteo 1:5"
+    },
+    {
+     "nome": "A chama",
+     "texto": "Reacender o dom de Deus.",
+     "ref": "2 Timóteo 1:6-7"
+    },
+    {
+     "nome": "O mestre",
+     "texto": "Ensinar pessoas fiéis, que ensinem outras.",
+     "ref": "2 Timóteo 2:2"
+    },
+    {
+     "nome": "O soldado",
+     "texto": "Não se enrola com outros negócios.",
+     "ref": "2 Timóteo 2:3-4"
+    },
+    {
+     "nome": "O atleta",
+     "texto": "Só é coroado quem segue as regras.",
+     "ref": "2 Timóteo 2:5"
+    },
+    {
+     "nome": "O lavrador",
+     "texto": "O que trabalha colhe primeiro.",
+     "ref": "2 Timóteo 2:6"
+    },
+    {
+     "nome": "O obreiro",
+     "texto": "Maneja bem a palavra da verdade.",
+     "ref": "2 Timóteo 2:15"
+    },
+    {
+     "nome": "O corredor",
+     "texto": "Terminei a corrida, guardei a fé.",
+     "ref": "2 Timóteo 4:7-8"
+    }
+   ]
+  },
+  {
+   "id": "escritura",
+   "titulo": "Para que serve a Escritura",
+   "nota": "O conselho de Paulo para tempos difíceis é ficar com a Palavra.",
+   "itens": [
+    {
+     "nome": "De onde vem",
+     "texto": "Toda a Escritura é inspirada por Deus.",
+     "ref": "2 Timóteo 3:16"
+    },
+    {
+     "nome": "Para ensinar",
+     "texto": "Mostra o que é verdade.",
+     "ref": "2 Timóteo 3:16"
+    },
+    {
+     "nome": "Para corrigir",
+     "texto": "Mostra onde erramos e como voltar.",
+     "ref": "2 Timóteo 3:16"
+    },
+    {
+     "nome": "Para preparar",
+     "texto": "Deixa a pessoa pronta para toda boa obra.",
+     "ref": "2 Timóteo 3:17"
+    },
+    {
+     "nome": "Para salvar",
+     "texto": "Torna sábio para a salvação pela fé em Jesus.",
+     "ref": "2 Timóteo 3:15"
+    },
+    {
+     "nome": "Para pregar",
+     "texto": "Em tempo bom e em tempo ruim.",
+     "ref": "2 Timóteo 4:2"
+    }
+   ]
+  },
+  {
+   "id": "graca-ensina",
+   "titulo": "A graça que ensina a viver",
+   "nota": "Creta tinha má fama. Paulo pede a Tito uma igreja cuja vida combine com o que ela ensina.",
+   "itens": [
+    {
+     "nome": "A missão",
+     "texto": "Pôr em ordem o que faltava e escolher líderes.",
+     "ref": "Tito 1:5"
+    },
+    {
+     "nome": "Os mais velhos",
+     "texto": "Equilibrados e exemplo para os jovens.",
+     "ref": "Tito 2:2-5"
+    },
+    {
+     "nome": "Os jovens",
+     "texto": "Que tenham domínio próprio.",
+     "ref": "Tito 2:6-7"
+    },
+    {
+     "nome": "O motivo",
+     "texto": "A graça de Deus apareceu e nos ensina a dizer não ao mal.",
+     "ref": "Tito 2:11-12"
+    },
+    {
+     "nome": "A esperança",
+     "texto": "Aguardamos a manifestação de Jesus.",
+     "ref": "Tito 2:13"
+    },
+    {
+     "nome": "A salvação",
+     "texto": "Não pelas nossas obras, mas pela misericórdia dele.",
+     "ref": "Tito 3:4-5"
+    },
+    {
+     "nome": "O fruto",
+     "texto": "Quem creu se dedica às boas obras.",
+     "ref": "Tito 3:8"
+    }
+   ]
+  },
+  {
+   "id": "reconciliacao",
+   "titulo": "Filemom, Onésimo e Paulo",
+   "nota": "Onésimo, escravo de Filemom, ao que tudo indica tinha fugido. Conheceu Paulo e creu. Agora volta com esta carta na mão.",
+   "itens": [
+    {
+     "nome": "Filemom",
+     "texto": "Recebe a igreja em casa e é conhecido pelo amor.",
+     "ref": "Filemom 1:2-5"
+    },
+    {
+     "nome": "O pedido",
+     "texto": "Paulo podia mandar, mas prefere pedir.",
+     "ref": "Filemom 1:8-9"
+    },
+    {
+     "nome": "Onésimo",
+     "texto": "Filho na fé, gerado na prisão.",
+     "ref": "Filemom 1:10"
+    },
+    {
+     "nome": "O nome",
+     "texto": "Onésimo quer dizer “útil”. Paulo brinca com isso.",
+     "ref": "Filemom 1:11"
+    },
+    {
+     "nome": "A mudança",
+     "texto": "Já não como escravo, mas como irmão amado.",
+     "ref": "Filemom 1:15-16"
+    },
+    {
+     "nome": "A dívida",
+     "texto": "Ponha na minha conta.",
+     "ref": "Filemom 1:18-19"
+    },
+    {
+     "nome": "Depois",
+     "texto": "Onésimo aparece como irmão fiel na carta aos colossenses.",
+     "ref": "Colossenses 4:9"
+    }
+   ]
+  },
+  {
+   "id": "superior",
+   "titulo": "Jesus é superior",
+   "nota": "Os leitores pensavam em voltar ao que tinham antes. A carta compara cada coisa com Jesus.",
+   "itens": [
+    {
+     "nome": "Aos profetas",
+     "texto": "Deus falou de muitos modos; agora, pelo Filho.",
+     "ref": "Hebreus 1:1-2"
+    },
+    {
+     "nome": "Aos anjos",
+     "texto": "Eles adoram o Filho.",
+     "ref": "Hebreus 1:4-6"
+    },
+    {
+     "nome": "A Moisés",
+     "texto": "Moisés foi servo na casa; Cristo é Filho sobre ela.",
+     "ref": "Hebreus 3:5-6"
+    },
+    {
+     "nome": "A Josué",
+     "texto": "Há um descanso maior que o da terra.",
+     "ref": "Hebreus 4:8-10"
+    },
+    {
+     "nome": "Aos sacerdotes",
+     "texto": "Não precisa oferecer sacrifício por si mesmo.",
+     "ref": "Hebreus 7:26-27"
+    },
+    {
+     "nome": "À antiga aliança",
+     "texto": "Melhor, com promessas melhores.",
+     "ref": "Hebreus 8:6"
+    },
+    {
+     "nome": "Aos sacrifícios",
+     "texto": "Um só, de uma vez por todas.",
+     "ref": "Hebreus 10:11-12"
+    }
+   ]
+  },
+  {
+   "id": "herois-fe",
+   "titulo": "Os heróis da fé",
+   "nota": "O capítulo 11 lembra gente comum que confiou em Deus sem ver tudo cumprido.",
+   "itens": [
+    {
+     "nome": "O que é fé",
+     "texto": "A certeza do que se espera.",
+     "ref": "Hebreus 11:1"
+    },
+    {
+     "nome": "Abel",
+     "texto": "Ofereceu um sacrifício melhor.",
+     "ref": "Hebreus 11:4"
+    },
+    {
+     "nome": "Enoque",
+     "texto": "Agradou a Deus e foi levado.",
+     "ref": "Hebreus 11:5"
+    },
+    {
+     "nome": "Noé",
+     "texto": "Construiu a arca pelo que ainda não se via.",
+     "ref": "Hebreus 11:7"
+    },
+    {
+     "nome": "Abraão",
+     "texto": "Saiu sem saber para onde ia.",
+     "ref": "Hebreus 11:8"
+    },
+    {
+     "nome": "Sara",
+     "texto": "Considerou fiel quem prometeu.",
+     "ref": "Hebreus 11:11"
+    },
+    {
+     "nome": "Moisés",
+     "texto": "Preferiu sofrer com o povo de Deus.",
+     "ref": "Hebreus 11:24-26"
+    },
+    {
+     "nome": "Raabe",
+     "texto": "Recebeu os espias em paz.",
+     "ref": "Hebreus 11:31"
+    },
+    {
+     "nome": "Jesus em foco",
+     "texto": "Corram olhando para ele, autor e consumador da fé.",
+     "ref": "Hebreus 12:1-2"
+    }
+   ]
+  },
+  {
+   "id": "avisos-hebreus",
+   "titulo": "Avisos e convites",
+   "nota": "Entre uma explicação e outra, a carta para e fala direto ao coração.",
+   "itens": [
+    {
+     "nome": "Não se desviar",
+     "texto": "Prestar atenção para não ser levado pela correnteza.",
+     "ref": "Hebreus 2:1"
+    },
+    {
+     "nome": "Não endurecer",
+     "texto": "Hoje, se ouvirem a voz dele.",
+     "ref": "Hebreus 3:7-8"
+    },
+    {
+     "nome": "Chegar perto",
+     "texto": "Aproximar-se do trono da graça com confiança.",
+     "ref": "Hebreus 4:14-16"
+    },
+    {
+     "nome": "Crescer",
+     "texto": "Passar do leite ao alimento sólido.",
+     "ref": "Hebreus 5:12-14"
+    },
+    {
+     "nome": "Não abandonar",
+     "texto": "Não deixar de se reunir.",
+     "ref": "Hebreus 10:24-25"
+    },
+    {
+     "nome": "Não desistir",
+     "texto": "A disciplina de Deus é de pai.",
+     "ref": "Hebreus 12:5-7"
+    }
+   ]
+  },
+  {
+   "id": "fe-obras",
+   "titulo": "Fé que aparece na vida",
+   "nota": "Tiago não fala de obras para merecer a salvação. Fala da fé verdadeira, que se mostra no que fazemos.",
+   "itens": [
+    {
+     "nome": "Na provação",
+     "texto": "A prova da fé produz perseverança.",
+     "ref": "Tiago 1:2-4"
+    },
+    {
+     "nome": "Ao ouvir",
+     "texto": "Pratiquem a palavra, e não apenas ouçam.",
+     "ref": "Tiago 1:22"
+    },
+    {
+     "nome": "Com os pobres",
+     "texto": "Nada de dar o melhor lugar ao rico.",
+     "ref": "Tiago 2:1-4"
+    },
+    {
+     "nome": "Com quem tem fome",
+     "texto": "Dizer “vá em paz” não alimenta ninguém.",
+     "ref": "Tiago 2:15-17"
+    },
+    {
+     "nome": "Abraão",
+     "texto": "A fé dele se completou no que fez.",
+     "ref": "Tiago 2:21-23"
+    },
+    {
+     "nome": "Raabe",
+     "texto": "Mostrou a fé ao proteger os mensageiros.",
+     "ref": "Tiago 2:25"
+    },
+    {
+     "nome": "Na oração",
+     "texto": "Orem uns pelos outros.",
+     "ref": "Tiago 5:16"
+    }
+   ]
+  },
+  {
+   "id": "lingua",
+   "titulo": "A língua, pequena e forte",
+   "nota": "Tiago usa uma imagem atrás da outra.",
+   "itens": [
+    {
+     "nome": "O freio",
+     "texto": "Pequeno, dirige o cavalo inteiro.",
+     "ref": "Tiago 3:3"
+    },
+    {
+     "nome": "O leme",
+     "texto": "Pequeno, vira um navio grande.",
+     "ref": "Tiago 3:4"
+    },
+    {
+     "nome": "A faísca",
+     "texto": "Pequena, queima uma floresta.",
+     "ref": "Tiago 3:5-6"
+    },
+    {
+     "nome": "A fera",
+     "texto": "Domamos animais, mas não a língua.",
+     "ref": "Tiago 3:7-8"
+    },
+    {
+     "nome": "A fonte",
+     "texto": "Da mesma boca saem bênção e maldição.",
+     "ref": "Tiago 3:9-11"
+    },
+    {
+     "nome": "O remédio",
+     "texto": "Pronto para ouvir, tardio para falar.",
+     "ref": "Tiago 1:19"
+    }
+   ]
+  },
+  {
+   "id": "estrangeiros",
+   "titulo": "Quem somos em Cristo",
+   "nota": "Os leitores eram poucos e malvistos. Pedro lembra quem eles são antes de dizer o que fazer.",
+   "itens": [
+    {
+     "nome": "Peregrinos",
+     "texto": "Escolhidos, espalhados em terra estranha.",
+     "ref": "1 Pedro 1:1-2"
+    },
+    {
+     "nome": "Herdeiros",
+     "texto": "Uma herança que não se estraga.",
+     "ref": "1 Pedro 1:3-4"
+    },
+    {
+     "nome": "Resgatados",
+     "texto": "Não com prata ou ouro, mas pelo sangue de Cristo.",
+     "ref": "1 Pedro 1:18-19"
+    },
+    {
+     "nome": "Pedras vivas",
+     "texto": "Juntos formam uma casa espiritual.",
+     "ref": "1 Pedro 2:4-5"
+    },
+    {
+     "nome": "Povo de Deus",
+     "texto": "Sacerdócio real, nação santa.",
+     "ref": "1 Pedro 2:9-10"
+    },
+    {
+     "nome": "Administradores",
+     "texto": "Cada um serve com o dom que recebeu.",
+     "ref": "1 Pedro 4:10"
+    }
+   ]
+  },
+  {
+   "id": "sofrer-bem",
+   "titulo": "Como passar pelo sofrimento",
+   "nota": "Pedro, que já negou Jesus por medo, agora ensina a ficar firme.",
+   "itens": [
+    {
+     "nome": "Como ouro",
+     "texto": "A fé é provada no fogo.",
+     "ref": "1 Pedro 1:6-7"
+    },
+    {
+     "nome": "O modelo",
+     "texto": "Cristo sofreu e não revidou.",
+     "ref": "1 Pedro 2:21-23"
+    },
+    {
+     "nome": "A resposta",
+     "texto": "Explicar a esperança com mansidão e respeito.",
+     "ref": "1 Pedro 3:15"
+    },
+    {
+     "nome": "Sem estranhar",
+     "texto": "Não achem estranha a provação.",
+     "ref": "1 Pedro 4:12-13"
+    },
+    {
+     "nome": "A ansiedade",
+     "texto": "Lancem sobre ele, porque ele cuida de vocês.",
+     "ref": "1 Pedro 5:7"
+    },
+    {
+     "nome": "O inimigo",
+     "texto": "Anda em volta como leão; resistam.",
+     "ref": "1 Pedro 5:8-9"
+    },
+    {
+     "nome": "A promessa",
+     "texto": "Deus mesmo vai firmar vocês.",
+     "ref": "1 Pedro 5:10"
+    }
+   ]
+  },
+  {
+   "id": "crescer",
+   "titulo": "Os degraus do crescimento",
+   "nota": "Pedro monta uma sequência: cada qualidade se soma à anterior.",
+   "itens": [
+    {
+     "nome": "Fé",
+     "texto": "É por onde tudo começa.",
+     "ref": "2 Pedro 1:5"
+    },
+    {
+     "nome": "Virtude",
+     "texto": "Um caráter que se esforça pelo bem.",
+     "ref": "2 Pedro 1:5"
+    },
+    {
+     "nome": "Conhecimento",
+     "texto": "Saber o que agrada a Deus.",
+     "ref": "2 Pedro 1:5"
+    },
+    {
+     "nome": "Domínio próprio",
+     "texto": "Governar os desejos.",
+     "ref": "2 Pedro 1:6"
+    },
+    {
+     "nome": "Perseverança",
+     "texto": "Continuar quando é difícil.",
+     "ref": "2 Pedro 1:6"
+    },
+    {
+     "nome": "Piedade",
+     "texto": "Viver diante de Deus em tudo.",
+     "ref": "2 Pedro 1:6"
+    },
+    {
+     "nome": "Fraternidade",
+     "texto": "Afeto de irmãos.",
+     "ref": "2 Pedro 1:7"
+    },
+    {
+     "nome": "Amor",
+     "texto": "O ponto mais alto.",
+     "ref": "2 Pedro 1:7"
+    }
+   ]
+  },
+  {
+   "id": "demora",
+   "titulo": "Por que Jesus ainda não voltou",
+   "nota": "Alguns zombavam: onde está a promessa? Pedro responde.",
+   "itens": [
+    {
+     "nome": "Os zombadores",
+     "texto": "Dizem que nada muda.",
+     "ref": "2 Pedro 3:3-4"
+    },
+    {
+     "nome": "O exemplo",
+     "texto": "O dilúvio também parecia impossível.",
+     "ref": "2 Pedro 3:5-6"
+    },
+    {
+     "nome": "O relógio de Deus",
+     "texto": "Um dia é como mil anos.",
+     "ref": "2 Pedro 3:8"
+    },
+    {
+     "nome": "A paciência",
+     "texto": "Ele não quer que ninguém se perca.",
+     "ref": "2 Pedro 3:9"
+    },
+    {
+     "nome": "O dia",
+     "texto": "Virá como ladrão.",
+     "ref": "2 Pedro 3:10"
+    },
+    {
+     "nome": "Como viver",
+     "texto": "Em santidade, à espera de novos céus e nova terra.",
+     "ref": "2 Pedro 3:11-13"
+    }
+   ]
+  },
+  {
+   "id": "provas",
+   "titulo": "Como saber se estou em Deus",
+   "nota": "João escreve para dar certeza. Três sinais voltam várias vezes: andar na luz, amar os irmãos e crer no Filho.",
+   "itens": [
+    {
+     "nome": "Andar na luz",
+     "texto": "Quem diz que conhece a Deus e anda em trevas mente.",
+     "ref": "1 João 1:5-7"
+    },
+    {
+     "nome": "Confessar",
+     "texto": "Ele é fiel e justo para perdoar.",
+     "ref": "1 João 1:9"
+    },
+    {
+     "nome": "Obedecer",
+     "texto": "Guardar os mandamentos dele.",
+     "ref": "1 João 2:3-4"
+    },
+    {
+     "nome": "Amar o irmão",
+     "texto": "Passamos da morte para a vida porque amamos.",
+     "ref": "1 João 3:14"
+    },
+    {
+     "nome": "Amar de fato",
+     "texto": "Não só de palavra, mas com ações.",
+     "ref": "1 João 3:16-18"
+    },
+    {
+     "nome": "Crer no Filho",
+     "texto": "Quem confessa que Jesus é o Filho de Deus.",
+     "ref": "1 João 4:15"
+    },
+    {
+     "nome": "A certeza",
+     "texto": "Para que saibam que têm a vida eterna.",
+     "ref": "1 João 5:13"
+    }
+   ]
+  },
+  {
+   "id": "deus-e",
+   "titulo": "O que João diz que Deus é",
+   "nota": "Frases curtas, com muito dentro.",
+   "itens": [
+    {
+     "nome": "Deus é luz",
+     "texto": "Nele não há treva nenhuma.",
+     "ref": "1 João 1:5"
+    },
+    {
+     "nome": "Deus é justo",
+     "texto": "Quem pratica a justiça nasceu dele.",
+     "ref": "1 João 2:29"
+    },
+    {
+     "nome": "Deus é Pai",
+     "texto": "Que grande amor: somos chamados filhos.",
+     "ref": "1 João 3:1"
+    },
+    {
+     "nome": "Deus é maior",
+     "texto": "Maior que o nosso coração quando ele nos acusa.",
+     "ref": "1 João 3:20"
+    },
+    {
+     "nome": "Deus é amor",
+     "texto": "Quem não ama não o conhece.",
+     "ref": "1 João 4:8"
+    },
+    {
+     "nome": "Deus amou primeiro",
+     "texto": "Enviou o Filho, e por isso amamos.",
+     "ref": "1 João 4:10-19"
+    }
+   ]
+  },
+  {
+   "id": "verdade-amor",
+   "titulo": "Verdade e amor andam juntos",
+   "nota": "Uma carta de uma página para “a senhora eleita”, que pode ser uma mulher ou uma igreja.",
+   "itens": [
+    {
+     "nome": "A verdade",
+     "texto": "João ama a todos na verdade.",
+     "ref": "2 João 1:1-2"
+    },
+    {
+     "nome": "A alegria",
+     "texto": "Achou filhos dela andando na verdade.",
+     "ref": "2 João 1:4"
+    },
+    {
+     "nome": "O mandamento",
+     "texto": "Que nos amemos uns aos outros.",
+     "ref": "2 João 1:5-6"
+    },
+    {
+     "nome": "O engano",
+     "texto": "Alguns negam que Jesus veio como homem de verdade.",
+     "ref": "2 João 1:7"
+    },
+    {
+     "nome": "O cuidado",
+     "texto": "Não perder o que já foi conquistado.",
+     "ref": "2 João 1:8"
+    },
+    {
+     "nome": "A porta",
+     "texto": "Não apoiar quem espalha o falso ensino.",
+     "ref": "2 João 1:10-11"
+    }
+   ]
+  },
+  {
+   "id": "tres-homens",
+   "titulo": "Três homens, três exemplos",
+   "nota": "João escreve a um amigo e mostra, pelos nomes, como a vida de alguém ajuda ou atrapalha a igreja.",
+   "itens": [
+    {
+     "nome": "Gaio, o generoso",
+     "texto": "Anda na verdade e acolhe os irmãos que viajam.",
+     "ref": "3 João 1:3-6"
+    },
+    {
+     "nome": "Os viajantes",
+     "texto": "Saíram por causa do Nome, sem aceitar nada dos de fora.",
+     "ref": "3 João 1:7-8"
+    },
+    {
+     "nome": "Diótrefes, o mandão",
+     "texto": "Gosta de ser o primeiro e expulsa quem acolhe.",
+     "ref": "3 João 1:9-10"
+    },
+    {
+     "nome": "O conselho",
+     "texto": "Não imite o mal, mas o bem.",
+     "ref": "3 João 1:11"
+    },
+    {
+     "nome": "Demétrio, o aprovado",
+     "texto": "Todos falam bem dele, e a própria verdade também.",
+     "ref": "3 João 1:12"
+    },
+    {
+     "nome": "A saudação",
+     "texto": "João prefere conversar face a face.",
+     "ref": "3 João 1:13-14"
+    }
+   ]
+  },
+  {
+   "id": "alertas-judas",
+   "titulo": "Os exemplos de Judas",
+   "nota": "Judas queria escrever sobre a salvação, mas precisou avisar: falsos mestres tinham entrado na igreja.",
+   "itens": [
+    {
+     "nome": "O pedido",
+     "texto": "Lutem pela fé entregue uma vez por todas.",
+     "ref": "Judas 1:3"
+    },
+    {
+     "nome": "Israel no deserto",
+     "texto": "Saíram do Egito, e os que não creram morreram.",
+     "ref": "Judas 1:5"
+    },
+    {
+     "nome": "Sodoma e Gomorra",
+     "texto": "O exemplo do juízo.",
+     "ref": "Judas 1:7"
+    },
+    {
+     "nome": "Caim, Balaão e Corá",
+     "texto": "Inveja, ganância e rebeldia.",
+     "ref": "Judas 1:11"
+    },
+    {
+     "nome": "Nuvens sem água",
+     "texto": "Prometem e não entregam.",
+     "ref": "Judas 1:12-13"
+    }
+   ]
+  },
+  {
+   "id": "guardar",
+   "titulo": "Como se manter firme",
+   "nota": "Depois do alerta, o que fazer.",
+   "itens": [
+    {
+     "nome": "Edificar-se",
+     "texto": "Crescer na fé e orar no Espírito Santo.",
+     "ref": "Judas 1:20"
+    },
+    {
+     "nome": "Permanecer",
+     "texto": "Guardar-se no amor de Deus.",
+     "ref": "Judas 1:21"
+    },
+    {
+     "nome": "Ter compaixão",
+     "texto": "Ajudar quem está em dúvida.",
+     "ref": "Judas 1:22"
+    },
+    {
+     "nome": "Salvar",
+     "texto": "Tirar outros do fogo.",
+     "ref": "Judas 1:23"
+    },
+    {
+     "nome": "Confiar",
+     "texto": "Deus é poderoso para nos guardar de cair.",
+     "ref": "Judas 1:24-25"
     }
    ]
   },
@@ -9117,7 +12228,10 @@
   },
   "DEU": {
    "livro": "DEU",
-   "quadros": []
+   "quadros": [
+    "discursos",
+    "ouve"
+   ]
   },
   "JOS": {
    "livro": "JOS",
@@ -9134,7 +12248,9 @@
   },
   "RUT": {
    "livro": "RUT",
-   "quadros": []
+   "quadros": [
+    "resgate"
+   ]
   },
   "1SA": {
    "livro": "1SA",
@@ -9144,7 +12260,10 @@
   },
   "2SA": {
    "livro": "2SA",
-   "quadros": []
+   "quadros": [
+    "alianca-davi",
+    "queda-davi"
+   ]
   },
   "1KI": {
    "livro": "1KI",
@@ -9165,15 +12284,24 @@
   },
   "1CH": {
    "livro": "1CH",
-   "quadros": []
+   "quadros": [
+    "arca-jerusalem",
+    "templo-planejado"
+   ]
   },
   "2CH": {
    "livro": "2CH",
-   "quadros": []
+   "quadros": [
+    "reformas",
+    "templo-salomao"
+   ]
   },
   "EZR": {
    "livro": "EZR",
-   "quadros": []
+   "quadros": [
+    "reconstrucao-templo",
+    "esdras"
+   ]
   },
   "NEH": {
    "livro": "NEH",
@@ -9184,39 +12312,65 @@
   },
   "EST": {
    "livro": "EST",
-   "quadros": []
+   "quadros": [
+    "viradas"
+   ]
   },
   "JOB": {
    "livro": "JOB",
-   "quadros": []
+   "quadros": [
+    "amigos",
+    "respostas-jo"
+   ]
   },
   "PSA": {
    "livro": "PSA",
-   "quadros": []
+   "quadros": [
+    "tipos-salmos",
+    "messianicos",
+    "autores-salmos"
+   ]
   },
   "PRO": {
    "livro": "PRO",
-   "quadros": []
+   "quadros": [
+    "dois-caminhos",
+    "temas-proverbios"
+   ]
   },
   "ECC": {
    "livro": "ECC",
-   "quadros": []
+   "quadros": [
+    "vaidade",
+    "tempo-de-tudo"
+   ]
   },
   "SOL": {
    "livro": "SOL",
-   "quadros": []
+   "quadros": [
+    "leituras-cantares"
+   ]
   },
   "ISA": {
    "livro": "ISA",
-   "quadros": []
+   "quadros": [
+    "servo",
+    "chamado-isaias",
+    "promessas-isaias"
+   ]
   },
   "JER": {
    "livro": "JER",
-   "quadros": []
+   "quadros": [
+    "sinais-jeremias",
+    "vida-jeremias"
+   ]
   },
   "LAM": {
    "livro": "LAM",
-   "quadros": []
+   "quadros": [
+    "poema-dor"
+   ]
   },
   "EZE": {
    "livro": "EZE",
@@ -9238,15 +12392,22 @@
   },
   "JOE": {
    "livro": "JOE",
-   "quadros": []
+   "quadros": [
+    "gafanhotos"
+   ]
   },
   "AMO": {
    "livro": "AMO",
-   "quadros": []
+   "quadros": [
+    "visoes-amos",
+    "justica-amos"
+   ]
   },
   "OBA": {
    "livro": "OBA",
-   "quadros": []
+   "quadros": [
+    "edom"
+   ]
   },
   "JON": {
    "livro": "JON",
@@ -9256,27 +12417,41 @@
   },
   "MIC": {
    "livro": "MIC",
-   "quadros": []
+   "quadros": [
+    "justica-miqueias",
+    "belem"
+   ]
   },
   "NAH": {
    "livro": "NAH",
-   "quadros": []
+   "quadros": [
+    "ninive"
+   ]
   },
   "HAB": {
    "livro": "HAB",
-   "quadros": []
+   "quadros": [
+    "perguntas-habacuque"
+   ]
   },
   "ZEP": {
    "livro": "ZEP",
-   "quadros": []
+   "quadros": [
+    "dia-senhor"
+   ]
   },
   "HAG": {
    "livro": "HAG",
-   "quadros": []
+   "quadros": [
+    "mensagens-ageu"
+   ]
   },
   "ZEC": {
    "livro": "ZEC",
-   "quadros": []
+   "quadros": [
+    "visoes-zacarias",
+    "messias-zacarias"
+   ]
   },
   "MAL": {
    "livro": "MAL",
@@ -9322,11 +12497,18 @@
   },
   "MAR": {
    "livro": "MAR",
-   "quadros": []
+   "quadros": [
+    "dia-cafarnaum",
+    "servo-marcos"
+   ]
   },
   "LUK": {
    "livro": "LUK",
-   "quadros": []
+   "quadros": [
+    "cancoes-natal",
+    "excluidos",
+    "oracao-lucas"
+   ]
   },
   "JOH": {
    "livro": "JOH",
@@ -9363,11 +12545,18 @@
   },
   "1CO": {
    "livro": "1CO",
-   "quadros": []
+   "quadros": [
+    "problemas-corinto",
+    "amor-corintios",
+    "ressurreicao"
+   ]
   },
   "2CO": {
    "livro": "2CO",
-   "quadros": []
+   "quadros": [
+    "fraqueza",
+    "oferta"
+   ]
   },
   "GAL": {
    "livro": "GAL",
@@ -9383,67 +12572,111 @@
   },
   "PHI": {
    "livro": "PHI",
-   "quadros": []
+   "quadros": [
+    "hino-cristo",
+    "alegria"
+   ]
   },
   "COL": {
    "livro": "COL",
-   "quadros": []
+   "quadros": [
+    "supremacia",
+    "roupa-nova"
+   ]
   },
   "1TH": {
    "livro": "1TH",
-   "quadros": []
+   "quadros": [
+    "volta-jesus",
+    "conselhos-tessalonica"
+   ]
   },
   "2TH": {
    "livro": "2TH",
-   "quadros": []
+   "quadros": [
+    "dia-tessalonica"
+   ]
   },
   "1TI": {
    "livro": "1TI",
-   "quadros": []
+   "quadros": [
+    "lideranca",
+    "conselhos-timoteo"
+   ]
   },
   "2TI": {
    "livro": "2TI",
-   "quadros": []
+   "quadros": [
+    "imagens-timoteo",
+    "escritura"
+   ]
   },
   "TIT": {
    "livro": "TIT",
-   "quadros": []
+   "quadros": [
+    "graca-ensina"
+   ]
   },
   "PHM": {
    "livro": "PHM",
-   "quadros": []
+   "quadros": [
+    "reconciliacao"
+   ]
   },
   "HEB": {
    "livro": "HEB",
-   "quadros": []
+   "quadros": [
+    "superior",
+    "herois-fe",
+    "avisos-hebreus"
+   ]
   },
   "JAM": {
    "livro": "JAM",
-   "quadros": []
+   "quadros": [
+    "fe-obras",
+    "lingua"
+   ]
   },
   "1PE": {
    "livro": "1PE",
-   "quadros": []
+   "quadros": [
+    "estrangeiros",
+    "sofrer-bem"
+   ]
   },
   "2PE": {
    "livro": "2PE",
-   "quadros": []
+   "quadros": [
+    "crescer",
+    "demora"
+   ]
   },
   "1JO": {
    "livro": "1JO",
-   "quadros": []
+   "quadros": [
+    "provas",
+    "deus-e"
+   ]
   },
   "2JO": {
    "livro": "2JO",
-   "quadros": []
+   "quadros": [
+    "verdade-amor"
+   ]
   },
   "3JO": {
    "livro": "3JO",
-   "quadros": []
+   "quadros": [
+    "tres-homens"
+   ]
   },
   "JUD": {
    "livro": "JUD",
-   "quadros": []
+   "quadros": [
+    "alertas-judas",
+    "guardar"
+   ]
   },
   "REV": {
    "livro": "REV",

@@ -65,6 +65,8 @@ web/  React + Vite + vite-plugin-pwa
   src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
   src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
   src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
+  src/referencias.ts   acha as passagens no texto da lição ("Jo 3.16", "Gn 12.1-3; 15.6")
+  src/TelaMapas.tsx, MapaDoLivro.tsx, mapas.ts   Mapas da Bíblia, uma página por livro
   src/VersaoNova.tsx  aviso de versão nova, com o botão de atualizar
   src/Telao.tsx, ControleTelao.tsx      tela do projetor e o controle dela no púlpito
   src/fluxo.ts        recebe os avisos ao vivo e se reconecta sozinho
@@ -346,6 +348,12 @@ livro e ideias para pregar). O menu "Panorama" tem tudo, em etapas (um livro com
 Bíblia e a dos fatos (`etapas` e `ordens` no arquivo). O conteúdo está em `web/public/biblia/panorama.json` e pode ser editado
 direto. As ilustrações são próprias, em SVG, em `web/src/figuras.tsx`, ligadas pelo `id` do quadro. `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
 de um teólogo. Não copie para ele textos de e-books ou Bíblias de estudo.
+
+### Mapas da Bíblia
+
+O material foi comprado pela igreja e **não vai para o repositório**. Fica em `api/material/mapas` (ou na pasta de `PASTA_MATERIAL`):
+`mapas.json` com o texto, uma figura por livro e `mapas.pdf`, o original. O servidor só entrega a quem entrou e foi aprovado, em
+`/api/mapas/`. Sem a pasta, o app funciona igual, sem os mapas. Em outro servidor, copie a pasta à mão.
 
 ## Histórico e séries
 

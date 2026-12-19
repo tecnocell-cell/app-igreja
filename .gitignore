@@ -20,6 +20,9 @@ backup*/
 *.backup
 *.sql.gz
 
+# Material comprado: pode ser usado pela igreja, mas não publicado
+api/material/
+
 # Registros e temporários
 *.log
 .DS_Store

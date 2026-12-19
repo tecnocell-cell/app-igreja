@@ -1,5 +1,5 @@
 /** [código do arquivo, nome, abreviações]. A ordem é a da Bíblia e desempata buscas por prefixo. */
-const tabela: [string, string, string][] = [
+export const tabela: [string, string, string][] = [
   ["GEN", "Gênesis", "gn"], ["EXO", "Êxodo", "ex"], ["LEV", "Levítico", "lv"], ["NUM", "Números", "nm"],
   ["DEU", "Deuteronômio", "dt"], ["JOS", "Josué", "js"], ["JDG", "Juízes", "jz"], ["RUT", "Rute", "rt"],
   ["1SA", "1 Samuel", "1sm"], ["2SA", "2 Samuel", "2sm"], ["1KI", "1 Reis", "1rs"], ["2KI", "2 Reis", "2rs"],

@@ -1,7 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "react-router";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router";
 import { lerRevistas } from "./acervo";
-import { api, textoDoErro, type LicaoResumo, type Revista } from "./api";
+import { api, textoDoErro, type CamposRevista, type LicaoResumo, type Revista } from "./api";
+import { capaDe } from "./CartaoMensagem";
+import { Topo } from "./Casca";
 import { Confirmar, Dialogo, Icone } from "./componentes";
 import { dataCurta, hojeLocal } from "./cronograma";
 
@@ -14,20 +16,18 @@ function proximaAula(revistas: Revista[]) {
     .sort((a, b) => a.licao.data!.localeCompare(b.licao.data!))[0];
 }
 
-function resumoDe(r: Revista) {
+function andamentoDe(r: Revista) {
   const dadas = r.licoes.filter((l) => l.dada).length;
-  const partes = [r.turma, r.licoes.length === 1 ? "1 lição" : `${r.licoes.length} lições`];
-  if (dadas) partes.push(dadas === 1 ? "1 já dada" : `${dadas} já dadas`);
-  return partes.filter(Boolean).join(", ");
+  const total = r.licoes.length === 1 ? "1 lição" : `${r.licoes.length} lições`;
+  return dadas ? `${total}, ${dadas === 1 ? "1 já dada" : `${dadas} já dadas`}` : total;
 }
 
-export function Escola() {
+function useRevistas() {
   const [revistas, setRevistas] = useState<Revista[]>();
   const [doAparelho, setDoAparelho] = useState(false);
   const [erro, setErro] = useState("");
   const [tentativa, setTentativa] = useState(0);
-  const [editando, setEditando] = useState<Revista>();
-  const [excluindo, setExcluindo] = useState<Revista>();
+  const recarregar = () => setTentativa((t) => t + 1);
 
   useEffect(() => {
     const controle = new AbortController();
@@ -43,73 +43,149 @@ export function Escola() {
     return () => controle.abort();
   }, [tentativa]);
 
-  async function excluir(revista: Revista) {
-    setExcluindo(undefined);
-    try {
-      await api.excluirRevista(revista.id);
-      setTentativa((t) => t + 1);
-    } catch (e) {
-      setErro(textoDoErro(e));
-    }
-  }
-
-  const proxima = revistas && proximaAula(revistas);
-  return (
-    <main className="pagina pagina-larga">
-      <header className="lista-topo">
-        <h1>Escola Bíblica</h1>
-        <Link className="botao principal" to="/escola/importar"><Icone nome="importar" /> Importar</Link>
-      </header>
+  const avisos: ReactNode = (
+    <>
       {erro && (
         <div className="aviso" role="alert">
           <span>{erro}</span>
-          <button type="button" className="botao" onClick={() => setTentativa((t) => t + 1)}>Tentar de novo</button>
+          <button type="button" className="botao" onClick={recarregar}>Tentar de novo</button>
         </div>
       )}
       {doAparelho && !erro && <p className="nota" role="status">Sem conexão. Estas são as lições guardadas neste aparelho.</p>}
       {!revistas && !erro && <p className="discreto">Carregando…</p>}
+    </>
+  );
+  return { revistas, recarregar, setErro, avisos };
+}
+
+/** A capa é feita pelo app: a da editora tem dono. */
+function Capa({ revista: r }: { revista: Revista }) {
+  return (
+    <span className={`capa-revista fundo-${capaDe(r)}`} aria-hidden="true">
+      <span>{r.turma || "Escola Bíblica"}</span>
+      <strong>{r.titulo}</strong>
+      <span>{r.trimestre}</span>
+    </span>
+  );
+}
+
+function ProximaAula({ revistas }: { revistas: Revista[] }) {
+  const proxima = proximaAula(revistas);
+  if (!proxima) return null;
+  const { licao, revista } = proxima;
+  return (
+    <section className="andamento">
+      <p>Próxima aula: {dataCurta(licao.data!)}{revista.turma && `, ${revista.turma}`}</p>
+      <h2>{licao.titulo}</h2>
+      <div className="andamento-acoes"><Link className="botao principal" to={`/escola/licoes/${licao.id}`}>Abrir a lição</Link></div>
+    </section>
+  );
+}
+
+export function Escola() {
+  const { revistas, avisos } = useRevistas();
+  return (
+    <main className="pagina pagina-larga">
+      <Topo titulo="Escola Bíblica" acoes={<Link className="botao principal" to="/escola/importar"><Icone nome="importar" /> Importar revista</Link>} />
+      {avisos}
       {revistas?.length === 0 && (
         <p className="discreto">
           Traga a revista da Escola Bíblica Dominical que a sua classe usa, em PDF, Word ou texto colado. O app separa as lições,
           marca os domingos e guarda tudo para você dar a aula pelo celular ou tablet.
         </p>
       )}
-      {proxima && (
-        <section className="andamento">
-          <p>Próxima aula: {dataCurta(proxima.licao.data!)}{proxima.revista.turma && `, ${proxima.revista.turma}`}</p>
-          <h2>{proxima.licao.titulo}</h2>
-          <div className="andamento-acoes"><Link className="botao principal" to={`/escola/licoes/${proxima.licao.id}`}>Abrir a lição</Link></div>
+      {revistas && <ProximaAula revistas={revistas} />}
+      {revistas && revistas.length > 0 && (
+        <section>
+          <h2>Minhas revistas</h2>
+          <ul className="estante">
+            {revistas.map((r) => (
+              <li key={r.id}>
+                <Link to={`/escola/revistas/${r.id}`}>
+                  <Capa revista={r} />
+                  <span className="estante-texto">
+                    <strong>{r.titulo}</strong>
+                    {r.tema && <span>{r.tema}</span>}
+                    {(r.turma || r.trimestre) && (
+                      <span>{[r.turma, r.trimestre].filter(Boolean).map((t) => <span key={t} className="etiqueta">{t}</span>)}</span>
+                    )}
+                    {r.comentarista && <span className="discreto">Comentarista: {r.comentarista}</span>}
+                    <span className="discreto">{andamentoDe(r)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
-      {revistas?.map((r) => (
-        <section key={r.id} className="parte">
-          <header className="revista-topo">
-            <div>
-              <h2>{r.titulo}</h2>
-              <p className="discreto">{resumoDe(r)}</p>
-            </div>
-            <button type="button" className="botao-icone" aria-label={`Opções de ${r.titulo}`} onClick={() => setEditando(r)}><Icone nome="ajustes" /></button>
-          </header>
-          {r.licoes.length > 0 && <ol className="etapas">{r.licoes.map((l) => <ItemLicao key={l.id} licao={l} />)}</ol>}
-        </section>
-      ))}
-      {editando && (
+    </main>
+  );
+}
+
+export function TelaRevista({ id }: { id: string }) {
+  const navegar = useNavigate();
+  const { revistas, recarregar, setErro, avisos } = useRevistas();
+  const [janela, setJanela] = useState<"editar" | "excluir">();
+  const revista = revistas?.find((r) => r.id === id);
+
+  async function excluir() {
+    setJanela(undefined);
+    try {
+      await api.excluirRevista(id);
+      await navegar("/escola", { replace: true });
+    } catch (e) {
+      setErro(textoDoErro(e));
+    }
+  }
+
+  return (
+    <main className="pagina pagina-larga">
+      <Topo
+        titulo={revista?.titulo ?? "Revista"}
+        sobre={revista?.tema}
+        voltar={{ para: "/escola", nome: "Escola Bíblica" }}
+        acoes={revista && (
+          <>
+            <button type="button" className="botao" onClick={() => setJanela("editar")}>Editar</button>
+            <Link className="botao" to={`/escola/importar?revista=${id}`}><Icone nome="mais" /> Adicionar lições</Link>
+          </>
+        )}
+      />
+      {avisos}
+      {revistas && !revista && <p className="discreto">Esta revista não está mais na sua biblioteca.</p>}
+      {revista && (
+        <>
+          <div className="revista-sobre">
+            <Capa revista={revista} />
+            <dl>
+              {([["Classe", revista.turma], ["Trimestre", revista.trimestre], ["Comentarista", revista.comentarista], ["Andamento", andamentoDe(revista)]] as const)
+                .filter(([, valor]) => valor)
+                .map(([nome, valor]) => <div key={nome}><dt>{nome}</dt><dd>{valor}</dd></div>)}
+            </dl>
+          </div>
+          <ProximaAula revistas={[revista]} />
+          <section>
+            <h2>Lições</h2>
+            {revista.licoes.length > 0
+              ? <ol className="etapas">{revista.licoes.map((l) => <ItemLicao key={l.id} licao={l} />)}</ol>
+              : <p className="discreto">Nenhuma lição nesta revista.</p>}
+          </section>
+        </>
+      )}
+      {revista && janela === "editar" && (
         <EditarRevista
-          revista={editando}
+          revista={revista}
           aoSalvar={() => {
-            setEditando(undefined);
-            setTentativa((t) => t + 1);
+            setJanela(undefined);
+            recarregar();
           }}
-          aoExcluir={() => {
-            setExcluindo(editando);
-            setEditando(undefined);
-          }}
-          aoFechar={() => setEditando(undefined)}
+          aoExcluir={() => setJanela("excluir")}
+          aoFechar={() => setJanela(undefined)}
         />
       )}
-      {excluindo && (
-        <Confirmar titulo="Excluir a revista?" acao="Excluir" aoConfirmar={() => void excluir(excluindo)} aoFechar={() => setExcluindo(undefined)}>
-          “{excluindo.titulo}” sai do app com todas as lições e as suas anotações. Não dá para desfazer.
+      {revista && janela === "excluir" && (
+        <Confirmar titulo="Excluir a revista?" acao="Excluir" aoConfirmar={() => void excluir()} aoFechar={() => setJanela(undefined)}>
+          “{revista.titulo}” sai do app com todas as lições e as suas anotações. Não dá para desfazer.
         </Confirmar>
       )}
     </main>
@@ -131,20 +207,48 @@ function ItemLicao({ licao: l }: { licao: LicaoResumo }) {
   );
 }
 
+/** Os mesmos campos ao importar e ao editar. Só o nome é obrigatório. */
+export function CamposDaRevista({ campos, aoMudar }: { campos: CamposRevista; aoMudar: (campos: CamposRevista) => void }) {
+  const campo = (nome: keyof CamposRevista, rotulo: string, maximo: number, exemplo?: string) => (
+    <div>
+      <label htmlFor={`revista-${nome}`}>{rotulo}</label>
+      <input
+        id={`revista-${nome}`}
+        value={campos[nome]}
+        onChange={(e) => aoMudar({ ...campos, [nome]: e.target.value })}
+        maxLength={maximo}
+        placeholder={exemplo}
+        autoComplete="off"
+      />
+    </div>
+  );
+  return (
+    <>
+      {campo("titulo", "Nome da revista", 200)}
+      {campo("tema", "Tema (opcional)", 200, "Uma frase sobre o assunto")}
+      <div className="formulario-dupla">
+        {campo("turma", "Classe (opcional)", 100, "Adultos, jovens…")}
+        {campo("trimestre", "Trimestre (opcional)", 40, "1º trimestre de 2027")}
+      </div>
+      {campo("comentarista", "Comentarista (opcional)", 100)}
+    </>
+  );
+}
+
 function EditarRevista({ revista, aoSalvar, aoExcluir, aoFechar }: {
   revista: Revista;
   aoSalvar: () => void;
   aoExcluir: () => void;
   aoFechar: () => void;
 }) {
-  const [titulo, setTitulo] = useState(revista.titulo);
-  const [turma, setTurma] = useState(revista.turma);
+  const { titulo, turma, tema, trimestre, comentarista } = revista;
+  const [campos, setCampos] = useState<CamposRevista>({ titulo, turma, tema, trimestre, comentarista });
   const [erro, setErro] = useState("");
 
   async function salvar(evento: FormEvent) {
     evento.preventDefault();
     try {
-      await api.editarRevista(revista.id, { titulo, turma });
+      await api.editarRevista(revista.id, campos);
       aoSalvar();
     } catch (e) {
       setErro(textoDoErro(e));
@@ -152,23 +256,15 @@ function EditarRevista({ revista, aoSalvar, aoExcluir, aoFechar }: {
   }
 
   return (
-    <Dialogo rotulo="Opções da revista" aoFechar={aoFechar}>
-      <h2>Revista</h2>
+    <Dialogo rotulo="Editar a revista" aoFechar={aoFechar}>
+      <h2>Editar a revista</h2>
       <form className="formulario" onSubmit={salvar}>
-        <div>
-          <label htmlFor="revista-titulo">Nome</label>
-          <input id="revista-titulo" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} autoComplete="off" />
-        </div>
-        <div>
-          <label htmlFor="revista-turma">Classe</label>
-          <input id="revista-turma" value={turma} onChange={(e) => setTurma(e.target.value)} maxLength={100} placeholder="Adultos, jovens…" autoComplete="off" />
-        </div>
-        <Link className="botao" to={`/escola/importar?revista=${revista.id}`}><Icone nome="mais" /> Adicionar lições</Link>
+        <CamposDaRevista campos={campos} aoMudar={setCampos} />
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes">
           <button type="button" className="botao perigo afastado" onClick={aoExcluir}>Excluir</button>
           <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
-          <button className="botao principal" disabled={!titulo.trim()}>Salvar</button>
+          <button className="botao principal" disabled={!campos.titulo.trim()}>Salvar</button>
         </div>
       </form>
     </Dialogo>

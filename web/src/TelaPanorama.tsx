@@ -5,6 +5,7 @@ import { textoDoErro, type Plano } from "./api";
 import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
+import { CartaoDosMapas } from "./TelaMapas";
 import { carregarPanorama, comecoDoTrecho, corDaEtapa, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
 
 const CHAVE_ORDEM = "pregador:ordem-panorama";
@@ -92,6 +93,7 @@ export function Panorama() {
         <p>A Bíblia inteira, do começo ao fim, com os temas de cada livro.</p>
       </header>
       <Avisos {...avisos} />
+      <CartaoDosMapas />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
       {dados && (
         <>

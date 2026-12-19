@@ -73,6 +73,18 @@ test("aceita uma revista grande e recusa dados inválidos", async () => {
   assert.equal((await chamar("POST", "/revistas", { titulo: "x", turma: "", licoes: [licao("y", { data: "2026-02-30" })] })).status, 400);
 });
 
+test("guarda o que identifica a revista na biblioteca", async () => {
+  const { corpo: simples } = await chamar("POST", "/revistas", { titulo: "Antiga", turma: "", licoes: [licao("Um")] });
+  assert.deepEqual([simples.tema, simples.trimestre, simples.comentarista], ["", "", ""]);
+  const dados = { tema: "As cartas", trimestre: "1º trimestre de 2026", comentarista: "José" };
+  const { corpo: nova } = await chamar("POST", "/revistas", { titulo: "Nova", turma: "Jovens", ...dados, licoes: [licao("Um")] });
+  assert.deepEqual([nova.tema, nova.trimestre, nova.comentarista], Object.values(dados));
+  const { corpo: editada } = await chamar("PATCH", `/revistas/${nova.id}`, { comentarista: "Maria" });
+  assert.deepEqual([editada.tema, editada.comentarista], ["As cartas", "Maria"]);
+  assert.equal((await chamar("PATCH", `/revistas/${nova.id}`, { trimestre: "x".repeat(41) })).status, 400);
+  for (const { id } of [simples, nova]) await chamar("DELETE", `/revistas/${id}`);
+});
+
 test("uma conta não vê nem altera a escola da outra", async () => {
   const { corpo: revista } = await chamar("POST", "/revistas", { titulo: "Da Ana", turma: "", licoes: [licao("Um")] });
   const id = revista.licoes[0].id;

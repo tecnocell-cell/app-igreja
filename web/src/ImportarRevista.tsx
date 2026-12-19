@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { lerRevistas } from "./acervo";
-import { api, ErroApi, textoDoErro, type Revista } from "./api";
+import { api, ErroApi, textoDoErro, type CamposRevista, type Revista } from "./api";
 import { lerArquivo, TIPOS_ACEITOS } from "./arquivos";
 import { AreaTexto, Icone } from "./componentes";
-import { dataCurta, proximoDomingo, somarDias } from "./cronograma";
+import { dataCurta, proximoDomingo, somarDias, trimestreDe } from "./cronograma";
+import { CamposDaRevista } from "./Escola";
 import { separarLicoes, type LicaoSeparada } from "./revistas";
 
 type Escolhida = LicaoSeparada & { entra: boolean };
@@ -28,8 +29,7 @@ export function ImportarRevista() {
   const [parametros] = useSearchParams();
   const [revistas, setRevistas] = useState<Revista[]>([]);
   const [destino, setDestino] = useState(parametros.get("revista") ?? "");
-  const [titulo, setTitulo] = useState("");
-  const [turma, setTurma] = useState("");
+  const [campos, setCampos] = useState<CamposRevista>({ titulo: "", turma: "", tema: "", trimestre: trimestreDe(proximoDomingo()), comentarista: "" });
   const [colado, setColado] = useState("");
   const [licoes, setLicoes] = useState<Escolhida[]>();
   const [comDatas, setComDatas] = useState(true);
@@ -62,7 +62,10 @@ export function ImportarRevista() {
           throw new Error(`${a.name}: ${textoDoErro(e)}`);
         }
       }
-      if (!titulo && arquivos.length === 1) setTitulo(semExtensao(arquivos[0]!.name).slice(0, 200));
+      if (arquivos.length === 1) {
+        const nome = semExtensao(arquivos[0]!.name).slice(0, 200);
+        setCampos((c) => ({ ...c, titulo: c.titulo || nome }));
+      }
       setLicoes(achadas);
     } catch (e) {
       setErro(textoDoErro(e));
@@ -83,7 +86,7 @@ export function ImportarRevista() {
     return [data && dataCurta(data), l.leitura, l.texto ? `${numero.format(l.texto.length)} letras` : "sem texto"].filter(Boolean).join(", ");
   };
   const grande = marcadas.find((l) => l.texto.length > MAXIMO_DA_LICAO);
-  const pronta = marcadas.length > 0 && marcadas.every((l) => l.titulo.trim()) && !grande && Boolean(destino || titulo.trim()) && !fazendo;
+  const pronta = marcadas.length > 0 && marcadas.every((l) => l.titulo.trim()) && !grande && Boolean(destino || campos.titulo.trim()) && !fazendo;
 
   async function salvar() {
     setErro("");
@@ -94,9 +97,8 @@ export function ImportarRevista() {
     }
     setFazendo("salvando");
     try {
-      if (destino) await api.juntarLicoes(destino, novas);
-      else await api.criarRevista({ titulo, turma, licoes: novas });
-      await navegar("/escola", { replace: true });
+      const { id } = destino ? await api.juntarLicoes(destino, novas) : await api.criarRevista({ ...campos, licoes: novas });
+      await navegar(`/escola/revistas/${id}`, { replace: true });
     } catch (e) {
       const semResposta = e instanceof ErroApi && e.status === 0;
       setErro(
@@ -110,7 +112,7 @@ export function ImportarRevista() {
   return (
     <>
       <header className="barra">
-        <Link className="voltar" to="/escola"><Icone nome="voltar" /> Escola Bíblica</Link>
+        <Link className="voltar" to={parametros.get("revista") ? `/escola/revistas/${parametros.get("revista")}` : "/escola"}><Icone nome="voltar" /> {parametros.get("revista") ? "Revista" : "Escola Bíblica"}</Link>
       </header>
       <main className="pagina">
         <h1>Importar revista</h1>
@@ -163,18 +165,7 @@ export function ImportarRevista() {
                   </select>
                 </div>
               )}
-              {!destino && (
-                <div className="formulario-dupla">
-                  <div>
-                    <label htmlFor="revista-nome">Nome da revista</label>
-                    <input id="revista-nome" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} autoComplete="off" />
-                  </div>
-                  <div>
-                    <label htmlFor="revista-classe">Classe</label>
-                    <input id="revista-classe" value={turma} onChange={(e) => setTurma(e.target.value)} maxLength={100} placeholder="Adultos" autoComplete="off" />
-                  </div>
-                </div>
-              )}
+              {!destino && <CamposDaRevista campos={campos} aoMudar={setCampos} />}
               <label className="escolha">
                 <input type="checkbox" checked={comDatas} onChange={(e) => setComDatas(e.target.checked)} /> Marcar uma lição por semana
               </label>
@@ -207,7 +198,7 @@ export function ImportarRevista() {
               </ul>
             </section>
             {grande && <p className="aviso" role="alert">“{grande.titulo}” é longa demais para uma lição só. Divida o texto e importe em partes.</p>}
-            {!destino && !titulo.trim() && <p className="discreto">Falta o nome da revista.</p>}
+            {!destino && !campos.titulo.trim() && <p className="discreto">Falta o nome da revista.</p>}
             <div className="dialogo-acoes">
               <button type="button" className="botao" disabled={Boolean(fazendo)} onClick={() => setLicoes(undefined)}>Voltar</button>
               <button type="button" className="botao principal" disabled={!pronta} onClick={() => void salvar()}>

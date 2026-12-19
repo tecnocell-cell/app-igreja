@@ -554,7 +554,7 @@ select {
 .credito a { color: inherit; }
 
 @media (max-width: 40rem) {
-  .gaveta { width: 100vw; }
+  .gaveta { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tempo.fase-estouro:not(.parado) { animation: none; outline: 4px solid var(--tinta); outline-offset: 2px; }
@@ -1230,7 +1230,21 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 .andamento-acoes, .licao-acoes, .licao-leituras { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .parte { margin-top: 1.75rem; }
 .parte h2 { font-size: 1.375rem; }
-.revista-topo { display: flex; align-items: start; justify-content: space-between; gap: 0.75rem; }
+/* Escola Bíblica: a estante de revistas */
+.estante { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.75rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.estante a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; height: 100%; padding: 0.75rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); color: inherit; text-decoration: none; }
+.estante-texto { display: grid; align-content: start; gap: 0.35rem; min-width: 0; overflow-wrap: anywhere; }
+.estante-texto > strong { font: 700 1.125rem/1.25 var(--titulo); }
+.capa-revista { display: grid; grid-template-rows: auto 1fr auto; gap: 0.5rem; width: 7.5rem; aspect-ratio: 3 / 4; padding: 0.6rem; overflow: hidden; border-radius: 8px; font-size: 0.75rem; line-height: 1.25; overflow-wrap: anywhere; }
+.capa-revista > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.capa-revista > strong { display: -webkit-box; align-self: center; overflow: hidden; color: var(--destaque); font: 700 0.9375rem/1.2 var(--titulo); -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.revista-sobre { display: flex; align-items: center; gap: 1.25rem; }
+.revista-sobre .capa-revista { flex: none; }
+.revista-sobre dl { display: grid; gap: 0.5rem; min-width: 0; margin: 0; }
+.revista-sobre dt { color: var(--tinta-2); font-size: 0.875rem; }
+.revista-sobre dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.passagem { display: inline; padding: 0; border: 0; background: none; color: var(--mata); font: inherit; font-weight: 700; text-align: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.aureo .passagem { color: inherit; }
 .etapas { display: grid; margin-top: 0.6rem; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
 .etapas li + li { border-top: 1px solid var(--linha); }
 .etapas a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.7rem 0.9rem; color: inherit; text-decoration: none; }
@@ -1242,7 +1256,7 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 .etapa-marca { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--borda-campo); border-radius: 50%; }
 .etapa-marca.feita { border-color: var(--mata); background: var(--mata); color: var(--sobre-mata); }
 .etapa-marca .icone { width: 1.1rem; height: 1.1rem; }
-@media (hover: hover) { .etapas a:hover { background: var(--relevo); } }
+@media (hover: hover) { .etapas a:hover { background: var(--relevo); } .estante a:hover { border-color: var(--borda-campo); } }
 .etapa-tela > .botao { margin-top: 1.5rem; }
 .etapa-vizinhas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem 1.5rem; }
 .etapa-vizinhas .seguinte { margin-left: auto; }
@@ -1601,3 +1615,65 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   .contas thead { display: table-header-group; }
   .contas tr, .contas > footer, .contas .categorias > div { break-inside: avoid; }
 }
+
+/* Mapas da Bíblia: uma página por livro, com a cor da seção */
+.mapa-livro, .mapas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.mapa-livro { padding-top: 1rem; }
+.mapa-livro p, .mapa-livro h3, .mapa-livro ul, .mapa-livro ol, .mapas p, .mapas-fim h2, .mapas h3 { margin: 0; }
+.mapa-livro section { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
+.mapa-abertura { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 14px; background: var(--cor-mapa); color: #ffffff; }
+.mapa-abertura > img { width: 100%; height: 13rem; object-fit: contain; background: #fffdf6; }
+.mapa-abertura > div { display: grid; align-content: center; gap: 0.75rem; padding: 1.1rem; }
+.mapa-frase { font: 700 1.25rem/1.35 var(--titulo); }
+.mapa-selos, .mapa-palavras { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mapa-selos span { padding: 0.15rem 0.7rem; border-radius: 999px; background: #ffffff; color: #17324f; font-size: 0.8438rem; font-weight: 700; }
+.mapa-palavras span { padding: 0.2rem 0.75rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--relevo); font-weight: 700; }
+.mapa-blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+.mapa-blocos ul, .mapa-perguntas, .mapas-uso ol, .mapas-uso ul, .mapas-fim ul { display: grid; gap: 0.4rem; padding-left: 1.3rem; }
+.mapa-blocos ul, .mapas-uso ul, .mapas-fim ul { list-style: disc; }
+.mapa-perguntas, .mapas-uso ol { list-style: decimal; }
+.mapa-partes { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+.mapa-partes button, .mapa-partes div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: 0.8rem; width: 100%; min-height: 2.75rem; padding: 0 0.8rem 0 0; overflow: hidden; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: inherit; font: inherit; text-align: left; }
+.mapa-partes button { cursor: pointer; }
+.mapa-partes strong { display: grid; place-items: center; align-self: stretch; background: var(--cor-mapa); color: #ffffff; font-size: 0.9375rem; }
+.mapa-partes span { padding-block: 0.4rem; }
+.mapa-verso { display: grid; gap: 0.6rem; justify-items: start; margin: 0; padding: 1.1rem; border-radius: 14px; background: #17324f; color: #ffffff; }
+.mapa-verso p { font: 700 1.1875rem/1.4 var(--titulo); }
+.mapa-verso button, .mapa-verso cite { min-height: 2.75rem; padding: 0; border: 0; background: none; color: #f0cf7a; font: inherit; font-style: normal; font-weight: 700; }
+.mapa-verso button { text-decoration: underline; cursor: pointer; }
+.mapa-verso cite { min-height: 0; }
+.mapa-rota { display: flex; padding: 0 0 0.4rem; overflow-x: auto; list-style: none; }
+.mapa-rota li { position: relative; flex: 1 0 6.5rem; padding: 1.6rem 0.3rem 0; font-weight: 700; line-height: 1.25; text-align: center; }
+.mapa-rota li::before { content: ""; position: absolute; top: 0.65rem; left: 0; right: 0; border-top: 3px dotted var(--borda-campo); }
+.mapa-rota li:first-child::before { left: 50%; }
+.mapa-rota li:last-child::before { right: 50%; }
+.mapa-rota li::after { content: ""; position: absolute; top: 0.2rem; left: calc(50% - 0.55rem); width: 1.1rem; height: 1.1rem; border: 3px solid #ffffff; border-radius: 50%; background: var(--cor-mapa); box-shadow: 0 0 0 1px var(--borda-campo); }
+.mapas-capa { display: grid; align-items: center; overflow: hidden; border-radius: 16px; background: #17324f; color: #ffffff; }
+.mapas-capa > img { width: 100%; max-height: 18rem; object-fit: contain; }
+.mapas-capa > div { display: grid; gap: 0.6rem; padding: 1.25rem; }
+.mapas-titulo { font: 800 1.75rem/1.1 var(--titulo); }
+.mapas-subtitulo { color: #f0cf7a; font-weight: 700; }
+.mapas-uso { border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.mapas-uso summary { padding: 0.9rem 1rem; font: 700 1.125rem/1.25 var(--titulo); cursor: pointer; }
+.mapas-uso > :not(summary) { margin: 0 1rem 1rem; }
+.mapas-secao { overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.mapas-secao h2 { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; margin: 0; padding: 0.4rem 1rem; background: var(--cor-mapa); color: #ffffff; font-size: 1.25rem; }
+.mapas-secao h2 span:first-child { margin-right: auto; }
+.mapas-secao h2 img { width: 2.75rem; height: 2.75rem; border: 2px solid #ffffff; border-radius: 50%; background: #fffdf6; object-fit: contain; }
+.mapas-secao ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1px; margin: 0; padding: 0; background: var(--linha); list-style: none; }
+.mapas-secao li { background: var(--papel); }
+.mapas-secao a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 0.8rem; height: 100%; padding: 0.6rem 0.9rem 0.6rem 0.6rem; color: inherit; text-decoration: none; }
+.mapas-secao a:focus-visible { outline-offset: -3px; }
+.mapas-secao a img { width: 4.5rem; height: 4rem; border-radius: 8px; background: #fffdf6; object-fit: contain; }
+.mapas-secao a strong { display: block; font: 700 1.0625rem/1.25 var(--titulo); }
+.mapas-secao a span span { display: -webkit-box; overflow: hidden; color: var(--tinta-2); font-size: 0.9375rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.mapas-fim { display: grid; gap: 0.75rem; }
+.mapas-convite { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; margin-block: 1rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: #17324f; color: #ffffff; text-decoration: none; }
+.mapas-convite img { width: 100%; }
+.mapas-convite strong { display: block; color: #f0cf7a; font: 700 1.1875rem/1.25 var(--titulo); }
+@media (min-width: 40rem) {
+  .mapa-abertura { grid-template-columns: 15rem minmax(0, 1fr); }
+  .mapa-abertura > img { height: 100%; min-height: 12rem; }
+  .mapas-capa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (hover: hover) { .mapas-secao a:hover, .mapa-partes button:hover { background: var(--relevo); } }

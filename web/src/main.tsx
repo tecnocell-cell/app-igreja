@@ -10,7 +10,7 @@ import { Casca, SoComAcesso } from "./Casca";
 import { ExigeConta } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
 import { EditorSlides } from "./EditorSlides";
-import { Escola } from "./Escola";
+import { Escola, TelaRevista } from "./Escola";
 import { Exportar } from "./Exportar";
 import { CriarPregacao } from "./CriarPregacao";
 import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, TelaListas, TelaMural, TelaPedidos, TelaPessoas, TelaSite, TelaTermo } from "./Igreja";
@@ -26,6 +26,7 @@ import { TelaLicao } from "./Licao";
 import { ListaMensagens } from "./ListaMensagens";
 import { ModoPregacao } from "./ModoPregacao";
 import { PainelBiblia } from "./PainelBiblia";
+import { TelaMapa, TelaMapas } from "./TelaMapas";
 import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
@@ -57,6 +58,16 @@ function RotaEtapa() {
   return <TelaEtapa key={etapa} id={etapa!} />;
 }
 
+function RotaMapa() {
+  const { id } = useParams();
+  return <TelaMapa key={id} id={id!} />;
+}
+
+function RotaRevista() {
+  const { id } = useParams();
+  return <TelaRevista key={id} id={id!} />;
+}
+
 function RotaLicao() {
   const { id } = useParams();
   return <TelaLicao key={id} id={id!} />;
@@ -78,8 +89,11 @@ function AppComConta() {
           <Route path="/mensagens" element={<ListaMensagens />} />
           <Route path="/biblia" element={<RotaBiblia />} />
           <Route path="/panorama" element={<Panorama />} />
+          <Route path="/panorama/mapas" element={<TelaMapas />} />
+          <Route path="/panorama/mapas/:id" element={<RotaMapa />} />
           <Route path="/panorama/:etapa" element={<RotaEtapa />} />
           <Route path="/escola" element={<Escola />} />
+          <Route path="/escola/revistas/:id" element={<RotaRevista />} />
           <Route path="/agenda" element={<Agenda />} />
           <Route path="/mural" element={<TelaMural />} />
           <Route path="/departamentos" element={<TelaDepartamentos />} />

@@ -70,10 +70,17 @@ export interface CamposLicao {
 export type Licao = CamposLicao & { id: string; revista_id: string; ordem: number; atualizado_em: string };
 export type LicaoResumo = Omit<Licao, "texto" | "notas">;
 export type NovaLicao = Pick<CamposLicao, "titulo" | "texto"> & Partial<CamposLicao>;
-export interface Revista {
-  id: string;
+export interface CamposRevista {
   titulo: string;
+  /** A classe: "Adultos", "Jovens". */
   turma: string;
+  tema: string;
+  /** "1º trimestre de 2026". */
+  trimestre: string;
+  comentarista: string;
+}
+export interface Revista extends CamposRevista {
+  id: string;
   licoes: LicaoResumo[];
 }
 
@@ -697,11 +704,11 @@ export const api = {
   plano: (signal?: AbortSignal, prazo?: number) => chamar<Plano | null>("GET", "/plano-estudo", undefined, { signal, prazo }),
   guardarPlano: (plano: Plano) => chamar<void>("PUT", "/plano-estudo", plano),
   revistas: (signal?: AbortSignal, prazo?: number) => chamar<Revista[]>("GET", "/revistas", undefined, { signal, prazo }),
-  criarRevista: (campos: { titulo: string; turma: string; licoes: NovaLicao[] }) =>
+  criarRevista: (campos: CamposRevista & { licoes: NovaLicao[] }) =>
     chamar<Revista>("POST", "/revistas", campos, { prazo: 60_000 }),
   juntarLicoes: (revistaId: string, licoes: NovaLicao[]) =>
     chamar<Revista>("POST", `/revistas/${revistaId}/licoes`, { licoes }, { prazo: 60_000 }),
-  editarRevista: (id: string, campos: { titulo: string; turma: string }) => chamar<Revista>("PATCH", `/revistas/${id}`, campos),
+  editarRevista: (id: string, campos: CamposRevista) => chamar<Revista>("PATCH", `/revistas/${id}`, campos),
   excluirRevista: (id: string) => chamar<void>("DELETE", `/revistas/${id}`),
   licao: (id: string, signal?: AbortSignal, prazo?: number) => chamar<Licao>("GET", `/licoes/${id}`, undefined, { signal, prazo }),
   editarLicao: (id: string, campos: Partial<CamposLicao>) => chamar<Licao>("PATCH", `/licoes/${id}`, campos),

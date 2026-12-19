@@ -37,6 +37,12 @@ export default defineConfig({
         importScripts: ["lembretes-sw.js"],
         // Cerca de 20 MB que nem todos usam: fica no aparelho o que foi aberto, ou tudo, pelo botão da Bíblia.
         runtimeCaching: [
+          // Os mapas comprados vêm do servidor. O texto de todos fica no aparelho; as figuras, as que já foram vistas.
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/mapas/") && !url.pathname.endsWith(".pdf"),
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "mapas" },
+          },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/estudo/"),
             handler: "StaleWhileRevalidate",

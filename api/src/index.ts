@@ -41,6 +41,7 @@ const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 
 const app = criarApp(db, {
   pastaWeb: fileURLToPath(new URL("../../web/dist", import.meta.url)),
+  pastaMaterial: process.env.PASTA_MATERIAL ?? fileURLToPath(new URL("../material", import.meta.url)),
   codigoDeInstalacao,
   cookieSeguro: process.env.NODE_ENV === "production",
   proxies: Number(process.env.PROXIES ?? 0),

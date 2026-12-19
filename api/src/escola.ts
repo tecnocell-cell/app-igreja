@@ -17,7 +17,11 @@ export type LicaoResumo = Omit<Licao, "texto" | "notas">;
 export interface CamposRevista {
   titulo: string;
   turma: string;
+  tema: string;
+  trimestre: string;
+  comentarista: string;
 }
+export type NovaRevista = Pick<CamposRevista, "titulo" | "turma"> & Partial<CamposRevista>;
 export type Revista = CamposRevista & { id: string; licoes: LicaoResumo[] };
 
 // A data vai como texto: virar Date no servidor poderia mudar o dia por causa do fuso.
@@ -41,7 +45,7 @@ export function criarEscola(db: Db, usuarioId: string) {
     const filtro = id ? " AND r.id = $2" : "";
     const valores = id ? [usuarioId, id] : [usuarioId];
     const revistas = await ex.query<Omit<Revista, "licoes">>(
-      `SELECT r.id, r.titulo, r.turma FROM revistas r WHERE r.usuario_id = $1${filtro} ORDER BY r.criado_em DESC, r.id`,
+      `SELECT r.id, r.titulo, r.turma, r.tema, r.trimestre, r.comentarista FROM revistas r WHERE r.usuario_id = $1${filtro} ORDER BY r.criado_em DESC, r.id`,
       valores,
     );
     const licoes = await ex.query<LicaoResumo>(
@@ -79,11 +83,11 @@ export function criarEscola(db: Db, usuarioId: string) {
     listar: () => ler(db),
     obter: (id: string) => obter(db, id),
 
-    criar(campos: CamposRevista, licoes: NovaLicao[]) {
+    criar(campos: NovaRevista, licoes: NovaLicao[]) {
       return db.tx(async (tx) => {
         const [nova] = await tx.query<{ id: string }>(
-          "INSERT INTO revistas (usuario_id, titulo, turma) VALUES ($1, $2, $3) RETURNING id",
-          [usuarioId, limpar(campos.titulo), limpar(campos.turma)],
+          "INSERT INTO revistas (usuario_id, titulo, turma, tema, trimestre, comentarista) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
+          [usuarioId, campos.titulo, campos.turma, campos.tema ?? "", campos.trimestre ?? "", campos.comentarista ?? ""].map(limpar),
         );
         await acrescentar(tx, nova!.id, licoes);
         return (await ler(tx, nova!.id))[0]!;

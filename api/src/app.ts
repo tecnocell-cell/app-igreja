@@ -25,6 +25,8 @@ import { escrever, Transmissao } from "./transmissao.js";
 
 export interface Opcoes {
   pastaWeb?: string;
+  /** Material comprado, que não vai para o repositório. Só abre para quem entrou. */
+  pastaMaterial?: string;
   /** O que a primeira conta, a da presidência, precisa informar. */
   codigoDeInstalacao?: string;
   /** Só envia o cookie de login por HTTPS. */
@@ -50,7 +52,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, pastaMaterial, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -272,6 +274,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
     next();
   });
+
+  if (pastaMaterial) {
+    api.use("/mapas", express.static(path.join(pastaMaterial, "mapas"), { index: false, redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "private, no-cache") }));
+  }
 
   // O telão é de quem já entrou, com qualquer função: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
   const projecaoPublica = async (req: Request) => {

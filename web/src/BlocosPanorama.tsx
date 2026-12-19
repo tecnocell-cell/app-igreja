@@ -3,12 +3,15 @@ import { carregarLivro, nomeDoLivro, type Capitulos } from "./biblia";
 import { cenas } from "./cenas";
 import { figuras } from "./figuras";
 import { Gravura } from "./gravuras";
+import { ConteudoDoMapa } from "./MapaDoLivro";
+import { useMapas } from "./mapas";
 import { corDaEtapa, localNoLivro, numeroDoLivro, tempoDeLeitura, type PanoramaDoLivro, type Quadro } from "./panorama";
 
 /** Recebe a referência por extenso, como "Gênesis 12-25". */
 type Abrir = (referencia: string) => void;
 
 export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: PanoramaDoLivro; abrir: Abrir }) {
+  const mapas = useMapas();
   const [texto, setTexto] = useState<{ livro: string; capitulos: Capitulos }>();
   useEffect(() => {
     let atual = true;
@@ -49,6 +52,12 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
         <div><dt>Autor</dt><dd>{dados.autor}</dd></div>
         <div><dt>Data</dt><dd>{dados.data}</dd></div>
       </dl>
+      {mapas?.livros[livro] && (
+        <details className="quadro" open>
+          <summary>Mapa do livro</summary>
+          <ConteudoDoMapa mapas={mapas} livro={livro} nome={nome} abrir={abrir} />
+        </details>
+      )}
       <section><h3>Resumo</h3><p>{dados.resumo}</p></section>
       <section><h3>Contexto</h3><p>{dados.contexto}</p></section>
       <section className="explicacao">

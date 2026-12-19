@@ -1,3 +1,4 @@
+import { separarPassagens } from "./referencias";
 import { hifenizar } from "./silabas";
 
 /**
@@ -24,16 +25,27 @@ export function separarBlocos(texto: string): Bloco[] {
   });
 }
 
-export function TextoFormatado({ texto }: { texto: string }) {
+/** O texto com as passagens citadas como botões, quando há onde abri-las. */
+export function TextoComPassagens({ texto, aoAbrir }: { texto: string; aoAbrir?: (referencia: string) => void }) {
+  if (!aoAbrir) return hifenizar(texto);
+  return separarPassagens(texto).map(({ texto: trecho, referencia }, i) =>
+    referencia
+      ? <button key={i} type="button" className="passagem" onClick={() => aoAbrir(referencia)}>{trecho}</button>
+      : hifenizar(trecho),
+  );
+}
+
+export function TextoFormatado({ texto, aoAbrir }: { texto: string; aoAbrir?: (referencia: string) => void }) {
+  const mostrar = (trecho: string) => <TextoComPassagens texto={trecho} aoAbrir={aoAbrir} />;
   return (
     <div className="texto-formatado">
       {separarBlocos(texto).map((b, i) =>
         b.tipo === "titulo" ? (
-          <h3 key={i}>{b.texto}</h3>
+          <h3 key={i}>{aoAbrir ? mostrar(b.texto) : b.texto}</h3>
         ) : b.tipo === "citacao" ? (
-          <blockquote key={i}>{hifenizar(b.texto)}</blockquote>
+          <blockquote key={i}>{mostrar(b.texto)}</blockquote>
         ) : (
-          <p key={i}>{b.chamada && <strong>{hifenizar(b.chamada)}</strong>}{hifenizar(b.texto)}</p>
+          <p key={i}>{b.chamada && <strong>{mostrar(b.chamada)}</strong>}{mostrar(b.texto)}</p>
         ),
       )}
     </div>

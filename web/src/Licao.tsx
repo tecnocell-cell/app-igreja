@@ -5,8 +5,9 @@ import { api, textoDoErro, type CamposLicao, type Licao } from "./api";
 import { separarReferencias } from "./biblia";
 import { AreaTexto, Confirmar, Icone } from "./componentes";
 import { dataLonga } from "./cronograma";
+import { PainelBiblia } from "./PainelBiblia";
 import { comecoDoTrecho, localDoTrecho } from "./panorama";
-import { TextoFormatado } from "./TextoFormatado";
+import { TextoComPassagens, TextoFormatado } from "./TextoFormatado";
 
 /** A lição como o professor usa na aula: leitura, texto e anotações próprias. */
 export function TelaLicao({ id }: { id: string }) {
@@ -20,6 +21,8 @@ export function TelaLicao({ id }: { id: string }) {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
   const [tentativa, setTentativa] = useState(0);
+  /** A Bíblia abre por cima da lição, para a pessoa não perder o lugar. */
+  const [passagem, setPassagem] = useState<string>();
 
   useEffect(() => {
     const controle = new AbortController();
@@ -51,6 +54,7 @@ export function TelaLicao({ id }: { id: string }) {
     }
   }
 
+  const daRevista = licao ? `/escola/revistas/${licao.revista_id}` : "/escola";
   const notasMudaram = licao !== undefined && notas !== licao.notas;
   useEffect(() => {
     if (!notasMudaram) return;
@@ -70,7 +74,7 @@ export function TelaLicao({ id }: { id: string }) {
     setExcluindo(false);
     try {
       await api.excluirLicao(id);
-      await navegar("/escola", { replace: true });
+      await navegar(daRevista, { replace: true });
     } catch (e) {
       setErro(textoDoErro(e));
     }
@@ -79,7 +83,7 @@ export function TelaLicao({ id }: { id: string }) {
   return (
     <>
       <header className="barra">
-        <button type="button" className="voltar voltar-botao" onClick={() => void sair("/escola")}><Icone nome="voltar" /> Escola Bíblica</button>
+        <button type="button" className="voltar voltar-botao" onClick={() => void sair(daRevista)}><Icone nome="voltar" /> {licao ? "Lições da revista" : "Escola Bíblica"}</button>
         {licao && !editando && <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button>}
       </header>
       <main className="pagina licao">
@@ -108,7 +112,7 @@ export function TelaLicao({ id }: { id: string }) {
               {licao.data && <p className="discreto">{dataLonga(licao.data)}</p>}
               <h1>{licao.titulo}</h1>
             </header>
-            {licao.texto_aureo && <section className="aureo"><h2>Texto áureo</h2><p>{licao.texto_aureo}</p></section>}
+            {licao.texto_aureo && <section className="aureo"><h2>Texto áureo</h2><p><TextoComPassagens texto={licao.texto_aureo} aoAbrir={setPassagem} /></p></section>}
             {licao.leitura && (
               <section>
                 <h2>Leitura bíblica</h2>
@@ -119,7 +123,7 @@ export function TelaLicao({ id }: { id: string }) {
                         key={r.rotulo}
                         type="button"
                         className="botao"
-                        onClick={() => void sair(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(r.referencia))}`, { voltar: "à lição" })}
+                        onClick={() => setPassagem(comecoDoTrecho(r.referencia))}
                       >
                         <Icone nome="biblia" /> {r.rotulo}
                       </button>
@@ -130,7 +134,7 @@ export function TelaLicao({ id }: { id: string }) {
                 </div>
               </section>
             )}
-            <TextoFormatado texto={licao.texto} />
+            <TextoFormatado texto={licao.texto} aoAbrir={setPassagem} />
             <section>
               <label htmlFor="licao-notas">Minhas anotações para a aula</label>
               <AreaTexto id="licao-notas" valor={notas} aoMudar={setNotas} maxLength={50_000} placeholder="Perguntas, exemplos, avisos para a classe" />
@@ -148,6 +152,7 @@ export function TelaLicao({ id }: { id: string }) {
             </div>
           </>
         )}
+        {passagem && <PainelBiblia referencia={passagem} aoFechar={() => setPassagem(undefined)} />}
         {excluindo && (
           <Confirmar titulo="Excluir a lição?" acao="Excluir" aoConfirmar={() => void excluir()} aoFechar={() => setExcluindo(false)}>
             Ela sai do app com as suas anotações. Não dá para desfazer.
