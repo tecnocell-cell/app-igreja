@@ -33,7 +33,7 @@ export interface Mapas {
 
 const PASTA = "/api/mapas";
 export const imagemDoMapa = (nome: string) => `${PASTA}/${nome}.webp`;
-export const pdfDosMapas = (pagina?: number) => `${PASTA}/mapas.pdf${pagina ? `#page=${pagina}` : ""}`;
+export const pdfDosMapas = () => `${PASTA}/mapas.pdf`;
 export const corDoMapa = (m: Mapas, livro: string) => m.secoes.find((s) => s.livros.includes(livro))?.cor ?? m.bonus.cor;
 export const ordemDosMapas = (m: Mapas) => [...m.secoes.flatMap((s) => s.livros), ...m.bonus.livros];
 

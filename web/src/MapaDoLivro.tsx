@@ -1,6 +1,31 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Icone } from "./componentes";
-import { corDoMapa, imagemDoMapa, passagemDaParte, pdfDosMapas, type Mapas } from "./mapas";
+import { imprimirMapa } from "./imprimirMapa";
+import { corDoMapa, imagemDoMapa, passagemDaParte, type Mapas } from "./mapas";
+
+function BotaoImprimir({ pagina, nome }: { pagina: number; nome: string }) {
+  const [preparando, setPreparando] = useState(false);
+  const [erro, setErro] = useState(false);
+  async function imprimir() {
+    setPreparando(true);
+    setErro(false);
+    try {
+      await imprimirMapa(pagina, `Mapa de ${nome}`);
+    } catch {
+      setErro(true);
+    } finally {
+      setPreparando(false);
+    }
+  }
+  return (
+    <div>
+      <button type="button" className="botao" disabled={preparando} onClick={() => void imprimir()}>
+        <Icone nome="exportar" /> {preparando ? "Preparando a página…" : "Imprimir esta página"}
+      </button>
+      {erro && <p className="erro" role="alert">Não consegui preparar a página. Confira a conexão e tente de novo.</p>}
+    </div>
+  );
+}
 
 /** A página do livro, inteira, em formato de tela. `abrir` falta nos livros que a Bíblia do app não tem. */
 export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; livro: string; nome: string; abrir?: (referencia: string) => void }) {
@@ -48,7 +73,7 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
         <section><h3>Na aula, na célula e na pregação</h3><p>{m.aula}</p></section>
         <section><h3>3 perguntas para o grupo</h3><ol className="mapa-perguntas">{m.perguntas.map((p) => <li key={p}>{p}</li>)}</ol></section>
       </div>
-      <p><a className="botao" href={pdfDosMapas(m.pagina)} target="_blank" rel="noreferrer"><Icone nome="exportar" /> Página para imprimir</a></p>
+      <BotaoImprimir pagina={m.pagina} nome={nome} />
       <p className="discreto miudo">{mapas.credito}</p>
     </div>
   );

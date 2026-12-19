@@ -1677,3 +1677,10 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   .mapas-capa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (hover: hover) { .mapas-secao a:hover, .mapa-partes button:hover { background: var(--relevo); } }
+
+/* Imprimir um mapa: só a página do livro, na folha inteira */
+.folha-mapa { display: none; }
+@media print {
+  body.imprimindo-mapa > * { display: none !important; }
+  body.imprimindo-mapa > .folha-mapa { display: block !important; width: 100%; height: 100vh; max-height: 296mm; border-radius: 0; object-fit: contain; }
+}
