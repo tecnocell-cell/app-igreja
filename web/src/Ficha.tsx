@@ -33,7 +33,7 @@ const VAZIA: DadosFicha = {
 
 /** Os campos da ficha. A própria pessoa e a secretaria usam o mesmo formulário. */
 export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, aoSalvar, rotulo = "Salvar" }: {
-  inicial: DadosFicha | null;
+  inicial: Partial<DadosFicha> | null;
   /** Só para mostrar: o e-mail é o login e não muda aqui. */
   email?: string;
   /** Campos que vêm antes, no mesmo formulário (a conta, no cadastro). */
@@ -261,7 +261,7 @@ export function TelaFicha({ conta, aoSair }: { conta: Conta; aoSair: () => void 
         <>
           <Termo texto={dados.termo} />
           <FormularioFicha
-            inicial={dados.ficha}
+            inicial={dados.ficha ?? { nome_completo: conta.nome }}
             email={dados.email}
             rotulo="Salvar e continuar"
             rodape={ACEITE}
@@ -297,7 +297,8 @@ export function JanelaMinhaFicha({ aoFechar }: { aoFechar: () => void }) {
   const [salvo, setSalvo] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   // Falta a ficha, ou o termo mudou: ao salvar, a pessoa lê e aceita o termo.
-  const [falta] = useState(!useConta().vinculo?.ficha_completa);
+  const conta = useConta();
+  const [falta] = useState(!conta.vinculo?.ficha_completa);
   useEffect(() => void api.minhaFicha().then(setDados, (e) => setErro(textoDoErro(e))), []);
   return (
     <Dialogo rotulo="Minha ficha" classe="dialogo-ficha" aoFechar={aoFechar}>
@@ -308,7 +309,8 @@ export function JanelaMinhaFicha({ aoFechar }: { aoFechar: () => void }) {
       {dados && (
         <FormularioFicha
           key={dados.ficha?.atualizado_em}
-          inicial={dados.ficha}
+          // A ficha ainda não salva começa com o nome da conta, o mesmo que aparece no menu.
+          inicial={dados.ficha ?? { nome_completo: conta.nome }}
           email={dados.email}
           rodape={falta ? ACEITE : undefined}
           aoSalvar={async (f) => {
