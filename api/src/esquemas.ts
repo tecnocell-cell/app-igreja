@@ -173,7 +173,8 @@ export const presidencia = z.strictObject({ usuario_id: id });
 export const entrada = z.strictObject({ email, senha: senhaAtual });
 export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
 
-export const inicioProjecao = z.strictObject({ mensagem_id: id });
+/** Sem mensagem, o telão serve aos hinos. */
+export const inicioProjecao = z.strictObject({ mensagem_id: id.nullable() });
 export const estadoProjecao = z.strictObject({
   apagado: z.boolean(),
   conteudo: z.discriminatedUnion("tipo", [
@@ -185,6 +186,7 @@ export const estadoProjecao = z.strictObject({
       referencia: texto(100).trim().min(1),
       versos: z.array(z.strictObject({ numero: z.number().int().min(1).max(176), texto: texto(1000) })).min(1).max(20),
     }),
+    z.strictObject({ tipo: z.literal("hino"), titulo: texto(250).trim().min(1), coro: z.boolean(), texto: texto(3000).trim().min(1) }),
   ]),
 });
 export const codigoProjecao = z.strictObject({ codigo: z.string().regex(/^\d{6}$/, "O código tem 6 números") });
@@ -243,6 +245,16 @@ export const planoEstudo = z.strictObject({
   datas: z.record(etapa, dia).refine((d) => Object.keys(d).length <= 200, "Etapas demais"),
   feitas: z.array(etapa).max(200),
 });
+
+const nomeHinario = texto(80).trim().min(1, "Informe o nome do hinário");
+export const hinario = z.strictObject({ nome: nomeHinario });
+const camposHino = {
+  numero: z.number().int().min(1, "O número começa em 1").max(9999).nullable(),
+  titulo: texto(200).trim().min(1, "Informe o título do hino"),
+  letra: texto(20_000).trim(),
+};
+export const novoHino = z.strictObject(camposHino);
+export const edicaoHino = z.strictObject(camposHino).partial().refine(naoVazio, semCampos);
 
 export const pedidoRascunho = z.strictObject({ com_ia: z.boolean() });
 

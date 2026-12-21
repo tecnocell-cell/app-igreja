@@ -7,7 +7,10 @@ export type Conteudo =
   | { tipo: "capa" }
   | { tipo: "topico"; topico_id: string }
   | { tipo: "slide"; slide_id: string }
-  | { tipo: "versiculo"; referencia: string; versos: Verso[] };
+  | { tipo: "versiculo"; referencia: string; versos: Verso[] }
+  | Hino;
+/** Uma estrofe ou o coro, como o telão mostra. */
+type Hino = { tipo: "hino"; titulo: string; coro: boolean; texto: string };
 export interface Estado {
   apagado: boolean;
   conteudo: Conteudo;
@@ -19,18 +22,19 @@ export type Slide =
   | { tipo: "capa"; titulo: string; texto_base: string }
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
   | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: string }
-  | { tipo: "versiculo"; referencia: string; versos: Verso[] };
+  | { tipo: "versiculo"; referencia: string; versos: Verso[] }
+  | Hino;
 
 interface Linha {
   id: string;
   codigo: string;
   versao: number;
-  mensagem_id: string;
+  mensagem_id: string | null;
   topico_atual_id: string | null;
   slide_atual_id: string | null;
-  estado: { apagado?: boolean; referencia?: string; versos?: Verso[] };
-  capa_titulo: string;
-  texto_base: string;
+  estado: { apagado?: boolean; referencia?: string; versos?: Verso[]; hino?: Omit<Hino, "tipo"> };
+  capa_titulo: string | null;
+  texto_base: string | null;
   titulo: string | null;
   versiculo_base: string | null;
   frase_chave: string | null;
@@ -46,12 +50,13 @@ const CONSULTA = `
            jsonb_build_object('titulo', sl.titulo, 'subtitulo', sl.subtitulo, 'texto', sl.texto, 'fundo', sl.fundo)
          END AS slide
     FROM sessoes_projecao s
-    JOIN mensagens m ON m.id = s.mensagem_id
+    LEFT JOIN mensagens m ON m.id = s.mensagem_id
     LEFT JOIN topicos t ON t.id = s.topico_atual_id
     LEFT JOIN slides sl ON sl.id = s.slide_atual_id
    WHERE ${VALENDO}`;
 
 function conteudoDe(l: Linha): Conteudo {
+  if (l.estado.hino) return { tipo: "hino", ...l.estado.hino };
   if (l.estado.versos) return { tipo: "versiculo", referencia: l.estado.referencia ?? "", versos: l.estado.versos };
   if (l.slide_atual_id) return { tipo: "slide", slide_id: l.slide_atual_id };
   // Se o slide for excluído durante a projeção, o telão passa ao tópico dele.
@@ -60,15 +65,16 @@ function conteudoDe(l: Linha): Conteudo {
 
 export function paraTelao(l: Linha): { versao: number; slide: Slide } {
   const conteudo = conteudoDe(l);
-  const slide: Slide = l.estado.apagado
+  // Sem mensagem, não há capa: a tela fica preta até o primeiro hino.
+  const slide: Slide = l.estado.apagado || (conteudo.tipo === "capa" && l.capa_titulo === null)
     ? { tipo: "apagado" }
-    : conteudo.tipo === "versiculo"
+    : conteudo.tipo === "versiculo" || conteudo.tipo === "hino"
       ? conteudo
       : conteudo.tipo === "slide"
         ? { tipo: "slide", ...l.slide! }
         : conteudo.tipo === "topico"
         ? { tipo: "topico", titulo: l.titulo!, versiculo_base: l.versiculo_base!, frase_chave: l.frase_chave! }
-        : { tipo: "capa", titulo: l.capa_titulo, texto_base: l.texto_base };
+        : { tipo: "capa", titulo: l.capa_titulo!, texto_base: l.texto_base ?? "" };
   return { versao: l.versao, slide };
 }
 
@@ -92,17 +98,19 @@ export function criarProjecoes(db: Db) {
     porCodigo: async (codigo: string) => (await db.query<Linha>(`${CONSULTA} AND s.codigo = $1`, [codigo]))[0],
     doUsuario: (usuarioId: string) => doUsuario(db, usuarioId),
 
-    /** Retoma a projeção da pessoa, trocando a mensagem se for outra, ou cria uma nova. */
-    iniciar(usuarioId: string, mensagemId: string) {
+    /** Retoma a projeção da pessoa, trocando a mensagem se for outra, ou cria uma nova. Sem mensagem, só retoma ou cria. */
+    iniciar(usuarioId: string, mensagemId: string | null) {
       return db.tx(async (tx) => {
         // Uma por vez, para dois toques não criarem duas projeções.
         await tx.query("SELECT id FROM usuarios WHERE id = $1 FOR UPDATE", [usuarioId]);
-        const [mensagem] = await tx.query("SELECT id FROM mensagens WHERE id = $1 AND usuario_id = $2", [mensagemId, usuarioId]);
-        if (!mensagem) throw new ErroHttp(404, "Mensagem não encontrada");
+        if (mensagemId) {
+          const [mensagem] = await tx.query("SELECT id FROM mensagens WHERE id = $1 AND usuario_id = $2", [mensagemId, usuarioId]);
+          if (!mensagem) throw new ErroHttp(404, "Mensagem não encontrada");
+        }
         await tx.query("UPDATE sessoes_projecao SET ativa = false WHERE ativa AND expira_em <= now()");
 
         const atual = await doUsuario(tx, usuarioId);
-        if (atual?.mensagem_id === mensagemId) return atual;
+        if (atual && (!mensagemId || atual.mensagem_id === mensagemId)) return atual;
         if (atual) {
           await tx.query(
             `UPDATE sessoes_projecao
@@ -128,7 +136,11 @@ export function criarProjecoes(db: Db) {
       const slideId = conteudo.tipo === "slide" ? conteudo.slide_id : null;
       const topicoId = conteudo.tipo === "topico" ? conteudo.topico_id : null;
       const estado =
-        conteudo.tipo === "versiculo" ? { apagado, referencia: conteudo.referencia, versos: conteudo.versos } : { apagado };
+        conteudo.tipo === "versiculo"
+          ? { apagado, referencia: conteudo.referencia, versos: conteudo.versos }
+          : conteudo.tipo === "hino"
+            ? { apagado, hino: { titulo: conteudo.titulo, coro: conteudo.coro, texto: conteudo.texto } }
+            : { apagado };
       const [mudou] = await db.query(
         `UPDATE sessoes_projecao s
             SET slide_atual_id = $4,

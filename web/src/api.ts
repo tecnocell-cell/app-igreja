@@ -96,6 +96,15 @@ export interface Revista extends CamposRevista {
   licoes: LicaoResumo[];
 }
 
+export interface Hinario { id: string; nome: string; total: number }
+export interface CamposHino {
+  numero: number | null;
+  titulo: string;
+  letra: string;
+}
+export type Hino = CamposHino & { id: string };
+export interface HinarioCompleto { id: string; nome: string; hinos: Hino[] }
+
 export interface Recursos {
   ia: boolean;
   chave_push: string | null;
@@ -508,18 +517,22 @@ export interface Verso {
   texto: string;
 }
 type SlideVersiculo = { tipo: "versiculo"; referencia: string; versos: Verso[] };
+/** Uma estrofe ou o coro. O título já vem com o hinário e o número. */
+export type SlideHino = { tipo: "hino"; titulo: string; coro: boolean; texto: string };
 export type Conteudo =
   | { tipo: "capa" }
   | { tipo: "topico"; topico_id: string }
   | { tipo: "slide"; slide_id: string }
-  | SlideVersiculo;
+  | SlideVersiculo
+  | SlideHino;
 export interface EstadoTelao {
   apagado: boolean;
   conteudo: Conteudo;
 }
 export interface Controle extends EstadoTelao {
   codigo: string;
-  mensagem_id: string;
+  /** Sem mensagem quando a projeção começou pelos hinos. */
+  mensagem_id: string | null;
   versao: number;
   telas: number;
 }
@@ -528,7 +541,8 @@ export type Slide =
   | { tipo: "capa"; titulo: string; texto_base: string }
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
   | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: Fundo }
-  | SlideVersiculo;
+  | SlideVersiculo
+  | SlideHino;
 export interface SlideComVersao {
   versao: number;
   slide: Slide;
@@ -729,6 +743,14 @@ export const api = {
   licoesDaSemana: (signal?: AbortSignal) => chamar<RevistaDaClasse[]>("GET", "/licoes-da-semana", undefined, { signal }),
   excluirLicao: (id: string) => chamar<void>("DELETE", `/licoes/${id}`),
   recursos: () => chamar<Recursos>("GET", "/recursos"),
+  hinarios: (signal?: AbortSignal) => chamar<{ hinarios: Hinario[]; pode_editar: boolean }>("GET", "/hinarios", undefined, { signal }),
+  hinario: (id: string, signal?: AbortSignal) => chamar<HinarioCompleto>("GET", `/hinarios/${id}`, undefined, { signal }),
+  criarHinario: (nome: string) => chamar<Hinario>("POST", "/hinarios", { nome }),
+  renomearHinario: (id: string, nome: string) => chamar<void>("PATCH", `/hinarios/${id}`, { nome }),
+  excluirHinario: (id: string) => chamar<void>("DELETE", `/hinarios/${id}`),
+  criarHino: (hinarioId: string, campos: CamposHino) => chamar<Hino>("POST", `/hinarios/${hinarioId}/hinos`, campos),
+  editarHino: (id: string, campos: Partial<CamposHino>) => chamar<Hino>("PATCH", `/hinos/${id}`, campos),
+  excluirHino: (id: string) => chamar<void>("DELETE", `/hinos/${id}`),
   agenda: (signal?: AbortSignal, prazo?: number) =>
     chamar<Compromisso[]>("GET", "/agenda", undefined, { signal, prazo }),
   marcarCompromisso: (campos: CamposCompromisso) => chamar<Compromisso>("POST", "/agenda", campos),
@@ -753,7 +775,7 @@ export const api = {
   explicar: (livro: string, capitulo: number, versiculo: number) =>
     chamar<Explicacao>("POST", `/explicacoes/${livro}/${capitulo}/${versiculo}`, undefined, { prazo: 260_000 }),
   projecao: () => chamar<Controle | null>("GET", "/projecao"),
-  iniciarProjecao: (mensagem_id: string) => chamar<Controle>("POST", "/projecao", { mensagem_id }),
+  iniciarProjecao: (mensagem_id: string | null) => chamar<Controle>("POST", "/projecao", { mensagem_id }),
   mostrarNoTelao: (estado: EstadoTelao) => chamar<Controle>("PUT", "/projecao", estado),
   encerrarProjecao: () => chamar<void>("DELETE", "/projecao"),
   parearTelao: (codigo: string) => chamar<{ id: string }>("POST", "/telao/parear", { codigo }),

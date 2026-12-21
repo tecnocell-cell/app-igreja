@@ -6,6 +6,7 @@ import { criarAgenda } from "./agenda.js";
 import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { criarHinos } from "./hinos.js";
 import { criarEscola, licoesDaCongregacao } from "./escola.js";
 import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
@@ -587,6 +588,39 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.delete("/agenda/:id", async (req, res) => {
     await agendaDe(res).excluir(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+
+  const hinosDe = (res: Response) => {
+    const { id, vinculo } = contaDe(res);
+    return criarHinos(db, { id, vinculo: vinculo! });
+  };
+  api.get("/hinarios", async (_req, res) => {
+    const hinos = hinosDe(res);
+    res.json({ hinarios: await hinos.listar(), pode_editar: hinos.podeEditar });
+  });
+  api.post("/hinarios", async (req, res) => {
+    res.status(201).json(await hinosDe(res).criarHinario(esquemas.hinario.parse(req.body).nome));
+  });
+  api.get("/hinarios/:id", async (req, res) => {
+    res.json(await hinosDe(res).obter(esquemas.id.parse(req.params.id)));
+  });
+  api.patch("/hinarios/:id", async (req, res) => {
+    await hinosDe(res).renomear(esquemas.id.parse(req.params.id), esquemas.hinario.parse(req.body).nome);
+    res.status(204).end();
+  });
+  api.delete("/hinarios/:id", async (req, res) => {
+    await hinosDe(res).excluirHinario(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/hinarios/:id/hinos", async (req, res) => {
+    res.status(201).json(await hinosDe(res).criarHino(esquemas.id.parse(req.params.id), esquemas.novoHino.parse(req.body)));
+  });
+  api.patch("/hinos/:id", async (req, res) => {
+    res.json(await hinosDe(res).editarHino(esquemas.id.parse(req.params.id), esquemas.edicaoHino.parse(req.body)));
+  });
+  api.delete("/hinos/:id", async (req, res) => {
+    await hinosDe(res).excluirHino(esquemas.id.parse(req.params.id));
     res.status(204).end();
   });
 

@@ -1701,3 +1701,29 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .apoio details > ol, .apoio details > ul { margin: 0 0 1rem; padding-left: 1.5rem; list-style: disc; }
 .apoio details > ol { list-style: decimal; }
 .apoio details li { display: list-item; margin-bottom: 0.75rem; }
+
+/* Hinos: a lista, a letra e o telão */
+.slide-hino { font-size: 0.78em; font-weight: 700; line-height: 1.32; white-space: pre-line; text-wrap: balance; }
+.slide-coro { color: var(--destaque, #f9df7b); font-size: 0.42em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.hinarios { display: grid; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.hinarios a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 0.8rem 1rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); color: inherit; font-weight: 700; text-decoration: none; }
+.hinarios a span { color: var(--tinta-2); font-weight: 400; }
+.lista-hinos { display: grid; margin: 0.75rem 0 0; padding: 0; border-top: 1px solid var(--linha); list-style: none; }
+.lista-hinos a { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--linha); color: inherit; text-decoration: none; }
+.lista-hinos a:hover { background: var(--papel); }
+.lista-hinos strong:first-child { grid-row: span 2; color: var(--marca); font-size: 1.125rem; text-align: right; font-variant-numeric: tabular-nums; }
+.lista-hinos span { overflow: hidden; color: var(--tinta-2); font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
+.letra { display: grid; gap: 1.25rem; margin: 1rem 0 1.5rem; font-size: 1.1875rem; line-height: 1.55; }
+.letra p { margin: 0; white-space: pre-line; }
+.letra .coro { padding-left: 1rem; border-left: 4px solid var(--destaque, var(--marca)); font-style: italic; }
+.letra .coro::before { content: "Coro"; display: block; color: var(--tinta-2); font-size: 0.8125rem; font-style: normal; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.navegar-hinos { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1.5rem; }
+.telao-hino { display: grid; gap: 0.75rem; margin: 1rem 0; padding: 1rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.telao-hino h2 { margin: 0; font-size: 1.0625rem; }
+.partes-telao { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.partes-telao button { display: grid; width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--linha); border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.partes-telao button[aria-pressed="true"] { border-color: var(--marca); background: var(--marca); color: var(--sobre-marca); }
+.partes-telao small { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.partes-telao span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.previa-letra { max-height: 18rem; overflow: auto; padding: 0.75rem 1rem; border: 1px dashed var(--linha); border-radius: 12px; }
+.previa-letra .letra { margin: 0; font-size: 1rem; }

@@ -1,0 +1,475 @@
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { api, textoDoErro, type CamposHino, type Hinario, type HinarioCompleto, type Hino } from "./api";
+import { Topo } from "./Casca";
+import { Confirmar, Dialogo, Icone } from "./componentes";
+import { podePreparar, useConta } from "./Conta";
+import { acessoDe } from "./acessos";
+import { Pareamento, useTelao } from "./ControleTelao";
+import { buscarHinos, nomeDoHino, ordemDeCantar, partesDoHino, primeiraLinha, type Parte } from "./letras";
+
+// O hinário fica guardado enquanto o app está aberto: andar de um hino para outro não espera a rede.
+const guardados = new Map<string, HinarioCompleto>();
+
+function useHinario(id: string) {
+  const [hinario, setHinario] = useState(guardados.get(id));
+  const [erro, setErro] = useState("");
+  const [tentativa, setTentativa] = useState(0);
+  useEffect(() => {
+    const controle = new AbortController();
+    api.hinario(id, controle.signal).then(
+      (h) => {
+        guardados.set(id, h);
+        setHinario(h);
+        setErro("");
+      },
+      (e) => !controle.signal.aborted && setErro(textoDoErro(e)),
+    );
+    return () => controle.abort();
+  }, [id, tentativa]);
+  const recarregar = useCallback(() => setTentativa((t) => t + 1), []);
+  return { hinario: hinario?.id === id ? hinario : undefined, erro, recarregar };
+}
+
+const useEdita = () => acessoDe(useConta()).cuidaDosHinos;
+
+function Falha({ erro, aoTentar }: { erro: string; aoTentar: () => void }) {
+  return (
+    <div className="aviso" role="alert">
+      <span>{erro}</span>
+      <button type="button" className="botao" onClick={aoTentar}>Tentar de novo</button>
+    </div>
+  );
+}
+
+const SUGESTOES = ["Harpa Cristã", "Cantor Cristão", "Corinhos"];
+
+export function TelaHinos() {
+  const [lista, setLista] = useState<Hinario[]>();
+  const [erro, setErro] = useState("");
+  const [tentativa, setTentativa] = useState(0);
+  const [criando, setCriando] = useState(false);
+  const edita = useEdita();
+  const navegar = useNavigate();
+  useEffect(() => {
+    const controle = new AbortController();
+    api.hinarios(controle.signal).then(
+      (r) => {
+        setLista(r.hinarios);
+        setErro("");
+      },
+      (e) => !controle.signal.aborted && setErro(textoDoErro(e)),
+    );
+    return () => controle.abort();
+  }, [tentativa]);
+
+  return (
+    <main className="pagina">
+      <Topo
+        titulo="Hinos"
+        sobre="Os hinários da igreja. Busque pelo número, pelo título ou por um trecho da letra."
+        acoes={edita && lista?.length ? <button type="button" className="botao" onClick={() => setCriando(true)}><Icone nome="mais" /> Novo hinário</button> : undefined}
+      />
+      {erro && <Falha erro={erro} aoTentar={() => setTentativa((t) => t + 1)} />}
+      {!lista && !erro && <p className="discreto">Carregando…</p>}
+      {lista && lista.length > 0 && (
+        <ul className="hinarios">
+          {lista.map((h) => (
+            <li key={h.id}>
+              <Link to={`/hinos/${h.id}`}>{h.nome}<span>{h.total === 1 ? "1 hino" : `${h.total} hinos`}</span></Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {lista?.length === 0 && !edita && <p className="discreto">A igreja ainda não cadastrou hinos.</p>}
+      {lista?.length === 0 && edita && (
+        <section className="andamento">
+          <p>Comece criando o hinário que a igreja usa. Depois, cadastre os hinos que vocês cantam: é só colar a letra.</p>
+          <div className="andamento-acoes"><button type="button" className="botao principal" onClick={() => setCriando(true)}>Criar hinário</button></div>
+        </section>
+      )}
+      {edita && (
+        <p className="discreto miudo">As letras dos hinários têm direitos autorais. Cadastre aqui os hinos que a igreja canta nos cultos.</p>
+      )}
+      {criando && (
+        <JanelaNome
+          titulo="Novo hinário"
+          inicial=""
+          sugestoes={SUGESTOES.filter((s) => !lista?.some((h) => h.nome === s))}
+          aoFechar={() => setCriando(false)}
+          aoSalvar={async (nome) => {
+            const h = await api.criarHinario(nome);
+            navegar(`/hinos/${h.id}`);
+          }}
+        />
+      )}
+    </main>
+  );
+}
+
+function JanelaNome({ titulo, inicial, sugestoes = [], aoFechar, aoSalvar, aoExcluir }: {
+  titulo: string;
+  inicial: string;
+  sugestoes?: string[];
+  aoFechar: () => void;
+  aoSalvar: (nome: string) => Promise<void>;
+  aoExcluir?: () => void;
+}) {
+  const [nome, setNome] = useState(inicial);
+  const [erro, setErro] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  async function salvar(e: FormEvent) {
+    e.preventDefault();
+    setSalvando(true);
+    try {
+      await aoSalvar(nome.trim());
+    } catch (falha) {
+      setErro(textoDoErro(falha));
+      setSalvando(false);
+    }
+  }
+  return (
+    <Dialogo rotulo={titulo} aoFechar={aoFechar}>
+      <h2>{titulo}</h2>
+      <form className="formulario" onSubmit={salvar}>
+        <label>
+          Nome do hinário
+          <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80} required autoFocus />
+        </label>
+        {sugestoes.length > 0 && (
+          <div className="licao-leituras">
+            {sugestoes.map((s) => <button key={s} type="button" className="botao" onClick={() => setNome(s)}>{s}</button>)}
+          </div>
+        )}
+        {erro && <p className="aviso" role="alert">{erro}</p>}
+        <div className="dialogo-acoes">
+          {aoExcluir && <button type="button" className="botao perigo afastado" onClick={aoExcluir}>Excluir</button>}
+          <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
+          <button className="botao principal" disabled={salvando || !nome.trim()}>Salvar</button>
+        </div>
+      </form>
+    </Dialogo>
+  );
+}
+
+export function TelaHinario() {
+  const id = useParams().hinario!;
+  const { hinario, erro, recarregar } = useHinario(id);
+  const [parametros, setParametros] = useSearchParams();
+  const busca = parametros.get("busca") ?? "";
+  const [janela, setJanela] = useState<"editar" | "excluir">();
+  const edita = useEdita();
+  const navegar = useNavigate();
+  const achados = hinario ? buscarHinos(hinario.hinos, busca) : [];
+
+  return (
+    <main className="pagina">
+      <Topo
+        titulo={hinario?.nome ?? "Hinário"}
+        voltar={{ para: "/hinos", nome: "Hinos" }}
+        acoes={edita && hinario && (
+          <>
+            <button type="button" className="botao" onClick={() => setJanela("editar")}>Renomear</button>
+            <Link className="botao principal" to={`/hinos/${id}/novo`}><Icone nome="mais" /> Novo hino</Link>
+          </>
+        )}
+      />
+      {erro && <Falha erro={erro} aoTentar={recarregar} />}
+      {!hinario && !erro && <p className="discreto">Carregando…</p>}
+      {hinario && (
+        <>
+          <input
+            className="busca"
+            type="search"
+            inputMode="search"
+            value={busca}
+            onChange={(e) => setParametros(e.target.value ? { busca: e.target.value } : {}, { replace: true })}
+            maxLength={100}
+            placeholder="Número, título ou trecho da letra"
+            aria-label="Buscar hino"
+          />
+          <p className="discreto" role="status">
+            {!hinario.hinos.length
+              ? edita ? "Nenhum hino ainda. Toque em Novo hino para cadastrar o primeiro." : "Nenhum hino cadastrado ainda."
+              : busca.trim()
+                ? achados.length ? `${achados.length} ${achados.length === 1 ? "hino" : "hinos"}` : `Nada encontrado para “${busca}”.`
+                : `${hinario.hinos.length} ${hinario.hinos.length === 1 ? "hino" : "hinos"}`}
+          </p>
+          <ul className="lista-hinos">
+            {achados.slice(0, 300).map((h) => (
+              <li key={h.id}>
+                <Link to={`/hinos/${id}/${h.id}`}>
+                  <strong>{h.numero ?? "·"}</strong>
+                  <strong>{h.titulo}</strong>
+                  <span>{primeiraLinha(h.letra)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {hinario && janela === "editar" && (
+        <JanelaNome
+          titulo="Renomear o hinário"
+          inicial={hinario.nome}
+          aoFechar={() => setJanela(undefined)}
+          aoExcluir={() => setJanela("excluir")}
+          aoSalvar={async (nome) => {
+            await api.renomearHinario(id, nome);
+            setJanela(undefined);
+            recarregar();
+          }}
+        />
+      )}
+      {hinario && janela === "excluir" && (
+        <Confirmar
+          titulo="Excluir o hinário?"
+          acao="Excluir"
+          aoFechar={() => setJanela(undefined)}
+          aoConfirmar={() => void api.excluirHinario(id).then(() => {
+            guardados.delete(id);
+            navegar("/hinos", { replace: true });
+          })}
+        >
+          <p>{hinario.hinos.length ? `Os ${hinario.hinos.length} hinos cadastrados em “${hinario.nome}” também serão apagados.` : `“${hinario.nome}” será apagado.`} Não dá para desfazer.</p>
+        </Confirmar>
+      )}
+    </main>
+  );
+}
+
+export function Letra({ partes }: { partes: Parte[] }) {
+  return (
+    <div className="letra">
+      {partes.map((p, i) => <p key={i} className={p.coro ? "coro" : undefined}>{p.texto}</p>)}
+    </div>
+  );
+}
+
+export function TelaHino() {
+  const { hinario: hinarioId, hino: hinoId } = useParams() as { hinario: string; hino: string };
+  const { hinario, erro, recarregar } = useHinario(hinarioId);
+  const [editando, setEditando] = useState(false);
+  const [excluindo, setExcluindo] = useState(false);
+  const edita = useEdita();
+  const prepara = podePreparar(useConta());
+  const navegar = useNavigate();
+  const voltar = { para: `/hinos/${hinarioId}`, nome: hinario?.nome ?? "Hinário" };
+
+  const aoSalvar = (h: Hino, outro: boolean) => {
+    guardados.delete(hinarioId);
+    recarregar();
+    setEditando(false);
+    if (!outro) navegar(`/hinos/${hinarioId}/${h.id}`, { replace: hinoId === "novo" });
+  };
+
+  if (hinoId === "novo") {
+    return (
+      <main className="pagina">
+        <Topo titulo="Novo hino" voltar={voltar} />
+        {erro && <Falha erro={erro} aoTentar={recarregar} />}
+        {!edita ? <p className="discreto">Os hinos são cadastrados por pastores, pregadores e pela secretaria.</p>
+          : hinario ? <FormHino key="novo" hinarioId={hinarioId} hinos={hinario.hinos} aoSalvar={aoSalvar} aoCancelar={() => navegar(voltar.para)} />
+          : !erro && <p className="discreto">Carregando…</p>}
+      </main>
+    );
+  }
+
+  const indice = hinario?.hinos.findIndex((h) => h.id === hinoId) ?? -1;
+  const hino = hinario?.hinos[indice];
+  const [anterior, proximo] = [hinario?.hinos[indice - 1], hinario?.hinos[indice + 1]];
+  const partes = hino ? partesDoHino(hino.letra) : [];
+
+  return (
+    <main className="pagina">
+      <Topo
+        titulo={hino ? nomeDoHino(hino) : "Hino"}
+        voltar={voltar}
+        acoes={edita && hino && !editando && <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button>}
+      />
+      {erro && <Falha erro={erro} aoTentar={recarregar} />}
+      {!hinario && !erro && <p className="discreto">Carregando…</p>}
+      {hinario && !hino && <p className="discreto">Este hino não existe mais neste hinário. <Link to={voltar.para}>Voltar ao hinário</Link></p>}
+      {hino && editando && (
+        <FormHino key={hino.id} hinarioId={hinarioId} hinos={hinario!.hinos} hino={hino} aoSalvar={aoSalvar} aoCancelar={() => setEditando(false)} aoExcluir={() => setExcluindo(true)} />
+      )}
+      {hino && !editando && (
+        <>
+          {prepara && partes.length > 0 && <TelaoDoHino key={hino.id} titulo={`${hinario!.nome}${hino.numero ? ` ${hino.numero}` : ""} · ${hino.titulo}`} partes={ordemDeCantar(partes)} />}
+          {partes.length ? <Letra partes={partes} /> : <p className="discreto">Este hino ainda está sem letra.</p>}
+          <nav className="navegar-hinos" aria-label="Outros hinos">
+            {anterior ? <Link className="botao" to={`/hinos/${hinarioId}/${anterior.id}`}><Icone nome="voltar" /> {anterior.numero ?? anterior.titulo}</Link> : <span />}
+            {proximo && <Link className="botao" to={`/hinos/${hinarioId}/${proximo.id}`}>{proximo.numero ?? proximo.titulo} <Icone nome="avancar" /></Link>}
+          </nav>
+        </>
+      )}
+      {hino && excluindo && (
+        <Confirmar
+          titulo="Excluir o hino?"
+          acao="Excluir"
+          aoFechar={() => setExcluindo(false)}
+          aoConfirmar={() => void api.excluirHino(hino.id).then(() => {
+            guardados.delete(hinarioId);
+            navegar(voltar.para, { replace: true });
+          })}
+        >
+          <p>“{nomeDoHino(hino)}” sai do hinário. Não dá para desfazer.</p>
+        </Confirmar>
+      )}
+    </main>
+  );
+}
+
+function FormHino({ hinarioId, hinos, hino, aoSalvar, aoCancelar, aoExcluir }: {
+  hinarioId: string;
+  hinos: Hino[];
+  hino?: Hino;
+  aoSalvar: (hino: Hino, outro: boolean) => void;
+  aoCancelar: () => void;
+  aoExcluir?: () => void;
+}) {
+  const proximoNumero = () => {
+    const maior = Math.max(0, ...hinos.map((h) => h.numero ?? 0));
+    return maior ? String(maior + 1) : "";
+  };
+  const [numero, setNumero] = useState(hino ? String(hino.numero ?? "") : proximoNumero());
+  const [titulo, setTitulo] = useState(hino?.titulo ?? "");
+  const [letra, setLetra] = useState(hino?.letra ?? "");
+  const [erro, setErro] = useState("");
+  const [salvo, setSalvo] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  const partes = partesDoHino(letra);
+
+  async function salvar(outro: boolean) {
+    setSalvando(true);
+    setErro("");
+    try {
+      const campos: CamposHino = { numero: numero.trim() ? Number(numero) : null, titulo: titulo.trim(), letra: letra.trim() };
+      const salvoAgora = hino ? await api.editarHino(hino.id, campos) : await api.criarHino(hinarioId, campos);
+      aoSalvar(salvoAgora, outro);
+      if (outro) {
+        setSalvo(`“${nomeDoHino(salvoAgora)}” foi salvo.`);
+        setNumero(salvoAgora.numero ? String(salvoAgora.numero + 1) : "");
+        setTitulo("");
+        setLetra("");
+        document.getElementById("hino-numero")?.focus();
+      }
+    } catch (e) {
+      setErro(textoDoErro(e));
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  return (
+    <form className="formulario" onSubmit={(e) => { e.preventDefault(); void salvar(false); }}>
+      {salvo && <p className="nota" role="status">{salvo}</p>}
+      <div className="formulario-dupla">
+        <label htmlFor="hino-titulo">
+          Título
+          <input id="hino-titulo" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} required />
+        </label>
+        <label htmlFor="hino-numero">
+          Número
+          <input id="hino-numero" inputMode="numeric" pattern="[0-9]*" value={numero} onChange={(e) => setNumero(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="Sem número" />
+        </label>
+      </div>
+      <label htmlFor="hino-letra">
+        Letra
+        <textarea id="hino-letra" rows={14} value={letra} onChange={(e) => setLetra(e.target.value)} maxLength={20_000} />
+        <span className="dica discreto">Cole a letra do hinário. Deixe uma linha em branco entre as estrofes e comece o coro com a palavra “Coro”. Os números das estrofes saem sozinhos.</span>
+      </label>
+      {partes.length > 0 && (
+        <section>
+          <h2 className="miudo">Como vai ficar</h2>
+          <div className="previa-letra"><Letra partes={partes} /></div>
+          <p className="discreto miudo">
+            {partes.filter((p) => !p.coro).length} estrofes{partes.some((p) => p.coro) ? " e coro" : ", sem coro"}. No telão, cada estrofe e cada coro aparecem numa tela.
+          </p>
+        </section>
+      )}
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      <div className="dialogo-acoes">
+        {aoExcluir && <button type="button" className="botao perigo afastado" onClick={aoExcluir}>Excluir</button>}
+        <button type="button" className="botao" onClick={aoCancelar}>Cancelar</button>
+        {!hino && <button type="button" className="botao" disabled={salvando || !titulo.trim()} onClick={() => void salvar(true)}>Salvar e cadastrar outro</button>}
+        <button className="botao principal" disabled={salvando || !titulo.trim()}>Salvar</button>
+      </div>
+    </form>
+  );
+}
+
+/** Estrofe por estrofe no telão. Se a pregação já está no telão, o hino entra na mesma projeção. */
+function TelaoDoHino({ titulo, partes }: { titulo: string; partes: Parte[] }) {
+  const telao = useTelao(null, []);
+  const [atual, setAtual] = useState<number>();
+  const [comecar, setComecar] = useState(false);
+  const { ativo, apagado, conteudo, mostrarHino } = telao;
+  const naTela = (i: number) =>
+    !apagado && i === atual && conteudo?.tipo === "hino" && conteudo.titulo === titulo && conteudo.texto === partes[i]?.texto;
+
+  const mostrar = useCallback((i: number) => {
+    const p = partes[i];
+    if (!p) return;
+    setAtual(i);
+    mostrarHino(titulo, p.coro, p.texto);
+  }, [partes, titulo, mostrarHino]);
+
+  useEffect(() => {
+    if (ativo && comecar) {
+      setComecar(false);
+      mostrar(0);
+    }
+  }, [ativo, comecar, mostrar]);
+
+  // O passador de slides manda setas e Page Up/Down.
+  useEffect(() => {
+    if (!ativo) return;
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, dialog")) return;
+      const passo = ["ArrowRight", "PageDown"].includes(e.key) ? 1 : ["ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0;
+      if (!passo) return;
+      e.preventDefault();
+      mostrar(Math.min(partes.length - 1, Math.max(0, (atual ?? -1) + passo)));
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [ativo, atual, mostrar, partes.length]);
+
+  if (!ativo) {
+    return (
+      <section className="telao-hino">
+        <h2>Telão</h2>
+        <p className="discreto">Mostre este hino no telão, uma estrofe por vez. Se a pregação já está no telão, ele continua conectado.</p>
+        {telao.erro && <p className="aviso" role="alert">{telao.erro}</p>}
+        <div><button type="button" className="botao" disabled={telao.ocupado} onClick={() => { setComecar(true); void telao.iniciar(); }}><Icone nome="telao" /> Mostrar no telão</button></div>
+      </section>
+    );
+  }
+  return (
+    <section className="telao-hino">
+      <h2>Telão</h2>
+      <details open={telao.telas === 0}>
+        <summary>Conectar o telão</summary>
+        <Pareamento telao={telao} />
+      </details>
+      {telao.erro && <p className="aviso" role="alert">{telao.erro}</p>}
+      <ol className="partes-telao" aria-label="Mostrar no telão">
+        {partes.map((p, i) => (
+          <li key={i}>
+            <button type="button" aria-pressed={naTela(i)} onClick={() => mostrar(i)}>
+              <small>{p.coro ? "Coro" : `Estrofe ${partes.slice(0, i + 1).filter((x) => !x.coro).length}`}</small>
+              <span>{p.texto.split("\n")[0]}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="licao-leituras">
+        <button type="button" className="botao" disabled={!atual} onClick={() => mostrar((atual ?? 1) - 1)}><Icone nome="voltar" /> Anterior</button>
+        <button type="button" className="botao principal" disabled={atual === partes.length - 1} onClick={() => mostrar((atual ?? -1) + 1)}>Próxima <Icone nome="avancar" /></button>
+        <button type="button" className="botao" aria-pressed={apagado} onClick={() => telao.apagar(!apagado)}>Tela preta</button>
+        <button type="button" className="botao" disabled={telao.ocupado} onClick={telao.encerrar}>Encerrar projeção</button>
+      </div>
+    </section>
+  );
+}

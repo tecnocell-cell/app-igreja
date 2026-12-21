@@ -14,7 +14,8 @@ function conteudoDoTopico(topico_id: string, slides: SlideMensagem[]): Conteudo 
 }
 
 /** Comanda o telão a partir do Modo Pregação. Nada aqui pode travar ou atrasar o púlpito. */
-export function useTelao(mensagemId: string, slides: SlideMensagem[]) {
+/** Sem mensagem (`null`), comanda a projeção que estiver aberta, seja de qual mensagem for: é o caso dos hinos. */
+export function useTelao(mensagemId: string | null, slides: SlideMensagem[]) {
   const [controle, setControle] = useState<Controle>();
   // O que foi pedido e o servidor ainda não confirmou. Na tela, vale sobre o que ele disse por último.
   const [pedido, setPedido] = useState<EstadoTelao>();
@@ -23,7 +24,7 @@ export function useTelao(mensagemId: string, slides: SlideMensagem[]) {
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
 
-  const ativo = controle?.mensagem_id === mensagemId;
+  const ativo = !!controle && (mensagemId === null || controle.mensagem_id === mensagemId);
   const estado = pedido ?? controle;
   const atual = useRef({ ativo, estado });
   atual.current = { ativo, estado };
@@ -118,6 +119,11 @@ export function useTelao(mensagemId: string, slides: SlideMensagem[]) {
     [mostrar],
   );
 
+  const mostrarHino = useCallback(
+    (titulo: string, coro: boolean, texto: string) => mostrar({ tipo: "hino", titulo, coro, texto }),
+    [mostrar],
+  );
+
   async function executar(acao: () => Promise<void>) {
     setOcupado(true);
     setErro("");
@@ -150,6 +156,7 @@ export function useTelao(mensagemId: string, slides: SlideMensagem[]) {
     mostrar,
     mostrarTopico,
     mostrarVersiculo,
+    mostrarHino,
     apagar: (sim: boolean) => conteudo && mostrar(conteudo, sim),
     iniciar: () => executar(async () => receber(await api.iniciarProjecao(mensagemId))),
     encerrar: () =>
@@ -160,11 +167,12 @@ export function useTelao(mensagemId: string, slides: SlideMensagem[]) {
   };
 }
 
-type ControleTelao = ReturnType<typeof useTelao>;
+export type ControleTelao = ReturnType<typeof useTelao>;
 
 function descrever({ apagado, conteudo, slideAtual, slides }: ControleTelao) {
   if (apagado) return "tela preta";
   if (conteudo?.tipo === "versiculo") return conteudo.referencia;
+  if (conteudo?.tipo === "hino") return conteudo.titulo;
   if (slideAtual) return `slide ${slides.indexOf(slideAtual) + 1} de ${slides.length}`;
   return conteudo?.tipo === "topico" ? "tópico" : "título da mensagem";
 }
@@ -221,15 +229,33 @@ export function FaixaTelao({ telao, topicoId, aoAbrir }: {
   );
 }
 
+/** O código e o QR Code para o computador do projetor, com quantas telas estão conectadas. */
+export function Pareamento({ telao }: { telao: ControleTelao }) {
+  // O código vai depois do #, que o navegador não envia ao servidor nem aos registros de acesso.
+  const endereco = `${location.origin}/telao#${telao.codigo}`;
+  // Este SVG é seguro de inserir: sai da biblioteca a partir do endereço da página e de seis números.
+  const qr = useMemo(() => (telao.ativo ? renderSVG(endereco, { border: 2 }) : ""), [telao.ativo, endereco]);
+  return (
+    <>
+      <p className="telao-situacao" role="status"><Sinal telao={telao} /> {situacao(telao)}</p>
+      <div className="pareamento">
+        <div>
+          <span>No computador do projetor, entre com uma conta e abra</span>
+          <strong>{location.host}<wbr />/telao</strong>
+          <span>e digite</span>
+          <strong className="codigo">{telao.codigo.slice(0, 3)} {telao.codigo.slice(3)}</strong>
+        </div>
+        <div className="qr" role="img" aria-label="QR Code do telão" dangerouslySetInnerHTML={{ __html: qr }} />
+      </div>
+    </>
+  );
+}
+
 export function JanelaTelao({ telao, topicoId, aoFechar }: {
   telao: ControleTelao;
   topicoId: string;
   aoFechar: () => void;
 }) {
-  // O código vai depois do #, que o navegador não envia ao servidor nem aos registros de acesso.
-  const endereco = `${location.origin}/telao#${telao.codigo}`;
-  // Este SVG é seguro de inserir: sai da biblioteca a partir do endereço da página e de seis números.
-  const qr = useMemo(() => (telao.ativo ? renderSVG(endereco, { border: 2 }) : ""), [telao.ativo, endereco]);
   const { apagado, conteudo, slides } = telao;
 
   return (
@@ -248,16 +274,7 @@ export function JanelaTelao({ telao, topicoId, aoFechar }: {
         </>
       ) : (
         <>
-          <p className="telao-situacao" role="status"><Sinal telao={telao} /> {situacao(telao)}</p>
-          <div className="pareamento">
-            <div>
-              <span>No computador do projetor, entre com uma conta e abra</span>
-              <strong>{location.host}<wbr />/telao</strong>
-              <span>e digite</span>
-              <strong className="codigo">{telao.codigo.slice(0, 3)} {telao.codigo.slice(3)}</strong>
-            </div>
-            <div className="qr" role="img" aria-label="QR Code do telão" dangerouslySetInnerHTML={{ __html: qr }} />
-          </div>
+          <Pareamento telao={telao} />
           <div className="telao-opcoes" role="group" aria-label="Mostrar no telão">
             <button
               type="button"

@@ -69,6 +69,8 @@ export function acesso(quem: QuemPede) {
     lidera: (c: string, d: string) => dirige(c) || tem("lider", c, d),
     /** As ferramentas de preparo: mensagens, Escola, telão. */
     prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
+    /** Cadastrar e corrigir os hinos da igreja. */
+    cuidaDosHinos: presidente || secretariaGeral || quem.funcoes.some((f) => ["dirigente", "pregador", "secretario"].includes(f.funcao)),
     /** Congregações, departamentos, nome e site da igreja. */
     administra: presidente,
     /** Vê todos os caixas da igreja. */

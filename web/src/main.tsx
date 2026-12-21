@@ -12,6 +12,7 @@ import { EditorMensagem } from "./EditorMensagem";
 import { EditorSlides } from "./EditorSlides";
 import { Escola, TelaRevista } from "./Escola";
 import { TelaLicaoDaSemana } from "./LicaoDaSemana";
+import { TelaHinario, TelaHino, TelaHinos } from "./Hinos";
 import { Exportar } from "./Exportar";
 import { CriarPregacao } from "./CriarPregacao";
 import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, TelaListas, TelaMural, TelaPedidos, TelaPessoas, TelaSite, TelaTermo } from "./Igreja";
@@ -97,6 +98,9 @@ function AppComConta() {
           <Route path="/escola" element={<Escola />} />
           <Route path="/escola/revistas/:id" element={<RotaRevista />} />
           <Route path="/agenda" element={<Agenda />} />
+          <Route path="/hinos" element={<TelaHinos />} />
+          <Route path="/hinos/:hinario" element={<TelaHinario />} />
+          <Route path="/hinos/:hinario/:hino" element={<TelaHino />} />
           <Route path="/mural" element={<TelaMural />} />
           <Route path="/departamentos" element={<TelaDepartamentos />} />
           <Route path="/contribuicoes" element={<TelaContribuicoes />} />

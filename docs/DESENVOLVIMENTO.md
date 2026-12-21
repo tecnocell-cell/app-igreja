@@ -64,6 +64,7 @@ web/  React + Vite + vite-plugin-pwa
   src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
   src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
   src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
+  src/Hinos.tsx, letras.ts   hinários da igreja: busca, letra em estrofes e coro, e o hino no telão
   src/LicaoDaSemana.tsx, ApoioDaLicao.tsx   a lição para os alunos e o material de apoio do professor (IA)
   src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
   src/referencias.ts   acha as passagens no texto da lição ("Jo 3.16", "Gn 12.1-3; 15.6")
@@ -286,6 +287,20 @@ do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levant
 - A IA indica as passagens por livro, capítulo e versículo; o servidor busca o texto em `web/public/biblia` e descarta a passagem
   que não existe. O que ela escreve em volta não é conferido: a tela e as notas avisam que é um rascunho.
 - O pedido fica nas notas do primeiro tópico.
+
+## Hinos
+
+- Os hinários são da igreja toda (`api/src/hinos.ts`, migração 021). Todos leem; cadastram e corrigem o presidente, a
+  secretaria geral, dirigentes, pregadores e secretários (`cuidaDosHinos`).
+- O app não traz letras: a Harpa Cristã é da CPAD, e incluir os hinos prontos num app vendido precisa de autorização dela.
+  Cada igreja cola as letras que canta.
+- A letra é guardada como foi colada. `web/src/letras.ts` separa as estrofes pela linha em branco, tira os números delas
+  e reconhece o coro pela palavra "Coro" (ou "Refrão"), sozinha na linha ou seguida de dois-pontos. Coro escrito uma vez
+  volta depois de cada estrofe no telão.
+- A busca (número, título, trecho da letra, sem acento) é feita no aparelho: o hinário inteiro vem numa leitura.
+- No hino, quem prega tem "Mostrar no telão". A projeção pode começar sem mensagem (`sessoes_projecao.mensagem_id` vazio);
+  se a pregação já está no telão, o hino entra na mesma projeção e o projetor continua conectado. Setas e Page Up/Down
+  passam as estrofes, para funcionar com passador de slides.
 
 ## Escola Bíblica: lição da semana e material de apoio
 

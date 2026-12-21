@@ -21,6 +21,8 @@ export function acessoDe(conta: Conta) {
     aprova: (c: string) => cadastroGeral || dirige(c),
     transfere: cadastroGeral,
     prepara: presidente || tem("dirigente") || tem("pregador"),
+    /** Cadastrar e corrigir os hinos da igreja. */
+    cuidaDosHinos: cadastroGeral || tem("dirigente") || tem("pregador") || tem("secretario"),
     /** Participa de algum departamento: vê o resumo aprovado do caixa dele. */
     participa: (v?.departamentos.length ?? 0) > 0,
     /** Acompanha os lançamentos de algum caixa. */

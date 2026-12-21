@@ -38,6 +38,7 @@ const desenhos = {
   email: "M3 6h18v12H3zM3 7l9 6.5L21 7",
   facebook: "M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.5 1.5-1.5H18V3h-3c-3 0-4.5 1.5-4.5 4.5v2H7.5V13h3v8",
   entrar: "M10 4H5v16h5M14 8l4 4-4 4M18 12H9",
+  hinos: "M9 18V5l11-2v13M9 9l11-2M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z",
 };
 
 export function Icone({ nome }: { nome: keyof typeof desenhos }) {

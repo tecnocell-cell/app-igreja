@@ -40,6 +40,7 @@ const GRUPOS: GrupoDoMenu[] = [
   },
   {
     id: "igreja", titulo: "Minha igreja", icone: "igreja", itens: [
+      { para: "/hinos", nome: "Hinos", icone: "hinos" },
       { para: "/mural", nome: "Avisos e agenda", icone: "conversa" },
       { para: "/departamentos", nome: "Departamentos", icone: "pessoas" },
       { para: "/contribuicoes", nome: "Minhas contribuições", icone: "recibo" },

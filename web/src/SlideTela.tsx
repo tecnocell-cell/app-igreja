@@ -67,6 +67,13 @@ export function ConteudoDoSlide({ slide }: { slide: SlideVisivel }) {
             <p className="slide-referencia">{slide.referencia} <small>Bíblia Livre</small></p>
           </>
         )}
+        {slide.tipo === "hino" && (
+          <>
+            {slide.coro && <p className="slide-coro">Coro</p>}
+            <p className="slide-hino">{slide.texto}</p>
+            <p className="slide-referencia">{slide.titulo}</p>
+          </>
+        )}
       </div>
     </div>
   );
