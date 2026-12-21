@@ -615,7 +615,7 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
   const funcoesLocais = pessoa.funcoes.some((f) => f.congregacao_id && f.funcao !== "pregador");
 
   return (
-    <Dialogo rotulo={pessoa.nome || pessoa.email} aoFechar={aoFechar}>
+    <Dialogo rotulo={pessoa.nome || pessoa.email} classe="dialogo-ficha" aoFechar={aoFechar}>
       <h2>{pessoa.nome || pessoa.email}</h2>
       <p className="discreto">{pessoa.email}</p>
       {erro && <p className="aviso" role="alert">{erro}</p>}

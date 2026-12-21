@@ -300,7 +300,7 @@ export function JanelaMinhaFicha({ aoFechar }: { aoFechar: () => void }) {
   const [falta] = useState(!useConta().vinculo?.ficha_completa);
   useEffect(() => void api.minhaFicha().then(setDados, (e) => setErro(textoDoErro(e))), []);
   return (
-    <Dialogo rotulo="Minha ficha" aoFechar={aoFechar}>
+    <Dialogo rotulo="Minha ficha" classe="dialogo-ficha" aoFechar={aoFechar}>
       <h2>Minha ficha</h2>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {salvo && <p role="status">Ficha salva.</p>}
