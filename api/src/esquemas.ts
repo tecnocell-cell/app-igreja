@@ -187,6 +187,8 @@ export const estadoProjecao = z.strictObject({
       versos: z.array(z.strictObject({ numero: z.number().int().min(1).max(176), texto: texto(1000) })).min(1).max(20),
     }),
     z.strictObject({ tipo: z.literal("hino"), titulo: texto(250).trim().min(1), coro: z.boolean(), texto: texto(3000).trim().min(1) }),
+    // Só o nome de um arquivo do panorama: o telão monta o endereço, e nada de fora entra.
+    z.strictObject({ tipo: z.literal("imagem"), imagem: z.string().regex(/^[\w-]{1,40}$/), legenda: texto(200).trim() }),
   ]),
 });
 export const codigoProjecao = z.strictObject({ codigo: z.string().regex(/^\d{6}$/, "O código tem 6 números") });

@@ -519,12 +519,15 @@ export interface Verso {
 type SlideVersiculo = { tipo: "versiculo"; referencia: string; versos: Verso[] };
 /** Uma estrofe ou o coro. O título já vem com o hinário e o número. */
 export type SlideHino = { tipo: "hino"; titulo: string; coro: boolean; texto: string };
+/** Uma página do panorama da igreja, pelo nome do arquivo em /api/panorama-pdf. */
+export type SlideImagem = { tipo: "imagem"; imagem: string; legenda: string };
 export type Conteudo =
   | { tipo: "capa" }
   | { tipo: "topico"; topico_id: string }
   | { tipo: "slide"; slide_id: string }
   | SlideVersiculo
-  | SlideHino;
+  | SlideHino
+  | SlideImagem;
 export interface EstadoTelao {
   apagado: boolean;
   conteudo: Conteudo;
@@ -542,7 +545,8 @@ export type Slide =
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
   | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: Fundo }
   | SlideVersiculo
-  | SlideHino;
+  | SlideHino
+  | SlideImagem;
 export interface SlideComVersao {
   versao: number;
   slide: Slide;

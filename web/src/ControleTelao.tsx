@@ -123,6 +123,7 @@ export function useTelao(mensagemId: string | null, slides: SlideMensagem[]) {
     (titulo: string, coro: boolean, texto: string) => mostrar({ tipo: "hino", titulo, coro, texto }),
     [mostrar],
   );
+  const mostrarImagem = useCallback((imagem: string, legenda: string) => mostrar({ tipo: "imagem", imagem, legenda }), [mostrar]);
 
   async function executar(acao: () => Promise<void>) {
     setOcupado(true);
@@ -157,6 +158,7 @@ export function useTelao(mensagemId: string | null, slides: SlideMensagem[]) {
     mostrarTopico,
     mostrarVersiculo,
     mostrarHino,
+    mostrarImagem,
     apagar: (sim: boolean) => conteudo && mostrar(conteudo, sim),
     iniciar: () => executar(async () => receber(await api.iniciarProjecao(mensagemId))),
     encerrar: () =>
@@ -173,6 +175,7 @@ function descrever({ apagado, conteudo, slideAtual, slides }: ControleTelao) {
   if (apagado) return "tela preta";
   if (conteudo?.tipo === "versiculo") return conteudo.referencia;
   if (conteudo?.tipo === "hino") return conteudo.titulo;
+  if (conteudo?.tipo === "imagem") return conteudo.legenda;
   if (slideAtual) return `slide ${slides.indexOf(slideAtual) + 1} de ${slides.length}`;
   return conteudo?.tipo === "topico" ? "tópico" : "título da mensagem";
 }

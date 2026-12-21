@@ -8,9 +8,12 @@ export type Conteudo =
   | { tipo: "topico"; topico_id: string }
   | { tipo: "slide"; slide_id: string }
   | { tipo: "versiculo"; referencia: string; versos: Verso[] }
-  | Hino;
+  | Hino
+  | Imagem;
 /** Uma estrofe ou o coro, como o telão mostra. */
 type Hino = { tipo: "hino"; titulo: string; coro: boolean; texto: string };
+/** Uma página do panorama da igreja (api/material/panorama), pelo nome do arquivo. */
+type Imagem = { tipo: "imagem"; imagem: string; legenda: string };
 export interface Estado {
   apagado: boolean;
   conteudo: Conteudo;
@@ -23,7 +26,8 @@ export type Slide =
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
   | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: string }
   | { tipo: "versiculo"; referencia: string; versos: Verso[] }
-  | Hino;
+  | Hino
+  | Imagem;
 
 interface Linha {
   id: string;
@@ -32,7 +36,7 @@ interface Linha {
   mensagem_id: string | null;
   topico_atual_id: string | null;
   slide_atual_id: string | null;
-  estado: { apagado?: boolean; referencia?: string; versos?: Verso[]; hino?: Omit<Hino, "tipo"> };
+  estado: { apagado?: boolean; referencia?: string; versos?: Verso[]; hino?: Omit<Hino, "tipo">; imagem?: Omit<Imagem, "tipo"> };
   capa_titulo: string | null;
   texto_base: string | null;
   titulo: string | null;
@@ -57,6 +61,7 @@ const CONSULTA = `
 
 function conteudoDe(l: Linha): Conteudo {
   if (l.estado.hino) return { tipo: "hino", ...l.estado.hino };
+  if (l.estado.imagem) return { tipo: "imagem", ...l.estado.imagem };
   if (l.estado.versos) return { tipo: "versiculo", referencia: l.estado.referencia ?? "", versos: l.estado.versos };
   if (l.slide_atual_id) return { tipo: "slide", slide_id: l.slide_atual_id };
   // Se o slide for excluído durante a projeção, o telão passa ao tópico dele.
@@ -68,7 +73,7 @@ export function paraTelao(l: Linha): { versao: number; slide: Slide } {
   // Sem mensagem, não há capa: a tela fica preta até o primeiro hino.
   const slide: Slide = l.estado.apagado || (conteudo.tipo === "capa" && l.capa_titulo === null)
     ? { tipo: "apagado" }
-    : conteudo.tipo === "versiculo" || conteudo.tipo === "hino"
+    : conteudo.tipo === "versiculo" || conteudo.tipo === "hino" || conteudo.tipo === "imagem"
       ? conteudo
       : conteudo.tipo === "slide"
         ? { tipo: "slide", ...l.slide! }
@@ -140,7 +145,9 @@ export function criarProjecoes(db: Db) {
           ? { apagado, referencia: conteudo.referencia, versos: conteudo.versos }
           : conteudo.tipo === "hino"
             ? { apagado, hino: { titulo: conteudo.titulo, coro: conteudo.coro, texto: conteudo.texto } }
-            : { apagado };
+            : conteudo.tipo === "imagem"
+              ? { apagado, imagem: { imagem: conteudo.imagem, legenda: conteudo.legenda } }
+              : { apagado };
       const [mudou] = await db.query(
         `UPDATE sessoes_projecao s
             SET slide_atual_id = $4,

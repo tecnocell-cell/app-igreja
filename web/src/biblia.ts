@@ -54,6 +54,19 @@ function acharLivro(texto: string): string | undefined {
   )?.id;
 }
 
+/** O livro pelo nome ou pela abreviação exatos, sem adivinhar pelo começo da palavra. `abreviacao` diz qual foi. */
+export function livroExato(texto: string): { livro: string; abreviacao: boolean } | undefined {
+  const digitado = compactar(texto.trim());
+  // Como em acharLivro, o acento decide primeiro: "Jo" é João e "Jó" é Jó.
+  const sigla = indice.find((l) => l.abreviacoes.includes(digitado));
+  if (sigla) return { livro: sigla.id, abreviacao: !sigla.nome.startsWith(semAcento(digitado)) || digitado.length < 4 };
+  const limpo = semAcento(digitado);
+  const porNome = indice.find((l) => l.nome === limpo);
+  if (porNome) return { livro: porNome.id, abreviacao: false };
+  const porSigla = indice.find((l) => l.abreviacoes.includes(limpo));
+  return porSigla && { livro: porSigla.id, abreviacao: true };
+}
+
 /** Entende "João 3:16", "jo 3.16", "2 Co 12:7-10", "Sl 23", "Judas 3". Em listas, vale a primeira referência. */
 export function lerReferencia(texto: string): Local | undefined {
   const primeira = texto.split(";")[0]!.trim();

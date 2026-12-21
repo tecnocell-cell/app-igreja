@@ -5,6 +5,20 @@ type SlideVisivel = Exclude<Slide, { tipo: "apagado" }>;
 
 /** Desenha um slide no telão e nas prévias. A caixa em volta precisa ser .telao ou .previa (ver estilo.css). */
 export function ConteudoDoSlide({ slide }: { slide: SlideVisivel }) {
+  if (slide.tipo === "imagem") return <ImagemNoTelao slide={slide} />;
+  return <TextoDoSlide slide={slide} />;
+}
+
+/** A página inteira, do maior tamanho que cabe, sem cortar nada. */
+function ImagemNoTelao({ slide }: { slide: Extract<SlideVisivel, { tipo: "imagem" }> }) {
+  return (
+    <div className="slide slide-imagem">
+      <img src={`/api/panorama-pdf/${slide.imagem}.webp`} alt={slide.legenda} />
+    </div>
+  );
+}
+
+function TextoDoSlide({ slide }: { slide: Exclude<SlideVisivel, { tipo: "imagem" }> }) {
   const caixa = useRef<HTMLDivElement>(null);
   const texto = useRef<HTMLDivElement>(null);
   const versao = JSON.stringify(slide);

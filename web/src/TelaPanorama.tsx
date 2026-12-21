@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { guardarPlano, lerPlano } from "./acervo";
 import { textoDoErro, type Plano } from "./api";
-import { CreditoPanorama, FichaDoLivro, PaginasDoEbook, QuadroDoPanorama } from "./BlocosPanorama";
+import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
+import { EtapaGuiada, TelaoSepuder } from "./EtapaGuiada";
 import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
@@ -120,6 +121,15 @@ export function Panorama() {
               </div>
             </section>
           )}
+          <details className="como-estudar" open={!plano?.feitas.length}>
+            <summary>Como estudar o panorama</summary>
+            <ol>
+              <li><strong>Siga as etapas em ordem.</strong> O botão “{plano?.feitas.length ? "Continuar" : "Começar"}” sempre leva para a próxima que falta.</li>
+              <li><strong>Em cada etapa, faça os passos de cima para baixo:</strong> conheça o livro, entenda a história, veja as ilustrações e leia os trechos na Bíblia.</li>
+              <li><strong>No fim, marque como estudada.</strong> O app guarda onde você parou, em qualquer aparelho.</li>
+              <li><strong>Quer um ritmo?</strong> Monte um cronograma: o app distribui as etapas pelos dias que você escolher.</li>
+            </ol>
+          </details>
 
           <div className="abas">
             {(Object.keys(ORDENS) as Ordem[]).map((o) => (
@@ -146,11 +156,12 @@ export function Panorama() {
                   const data = plano?.datas[id];
                   const temas = etapa.quadros.map((q) => dados.quadros.find((x) => x.id === q)!.titulo);
                   return (
-                    <li key={id}>
-                      <Link to={`/panorama/${id}`}>
+                    <li key={id} className={id === proxima ? "etapa-proxima" : undefined}>
+                      <Link to={`/panorama/${id}`} aria-current={id === proxima ? "step" : undefined}>
                         <span className={feita ? "etapa-marca feita" : "etapa-marca"}>{feita && <Icone nome="feito" />}</span>
                         <span>
                           <strong>{nomeDaEtapa(etapa)}{feita && <span className="so-leitor"> (estudada)</span>}</strong>
+                          {id === proxima && <span className="etapa-aqui">{plano?.feitas.length ? "Continue daqui" : "Comece aqui"}</span>}
                           {etapa.livro && !pdf && <span>{dados.livros[etapa.livro]!.tema}</span>}
                           {temas.length > 0 && !pdf && <span className="etapa-temas">{temas.join(", ")}</span>}
                           {etapa.livro && pdf?.livros[etapa.livro] && (
@@ -287,6 +298,19 @@ export function TelaEtapa({ id }: { id: string }) {
   };
   const [antes, depois] = [vizinha(-1), vizinha(1)];
 
+  const cristoLivroALivro = dados && (
+    <ul className="ligadas">
+      {dados.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((livro) => (
+        <li key={livro}>
+          <button type="button" onClick={() => void navegar(`/panorama/${livro}`)}>
+            <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {pdf?.livros[livro]?.jesus || dados.livros[livro]!.cristo}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+  const quadros = etapa?.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados!.quadros.find((x) => x.id === q)!} abrir={abrir} />);
+
   return (
     <main className={`pagina etapa-tela ${corDaEtapa(id)}`}>
       <Link className="voltar" to="/panorama"><Icone nome="voltar" /> Panorama</Link>
@@ -300,32 +324,45 @@ export function TelaEtapa({ id }: { id: string }) {
             <h1 className={etapa.livro ? "so-leitor" : "faixa faixa-nome"}>{nomeDaEtapa(etapa)}</h1>
           </header>
           <div className="estudo panorama">
-            {pdf && <PaginasDoEbook pdf={pdf} etapa={id} antes />}
-            {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
-            {id === "cristo" && (
-              <section>
-                <h3>Livro por livro</h3>
-                <ul className="ligadas">
-                  {dados.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((livro) => (
-                    <li key={livro}>
-                      <button type="button" onClick={() => void navegar(`/panorama/${livro}`)}>
-                        <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {pdf?.livros[livro]?.jesus || dados.livros[livro]!.cristo}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {pdf === undefined && <p className="discreto">Carregando…</p>}
+            {pdf && (
+              <TelaoSepuder>
+                <EtapaGuiada
+                  id={id}
+                  livro={etapa.livro}
+                  pdf={pdf}
+                  abrir={abrir}
+                  extra={id === "cristo" ? { titulo: "Livro por livro", dica: "Toque num livro para abrir a etapa dele.", conteudo: cristoLivroALivro } : undefined}
+                  aprofundar={!comPaginas && etapa.quadros.length > 0 ? quadros : undefined}
+                />
+              </TelaoSepuder>
             )}
-            {pdf && <PaginasDoEbook pdf={pdf} etapa={id} antes={false} />}
-            {pdf && !comPaginas && etapa.quadros.length > 0 && (
-              <p className="discreto aprofundar"><strong>Para aprofundar.</strong> Estes quadros foram escritos para o app; não estão no e-book.</p>
+            {pdf === null && (
+              <>
+                {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
+                {id === "cristo" && <section><h3>Livro por livro</h3>{cristoLivroALivro}</section>}
+                {quadros}
+              </>
             )}
-            {pdf !== undefined && !comPaginas && etapa.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados.quadros.find((x) => x.id === q)!} abrir={abrir} />)}
           </div>
           {plano && (
-            <button type="button" className={feita ? "botao" : "botao principal"} onClick={marcar}>
-              <Icone nome="feito" /> {feita ? "Estudada. Tocar para desmarcar" : "Marcar como estudada"}
-            </button>
+            <section className="concluir-etapa">
+              {feita ? (
+                <p>Você já estudou esta etapa.</p>
+              ) : (
+                <p><strong>Terminou os passos?</strong> Marque a etapa como estudada{depois ? ` e siga para ${depois.nome}` : ""}.</p>
+              )}
+              <div className="andamento-acoes">
+                {!feita && depois && (
+                  <button type="button" className="botao principal" onClick={() => { marcar(); void navegar(`/panorama/${depois.id}`); }}>
+                    <Icone nome="feito" /> Marcar e ir para {depois.nome}
+                  </button>
+                )}
+                <button type="button" className={feita || depois ? "botao" : "botao principal"} onClick={marcar}>
+                  {feita ? "Desmarcar" : depois ? "Só marcar como estudada" : <><Icone nome="feito" /> Marcar como estudada</>}
+                </button>
+              </div>
+            </section>
           )}
           <nav className="etapa-vizinhas" aria-label="Outras etapas">
             {antes && <Link className="botao" to={`/panorama/${antes.id}`}><Icone nome="voltar" /> {antes.nome}</Link>}

@@ -114,6 +114,10 @@ test("o telão mostra o hino sem mensagem, e a pregação entra na mesma projeç
   const hino = { tipo: "hino", titulo: "Harpa 15 · Conversão", coro: true, texto: "Refrão" };
   assert.equal((await chamar("PUT", "/projecao", pregador, { apagado: false, conteudo: hino })).status, 200);
   assert.deepEqual((await chamar("GET", `/telao/${id}`, membro)).corpo.slide, hino);
+  const pagina = { tipo: "imagem", imagem: "p44", legenda: "Levítico, página 44" };
+  assert.equal((await chamar("PUT", "/projecao", pregador, { apagado: false, conteudo: pagina })).status, 200);
+  assert.deepEqual((await chamar("GET", `/telao/${id}`, membro)).corpo.slide, pagina);
+  assert.equal((await chamar("PUT", "/projecao", pregador, { apagado: false, conteudo: { ...pagina, imagem: "../segredo" } })).status, 400);
   assert.equal((await chamar("PUT", "/projecao", pregador, { apagado: false, conteudo: { tipo: "capa" } })).corpo.conteudo.tipo, "capa");
   assert.deepEqual((await chamar("GET", `/telao/${id}`, membro)).corpo.slide, { tipo: "apagado" });
 

@@ -395,6 +395,13 @@ viraram imagem com o pdf.js; o texto saiu com a posição e o negrito de cada tr
 linha das partes em texto está na saída. Os scripts ficam em `api/material/panorama-ferramentas`, também fora do git.
 Em outro servidor, copie as duas pastas à mão.
 
+Com o e-book, cada etapa vira um estudo guiado (`EtapaGuiada.tsx`): um sumário no alto e passos numerados (introdução,
+conheça o livro, entenda a história, ilustrações, leia na Bíblia, revise com o mapa). As referências do texto, como
+"(Lv 19:2)" ou "(cap. 1–2)", viram botões que abrem a Bíblia (`referenciasDoPanorama.ts`; abreviação sem versículo não
+conta, para "Os 12 apóstolos" não abrir Oseias). Quem prepara a aula pode mostrar qualquer página no telão: o conteúdo
+`imagem` da projeção leva só o nome do arquivo, e o telão monta o endereço em `/api/panorama-pdf/`. No fim da etapa,
+"Marcar e ir para…" segue direto para a próxima, e a tela inicial explica como estudar e destaca onde continuar.
+
 ### Mapas da Bíblia
 
 O material foi comprado pela igreja e **não vai para o repositório**. Fica em `api/material/mapas` (ou na pasta de `PASTA_MATERIAL`):
