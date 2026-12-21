@@ -1727,3 +1727,7 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .partes-telao span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .previa-letra { max-height: 18rem; overflow: auto; padding: 0.75rem 1rem; border: 1px dashed var(--linha); border-radius: 12px; }
 .previa-letra .letra { margin: 0; font-size: 1rem; }
+.lista-hinos summary { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--linha); cursor: pointer; list-style: none; }
+.lista-hinos summary::-webkit-details-marker { display: none; }
+.lista-hinos details .letra { margin: 0.75rem 0 1rem 4rem; font-size: 1rem; }
+.nota ul { margin: 0.25rem 0; padding-left: 1.25rem; }

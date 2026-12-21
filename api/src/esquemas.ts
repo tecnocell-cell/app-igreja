@@ -254,6 +254,11 @@ const camposHino = {
   letra: texto(20_000).trim(),
 };
 export const novoHino = z.strictObject(camposHino);
+/** O hinário colado inteiro vai em partes; cada uma cabe no limite comum de um pedido. */
+export const loteDeHinos = z.strictObject({
+  hinos: z.array(z.strictObject({ ...camposHino, numero: camposHino.numero.unwrap() })).min(1).max(200),
+  substituir: z.boolean(),
+});
 export const edicaoHino = z.strictObject(camposHino).partial().refine(naoVazio, semCampos);
 
 export const pedidoRascunho = z.strictObject({ com_ia: z.boolean() });

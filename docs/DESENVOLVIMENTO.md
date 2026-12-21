@@ -64,7 +64,7 @@ web/  React + Vite + vite-plugin-pwa
   src/PainelBiblia.tsx, biblia.ts       a Bíblia, como tela e como gaveta do púlpito, e leitura de referências
   src/EstudoVersiculo.tsx, estudo.ts    estudo do versículo, original, busca por palavra
   src/TelaPanorama.tsx, cronograma.ts   o panorama em etapas, nas duas ordens, com andamento e datas
-  src/Hinos.tsx, letras.ts   hinários da igreja: busca, letra em estrofes e coro, e o hino no telão
+  src/Hinos.tsx, letras.ts   hinários da igreja, colar o hinário inteiro: busca, letra em estrofes e coro, e o hino no telão
   src/LicaoDaSemana.tsx, ApoioDaLicao.tsx   a lição para os alunos e o material de apoio do professor (IA)
   src/Escola.tsx, ImportarRevista.tsx, Licao.tsx, revistas.ts   Escola Bíblica: separa a revista em lições e mostra a aula
   src/referencias.ts   acha as passagens no texto da lição ("Jo 3.16", "Gn 12.1-3; 15.6")
@@ -292,8 +292,14 @@ do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levant
 
 - Os hinários são da igreja toda (`api/src/hinos.ts`, migração 021). Todos leem; cadastram e corrigem o presidente, a
   secretaria geral, dirigentes, pregadores e secretários (`cuidaDosHinos`).
-- O app não traz letras: a Harpa Cristã é da CPAD, e incluir os hinos prontos num app vendido precisa de autorização dela.
-  Cada igreja cola as letras que canta.
+- O app não traz letras. A igreja cadastra hino por hino ou usa "Colar o hinário inteiro": escolhe o PDF (ou cola o texto)
+  e confere antes de salvar. O arquivo é lido no aparelho (`lerLinhas`, em `arquivos.ts`, que guarda as linhas);
+  `separarHinario` acha os hinos pelo número e título na mesma linha, escolhendo a sequência que sobe de um em um, para
+  não confundir "2 Cristo..." (estrofe) com "2. TÍTULO". Número escrito errado no texto (um 442 no meio dos 500) é
+  acertado pela ordem e aparece na conferência. Testado com um PDF da Harpa de 640 hinos: todos separados.
+- O coro em MAIÚSCULAS, sem a palavra "Coro", também é reconhecido. As iniciais do autor no fim ("J.R.") saem.
+- Os hinos vão ao servidor em partes de até 100 (`POST /hinarios/:id/lote`); se uma parte falha, a tela diz quantos
+  ficaram salvos, e salvar de novo completa sem duplicar.
 - A letra é guardada como foi colada. `web/src/letras.ts` separa as estrofes pela linha em branco, tira os números delas
   e reconhece o coro pela palavra "Coro" (ou "Refrão"), sozinha na linha ou seguida de dois-pontos. Coro escrito uma vez
   volta depois de cada estrofe no telão.

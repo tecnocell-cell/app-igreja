@@ -88,6 +88,22 @@ test("editar, renomear e excluir", async () => {
   assert.equal((await db.query("SELECT 1 FROM hinos")).length, 0);
 });
 
+test("o hinário colado entra de uma vez; o que já existe só muda se pedir", async () => {
+  const h = (await chamar("POST", "/hinarios", pregador, { nome: "Harpa colada" })).corpo.id;
+  await chamar("POST", `/hinarios/${h}/hinos`, pregador, { numero: 2, titulo: "Já estava", letra: "antiga" });
+  const lote = [1, 2, 3].map((numero) => ({ numero, titulo: `Hino ${numero}`, letra: `Letra ${numero}` }));
+  assert.equal((await chamar("POST", `/hinarios/${h}/lote`, membro, { hinos: lote, substituir: false })).status, 403);
+  assert.deepEqual((await chamar("POST", `/hinarios/${h}/lote`, secretario, { hinos: lote, substituir: false })).corpo, { novos: 2, substituidos: 0, mantidos: 1 });
+  const titulos = async () => (await chamar("GET", `/hinarios/${h}`, membro)).corpo.hinos.map((x: { titulo: string }) => x.titulo);
+  assert.deepEqual(await titulos(), ["Hino 1", "Já estava", "Hino 3"]);
+  assert.deepEqual((await chamar("POST", `/hinarios/${h}/lote`, pregador, { hinos: lote, substituir: true })).corpo, { novos: 0, substituidos: 3, mantidos: 0 });
+  assert.deepEqual(await titulos(), ["Hino 1", "Hino 2", "Hino 3"]);
+  const repetido = await chamar("POST", `/hinarios/${h}/lote`, pregador, { hinos: [lote[0], { ...lote[0], titulo: "Outro" }, { numero: 9, titulo: "Nove", letra: "" }], substituir: true });
+  assert.equal(repetido.status, 400);
+  assert.equal((await titulos()).length, 3, "nada entra quando há erro");
+  assert.equal((await chamar("POST", `/hinarios/${h}/lote`, outraIgreja, { hinos: lote, substituir: true })).status, 404);
+});
+
 test("o telão mostra o hino sem mensagem, e a pregação entra na mesma projeção", async () => {
   const membroNoTelao = await chamar("POST", "/projecao", membro, { mensagem_id: null });
   assert.equal(membroNoTelao.status, 403);

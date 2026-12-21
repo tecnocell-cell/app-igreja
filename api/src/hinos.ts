@@ -95,6 +95,38 @@ export function criarHinos(db: Db, quem: { id: string; vinculo: Vinculo }) {
       return hino(h!.id);
     },
 
+    /**
+     * Muitos hinos de uma vez. O número que já existe fica como está, a não ser que se peça para substituir.
+     * Tudo ou nada: se um falhar, nenhum entra.
+     */
+    async juntar(hinarioId: string, hinos: (CamposHino & { numero: number })[], substituir: boolean) {
+      exigirEdicao();
+      await exigirHinario(hinarioId);
+      const vistos = new Set<number>();
+      for (const { numero } of hinos) {
+        if (vistos.has(numero)) throw new ErroHttp(400, `O hino ${numero} aparece duas vezes.`);
+        vistos.add(numero);
+      }
+      return db.tx(async (tx) => {
+        const ja = new Set((await tx.query<{ numero: number }>(
+          "SELECT numero FROM hinos WHERE hinario_id = $1 AND numero = ANY($2::int[])", [hinarioId, [...vistos]],
+        )).map((h) => h.numero));
+        let novos = 0;
+        let substituidos = 0;
+        for (const h of hinos) {
+          const { numero, titulo, letra } = limpo(h);
+          if (!ja.has(numero)) {
+            await tx.query("INSERT INTO hinos (hinario_id, numero, titulo, letra) VALUES ($1, $2, $3, $4)", [hinarioId, numero, titulo, letra]);
+            novos++;
+          } else if (substituir) {
+            await tx.query("UPDATE hinos SET titulo = $3, letra = $4, atualizado_em = now() WHERE hinario_id = $1 AND numero = $2", [hinarioId, numero, titulo, letra]);
+            substituidos++;
+          }
+        }
+        return { novos, substituidos, mantidos: hinos.length - novos - substituidos };
+      });
+    },
+
     async editarHino(id: string, campos: Partial<CamposHino>) {
       exigirEdicao();
       const atual = await hino(id);

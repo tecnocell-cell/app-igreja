@@ -616,6 +616,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/hinarios/:id/hinos", async (req, res) => {
     res.status(201).json(await hinosDe(res).criarHino(esquemas.id.parse(req.params.id), esquemas.novoHino.parse(req.body)));
   });
+  api.post("/hinarios/:id/lote", async (req, res) => {
+    const { hinos, substituir } = esquemas.loteDeHinos.parse(req.body);
+    res.json(await hinosDe(res).juntar(esquemas.id.parse(req.params.id), hinos, substituir));
+  });
   api.patch("/hinos/:id", async (req, res) => {
     res.json(await hinosDe(res).editarHino(esquemas.id.parse(req.params.id), esquemas.edicaoHino.parse(req.body)));
   });

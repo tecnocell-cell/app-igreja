@@ -95,7 +95,42 @@ export function montarParagrafos(paginas: LinhaPdf[][]) {
   return texto;
 }
 
+/**
+ * Para hinos e poesia: cada linha do PDF continua uma linha, e o espaço maior entre elas vira linha em branco. Um número
+ * no começo da linha (estrofe ou hino) também abre um bloco novo, porque a virada de página esconde o espaço.
+ */
+export function montarLinhas(paginas: LinhaPdf[][]) {
+  const todas = paginas.map((p) => p.filter((l) => l.texto.trim() && !/^(?:p[aá]g(?:ina|\.)?\s*)?\d+(?:\s*(?:\/|de)\s*\d+)?$/i.test(l.texto.trim())));
+  const espacos = todas.flatMap((p) => p.slice(1).map((l, i) => p[i]!.y - l.y)).filter((e) => e > 2).sort((a, b) => a - b);
+  const espacoComum = espacos[Math.floor(espacos.length / 4)] ?? 0;
+  const saida: string[] = [];
+  for (const pagina of todas) {
+    pagina.forEach((linha, i) => {
+      const atual = linha.texto.replace(/\s+/g, " ").trim();
+      const salto = i > 0 ? pagina[i - 1]!.y - linha.y : 0;
+      const longe = salto > espacoComum * 1.5 || salto < 0;
+      if (saida.length && saida.at(-1) !== "" && (longe || /^[1-9]\d{0,2}(?:[.)\-–:]|\s+\S)/.test(atual))) saida.push("");
+      saida.push(atual);
+    });
+  }
+  return saida.join("\n");
+}
+
+/** Como lerArquivo, mas guardando as linhas: é o que serve para hinários. */
+export async function lerLinhas(arquivo: File): Promise<string> {
+  if (arquivo.size > MAXIMO) throw new Error("Este arquivo passa de 30 MB. Copie o texto e cole aqui.");
+  const bytes = new Uint8Array(await arquivo.arrayBuffer());
+  if (strFromU8(bytes.subarray(0, 5), true) !== "%PDF-") return lerArquivo(arquivo);
+  const texto = montarLinhas(await paginasDoPdf(bytes, 2000));
+  if (!/\p{L}/u.test(texto)) throw new Error("Não há texto neste arquivo. Se for uma foto ou uma página escaneada, digite ou cole o texto.");
+  return texto;
+}
+
 async function lerPdf(bytes: Uint8Array) {
+  return montarParagrafos(await paginasDoPdf(bytes, 400));
+}
+
+async function paginasDoPdf(bytes: Uint8Array, maximo: number) {
   // Só quem importa um PDF baixa o leitor. A versão "legacy" cobre tablets com navegador mais antigo.
   const [pdfjs, { default: trabalhador }] = await Promise.all([
     import("pdfjs-dist/legacy/build/pdf.mjs"),
@@ -108,7 +143,7 @@ async function lerPdf(bytes: Uint8Array) {
   try {
     const pdf = await carga.promise;
     const paginas: LinhaPdf[][] = [];
-    for (let n = 1; n <= Math.min(pdf.numPages, 400); n++) {
+    for (let n = 1; n <= Math.min(pdf.numPages, maximo); n++) {
       const { items } = await (await pdf.getPage(n)).getTextContent();
       const linhas: LinhaPdf[] = [];
       let atual: LinhaPdf | undefined;
@@ -128,7 +163,7 @@ async function lerPdf(bytes: Uint8Array) {
       if (atual) linhas.push(atual);
       paginas.push(linhas);
     }
-    return montarParagrafos(paginas);
+    return paginas;
   } catch (erro) {
     if ((erro as Error)?.name === "PasswordException") throw new Error("Este PDF tem senha. Salve uma cópia sem senha ou cole o texto.");
     throw new Error("Não consegui ler este PDF. Copie o texto e cole aqui.");

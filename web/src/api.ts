@@ -750,6 +750,8 @@ export const api = {
   excluirHinario: (id: string) => chamar<void>("DELETE", `/hinarios/${id}`),
   criarHino: (hinarioId: string, campos: CamposHino) => chamar<Hino>("POST", `/hinarios/${hinarioId}/hinos`, campos),
   editarHino: (id: string, campos: Partial<CamposHino>) => chamar<Hino>("PATCH", `/hinos/${id}`, campos),
+  juntarHinos: (hinarioId: string, hinos: (CamposHino & { numero: number })[], substituir: boolean) =>
+    chamar<{ novos: number; substituidos: number; mantidos: number }>("POST", `/hinarios/${hinarioId}/lote`, { hinos, substituir }, { prazo: 60_000 }),
   excluirHino: (id: string) => chamar<void>("DELETE", `/hinos/${id}`),
   agenda: (signal?: AbortSignal, prazo?: number) =>
     chamar<Compromisso[]>("GET", "/agenda", undefined, { signal, prazo }),

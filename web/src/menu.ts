@@ -25,6 +25,7 @@ const GRUPOS: GrupoDoMenu[] = [
   {
     id: "estudo", titulo: "Estudo", icone: "biblia", itens: [
       { para: "/biblia", nome: "Bíblia", icone: "biblia" },
+      { para: "/hinos", nome: "Hinos", icone: "hinos" },
       { para: "/panorama", nome: "Panorama bíblico", icone: "panorama" },
       { para: "/licao-da-semana", nome: "Lição da semana", icone: "escola" },
     ],
@@ -40,7 +41,6 @@ const GRUPOS: GrupoDoMenu[] = [
   },
   {
     id: "igreja", titulo: "Minha igreja", icone: "igreja", itens: [
-      { para: "/hinos", nome: "Hinos", icone: "hinos" },
       { para: "/mural", nome: "Avisos e agenda", icone: "conversa" },
       { para: "/departamentos", nome: "Departamentos", icone: "pessoas" },
       { para: "/contribuicoes", nome: "Minhas contribuições", icone: "recibo" },

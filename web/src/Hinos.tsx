@@ -5,8 +5,9 @@ import { Topo } from "./Casca";
 import { Confirmar, Dialogo, Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
 import { acessoDe } from "./acessos";
+import { lerLinhas } from "./arquivos";
 import { Pareamento, useTelao } from "./ControleTelao";
-import { buscarHinos, nomeDoHino, ordemDeCantar, partesDoHino, primeiraLinha, type Parte } from "./letras";
+import { buscarHinos, conferirHinario, faixas, nomeDoHino, ordemDeCantar, partesDoHino, primeiraLinha, separarHinario, type HinoSeparado, type Parte } from "./letras";
 
 // O hinário fica guardado enquanto o app está aberto: andar de um hino para outro não espera a rede.
 const guardados = new Map<string, HinarioCompleto>();
@@ -170,6 +171,7 @@ export function TelaHinario() {
         acoes={edita && hinario && (
           <>
             <button type="button" className="botao" onClick={() => setJanela("editar")}>Renomear</button>
+            <Link className="botao" to={`/hinos/${id}/colar`}>Colar o hinário inteiro</Link>
             <Link className="botao principal" to={`/hinos/${id}/novo`}><Icone nome="mais" /> Novo hino</Link>
           </>
         )}
@@ -262,6 +264,18 @@ export function TelaHino() {
     setEditando(false);
     if (!outro) navegar(`/hinos/${hinarioId}/${h.id}`, { replace: hinoId === "novo" });
   };
+
+  if (hinoId === "colar") {
+    return (
+      <main className="pagina">
+        <Topo titulo="Colar o hinário inteiro" voltar={voltar} />
+        {erro && <Falha erro={erro} aoTentar={recarregar} />}
+        {!edita ? <p className="discreto">Os hinos são cadastrados por pastores, pregadores e pela secretaria.</p>
+          : hinario ? <ColarHinario hinario={hinario} aoTerminar={() => { guardados.delete(hinarioId); navegar(voltar.para, { replace: true }); }} />
+          : !erro && <p className="discreto">Carregando…</p>}
+      </main>
+    );
+  }
 
   if (hinoId === "novo") {
     return (
@@ -396,6 +410,141 @@ function FormHino({ hinarioId, hinos, hino, aoSalvar, aoCancelar, aoExcluir }: {
         <button className="botao principal" disabled={salvando || !titulo.trim()}>Salvar</button>
       </div>
     </form>
+  );
+}
+
+/** Em partes de até 100 hinos ou uns 150 mil caracteres, para caber no limite de cada pedido. */
+function emLotes(hinos: HinoSeparado[]) {
+  const lotes: HinoSeparado[][] = [[]];
+  let tamanho = 0;
+  for (const h of hinos) {
+    const peso = h.titulo.length + h.letra.length + 60;
+    if (lotes.at(-1)!.length >= 100 || (tamanho + peso > 150_000 && lotes.at(-1)!.length)) {
+      lotes.push([]);
+      tamanho = 0;
+    }
+    lotes.at(-1)!.push(h);
+    tamanho += peso;
+  }
+  return lotes;
+}
+
+function ColarHinario({ hinario, aoTerminar }: { hinario: HinarioCompleto; aoTerminar: () => void }) {
+  const [texto, setTexto] = useState("");
+  const [achados, setAchados] = useState<HinoSeparado[]>();
+  const [substituir, setSubstituir] = useState(false);
+  const [salvando, setSalvando] = useState("");
+  const [erro, setErro] = useState("");
+  const existentes = new Set(hinario.hinos.map((h) => h.numero));
+  const repetidos = achados?.filter((h) => existentes.has(h.numero)).length ?? 0;
+  const conferencia = achados?.length ? conferirHinario(achados) : undefined;
+
+  const [lendo, setLendo] = useState(false);
+  async function abrir(arquivo: File | undefined) {
+    if (!arquivo) return;
+    setLendo(true);
+    setErro("");
+    try {
+      const lido = await lerLinhas(arquivo);
+      setTexto(lido);
+      separar(lido);
+    } catch (e) {
+      setErro(textoDoErro(e));
+    } finally {
+      setLendo(false);
+    }
+  }
+
+  function separar(origem = texto) {
+    setErro("");
+    setAchados(separarHinario(origem).map((h) => ({ ...h, titulo: h.titulo.slice(0, 200), letra: h.letra.slice(0, 20_000) })));
+  }
+
+  async function salvar() {
+    if (!achados?.length) return;
+    setErro("");
+    let feitos = 0;
+    let novos = 0;
+    try {
+      for (const lote of emLotes(achados)) {
+        setSalvando(`Salvando ${feitos} de ${achados.length}…`);
+        novos += (await api.juntarHinos(hinario.id, lote.map(({ numero, titulo, letra }) => ({ numero, titulo, letra })), substituir)).novos;
+        feitos += lote.length;
+      }
+      aoTerminar();
+    } catch (e) {
+      setErro(`${textoDoErro(e)}${feitos ? ` Os primeiros ${feitos} hinos já foram salvos (${novos} novos); salve de novo para completar.` : ""}`);
+      setSalvando("");
+    }
+  }
+
+  return (
+    <div className="formulario">
+      <p>
+        Escolha o PDF do hinário, ou copie os hinos de onde estiverem e cole aqui. Cada hino precisa começar com o número e o
+        título na mesma linha, como <strong>“15. CONVERSÃO”</strong> ou <strong>“Hino 15 – Conversão”</strong>. O arquivo é lido
+        neste aparelho; só os hinos vão para o servidor.
+      </p>
+      <label className="botao" style={{ justifySelf: "start" }}>
+        {lendo ? "Lendo o arquivo…" : "Escolher o arquivo (PDF, Word ou texto)"}
+        <input type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain" hidden disabled={lendo} onChange={(e) => { void abrir(e.target.files?.[0]); e.target.value = ""; }} />
+      </label>
+      <label htmlFor="hinario-texto">
+        Texto do hinário
+        <textarea id="hinario-texto" rows={12} value={texto} onChange={(e) => { setTexto(e.target.value); setAchados(undefined); }} />
+      </label>
+      <div><button type="button" className="botao principal" disabled={!texto.trim()} onClick={() => separar()}>Separar os hinos</button></div>
+
+      {erro && !achados?.length && <p className="aviso" role="alert">{erro}</p>}
+      {achados?.length === 0 && (
+        <p className="aviso" role="alert">Não achei nenhum hino. Confira se cada um começa com o número e o título na mesma linha.</p>
+      )}
+      {achados && achados.length > 0 && conferencia && (
+        <section className="formulario">
+          <p role="status">
+            <strong>{achados.length === 1 ? "Achei 1 hino" : `Achei ${achados.length} hinos`}</strong>, do {achados[0]!.numero} ao {achados.at(-1)!.numero}.
+          </p>
+          {(conferencia.faltando.length > 0 || conferencia.semLetra.length > 0 || conferencia.compridos.length > 0 || conferencia.corrigidos.length > 0) && (
+            <div className="nota">
+              <p><strong>Vale conferir:</strong></p>
+              <ul>
+                {conferencia.faltando.length > 0 && <li>Faltam os números {faixas(conferencia.faltando)}. Talvez o título deles esteja numa linha separada do número.</li>}
+                {conferencia.corrigidos.length > 0 && <li>Número escrito errado no texto, já acertado pela ordem: {conferencia.corrigidos.join(", ")}.</li>}
+                {conferencia.semLetra.length > 0 && <li>Sem letra: {faixas(conferencia.semLetra)}.</li>}
+                {conferencia.compridos.length > 0 && <li>Muito compridos, talvez com outro hino junto: {faixas(conferencia.compridos)}.</li>}
+              </ul>
+              <p className="discreto">Dá para corrigir no texto acima e separar de novo, ou salvar assim e acertar depois, hino por hino.</p>
+            </div>
+          )}
+          {repetidos > 0 && (
+            <label className="marcar">
+              <input type="checkbox" checked={substituir} onChange={(e) => setSubstituir(e.target.checked)} />
+              Substituir {repetidos === 1 ? "o hino que já está cadastrado" : `os ${repetidos} hinos que já estão cadastrados`} com o mesmo número
+            </label>
+          )}
+          <ul className="lista-hinos">
+            {achados.map((h) => (
+              <li key={h.numero}>
+                <details>
+                  <summary>
+                    <strong>{h.numero}</strong>
+                    <strong>{h.titulo}{existentes.has(h.numero) && <small className="discreto"> · já cadastrado</small>}</strong>
+                    <span>{primeiraLinha(h.letra) || "Sem letra"}</span>
+                  </summary>
+                  <Letra partes={partesDoHino(h.letra)} />
+                </details>
+              </li>
+            ))}
+          </ul>
+          {erro && <p className="aviso" role="alert">{erro}</p>}
+          <div className="dialogo-acoes">
+            <button type="button" className="botao principal" disabled={!!salvando} onClick={() => void salvar()}>
+              {salvando || `Salvar ${achados.length === 1 ? "1 hino" : `${achados.length} hinos`}`}
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
 
