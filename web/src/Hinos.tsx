@@ -65,19 +65,24 @@ export function TelaHinos() {
   }, [tentativa]);
 
   return (
-    <main className="pagina">
-      <Topo
-        titulo="Hinos"
-        sobre="Os hinários da igreja. Busque pelo número, pelo título ou por um trecho da letra."
-        acoes={edita && lista?.length ? <button type="button" className="botao" onClick={() => setCriando(true)}><Icone nome="mais" /> Novo hinário</button> : undefined}
-      />
+    <main className="pagina pagina-larga hinos-tela">
+      <header className="hinos-capa">
+        <span className="hinos-selo"><Icone nome="hinos" /></span>
+        <h1><span>Hinos</span> da igreja</h1>
+        <p>Abra o hinário e busque pelo número, pelo título ou por um trecho da letra.</p>
+        {edita && !!lista?.length && <button type="button" className="botao" onClick={() => setCriando(true)}><Icone nome="mais" /> Novo hinário</button>}
+      </header>
       {erro && <Falha erro={erro} aoTentar={() => setTentativa((t) => t + 1)} />}
       {!lista && !erro && <p className="discreto">Carregando…</p>}
       {lista && lista.length > 0 && (
         <ul className="hinarios">
           {lista.map((h) => (
             <li key={h.id}>
-              <Link to={`/hinos/${h.id}`}>{h.nome}<span>{h.total === 1 ? "1 hino" : `${h.total} hinos`}</span></Link>
+              <Link to={`/hinos/${h.id}`}>
+                <span className="hinos-selo"><Icone nome="hinos" /></span>
+                <span className="hinario-nome"><strong>{h.nome}</strong><span>{h.total === 1 ? "1 hino" : `${h.total} hinos`}</span></span>
+                <Icone nome="avancar" />
+              </Link>
             </li>
           ))}
         </ul>
@@ -164,7 +169,7 @@ export function TelaHinario() {
   const achados = hinario ? buscarHinos(hinario.hinos, busca) : [];
 
   return (
-    <main className="pagina">
+    <main className="pagina pagina-larga hinos-tela">
       <Topo
         titulo={hinario?.nome ?? "Hinário"}
         voltar={{ para: "/hinos", nome: "Hinos" }}
@@ -179,7 +184,7 @@ export function TelaHinario() {
       {erro && <Falha erro={erro} aoTentar={recarregar} />}
       {!hinario && !erro && <p className="discreto">Carregando…</p>}
       {hinario && (
-        <>
+        <div className="hinario-busca">
           <input
             className="busca"
             type="search"
@@ -197,6 +202,9 @@ export function TelaHinario() {
                 ? achados.length ? `${achados.length} ${achados.length === 1 ? "hino" : "hinos"}` : `Nada encontrado para “${busca}”.`
                 : `${hinario.hinos.length} ${hinario.hinos.length === 1 ? "hino" : "hinos"}`}
           </p>
+        </div>
+      )}
+      {hinario && (
           <ul className="lista-hinos">
             {achados.slice(0, 300).map((h) => (
               <li key={h.id}>
@@ -208,7 +216,6 @@ export function TelaHinario() {
               </li>
             ))}
           </ul>
-        </>
       )}
       {hinario && janela === "editar" && (
         <JanelaNome
@@ -267,7 +274,7 @@ export function TelaHino() {
 
   if (hinoId === "colar") {
     return (
-      <main className="pagina">
+      <main className="pagina pagina-larga hinos-tela">
         <Topo titulo="Colar o hinário inteiro" voltar={voltar} />
         {erro && <Falha erro={erro} aoTentar={recarregar} />}
         {!edita ? <p className="discreto">Os hinos são cadastrados por pastores, pregadores e pela secretaria.</p>
@@ -279,7 +286,7 @@ export function TelaHino() {
 
   if (hinoId === "novo") {
     return (
-      <main className="pagina">
+      <main className="pagina pagina-larga hinos-tela">
         <Topo titulo="Novo hino" voltar={voltar} />
         {erro && <Falha erro={erro} aoTentar={recarregar} />}
         {!edita ? <p className="discreto">Os hinos são cadastrados por pastores, pregadores e pela secretaria.</p>
@@ -295,7 +302,7 @@ export function TelaHino() {
   const partes = hino ? partesDoHino(hino.letra) : [];
 
   return (
-    <main className="pagina">
+    <main className="pagina pagina-larga hinos-tela">
       <Topo
         titulo={hino ? nomeDoHino(hino) : "Hino"}
         voltar={voltar}
@@ -309,8 +316,15 @@ export function TelaHino() {
       )}
       {hino && !editando && (
         <>
+          <div className={prepara && partes.length > 0 ? "hino-corpo com-telao" : "hino-corpo"}>
           {prepara && partes.length > 0 && <TelaoDoHino key={hino.id} titulo={`${hinario!.nome}${hino.numero ? ` ${hino.numero}` : ""} · ${hino.titulo}`} partes={ordemDeCantar(partes)} />}
-          {partes.length ? <Letra partes={partes} /> : <p className="discreto">Este hino ainda está sem letra.</p>}
+          {partes.length ? (
+            <article className="folha-hino">
+              <p className="folha-hino-cabeca"><Icone nome="hinos" /> {hinario!.nome}{hino.numero ? <strong>{hino.numero}</strong> : null}</p>
+              <Letra partes={partes} />
+            </article>
+          ) : <p className="discreto">Este hino ainda está sem letra.</p>}
+          </div>
           <nav className="navegar-hinos" aria-label="Outros hinos">
             {anterior ? <Link className="botao" to={`/hinos/${hinarioId}/${anterior.id}`}><Icone nome="voltar" /> {anterior.numero ?? anterior.titulo}</Link> : <span />}
             {proximo && <Link className="botao" to={`/hinos/${hinarioId}/${proximo.id}`}>{proximo.numero ?? proximo.titulo} <Icone nome="avancar" /></Link>}

@@ -1751,11 +1751,7 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .como-estudar ol { margin: 0.75rem 0 0; padding-left: 1.3rem; list-style: decimal; display: grid; gap: 0.45rem; }
 .etapa-proxima > a { outline: 2px solid var(--cor-faixa, var(--mata)); outline-offset: -2px; border-radius: 12px; }
 .etapa-aqui { display: inline-block; width: fit-content; margin-top: 0.2rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--cor-faixa, var(--mata)); color: #ffffff; font-size: 0.8125rem; font-weight: 700; }
-.guia-etapa { margin: 1rem 0 1.5rem; padding: 0.9rem 1rem; border-radius: 14px; background: var(--papel); border: 1px solid var(--linha); }
-.guia-etapa p { margin: 0 0 0.5rem; font-weight: 700; }
-.guia-etapa ol { margin: 0; padding-left: 1.4rem; list-style: decimal; display: grid; gap: 0.3rem; }
-.guia-etapa button { padding: 0.15rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.passo { margin-top: 2rem; scroll-margin-top: 1rem; }
+.passo { margin-top: 1.5rem; scroll-margin-top: 1rem; }
 .passo > h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; font-size: 1.25rem; }
 .passo-numero { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--cor-faixa, var(--mata)); color: #ffffff; font-size: 1rem; }
 .passo-dica { margin: 0 0 0.75rem; color: var(--tinta-2); }
@@ -1764,12 +1760,46 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .concluir-etapa { margin: 2rem 0 1rem; padding: 1rem; border-radius: 14px; background: var(--papel); border: 1px solid var(--linha); }
 .concluir-etapa p { margin: 0 0 0.75rem; }
 
-/* Etapa guiada no computador: a página toda, com os passos parados à esquerda. */
-.guia-etapa button[aria-current="step"] { font-weight: 700; color: var(--mata); }
+
+/* Hinos: vinho e dourado, com pauta e notas ao fundo. */
+.hinos-tela { --vinho: #6d1230; --vinho-escuro: #3a0718; --ouro: #f3c766; }
+.hinos-capa { position: relative; overflow: hidden; display: grid; justify-items: start; gap: 0.6rem; margin-block: 0.5rem 1rem; padding: 1.75rem 1.25rem 1.5rem; border-radius: 18px; color: #ffffff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' viewBox='0 0 260 140'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 40h260M0 52h260M0 64h260M0 76h260M0 88h260'/%3E%3Cpath d='M60 82V44l18-4v34M150 70V36M210 86V50l20-6v34'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.13'%3E%3Cellipse cx='55' cy='82' rx='6' ry='4.5'/%3E%3Cellipse cx='73' cy='74' rx='6' ry='4.5'/%3E%3Cellipse cx='145' cy='70' rx='6' ry='4.5'/%3E%3Cellipse cx='205' cy='86' rx='6' ry='4.5'/%3E%3Cellipse cx='225' cy='78' rx='6' ry='4.5'/%3E%3C/g%3E%3C/svg%3E") right -20px bottom -10px / 340px auto no-repeat,
+    radial-gradient(circle at 85% 15%, rgb(243 199 102 / 0.35), transparent 45%),
+    linear-gradient(135deg, var(--vinho), var(--vinho-escuro)); }
+.hinos-capa h1 { margin: 0; color: #ffffff; font-size: clamp(2rem, 8vw, 3rem); line-height: 1; }
+.hinos-capa h1 span { color: var(--ouro); }
+.hinos-capa p { max-width: 34rem; margin: 0; color: rgb(255 255 255 / 0.9); }
+.hinos-capa .botao { margin-top: 0.4rem; border-color: rgb(255 255 255 / 0.5); background: rgb(255 255 255 / 0.12); color: #ffffff; }
+.hinos-selo { display: inline-grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 14px; background: linear-gradient(135deg, var(--ouro), #d99a2b); color: var(--vinho-escuro); box-shadow: 0 6px 16px rgb(0 0 0 / 0.18); }
+.hinos-selo .icone { width: 1.75rem; height: 1.75rem; stroke-width: 2; }
+.hinos-tela .hinarios a { gap: 0.9rem; min-height: 4.5rem; padding: 0.9rem 1rem; border: 0; border-left: 6px solid var(--vinho); box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); transition: transform 0.15s, box-shadow 0.15s; }
+.hinos-tela .hinarios a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.12); }
+.hinos-tela .hinarios a > .icone { color: var(--vinho); }
+.hinario-nome { display: grid; flex: 1; gap: 0.15rem; }
+.hinario-nome strong { font-size: 1.125rem; }
+.hinos-tela .hinarios a .hinario-nome span { color: var(--tinta-2); font-weight: 400; }
+.hinario-busca { padding: 1rem; border-radius: 16px; background: linear-gradient(135deg, var(--vinho), var(--vinho-escuro)); color: #ffffff; }
+.hinario-busca .busca { margin: 0; min-height: 3.25rem; border: 0; border-radius: 12px; font-size: 1.0625rem; }
+.hinario-busca p { margin: 0.6rem 0 0; color: rgb(255 255 255 / 0.85); }
+.hinos-tela .lista-hinos { border-top: 0; gap: 0.4rem; }
+.hinos-tela .lista-hinos a, .hinos-tela .lista-hinos summary { align-items: center; padding: 0.6rem 0.75rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.hinos-tela .lista-hinos a:hover { border-color: var(--vinho); }
+.hinos-tela .lista-hinos a strong:first-child { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--vinho); color: var(--ouro); font-size: 1rem; text-align: center; }
+.folha-hino { margin: 1rem 0 1.5rem; padding: 1.25rem 1.25rem 0.25rem; border-radius: 16px; border-top: 6px solid var(--vinho); background: var(--papel); box-shadow: 0 2px 12px rgb(0 0 0 / 0.07); }
+.folha-hino-cabeca { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: var(--tinta-2); font-weight: 700; }
+.folha-hino-cabeca .icone { color: var(--vinho); }
+.folha-hino-cabeca strong { margin-left: auto; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--vinho); color: var(--ouro); }
+.folha-hino .letra { margin-top: 1rem; }
+.hinos-tela .letra .coro { border-left-color: var(--vinho); }
+@media (prefers-color-scheme: dark) {
+  .hinos-tela .hinarios a > .icone, .folha-hino-cabeca .icone { color: var(--ouro); }
+  .hinos-tela .letra .coro { border-left-color: var(--ouro); }
+}
+/* No computador, o telão e a letra lado a lado: a letra fica sempre à vista enquanto se projeta. */
 @media (min-width: 1100px) {
-  .etapa-guiada { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; align-items: start; }
-  .etapa-guiada .guia-etapa { position: sticky; top: 1rem; margin: 0; }
-  .etapa-guiada .guia-etapa ol { gap: 0.5rem; }
-  .etapa-passos > .passo:first-child { margin-top: 0; }
-  .etapa-tela .concluir-etapa, .etapa-tela .etapa-vizinhas { margin-left: 17rem; }
+  .hino-corpo.com-telao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .hino-corpo.com-telao > .telao-hino { position: sticky; top: 1rem; order: 2; margin: 1rem 0; }
+  .hino-corpo:not(.com-telao) .folha-hino { max-width: 52rem; }
 }
