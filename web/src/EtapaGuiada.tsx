@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { nomeDoLivro } from "./biblia";
 import { Icone } from "./componentes";
-import { podePreparar, useConta } from "./Conta";
+import { podeProjetar, useConta } from "./Conta";
 import { Pareamento, useTelao, type ControleTelao } from "./ControleTelao";
 import { ConteudoDoMapa } from "./MapaDoLivro";
 import { useMapas } from "./mapas";
@@ -38,7 +38,7 @@ function ComTelao({ children }: { children: ReactNode }) {
 
 /** Só quem prepara a aula abre o telão; para os outros, nem se pergunta ao servidor. */
 export function TelaoSepuder({ children }: { children: ReactNode }) {
-  return podePreparar(useConta()) ? <ComTelao>{children}</ComTelao> : <>{children}</>;
+  return podeProjetar(useConta()) ? <ComTelao>{children}</ComTelao> : <>{children}</>;
 }
 
 function PainelDoTelao() {

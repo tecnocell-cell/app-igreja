@@ -263,7 +263,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   // Quem espera aprovação ou foi suspenso só mexe na própria conta. As ferramentas de preparo
   // ficam para pregadores e professores; a Bíblia, o panorama e os destaques são de todos.
-  const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|projecao|revistas|licoes)(\/|$)/;
+  const DE_PREGADOR = /^\/(mensagens|topicos|slides|agenda|revistas|licoes)(\/|$)/;
   api.use((req, res, next) => {
     const { vinculo } = contaDe(res);
     if (vinculo?.situacao !== "ativo") {
@@ -275,6 +275,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     }
     const prepara = DE_PREGADOR.test(req.path) || (req.method === "POST" && req.path.startsWith("/explicacoes/"));
     if (prepara && !acessoDe(contaDe(res).id, vinculo).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
+    // O telão também é do operador de mídia; a projeção só abre as mensagens da própria pessoa.
+    if (/^\/projecao(\/|$)/.test(req.path) && !acessoDe(contaDe(res).id, vinculo).projeta) throw new ErroHttp(403, "O telão é para quem prega e para a mídia.");
     next();
   });
 

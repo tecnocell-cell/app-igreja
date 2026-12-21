@@ -290,8 +290,9 @@ do Holyrics aceita comandos por HTTP, com um token criado nele. O que foi levant
 
 ## Hinos
 
-- Os hinários são da igreja toda (`api/src/hinos.ts`, migração 021). Todos leem; cadastram e corrigem o presidente, a
-  secretaria geral, dirigentes, pregadores e secretários (`cuidaDosHinos`).
+- Os hinários são da igreja toda (`api/src/hinos.ts`, migração 021). Todos leem; cadastram e corrigem o presidente, os
+  dirigentes e o operador de mídia (`cuidaDosHinos`, migração 022). O telão (`/projecao`) é de quem prepara e da mídia
+  (`projeta`); a mídia não abre mensagens, cadastro nem finanças.
 - O app não traz letras. A igreja cadastra hino por hino ou usa "Colar o hinário inteiro": escolhe o PDF (ou cola o texto)
   e confere antes de salvar. O arquivo é lido no aparelho (`lerLinhas`, em `arquivos.ts`, que guarda as linhas);
   `separarHinario` acha os hinos pelo número e título na mesma linha, escolhendo a sequência que sobe de um em um, para

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import type { Verso } from "./api";
 import { livros, nomeDoLivro, type Capitulos } from "./biblia";
 import { Icone } from "./componentes";
-import { podePreparar, useConta } from "./Conta";
+import { podeProjetar, useConta } from "./Conta";
 import { useTelao } from "./ControleTelao";
 import { ConteudoDoSlide } from "./SlideTela";
 import { carregarVersao, versoes, type Versao } from "./versoes";
@@ -175,7 +175,7 @@ export function ApresentacaoBiblia({ livro, capitulo, versiculo, versao, aoFecha
 
 /** Só para quem prepara: a mesma leitura também no telão conectado, acompanhando cada passo. */
 function NoTelao({ referencia, versos }: { referencia: string; versos?: Verso[] }) {
-  const prepara = podePreparar(useConta());
+  const prepara = podeProjetar(useConta());
   return prepara ? <ControleNoTelao referencia={referencia} versos={versos} /> : null;
 }
 

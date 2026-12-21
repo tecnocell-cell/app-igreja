@@ -36,7 +36,7 @@ const GRUPOS: GrupoDoMenu[] = [
       { para: "/escola", nome: "Escola Bíblica", icone: "escola", pode: prepara },
       { para: "/agenda", nome: "Minha agenda", icone: "agenda", pode: prepara },
       // O endereço abre para qualquer pessoa que entrou: quem cuida do projetor pode não pregar.
-      { para: "/telao", nome: "Telão", icone: "telao", pode: prepara },
+      { para: "/telao", nome: "Telão", icone: "telao", pode: (a) => a.projeta },
     ],
   },
   {

@@ -18,6 +18,8 @@ const ContaAtual = createContext<Conta | undefined>(undefined);
 export const useConta = () => useContext(ContaAtual)!;
 /** Pregadores, dirigentes e o pastor presidente: as ferramentas de preparo. */
 export const podePreparar = (conta: Conta) => acessoDe(conta).prepara;
+/** Quem liga o telão: quem prepara e o operador de mídia. */
+export const podeProjetar = (conta: Conta) => acessoDe(conta).projeta;
 /** Secretaria e quem dirige: aprovar entradas e cuidar das pessoas. */
 export const cuidaDePessoas = (conta: Conta) => acessoDe(conta).cuidaDePessoas;
 

@@ -30,6 +30,7 @@ ferramentas de pregação, mas não a ficha de todos os membros.
 | **Líder de departamento** | O departamento, só na própria congregação | Dirigente da congregação |
 | **Tesoureiro de departamento** | O caixa daquele departamento naquela congregação | Dirigente da congregação |
 | **Pregador / professor** | As ferramentas de preparo (mensagens, Escola, telão) | Dirigente da congregação |
+| **Operador de mídia** | Hinos e louvores (cadastra e corrige) e o telão: hinos, leitura da Bíblia e estudos | Dirigente da congregação |
 | **Membro** | Só o que é dele e o que foi publicado para ele | — |
 
 Regras que valem sempre:

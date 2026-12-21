@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, textoDoErro, type CamposHino, type Hinario, type HinarioCompleto, type Hino } from "./api";
 import { Topo } from "./Casca";
 import { Confirmar, Dialogo, Icone } from "./componentes";
-import { podePreparar, useConta } from "./Conta";
+import { podeProjetar, useConta } from "./Conta";
 import { acessoDe } from "./acessos";
 import { lerLinhas } from "./arquivos";
 import { Pareamento, useTelao } from "./ControleTelao";
@@ -263,7 +263,7 @@ export function TelaHino() {
   const [editando, setEditando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const edita = useEdita();
-  const prepara = podePreparar(useConta());
+  const prepara = podeProjetar(useConta());
   // Aberto pelo botão do alto; continua aberto ao passar para o hino seguinte.
   const [telaoAberto, setTelaoAberto] = useState(false);
   const [apresentando, setApresentando] = useState(false);

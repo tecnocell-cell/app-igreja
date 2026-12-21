@@ -141,7 +141,7 @@ export interface Explicacao {
 }
 
 /** As mesmas de api/src/acessos.ts. O servidor decide; aqui só se escolhe o que mostrar. */
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   presidente: "Pastor presidente",
@@ -151,6 +151,7 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   secretario: "Secretário(a)",
   pregador: "Pregador / professor",
   tesoureiro_congregacao: "Tesoureiro(a) da congregação",
+  midia: "Operador(a) de mídia",
   lider: "Líder",
   tesoureiro: "Tesoureiro(a)",
 };
@@ -162,6 +163,7 @@ export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
   dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural.",
   secretario: "Cuida do cadastro da congregação e dos convites, sem aprovar entradas.",
   pregador: "Usa as ferramentas de preparo: mensagens, Escola Bíblica e telão.",
+  midia: "Cadastra os hinos e louvores e cuida do telão: hinos, leitura da Bíblia e estudos. Não vê pregações, cadastro nem finanças.",
   tesoureiro_congregacao: "Cuida da tesouraria da congregação: dízimos, ofertas, despesas e contas a pagar.",
   lider: "Publica no mural do departamento e vê quem participa dele, na própria congregação.",
   tesoureiro: "Cuida do caixa do departamento, na própria congregação.",

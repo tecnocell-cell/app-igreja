@@ -5,14 +5,14 @@
  * cada uma com o seu alcance:
  * - igreja toda: pastor presidente, secretaria geral, tesouraria geral;
  * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador,
- *   tesoureiro da congregação (dízimos, ofertas e despesas);
+ *   tesoureiro da congregação (dízimos, ofertas e despesas), operador de mídia (hinos e telão);
  * - um departamento numa congregação: líder, tesoureiro.
  */
 
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
-export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao"];
+export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia"];
 export const DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
 
 /** A igreja pode ter outros; esta é a lista de partida. */
@@ -69,8 +69,10 @@ export function acesso(quem: QuemPede) {
     lidera: (c: string, d: string) => dirige(c) || tem("lider", c, d),
     /** As ferramentas de preparo: mensagens, Escola, telão. */
     prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
+    /** Ligar o telão e mostrar nele hinos, a Bíblia e os estudos. As mensagens continuam de quem prepara. */
+    projeta: presidente || quem.funcoes.some((f) => ["dirigente", "pregador", "midia"].includes(f.funcao)),
     /** Cadastrar e corrigir os hinos da igreja. */
-    cuidaDosHinos: presidente || secretariaGeral || quem.funcoes.some((f) => ["dirigente", "pregador", "secretario"].includes(f.funcao)),
+    cuidaDosHinos: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "midia"),
     /** Congregações, departamentos, nome e site da igreja. */
     administra: presidente,
     /** Vê todos os caixas da igreja. */
@@ -111,5 +113,6 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   pregador: "Pregador / professor",
   lider: "Líder",
   tesoureiro_congregacao: "Tesoureiro da congregação",
+  midia: "Operador de mídia",
   tesoureiro: "Tesoureiro",
 };
