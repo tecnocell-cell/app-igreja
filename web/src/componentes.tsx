@@ -28,6 +28,7 @@ const desenhos = {
   feito: "M5 12.5l4.5 4.5L19 7.5",
   telao: "M3 5h18v11H3zM12 16v4M8 20h8",
   iniciar: "M8 5l11 7-11 7z",
+  telaCheia: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
   pausar: "M8 5v14M16 5v14",
   arrastar: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
   relogio: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",

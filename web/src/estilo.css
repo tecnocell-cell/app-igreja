@@ -1780,9 +1780,9 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .hinario-nome { display: grid; flex: 1; gap: 0.15rem; }
 .hinario-nome strong { font-size: 1.125rem; }
 .hinos-tela .hinarios a .hinario-nome span { color: var(--tinta-2); font-weight: 400; }
-.hinario-busca { padding: 1rem; border-radius: 16px; background: linear-gradient(135deg, var(--vinho), var(--vinho-escuro)); color: #ffffff; }
-.hinario-busca .busca { margin: 0; min-height: 3.25rem; border: 0; border-radius: 12px; font-size: 1.0625rem; }
-.hinario-busca p { margin: 0.6rem 0 0; color: rgb(255 255 255 / 0.85); }
+.hinario-busca .busca { margin: 0; min-height: 3.25rem; padding-left: 2.9rem; border-radius: 12px; font-size: 1.0625rem; box-shadow: 0 1px 4px rgb(0 0 0 / 0.05);
+  background: var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23596172' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 0.9rem center / 1.3rem no-repeat; }
+.hinario-busca p { margin: 0.6rem 0 0 0.25rem; }
 .hinos-tela .lista-hinos { border-top: 0; gap: 0.4rem; }
 .hinos-tela .lista-hinos a, .hinos-tela .lista-hinos summary { align-items: center; padding: 0.6rem 0.75rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
 .hinos-tela .lista-hinos a:hover { border-color: var(--vinho); }
@@ -1797,9 +1797,17 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   .hinos-tela .hinarios a > .icone, .folha-hino-cabeca .icone { color: var(--ouro); }
   .hinos-tela .letra .coro { border-left-color: var(--ouro); }
 }
-/* No computador, o telão e a letra lado a lado: a letra fica sempre à vista enquanto se projeta. */
-@media (min-width: 1100px) {
-  .hino-corpo.com-telao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-  .hino-corpo.com-telao > .telao-hino { position: sticky; top: 1rem; order: 2; margin: 1rem 0; }
-  .hino-corpo:not(.com-telao) .folha-hino { max-width: 52rem; }
-}
+/* A letra no centro da página, justificada, como no hinário impresso. */
+.hinos-tela .folha-hino { width: min(100%, 46rem); margin-inline: auto; }
+.folha-hino .letra p { text-align: justify; hyphens: auto; }
+.hinos-tela .telao-hino { width: min(100%, 46rem); margin-inline: auto; }
+.hinos-tela .navegar-hinos { width: min(100%, 46rem); margin-inline: auto; }
+/* Apresentação do hino na própria tela: igual ao telão, por cima de tudo. */
+.apresentacao { z-index: 100; cursor: pointer; }
+.apresentacao-posicao { position: absolute; left: 1.5rem; bottom: 1rem; margin: 0; color: #a9bdb3; font-size: 1rem; }
+.apresentacao .telao-controles { opacity: 0.35; transition: opacity 0.2s; }
+.apresentacao .telao-controles:hover, .apresentacao .telao-controles:focus-within { opacity: 1; }
+.apresentacao-aviso { align-self: center; justify-self: center; font-size: 1.5rem; }
+.apresentacao-codigo { align-self: center; max-width: 22rem; color: #ffffff; font-size: 0.9375rem; }
+.apresentacao .telao-controles { left: 1rem; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 40rem) { .apresentacao-posicao { top: 1rem; bottom: auto; } }

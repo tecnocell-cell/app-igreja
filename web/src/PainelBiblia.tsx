@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { marcacoesDo } from "./acervo";
 import { api, textoDoErro, type Cor, type Verso } from "./api";
 import { carregarLivro, lerReferencia, livros, nomeDoLivro, type Capitulos, type Local } from "./biblia";
+import { ApresentacaoBiblia } from "./ApresentacaoBiblia";
 import { BaixarEstudo } from "./BaixarEstudo";
 import { Dialogo, Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
@@ -73,6 +74,7 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
   const [textos, setTextos] = useState<Textos>();
   const [estudando, setEstudando] = useState(false);
   const [panorama, setPanorama] = useState(false);
+  const [apresentando, setApresentando] = useState(false);
   const [resultado, setResultado] = useState<{ busca: string; termos: string[]; achados: Achado[]; visiveis: number; versao: Versao }>();
   const [procurando, setProcurando] = useState(false);
   /** De onde a pessoa saiu ao seguir uma passagem do estudo. */
@@ -360,6 +362,14 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
           </button>
         )}
         {!resultado && local?.de !== undefined && botaoProjetar(local.de, local.ate ?? local.de)}
+        {!resultado && leitura && local && (
+          <button type="button" className="botao" onClick={() => setApresentando(true)}>
+            <Icone nome="telaCheia" /> Apresentar a leitura
+          </button>
+        )}
+        {apresentando && local && (
+          <ApresentacaoBiblia livro={local.livro} capitulo={local.capitulo} versiculo={local.de} versao={principal} aoFechar={() => setApresentando(false)} />
+        )}
         {aviso && <p className="aviso" role="status">{aviso}</p>}
       </div>
 

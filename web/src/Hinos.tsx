@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, textoDoErro, type CamposHino, type Hinario, type HinarioCompleto, type Hino } from "./api";
 import { Topo } from "./Casca";
@@ -7,6 +8,7 @@ import { podePreparar, useConta } from "./Conta";
 import { acessoDe } from "./acessos";
 import { lerLinhas } from "./arquivos";
 import { Pareamento, useTelao } from "./ControleTelao";
+import { ConteudoDoSlide } from "./SlideTela";
 import { buscarHinos, conferirHinario, faixas, nomeDoHino, ordemDeCantar, partesDoHino, primeiraLinha, separarHinario, type HinoSeparado, type Parte } from "./letras";
 
 // O hinário fica guardado enquanto o app está aberto: andar de um hino para outro não espera a rede.
@@ -43,7 +45,7 @@ function Falha({ erro, aoTentar }: { erro: string; aoTentar: () => void }) {
   );
 }
 
-const SUGESTOES = ["Harpa Cristã", "Cantor Cristão", "Corinhos"];
+const SUGESTOES = ["Harpa Cristã", "Cantor Cristão", "Corinhos", "Louvores e ensaios"];
 
 export function TelaHinos() {
   const [lista, setLista] = useState<Hinario[]>();
@@ -262,6 +264,9 @@ export function TelaHino() {
   const [excluindo, setExcluindo] = useState(false);
   const edita = useEdita();
   const prepara = podePreparar(useConta());
+  // Aberto pelo botão do alto; continua aberto ao passar para o hino seguinte.
+  const [telaoAberto, setTelaoAberto] = useState(false);
+  const [apresentando, setApresentando] = useState(false);
   const navegar = useNavigate();
   const voltar = { para: `/hinos/${hinarioId}`, nome: hinario?.nome ?? "Hinário" };
 
@@ -306,7 +311,17 @@ export function TelaHino() {
       <Topo
         titulo={hino ? nomeDoHino(hino) : "Hino"}
         voltar={voltar}
-        acoes={edita && hino && !editando && <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button>}
+        acoes={hino && !editando && (
+          <>
+            {partesDoHino(hino.letra).length > 0 && (
+              <button type="button" className="botao" onClick={() => setApresentando(true)}><Icone nome="telaCheia" /> Apresentar</button>
+            )}
+            {prepara && !telaoAberto && partesDoHino(hino.letra).length > 0 && (
+              <button type="button" className="botao" onClick={() => setTelaoAberto(true)}><Icone nome="telao" /> Mostrar no telão</button>
+            )}
+            {edita && <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button>}
+          </>
+        )}
       />
       {erro && <Falha erro={erro} aoTentar={recarregar} />}
       {!hinario && !erro && <p className="discreto">Carregando…</p>}
@@ -316,15 +331,18 @@ export function TelaHino() {
       )}
       {hino && !editando && (
         <>
-          <div className={prepara && partes.length > 0 ? "hino-corpo com-telao" : "hino-corpo"}>
-          {prepara && partes.length > 0 && <TelaoDoHino key={hino.id} titulo={`${hinario!.nome}${hino.numero ? ` ${hino.numero}` : ""} · ${hino.titulo}`} partes={ordemDeCantar(partes)} />}
+          {apresentando && partes.length > 0 && (
+            <ApresentacaoDoHino titulo={nomeDoHino(hino)} partes={ordemDeCantar(partes)} aoFechar={() => setApresentando(false)} />
+          )}
+          {prepara && telaoAberto && partes.length > 0 && (
+            <TelaoDoHino key={hino.id} titulo={`${hinario!.nome}${hino.numero ? ` ${hino.numero}` : ""} · ${hino.titulo}`} partes={ordemDeCantar(partes)} aoFechar={() => setTelaoAberto(false)} />
+          )}
           {partes.length ? (
             <article className="folha-hino">
               <p className="folha-hino-cabeca"><Icone nome="hinos" /> {hinario!.nome}{hino.numero ? <strong>{hino.numero}</strong> : null}</p>
               <Letra partes={partes} />
             </article>
           ) : <p className="discreto">Este hino ainda está sem letra.</p>}
-          </div>
           <nav className="navegar-hinos" aria-label="Outros hinos">
             {anterior ? <Link className="botao" to={`/hinos/${hinarioId}/${anterior.id}`}><Icone nome="voltar" /> {anterior.numero ?? anterior.titulo}</Link> : <span />}
             {proximo && <Link className="botao" to={`/hinos/${hinarioId}/${proximo.id}`}>{proximo.numero ?? proximo.titulo} <Icone nome="avancar" /></Link>}
@@ -563,10 +581,77 @@ function ColarHinario({ hinario, aoTerminar }: { hinario: HinarioCompleto; aoTer
 }
 
 /** Estrofe por estrofe no telão. Se a pregação já está no telão, o hino entra na mesma projeção. */
-function TelaoDoHino({ titulo, partes }: { titulo: string; partes: Parte[] }) {
+/**
+ * O hino na tela do próprio computador, uma estrofe por vez e do maior tamanho que cabe:
+ * para quando a igreja projeta a tela, sem o telão conectado. Setas, espaço e o passador de slides avançam.
+ */
+function ApresentacaoDoHino({ titulo, partes, aoFechar }: { titulo: string; partes: Parte[]; aoFechar: () => void }) {
+  const [i, setI] = useState(0);
+  const caixa = useRef<HTMLDivElement>(null);
+  const fechar = useRef(aoFechar);
+  fechar.current = aoFechar;
+  const ir = useCallback((passo: number) => setI((atual) => Math.min(partes.length - 1, Math.max(0, atual + passo))), [partes.length]);
+
+  // Tela cheia ao abrir; sair dela (Esc) fecha a apresentação.
+  useEffect(() => {
+    const el = caixa.current;
+    void el?.requestFullscreen?.().catch(() => undefined);
+    const aoMudar = () => { if (!document.fullscreenElement) fechar.current(); };
+    document.addEventListener("fullscreenchange", aoMudar);
+    return () => {
+      document.removeEventListener("fullscreenchange", aoMudar);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    };
+  }, []);
+
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      // Espaço e Enter num botão já são o clique dele.
+      if ((e.key === " " || e.key === "Enter") && e.target instanceof HTMLButtonElement) return;
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) ir(1);
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) ir(-1);
+      else if (e.key === "Home") setI(0);
+      else if (e.key === "Escape") fechar.current();
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [ir]);
+
+  const parte = partes[i]!;
+  return createPortal(
+    <div
+      ref={caixa}
+      className="telao apresentacao"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${titulo}: apresentação`}
+      // Tocar à esquerda volta; no resto da tela, avança.
+      onClick={(e) => ir(e.clientX < window.innerWidth / 3 ? -1 : 1)}
+    >
+      <ConteudoDoSlide key={i} slide={{ tipo: "hino", titulo, coro: parte.coro, texto: parte.texto }} />
+      <p className="apresentacao-posicao">{i + 1} de {partes.length}</p>
+      <div className="telao-controles" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="botao" disabled={i === 0} onClick={() => ir(-1)}><Icone nome="voltar" /> Anterior</button>
+        <button type="button" className="botao principal" disabled={i === partes.length - 1} onClick={() => ir(1)}>Próxima <Icone nome="avancar" /></button>
+        <button type="button" className="botao" onClick={aoFechar}><Icone nome="fechar" /> Sair</button>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function TelaoDoHino({ titulo, partes, aoFechar }: { titulo: string; partes: Parte[]; aoFechar: () => void }) {
   const telao = useTelao(null, []);
   const [atual, setAtual] = useState<number>();
-  const [comecar, setComecar] = useState(false);
+  // Aberto pelo botão "Mostrar no telão": já liga a projeção e mostra a primeira estrofe.
+  const [comecar, setComecar] = useState(true);
+  // Uma vez só, ao abrir: o iniciar muda a cada desenho da tela.
+  const iniciar = useRef(telao.iniciar);
+  useEffect(() => {
+    void iniciar.current();
+  }, []);
   const { ativo, apagado, conteudo, mostrarHino } = telao;
   const naTela = (i: number) =>
     !apagado && i === atual && conteudo?.tipo === "hino" && conteudo.titulo === titulo && conteudo.texto === partes[i]?.texto;
@@ -603,9 +688,11 @@ function TelaoDoHino({ titulo, partes }: { titulo: string; partes: Parte[] }) {
     return (
       <section className="telao-hino">
         <h2>Telão</h2>
-        <p className="discreto">Mostre este hino no telão, uma estrofe por vez. Se a pregação já está no telão, ele continua conectado.</p>
-        {telao.erro && <p className="aviso" role="alert">{telao.erro}</p>}
-        <div><button type="button" className="botao" disabled={telao.ocupado} onClick={() => { setComecar(true); void telao.iniciar(); }}><Icone nome="telao" /> Mostrar no telão</button></div>
+        {telao.erro ? <p className="aviso" role="alert">{telao.erro}</p> : <p className="discreto">Ligando o telão…</p>}
+        <div className="licao-leituras">
+          {telao.erro && <button type="button" className="botao" disabled={telao.ocupado} onClick={() => { setComecar(true); void telao.iniciar(); }}>Tentar de novo</button>}
+          <button type="button" className="botao" onClick={aoFechar}>Fechar</button>
+        </div>
       </section>
     );
   }
@@ -631,7 +718,7 @@ function TelaoDoHino({ titulo, partes }: { titulo: string; partes: Parte[] }) {
         <button type="button" className="botao" disabled={!atual} onClick={() => mostrar((atual ?? 1) - 1)}><Icone nome="voltar" /> Anterior</button>
         <button type="button" className="botao principal" disabled={atual === partes.length - 1} onClick={() => mostrar((atual ?? -1) + 1)}>Próxima <Icone nome="avancar" /></button>
         <button type="button" className="botao" aria-pressed={apagado} onClick={() => telao.apagar(!apagado)}>Tela preta</button>
-        <button type="button" className="botao" disabled={telao.ocupado} onClick={telao.encerrar}>Encerrar projeção</button>
+        <button type="button" className="botao" disabled={telao.ocupado} onClick={() => void Promise.resolve(telao.encerrar()).then(aoFechar)}>Encerrar projeção</button>
       </div>
     </section>
   );
