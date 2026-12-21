@@ -381,6 +381,20 @@ Bíblia e a dos fatos (`etapas` e `ordens` no arquivo). O conteúdo está em `we
 direto. As ilustrações são próprias, em SVG, em `web/src/figuras.tsx`, ligadas pelo `id` do quadro. `web/test/panorama.test.ts` confere se as referências existem. Foi escrito para este app com ajuda de IA, sem revisão
 de um teólogo. Não copie para ele textos de e-books ou Bíblias de estudo.
 
+### Panorama do e-book
+
+O e-book "Panorama Bíblico" (Thiago Jeremias), comprado pela igreja, também **não vai para o repositório**. Fica em
+`api/material/panorama` e o servidor entrega em `/api/panorama-pdf/`, só a quem entrou e foi aprovado. Com a pasta, o
+panorama mostra o conteúdo do e-book: o topo da página de cada livro como imagem (nome, números, linha do tempo), o texto
+(autor, resumo, período histórico, explicação, Jesus no livro, personagens, temas centrais) e as páginas ilustradas, que
+ampliam ao tocar. Os quadros escritos para o app aparecem só nos livros em que o e-book não tem ilustração, avisando que
+não são do e-book. Sem a pasta, o panorama volta ao texto próprio do app.
+
+Como foi feito: o nome, o e-mail e os números do comprador, impressos em todas as páginas, foram tirados do PDF; as páginas
+viraram imagem com o pdf.js; o texto saiu com a posição e o negrito de cada trecho, e uma conferência garante que toda
+linha das partes em texto está na saída. Os scripts ficam em `api/material/panorama-ferramentas`, também fora do git.
+Em outro servidor, copie as duas pastas à mão.
+
 ### Mapas da Bíblia
 
 O material foi comprado pela igreja e **não vai para o repositório**. Fica em `api/material/mapas` (ou na pasta de `PASTA_MATERIAL`):

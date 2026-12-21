@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { guardarPlano, lerPlano } from "./acervo";
 import { textoDoErro, type Plano } from "./api";
-import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
+import { CreditoPanorama, FichaDoLivro, PaginasDoEbook, QuadroDoPanorama } from "./BlocosPanorama";
+import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
 import { CartaoDosMapas } from "./TelaMapas";
@@ -67,6 +68,7 @@ function Avisos({ aviso, falhou, tentar }: { aviso: string; falhou: boolean; ten
 }
 
 export function Panorama() {
+  const pdf = usePanoramaDoPdf();
   const { dados, plano, salvar, ...avisos } = usePanorama();
   const [, setEscolha] = useState<Ordem>();
   const [montando, setMontando] = useState(false);
@@ -149,8 +151,11 @@ export function Panorama() {
                         <span className={feita ? "etapa-marca feita" : "etapa-marca"}>{feita && <Icone nome="feito" />}</span>
                         <span>
                           <strong>{nomeDaEtapa(etapa)}{feita && <span className="so-leitor"> (estudada)</span>}</strong>
-                          {etapa.livro && <span>{dados.livros[etapa.livro]!.tema}</span>}
-                          {temas.length > 0 && <span className="etapa-temas">{temas.join(", ")}</span>}
+                          {etapa.livro && !pdf && <span>{dados.livros[etapa.livro]!.tema}</span>}
+                          {temas.length > 0 && !pdf && <span className="etapa-temas">{temas.join(", ")}</span>}
+                          {etapa.livro && pdf?.livros[etapa.livro] && (
+                            <span className="etapa-temas">{pdf.livros[etapa.livro]!.temas.filter((t) => t.titulo).slice(0, 3).map((t) => t.titulo.replace(/\s*\([^)]*\)\s*$/, "")).join(", ")}</span>
+                          )}
                         </span>
                         {data && <span className={data < hoje ? "etapa-data passou" : "etapa-data"}>{dataCurta(data)}</span>}
                       </Link>
@@ -241,6 +246,9 @@ const botoesDaEtapa = () => [...document.querySelectorAll<HTMLElement>(".etapa-t
 
 export function TelaEtapa({ id }: { id: string }) {
   const { dados, plano, salvar, ...avisos } = usePanorama();
+  const pdf = usePanoramaDoPdf();
+  // Com o e-book, as páginas dele tomam o lugar dos quadros escritos para o app; estes ficam só onde o e-book não tem ilustração.
+  const comPaginas = !!pdf?.paginas[id]?.length;
   const navegar = useNavigate();
   const voltou = useNavigationType() === "POP";
   const { key } = useLocation();
@@ -292,6 +300,7 @@ export function TelaEtapa({ id }: { id: string }) {
             <h1 className={etapa.livro ? "so-leitor" : "faixa faixa-nome"}>{nomeDaEtapa(etapa)}</h1>
           </header>
           <div className="estudo panorama">
+            {pdf && <PaginasDoEbook pdf={pdf} etapa={id} antes />}
             {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
             {id === "cristo" && (
               <section>
@@ -300,14 +309,18 @@ export function TelaEtapa({ id }: { id: string }) {
                   {dados.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((livro) => (
                     <li key={livro}>
                       <button type="button" onClick={() => void navegar(`/panorama/${livro}`)}>
-                        <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {dados.livros[livro]!.cristo}
+                        <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {pdf?.livros[livro]?.jesus || dados.livros[livro]!.cristo}
                       </button>
                     </li>
                   ))}
                 </ul>
               </section>
             )}
-            {etapa.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados.quadros.find((x) => x.id === q)!} abrir={abrir} />)}
+            {pdf && <PaginasDoEbook pdf={pdf} etapa={id} antes={false} />}
+            {pdf && !comPaginas && etapa.quadros.length > 0 && (
+              <p className="discreto aprofundar"><strong>Para aprofundar.</strong> Estes quadros foram escritos para o app; não estão no e-book.</p>
+            )}
+            {pdf !== undefined && !comPaginas && etapa.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados.quadros.find((x) => x.id === q)!} abrir={abrir} />)}
           </div>
           {plano && (
             <button type="button" className={feita ? "botao" : "botao principal"} onClick={marcar}>

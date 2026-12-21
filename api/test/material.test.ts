@@ -13,6 +13,8 @@ test("o material comprado só abre para quem entrou e foi aprovado", async () =>
   mkdirSync(path.join(pasta, "mapas"));
   writeFileSync(path.join(pasta, "mapas", "mapas.json"), '{"ok":1}');
   writeFileSync(path.join(pasta, "segredo.txt"), "não");
+  mkdirSync(path.join(pasta, "panorama"));
+  writeFileSync(path.join(pasta, "panorama", "panorama.json"), '{"livros":{}}');
   const db = await abrirPglite();
   await migrar(db);
   const servidor = criarApp(db, { pastaMaterial: pasta }).listen(0, "127.0.0.1");
@@ -26,9 +28,12 @@ test("o material comprado só abre para quem entrou e foi aprovado", async () =>
     const aberto = await pedir("/mapas/mapas.json", cookie);
     assert.deepEqual([aberto.status, await aberto.json()], [200, { ok: 1 }]);
     assert.equal((await pedir("/mapas/nao-existe.webp", cookie)).status, 404);
+    assert.equal((await pedir("/panorama-pdf/panorama.json")).status, 401);
+    assert.equal((await pedir("/panorama-pdf/panorama.json", cookie)).status, 200);
     assert.notEqual((await pedir("/mapas/..%2fsegredo.txt", cookie)).status, 200);
     await db.query("UPDATE membros SET situacao = 'pendente' WHERE usuario_id = $1", [corpo.id]);
     assert.equal((await pedir("/mapas/mapas.json", cookie)).status, 403);
+    assert.equal((await pedir("/panorama-pdf/panorama.json", cookie)).status, 403);
   } finally {
     servidor.closeAllConnections();
     servidor.close();

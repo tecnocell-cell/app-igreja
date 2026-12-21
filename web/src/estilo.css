@@ -1731,3 +1731,14 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .lista-hinos summary::-webkit-details-marker { display: none; }
 .lista-hinos details .letra { margin: 0.75rem 0 1rem 4rem; font-size: 1rem; }
 .nota ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+
+/* Panorama com o e-book da igreja: páginas como imagem, que ampliam ao tocar. */
+.pagina-ebook { margin: 1rem 0; }
+.pagina-ebook button { display: block; width: 100%; padding: 0; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: #ffffff; cursor: zoom-in; }
+.pagina-ebook img { display: block; width: 100%; height: auto; }
+.pagina-ebook.ampliada { overflow-x: auto; }
+.pagina-ebook.ampliada button { width: 220%; max-width: none; cursor: zoom-out; }
+@media (min-width: 900px) { .pagina-ebook.ampliada button { width: 160%; } }
+.ficha-ebook p, .lista-ebook p { margin: 0.6rem 0; }
+.lista-ebook strong, .ficha-ebook strong { color: var(--tinta); }
+.aprofundar { margin-top: 2rem; }

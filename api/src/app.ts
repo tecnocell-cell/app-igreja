@@ -279,7 +279,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
 
   if (pastaMaterial) {
-    api.use("/mapas", express.static(path.join(pastaMaterial, "mapas"), { index: false, redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "private, no-cache") }));
+    const material = (pasta: string) => express.static(path.join(pastaMaterial, pasta), { index: false, redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "private, no-cache") });
+    api.use("/mapas", material("mapas"));
+    api.use("/panorama-pdf", material("panorama"));
   }
 
   // O telão é de quem já entrou, com qualquer função: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
