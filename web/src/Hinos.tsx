@@ -384,7 +384,24 @@ function FormHino({ hinarioId, hinos, hino, aoSalvar, aoCancelar, aoExcluir }: {
   const [erro, setErro] = useState("");
   const [salvo, setSalvo] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [lendo, setLendo] = useState(false);
   const partes = partesDoHino(letra);
+
+  // A letra de um arquivo, como um louvor para ensaiar. Sem título ainda, a primeira linha vira o título, para conferir.
+  async function trazer(arquivo: File | undefined) {
+    if (!arquivo) return;
+    setLendo(true);
+    setErro("");
+    try {
+      const lido = (await lerLinhas(arquivo)).replace(/\n{3,}/g, "\n\n").trim().slice(0, 20_000);
+      setLetra(lido);
+      if (!titulo.trim()) setTitulo(primeiraLinha(lido).replace(/[.,;:!?]+$/, "").slice(0, 200));
+    } catch (e) {
+      setErro(textoDoErro(e));
+    } finally {
+      setLendo(false);
+    }
+  }
 
   async function salvar(outro: boolean) {
     setSalvando(true);
@@ -423,7 +440,11 @@ function FormHino({ hinarioId, hinos, hino, aoSalvar, aoCancelar, aoExcluir }: {
       <label htmlFor="hino-letra">
         Letra
         <textarea id="hino-letra" rows={14} value={letra} onChange={(e) => setLetra(e.target.value)} maxLength={20_000} />
-        <span className="dica discreto">Cole a letra do hinário. Deixe uma linha em branco entre as estrofes e comece o coro com a palavra “Coro”. Os números das estrofes saem sozinhos.</span>
+        <span className="dica discreto">Cole a letra, ou traga de um arquivo. Deixe uma linha em branco entre as estrofes e comece o coro com a palavra “Coro”. Os números das estrofes saem sozinhos.</span>
+      </label>
+      <label className="botao" style={{ justifySelf: "start" }}>
+        {lendo ? "Lendo o arquivo…" : "Trazer a letra de um arquivo (PDF, Word ou texto)"}
+        <input type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain" hidden disabled={lendo} onChange={(e) => { void trazer(e.target.files?.[0]); e.target.value = ""; }} />
       </label>
       {partes.length > 0 && (
         <section>
@@ -514,8 +535,9 @@ function ColarHinario({ hinario, aoTerminar }: { hinario: HinarioCompleto; aoTer
     <div className="formulario">
       <p>
         Escolha o PDF do hinário, ou copie os hinos de onde estiverem e cole aqui. Cada hino precisa começar com o número e o
-        título na mesma linha, como <strong>“15. CONVERSÃO”</strong> ou <strong>“Hino 15 – Conversão”</strong>. O arquivo é lido
-        neste aparelho; só os hinos vão para o servidor.
+        título na mesma linha, como <strong>“15. CONVERSÃO”</strong> ou <strong>“Hino 15 – Conversão”</strong>. Para um hino só,
+        como um louvor para ensaiar, use <Link to={`/hinos/${hinario.id}/novo`}>Novo hino</Link>. O arquivo é lido neste
+        aparelho; só os hinos vão para o servidor.
       </p>
       <label className="botao" style={{ justifySelf: "start" }}>
         {lendo ? "Lendo o arquivo…" : "Escolher o arquivo (PDF, Word ou texto)"}
@@ -529,7 +551,10 @@ function ColarHinario({ hinario, aoTerminar }: { hinario: HinarioCompleto; aoTer
 
       {erro && !achados?.length && <p className="aviso" role="alert">{erro}</p>}
       {achados?.length === 0 && (
-        <p className="aviso" role="alert">Não achei nenhum hino. Confira se cada um começa com o número e o título na mesma linha.</p>
+        <p className="aviso" role="alert">
+          Não achei nenhum hino. Confira se cada um começa com o número e o título na mesma linha. Se for a letra de um hino só,
+          use <Link to={`/hinos/${hinario.id}/novo`}>Novo hino</Link>.
+        </p>
       )}
       {achados && achados.length > 0 && conferencia && (
         <section className="formulario">
