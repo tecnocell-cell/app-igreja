@@ -19,6 +19,8 @@ function corrigir(texto) {
   t = t
     .replace(/[{}]/g, "")
     .replace(/´/g, "'")
+    // "acusá [-lo]" é "acusá[-lo]": o pronome acrescentado pela tradução fica colado ao verbo.
+    .replace(/(\p{L}) \[-/gu, "$1[-")
     .replace(/:;(?=\p{L})/gu, "; ")
     .replace(/,\./g, ".")
     .replace(/\s+([,.;:!?”’)\]])/g, "$1")
@@ -173,6 +175,16 @@ for (const nome of readdirSync(new URL("biblia/", raiz)).filter((n) => /^[1-3A-Z
   if (id === "MAR" && !livro[4][18]) {
     const corte = livro[4][17].indexOf("Porém Jesus não lhe permitiu");
     [livro[4][17], livro[4][18]] = [livro[4][17].slice(0, corte).trim(), livro[4][17].slice(corte)];
+    mexeu = true;
+  }
+  // Lucas 21:1 veio cortado ("E [do Templo]."). O texto completo é o da Bíblia Livre publicada na Bíblia Online
+  // (bibliaonline.com.br/blivre/lc/21), com as palavras acrescentadas entre colchetes, como no resto desta edição.
+  // A ligação com o grego é refeita palavra a palavra; artigos sem par ficam sem ligação.
+  if (id === "LUK" && livro[20][0] === "E [do Templo].") {
+    livro[20][0] = "E [Jesus], olhando, viu os ricos lançarem suas ofertas na arca do tesouro [do Templo].";
+    const l = original.ligacoes[20][0];
+    // Ἀναβλέψας δὲ εἶδεν τοὺς βάλλοντας εἰς τὸ γαζοφυλάκιον τὰ δῶρα αὐτῶν πλουσίους
+    [2, 0, 3, 4, 6, 9, l[6], 12, l[8], 8, 7, 5].forEach((x, i) => (l[i] = x));
     mexeu = true;
   }
   if (id === "ACT" && !livro[27][28]) {
