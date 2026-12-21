@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { nomeDoLivro } from "./biblia";
 import { Icone } from "./componentes";
 import { podePreparar, useConta } from "./Conta";
@@ -196,20 +196,44 @@ export function EtapaGuiada({ id, livro, pdf, abrir, extra, aprofundar }: {
   }
   if (aprofundar) passos.push({ chave: "aprofundar", titulo: "Para aprofundar", dica: "Estes quadros foram escritos para o app; não estão no e-book.", conteudo: aprofundar });
 
+  const chaves = passos.map((p) => p.chave).join(" ");
+  const [atual, setAtual] = useState(passos[0]?.chave);
+  // No computador, a lista de passos fica parada ao lado e marca o passo que está na tela.
+  useEffect(() => {
+    const secoes = chaves.split(" ").map((c) => document.getElementById(`passo-${c}`)).filter((s): s is HTMLElement => !!s);
+    const observador = new IntersectionObserver(
+      () => {
+        const acima = secoes.filter((s) => s.getBoundingClientRect().top < window.innerHeight * 0.35);
+        setAtual((acima.at(-1) ?? secoes[0])?.id.replace("passo-", ""));
+      },
+      { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] },
+    );
+    secoes.forEach((s) => observador.observe(s));
+    return () => observador.disconnect();
+  }, [chaves]);
+
   const irPara = (chave: string) => document.getElementById(`passo-${chave}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
-    <>
+    <div className="etapa-guiada">
       <nav className="guia-etapa" aria-label="Passos desta etapa">
         <p>Nesta etapa, siga os passos em ordem:</p>
-        <ol>{passos.map((p) => <li key={p.chave}><button type="button" onClick={() => irPara(p.chave)}>{p.titulo}</button></li>)}</ol>
+        <ol>
+          {passos.map((p) => (
+            <li key={p.chave}>
+              <button type="button" aria-current={atual === p.chave ? "step" : undefined} onClick={() => irPara(p.chave)}>{p.titulo}</button>
+            </li>
+          ))}
+        </ol>
       </nav>
-      {passos.map((p, i) => (
-        <section key={p.chave} id={`passo-${p.chave}`} className="passo">
-          <h2><span className="passo-numero" aria-hidden="true">{i + 1}</span> <span className="so-leitor">Passo {i + 1}: </span>{p.titulo}</h2>
-          <p className="passo-dica">{p.dica}</p>
-          {p.conteudo}
-        </section>
-      ))}
-    </>
+      <div className="etapa-passos">
+        {passos.map((p, i) => (
+          <section key={p.chave} id={`passo-${p.chave}`} className="passo">
+            <h2><span className="passo-numero" aria-hidden="true">{i + 1}</span> <span className="so-leitor">Passo {i + 1}: </span>{p.titulo}</h2>
+            <p className="passo-dica">{p.dica}</p>
+            {p.conteudo}
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }

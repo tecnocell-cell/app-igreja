@@ -312,7 +312,7 @@ export function TelaEtapa({ id }: { id: string }) {
   const quadros = etapa?.quadros.map((q) => <QuadroDoPanorama key={q} quadro={dados!.quadros.find((x) => x.id === q)!} abrir={abrir} />);
 
   return (
-    <main className={`pagina etapa-tela ${corDaEtapa(id)}`}>
+    <main className={`pagina pagina-larga etapa-tela ${corDaEtapa(id)}`}>
       <Link className="voltar" to="/panorama"><Icone nome="voltar" /> Panorama</Link>
       <Avisos {...avisos} />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
