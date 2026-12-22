@@ -1,0 +1,164 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu, para quem e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "ROM-carta", "legenda": "Paulo dita a carta, e Tércio escreve.", "ref": "16:22"},
+        {"tipo": "verso", "ref": "Romanos 1:16-17"},
+        {"tipo": "texto", "titulo": "Uma carta de verdade", "paragrafos": ["Romanos é uma carta. Paulo a enviou aos cristãos de Roma (1:7). Ele ainda não os tinha visitado, mas queria muito ir (1:10-13). Quem escreveu com a própria mão foi Tércio, que manda uma saudação no fim (16:22)."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-17", "titulo": "A abertura", "texto": "Paulo se apresenta e diz qual é o assunto: o evangelho."}, {"ref": "1:18-3:20", "titulo": "O problema", "texto": "Todos pecaram, judeus e gentios."}, {"ref": "3:21-5:21", "titulo": "A resposta de Deus", "texto": "Ele nos torna justos de graça, pela fé em Jesus."}, {"ref": "6:1-8:39", "titulo": "A vida nova", "texto": "Livres do pecado e guiados pelo Espírito."}, {"ref": "9:1-11:36", "titulo": "Israel e as nações", "texto": "Deus cumpre o que prometeu."}, {"ref": "12:1-15:13", "titulo": "A fé no dia a dia", "texto": "Como viver com Deus e com os outros."}, {"ref": "15:14-16:27", "titulo": "Planos e saudações", "texto": "Paulo fala da viagem e cumprimenta os irmãos."}]},
+        {"tipo": "texto", "titulo": "Palavras que ajudam a ler", "paragrafos": ["“Gentios” são os povos que não são judeus. Às vezes Paulo diz “gregos” com esse sentido (1:16). “Justificar” é declarar justo, como um juiz faz (8:33). “Graça” é favor que não se paga nem se merece (4:4; 11:6)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando e onde foi escrita?", "texto": "A carta não traz data. Quase todos os estudiosos aceitam que Paulo a escreveu, e a maioria pensa em Corinto, entre o fim do ano 55 e o começo do ano 57. Dois sinais apontam para lá: Febe era de Cencreia, porto de Corinto (16:1), e Paulo estava de partida para Jerusalém (15:25).", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem escrevia as cartas", "texto": "Era comum ditar uma carta a um secretário. Os romanos tinham um nome para esse trabalho: amanuense. Muitas vezes era um escravo com estudo. A carta não diz qual era a condição de Tércio.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem escreveu a carta com a própria mão?", "resposta": "Tércio (16:22)."}, {"pergunta": "Do que Paulo não se envergonha?", "resposta": "Do evangelho, porque é o poder de Deus para salvar todo o que crê (1:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Todos precisam de Deus",
+      "objetivo": "Entender o problema que o evangelho resolve, de 1:18 a 3:20.",
+      "blocos": [
+        {"tipo": "cena", "de": "ROM-criacao", "legenda": "As coisas criadas mostram o poder de Deus.", "ref": "1:20"},
+        {"tipo": "verso", "ref": "Romanos 1:20-21"},
+        {"tipo": "passos", "titulo": "Paulo fala com três grupos", "itens": [{"ref": "1:18-32", "titulo": "Quem trocou Deus por ídolos", "texto": "Viram a criação, mas não deram glória nem graças a Deus."}, {"ref": "2:1-16", "titulo": "Quem julga os outros", "texto": "Condena no outro o que também faz."}, {"ref": "2:17-29", "titulo": "Quem confia em ter a Lei", "texto": "Ensina a Lei, mas não a pratica."}]},
+        {"tipo": "texto", "titulo": "Um espelho, não uma pedra", "paragrafos": ["O fim do capítulo 1 traz uma lista longa: inveja, brigas, engano, orgulho, desobediência aos pais (1:29-31). Quem lê pode pensar só nos outros. Logo depois Paulo se volta para quem julga: “tu, que julgas, fazes as mesmas coisas” (2:1)."]},
+        {"tipo": "texto", "titulo": "A bondade que chama", "paragrafos": ["Deus não castiga na hora. Paulo diz que a paciência dele tem um motivo: a bondade de Deus conduz ao arrependimento (2:4)."]},
+        {"tipo": "tabela", "titulo": "O que Deus olha", "colunas": ["Não basta", "O que vale"], "linhas": [["Ouvir a Lei", "Praticar a Lei (2:13)"], ["Ensinar o outro", "Ensinar também a si mesmo (2:21)"], ["Ter um sinal no corpo", "Ter o coração mudado (2:28-29)"]]},
+        {"tipo": "verso", "ref": "Romanos 3:10-12"},
+        {"tipo": "texto", "titulo": "A conclusão", "paragrafos": ["Judeus e gregos estão na mesma situação (3:9). A Lei mostra o pecado, mas ninguém consegue ser justo diante de Deus por cumprir a Lei (3:20). A carta não para aqui: a boa notícia começa no versículo seguinte."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como as pessoas podem perceber o poder de Deus?", "resposta": "Pelas coisas que ele criou (1:20)."}, {"pergunta": "Para que serve a bondade de Deus, segundo 2:4?", "resposta": "Para conduzir ao arrependimento."}]}
+      ]
+    },
+    {
+      "titulo": "De graça, pela fé",
+      "objetivo": "Ver como Deus nos torna justos, de 3:21 a 5:21.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Romanos 3:22-24"},
+        {"tipo": "cena", "de": "ROM-cruz", "legenda": "“Cristo morreu a seu tempo pelos ímpios.”", "ref": "5:6-8"},
+        {"tipo": "verso", "ref": "Romanos 5:6-8"},
+        {"tipo": "tabela", "titulo": "Três figuras em 3:24-25", "colunas": ["Palavra", "De onde vem", "O que mostra"], "linhas": [["Justificados", "Do tribunal", "Deus declara justo quem crê"], ["Redenção", "Da compra da liberdade de um escravo", "Jesus nos liberta"], ["Sacrifício de reconciliação", "Do templo", "O sangue de Jesus trata do pecado"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A tampa da arca", "texto": "A palavra grega traduzida por “sacrifício de reconciliação” em 3:25 é hilastērion. É a mesma de Hebreus 9:5, onde ela é a tampa de ouro da arca da aliança. No Dia da Expiação, o sacerdote levava o sangue até ali (Levítico 16:14-15).", "fontes": [3]},
+        {"tipo": "texto", "titulo": "O exemplo de Abraão", "paragrafos": ["Abraão creu em Deus, e isso lhe foi contado como justiça (4:3). Quando isso aconteceu, ele ainda não era circuncidado (4:10). Por isso Paulo o chama de pai de todos os que creem, circuncidados ou não (4:11-12)."]},
+        {"tipo": "cena", "de": "ROM-abraao", "legenda": "Abraão creu que teria uma grande descendência.", "ref": "4:18-21"},
+        {"tipo": "verso", "ref": "Romanos 4:20-21"},
+        {"tipo": "texto", "titulo": "Abraão nunca duvidou?", "paragrafos": ["Gênesis conta que Abraão riu quando ouviu que teria um filho (Gênesis 17:17). Ele também teve pressa e teve um filho com Agar (Gênesis 16:2-4). Paulo olha para a vida toda: ele não abandonou a promessa e deu glória a Deus (4:20)."]},
+        {"tipo": "passos", "titulo": "O que vem com a fé", "itens": [{"ref": "5:1", "titulo": "Paz com Deus", "texto": "Por meio de Jesus."}, {"ref": "5:3-4", "titulo": "Força na dor", "texto": "A tribulação produz paciência, e a paciência produz experiência."}, {"ref": "5:5", "titulo": "Esperança que não engana", "texto": "O amor de Deus foi derramado em nosso coração."}, {"ref": "5:10", "titulo": "Reconciliação", "texto": "Éramos inimigos, e Deus nos trouxe de volta."}]},
+        {"tipo": "tabela", "titulo": "Adão e Cristo", "colunas": ["Por meio de Adão", "Por meio de Cristo"], "linhas": [["Entrou o pecado, e com ele a morte (5:12)", "Veio o presente da graça (5:15)"], ["Veio condenação (5:16, 18)", "Veio justificação (5:16, 18)"], ["A morte reinou (5:17)", "Os que recebem a graça reinarão em vida (5:17)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quanto custa ser justificado?", "resposta": "É de graça, pela redenção que há em Cristo Jesus (3:24)."}, {"pergunta": "Quando Cristo morreu por nós?", "resposta": "Quando ainda éramos pecadores (5:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Mortos para o pecado",
+      "objetivo": "Entender por que a graça não é licença para pecar, nos capítulos 6 e 7.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A pergunta que alguém faria", "paragrafos": ["Se a graça aumenta onde há pecado (5:20), então podemos continuar pecando? Paulo responde: “De maneira nenhuma!” (6:2). Quem está em Cristo morreu para a vida antiga."]},
+        {"tipo": "cena", "de": "ROM-batismo", "legenda": "O batismo lembra a morte e a vida nova com Cristo.", "ref": "6:3-4"},
+        {"tipo": "verso", "ref": "Romanos 6:3-4"},
+        {"tipo": "tabela", "titulo": "Dois senhores", "colunas": ["Servir ao pecado", "Servir a Deus"], "linhas": [["Dá vergonha (6:21)", "Dá fruto de santificação (6:22)"], ["Paga um salário: a morte (6:23)", "Dá um presente: a vida eterna (6:23)"]]},
+        {"tipo": "verso", "ref": "Romanos 6:23"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Escravos em Roma", "texto": "A escravidão era comum em Roma. Pela lei romana, o escravo era propriedade do dono. Alguns conseguiam a liberdade, e havia muitos libertos na cidade. Os leitores de Paulo conheciam bem essa imagem.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "A Lei é má?", "paragrafos": ["Não. Paulo diz que a Lei é santa, e que o mandamento é “santo, justo, e bom” (7:12). O problema é o pecado, que se aproveita dela (7:11). A Lei mostra o que está errado, mas não dá a força para mudar."]},
+        {"tipo": "texto", "titulo": "A luta por dentro", "paragrafos": ["Paulo fala de alguém que quer fazer o bem e acaba fazendo o mal (7:19). A luta termina com uma pergunta e um agradecimento: quem livra é Deus, por Jesus Cristo (7:24-25)."]},
+        {"tipo": "verso", "ref": "Romanos 7:24-25"},
+        {"tipo": "texto", "titulo": "Quem é o “eu” do capítulo 7?", "paragrafos": ["Os cristãos leem de formas diferentes. Uns entendem que Paulo fala da luta do cristão. Outros, que fala de quem vive debaixo da Lei e ainda não conhece a Cristo. Nas duas leituras, a saída é a mesma: Jesus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o pecado paga e o que Deus dá?", "resposta": "O pecado paga com a morte. Deus dá a vida eterna (6:23)."}, {"pergunta": "A Lei é pecado?", "resposta": "Não. Ela é santa, e mostra o que é pecado (7:7, 12)."}]}
+      ]
+    },
+    {
+      "titulo": "A vida no Espírito",
+      "objetivo": "Ler com calma o capítulo 8.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Romanos 8:1-2"},
+        {"tipo": "texto", "titulo": "Do começo ao fim", "paragrafos": ["O capítulo começa dizendo que não há condenação (8:1). Termina dizendo que nada pode nos separar do amor de Deus (8:39)."]},
+        {"tipo": "passos", "titulo": "O que o Espírito faz", "itens": [{"ref": "8:2", "titulo": "Liberta", "texto": "Da lei do pecado e da morte."}, {"ref": "8:11", "titulo": "Dá vida", "texto": "O mesmo Espírito que ressuscitou Jesus."}, {"ref": "8:14", "titulo": "Guia", "texto": "Os filhos de Deus são guiados por ele."}, {"ref": "8:16", "titulo": "Confirma", "texto": "Dá testemunho de que somos filhos."}, {"ref": "8:26", "titulo": "Ajuda a orar", "texto": "Quando não sabemos o que dizer."}]},
+        {"tipo": "verso", "ref": "Romanos 8:15-17"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A adoção entre os romanos", "texto": "Em Roma, a adoção era um ato da lei. Ela passava a pessoa para a autoridade de um novo pai e servia para garantir herdeiros. Isso combina com o que Paulo escreve: “se somos filhos, logo somos também herdeiros” (8:17).", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Aba, Pai", "paragrafos": ["“Aba” é uma palavra aramaica para “pai”. Jesus a usou ao orar no Getsêmani (Marcos 14:36)."]},
+        {"tipo": "cena", "de": "ROM-oracao", "legenda": "O Espírito ajuda quando não sabemos orar.", "ref": "8:26-27"},
+        {"tipo": "texto", "titulo": "A dor tem fim", "paragrafos": ["Paulo não esconde o sofrimento. A criação geme (8:22), nós gememos (8:23), e o Espírito intercede “com gemidos inexprimíveis” (8:26). Mas a glória que virá é muito maior que a aflição de agora (8:18)."]},
+        {"tipo": "verso", "ref": "Romanos 8:28-30"},
+        {"tipo": "texto", "titulo": "O que 8:28 não diz", "paragrafos": ["O texto não diz que tudo o que acontece é bom. Diz que tudo junto contribui para o bem dos que amam a Deus. E o versículo seguinte explica que bem é esse: ficar parecidos com Jesus (8:29)."]},
+        {"tipo": "verso", "ref": "Romanos 8:37-39"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que há para quem está em Cristo Jesus?", "resposta": "Nenhuma condenação (8:1)."}, {"pergunta": "O que pode nos separar do amor de Deus?", "resposta": "Nada: nem a morte, nem a vida, nem qualquer outra criatura (8:38-39)."}]}
+      ]
+    },
+    {
+      "titulo": "Israel e as nações",
+      "objetivo": "Seguir a pergunta de Paulo sobre o seu povo, nos capítulos 9 a 11.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma dor sincera", "paragrafos": ["Paulo era israelita (11:1). Ele sentia “grande tristeza” porque muitos do seu povo não creram em Jesus (9:2-3). Será que a palavra de Deus falhou? Ele responde que não (9:6)."]},
+        {"tipo": "cena", "de": "ROM-oleiro", "legenda": "O oleiro faz, do mesmo barro, vasos diferentes.", "ref": "9:20-21"},
+        {"tipo": "passos", "titulo": "A resposta em três partes", "itens": [{"ref": "9:6-29", "titulo": "Deus é livre", "texto": "Ele tem misericórdia de quem quer."}, {"ref": "9:30-10:21", "titulo": "Israel tropeçou", "texto": "Buscou a justiça pelas obras, e não pela fé."}, {"ref": "11:1-32", "titulo": "Deus não desistiu", "texto": "Ele não rejeitou o seu povo."}]},
+        {"tipo": "verso", "ref": "Romanos 10:9-13"},
+        {"tipo": "texto", "titulo": "Como a fé chega", "paragrafos": ["Paulo faz uma corrente de perguntas: para invocar é preciso crer, para crer é preciso ouvir, e para ouvir é preciso que alguém pregue (10:14). A fé vem pelo ouvir (10:17)."]},
+        {"tipo": "cena", "de": "ROM-oliveira", "legenda": "Um ramo de oliveira selvagem é enxertado na oliveira boa.", "ref": "11:17-18"},
+        {"tipo": "verso", "ref": "Romanos 11:17-18"},
+        {"tipo": "tabela", "titulo": "A figura da oliveira", "colunas": ["Na figura", "O que representa"], "linhas": [["Os ramos quebrados", "Os de Israel que não creram (11:17, 20)"], ["O ramo selvagem", "Os gentios que creram (11:13, 17)"], ["A raiz", "Sustenta os ramos, e não o contrário (11:18)"], ["Enxertar de volta", "Deus pode trazer de novo os que caíram (11:23)"]]},
+        {"tipo": "texto", "titulo": "Sem orgulho", "paragrafos": ["Paulo avisa os gentios: “Não tenhas orgulho, mas sim temor” (11:20). Ninguém entrou por ser melhor. Entrou pela fé."]},
+        {"tipo": "texto", "titulo": "Dois pontos difíceis", "paragrafos": ["Sobre a escolha de Deus e a decisão humana, os cristãos discordam há séculos. Os capítulos 9 e 10 falam das duas coisas: Deus escolhe (9:11, 16), e todo o que invocar o Senhor será salvo (10:13).", "Também há leituras diferentes de “todo o Israel será salvo” (11:26). Alguns pensam no povo judeu no fim dos tempos. Outros, em todos os que creem."]},
+        {"tipo": "verso", "ref": "Romanos 11:33-36"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Deus rejeitou o seu povo?", "resposta": "“De maneira nenhuma!” (11:1)."}, {"pergunta": "Por que o ramo enxertado não pode se orgulhar?", "resposta": "Porque é a raiz que o sustenta (11:18)."}]}
+      ]
+    },
+    {
+      "titulo": "A fé no dia a dia",
+      "objetivo": "Ver como o evangelho muda a vida, de 12:1 a 15:13.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Romanos 12:1-2"},
+        {"tipo": "texto", "titulo": "A palavra “pois”", "paragrafos": ["Depois de onze capítulos sobre o que Deus fez, Paulo escreve: “Rogo-vos, pois” (12:1). Primeiro vem a misericórdia de Deus. A obediência é a resposta."]},
+        {"tipo": "passos", "titulo": "Cinco marcas de quem ama", "itens": [{"ref": "12:9", "titulo": "Sem fingimento", "texto": "Odeia o mal e se apega ao bem."}, {"ref": "12:10", "titulo": "Honra o outro", "texto": "Prefere dar honra a receber."}, {"ref": "12:13", "titulo": "Reparte", "texto": "Ajuda os irmãos e recebe em casa."}, {"ref": "12:15", "titulo": "Sente junto", "texto": "Alegra-se com quem se alegra e chora com quem chora."}, {"ref": "12:18", "titulo": "Busca a paz", "texto": "No que depender dele, com todos."}]},
+        {"tipo": "cena", "de": "ROM-inimigo", "legenda": "“Se o teu inimigo tiver fome, dá-lhe de comer.”", "ref": "12:20-21"},
+        {"tipo": "verso", "ref": "Romanos 12:19-21"},
+        {"tipo": "texto", "titulo": "As brasas na cabeça", "paragrafos": ["A frase vem de Provérbios 25:21-22. O sentido exato é discutido. Muitos entendem que a bondade deixa o inimigo envergonhado e pode levá-lo a mudar. O versículo 21 fecha a ideia: vencer o mal com o bem. Não é uma forma de vingança (12:19)."]},
+        {"tipo": "texto", "titulo": "Autoridades e impostos", "paragrafos": ["Paulo pede respeito às autoridades e que se paguem os impostos (13:1, 6-7). Ele diz que a autoridade é “serva de Deus para o teu bem” (13:4). Quando mandaram os apóstolos parar de pregar, eles responderam que é preciso obedecer mais a Deus (Atos 5:29)."]},
+        {"tipo": "texto", "titulo": "A dívida que não acaba", "paragrafos": ["Não devam nada a ninguém, “a não ser o amor uns aos outros” (13:8). O amor cumpre a Lei, porque não faz mal ao próximo (13:10)."]},
+        {"tipo": "cena", "de": "ROM-mesa", "legenda": "Quem come de tudo e quem só come vegetais, na mesma mesa.", "ref": "14:2-3; 15:7"},
+        {"tipo": "tabela", "titulo": "Quando os irmãos discordam", "colunas": ["Situação", "O conselho"], "linhas": [["Quem come de tudo", "Não despreze quem não come (14:3)"], ["Quem não come", "Não julgue quem come (14:3)"], ["Um separa certos dias, outro não", "Cada um faça para o Senhor (14:5-6)"], ["A minha liberdade faz o irmão tropeçar", "Abra mão por amor (14:15, 21)"]]},
+        {"tipo": "verso", "ref": "Romanos 14:17-19"},
+        {"tipo": "verso", "ref": "Romanos 15:5-7"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como vencer o mal?", "resposta": "Com o bem (12:21)."}, {"pergunta": "Como devemos receber uns aos outros?", "resposta": "Como Cristo nos recebeu (15:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Planos e amigos",
+      "objetivo": "Conhecer a viagem de Paulo e as pessoas do fim da carta, de 15:14 a 16:27.",
+      "blocos": [
+        {"tipo": "mapa", "titulo": "Os planos de Paulo", "area": [11.2, 30.9, 36.4, 42.8], "rotas": [{"nome": "Primeiro, a Jerusalém (aproximado)", "cor": "#1d4f91", "pontos": [[22.88, 37.91], [23.6, 37.5], [25.5, 36.4], [28, 35.8], [31.5, 34], [34, 32.6], [35.22, 31.78]]}, {"nome": "Depois, a Roma (aproximado)", "cor": "#a3271f", "pontos": [[35.22, 31.78], [34.3, 33.3], [30, 34.6], [25, 34.3], [20, 35.6], [16.2, 37.2], [15.6, 38.1], [14.6, 39.6], [12.49, 41.89]]}], "lugares": [{"nome": "Corinto", "em": [22.88, 37.91], "lado": "c"}, {"nome": "Jerusalém", "em": [35.22, 31.78], "lado": "e"}, {"nome": "Roma", "em": [12.49, 41.89], "lado": "d"}], "nota": "Mapa simplificado, com o que Paulo queria fazer (15:25-28). A Espanha fica mais a oeste, fora do mapa. O caminho que ele fez de verdade está em Atos 27 e 28."},
+        {"tipo": "passos", "titulo": "O que ele queria fazer", "itens": [{"ref": "15:25-26", "titulo": "Ir a Jerusalém", "texto": "Levar a oferta das igrejas da Macedônia e da Acaia para os pobres."}, {"ref": "15:28", "titulo": "Passar por Roma", "texto": "Visitar os irmãos no caminho."}, {"ref": "15:24", "titulo": "Chegar à Espanha", "texto": "Anunciar Cristo onde ele ainda não era conhecido (15:20)."}]},
+        {"tipo": "texto", "titulo": "O que aconteceu", "paragrafos": ["Paulo pediu oração, porque temia o que podia acontecer na Judeia (15:30-31). Em Jerusalém ele foi preso (Atos 21:33). Chegou a Roma, mas como prisioneiro (Atos 28:16). A Bíblia não conta se ele foi à Espanha."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Até o Ilírico", "texto": "Paulo diz que pregou de Jerusalém até o Ilírico (15:19). Era uma província romana na costa leste do mar Adriático, onde hoje ficam países como Albânia, Croácia e Bósnia.", "fontes": [6]},
+        {"tipo": "cena", "de": "ROM-febe", "legenda": "Febe, da igreja de Cencreia, o porto de Corinto.", "ref": "16:1-2"},
+        {"tipo": "verso", "ref": "Romanos 16:1-2"},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Febe levou a carta?", "texto": "Paulo pede que os romanos a recebam bem (16:2). Por isso, muitos entendem que foi ela quem levou a carta. Uma nota no fim de alguns manuscritos também diz isso, mas ela não é do texto de Paulo.", "fontes": [1, 7]},
+        {"tipo": "tabela", "titulo": "Gente que Paulo não esqueceu", "colunas": ["Quem", "O que ele diz"], "linhas": [["Priscila e Áquila", "Arriscaram a vida por ele, e a igreja se reunia na casa deles (16:3-5)"], ["Maria", "Trabalhou muito (16:6)"], ["Andrônico e Júnia", "Estiveram presos com ele (16:7)"], ["Pérside", "Trabalhou muito no Senhor (16:12)"], ["A mãe de Rufo", "Foi como mãe para Paulo também (16:13)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Judeus expulsos de Roma", "texto": "Áquila e Priscila tinham saído de Roma porque o imperador Cláudio mandou os judeus embora (Atos 18:2). Escritores romanos também falam disso. A data exata é discutida. Quando Paulo escreve a carta, o casal já está de novo em Roma.", "fontes": [8]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O nome de Erasto numa pedra", "texto": "Paulo cita Erasto, tesoureiro da cidade (16:23). Em Corinto acharam uma inscrição que diz que um Erasto pagou o calçamento de uma área, em troca de um cargo público. Pode ser a mesma pessoa, mas os estudiosos discordam.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "A última palavra", "paragrafos": ["A carta termina dando glória “ao único Deus sábio”, por meio de Jesus Cristo (16:27)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que era a oferta que Paulo ia levar?", "resposta": "Para os pobres da igreja de Jerusalém (15:26)."}, {"pergunta": "O que Paulo diz de Febe?", "resposta": "Que ela servia na igreja de Cencreia e ajudou a muitos, inclusive a ele (16:1-2)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Romanos ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Romanos e o Antigo Testamento", "colunas": ["Em Romanos", "No outro livro", "Ligação"], "linhas": [["(1:17)", "Habacuque 2:4", "O justo viverá pela fé"], ["(3:10-12)", "Salmos 14:1-3", "Ninguém faz o bem"], ["(4:3)", "Gênesis 15:6", "Abraão creu"], ["(4:7-8)", "Salmos 32:1-2", "O pecado perdoado"], ["(9:33)", "Isaías 28:16", "A pedra em Sião"], ["(10:13)", "Joel 2:32", "Quem invocar será salvo"], ["(10:15)", "Isaías 52:7", "Os pés de quem traz boas novas"], ["(12:19)", "Deuteronômio 32:35", "A vingança é de Deus"], ["(13:9)", "Levítico 19:18", "Amar o próximo"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "3:23", "titulo": "Todos pecaram", "texto": "Ninguém pode olhar o outro de cima."}, {"ref": "3:24", "titulo": "A salvação é de graça", "texto": "Deus dá, e nós recebemos pela fé."}, {"ref": "8:14", "titulo": "O Espírito nos guia", "texto": "Ninguém vive a vida nova sozinho."}, {"ref": "15:7", "titulo": "Receber uns aos outros", "texto": "Porque Cristo nos recebeu."}]},
+        {"tipo": "passos", "titulo": "O evangelho em cinco versículos", "itens": [{"ref": "3:23", "titulo": "O problema", "texto": "Todos pecaram."}, {"ref": "6:23", "titulo": "O resultado", "texto": "O pecado paga com a morte, mas Deus dá a vida."}, {"ref": "5:8", "titulo": "O amor", "texto": "Cristo morreu por nós."}, {"ref": "10:9", "titulo": "A resposta", "texto": "Declarar que Jesus é Senhor e crer que Deus o ressuscitou."}, {"ref": "8:1", "titulo": "A certeza", "texto": "Nenhuma condenação há em Cristo."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Qual foi o melhor presente que você já ganhou sem merecer?”"}, {"ref": "3:23-24", "titulo": "Leia o começo", "texto": "O que todos fizeram? O que Deus dá, e quanto custa?"}, {"ref": "5:6-8", "titulo": "Continue", "texto": "Como éramos quando Cristo morreu por nós?"}, {"ref": "12:1-2", "titulo": "Leia a resposta", "texto": "O que fazemos depois de receber a misericórdia?"}, {"titulo": "Feche com um passo", "texto": "Convide cada um a agradecer a Deus e a fazer o bem a alguém nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["A carta é um argumento longo. Não tire um versículo do meio sem olhar o que vem antes e depois.", "Fé e obras não brigam. Paulo diz que ninguém é justificado por obras da Lei (3:28). Também diz que a graça nos leva a viver de modo novo (6:4). Tiago 2:17 lembra que fé sem obras é morta.", "Os capítulos 9 a 11 não podem ser usados contra os judeus. Paulo os ama (9:3), ora por eles (10:1) e proíbe o orgulho (11:18).", "O capítulo 1 não serve para atacar pessoas. O alvo de Paulo é mostrar que todos precisam da graça (2:1; 3:9).", "Não use 8:28 para calar quem sofre. Paulo também manda chorar com os que choram (12:15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que ninguém pode se orgulhar diante de Deus?", "resposta": "Porque somos justificados pela fé, e não pelas obras (3:27-28)."}, {"pergunta": "Qual é a primeira resposta à misericórdia de Deus?", "resposta": "Apresentar o corpo como sacrifício vivo (12:1)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to the Romans", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Romans"},
+    {"nome": "Wikipédia em inglês, Amanuensis", "url": "https://en.wikipedia.org/wiki/Amanuensis"},
+    {"nome": "Wikipédia em inglês, Mercy seat", "url": "https://en.wikipedia.org/wiki/Mercy_seat"},
+    {"nome": "Wikipédia em inglês, Slavery in ancient Rome", "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome"},
+    {"nome": "Wikipédia em inglês, Adoption in ancient Rome", "url": "https://en.wikipedia.org/wiki/Adoption_in_ancient_Rome"},
+    {"nome": "Wikipédia em inglês, Illyricum (Roman province)", "url": "https://en.wikipedia.org/wiki/Illyricum_(Roman_province)"},
+    {"nome": "Wikipédia em inglês, Phoebe (biblical figure)", "url": "https://en.wikipedia.org/wiki/Phoebe_(biblical_figure)"},
+    {"nome": "Wikipédia em inglês, Claudius' expulsion of Jews from Rome", "url": "https://en.wikipedia.org/wiki/Claudius'_expulsion_of_Jews_from_Rome"},
+    {"nome": "Wikipédia em inglês, Erastus of Corinth", "url": "https://en.wikipedia.org/wiki/Erastus_of_Corinth"}
+  ]
+}
