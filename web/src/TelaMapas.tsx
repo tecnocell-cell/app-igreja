@@ -31,7 +31,7 @@ function Secao({ mapas, nome, cor, icone, ids }: { mapas: Mapas; nome: string; c
 }
 
 /** No lugar da frase do material, que fala só da página do mapa. */
-const INDICE = `Antigo Testamento: 39 livros • Novo Testamento: 27 livros • 1 página de mapa para cada um, na ordem da Bíblia. ${COM_ESTUDO.length < 66 ? `${COM_ESTUDO.length} livros já têm` : "Todos têm"} também 5 páginas de estudo.`;
+const INDICE = `Antigo Testamento: 39 livros • Novo Testamento: 27 livros • 1 página de mapa para cada um, na ordem da Bíblia. ${COM_ESTUDO.length < 66 ? `${COM_ESTUDO.length} livros já têm` : "Todos têm"} também o estudo com páginas ilustradas.`;
 
 /** O material inteiro: capa, como usar, índice, bônus e os próximos passos. */
 export function TelaMapas() {
@@ -112,7 +112,7 @@ export function TelaMapa({ id }: { id: string }) {
     void navegar(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(referencia))}`, { state: { voltar: "ao mapa" } });
 
   return (
-    <main className="pagina">
+    <main className="pagina pagina-larga">
       <Topo
         titulo={mapa?.nome ?? "Mapa do livro"}
         voltar={{ para: "/panorama/mapas", nome: "Mapas da Bíblia" }}
