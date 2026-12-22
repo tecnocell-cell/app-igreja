@@ -1,0 +1,78 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber por que o livro foi escrito e como os cinco poemas foram montados.",
+      "blocos": [
+        {"tipo": "cena", "de": "LAM-cidade", "legenda": "Jerusalém é como uma viúva sentada, sozinha.", "ref": "1:1"},
+        {"tipo": "texto", "titulo": "Cinco poemas de luto", "paragrafos": ["Os babilônios cercaram Jerusalém, queimaram o templo e levaram o povo (2 Reis 25:1-11). Lamentações é o choro de quem viu isso. Ele não esconde a dor nem a apressa."]},
+        {"tipo": "verso", "ref": "Lamentações 1:1-2"},
+        {"tipo": "tabela", "titulo": "Os cinco poemas", "colunas": ["Capítulo", "Versículos", "Assunto"], "linhas": [["1", "22", "A cidade sozinha (1:1)"], ["2", "22", "A ira do Senhor (2:1)"], ["3", "66", "Um homem que sofre e espera (3:1)"], ["4", "22", "A fome no cerco (4:9)"], ["5", "22", "Uma oração do povo (5:1)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Dor de A a Z", "texto": "Os quatro primeiros poemas seguem a ordem das 22 letras do alfabeto hebraico. No capítulo 3, cada letra ganha três versículos, e por isso são 66. O capítulo 5 tem 22 versículos, mas não segue o alfabeto. Em português, isso se perde.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O livro não diz o nome. A tradição aponta Jeremias, que viveu a queda da cidade e já tinha feito lamentos pelo rei Josias (2 Crônicas 35:25). A maioria dos estudiosos de hoje pensa em outro autor, ou em mais de um. Eles concordam que foi escrito pouco depois da queda.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que tinha acontecido com Jerusalém?", "resposta": "Foi cercada, queimada, e o povo foi levado para a Babilônia (2 Reis 25:1-11)."}, {"pergunta": "Quantos versículos tem o capítulo 3?", "resposta": "66, três para cada letra do alfabeto hebraico."}]}
+      ]
+    },
+    {
+      "titulo": "A cidade que perdeu tudo",
+      "objetivo": "Ler os capítulos 1 e 2 e ouvir a cidade falar.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A cidade como mulher", "paragrafos": ["O poema fala de Jerusalém como uma viúva. Ela chora de noite, e ninguém a consola (1:2). Depois, ela mesma pergunta a quem passa: “vede se há dor como a minha” (1:12)."]},
+        {"tipo": "passos", "titulo": "O que se perdeu", "itens": [{"ref": "1:3", "titulo": "A terra", "texto": "Judá foi levado para longe."}, {"ref": "1:4", "titulo": "As festas", "texto": "Os caminhos de Sião ficaram vazios."}, {"ref": "1:5", "titulo": "As crianças", "texto": "Foram levadas pelo inimigo."}, {"ref": "1:10", "titulo": "O templo", "texto": "Os inimigos entraram onde não podiam."}, {"ref": "2:14", "titulo": "A verdade", "texto": "Os profetas tinham dito mentiras agradáveis."}]},
+        {"tipo": "cena", "de": "LAM-anciaos", "legenda": "Os anciãos se sentam no chão, calados, com pó na cabeça.", "ref": "2:10"},
+        {"tipo": "verso", "ref": "Lamentações 2:10-11"},
+        {"tipo": "texto", "titulo": "Ela reconhece a culpa", "paragrafos": ["“O SENHOR é justo; eu que me rebelei contra sua boca” (1:18). O livro não culpa só os babilônios. Durante anos os profetas avisaram, e o povo não quis ouvir."]},
+        {"tipo": "texto", "titulo": "Deus como inimigo?", "paragrafos": ["“O Senhor tornou-se como inimigo” (2:5). A frase assusta. É a dor falando com Deus, sem fingir. Mesmo assim, o poeta manda a cidade derramar o coração diante dele (2:19)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Marcas do fogo", "texto": "Em Jerusalém, escavações acharam cinzas, vigas queimadas e pontas de flecha do tempo da destruição pelos babilônios. A data da queda é discutida: 587 ou 586 antes de Cristo.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Jerusalém é descrita?", "resposta": "Como uma viúva sozinha (1:1)."}, {"pergunta": "O que os falsos profetas fizeram?", "resposta": "Previram enganos e não mostraram a maldade do povo (2:14)."}]}
+      ]
+    },
+    {
+      "titulo": "Esperança no meio do livro",
+      "objetivo": "Entender o capítulo 3, o mais longo e o centro dos cinco poemas.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Agora fala um homem", "paragrafos": ["“Eu sou o homem que viu a aflição” (3:1). Ele se sente no escuro, preso e sem resposta (3:2-9). Chega a dizer que a esperança acabou (3:18)."]},
+        {"tipo": "passos", "titulo": "A virada", "itens": [{"ref": "3:18", "titulo": "O fundo", "texto": "A força e a esperança se foram."}, {"ref": "3:21", "titulo": "A lembrança", "texto": "Ele decide trazer algo à memória."}, {"ref": "3:22-23", "titulo": "A misericórdia", "texto": "Ela se renova a cada manhã."}, {"ref": "3:26", "titulo": "A espera", "texto": "É bom esperar em silêncio."}, {"ref": "3:40-41", "titulo": "A volta", "texto": "Examinar os caminhos e voltar ao SENHOR."}, {"ref": "3:57", "titulo": "A resposta", "texto": "Deus chegou perto e disse para não temer."}]},
+        {"tipo": "cena", "de": "LAM-manha", "legenda": "As misericórdias se renovam a cada manhã.", "ref": "3:22-23"},
+        {"tipo": "verso", "ref": "Lamentações 3:21-26"},
+        {"tipo": "texto", "titulo": "Nada mudou do lado de fora", "paragrafos": ["A cidade continua em ruínas. O que muda é para onde ele olha. Ele não nega a dor: lembra quem Deus é no meio dela."]},
+        {"tipo": "texto", "titulo": "Deus não tem prazer na dor", "paragrafos": ["“não é de sua vontade afligir nem entristecer os filhos dos homens” (3:33). O castigo foi real, mas não é a última palavra (3:31-32)."]},
+        {"tipo": "texto", "titulo": "E depois o choro volta", "paragrafos": ["Logo adiante, os olhos dele voltam a derramar água (3:48-49). Ter esperança não significa parar de chorar."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que se renova a cada manhã?", "resposta": "As misericórdias do SENHOR (3:22-23)."}, {"pergunta": "O que o homem fez para ter esperança?", "resposta": "Trouxe à memória a bondade de Deus (3:21)."}]}
+      ]
+    },
+    {
+      "titulo": "A fome e a oração do povo",
+      "objetivo": "Ler os capítulos 4 e 5 com cuidado e ver como o livro termina.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O cerco por dentro", "paragrafos": ["O capítulo 4 conta a fome. As crianças pedem pão, e ninguém tem para dar (4:4). Quem comia bem desmaia nas ruas (4:5). O versículo 10 conta o pior que a fome causou. Leia antes, sozinho, e decida se convém ler com a turma."]},
+        {"tipo": "tabela", "titulo": "Antes e depois", "colunas": ["Antes", "Depois"], "linhas": [["Filhos estimados como ouro", "Tratados como vasos de barro (4:2)"], ["Comiam o melhor", "Desfalecem nas ruas (4:5)"], ["Ninguém cria que a cidade cairia", "O inimigo entrou pelas portas (4:12)"], ["Dança", "Luto (5:15)"]]},
+        {"tipo": "cena", "de": "LAM-sede", "legenda": "O povo precisa pagar pela própria água e pela lenha.", "ref": "5:4"},
+        {"tipo": "texto", "titulo": "A oração do capítulo 5", "paragrafos": ["Agora o povo todo ora junto: “nós”. Eles contam a Deus o que perderam: terra, casa, pais, trabalho livre e alegria (5:2-15). Contar também é orar."]},
+        {"tipo": "cena", "de": "LAM-raposas", "legenda": "Raposas andam pelo monte de Sião, em ruínas.", "ref": "5:18"},
+        {"tipo": "verso", "ref": "Lamentações 5:19-22"},
+        {"tipo": "texto", "titulo": "Um fim sem final feliz", "paragrafos": ["O livro termina com uma pergunta aberta. Deus não responde ali. A Bíblia guardou essa oração para quem ainda está esperando."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como se lê o final", "texto": "Em muitas sinagogas, depois do último versículo, repete-se o anterior: o pedido para voltar a Deus (5:21). Assim, a leitura não termina na rejeição.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o povo precisava comprar?", "resposta": "A própria água e a lenha (5:4)."}, {"pergunta": "Qual é o pedido final?", "resposta": "“Converte-nos, SENHOR, a ti” (5:21)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Lamentações ensina e como ensinar",
+      "objetivo": "Ver para que serve o lamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "nota", "marca": "historia", "titulo": "O dia de lembrar", "texto": "Todo ano, na noite do dia nove do mês judaico de Av, Lamentações é lido nas comunidades judaicas. É um dia de jejum. Ele lembra a destruição do primeiro templo, pelos babilônios, e do segundo, pelos romanos, no ano 70.", "fontes": [3, 4]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:19", "titulo": "Chorar diante de Deus", "texto": "O lamento também é fé."}, {"ref": "1:18", "titulo": "Reconhecer o erro", "texto": "Sem desculpas."}, {"ref": "3:22-23", "titulo": "Lembrar da fidelidade", "texto": "Ela não acaba."}, {"ref": "5:19", "titulo": "Deus permanece", "texto": "O trono dele não caiu com a cidade."}]},
+        {"tipo": "tabela", "titulo": "Lamentações e o resto da Bíblia", "colunas": ["Em Lamentações", "Em outro livro", "O que é dito"], "linhas": [["(4:10)", "Deuteronômio 28:53", "O aviso antigo sobre o cerco"], ["(1:1)", "Lucas 19:41-44", "Jesus chora por Jerusalém"], ["(2:15)", "Mateus 27:39", "Quem passa balança a cabeça e zomba"], ["(1:16)", "2 Coríntios 1:3-4", "O Deus de toda consolação"], ["(3:48)", "Apocalipse 21:4", "Deus limpará toda lágrima"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que ajuda e o que atrapalha quando alguém está de luto?”"}, {"ref": "1:1-2", "titulo": "Leia o começo", "texto": "O que a cidade está sentindo?"}, {"ref": "3:18-26", "titulo": "Leia a virada", "texto": "O que mudou entre o versículo 18 e o 21?"}, {"ref": "5:19-22", "titulo": "Leia o final", "texto": "Por que a Bíblia guardou uma oração sem resposta?"}, {"titulo": "Feche com um passo", "texto": "Escreva um lamento curto e ore com ele."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não diga a quem sofre que a dor é castigo. Este livro fala de um caso certo, avisado pelos profetas. Jó mostra que nem todo sofrimento é assim.", "Não use 3:22-23 para calar quem chora. O próprio poeta volta a chorar depois.", "Pode haver na turma alguém de luto ou que passou por violência. Avise antes o assunto e deixe a pessoa livre para só ouvir."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Jesus também chorou por Jerusalém?", "resposta": "Sim (Lucas 19:41)."}, {"pergunta": "O que permanece para sempre?", "resposta": "O SENHOR e o seu trono (5:19)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Lamentations", "url": "https://en.wikipedia.org/wiki/Book_of_Lamentations"},
+    {"nome": "Wikipédia em inglês, Siege of Jerusalem (587 BC)", "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"},
+    {"nome": "Wikipédia em inglês, Tisha B’Av", "url": "https://en.wikipedia.org/wiki/Tisha_B%27Av"},
+    {"nome": "Wikipédia em inglês, Five Megillot", "url": "https://en.wikipedia.org/wiki/Five_Megillot"}
+  ]
+}

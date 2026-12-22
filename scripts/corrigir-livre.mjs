@@ -117,6 +117,7 @@ const A_MAO = [
   ["JOS", 7, 15, "porquae", "porque"],
   ["JOS", 19, 9, "escessiva", "excessiva"],
   ["LUK", 3, 1, "tetraca", "tetrarca"],
+  ["JOB", 39, 27, "a água voa", "a águia voa"],
   ["LUK", 9, 40, "exupulsassem", "expulsassem"],
   ["LUK", 11, 32, "aquie", "aqui"],
   ["LUK", 12, 26, "tends", "tendes"],

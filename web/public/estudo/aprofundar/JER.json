@@ -1,0 +1,87 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Jeremias, quando viveu e por que o livro parece fora de ordem.",
+      "blocos": [
+        {"tipo": "cena", "de": "JER-amendoeira", "legenda": "O jovem Jeremias vê um ramo de amendoeira.", "ref": "1:11-12"},
+        {"tipo": "texto", "titulo": "Um profeta jovem", "paragrafos": ["Jeremias era de uma família de sacerdotes de Anatote, perto de Jerusalém (1:1). Quando Deus o chamou, ele disse que era novo demais e não sabia falar (1:6). Deus respondeu: “Não temas diante deles, porque estou contigo” (1:8)."]},
+        {"tipo": "verso", "ref": "Jeremias 1:4-8"},
+        {"tipo": "texto", "titulo": "Arrancar e plantar", "paragrafos": ["A tarefa dele tinha dois lados: arrancar e derrubar, edificar e plantar (1:10). O livro tem muitos avisos duros, mas também tem promessas de recomeço."]},
+        {"tipo": "linha", "titulo": "Os reis no tempo de Jeremias", "itens": [{"quando": "627 ou 626", "nome": "O chamado, no ano 13 do rei Josias", "ref": "1:2"}, {"quando": "605", "nome": "A Babilônia vence o Egito em Carquemis, no reinado de Jeoaquim", "ref": "46:2"}, {"quando": "597", "nome": "O rei Jeconias é levado para a Babilônia", "ref": "24:1"}, {"quando": "587 ou 586", "nome": "Jerusalém cai, no reinado de Zedequias", "ref": "39:2"}, {"quando": "Depois da queda", "nome": "Jeremias é levado para o Egito", "ref": "43:6-7"}], "nota": "Datas aproximadas, antes de Cristo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde vêm as datas", "texto": "Os historiadores juntam a Bíblia e as crônicas da Babilônia. Nabucodonosor reinou de 605 a 562 antes de Cristo. O ano da queda de Jerusalém ainda é discutido.", "fontes": [2, 3, 4]},
+        {"tipo": "texto", "titulo": "Fora de ordem", "paragrafos": ["O livro não segue o calendário. Um capítulo fala de Zedequias, e outro, mais adiante, volta a Jeoaquim (24:1; 25:1). Por isso, veja sempre o nome do rei no começo do capítulo."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Dois tamanhos", "texto": "A tradução grega antiga de Jeremias é cerca de um oitavo menor que o texto hebraico, e a ordem é diferente. Perto do Mar Morto, foram achados manuscritos parecidos com as duas formas.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde era Jeremias?", "resposta": "De Anatote, na terra de Benjamim (1:1)."}, {"pergunta": "Que desculpa ele deu?", "resposta": "Que não sabia falar, porque era muito novo (1:6)."}]}
+      ]
+    },
+    {
+      "titulo": "Recados que se podiam ver",
+      "objetivo": "Conhecer os sinais que Jeremias fez para o povo entender.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Pregar com objetos", "paragrafos": ["Muitas vezes Deus mandou Jeremias mostrar em vez de só falar. Cada objeto virou uma lição."]},
+        {"tipo": "tabela", "titulo": "Os objetos e o recado", "colunas": ["Objeto", "Recado", "Onde ler"], "linhas": [["Cinto de linho", "O povo que se estragou longe de Deus", "(13:1-11)"], ["Barro do oleiro", "Deus pode refazer", "(18:1-6)"], ["Jarra quebrada", "A cidade vai ser destruída", "(19:10-11)"], ["Dois cestos de figos", "Os que foram levados terão futuro", "(24:1-7)"], ["Jugo no pescoço", "É hora de se render à Babilônia", "(27:2-12)"], ["Campo comprado", "Ainda haverá vida nesta terra", "(32:9-15)"]]},
+        {"tipo": "cena", "de": "JER-oleiro", "legenda": "O vaso se estraga, e o oleiro faz outro com o mesmo barro.", "ref": "18:3-4"},
+        {"tipo": "verso", "ref": "Jeremias 18:3-6"},
+        {"tipo": "texto", "titulo": "O sermão na porta do templo", "paragrafos": ["O povo achava que o templo os protegia de tudo. Jeremias ficou na porta e avisou: sem justiça, o templo não salva ninguém (7:1-11). Jesus usou uma frase desse sermão quando expulsou os vendedores (Mateus 21:13)."]},
+        {"tipo": "cena", "de": "JER-jugo", "legenda": "Jeremias anda pela cidade com um jugo no pescoço.", "ref": "27:2"},
+        {"tipo": "texto", "titulo": "Dois profetas, dois recados", "paragrafos": ["Hananias quebrou o jugo e prometeu paz em dois anos (28:10-11). Era o que todos queriam ouvir. Mas Deus não o tinha enviado (28:15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o oleiro fez com o vaso estragado?", "resposta": "Fez outro com o mesmo barro (18:4)."}, {"pergunta": "O que Hananias prometeu?", "resposta": "Que o jugo da Babilônia seria quebrado em dois anos (28:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O preço de falar a verdade",
+      "objetivo": "Acompanhar o que Jeremias sofreu e como ele orava.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Perseguido", "itens": [{"ref": "11:21", "titulo": "Ameaçado", "texto": "Os homens da sua própria terra querem matá-lo."}, {"ref": "16:2", "titulo": "Sozinho", "texto": "Deus lhe diz para não se casar."}, {"ref": "20:1-2", "titulo": "Preso no tronco", "texto": "O sacerdote Pasur manda bater nele."}, {"ref": "26:8-16", "titulo": "Julgado", "texto": "Querem a morte dele, mas os príncipes o defendem."}, {"ref": "36:20-26", "titulo": "Censurado", "texto": "O rei queima o rolo e manda prendê-lo."}, {"ref": "37:13-15", "titulo": "Acusado de traição", "texto": "É preso na porta da cidade."}, {"ref": "38:6", "titulo": "Jogado na cisterna", "texto": "Ele afunda na lama."}]},
+        {"tipo": "cena", "de": "JER-rolo", "legenda": "O rei Jeoaquim corta o rolo e o queima no braseiro.", "ref": "36:22-23"},
+        {"tipo": "texto", "titulo": "A palavra não queimou", "paragrafos": ["O rei queimou o rolo pedaço por pedaço. Jeremias ditou tudo outra vez, e Baruque escreveu de novo, com mais palavras ainda (36:32)."]},
+        {"tipo": "cena", "de": "JER-cisterna", "legenda": "Ebede-Meleque puxa Jeremias da cisterna com cordas e trapos.", "ref": "38:11-13"},
+        {"tipo": "texto", "titulo": "Um estrangeiro corajoso", "paragrafos": ["Quem salvou Jeremias foi Ebede-Meleque, um homem de Cuxe que servia no palácio. Ele até levou panos velhos para as cordas não machucarem (38:12). Deus prometeu guardar a vida dele (39:16-18)."]},
+        {"tipo": "texto", "titulo": "Orações sem disfarce", "paragrafos": ["Jeremias reclamou com Deus. Quis parar de falar, mas a palavra era “como um fogo ardente contido em meus ossos” (20:9). Chegou a dizer que era maldito o dia em que nasceu (20:14). Deus não o abandonou."]},
+        {"tipo": "verso", "ref": "Jeremias 20:7-9"},
+        {"tipo": "nota", "marca": "debate", "titulo": "O selo de Baruque", "texto": "Apareceram no comércio duas marcas de argila com o nome de Baruque, o escriba. A maioria dos estudiosos hoje as considera falsas. Por isso, elas não servem de prova.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem escrevia o que Jeremias ditava?", "resposta": "Baruque, filho de Nerias (36:4)."}, {"pergunta": "Quem tirou Jeremias da cisterna?", "resposta": "Ebede-Meleque, o cuxita (38:7-13)."}]}
+      ]
+    },
+    {
+      "titulo": "A queda e a promessa",
+      "objetivo": "Ver como a cidade caiu e o que Deus prometeu para depois.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma carta para longe", "paragrafos": ["Jeremias escreveu aos que já estavam na Babilônia: construam casas, plantem, casem os filhos e busquem o bem da cidade (29:5-7). O exílio seria longo: setenta anos (29:10)."]},
+        {"tipo": "verso", "ref": "Jeremias 29:10-13"},
+        {"tipo": "texto", "titulo": "O versículo no seu lugar", "paragrafos": ["A promessa de 29:11 foi feita a um povo que ainda ia esperar setenta anos. Ela não garante que tudo dê certo logo. Garante que Deus não perdeu o rumo da história."]},
+        {"tipo": "cena", "de": "JER-campo", "legenda": "No meio do cerco, Jeremias compra um campo e guarda o documento num vaso.", "ref": "32:9-14"},
+        {"tipo": "texto", "titulo": "Comprar terra na guerra", "paragrafos": ["O exército inimigo cercava a cidade, e Jeremias estava preso. Mesmo assim, comprou um campo. Era um sinal: “Ainda se comprarão casas, campos, e vinhas nesta terra” (32:15)."]},
+        {"tipo": "verso", "ref": "Jeremias 31:31-34"},
+        {"tipo": "passos", "titulo": "Os últimos dias", "itens": [{"ref": "39:1-2", "titulo": "O cerco", "texto": "A cidade resiste do nono ao décimo primeiro ano de Zedequias."}, {"ref": "39:4-7", "titulo": "A fuga do rei", "texto": "Ele é preso perto de Jericó."}, {"ref": "39:8-10", "titulo": "O fogo", "texto": "A cidade queima, e os pobres ficam na terra."}, {"ref": "40:4-6", "titulo": "A escolha", "texto": "Jeremias podia ir para a Babilônia e fica com o povo."}, {"ref": "43:4-7", "titulo": "O Egito", "texto": "O povo desobedece e leva Jeremias junto."}]},
+        {"tipo": "mapa", "titulo": "Os últimos caminhos de Jeremias", "area": [31, 29.6, 36.6, 33], "rotas": [{"nome": "Levado para o Egito", "cor": "#a3271f", "pontos": [[35.22, 31.885], [34.9, 31.45], [34.2, 31.1], [33.2, 30.93], [32.17, 30.86]]}], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Mispá", "em": [35.216, 31.885], "lado": "c"}, {"nome": "Laquis", "em": [34.85, 31.565], "lado": "e"}, {"nome": "Tafnes", "em": [32.17, 30.86], "lado": "b"}], "nota": "Mapa simplificado, com caminho provável. Jeremias foi para Mispá (40:6) e depois foi levado até Tafnes, no Egito (43:7). Laquis foi uma das últimas cidades a resistir (34:7)."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Cartas de uma cidade cercada", "texto": "Em 1935, acharam em Laquis bilhetes escritos em pedaços de barro, do tempo pouco antes da queda da cidade. São recados de um oficial ao seu superior. Um deles fala de esperar os sinais de fogo de Laquis.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos anos o exílio duraria?", "resposta": "Setenta (29:10)."}, {"pergunta": "Onde Deus escreveria a sua lei?", "resposta": "No coração do povo (31:33)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Jeremias ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:13", "titulo": "Fontes erradas", "texto": "Trocar a água viva por cisternas rachadas."}, {"ref": "9:23-24", "titulo": "Do que se orgulhar", "texto": "De conhecer o SENHOR."}, {"ref": "17:7-8", "titulo": "Raiz junto à água", "texto": "Quem confia não seca no ano difícil."}, {"ref": "31:3", "titulo": "Amor eterno", "texto": "Deus corrige e continua amando."}]},
+        {"tipo": "tabela", "titulo": "Jeremias e o resto da Bíblia", "colunas": ["Em Jeremias", "Em outro livro", "O que é dito"], "linhas": [["(31:31-34)", "Hebreus 8:8-12", "O novo pacto"], ["(31:31)", "Lucas 22:20", "O cálice da ceia de Jesus"], ["(31:15)", "Mateus 2:17-18", "O choro de Raquel"], ["(7:11)", "Mateus 21:13", "Covil de ladrões"], ["(9:24)", "1 Coríntios 1:31", "Orgulhar-se no Senhor"], ["(18:6)", "Romanos 9:20-21", "O oleiro e o barro"], ["(29:10)", "Daniel 9:2", "Daniel lê sobre os setenta anos"]]},
+        {"tipo": "cena", "de": "JER-eufrates", "legenda": "Seraías amarra uma pedra ao livro e o lança no Eufrates.", "ref": "51:63-64"},
+        {"tipo": "texto", "titulo": "A Babilônia também cairia", "paragrafos": ["Jeremias mandou ler na Babilônia um livro contra ela e jogá-lo no rio com uma pedra (51:60-64). Quem parecia invencível também prestaria contas."]},
+        {"tipo": "texto", "titulo": "Uma pequena luz no fim", "paragrafos": ["O último capítulo conta que o rei Joaquim, também chamado Jeconias, preso havia trinta e sete anos, foi solto e comeu à mesa do rei da Babilônia (52:31-34). A família de Davi continuava viva."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já teve de dizer uma verdade que ninguém queria ouvir?”"}, {"ref": "1:4-10", "titulo": "Leia o chamado", "texto": "Que desculpas nós damos a Deus?"}, {"ref": "18:1-6", "titulo": "Leia o oleiro", "texto": "Se puder, leve um pouco de argila para a turma."}, {"ref": "29:4-14", "titulo": "Leia a carta", "texto": "Como fazer o bem no lugar onde estamos?"}, {"titulo": "Feche com um passo", "texto": "Ore por sua cidade e faça algo por ela."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Leia 29:11 junto com o versículo 10. Assim ninguém promete o que o texto não promete.", "Quando Jeremias fala do dia em que nasceu (20:14), trate com respeito. Se alguém disser que não quer mais viver, não discuta: escute, fique perto e ajude a ligar para o CVV, no 188.", "Deus mandou Jeremias não se casar (16:2) como sinal para aquele tempo. Não é regra para todos."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "A morte de Jeremias", "texto": "A Bíblia não conta. Ele provavelmente passou o resto da vida no Egito. As histórias sobre a sua morte surgiram depois.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que são as cisternas rachadas?", "resposta": "As coisas que o povo pôs no lugar de Deus (2:13)."}, {"pergunta": "Que promessa de Jeremias Jesus lembrou na ceia?", "resposta": "A do novo pacto (Lucas 22:20)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Jeremiah", "url": "https://en.wikipedia.org/wiki/Book_of_Jeremiah"},
+    {"nome": "Wikipédia em inglês, Jeremiah", "url": "https://en.wikipedia.org/wiki/Jeremiah"},
+    {"nome": "Wikipédia em inglês, Nebuchadnezzar II", "url": "https://en.wikipedia.org/wiki/Nebuchadnezzar_II"},
+    {"nome": "Wikipédia em inglês, Battle of Carchemish", "url": "https://en.wikipedia.org/wiki/Battle_of_Carchemish"},
+    {"nome": "Wikipédia em inglês, Baruch ben Neriah", "url": "https://en.wikipedia.org/wiki/Baruch_ben_Neriah"},
+    {"nome": "Wikipédia em inglês, Lachish letters", "url": "https://en.wikipedia.org/wiki/Lachish_letters"}
+  ]
+}

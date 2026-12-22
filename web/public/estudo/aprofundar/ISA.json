@@ -1,0 +1,82 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Isaías, em que época viveu e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "ISA-chamado", "legenda": "Um serafim toca os lábios de Isaías com uma brasa.", "ref": "6:6-7"},
+        {"tipo": "texto", "titulo": "Quem foi Isaías", "paragrafos": ["Era filho de Amoz e falou a Judá e Jerusalém nos dias de quatro reis: Uzias, Jotão, Acaz e Ezequias (1:1). Era casado e tinha filhos com nomes que eram recados de Deus (7:3; 8:3)."]},
+        {"tipo": "verso", "ref": "Isaías 6:1-3"},
+        {"tipo": "texto", "titulo": "O chamado", "paragrafos": ["No ano em que o rei Uzias morreu, Isaías viu o Senhor no trono. Ele se achou perdido, foi purificado e ouviu a pergunta: “A quem enviarei?”. Respondeu: “Eis-me aqui! Envia-me!” (6:8)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Assunto", "Exemplo"], "linhas": [["1 a 39", "Avisos a Judá e às nações, no tempo da Assíria", "(10:5)"], ["40 a 55", "Consolo para quem estava no exílio", "(40:1)"], ["56 a 66", "Como viver depois da volta e o futuro de Deus", "(65:17)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Um autor ou mais?", "texto": "A tradição diz que Isaías escreveu os 66 capítulos. A maioria dos estudiosos de hoje pensa que as partes 2 e 3 vieram de outros profetas, no exílio e depois dele. Há também quem destaque a unidade do livro. O Novo Testamento cita as várias partes com o nome de Isaías (João 12:38-41).", "fontes": [1, 2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rolo de Isaías", "texto": "Entre 1946 e 1947, pastores acharam rolos numa caverna perto do Mar Morto. Um deles traz quase todo o livro de Isaías, em mais de sete metros de couro. Foi copiado mais de cem anos antes de Cristo e está guardado em Jerusalém.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Isaías respondeu ao chamado?", "resposta": "“Eis-me aqui! Envia-me!” (6:8)."}, {"pergunta": "Em quantas partes o livro costuma ser dividido?", "resposta": "Em três: 1 a 39, 40 a 55 e 56 a 66."}]}
+      ]
+    },
+    {
+      "titulo": "Avisos e promessas",
+      "objetivo": "Percorrer os capítulos 1 a 35 e ver o mapa das ameaças.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 35", "itens": [{"ref": "1:16-18", "titulo": "Lavai-vos", "texto": "Deus quer justiça, e oferece perdão."}, {"ref": "2:2-4", "titulo": "Paz entre as nações", "texto": "As espadas virarão enxadas."}, {"ref": "5:1-7", "titulo": "A vinha", "texto": "Deus cuidou dela e colheu uvas que não prestavam."}, {"ref": "7:1-14", "titulo": "Emanuel", "texto": "O rei Acaz tem medo, e Deus lhe dá um sinal."}, {"ref": "9:1-7", "titulo": "O menino que nasce", "texto": "Luz para quem andava em trevas."}, {"ref": "11:1-10", "titulo": "O ramo de Jessé", "texto": "Um rei justo e a criação em paz."}, {"ref": "13:1-23:18", "titulo": "Recados às nações", "texto": "Babilônia, Moabe, Damasco, Egito, Tiro e outras."}, {"ref": "28:16", "titulo": "A pedra em Sião", "texto": "Quem crer não precisará fugir."}, {"ref": "35:1-10", "titulo": "O deserto floresce", "texto": "Os resgatados voltam cantando."}]},
+        {"tipo": "cena", "de": "ISA-vinha", "legenda": "A vinha bem cuidada, com torre e cerca, deu uvas ruins.", "ref": "5:1-2"},
+        {"tipo": "texto", "titulo": "A canção da vinha", "paragrafos": ["Isaías canta como quem conta uma história de amor. No fim, revela: a vinha é Israel. Deus esperava justiça e encontrou opressão (5:7)."]},
+        {"tipo": "mapa", "titulo": "Quem ameaçava Judá", "area": [33, 30.4, 46.5, 38], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "b"}, {"nome": "Samaria", "em": [35.19, 32.28], "lado": "d"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "d"}, {"nome": "Nínive", "em": [43.15, 36.36], "lado": "d"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}], "nota": "Mapa simplificado. Primeiro, Damasco e Samaria se juntaram contra Jerusalém (7:1-2). Depois veio a Assíria, do rei que vivia em Nínive (37:37). Isaías avisou que um dia seria a Babilônia (39:6)."},
+        {"tipo": "cena", "de": "ISA-espadas", "legenda": "As espadas viram ferramentas de plantar.", "ref": "2:4"},
+        {"tipo": "verso", "ref": "Isaías 9:6-7"},
+        {"tipo": "cena", "de": "ISA-lobo", "legenda": "O lobo com o cordeiro, e um menino guia os animais.", "ref": "11:6"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um rei que parecia esquecido", "texto": "Isaías 20:1 cita Sargom, rei da Assíria. Durante séculos, quase nada se sabia dele. No século dezenove, acharam as ruínas da cidade que ele construiu, com seu nome nas inscrições. Ele reinou de 722 a 705 antes de Cristo.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é a vinha da canção?", "resposta": "Israel e os homens de Judá (5:7)."}, {"pergunta": "Quais nomes o menino recebe em 9:6?", "resposta": "Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz."}]}
+      ]
+    },
+    {
+      "titulo": "Ezequias e a Assíria",
+      "objetivo": "Acompanhar a história dos capítulos 36 a 39.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "A história", "itens": [{"ref": "36:1-3", "titulo": "O exército chega", "texto": "Senaqueribe já tinha tomado as cidades fortes de Judá."}, {"ref": "36:18-20", "titulo": "A provocação", "texto": "“Onde estão os deuses de Hamate e de Arpade?”"}, {"ref": "37:1-7", "titulo": "O pedido de ajuda", "texto": "O rei manda procurar Isaías."}, {"ref": "37:14-20", "titulo": "A oração", "texto": "Ezequias abre a carta diante do SENHOR."}, {"ref": "37:33-37", "titulo": "O livramento", "texto": "O exército cai, e Senaqueribe volta para casa."}, {"ref": "38:1-8", "titulo": "A doença", "texto": "Ezequias ora e recebe mais quinze anos."}, {"ref": "39:1-7", "titulo": "O erro", "texto": "Ele mostra os tesouros aos homens da Babilônia."}]},
+        {"tipo": "cena", "de": "ISA-carta", "legenda": "Ezequias estende a carta da ameaça diante do SENHOR.", "ref": "37:14"},
+        {"tipo": "verso", "ref": "Isaías 37:14-16"},
+        {"tipo": "texto", "titulo": "O que fazer com uma ameaça", "paragrafos": ["Ezequias não respondeu com outra ameaça. Levou a carta ao templo e a abriu diante de Deus. É um bom exemplo para quem recebe uma notícia que dá medo."]},
+        {"tipo": "texto", "titulo": "Uma vitória e um descuido", "paragrafos": ["O mesmo rei que orou tão bem se encheu de alegria com a visita da Babilônia e mostrou tudo o que tinha (39:2). Isaías avisou: tudo aquilo seria levado para lá (39:6). O capítulo 40 já fala com quem sofreu isso."]},
+        {"tipo": "texto", "titulo": "A mesma história em outro livro", "paragrafos": ["Os capítulos 36 a 39 são quase iguais a 2 Reis 18:13 a 20:19. Vale ler os dois."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O ano da invasão", "texto": "A campanha de Senaqueribe contra Judá foi no ano 701 antes de Cristo.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ezequias fez com a carta?", "resposta": "Subiu ao templo e a estendeu diante do SENHOR (37:14)."}, {"pergunta": "Quantos anos ele ainda viveu?", "resposta": "Quinze (38:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Consolo e o Servo",
+      "objetivo": "Ler os capítulos 40 a 66 e conhecer os poemas do Servo do SENHOR.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Isaías 40:1-5"},
+        {"tipo": "texto", "titulo": "O tom muda", "paragrafos": ["“Consolai, consolai a meu povo” (40:1). Agora o livro fala com gente cansada, longe de casa. Deus promete um caminho de volta. E chama pelo nome o rei que abriria a porta: Ciro (44:28; 45:1)."]},
+        {"tipo": "cena", "de": "ISA-aguia", "legenda": "Os que confiam no SENHOR sobem com asas como águias.", "ref": "40:31"},
+        {"tipo": "tabela", "titulo": "Os quatro poemas do Servo", "colunas": ["Texto", "O Servo"], "linhas": [["(42:1-4)", "Traz justiça às nações sem gritar e sem quebrar o fraco"], ["(49:1-6)", "É luz para as nações"], ["(50:4-9)", "Apanha e não esconde o rosto"], ["(52:13-53:12)", "Sofre no lugar de muitos e é exaltado"]]},
+        {"tipo": "cena", "de": "ISA-servo", "legenda": "Como ovelha muda diante de quem a tosquia.", "ref": "53:7"},
+        {"tipo": "verso", "ref": "Isaías 53:4-6"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem é o Servo?", "texto": "Em alguns versículos, o Servo é o povo de Israel (49:3). Em outros, é alguém que sofre pelo povo (53:8). Leitores judeus costumam entender que é Israel. O Novo Testamento vê ali Jesus (Atos 8:32-35).", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Os últimos capítulos", "itens": [{"ref": "55:1-3", "titulo": "Um convite de graça", "texto": "Água, vinho e leite sem dinheiro."}, {"ref": "58:6-7", "titulo": "O jejum que Deus quer", "texto": "Soltar o oprimido e repartir o pão."}, {"ref": "61:1-3", "titulo": "Boas novas", "texto": "Óleo de alegria no lugar da tristeza."}, {"ref": "65:17", "titulo": "Tudo novo", "texto": "Novos céus e nova terra."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que acontece com quem confia no SENHOR?", "resposta": "Renova as forças e sobe com asas como águias (40:31)."}, {"pergunta": "Que jejum agrada a Deus?", "resposta": "Libertar o oprimido e repartir o pão com o faminto (58:6-7)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Isaías ensina e como ensinar",
+      "objetivo": "Ver Jesus em Isaías e preparar a aula.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Jesus leu Isaías em voz alta", "paragrafos": ["Na sinagoga de Nazaré, Jesus abriu o rolo de Isaías, leu o começo do capítulo 61 e disse: “Hoje esta escritura se cumpriu em vossos ouvidos” (Lucas 4:17-21)."]},
+        {"tipo": "tabela", "titulo": "Isaías e o Novo Testamento", "colunas": ["Em Isaías", "Em outro livro", "O que é dito"], "linhas": [["(7:14)", "Mateus 1:22-23", "Emanuel, Deus conosco"], ["(9:1-2)", "Mateus 4:14-16", "A luz na Galileia"], ["(40:3)", "Lucas 3:4", "João Batista prepara o caminho"], ["(42:1-4)", "Mateus 12:17-21", "O Servo escolhido"], ["(53:4)", "Mateus 8:17", "Ele levou nossas doenças"], ["(53:5-9)", "1 Pedro 2:22-25", "Por suas feridas fomos curados"], ["(28:16)", "1 Pedro 2:6", "A pedra escolhida"], ["(56:7)", "Mateus 21:13", "Casa de oração"], ["(25:8)", "1 Coríntios 15:54", "A morte é tragada"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "6:3", "titulo": "Deus é santo", "texto": "“Santo de Israel” é um nome que o livro repete muito."}, {"ref": "1:17", "titulo": "Fé e justiça andam juntas", "texto": "Defender o órfão e a viúva."}, {"ref": "41:10", "titulo": "Não temas", "texto": "Deus sustenta o seu povo."}, {"ref": "45:22", "titulo": "Salvação para todos", "texto": "Todos os confins da terra são chamados."}]},
+        {"tipo": "cena", "de": "ISA-caminho", "legenda": "Voz no deserto: preparem o caminho do SENHOR.", "ref": "40:3-4"},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quem já consolou você na hora certa?”"}, {"ref": "6:1-8", "titulo": "Leia o chamado", "texto": "O que Isaías sentiu antes de dizer “Envia-me”?"}, {"ref": "37:14-20", "titulo": "Leia a oração do rei", "texto": "Que carta você precisa abrir diante de Deus?"}, {"ref": "53:1-6", "titulo": "Leia o Servo", "texto": "O que ele fez por nós?"}, {"titulo": "Feche com um passo", "texto": "Console alguém nesta semana com um versículo e uma visita."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O livro é grande. Não tente dar tudo em uma aula: use uma página deste estudo por encontro.", "Antes de aplicar uma promessa, veja com quem Deus estava falando e por quê.", "“por suas feridas fomos curados” (53:5) não é garantia de cura de toda doença agora. Pedro usa a frase para falar de deixar o pecado (1 Pedro 2:24). Nunca diga a um doente que lhe falta fé nem que largue o tratamento."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "A morte de Isaías", "texto": "A Bíblia não conta como ele morreu. Uma tradição judaica antiga diz que foi serrado ao meio, no reinado de Manassés. Alguns ligam isso a Hebreus 11:37, mas o versículo não cita o nome dele.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que capítulo de Isaías Jesus leu em Nazaré?", "resposta": "O começo do capítulo 61 (Lucas 4:17-19)."}, {"pergunta": "Que trecho o eunuco da Etiópia lia na carruagem?", "resposta": "O da ovelha levada ao matadouro (Atos 8:32), que está em Isaías 53:7."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Isaiah", "url": "https://en.wikipedia.org/wiki/Book_of_Isaiah"},
+    {"nome": "Wikipédia em inglês, Isaiah", "url": "https://en.wikipedia.org/wiki/Isaiah"},
+    {"nome": "Wikipédia em inglês, Isaiah Scroll", "url": "https://en.wikipedia.org/wiki/Isaiah_Scroll"},
+    {"nome": "Wikipédia em inglês, Sargon II", "url": "https://en.wikipedia.org/wiki/Sargon_II"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber que tipo de livro é este, quem fala e como acompanhar as vozes.",
+      "blocos": [
+        {"tipo": "cena", "de": "SOL-vinha", "legenda": "Ela trabalha nas vinhas, queimada de sol.", "ref": "1:6"},
+        {"tipo": "texto", "titulo": "Uma canção de amor", "paragrafos": ["O livro é um poema sobre o amor entre um homem e uma mulher. Fala de saudade, elogio, procura e encontro. “Cântico dos cânticos” (1:1) quer dizer o mais belo de todos os cânticos."]},
+        {"tipo": "verso", "ref": "Cânticos 1:1-4"},
+        {"tipo": "tabela", "titulo": "Quem fala", "colunas": ["Voz", "Quem é", "Exemplo"], "linhas": [["Ela", "A amada, chamada de Sulamita (6:13)", "(1:5)"], ["Ele", "O amado, comparado a um pastor e a um rei", "(1:15)"], ["As moças", "As filhas de Jerusalém", "(5:9)"], ["Os irmãos", "Cuidam da irmã mais nova", "(8:8)"]]},
+        {"tipo": "texto", "titulo": "Como acompanhar", "paragrafos": ["Nesta Bíblia, a voz aparece entre colchetes: [Ela], [Ele], [Moças]. Os tradutores puseram essas marcas para ajudar. Elas não estão no texto hebraico, e outras Bíblias podem dividir as falas de outro modo."]},
+        {"tipo": "texto", "titulo": "Ela fala primeiro", "paragrafos": ["A primeira voz e a última são dela (1:2; 8:14). Ela conta que trabalhou nas vinhas porque os irmãos mandaram e que a pele escureceu ao sol. E diz que é bela (1:5-6)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Salomão escreveu?", "texto": "O título liga o livro a Salomão (1:1). Estudiosos observam que esse título não funciona como uma assinatura de hoje. As datas propostas vão do tempo de Salomão até uns dois séculos antes de Cristo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem fala primeiro no livro?", "resposta": "Ela, a amada (1:2)."}, {"pergunta": "Por que a pele dela escureceu?", "resposta": "Porque trabalhou ao sol, cuidando das vinhas (1:6)."}]}
+      ]
+    },
+    {
+      "titulo": "A primavera do amor",
+      "objetivo": "Ler os capítulos 1 a 3 e perceber o ritmo de encontro e saudade.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Do convite ao casamento", "itens": [{"ref": "1:7-8", "titulo": "A pergunta", "texto": "Onde ele leva o rebanho ao meio-dia?"}, {"ref": "2:3-4", "titulo": "A sombra e o banquete", "texto": "Ele é como uma macieira no bosque."}, {"ref": "2:8-13", "titulo": "Ele chega", "texto": "Vem saltando pelos montes e chama para o campo."}, {"ref": "3:1-4", "titulo": "Ela procura", "texto": "De noite, corre a cidade até achá-lo."}, {"ref": "3:6-11", "titulo": "O cortejo", "texto": "A liteira de Salomão, no dia do casamento."}]},
+        {"tipo": "cena", "de": "SOL-primavera", "legenda": "O inverno passou: figos verdes, flores e a voz da rolinha.", "ref": "2:11-13"},
+        {"tipo": "verso", "ref": "Cânticos 2:10-13"},
+        {"tipo": "cena", "de": "SOL-guardas", "legenda": "De noite, ela pergunta aos guardas pelo amado.", "ref": "3:2-3"},
+        {"tipo": "texto", "titulo": "O refrão", "paragrafos": ["Três vezes ela pede às moças: não acordem o amor até que ele queira (2:7; 3:5; 8:4). É um conselho para quem ainda vai amar: o amor tem hora certa, e não deve ser apressado."]},
+        {"tipo": "texto", "titulo": "As raposinhas", "paragrafos": ["“Tomai-nos as raposas, as raposinhas, que danificam as vinhas” (2:15). O texto não explica quem são. Muitos entendem que são as pequenas coisas que estragam um amor que está florescendo."]},
+        {"tipo": "cena", "de": "SOL-liteira", "legenda": "Sessenta guerreiros acompanham a liteira de Salomão.", "ref": "3:7-9"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual conselho aparece três vezes?", "resposta": "Não acordar o amor antes da hora (2:7; 3:5; 8:4)."}, {"pergunta": "O que as raposinhas fazem?", "resposta": "Estragam as vinhas em flor (2:15)."}]}
+      ]
+    },
+    {
+      "titulo": "Imagens do campo",
+      "objetivo": "Entender as comparações e localizar os lugares do poema.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Elogios de outro tempo", "paragrafos": ["Ele diz que o cabelo dela é como um rebanho de cabras descendo o monte (4:1). Hoje soa estranho. Para quem vivia no campo, era uma cena linda. Pergunte sempre: o que há de belo nessa imagem?"]},
+        {"tipo": "tabela", "titulo": "Comparações e o que elas mostram", "colunas": ["Imagem", "O que pode mostrar", "Onde ler"], "linhas": [["Olhos como pombas", "Doçura", "(4:1)"], ["Dentes como ovelhas lavadas", "Brancos e sem falhas", "(4:2)"], ["Pescoço como a torre de Davi", "Firmeza e dignidade", "(4:4)"], ["Ele como um corço", "Rapidez e alegria", "(2:9)"], ["Ela como lírio entre espinhos", "Única entre todas", "(2:2)"], ["Jardim fechado", "O amor guardado para um só", "(4:12)"]]},
+        {"tipo": "mapa", "titulo": "Lugares do poema", "area": [34.2, 31, 37, 34.4], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Engedi", "em": [35.33, 31.46], "lado": "b"}, {"nome": "Sarom", "em": [34.87, 32.35], "lado": "b"}, {"nome": "Carmelo", "em": [35.04, 32.73], "lado": "d"}, {"nome": "Tirza", "em": [35.34, 32.29], "lado": "c"}, {"nome": "Gileade", "em": [35.85, 32.2], "lado": "d"}, {"nome": "Hesbom", "em": [35.81, 31.8], "lado": "d"}, {"nome": "Hermom", "em": [35.857, 33.416], "lado": "e"}, {"nome": "Líbano", "em": [35.9, 34], "lado": "e"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "d"}], "nota": "Mapa simplificado. Lugares citados: Engedi (1:14), Sarom (2:1), Gileade (4:1), Líbano e Hermom (4:8), Tirza e Jerusalém (6:4), Hesbom e Damasco (7:4), Carmelo (7:5)."},
+        {"tipo": "cena", "de": "SOL-jardim", "legenda": "Um jardim com romãs, fonte e perfumes.", "ref": "4:12-15"},
+        {"tipo": "verso", "ref": "Cânticos 4:12-15"},
+        {"tipo": "texto", "titulo": "O jardim", "paragrafos": ["Ele a chama de jardim fechado e fonte selada (4:12). Só depois ela o convida a entrar (4:16). O amor do poema é desejado pelos dois, e ninguém é forçado."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que monte ao norte aparece no poema?", "resposta": "O Hermom, junto com o Líbano (4:8)."}, {"pergunta": "O que é o jardim fechado?", "resposta": "Uma imagem dela, que se guarda para o amado (4:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Forte como a morte",
+      "objetivo": "Ler os capítulos 5 a 8 e chegar ao centro do poema.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Desencontro e reencontro", "itens": [{"ref": "5:2-6", "titulo": "A porta", "texto": "Ele bate, ela demora, e ele vai embora."}, {"ref": "5:7", "titulo": "A violência", "texto": "Os guardas batem nela e tomam o véu."}, {"ref": "5:10-16", "titulo": "O retrato dele", "texto": "Ela descreve o amado para as moças."}, {"ref": "6:3", "titulo": "A certeza", "texto": "Um é do outro."}, {"ref": "7:11-12", "titulo": "O convite", "texto": "Ela o chama para o campo e as vinhas."}, {"ref": "8:5", "titulo": "Juntos", "texto": "Ela volta apoiada no amado."}]},
+        {"tipo": "verso", "ref": "Cânticos 8:6-7"},
+        {"tipo": "cena", "de": "SOL-selo", "legenda": "Põe-me como selo sobre o teu coração.", "ref": "8:6"},
+        {"tipo": "texto", "titulo": "O selo", "paragrafos": ["O selo marcava a quem uma coisa pertencia. Ela pede para ser essa marca no coração e no braço dele. É um amor que se compromete."]},
+        {"tipo": "texto", "titulo": "Não se compra", "paragrafos": ["Nem muitas águas apagam esse amor. E quem oferecesse toda a sua riqueza por ele seria desprezado (8:7). O amor é dado, e não vendido."]},
+        {"tipo": "texto", "titulo": "Um é do outro", "paragrafos": ["“Meu amado é meu, e eu sou sua” (2:16). Depois, “Eu sou do meu amado, e meu amado é meu” (6:3). Os dois se dão por inteiro. Paulo fala de cuidado parecido entre marido e mulher (1 Coríntios 7:3-4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com o que o amor é comparado?", "resposta": "Com a morte, na força, e com brasas de fogo (8:6)."}, {"pergunta": "O que não consegue apagar o amor?", "resposta": "Muitas águas (8:7)."}]}
+      ]
+    },
+    {
+      "titulo": "O que o Cântico ensina e como ensinar",
+      "objetivo": "Conhecer as formas de ler o livro e preparar a aula com respeito.",
+      "blocos": [
+        {"tipo": "nota", "marca": "debate", "titulo": "Como ler o Cântico", "texto": "A tradição judaica viu nele o amor entre Deus e Israel. A tradição cristã viu Cristo e a Igreja. Hoje, a maioria dos estudiosos o lê como um poema sobre o amor humano. Muitos leitores juntam as duas coisas: o amor do casal é bom em si mesmo e também lembra o amor de Deus.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro para a Páscoa", "texto": "Muitos judeus leem o Cântico na Páscoa. O costume já aparece registrado no século oito depois de Cristo. Ele é um dos cinco rolos ligados a datas do ano.", "fontes": [1, 2]},
+        {"tipo": "tabela", "titulo": "O Cântico e o resto da Bíblia", "colunas": ["No Cântico", "Em outro livro", "O que é dito"], "linhas": [["(7:10)", "Gênesis 2:23-25", "O casal unido, sem vergonha"], ["(2:16)", "1 Coríntios 7:3-4", "Os dois se entregam um ao outro"], ["(8:7)", "1 Coríntios 13:7", "O amor tudo suporta"], ["(3:11)", "Apocalipse 19:7", "A festa do casamento do Cordeiro"], ["(4:7)", "Efésios 5:25-27", "Cristo e a Igreja sem mancha"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:15-16", "titulo": "Elogiar faz bem", "texto": "Os dois dizem o que admiram um no outro."}, {"ref": "2:7", "titulo": "O amor tem hora", "texto": "Não se deve apressar."}, {"ref": "4:12", "titulo": "O corpo merece respeito", "texto": "Intimidade é jardim fechado, e não praça."}, {"ref": "8:6-7", "titulo": "Amor é compromisso", "texto": "É forte, fiel e não se compra."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que música de amor diz algo verdadeiro?”"}, {"ref": "2:10-13", "titulo": "Leia o convite da primavera", "texto": "Que imagens aparecem?"}, {"ref": "2:7", "titulo": "Leia o refrão", "texto": "Por que esperar a hora certa?"}, {"ref": "8:6-7", "titulo": "Leia o centro do poema", "texto": "O que diferencia amor de paixão rápida?"}, {"titulo": "Feche com um passo", "texto": "Os casais podem escrever um elogio um para o outro."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Escolha os trechos conforme a turma. Há versículos sobre o corpo que pedem um grupo de adultos ou de casais.", "Os guardas que batem nela (5:7) mostram uma violência, e não um exemplo. Aproveite para dizer: quem ama não agride. No Brasil, o telefone 180 atende mulheres em situação de violência.", "Lembre dos solteiros, viúvos e separados. O livro celebra o casal, mas ninguém vale menos por estar só."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais são as duas formas mais comuns de ler o livro?", "resposta": "Como poema do amor humano e como figura do amor de Deus pelo seu povo."}, {"pergunta": "Que carta compara o casamento a Cristo e a Igreja?", "resposta": "Efésios (Efésios 5:25-32)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Song of Songs", "url": "https://en.wikipedia.org/wiki/Song_of_Songs"},
+    {"nome": "Wikipédia em inglês, Five Megillot", "url": "https://en.wikipedia.org/wiki/Five_Megillot"}
+  ]
+}

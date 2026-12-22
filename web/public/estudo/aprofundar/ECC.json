@@ -1,0 +1,79 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem fala, qual é a pergunta do livro e o que quer dizer “futilidade”.",
+      "blocos": [
+        {"tipo": "cena", "de": "ECC-sol", "legenda": "O sol nasce, os rios correm para o mar, e tudo se repete.", "ref": "1:4-7"},
+        {"tipo": "texto", "titulo": "Uma pergunta difícil", "paragrafos": ["O livro pergunta o que sobra de tanto trabalho (1:3). O sol nasce e se põe, o vento gira, os rios correm, e o mar não se enche. As pessoas passam, e a terra fica."]},
+        {"tipo": "verso", "ref": "Eclesiastes 1:2-4"},
+        {"tipo": "texto", "titulo": "Quem fala", "paragrafos": ["Ele se chama de Pregador, filho de Davi, rei em Jerusalém (1:1). O livro não diz o nome dele. No fim, outra voz conta que o Pregador foi sábio, ensinou o povo e organizou muitos provérbios (12:9)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome do livro", "texto": "Em hebraico, o Pregador é “Qohélet”, alguém que fala diante de uma assembleia. O nome “Eclesiastes” vem da tradução grega dessa palavra.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Salomão?", "texto": "A tradição judaica diz que sim, e que ele escreveu na velhice. Muitos estudiosos datam o livro bem depois, entre os anos 450 e 180 antes de Cristo, por causa de palavras persas e aramaicas no texto.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Duas expressões que se repetem", "colunas": ["Expressão", "O que quer dizer", "Exemplo"], "linhas": [["“Futilidade”", "Algo que passa e não se consegue segurar", "(1:14)"], ["“Abaixo do sol”", "A vida como se vê daqui, neste mundo", "(1:9)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A palavra por trás de “futilidade”", "texto": "Em hebraico é “hével”. Pode indicar algo sem peso, vazio, inútil ou sem sentido. Outras Bíblias traduzem por “vaidade”. Aqui, essa palavra não fala de gostar do espelho.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a pergunta do começo?", "resposta": "Que proveito a pessoa tem de todo o seu trabalho (1:3)."}, {"pergunta": "O que é viver “abaixo do sol”?", "resposta": "É a vida como se vê daqui, neste mundo."}]}
+      ]
+    },
+    {
+      "titulo": "O rei que experimentou tudo",
+      "objetivo": "Acompanhar a busca dos capítulos 1 e 2 e ver onde ela termina.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "O que ele tentou", "itens": [{"ref": "1:16-18", "titulo": "Conhecimento", "texto": "Ficou mais sábio do que todos, e a angústia aumentou."}, {"ref": "2:1-3", "titulo": "Riso e vinho", "texto": "Achou graça por um tempo, e não bastou."}, {"ref": "2:4-6", "titulo": "Grandes obras", "texto": "Casas, vinhas, jardins e tanques de água."}, {"ref": "2:7-8", "titulo": "Riqueza", "texto": "Rebanhos, prata, ouro e cantores."}, {"ref": "2:10-11", "titulo": "O balanço", "texto": "Não negou nada a si mesmo, e viu que não havia proveito."}]},
+        {"tipo": "cena", "de": "ECC-jardins", "legenda": "O rei olha os jardins e os tanques que construiu.", "ref": "2:4-6"},
+        {"tipo": "verso", "ref": "Eclesiastes 2:10-11"},
+        {"tipo": "texto", "titulo": "Três coisas que incomodam", "paragrafos": ["O sábio e o tolo morrem do mesmo jeito (2:16). Tudo o que ele juntou vai ficar para outra pessoa, e ninguém sabe se ela será sábia ou tola (2:18-19). E, de noite, o coração de quem só trabalha não descansa (2:23)."]},
+        {"tipo": "texto", "titulo": "A primeira luz", "paragrafos": ["Depois de tudo isso, ele descobre uma coisa boa e simples: comer, beber e ter alegria no trabalho. E diz de onde isso vem: “da mão de Deus” (2:24)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A forma do livro", "texto": "Não há acordo sobre como dividir Eclesiastes. Ele mistura memórias, poemas e provérbios. Por isso, não estranhe se o assunto mudar de repente.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o rei construiu?", "resposta": "Casas, vinhas, jardins e tanques (2:4-6)."}, {"pergunta": "De onde vem a alegria no trabalho?", "resposta": "Da mão de Deus (2:24)."}]}
+      ]
+    },
+    {
+      "titulo": "Tempo, companhia e dinheiro",
+      "objetivo": "Ler o poema do tempo e os conselhos dos capítulos 3 a 6.",
+      "blocos": [
+        {"tipo": "cena", "de": "ECC-tempo", "legenda": "Tempo de plantar e tempo de colher o que foi plantado.", "ref": "3:1-2"},
+        {"tipo": "verso", "ref": "Eclesiastes 3:1-4"},
+        {"tipo": "texto", "titulo": "Quatorze pares", "paragrafos": ["O poema tem quatorze pares: nascer e morrer, chorar e rir, calar e falar (3:2-8). Ele não manda fazer cada coisa. Mostra que a vida tem horas diferentes e que não controlamos todas."]},
+        {"tipo": "texto", "titulo": "Eternidade no coração", "paragrafos": ["Deus fez tudo belo ao seu tempo e pôs no coração humano a sensação de eternidade. Mesmo assim, ninguém entende toda a obra dele (3:11). Queremos o quadro inteiro e só vemos um pedaço."]},
+        {"tipo": "cena", "de": "ECC-dois", "legenda": "Se um cair, o outro levanta o companheiro.", "ref": "4:9-10"},
+        {"tipo": "tabela", "titulo": "Conselhos dos capítulos 4 a 6", "colunas": ["Assunto", "O que ele viu", "Onde ler"], "linhas": [["Injustiça", "Os oprimidos choram, e ninguém os consola", "(4:1)"], ["Descanso", "Uma mão cheia com descanso vale mais que duas cheias de correria", "(4:6)"], ["Amizade", "Dois são melhores do que um", "(4:9-12)"], ["Culto", "Chegar para ouvir e falar pouco", "(5:1-2)"], ["Promessa", "Melhor não prometer do que prometer e não cumprir", "(5:4-5)"], ["Dinheiro", "Quem ama o dinheiro nunca acha que tem bastante", "(5:10)"], ["Morte", "Ninguém leva nada na mão", "(5:15)"]]},
+        {"tipo": "texto", "titulo": "O cordão de três dobras", "paragrafos": ["O versículo fala de companhia e de ajuda no perigo (4:12). Muita gente o usa em casamentos, com Deus como a terceira dobra. É uma boa aplicação, mas o texto fala de qualquer companheiro."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus pôs no coração humano?", "resposta": "A sensação de eternidade (3:11)."}, {"pergunta": "Por que dois são melhores do que um?", "resposta": "Porque, se um cair, o outro o levanta (4:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Viver sem ter todas as respostas",
+      "objetivo": "Ver o que o Pregador ensina sobre injustiça, morte, alegria e velhice.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 7 a 12", "itens": [{"ref": "7:2-4", "titulo": "A casa do luto", "texto": "Pensar na morte ensina a viver."}, {"ref": "7:14", "titulo": "Dia bom e dia ruim", "texto": "Alegrar-se em um e refletir no outro."}, {"ref": "8:14", "titulo": "A vida nem sempre é justa", "texto": "Há justos que sofrem o que os maus mereciam."}, {"ref": "9:11", "titulo": "Nem sempre vence o mais rápido", "texto": "O imprevisto alcança a todos."}, {"ref": "9:14-16", "titulo": "O pobre sábio", "texto": "Salvou a cidade, e ninguém se lembrou dele."}, {"ref": "11:1-6", "titulo": "Fazer o bem mesmo sem saber", "texto": "Quem só olha o vento nunca semeia."}, {"ref": "12:1-7", "titulo": "Lembrar do Criador cedo", "texto": "Antes que as forças acabem."}]},
+        {"tipo": "cena", "de": "ECC-mesa", "legenda": "Pão, família e alegria, como presente de Deus.", "ref": "9:7-9"},
+        {"tipo": "texto", "titulo": "Sete vezes a alegria", "paragrafos": ["O livro volta várias vezes ao mesmo conselho: aproveitar com gratidão a comida, o trabalho e a família (2:24; 3:12-13; 3:22; 5:18-19; 8:15; 9:7-9; 11:9). Não é fugir da realidade. É receber o dia como presente."]},
+        {"tipo": "texto", "titulo": "O que ele diz dos mortos", "paragrafos": ["“os mortos não sabem coisa alguma” (9:5). Ele fala do que se vê abaixo do sol: quem morreu já não participa do que se faz aqui (9:6). A Bíblia fala mais sobre a ressurreição em outros livros, como em 1 Coríntios 15:54."]},
+        {"tipo": "cena", "de": "ECC-velhice", "legenda": "O idoso e o jovem: lembrar do Criador desde cedo.", "ref": "12:1"},
+        {"tipo": "tabela", "titulo": "O poema da velhice", "colunas": ["Imagem", "O que muitos leitores entendem"], "linhas": [["Os guardas da casa tremem (12:3)", "As mãos e os braços"], ["Os moedores são poucos (12:3)", "Os dentes"], ["Os que olham pelas janelas escurecem (12:3)", "Os olhos"], ["A amendoeira floresce (12:5)", "Os cabelos brancos"], ["O vaso se quebra junto à fonte (12:6)", "A morte"]]},
+        {"tipo": "texto", "titulo": "Uma leitura possível", "paragrafos": ["O texto não explica as imagens. A leitura da tabela é antiga e comum, mas não é a única. O sentido geral é claro: a força passa, e o tempo de lembrar de Deus é agora."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que acontece com quem só olha o vento?", "resposta": "Nunca semeia (11:4)."}, {"pergunta": "Quando devemos lembrar do Criador?", "resposta": "Nos dias da juventude (12:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Eclesiastes ensina e como ensinar",
+      "objetivo": "Entender a conclusão do livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Eclesiastes 12:13-14"},
+        {"tipo": "texto", "titulo": "Leia até o fim", "paragrafos": ["Quem para no meio pode achar que nada vale a pena. O final responde: temer a Deus e guardar os mandamentos. Se Deus vai julgar cada obra, então o que fazemos importa."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu o final?", "texto": "Muitos estudiosos, mas não todos, pensam que os versículos 12:9-14 foram acrescentados por outra pessoa. De qualquer modo, eles fazem parte do livro e fecham o assunto.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro para uma festa", "texto": "Eclesiastes é um dos cinco rolos que os judeus ligam a datas do ano. Em algumas comunidades, ele é lido em público na festa das Cabanas.", "fontes": [2]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "5:19", "titulo": "Tudo é presente", "texto": "Os bens e a alegria de usá-los vêm de Deus."}, {"ref": "7:20", "titulo": "Ninguém é justo o tempo todo", "texto": "Não há quem faça o bem e nunca peque."}, {"ref": "8:17", "titulo": "Não sabemos tudo", "texto": "Nem o sábio entende toda a obra de Deus."}, {"ref": "12:14", "titulo": "Haverá julgamento", "texto": "Até o que está escondido será visto."}]},
+        {"tipo": "tabela", "titulo": "Eclesiastes e o Novo Testamento", "colunas": ["Em Eclesiastes", "Em outro livro", "O que é dito"], "linhas": [["(2:18-19)", "Lucas 12:16-20", "O rico juntou muito e morreu naquela noite"], ["(5:15)", "Mateus 6:19-20", "Tesouros na terra e no céu"], ["(1:2)", "Romanos 8:20-21", "A criação sujeita à futilidade, com esperança"], ["(6:12)", "Tiago 4:14", "A vida é como um vapor"], ["(12:14)", "2 Coríntios 5:10", "Todos diante do Tribunal de Cristo"], ["(2:11)", "1 Coríntios 15:58", "No Senhor, o trabalho não é vão"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você achou que ia te deixar feliz, e não deixou?”"}, {"ref": "2:1-11", "titulo": "Leia a busca do rei", "texto": "Façam a lista do que ele tentou."}, {"ref": "3:1-8", "titulo": "Leia o poema do tempo", "texto": "Em que tempo cada um está hoje?"}, {"ref": "12:13-14", "titulo": "Leia a conclusão", "texto": "O que muda quando Deus entra na conta?"}, {"titulo": "Feche com um passo", "texto": "Agradeça todo dia por uma coisa simples."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use uma frase solta como se fosse a palavra final do livro. O Pregador pensa em voz alta e só conclui no fim.", "O livro fala de cansaço e de vontade de desistir (2:17). Se alguém da turma se vir nisso, escute com calma e ajude a buscar apoio. No Brasil, o CVV atende de graça pelo telefone 188.", "A frase sobre a mulher (7:28) é uma observação do Pregador sobre a sua busca. Não serve para diminuir as mulheres. O versículo seguinte fala de todos (7:29)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a conclusão do livro?", "resposta": "Temer a Deus e guardar os mandamentos dele (12:13)."}, {"pergunta": "O que o Novo Testamento diz do trabalho no Senhor?", "resposta": "Que não é vão (1 Coríntios 15:58)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Ecclesiastes", "url": "https://en.wikipedia.org/wiki/Ecclesiastes"},
+    {"nome": "Wikipédia em inglês, Five Megillot", "url": "https://en.wikipedia.org/wiki/Five_Megillot"}
+  ]
+}
