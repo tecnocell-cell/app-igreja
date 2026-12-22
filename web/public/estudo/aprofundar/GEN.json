@@ -1,0 +1,188 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber que tipo de livro é Gênesis, como ele se divide e o que se sabe sobre quem o escreveu.",
+      "blocos": [
+        { "tipo": "cena", "de": "GEN-luz", "legenda": "Deus disse: haja luz.", "ref": "1:1-3" },
+        { "tipo": "texto", "titulo": "Do mundo inteiro a uma família", "paragrafos": [
+          "Gênesis significa “origem”. O livro começa com Deus criando os céus e a terra (1:1) e termina com José num caixão, no Egito (50:26). Entre um ponto e outro, conta de onde vieram o mundo, o pecado, os povos e a família de Israel.",
+          "Há duas partes bem diferentes. Os capítulos 1 a 11 falam da humanidade toda. Os capítulos 12 a 50 falam de quatro gerações de uma só família: Abraão, Isaque, Jacó e José. A primeira parte mostra o problema. A segunda mostra Deus começando a resolvê-lo, com uma promessa."
+        ] },
+        { "tipo": "verso", "ref": "Gênesis 1:1" },
+        { "tipo": "tabela", "titulo": "As duas partes, lado a lado", "colunas": ["", "Capítulos 1 a 11", "Capítulos 12 a 50"], "linhas": [
+          ["Quem", "Toda a humanidade", "A família de Abraão"],
+          ["Onde", "Éden, Ararate, Sinear", "Harã, Canaã, Egito"],
+          ["Assunto", "Criação, queda, dilúvio, Babel", "Promessa de terra, descendência e bênção"],
+          ["Como termina", "Povos espalhados pela terra", "Setenta pessoas morando no Egito"]
+        ] },
+        { "tipo": "texto", "titulo": "A frase que organiza o livro", "paragrafos": [
+          "O próprio livro marca as suas partes com uma frase que se repete: “Estas são as gerações de…”. Ela aparece com Noé (6:9), com Terá, pai de Abraão (11:27), e com Jacó (37:2), entre outros. Quando você a encontrar, saiba que uma nova parte da história está começando."
+        ] },
+        { "tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O texto de Gênesis não diz o nome do autor. A tradição judaica e a cristã ligam a Moisés os cinco primeiros livros da Bíblia." },
+        { "tipo": "nota", "marca": "debate", "titulo": "O que os estudiosos discutem", "texto": "Muitos pesquisadores entendem que o livro reuniu relatos de épocas diferentes, e não concordam entre si sobre as datas. Outros defendem a origem em Moisés. Por isso, desconfie de quem dá uma data exata como certeza.", "fontes": [1] },
+        { "tipo": "perguntas", "itens": [
+          { "pergunta": "Do que tratam os capítulos 1 a 11, e do que tratam os capítulos 12 a 50?", "resposta": "Da humanidade toda; depois, da família de Abraão." },
+          { "pergunta": "Que frase mostra que uma nova parte começou?", "resposta": "“Estas são as gerações de…”, como em 6:9 e 11:27." }
+        ] }
+      ]
+    },
+    {
+      "titulo": "As origens, passo a passo",
+      "objetivo": "Seguir os capítulos 1 a 11 na ordem e entender como o pecado se espalha e como Deus responde.",
+      "blocos": [
+        { "tipo": "cena", "de": "GEN-jardim", "legenda": "O jardim, com o rio que o regava.", "ref": "2:8-10" },
+        { "tipo": "passos", "titulo": "Capítulos 1 a 11", "itens": [
+          { "ref": "1:1-2:3", "titulo": "Deus cria", "texto": "Deus fala, e as coisas passam a existir. Em seis dias ele forma e enche o mundo, e no sétimo descansa. Homem e mulher são criados à imagem de Deus (1:27)." },
+          { "ref": "2:4-25", "titulo": "O jardim", "texto": "O homem recebe um trabalho, lavrar e guardar o jardim (2:15), e um limite: não comer da árvore do conhecimento do bem e do mal (2:17)." },
+          { "ref": "3", "titulo": "A queda", "texto": "A mulher e o homem comem do fruto. Vêm a vergonha, o medo e a culpa jogada no outro. Deus anuncia as consequências, mas também veste os dois (3:21)." },
+          { "ref": "4-5", "titulo": "O pecado dentro de casa", "texto": "Caim mata Abel, o próprio irmão (4:8). No capítulo 5, quase toda vida termina com a mesma frase: “e morreu”. A exceção é Enoque, que Deus levou (5:24)." },
+          { "ref": "6-9", "titulo": "O dilúvio", "texto": "A terra se enche de violência (6:13). Deus salva Noé, a família dele e os animais na arca. Depois faz um pacto com toda criatura viva, e o sinal é o arco nas nuvens (9:13)." },
+          { "ref": "10-11", "titulo": "Os povos e Babel", "texto": "As pessoas querem fazer um nome para si e não se espalhar (11:4). Deus confunde a língua delas, e elas se espalham. A lista de nomes que vem depois chega até Abrão (11:26)." }
+        ] },
+        { "tipo": "cena", "de": "GEN-babel", "legenda": "A cidade e a torre feitas de tijolos.", "ref": "11:3-4" },
+        { "tipo": "barras", "titulo": "De Adão a Noé, contando os anos do capítulo 5", "unidade": "anos desde a criação de Adão", "marca": { "em": 1656, "nome": "Dilúvio" }, "itens": [
+          { "nome": "Adão", "de": 0, "ate": 930 }, { "nome": "Sete", "de": 130, "ate": 1042 }, { "nome": "Enos", "de": 235, "ate": 1140 },
+          { "nome": "Cainã", "de": 325, "ate": 1235 }, { "nome": "Maalalel", "de": 395, "ate": 1290 }, { "nome": "Jarede", "de": 460, "ate": 1422 },
+          { "nome": "Enoque", "de": 622, "ate": 987 }, { "nome": "Matusalém", "de": 687, "ate": 1656 }, { "nome": "Lameque", "de": 874, "ate": 1651 },
+          { "nome": "Noé", "de": 1056, "ate": 2006 }
+        ], "nota": "O gráfico só soma os números do texto (cap. 5), (7:6) e (9:29). Manuscritos antigos, como a tradução grega, trazem alguns números diferentes. E muitos estudiosos pensam que listas assim podem pular gerações. Não use a soma para datar a criação." },
+        { "tipo": "cena", "de": "GEN-arca", "legenda": "Depois do dilúvio, o arco nas nuvens.", "ref": "9:12-17" },
+        { "tipo": "texto", "titulo": "O dilúvio em números", "paragrafos": [
+          "A arca tinha 300 côvados de comprimento, 50 de largura e 30 de altura (6:15). Contando o côvado com cerca de 45 centímetros, dá mais ou menos 135 por 22 por 13 metros.",
+          "A chuva durou 40 dias (7:12), e as águas dominaram por 150 dias (7:24). Do começo (7:11) até a terra secar (8:14) passou um ano e dez dias, pelas datas do próprio texto."
+        ] },
+        { "tipo": "nota", "marca": "historia", "titulo": "Outros povos também falavam de um dilúvio", "texto": "Tabuinhas de barro da Mesopotâmia, como a de Gilgamesh, que está no Museu Britânico, contam de um homem salvo num barco. Essa cópia é do século 7 a.C., e a história é mais antiga. Há semelhanças com Gênesis e uma grande diferença: em Gênesis há um só Deus, e o motivo é a maldade e a violência humana (6:5).", "fontes": [2] },
+        { "tipo": "perguntas", "itens": [
+          { "pergunta": "Quanto tempo Noé ficou na arca, do início do dilúvio até a terra secar?", "resposta": "Um ano e dez dias (compare 7:11 com 8:14)." },
+          { "pergunta": "O que o povo de Babel queria?", "resposta": "Fazer um nome para si e não ser espalhado (11:4). Em 12:2 é Deus quem promete engrandecer o nome de Abrão." }
+        ] }
+      ]
+    },
+    {
+      "titulo": "Abraão, Isaque e Jacó, passo a passo",
+      "objetivo": "Acompanhar a promessa de Deus passando de pai para filho, em meio a acertos e falhas.",
+      "blocos": [
+        { "tipo": "verso", "ref": "Gênesis 12:2-3" },
+        { "tipo": "texto", "titulo": "Três promessas", "paragrafos": [
+          "Deus promete a Abrão uma terra (12:7), uma grande nação e bênção para todas as famílias da terra (12:3). O problema aparece cedo: Sarai é estéril (11:30). Daí em diante, a pergunta da história é: como Deus vai cumprir?"
+        ] },
+        { "tipo": "cena", "de": "GEN-estrelas", "legenda": "Abrão olha as estrelas que não consegue contar.", "ref": "15:5" },
+        { "tipo": "linha", "titulo": "A vida de Abraão, pela idade dele", "itens": [
+          { "quando": "75 anos", "nome": "Sai de Harã", "ref": "12:4" },
+          { "quando": "86 anos", "nome": "Nasce Ismael, filho de Agar", "ref": "16:16" },
+          { "quando": "99 anos", "nome": "O pacto e o novo nome", "ref": "17:1" },
+          { "quando": "100 anos", "nome": "Nasce Isaque", "ref": "21:5" },
+          { "quando": "137 anos", "nome": "Morre Sara, com 127", "ref": "23:1" },
+          { "quando": "160 anos", "nome": "Nascem Esaú e Jacó", "ref": "25:26" },
+          { "quando": "175 anos", "nome": "Morre Abraão", "ref": "25:7" }
+        ], "nota": "Foram 25 anos entre a saída de Harã e o nascimento de Isaque. As idades de 137 e 160 saem da conta com as de Sara (17:17) e de Isaque (25:26)." },
+        { "tipo": "passos", "titulo": "Capítulos 12 a 36", "itens": [
+          { "ref": "12-14", "titulo": "O chamado", "texto": "Abrão obedece e parte. Mas, no Egito, tem medo e esconde que Sarai é sua mulher (12:13). A Bíblia não disfarça as falhas dele." },
+          { "ref": "15-17", "titulo": "O pacto", "texto": "Abrão crê, e Deus considera isso por justiça (15:6). Ele e Sarai tentam resolver a espera por meio de Agar. Deus confirma que o filho virá de Sara." },
+          { "ref": "18-19", "titulo": "Sodoma", "texto": "Abraão pede pelos justos da cidade, até chegar a dez (18:32). Sodoma e Gomorra são destruídas, e Ló é salvo." },
+          { "ref": "21-22", "titulo": "Isaque", "texto": "O filho nasce no tempo que Deus tinha dito. Mais tarde Deus prova Abraão no monte, e um carneiro é oferecido no lugar de Isaque (22:13)." },
+          { "ref": "23-26", "titulo": "A geração seguinte", "texto": "Abraão compra uma caverna em Hebrom para sepultar Sara. Isaque se casa com Rebeca, e Deus repete a ele a promessa (26:4)." },
+          { "ref": "27-31", "titulo": "Jacó foge", "texto": "Jacó engana o pai e foge de Esaú. Em Betel, sonha com a escada e recebe a mesma promessa (28:14). Em Harã, é ele o enganado, e serve vinte anos a Labão (31:41)." },
+          { "ref": "32-36", "titulo": "Jacó vira Israel", "texto": "Ele luta a noite toda, sai mancando e recebe o nome de Israel (32:28). Esaú, de quem tinha medo, corre para abraçá-lo (33:4)." }
+        ] },
+        { "tipo": "cena", "de": "GEN-escada", "legenda": "Jacó sonha com a escada e os anjos.", "ref": "28:11-13" },
+        { "tipo": "tabela", "titulo": "Os doze filhos de Jacó (35:23-26)", "colunas": ["Mãe", "Filhos"], "linhas": [
+          ["Lia", "Rúben, Simeão, Levi, Judá, Issacar e Zebulom"],
+          ["Raquel", "José e Benjamim"],
+          ["Bila, serva de Raquel", "Dã e Naftali"],
+          ["Zilpa, serva de Lia", "Gade e Aser"]
+        ] },
+        { "tipo": "perguntas", "itens": [
+          { "pergunta": "Quantos anos Abraão esperou, da saída de Harã até Isaque nascer?", "resposta": "25 anos: de 75 (12:4) a 100 (21:5)." },
+          { "pergunta": "A quem Deus repete a promessa feita a Abraão?", "resposta": "A Isaque (26:4) e a Jacó (28:14)." }
+        ] }
+      ]
+    },
+    {
+      "titulo": "José, os lugares e a história",
+      "objetivo": "Seguir José até o Egito, ver os lugares no mapa e separar o que o texto diz do que a arqueologia encontrou.",
+      "blocos": [
+        { "tipo": "cena", "de": "GEN-vendido", "legenda": "José é tirado da cisterna e vendido aos mercadores.", "ref": "37:28" },
+        { "tipo": "passos", "titulo": "Capítulos 37 a 50", "itens": [
+          { "ref": "37", "titulo": "Vendido", "texto": "José tem 17 anos (37:2). Os irmãos o vendem por vinte peças de prata (37:28) e fazem o pai pensar que ele morreu." },
+          { "ref": "38", "titulo": "Judá e Tamar", "texto": "A história para e mostra uma falha grave de Judá. Dele e de Tamar nasce Perez, que aparece na família de Jesus (Mateus 1:3)." },
+          { "ref": "39-40", "titulo": "Escravo e preso", "texto": "José recusa a mulher de Potifar e vai preso por uma acusação falsa. O texto repete que o SENHOR estava com ele (39:21)." },
+          { "ref": "41", "titulo": "Governador", "texto": "Aos 30 anos (41:46) ele explica o sonho de Faraó: sete anos de fartura e sete de fome. Passaram-se 13 anos desde que foi vendido." },
+          { "ref": "42-45", "titulo": "O reencontro", "texto": "Os irmãos vêm comprar trigo. Judá, que tinha sugerido a venda (37:27), agora se oferece como escravo no lugar de Benjamim (44:33). José se revela." },
+          { "ref": "46-50", "titulo": "A família no Egito", "texto": "Jacó desce com os seus, setenta pessoas ao todo (46:27), e vive ali 17 anos. José perdoa os irmãos e morre aos 110 anos (50:26)." }
+        ] },
+        { "tipo": "cena", "de": "GEN-celeiros", "legenda": "José junta o trigo dos anos de fartura.", "ref": "41:47-49" },
+        { "tipo": "mapa", "titulo": "Os caminhos de Gênesis", "area": [29.3, 28.3, 48.6, 38.2],
+          "rotas": [
+            { "nome": "Terá e Abrão: de Ur a Harã e a Canaã", "cor": "#a3271f", "pontos": [[46.1, 30.96], [44.6, 32.3], [42.6, 33.9], [40.5, 35], [39.03, 36.87], [37.4, 35.6], [36.4, 33.6], [35.6, 32.5], [35.28, 32.21], [35.1, 31.53]] },
+            { "nome": "José e depois Jacó: de Canaã ao Egito", "cor": "#1d4f91", "pontos": [[35.24, 32.41], [34.79, 31.24], [33.4, 30.9], [31.82, 30.79]] }
+          ],
+          "lugares": [
+            { "nome": "Ur", "em": [46.1, 30.96], "lado": "e" }, { "nome": "Harã", "em": [39.03, 36.87], "lado": "c" }, { "nome": "Siquém", "em": [35.28, 32.21], "lado": "d" },
+            { "nome": "Hebrom", "em": [35.1, 31.53], "lado": "d" }, { "nome": "Gósen", "em": [31.82, 30.79], "lado": "b" }
+          ],
+          "nota": "Mapa simplificado. O caminho exato entre os lugares é aproximado. Em linha reta são cerca de 920 km de Ur a Harã e 620 km de Harã a Siquém. O local de Gósen é o leste do delta do Nilo, sem limites certos." },
+        { "tipo": "nota", "marca": "debate", "titulo": "Onde ficava Ur?", "texto": "A maioria aponta para Tell el-Muqayyar, no sul do Iraque, escavada por Leonard Woolley a partir de 1922. Lá existe até hoje a base de um grande templo em degraus, mandado fazer pelo rei Ur-Nammu. Alguns estudiosos preferem um lugar mais ao norte, perto de Harã.", "fontes": [3, 4] },
+        { "tipo": "nota", "marca": "historia", "titulo": "Famílias de fora entrando no Egito", "texto": "No túmulo de Khnumhotep II, em Beni Hasan, uma pintura mostra um grupo de asiáticos chegando ao Egito, no sexto ano do rei Senusret II, por volta de 1900 a.C. Ela não mostra a família de Jacó. Mostra que viagens assim aconteciam.", "fontes": [5] },
+        { "tipo": "nota", "marca": "historia", "titulo": "Estrangeiros no delta do Nilo", "texto": "Em Tell el-Dab’a, a antiga Aváris, no leste do delta, morou uma população vinda de Canaã. É na região leste do delta que costumam situar Gósen. Nada achado ali traz o nome de José.", "fontes": [6, 7] },
+        { "tipo": "nota", "marca": "historia", "titulo": "O nome Israel numa pedra do Egito", "texto": "A pedra do faraó Merneptá, de cerca de 1208 a.C., tem a menção mais antiga de Israel fora da Bíblia que a maioria aceita. Ela é de muito depois de Jacó, mas mostra que o povo já era conhecido em Canaã.", "fontes": [8] },
+        { "tipo": "nota", "marca": "historia", "titulo": "A caverna de Macpela", "texto": "Em Hebrom há um grande muro do tempo de Herodes em volta do lugar que a tradição aponta como a sepultura de Abraão, Sara, Isaque, Rebeca, Jacó e Lia (49:31). O muro é antigo e está de pé. A identificação do lugar vem da tradição.", "fontes": [9] },
+        { "tipo": "perguntas", "itens": [
+          { "pergunta": "Quantos anos se passaram entre José ser vendido e virar governador?", "resposta": "13 anos: de 17 (37:2) a 30 (41:46)." },
+          { "pergunta": "A arqueologia já achou o nome de Abraão ou de José?", "resposta": "Não há achado aceito com o nome deles. O que existe ajuda a entender a época e os lugares." }
+        ] }
+      ]
+    },
+    {
+      "titulo": "O que Gênesis ensina e como ensinar",
+      "objetivo": "Reunir os temas do livro, ver como o Novo Testamento usa Gênesis e preparar a aula.",
+      "blocos": [
+        { "tipo": "cena", "de": "GEN-abraco", "legenda": "José abraça Benjamim diante dos irmãos.", "ref": "45:14-15" },
+        { "tipo": "verso", "ref": "Gênesis 50:20" },
+        { "tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [
+          { "ref": "1:26-28", "titulo": "Todo ser humano tem valor", "texto": "Homem e mulher foram criados à imagem de Deus. Isso vale para qualquer pessoa, antes de ela fazer alguma coisa." },
+          { "ref": "3:14-19", "titulo": "O pecado estraga tudo", "texto": "Ele atinge a relação com Deus, com o outro e com a terra. Os capítulos 4 a 11 mostram o estrago crescendo." },
+          { "ref": "15:1-6", "titulo": "Deus promete, e a pessoa crê", "texto": "Abraão não foi aceito por ser perfeito. Ele creu no SENHOR, e isso foi considerado como justiça." },
+          { "ref": "45:4-8", "titulo": "Deus age no meio do mal", "texto": "José não diz que a maldade dos irmãos foi boa. Diz que eles planejaram o mal e que Deus o encaminhou para o bem (50:20)." }
+        ] },
+        { "tipo": "tabela", "titulo": "Gênesis lido pelo Novo Testamento", "colunas": ["Em Gênesis", "No Novo Testamento", "O que é dito"], "linhas": [
+          ["(1:1)", "João 1:1-3", "Tudo foi feito por meio do Verbo"],
+          ["(cap. 3)", "Romanos 5:12-19", "Por um homem entrou o pecado; por um só, Jesus Cristo, vem a graça"],
+          ["(12:3)", "Gálatas 3:8", "A bênção às nações anunciada a Abraão"],
+          ["(14:18)", "Hebreus 7:1-3", "Melquisedeque, comparado ao Filho de Deus"],
+          ["(15:6)", "Romanos 4:3", "Abraão creu, e isso lhe foi contado como justiça"],
+          ["(22:1-14)", "Hebreus 11:17-19", "A fé de Abraão ao oferecer Isaque"],
+          ["(49:9-10)", "Apocalipse 5:5", "O Leão da tribo de Judá"]
+        ] },
+        { "tipo": "nota", "marca": "tradicao", "titulo": "A primeira boa notícia", "texto": "Desde os primeiros séculos, muitos cristãos leem em Gênesis 3:15 o primeiro anúncio do Salvador, que venceria a serpente. É uma leitura de fé, feita à luz do Novo Testamento. O versículo em si fala da descendência da mulher, sem dizer um nome." },
+        { "tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [
+          { "titulo": "Abra com uma pergunta", "texto": "“Por que o mundo é tão bonito e tão quebrado ao mesmo tempo?” Ouça duas ou três respostas." },
+          { "ref": "1:26-31", "titulo": "Leia a criação", "texto": "Peça à turma que ache quantas vezes o texto diz que Deus viu que era bom." },
+          { "ref": "3:8-13", "titulo": "Leia a queda", "texto": "Quem culpa quem? Compare com o que fazemos hoje." },
+          { "ref": "12:1-4", "titulo": "Leia a promessa", "texto": "Marque a palavra “todas” em “todas as famílias da terra”." },
+          { "ref": "50:15-21", "titulo": "Feche com José", "texto": "Pergunte: a quem você precisa perdoar? Ore com a turma." }
+        ] },
+        { "tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": [
+          "O texto não diz que o fruto era uma maçã. Diz só “fruto” (3:6). Também não diz quantos anos Noé levou para construir a arca, nem a idade de Isaque quando subiu o monte. Quando não estiver escrito, diga: “a Bíblia não conta”.",
+          "Diferencie sempre três coisas: o que está escrito, o que a tradição ensina e o que os estudiosos ainda discutem."
+        ] },
+        { "tipo": "perguntas", "itens": [
+          { "pergunta": "O que José quis dizer em 50:20?", "resposta": "Os irmãos pensaram o mal, e Deus o encaminhou para o bem, para conservar muita gente viva." },
+          { "pergunta": "Onde o Novo Testamento cita a fé de Abraão?", "resposta": "Em Romanos 4:3 e Hebreus 11:17-19, entre outros." }
+        ] }
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Universidade Yale, curso aberto de Bíblia Hebraica, aula 5 (Gênesis e a crítica bíblica)", "url": "https://oyc.yale.edu/node/1728"},
+    {"nome": "Wikipédia em inglês, Gilgamesh flood myth (tabuinha K.3375 do Museu Britânico)", "url": "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"},
+    {"nome": "Wikipédia em inglês, Ur of the Chaldees", "url": "https://en.wikipedia.org/wiki/Ur_of_the_Chaldees"},
+    {"nome": "Revista Archaeology, The Ziggurat Endures", "url": "https://archaeology.org/issues/online/letters-from/letter-from-iraq-the-ziggurat-endures/"},
+    {"nome": "Wikipédia em inglês, Khnumhotep II", "url": "https://en.wikipedia.org/wiki/Khnumhotep_II"},
+    {"nome": "Wikipédia em inglês, Avaris", "url": "https://en.wikipedia.org/wiki/Avaris"},
+    {"nome": "Wikipédia em inglês, Land of Goshen", "url": "https://en.wikipedia.org/wiki/Land_of_Goshen"},
+    {"nome": "Wikipédia em inglês, Merneptah Stele", "url": "https://en.wikipedia.org/wiki/Merneptah_Stele"},
+    {"nome": "Biblical Archaeology Society, Patriarchal Burial Site Explored for First Time in 700 Years", "url": "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"}
+  ]
+}

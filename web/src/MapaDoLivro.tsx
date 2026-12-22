@@ -1,4 +1,6 @@
 import { useState, type CSSProperties } from "react";
+import { Link } from "react-router";
+import { COM_ESTUDO } from "./aprofundar";
 import { Icone } from "./componentes";
 import { imprimirMapa } from "./imprimirMapa";
 import { corDoMapa, imagemDoMapa, passagemDaParte, type Mapas } from "./mapas";
@@ -73,6 +75,12 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
         <section><h3>Na aula, na célula e na pregação</h3><p>{m.aula}</p></section>
         <section><h3>3 perguntas para o grupo</h3><ol className="mapa-perguntas">{m.perguntas.map((p) => <li key={p}>{p}</li>)}</ol></section>
       </div>
+      {COM_ESTUDO.includes(livro) && (
+        <Link className="aprofundar-convite" to={`/panorama/aprofundar/${livro}`}>
+          <span><strong>Continue o estudo: mais 5 páginas</strong><span>{nome} passo a passo, com mapa, linha do tempo e perguntas com resposta.</span></span>
+          <Icone nome="avancar" />
+        </Link>
+      )}
       <BotaoImprimir pagina={m.pagina} nome={nome} />
       <p className="discreto miudo">{mapas.credito}</p>
     </div>

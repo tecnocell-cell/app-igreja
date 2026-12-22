@@ -1,0 +1,55 @@
+import { useEffect, useState } from "react";
+import { carregarArquivo } from "./biblia";
+
+/**
+ * O estudo aprofundado: cinco páginas por livro, escritas para este app (public/estudo/aprofundar).
+ * O que vem de fora da Bíblia fica em notas marcadas, com a fonte. O texto bíblico nunca é copiado para cá:
+ * o bloco "verso" guarda só a referência, e a tela busca na Bíblia do app.
+ */
+export type Marca = "tradicao" | "debate" | "historia";
+export type Coordenada = [longitude: number, latitude: number];
+export interface PassoDoEstudo { ref?: string; titulo: string; texto: string }
+export interface MapaDoEstudo {
+  titulo: string;
+  /** Oeste, sul, leste, norte. */
+  area: [number, number, number, number];
+  rotas: { nome: string; cor: string; pontos: Coordenada[] }[];
+  /** O lado do nome: direita, esquerda, em cima, embaixo. */
+  lugares: { nome: string; em: Coordenada; lado: "d" | "e" | "c" | "b" }[];
+  nota?: string;
+}
+export type Bloco =
+  | { tipo: "texto"; titulo: string; paragrafos: string[] }
+  | { tipo: "verso"; ref: string }
+  | { tipo: "gravura"; de: string }
+  /** Desenho próprio do app, em public/estudo/cenas, feito por web/desenhos. */
+  | { tipo: "cena"; de: string; legenda: string; ref: string }
+  | { tipo: "passos"; titulo: string; itens: PassoDoEstudo[] }
+  | { tipo: "tabela"; titulo: string; colunas: string[]; linhas: string[][] }
+  | { tipo: "linha"; titulo: string; itens: { quando: string; nome: string; ref?: string }[]; nota?: string }
+  | { tipo: "barras"; titulo: string; unidade: string; marca?: { em: number; nome: string }; itens: { nome: string; de: number; ate: number }[]; nota?: string }
+  | ({ tipo: "mapa" } & MapaDoEstudo)
+  /** `fontes` conta a partir de 1, como aparece na lista do fim. */
+  | { tipo: "nota"; marca: Marca; titulo: string; texto: string; fontes?: number[] }
+  | { tipo: "perguntas"; itens: { pergunta: string; resposta: string }[] };
+export interface PaginaDoEstudo { titulo: string; objetivo: string; blocos: Bloco[] }
+export interface EstudoAprofundado { paginas: PaginaDoEstudo[]; fontes: { nome: string; url: string }[] }
+
+export const NOME_DA_MARCA: Record<Marca, string> = { tradicao: "Tradição", debate: "Em debate", historia: "Fora da Bíblia" };
+
+/** Os livros que já têm as cinco páginas. */
+export const COM_ESTUDO: readonly string[] = ["GEN"];
+
+/** Indefinido enquanto carrega; `null` quando não abriu. */
+export function useEstudo(livro: string) {
+  const [estudo, setEstudo] = useState<EstudoAprofundado | null>();
+  useEffect(() => {
+    let atual = true;
+    carregarArquivo<EstudoAprofundado>(`/estudo/aprofundar/${livro}.json`).then(
+      (e) => atual && setEstudo(e),
+      () => atual && setEstudo(null),
+    );
+    return () => void (atual = false);
+  }, [livro]);
+  return estudo;
+}

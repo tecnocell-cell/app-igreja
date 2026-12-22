@@ -409,6 +409,16 @@ O material foi comprado pela igreja e **não vai para o repositório**. Fica em 
 `mapas.json` com o texto, uma figura por livro e `mapas.pdf`, o original. O servidor só entrega a quem entrou e foi aprovado, em
 `/api/mapas/`. Sem a pasta, o app funciona igual, sem os mapas. Em outro servidor, copie a pasta à mão.
 
+### Estudo aprofundado
+
+Cinco páginas por livro, em `/panorama/aprofundar/GEN`, com o convite no fim do mapa do livro. O texto é próprio do app e vai no
+repositório: `web/public/estudo/aprofundar/{ID}.json`, com os tipos em `web/src/aprofundar.ts`. Para somar um livro, crie o
+arquivo e ponha o ID em `COM_ESTUDO`. Regras do conteúdo: cada fato da Bíblia leva a referência; o versículo citado é só a
+referência, e a tela busca o texto na Bíblia Livre; o que vem de fora fica numa nota marcada (Tradição, Em debate ou Fora da
+Bíblia), com fonte aberta e lida. Nada de diálogo, cena ou detalhe que o texto não traz. As ilustrações são SVG
+feitos por código em `web/desenhos` (`node web/desenhos/gerar.mjs`), sempre a partir da passagem. `web/test/aprofundar.test.ts` confere
+as referências, as fontes e os mapas.
+
 ## Histórico e séries
 
 A série é um nome na mensagem (`mensagens.serie`); a ordem vem das datas na agenda. O histórico é a própria agenda: o que

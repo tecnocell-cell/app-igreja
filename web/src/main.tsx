@@ -28,6 +28,7 @@ import { TelaLicao } from "./Licao";
 import { ListaMensagens } from "./ListaMensagens";
 import { ModoPregacao } from "./ModoPregacao";
 import { PainelBiblia } from "./PainelBiblia";
+import { TelaAprofundar } from "./TelaAprofundar";
 import { TelaMapa, TelaMapas } from "./TelaMapas";
 import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
@@ -65,6 +66,11 @@ function RotaMapa() {
   return <TelaMapa key={id} id={id!} />;
 }
 
+function RotaAprofundar() {
+  const { id } = useParams();
+  return <TelaAprofundar key={id} id={id!} />;
+}
+
 function RotaRevista() {
   const { id } = useParams();
   return <TelaRevista key={id} id={id!} />;
@@ -93,6 +99,7 @@ function AppComConta() {
           <Route path="/panorama" element={<Panorama />} />
           <Route path="/panorama/mapas" element={<TelaMapas />} />
           <Route path="/panorama/mapas/:id" element={<RotaMapa />} />
+          <Route path="/panorama/aprofundar/:id" element={<RotaAprofundar />} />
           <Route path="/panorama/:etapa" element={<RotaEtapa />} />
           <Route path="/licao-da-semana" element={<TelaLicaoDaSemana />} />
           <Route path="/escola" element={<Escola />} />
