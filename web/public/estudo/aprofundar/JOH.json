@@ -1,0 +1,124 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber para que João escreveu e como o livro está organizado.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOH-pastor", "legenda": "“Eu sou o bom Pastor, e conheço as minhas.”", "ref": "10:14"},
+        {"tipo": "verso", "ref": "João 20:30-31"},
+        {"tipo": "texto", "titulo": "O livro diz para que foi escrito", "paragrafos": ["João escolheu alguns sinais entre muitos (20:30). Ele quer que o leitor creia que Jesus é o Cristo, o Filho de Deus, e tenha vida (20:31). Por isso, a pergunta de cada página é: quem é Jesus?"]},
+        {"tipo": "passos", "titulo": "O caminho do livro", "itens": [{"ref": "1:1-18", "titulo": "A abertura", "texto": "A Palavra se fez carne."}, {"ref": "1:19-12:50", "titulo": "Os sinais", "texto": "Jesus mostra quem é, diante do povo."}, {"ref": "13:1-20:31", "titulo": "A hora de Jesus", "texto": "A última noite, a cruz e a ressurreição."}, {"ref": "21:1-25", "titulo": "O encerramento", "texto": "Um encontro na praia."}]},
+        {"tipo": "texto", "titulo": "O começo antes de tudo", "paragrafos": ["Mateus e Lucas contam o nascimento de Jesus. João começa antes: “No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus” (1:1). Depois diz que a Palavra “se fez carne, e habitou entre nós” (1:14)."]},
+        {"tipo": "verso", "ref": "João 1:9-14"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O livro diz que o testemunho vem do “discípulo a quem Jesus amava” (21:20, 24), mas não dá o nome dele. A tradição antiga, desde Irineu, diz que é o apóstolo João. Os estudiosos não têm acordo sobre isso. Muitos datam o livro entre os anos 90 e 100, e o lugar mais citado é Éfeso.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um pedacinho muito antigo", "texto": "O papiro P52 tem partes de João 18 e é menor que a palma de muitas mãos: cerca de 9 por 6 centímetros. Costuma ser datado do século 2, mas a data exata é discutida. Ele está em Manchester, na Inglaterra.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que o livro foi escrito?", "resposta": "Para que creiamos que Jesus é o Cristo e tenhamos vida (20:31)."}, {"pergunta": "O que aconteceu com a Palavra?", "resposta": "Ela se fez carne e habitou entre nós (1:14)."}]}
+      ]
+    },
+    {
+      "titulo": "Sete sinais",
+      "objetivo": "Conhecer os milagres que João chama de sinais, dos capítulos 2 a 11.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Por que “sinal”?", "paragrafos": ["Um sinal aponta para algo maior. Em João, cada milagre mostra quem Jesus é. Depois do primeiro, “seus discípulos creram nele” (2:11)."]},
+        {"tipo": "tabela", "titulo": "Os sete sinais", "colunas": ["Sinal", "Lugar", "Onde ler"], "linhas": [["Água feita vinho", "Caná", "(2:1-11)"], ["O filho do oficial é curado de longe", "Caná e Cafarnaum", "(4:46-54)"], ["O homem doente havia 38 anos", "Tanque de Betesda", "(5:1-9)"], ["Pão para cinco mil homens", "Do outro lado do mar", "(6:1-14)"], ["Jesus anda sobre o mar", "Mar da Galileia", "(6:16-21)"], ["O cego de nascença", "Tanque de Siloé", "(9:1-7)"], ["Lázaro volta a viver", "Betânia", "(11:38-44)"]]},
+        {"tipo": "cena", "de": "JOH-cana", "legenda": "Os serventes enchem os seis vasos de pedra.", "ref": "2:6-8"},
+        {"tipo": "texto", "titulo": "A festa de Caná", "paragrafos": ["Faltou vinho no casamento. Maria disse aos serventes: “Fazei tudo quanto ele vos disser” (2:5). Eles encheram os vasos até a borda, e a água virou vinho bom (2:7-10)."]},
+        {"tipo": "cena", "de": "JOH-betesda", "legenda": "“Levanta-te, toma o teu leito, e anda.”", "ref": "5:8-9"},
+        {"tipo": "verso", "ref": "João 5:6-9"},
+        {"tipo": "cena", "de": "JOH-cego", "legenda": "O homem volta do tanque de Siloé vendo.", "ref": "9:7"},
+        {"tipo": "texto", "titulo": "“Eu era cego, e agora vejo”", "paragrafos": ["Os discípulos queriam saber de quem era a culpa. Jesus disse que não era pecado dele nem dos pais (9:2-3). O homem foi entendendo aos poucos: primeiro falou do “homem chamado Jesus” (9:11), depois disse que era profeta (9:17), e no fim o adorou (9:38)."]},
+        {"tipo": "mapa", "titulo": "Lugares do livro de João", "area": [34.6, 31.4, 36.2, 33.1], "rotas": [], "lugares": [{"nome": "Caná", "em": [35.34, 32.82], "lado": "e"}, {"nome": "Cafarnaum", "em": [35.575, 32.88], "lado": "d"}, {"nome": "Sicar", "em": [35.29, 32.21], "lado": "d"}, {"nome": "Jerusalém", "em": [35.22, 31.78], "lado": "e"}, {"nome": "Betânia", "em": [35.27, 31.77], "lado": "d"}], "nota": "Mapa simplificado. O lugar exato de Caná e de Sicar é discutido."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O tanque de Betesda", "texto": "João fala de cinco entradas cobertas (5:2). Escavações perto da Porta dos Leões, em Jerusalém, acharam ali os restos de dois tanques grandes.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O tanque de Siloé", "texto": "Em 2004, acharam em Jerusalém degraus de um grande tanque do tempo de Jesus. Moedas presas no reboco ajudaram a datar a obra. Ele foi usado até perto do ano 70.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual foi o primeiro sinal?", "resposta": "A água feita vinho, em Caná (2:11)."}, {"pergunta": "De quem era a culpa pela cegueira do homem?", "resposta": "De ninguém. Não foi pecado dele nem dos pais (9:3)."}]}
+      ]
+    },
+    {
+      "titulo": "Conversas que mudam a vida",
+      "objetivo": "Comparar Nicodemos e a mulher samaritana, nos capítulos 3 e 4.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOH-nicodemos", "legenda": "Nicodemos vem conversar com Jesus de noite.", "ref": "3:1-2"},
+        {"tipo": "verso", "ref": "João 3:3-6"},
+        {"tipo": "verso", "ref": "João 3:16-17"},
+        {"tipo": "cena", "de": "JOH-samaritana", "legenda": "“Dá-me de beber.” A conversa começa com um pedido simples.", "ref": "4:6-7"},
+        {"tipo": "tabela", "titulo": "Duas pessoas bem diferentes", "colunas": ["Pergunta", "Nicodemos", "A mulher samaritana"], "linhas": [["Quem era?", "Fariseu, um chefe dos judeus (3:1)", "Uma samaritana, sem nome no texto (4:7)"], ["Quando foi?", "De noite (3:2)", "Quase à hora sexta (4:6)"], ["O que Jesus ofereceu?", "Nascer de novo (3:3)", "Água viva (4:10)"], ["O que aconteceu depois?", "Defendeu Jesus e ajudou no sepultamento (7:50-51; 19:39)", "Chamou a cidade para ver Jesus (4:28-30)"]]},
+        {"tipo": "texto", "titulo": "A hora sexta", "paragrafos": ["Contando as horas desde o nascer do sol, como era comum, a hora sexta é perto do meio-dia. Nicodemos veio no escuro, e a mulher encontrou Jesus em plena luz."]},
+        {"tipo": "verso", "ref": "João 4:23-26"},
+        {"tipo": "texto", "titulo": "A mulher que chamou a cidade", "paragrafos": ["Ela deixou o vaso de água e foi contar a todos (4:28-29). Muitos samaritanos creram por causa dela (4:39). Depois ouviram o próprio Jesus e disseram: “verdadeiramente este é o Cristo, o Salvador do mundo” (4:42)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Dois montes", "texto": "A mulher fala de adorar “neste monte” (4:20). É o Gerizim, onde os samaritanos tiveram um templo, destruído pelo governante judeu João Hircano mais de cem anos antes de Jesus. Até hoje os samaritanos têm esse monte como santo.", "fontes": [5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O poço de Jacó", "texto": "Há um poço muito fundo perto de Nablus, na Cisjordânia, que judeus, samaritanos, cristãos e muçulmanos ligam a Jacó. Em 1935, mediram 41 metros de profundidade.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus disse a Nicodemos?", "resposta": "Que é preciso nascer de novo (3:3, 7)."}, {"pergunta": "Quem Deus procura para adorá-lo?", "resposta": "Quem adora em espírito e em verdade (4:23)."}, {"pergunta": "O que a mulher deixou para trás?", "resposta": "O seu vaso de água (4:28)."}]}
+      ]
+    },
+    {
+      "titulo": "“Eu sou”",
+      "objetivo": "Entender sete imagens que Jesus usou para falar de si mesmo.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Sete vezes “Eu sou”", "colunas": ["Jesus disse", "O que ele promete", "Onde ler"], "linhas": [["O pão da vida", "Quem vem a ele não terá fome", "(6:35)"], ["A luz do mundo", "Não andar em trevas", "(8:12)"], ["A porta", "Ser salvo e achar pasto", "(10:9)"], ["O bom Pastor", "Dar a vida pelas ovelhas", "(10:11)"], ["A ressurreição e a vida", "Viver, ainda que morra", "(11:25)"], ["O caminho, a verdade e a vida", "Chegar ao Pai", "(14:6)"], ["A videira verdadeira", "Dar muito fruto", "(15:1, 5)"]]},
+        {"tipo": "texto", "titulo": "Um nome que lembra Moisés", "paragrafos": ["Em 8:58, Jesus diz: “antes que Abraão existisse, eu sou”. Em Êxodo 3:14, Deus se apresenta a Moisés com palavras parecidas. Quem ouviu pegou pedras para atirar nele (8:59), porque entendeu que era algo muito sério."]},
+        {"tipo": "verso", "ref": "João 10:9-11"},
+        {"tipo": "cena", "de": "JOH-videira", "legenda": "O ramo só dá fruto se ficar na videira.", "ref": "15:4-5"},
+        {"tipo": "verso", "ref": "João 15:4-5"},
+        {"tipo": "texto", "titulo": "Sinal e palavra andam juntos", "paragrafos": ["Jesus alimenta a multidão e diz que é o pão (6:11, 35). Diz que é a luz e abre os olhos do cego (9:5-7). Diz que é a ressurreição e chama Lázaro para fora (11:25, 43)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A mulher levada para ser apedrejada", "texto": "O trecho de 7:53 a 8:11 falta nos manuscritos mais antigos de João. A maioria dos estudiosos acha que ele foi colocado ali mais tarde. Muitos deles pensam que conta um fato real da vida de Jesus. Muitas Bíblias o mantêm com um aviso, e a nossa o traz no texto.", "fontes": [7]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A festa da dedicação", "texto": "A festa de 10:22 é a que os judeus chamam de Hanucá. Ela lembra o dia em que o templo foi dedicado de novo a Deus, no ano 164 antes de Cristo.", "fontes": [8]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o bom Pastor faz?", "resposta": "Dá a vida pelas ovelhas (10:11)."}, {"pergunta": "O que acontece com o ramo fora da videira?", "resposta": "Não dá fruto e seca (15:4, 6)."}]}
+      ]
+    },
+    {
+      "titulo": "Lázaro e a última noite",
+      "objetivo": "Ver o amor de Jesus nos capítulos 11 a 17.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "O que aconteceu em Betânia", "itens": [{"ref": "11:3", "titulo": "O recado", "texto": "“Aquele a quem tu amas está doente.”"}, {"ref": "11:17", "titulo": "A chegada", "texto": "Lázaro estava no túmulo havia quatro dias."}, {"ref": "11:25-27", "titulo": "Marta crê", "texto": "Ela diz que Jesus é o Cristo."}, {"ref": "11:35", "titulo": "Jesus chora", "texto": "O texto tem só duas palavras."}, {"ref": "11:43-44", "titulo": "A ordem", "texto": "“Lázaro, vem para fora!”"}]},
+        {"tipo": "verso", "ref": "João 11:25-27"},
+        {"tipo": "cena", "de": "JOH-lazaro", "legenda": "Lázaro sai com as mãos e os pés atados com faixas.", "ref": "11:43-44"},
+        {"tipo": "texto", "titulo": "Ele chorou", "paragrafos": ["Jesus sabia o que ia fazer, e mesmo assim chorou com quem chorava (11:33-35). A fé não proíbe ninguém de chorar por quem morreu."]},
+        {"tipo": "cena", "de": "JOH-lavapes", "legenda": "Jesus lava os pés dos discípulos.", "ref": "13:4-5"},
+        {"tipo": "verso", "ref": "João 13:12-15"},
+        {"tipo": "texto", "titulo": "O Senhor com a toalha", "paragrafos": ["Lavar pés era trabalho humilde. Jesus lavou os pés de todos, e Judas ainda estava ali (13:2, 11, 26-30). Depois deu um novo mandamento: “que vós ameis uns aos outros; assim como eu vos amei” (13:34)."]},
+        {"tipo": "tabela", "titulo": "O que Jesus prometeu naquela noite", "colunas": ["Promessa", "Onde ler"], "linhas": [["Preparar lugar na casa do Pai", "(14:2-3)"], ["O Espírito Santo, o Consolador", "(14:16-17, 26)"], ["A sua paz", "(14:27)"], ["Uma alegria que ninguém tira", "(16:22)"]]},
+        {"tipo": "texto", "titulo": "Jesus orou por nós", "paragrafos": ["No capítulo 17, Jesus ora por si, pelos discípulos e por todos os que ainda iam crer (17:20). Ele pede “que todos sejam um” (17:21)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por quanto tempo Lázaro estava no túmulo?", "resposta": "Quatro dias (11:17)."}, {"pergunta": "Como as pessoas reconhecem os discípulos de Jesus?", "resposta": "Pelo amor uns aos outros (13:35)."}]}
+      ]
+    },
+    {
+      "titulo": "A hora chegou",
+      "objetivo": "Acompanhar a cruz e os encontros com Jesus vivo, dos capítulos 18 a 21.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A hora de Jesus", "paragrafos": ["Em Caná, a hora dele ainda não tinha chegado (2:4). Agora ela chega (13:1; 17:1). Ninguém tira a vida de Jesus: ele mesmo a dá (10:18). Na prisão, é ele quem se adianta e pergunta: “A quem vós buscais?” (18:4)."]},
+        {"tipo": "passos", "titulo": "Na cruz", "itens": [{"ref": "19:19-20", "titulo": "O título", "texto": "Escrito em hebraico, grego e latim."}, {"ref": "19:26-27", "titulo": "A mãe", "texto": "Jesus a confia ao discípulo amado."}, {"ref": "19:28", "titulo": "A sede", "texto": "“Tenho sede.”"}, {"ref": "19:30", "titulo": "O fim da obra", "texto": "“Está consumado.”"}]},
+        {"tipo": "texto", "titulo": "Dois amigos em segredo", "paragrafos": ["José de Arimateia e Nicodemos tinham sido discretos. Na hora mais difícil, eles cuidaram do corpo de Jesus (19:38-40)."]},
+        {"tipo": "cena", "de": "JOH-jardim", "legenda": "Maria Madalena reconhece Jesus quando ele diz o nome dela.", "ref": "20:16"},
+        {"tipo": "verso", "ref": "João 20:15-18"},
+        {"tipo": "cena", "de": "JOH-tome", "legenda": "“Senhor meu, e Deus meu!”", "ref": "20:27-28"},
+        {"tipo": "texto", "titulo": "Tomé", "paragrafos": ["Ele queria ver para crer (20:25). Jesus não o mandou embora. Oito dias depois, veio e o convidou a ver as mãos (20:26-27). E falou de nós: “bem-aventurados aqueles que não viram, e creram” (20:29)."]},
+        {"tipo": "cena", "de": "JOH-praia", "legenda": "Brasas, peixe e pão: Jesus prepara a comida.", "ref": "21:9-13"},
+        {"tipo": "texto", "titulo": "Três vezes “tu me amas?”", "paragrafos": ["Pedro tinha negado Jesus três vezes, perto de uma fogueira (18:17-18, 25-27). Agora, perto das brasas, Jesus pergunta três vezes se Pedro o ama. A cada resposta, dá a ele um trabalho: cuidar das ovelhas (21:15-17)."]},
+        {"tipo": "verso", "ref": "João 21:15-17"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem viu primeiro Jesus vivo, segundo João?", "resposta": "Maria Madalena (20:14-18)."}, {"pergunta": "O que Tomé disse?", "resposta": "“Senhor meu, e Deus meu!” (20:28)."}, {"pergunta": "Quantos peixes havia na rede?", "resposta": "Cento e cinquenta e três (21:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O que João ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "João e outros textos", "colunas": ["Em João", "Em outro livro", "Ligação"], "linhas": [["(1:1-3)", "Gênesis 1:1", "No princípio"], ["(1:29)", "Êxodo 12:3-7", "O cordeiro"], ["(3:14)", "Números 21:8-9", "A serpente levantada"], ["(6:31)", "Êxodo 16:4", "O maná"], ["(10:11)", "Salmos 23:1", "O pastor"], ["(12:15)", "Zacarias 9:9", "O Rei no jumentinho"], ["(15:1)", "Isaías 5:1-7", "A vinha de Deus"], ["(19:37)", "Zacarias 12:10", "Aquele que foi traspassado"]]},
+        {"tipo": "verso", "ref": "João 14:6"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:14", "titulo": "Deus perto", "texto": "A Palavra habitou entre nós."}, {"ref": "3:16", "titulo": "Amor", "texto": "Deus deu o seu Filho."}, {"ref": "13:35", "titulo": "Marca do discípulo", "texto": "Amor uns aos outros."}, {"ref": "20:31", "titulo": "Crer e viver", "texto": "Vida no nome de Jesus."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quem é Jesus para você?”"}, {"ref": "4:5-15", "titulo": "Leia o encontro no poço", "texto": "O que Jesus pede, e o que ele oferece?"}, {"ref": "4:16-26", "titulo": "Continue a conversa", "texto": "Como Jesus trata a mulher?"}, {"ref": "4:28-42", "titulo": "Leia o fim", "texto": "O que ela fez, e o que o povo descobriu?"}, {"titulo": "Feche com um passo", "texto": "Convide uma pessoa a ler com você um capítulo de João."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Quando João diz “os judeus” em discussões com Jesus, muitas vezes fala dos líderes que se opunham a ele. Jesus, Maria e os discípulos eram judeus, e Jesus disse que “a salvação vem dos judeus” (4:22). O livro nunca deve ser usado para desprezar esse povo.", "Doença não é prova de pecado. Jesus rejeitou essa ideia (9:3).", "O texto não diz por que a samaritana teve cinco maridos. Não invente uma culpa para ela.", "Pedir em nome de Jesus (14:13) não é uma fórmula para conseguir qualquer coisa. É pedir de acordo com Jesus, para a glória do Pai."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que versículo diz o objetivo do livro?", "resposta": "João 20:31: crer que Jesus é o Cristo e ter vida."}, {"pergunta": "Qual é o novo mandamento?", "resposta": "Amar uns aos outros como Jesus amou (13:34)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Gospel of John", "url": "https://en.wikipedia.org/wiki/Gospel_of_John"},
+    {"nome": "Wikipédia em inglês, Rylands Library Papyrus P52", "url": "https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52"},
+    {"nome": "Wikipédia em inglês, Pool of Bethesda", "url": "https://en.wikipedia.org/wiki/Pool_of_Bethesda"},
+    {"nome": "Wikipédia em inglês, Pool of Siloam", "url": "https://en.wikipedia.org/wiki/Pool_of_Siloam"},
+    {"nome": "Wikipédia em inglês, Samaritans", "url": "https://en.wikipedia.org/wiki/Samaritans"},
+    {"nome": "Wikipédia em inglês, Jacob's Well", "url": "https://en.wikipedia.org/wiki/Jacob%27s_Well"},
+    {"nome": "Wikipédia em inglês, Jesus and the woman taken in adultery", "url": "https://en.wikipedia.org/wiki/Jesus_and_the_woman_taken_in_adultery"},
+    {"nome": "Wikipédia em inglês, Hanukkah", "url": "https://en.wikipedia.org/wiki/Hanukkah"}
+  ]
+}

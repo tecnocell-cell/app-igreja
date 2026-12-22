@@ -1,0 +1,122 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber como Mateus apresenta Jesus e como o livro foi montado.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAT-monte", "legenda": "Jesus se assenta no monte e ensina.", "ref": "5:1-2"},
+        {"tipo": "texto", "titulo": "O Rei prometido", "paragrafos": ["A primeira frase já diz o assunto: “Jesus Cristo, filho de Davi, filho de Abraão” (1:1). Abraão é o pai do povo. Davi é o grande rei. Mateus quer mostrar que Jesus é aquele que as Escrituras esperavam."]},
+        {"tipo": "verso", "ref": "Mateus 1:1"},
+        {"tipo": "tabela", "titulo": "Quatro livros, um só Jesus", "colunas": ["Livro", "O que ele destaca", "Um lugar para começar"], "linhas": [["Mateus", "Jesus, o Rei prometido", "(21:4-5)"], ["Marcos", "Jesus em ação, o servo que dá a vida", "Marcos 10:45"], ["Lucas", "Jesus perto dos esquecidos", "Lucas 19:10"], ["João", "Quem Jesus é", "João 20:31"]]},
+        {"tipo": "passos", "titulo": "Cinco grandes ensinos", "itens": [{"ref": "5:1-7:29", "titulo": "O sermão no monte", "texto": "Como vive quem é do Reino."}, {"ref": "10:1-42", "titulo": "O envio dos doze", "texto": "Como levar a mensagem."}, {"ref": "13:1-53", "titulo": "As parábolas do Reino", "texto": "Com o que o Reino se parece."}, {"ref": "18:1-35", "titulo": "A vida em comunidade", "texto": "Humildade, cuidado e perdão."}, {"ref": "24:1-25:46", "titulo": "A espera pelo Senhor", "texto": "Vigiar e servir até ele voltar."}]},
+        {"tipo": "texto", "titulo": "A frase que se repete", "paragrafos": ["No fim de cada um desses ensinos, Mateus escreve quase a mesma coisa: Jesus acabou de falar, e a história continua (7:28; 11:1; 13:53; 19:1; 26:1). É como o fim de um capítulo."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O texto não traz o nome do autor. A tradição antiga aponta Mateus, o apóstolo. Papias, que viveu entre os séculos 1 e 2, é o primeiro que conhecemos a citar esse nome. A maioria dos estudiosos de hoje trata o livro como anônimo, mas há quem defenda a tradição.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "Muitos estudiosos põem o livro entre os anos 80 e 90. Outros defendem uma data mais cedo, nas décadas de 40 ou 50.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Mateus e Marcos", "texto": "Os dois livros têm cerca de 600 versículos em comum. A maioria dos estudiosos pensa que Mateus usou Marcos como uma de suas fontes.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem Jesus é filho, segundo 1:1?", "resposta": "De Davi e de Abraão. É a família do rei e a família da promessa."}, {"pergunta": "Quantos grandes ensinos o livro tem?", "resposta": "Cinco. Cada um termina com uma frase parecida."}]}
+      ]
+    },
+    {
+      "titulo": "O Rei nasce",
+      "objetivo": "Acompanhar a família de Jesus, os magos e a fuga para o Egito.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma família com história", "paragrafos": ["Mateus conta a família em três partes de catorze gerações: de Abraão a Davi, de Davi ao exílio e do exílio a Cristo (1:17). Além de Maria, ele cita quatro mulheres. A história de cada uma mostra a graça de Deus em situações difíceis."]},
+        {"tipo": "tabela", "titulo": "As mulheres da lista", "colunas": ["Nome", "Onde está em Mateus", "A história dela"], "linhas": [["Tamar", "(1:3)", "Gênesis 38:6-26"], ["Raabe", "(1:5)", "Josué 2:1-21"], ["Rute", "(1:5)", "Rute 1:16-17"], ["A que fora mulher de Urias", "(1:6)", "2 Samuel 11:2-27"], ["Maria", "(1:16)", "(1:18-25)"]]},
+        {"tipo": "verso", "ref": "Mateus 1:20-23"},
+        {"tipo": "texto", "titulo": "José, o homem justo", "paragrafos": ["José podia expor Maria, mas não quis (1:19). Depois do sonho, ele obedeceu e deu ao menino o nome de JESUS, “porque ele salvará seu povo de seus pecados” (1:21)."]},
+        {"tipo": "cena", "de": "MAT-magos", "legenda": "Os magos entram na casa e oferecem presentes ao menino.", "ref": "2:11"},
+        {"tipo": "texto", "titulo": "Dois modos de receber o Rei", "paragrafos": ["Gente de longe viajou para adorar o menino. Herodes, que estava perto, ficou perturbado e quis matá-lo (2:3, 13). Os escribas sabiam até a cidade certa (2:5), mas o texto não conta que algum deles tenha ido até lá."]},
+        {"tipo": "cena", "de": "MAT-egito", "legenda": "José leva o menino e sua mãe para o Egito, de noite.", "ref": "2:14"},
+        {"tipo": "passos", "titulo": "Os caminhos do menino", "itens": [{"ref": "2:1", "titulo": "Belém", "texto": "Ele nasce na cidade de Davi."}, {"ref": "2:14", "titulo": "Egito", "texto": "A família foge de Herodes."}, {"ref": "2:20", "titulo": "De volta a Israel", "texto": "Herodes tinha morrido."}, {"ref": "2:23", "titulo": "Nazaré", "texto": "A família vai morar na Galileia."}]},
+        {"tipo": "texto", "titulo": "O que o texto não diz", "paragrafos": ["Mateus não diz quantos eram os magos, nem os chama de reis, nem dá nomes a eles. Os três presentes são ouro, incenso e mirra. A visita foi numa casa (2:11), e não na manjedoura de que Lucas fala."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem foi esse Herodes", "texto": "Herodes recebeu do senado romano o título de rei da Judeia. Foi ele quem mandou fazer a grande reforma do templo de Jerusalém. Os estudiosos põem a morte dele no ano 4 ou no ano 1 antes de Cristo.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Por que Jesus nasceu “antes de Cristo”?", "texto": "Jesus nasceu quando Herodes ainda vivia (2:1). Como Herodes morreu no ano 4 ou no ano 1 antes de Cristo, o nascimento foi um pouco antes do ano 1 do nosso calendário.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que quer dizer Emanuel?", "resposta": "“Deus conosco” (1:23)."}, {"pergunta": "Que presentes os magos deram?", "resposta": "Ouro, incenso e mirra (2:11)."}, {"pergunta": "Por que a família foi para o Egito?", "resposta": "Porque Herodes queria matar o menino (2:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O Rei começa a obra",
+      "objetivo": "Ver o batismo, a tentação e o chamado dos discípulos.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAT-batismo", "legenda": "O Espírito de Deus desce como uma pomba sobre Jesus.", "ref": "3:16"},
+        {"tipo": "texto", "titulo": "João prepara o caminho", "paragrafos": ["João pregava no deserto da Judeia e batizava no Jordão (3:1, 6). Ele não queria batizar Jesus: “Eu preciso ser batizado por ti” (3:14). Jesus respondeu que convinha “cumprir toda a justiça” (3:15)."]},
+        {"tipo": "verso", "ref": "Mateus 3:16-17"},
+        {"tipo": "tabela", "titulo": "As três tentações", "colunas": ["O que o tentador propôs", "A resposta de Jesus", "De onde ele citou"], "linhas": [["Pedras virarem pães (4:3)", "Não só de pão (4:4)", "Deuteronômio 8:3"], ["Pular do alto do templo (4:6)", "Não tentar a Deus (4:7)", "Deuteronômio 6:16"], ["Adorar em troca dos reinos (4:9)", "Adorar só a Deus (4:10)", "Deuteronômio 6:13"]]},
+        {"tipo": "texto", "titulo": "A Palavra na hora da prova", "paragrafos": ["Israel foi provado no deserto por quarenta anos e falhou muitas vezes. Jesus jejuou quarenta dias no deserto e venceu com a Palavra (4:2-4). O tentador também citou a Bíblia (4:6). Por isso é preciso ler o texto inteiro, e não só um pedaço."]},
+        {"tipo": "cena", "de": "MAT-pescadores", "legenda": "“Vinde após mim, e eu vos farei pescadores de gente.”", "ref": "4:19"},
+        {"tipo": "mapa", "titulo": "Lugares do livro de Mateus", "area": [34.3, 31.2, 36.4, 33.6], "rotas": [], "lugares": [{"nome": "Tiro", "em": [35.2, 33.27], "lado": "e"}, {"nome": "Cesareia de Filipe", "em": [35.69, 33.25], "lado": "c"}, {"nome": "Cafarnaum", "em": [35.575, 32.88], "lado": "d"}, {"nome": "Nazaré", "em": [35.3, 32.7], "lado": "e"}, {"nome": "Jericó", "em": [35.46, 31.87], "lado": "c"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Belém", "em": [35.2, 31.7], "lado": "b"}], "nota": "Mapa simplificado. Jesus cresceu em Nazaré e foi morar em Cafarnaum, junto ao mar da Galileia (4:13)."},
+        {"tipo": "texto", "titulo": "A luz chega à Galileia", "paragrafos": ["Mateus cita Isaías: “O povo assentado em trevas viu uma grande luz” (4:16). A obra de Jesus não começa no palácio nem no templo. Começa entre pescadores."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que a voz do céu disse no batismo?", "resposta": "“Este é o meu Filho amado, em quem me agrado” (3:17)."}, {"pergunta": "Com o que Jesus respondeu ao tentador?", "resposta": "Com a Palavra: três vezes ele disse “está escrito” (4:4, 7, 10)."}, {"pergunta": "O que Pedro e André faziam quando foram chamados?", "resposta": "Lançavam a rede ao mar (4:18)."}]}
+      ]
+    },
+    {
+      "titulo": "O sermão no monte",
+      "objetivo": "Entender o ensino mais conhecido de Jesus, dos capítulos 5 a 7.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Mateus 5:3-10"},
+        {"tipo": "texto", "titulo": "Quem é feliz?", "paragrafos": ["O mundo chama de feliz quem é forte e rico. Jesus começa pelos humildes, pelos que choram e pelos mansos. As bem-aventuranças mostram o caráter de quem pertence ao Reino."]},
+        {"tipo": "tabela", "titulo": "“Porém eu vos digo”", "colunas": ["Assunto", "O que Jesus ensina", "Onde ler"], "linhas": [["Homicídio", "A ira também é julgada", "(5:21-22)"], ["Adultério", "O olhar e o coração contam", "(5:27-28)"], ["Juramento", "Que o sim seja sim", "(5:33-37)"], ["Vingança", "Não responder ao mal com mal", "(5:38-39)"], ["Inimigos", "Amar e orar por eles", "(5:43-44)"]]},
+        {"tipo": "texto", "titulo": "Cumprir, não apagar", "paragrafos": ["Jesus disse que não veio revogar a Lei, mas cumprir (5:17). Ele vai até a raiz: não basta não matar, é preciso cuidar do ódio."]},
+        {"tipo": "passos", "titulo": "Três coisas feitas em segredo", "itens": [{"ref": "6:3-4", "titulo": "Dar esmola", "texto": "Sem buscar aplauso."}, {"ref": "6:6", "titulo": "Orar", "texto": "Com a porta fechada."}, {"ref": "6:17-18", "titulo": "Jejuar", "texto": "Sem cara triste para os outros verem."}]},
+        {"tipo": "verso", "ref": "Mateus 6:9-13"},
+        {"tipo": "texto", "titulo": "A oração do Pai nosso", "paragrafos": ["Primeiro vêm o nome, o Reino e a vontade de Deus. Depois vêm o pão, o perdão e a proteção. É uma oração feita em grupo: “nosso”, “nos”."]},
+        {"tipo": "cena", "de": "MAT-rocha", "legenda": "A casa na rocha fica de pé. A casa na areia cai.", "ref": "7:24-27"},
+        {"tipo": "texto", "titulo": "As duas casas", "paragrafos": ["A chuva cai sobre as duas. Os dois homens ouviram as mesmas palavras. A diferença é que um praticou e o outro não (7:24, 26)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O fim do Pai nosso", "texto": "A frase “Porque teu é o Reino, o poder, e a glória” (6:13) está em muitos manuscritos, mas falta nos mais antigos. Por isso algumas Bíblias a põem em nota ou entre colchetes. A nossa a mantém no texto.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus manda fazer com os inimigos?", "resposta": "Amar, abençoar, fazer o bem e orar por eles (5:44)."}, {"pergunta": "O que devemos buscar primeiro?", "resposta": "O reino de Deus e sua justiça (6:33)."}, {"pergunta": "Qual é a diferença entre os dois construtores?", "resposta": "Um pratica o que ouve, e o outro só ouve (7:24-27)."}]}
+      ]
+    },
+    {
+      "titulo": "Com o que o Reino se parece",
+      "objetivo": "Ler as parábolas do Reino e do perdão.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAT-semeador", "legenda": "A mesma semente cai em quatro tipos de terra.", "ref": "13:3-8"},
+        {"tipo": "tabela", "titulo": "As quatro terras", "colunas": ["Terra", "O que acontece", "O que Jesus explica"], "linhas": [["Beira do caminho (13:4)", "As aves comem", "Não entende, e o maligno arrebata (13:19)"], ["Pedregal (13:5-6)", "O sol queima", "Alegria sem raiz (13:20-21)"], ["Espinhos (13:7)", "A planta é sufocada", "Preocupações e riquezas (13:22)"], ["Boa terra (13:8)", "Dá fruto", "Ouve e entende (13:23)"]]},
+        {"tipo": "texto", "titulo": "Reino dos céus", "paragrafos": ["É a expressão preferida de Mateus. Os outros Evangelhos dizem “reino de Deus”, e Mateus também usa essa forma algumas vezes (12:28; 19:24). As duas falam do governo de Deus, que já chegou com Jesus e ainda vai ser visto por todos."]},
+        {"tipo": "tabela", "titulo": "Parábolas curtas do capítulo 13", "colunas": ["O Reino é como", "A lição"], "linhas": [["Trigo e joio juntos (13:24-30)", "O julgamento é de Deus, na hora certa"], ["Grão de mostarda (13:31-32)", "Começa pequeno e cresce"], ["Fermento (13:33)", "Age por dentro, em tudo"], ["Tesouro e pérola (13:44-46)", "Vale mais que tudo"], ["Rede (13:47-50)", "No fim, haverá separação"]]},
+        {"tipo": "verso", "ref": "Mateus 18:21-22"},
+        {"tipo": "texto", "titulo": "A conta que não fecha", "paragrafos": ["Um servo devia dez mil talentos e foi perdoado. Depois ele prendeu um colega que devia cem denários (18:24, 28, 30). Quem foi muito perdoado precisa perdoar."]},
+        {"tipo": "texto", "titulo": "O patrão generoso", "paragrafos": ["Na vinha, quem trabalhou uma hora recebeu o mesmo que quem trabalhou o dia todo (20:9-12). O patrão não foi injusto com os primeiros. Ele foi bom com os últimos."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quanto valia um denário?", "texto": "O denário era uma moeda romana de prata. Por volta do ano 27 antes de Cristo, um trabalhador sem profissão especial ganhava um por dia. É o mesmo pagamento da parábola da vinha (20:2).", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que é a semente, na explicação de Jesus?", "resposta": "A palavra do Reino (13:19)."}, {"pergunta": "Quantas vezes devemos perdoar?", "resposta": "Setenta vezes sete: é para não ficar contando (18:22)."}, {"pergunta": "Quanto cada trabalhador da vinha recebeu?", "resposta": "Um denário (20:9-10)."}]}
+      ]
+    },
+    {
+      "titulo": "O Rei entrega a vida e vence",
+      "objetivo": "Seguir a última semana, a cruz e a ressurreição.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAT-jumentinho", "legenda": "O Rei entra em Jerusalém manso, montado num jumentinho.", "ref": "21:5-9"},
+        {"tipo": "passos", "titulo": "Da festa ao túmulo vazio", "itens": [{"ref": "21:1-11", "titulo": "A entrada", "texto": "A multidão grita “Hosana ao Filho de Davi!”"}, {"ref": "21:12-13", "titulo": "O templo", "texto": "Jesus expulsa os que vendiam e compravam."}, {"ref": "26:26-28", "titulo": "A ceia", "texto": "O pão e o cálice."}, {"ref": "26:36-46", "titulo": "Getsêmani", "texto": "Jesus ora três vezes."}, {"ref": "27:11-26", "titulo": "Pilatos", "texto": "O governador lava as mãos."}, {"ref": "27:33-50", "titulo": "A cruz", "texto": "Jesus entrega o espírito."}, {"ref": "28:1-10", "titulo": "O primeiro dia da semana", "texto": "Ele ressuscitou."}]},
+        {"tipo": "cena", "de": "MAT-virgens", "legenda": "Cinco lâmpadas acesas e cinco se apagando: “vigiai”.", "ref": "25:1-13"},
+        {"tipo": "texto", "titulo": "Vigiar e servir", "paragrafos": ["Antes da cruz, Jesus ensina a esperar por ele. As dez virgens falam de estar pronto. Os talentos falam de trabalhar com o que se recebeu (25:14-30). As ovelhas e os bodes falam de cuidar de quem tem fome, sede e frio (25:35-40)."]},
+        {"tipo": "cena", "de": "MAT-ceia", "legenda": "Jesus parte o pão com os discípulos.", "ref": "26:26-28"},
+        {"tipo": "verso", "ref": "Mateus 26:26-28"},
+        {"tipo": "texto", "titulo": "O Rei na cruz", "paragrafos": ["Os soldados zombaram: “Saudações, Rei dos Judeus!” (27:29). Pilatos já tinha perguntado se ele era o Rei dos Judeus (27:11), e a placa dizia o mesmo (27:37). Sem saber, eles anunciavam a verdade. O véu do templo se rasgou “de cima a baixo” (27:51)."]},
+        {"tipo": "verso", "ref": "Mateus 28:5-7"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Pilatos numa pedra", "texto": "Em 1961, acharam em Cesareia Marítima uma pedra com o nome de Pôncio Pilatos e o cargo dele na Judeia. Ele governou mais ou menos do ano 26 ao ano 36.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que profecia fala do Rei no jumentinho?", "resposta": "Zacarias 9:9, citada em 21:5."}, {"pergunta": "O que Jesus disse do cálice?", "resposta": "Que era o seu sangue, derramado por muitos para perdão de pecados (26:28)."}, {"pergunta": "O que o anjo disse às mulheres?", "resposta": "“Ele não está aqui, pois já ressuscitou, como disse” (28:6)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Mateus ensina e como ensinar",
+      "objetivo": "Ligar o livro ao Antigo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAT-envio", "legenda": "Os discípulos no monte da Galileia. Alguns ainda duvidavam.", "ref": "28:16-20"},
+        {"tipo": "tabela", "titulo": "“Para que se cumprisse”", "colunas": ["Em Mateus", "No Antigo Testamento", "O que se cumpriu"], "linhas": [["(1:22-23)", "Isaías 7:14", "Emanuel, Deus conosco"], ["(2:5-6)", "Miqueias 5:2", "O nascimento em Belém"], ["(2:15)", "Oseias 11:1", "O chamado do Egito"], ["(2:17-18)", "Jeremias 31:15", "O choro de Raquel"], ["(4:14-16)", "Isaías 9:1-2", "A luz na Galileia"], ["(8:17)", "Isaías 53:4", "Ele levou nossas doenças"], ["(12:17-21)", "Isaías 42:1-4", "O servo escolhido"], ["(13:35)", "Salmos 78:2", "O ensino por parábolas"], ["(21:4-5)", "Zacarias 9:9", "O Rei no jumentinho"]]},
+        {"tipo": "texto", "titulo": "Do começo ao fim, conosco", "paragrafos": ["O livro começa com o nome Emanuel, “Deus conosco” (1:23). Termina com a promessa: “eu estou convosco todos os dias” (28:20)."]},
+        {"tipo": "verso", "ref": "Mateus 28:18-20"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:23", "titulo": "Deus conosco", "texto": "Jesus é a presença de Deus entre nós."}, {"ref": "5:17", "titulo": "A Palavra cumprida", "texto": "Ele completa o que a Lei e os Profetas diziam."}, {"ref": "11:28", "titulo": "Descanso para os cansados", "texto": "O Rei é manso e humilde."}, {"ref": "28:19", "titulo": "Todas as nações", "texto": "O convite é para o mundo inteiro."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que tipo de rei as pessoas esperam?”"}, {"ref": "2:1-12", "titulo": "Leia a visita dos magos", "texto": "Quem adorou e quem ficou perturbado?"}, {"ref": "7:24-27", "titulo": "Leia as duas casas", "texto": "O que eu ouço e ainda não pratico?"}, {"ref": "11:28-30", "titulo": "Leia o convite", "texto": "Quem está cansado hoje?"}, {"titulo": "Feche com um passo", "texto": "Escolha um ensino do sermão no monte para praticar na semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Ao ler as palavras duras do capítulo 23, lembre que Jesus fala a líderes hipócritas do tempo dele. O texto não autoriza desprezo por judeus. Jesus, Maria e os apóstolos eram judeus.", "O grito de 27:25 já foi usado para perseguir judeus. Esse uso é errado: Jesus derramou o sangue para perdão (26:28).", "“Arranca-o” e “corta-a” (5:29-30) são palavras fortes para levar o pecado a sério. Não são ordem para ferir o corpo.", "Ninguém sabe o dia nem a hora da volta de Jesus (24:36). Desconfie de quem marca data."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como o livro começa e termina?", "resposta": "Com Deus perto do seu povo: “Deus conosco” (1:23) e “eu estou convosco” (28:20)."}, {"pergunta": "A quem os discípulos são enviados?", "resposta": "A todas as nações (28:19)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Gospel of Matthew", "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthew"},
+    {"nome": "Wikipédia em inglês, Herod the Great", "url": "https://en.wikipedia.org/wiki/Herod_the_Great"},
+    {"nome": "Wikipédia em inglês, Lord's Prayer", "url": "https://en.wikipedia.org/wiki/Lord%27s_Prayer"},
+    {"nome": "Wikipédia em inglês, Denarius", "url": "https://en.wikipedia.org/wiki/Denarius"},
+    {"nome": "Wikipédia em inglês, Pontius Pilate", "url": "https://en.wikipedia.org/wiki/Pontius_Pilate"}
+  ]
+}

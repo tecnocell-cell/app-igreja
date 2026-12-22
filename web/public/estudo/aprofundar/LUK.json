@@ -1,0 +1,119 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber por que Lucas escreveu e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "LUK-pastores", "legenda": "A notícia chega primeiro a pastores no campo.", "ref": "2:8-14"},
+        {"tipo": "verso", "ref": "Lucas 1:1-4"},
+        {"tipo": "texto", "titulo": "Um relato pesquisado", "paragrafos": ["Lucas conta que se informou “com precisão de tudo desde o princípio” e que escreveu em ordem (1:3). Ele usou o que contaram os que viram os fatos desde o princípio (1:2). O livro é para Teófilo, para que ele tenha certeza do que aprendeu (1:4)."]},
+        {"tipo": "passos", "titulo": "O caminho do livro", "itens": [{"ref": "1:1-4:13", "titulo": "Nascimento e preparo", "texto": "De Zacarias até a tentação no deserto."}, {"ref": "4:14-9:50", "titulo": "Na Galileia", "texto": "Jesus ensina, cura e chama discípulos."}, {"ref": "9:51-19:27", "titulo": "A caminho de Jerusalém", "texto": "Muitas parábolas que só Lucas conta."}, {"ref": "19:28-24:53", "titulo": "Em Jerusalém", "texto": "A cruz, o túmulo vazio e a subida ao céu."}]},
+        {"tipo": "tabela", "titulo": "Só em Lucas", "colunas": ["História", "Onde ler"], "linhas": [["Os pastores e a manjedoura", "(2:7-20)"], ["O bom samaritano", "(10:30-37)"], ["Marta e Maria em casa", "(10:38-42)"], ["O filho perdido", "(15:11-32)"], ["Zaqueu", "(19:1-10)"], ["O caminho de Emaús", "(24:13-35)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O texto não traz o nome do autor. A tradição antiga diz que foi Lucas, o médico que viajou com Paulo. O primeiro a registrar isso foi Irineu, no século 2. Os estudiosos discutem se foi ele mesmo.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Dois livros, uma obra", "texto": "Lucas e Atos formam uma obra só, em dois volumes, e os dois são dedicados a Teófilo. Juntos, são mais de um quarto do Novo Testamento. Muitos estudiosos datam a obra entre os anos 80 e 90.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem Lucas escreveu?", "resposta": "Para Teófilo (1:3)."}, {"pergunta": "Para que ele escreveu?", "resposta": "Para que Teófilo tivesse certeza do que lhe ensinaram (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "O Salvador nasce",
+      "objetivo": "Ver quem recebe a notícia nos capítulos 1 e 2.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Duas crianças prometidas", "itens": [{"ref": "1:5-25", "titulo": "Zacarias e Isabel", "texto": "Um casal idoso vai ter um filho."}, {"ref": "1:26-38", "titulo": "Maria", "texto": "O anjo Gabriel anuncia o nascimento de Jesus."}, {"ref": "1:39-56", "titulo": "O encontro", "texto": "Isabel abençoa Maria, e Maria louva a Deus."}, {"ref": "1:57-80", "titulo": "João nasce", "texto": "Zacarias volta a falar."}, {"ref": "2:1-20", "titulo": "Jesus nasce", "texto": "Os pastores vão até ele."}]},
+        {"tipo": "verso", "ref": "Lucas 1:46-53"},
+        {"tipo": "texto", "titulo": "A canção de Maria", "paragrafos": ["Maria canta que Deus derruba os poderosos dos tronos, eleva os humildes e enche de bens os famintos (1:52-53). O livro inteiro mostra isso acontecendo."]},
+        {"tipo": "cena", "de": "LUK-manjedoura", "legenda": "O menino envolto em panos, deitado numa manjedoura.", "ref": "2:7, 16"},
+        {"tipo": "verso", "ref": "Lucas 2:10-12"},
+        {"tipo": "texto", "titulo": "Quem ouviu primeiro", "paragrafos": ["A notícia não foi primeiro ao palácio. Foi a trabalhadores que vigiavam o rebanho de noite (2:8). E era para “todo o povo” (2:10)."]},
+        {"tipo": "cena", "de": "LUK-simeao", "legenda": "Simeão toma o menino nos braços.", "ref": "2:27-32"},
+        {"tipo": "texto", "titulo": "Dois idosos que esperavam", "paragrafos": ["Simeão disse que o menino seria luz para os gentios, isto é, para os outros povos (2:32). Ana, viúva, falava dele a todos os que esperavam a redenção (2:38). A oferta dos pais foi a de duas aves (2:24). Pela Lei, quem não tinha posses para um cordeiro podia levar duas aves (Levítico 12:8)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A palavra “hospedaria”", "texto": "A palavra grega de 2:7 pode ser hospedaria, mas também o quarto de hóspedes de uma casa. Não dá para ter certeza. O texto também não fala de um dono de hospedaria que mandou a família embora.", "fontes": [2]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O censo de Quirino", "texto": "Fora da Bíblia, o censo conhecido de Quirino é do ano 6 depois de Cristo, anos depois da morte de Herodes. Muitos estudiosos veem aqui um problema de data. Outros defendem um censo anterior, ou leem “antes” em vez de “primeiro” em 2:2.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual foi o sinal dado aos pastores?", "resposta": "Um menino envolto em panos, deitado numa manjedoura (2:12)."}, {"pergunta": "O que Maria fazia com tudo o que ouvia?", "resposta": "Guardava e refletia em seu coração (2:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Boa notícia para os pobres",
+      "objetivo": "Conhecer a missão de Jesus e as pessoas que ele acolheu, dos capítulos 4 a 9.",
+      "blocos": [
+        {"tipo": "cena", "de": "LUK-nazare", "legenda": "Jesus lê o livro de Isaías na sinagoga de Nazaré.", "ref": "4:16-21"},
+        {"tipo": "verso", "ref": "Lucas 4:18-21"},
+        {"tipo": "texto", "titulo": "O programa de Jesus", "paragrafos": ["Ali Jesus disse para que veio. No começo, todos admiraram as palavras dele (4:22). Depois ele lembrou que Deus também cuidou de estrangeiros, uma viúva de Sidom e Naamã, o sírio (4:25-27). Então quiseram jogá-lo do alto do monte (4:29)."]},
+        {"tipo": "tabela", "titulo": "O que ele leu e o que ele fez", "colunas": ["Palavra de Isaías", "O que aconteceu", "Onde ler"], "linhas": [["Boa notícia aos pobres", "“Bem-aventurados sois vós, os pobres”", "(6:20)"], ["Liberdade aos cativos", "A mulher encurvada foi solta", "(13:12-16)"], ["Vista aos cegos", "O cego perto de Jericó voltou a ver", "(18:42-43)"]]},
+        {"tipo": "cena", "de": "LUK-naim", "legenda": "Jesus devolve o filho à viúva de Naim.", "ref": "7:12-15"},
+        {"tipo": "texto", "titulo": "A viúva de Naim", "paragrafos": ["Ela já tinha perdido o marido e agora enterrava o filho único (7:12). Ninguém pediu nada. Jesus a viu, teve compaixão e disse: “Não chores” (7:13)."]},
+        {"tipo": "texto", "titulo": "Mulheres que seguiam Jesus", "paragrafos": ["Maria Madalena, Joana, Susana e muitas outras andavam com Jesus e os doze, e ajudavam com seus bens (8:1-3). Algumas delas estariam depois no túmulo vazio (24:10)."]},
+        {"tipo": "texto", "titulo": "Jesus ora", "paragrafos": ["Lucas mostra Jesus orando no batismo (3:21), antes de escolher os doze (6:12), no monte em que seu rosto mudou (9:28-29) e na cruz (23:34, 46)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde Jesus leu o livro de Isaías?", "resposta": "Na sinagoga de Nazaré, onde foi criado (4:16)."}, {"pergunta": "O que Jesus fez na noite antes de escolher os doze?", "resposta": "Passou a noite orando (6:12-13)."}, {"pergunta": "O que o povo disse depois do milagre de Naim?", "resposta": "“Deus visitou o seu povo!” (7:16)."}]}
+      ]
+    },
+    {
+      "titulo": "No caminho para Jerusalém",
+      "objetivo": "Aprender com as cenas da viagem, dos capítulos 9 a 19.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Lucas 9:51"},
+        {"tipo": "cena", "de": "LUK-samaritano", "legenda": "O samaritano cuida do homem ferido na estrada.", "ref": "10:33-34"},
+        {"tipo": "texto", "titulo": "Quem é o meu próximo?", "paragrafos": ["Um estudioso da Lei fez essa pergunta (10:29). Na história, o sacerdote e o levita veem o ferido e passam pelo outro lado. O samaritano para, trata as feridas e paga a hospedaria (10:31-35). Jesus muda a pergunta: quem foi o próximo do ferido? (10:36)."]},
+        {"tipo": "verso", "ref": "Lucas 10:36-37"},
+        {"tipo": "mapa", "titulo": "Lugares da viagem", "area": [34.7, 31.55, 35.8, 32.85], "rotas": [], "lugares": [{"nome": "Nazaré", "em": [35.3, 32.7], "lado": "e"}, {"nome": "Naim", "em": [35.35, 32.63], "lado": "d"}, {"nome": "Samaria", "em": [35.19, 32.28], "lado": "d"}, {"nome": "Jericó", "em": [35.44, 31.87], "lado": "d"}, {"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "e"}, {"nome": "Belém", "em": [35.2, 31.7], "lado": "b"}], "nota": "Mapa simplificado. Lucas não dá o trajeto completo da viagem. O lugar exato de Emaús é discutido e por isso não aparece."},
+        {"tipo": "cena", "de": "LUK-marta", "legenda": "Maria escuta Jesus, e Marta está ocupada com o serviço.", "ref": "10:39-40"},
+        {"tipo": "texto", "titulo": "Marta e Maria", "paragrafos": ["Jesus não despreza o trabalho de Marta. Ele fala com carinho da inquietação dela: “tu estás inquieta e perturbada com muitas coisas” (10:41). Maria escolheu ouvir primeiro (10:42)."]},
+        {"tipo": "cena", "de": "LUK-leproso", "legenda": "Só um dos dez voltou para agradecer.", "ref": "17:15-18"},
+        {"tipo": "texto", "titulo": "Dez curados, um agradecido", "paragrafos": ["O que voltou “era samaritano” (17:16). Judeus e samaritanos se evitavam, mas em Lucas são samaritanos que mostram compaixão (10:33) e gratidão (17:16)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem eram os samaritanos?", "texto": "Um povo que também seguia os livros de Moisés, mas adorava no monte Gerizim, e não em Jerusalém. Ainda existe uma pequena comunidade, com cerca de novecentas pessoas.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A estrada de Jericó", "texto": "O caminho de Jerusalém a Jericó descia muito e era conhecido pelos assaltos. Quem ouvia a história conhecia o perigo.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem ajudou o homem ferido?", "resposta": "Um samaritano (10:33)."}, {"pergunta": "Quantos leprosos foram curados, e quantos voltaram?", "resposta": "Dez foram curados, e um voltou (17:15-17)."}, {"pergunta": "O que Jesus disse a Marta?", "resposta": "Que uma só coisa é necessária, e que Maria escolheu a boa parte (10:42)."}]}
+      ]
+    },
+    {
+      "titulo": "O que estava perdido",
+      "objetivo": "Ler as três parábolas do capítulo 15 e a visita a Zaqueu.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Por que Jesus contou estas histórias", "paragrafos": ["Os fariseus e escribas reclamavam: “Este recebe os pecadores, e come com eles” (15:2). As três parábolas são a resposta de Jesus."]},
+        {"tipo": "tabela", "titulo": "Três perdidos", "colunas": ["O que se perdeu", "Quem procura ou espera", "Como termina", "Onde ler"], "linhas": [["Uma ovelha entre cem", "O pastor", "Alegria com os vizinhos", "(15:4-7)"], ["Uma moeda entre dez", "A mulher", "Alegria com as amigas", "(15:8-10)"], ["Um filho entre dois", "O pai", "Uma festa", "(15:11-32)"]]},
+        {"tipo": "cena", "de": "LUK-ovelha", "legenda": "O pastor volta com a ovelha nos ombros.", "ref": "15:5"},
+        {"tipo": "cena", "de": "LUK-filho", "legenda": "O pai corre, abraça e beija o filho.", "ref": "15:20"},
+        {"tipo": "verso", "ref": "Lucas 15:20-24"},
+        {"tipo": "texto", "titulo": "E o irmão mais velho?", "paragrafos": ["Ele ficou com raiva e não quis entrar (15:28). O pai também saiu para falar com ele. A história para aí, sem dizer se ele entrou. Quem reclamava de Jesus precisava responder."]},
+        {"tipo": "cena", "de": "LUK-zaqueu", "legenda": "Zaqueu sobe na árvore, e Jesus o chama pelo nome.", "ref": "19:4-5"},
+        {"tipo": "texto", "titulo": "Zaqueu", "paragrafos": ["Ele era chefe dos publicanos, os cobradores de impostos, e era rico (19:2). Jesus foi à casa dele antes de qualquer mudança. Depois, Zaqueu decidiu dar metade dos bens aos pobres e devolver quatro vezes o que tinha tomado (19:8)."]},
+        {"tipo": "verso", "ref": "Lucas 19:9-10"},
+        {"tipo": "texto", "titulo": "Outras parábolas para ler", "paragrafos": ["O amigo que bate à meia-noite (11:5-8) e a viúva que insiste com o juiz (18:1-8) falam de não desistir de orar.", "O rico que faz celeiros maiores (12:16-21) e o rico que ignora Lázaro (16:19-31) falam do perigo de viver só para si.", "O fariseu e o publicano (18:9-14) falam de quem se acha justo e de quem pede misericórdia."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o pai fez quando viu o filho de longe?", "resposta": "Encheu-se de compaixão, correu, abraçou e beijou o filho (15:20)."}, {"pergunta": "Para que Jesus veio, segundo 19:10?", "resposta": "“Para buscar e salvar o que se havia perdido”."}]}
+      ]
+    },
+    {
+      "titulo": "A cruz e o caminho de Emaús",
+      "objetivo": "Acompanhar os capítulos 19 a 24.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Os últimos dias", "itens": [{"ref": "19:41-44", "titulo": "Jesus chora", "texto": "Ele chora pela cidade."}, {"ref": "22:14-20", "titulo": "A ceia", "texto": "“Fazei isto em memória de mim.”"}, {"ref": "22:54-62", "titulo": "Pedro", "texto": "O Senhor olha para Pedro, e ele chora."}, {"ref": "23:1-25", "titulo": "Pilatos e Herodes", "texto": "Pilatos diz três vezes que não acha culpa."}, {"ref": "23:33-46", "titulo": "A cruz", "texto": "Jesus perdoa e entrega o espírito ao Pai."}]},
+        {"tipo": "tabela", "titulo": "Palavras de Jesus na cruz que Lucas conta", "colunas": ["O que ele disse", "Onde ler"], "linhas": [["“Pai, perdoa-lhes, porque não sabem o que fazem”", "(23:34)"], ["“Em verdade te digo, hoje tu estarás comigo no paraíso”", "(23:43)"], ["“Pai, em tuas mãos entrego o meu espírito”", "(23:46)"]]},
+        {"tipo": "texto", "titulo": "Até o fim, com os perdidos", "paragrafos": ["Um dos homens crucificados ao lado reconheceu a própria culpa e pediu: “lembra-te de mim” (23:41-42). Jesus o recebeu naquele mesmo dia."]},
+        {"tipo": "texto", "titulo": "As primeiras testemunhas", "paragrafos": ["As mulheres contaram o que viram no túmulo, mas aos apóstolos as palavras delas “pareciam um absurdo” (24:11). Elas estavam certas."]},
+        {"tipo": "cena", "de": "LUK-emaus", "legenda": "Ele parte o pão, e os dois o reconhecem.", "ref": "24:30-31"},
+        {"tipo": "verso", "ref": "Lucas 24:30-32"},
+        {"tipo": "texto", "titulo": "A estrada da tristeza à alegria", "paragrafos": ["Os dois iam tristes para Emaús (24:17). Jesus caminhou com eles e explicou as Escrituras (24:27). Depois de reconhecê-lo, voltaram na mesma hora para Jerusalém (24:33)."]},
+        {"tipo": "texto", "titulo": "O fim que é um começo", "paragrafos": ["Jesus prometeu poder do alto (24:49), abençoou os discípulos e foi elevado ao céu (24:50-51). O livro termina com alegria no templo (24:52-53), o mesmo lugar em que começou, com Zacarias (1:8-9). Atos continua a história."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus pediu pelos que o crucificavam?", "resposta": "“Pai, perdoa-lhes” (23:34)."}, {"pergunta": "Quando os dois de Emaús reconheceram Jesus?", "resposta": "Quando ele partiu o pão (24:30-31, 35)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Lucas ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Lucas e outros textos", "colunas": ["Em Lucas", "Em outro livro", "Ligação"], "linhas": [["(1:46-55)", "1 Samuel 2:1-10", "A canção de Maria lembra a de Ana"], ["(1:32-33)", "2 Samuel 7:12-16", "O trono de Davi"], ["(2:24)", "Levítico 12:8", "A oferta de quem tinha pouco"], ["(4:18-19)", "Isaías 61:1-2", "A boa notícia aos pobres"], ["(4:27)", "2 Reis 5:14", "Naamã, o sírio"], ["(10:27)", "Levítico 19:18", "Amar o próximo"], ["(15:4-6)", "Ezequiel 34:11-16", "Deus busca as ovelhas"], ["(24:49)", "Atos 1:8", "O poder do alto"]]},
+        {"tipo": "verso", "ref": "Lucas 6:36-38"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "4:18", "titulo": "Boa notícia", "texto": "Jesus vai até quem é esquecido."}, {"ref": "10:37", "titulo": "Compaixão", "texto": "“Vai, e faze da mesma maneira.”"}, {"ref": "15:7", "titulo": "Alegria", "texto": "O céu festeja quem se arrepende."}, {"ref": "18:1", "titulo": "Oração", "texto": "Orar sempre, sem desistir."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já perdeu algo e procurou até achar?”"}, {"ref": "15:1-10", "titulo": "Leia a ovelha e a moeda", "texto": "Quem procura? Quem se alegra?"}, {"ref": "15:11-24", "titulo": "Leia o filho mais novo", "texto": "O que o pai faz antes de o filho terminar de falar?"}, {"ref": "15:25-32", "titulo": "Leia o irmão mais velho", "texto": "Com qual dos dois eu me pareço hoje?"}, {"titulo": "Feche com um passo", "texto": "Pense em alguém afastado e faça contato nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O bom samaritano não serve para falar mal dos judeus. Jesus, os discípulos e quem ouvia eram judeus. A pergunta é para nós.", "Não use Marta para diminuir quem trabalha e serve. A inquietação é o problema, não o serviço.", "“Odiar” pai e mãe (14:26) é uma forma forte de dizer que Jesus vem primeiro. Jesus manda honrar pai e mãe (18:20).", "Tragédias não provam que alguém pecou mais do que os outros. Jesus disse isso claramente (13:1-5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que versículo resume o livro?", "resposta": "Lucas 19:10: ele veio buscar e salvar o que se havia perdido."}, {"pergunta": "Que livro continua a história?", "resposta": "Atos, também dedicado a Teófilo."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Gospel of Luke", "url": "https://en.wikipedia.org/wiki/Gospel_of_Luke"},
+    {"nome": "Wikipédia em inglês, Nativity of Jesus", "url": "https://en.wikipedia.org/wiki/Nativity_of_Jesus"},
+    {"nome": "Wikipédia em inglês, Census of Quirinius", "url": "https://en.wikipedia.org/wiki/Census_of_Quirinius"},
+    {"nome": "Wikipédia em inglês, Samaritans", "url": "https://en.wikipedia.org/wiki/Samaritans"},
+    {"nome": "Wikipédia em inglês, Parable of the Good Samaritan", "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan"}
+  ]
+}

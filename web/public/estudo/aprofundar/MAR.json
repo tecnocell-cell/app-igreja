@@ -1,0 +1,122 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber como Marcos conta a história e quais são as duas metades do livro.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAR-tempestade", "legenda": "“Cala-te, aquieta-te!” O vento e o mar obedecem.", "ref": "4:39"},
+        {"tipo": "texto", "titulo": "Uma história com pressa", "paragrafos": ["Marcos não conta o nascimento de Jesus. Começa com João no Jordão e logo mostra Jesus em ação. As palavras “logo” e “imediatamente” aparecem mais de dez vezes só no primeiro capítulo."]},
+        {"tipo": "verso", "ref": "Marcos 1:14-15"},
+        {"tipo": "tabela", "titulo": "Duas metades", "colunas": ["Parte", "A pergunta", "Onde ler"], "linhas": [["Primeira", "Quem é este?", "(1:1-8:30)"], ["Segunda", "O que ele veio fazer?", "(8:31-16:20)"]]},
+        {"tipo": "texto", "titulo": "O meio do livro", "paragrafos": ["No capítulo 8, Pedro responde: “Tu és o Cristo” (8:29). Logo depois, Jesus fala pela primeira vez que vai sofrer, morrer e ressuscitar (8:31). Daí em diante, o caminho vai para a cruz."]},
+        {"tipo": "tabela", "titulo": "Quem disse quem ele é", "colunas": ["Quem falou", "O que disse", "Onde ler"], "linhas": [["O autor, na primeira frase", "Filho de Deus", "(1:1)"], ["A voz do céu", "Meu Filho amado", "(1:11; 9:7)"], ["Espíritos imundos", "O Filho de Deus", "(3:11)"], ["Pedro", "O Cristo", "(8:29)"], ["Um soldado romano", "Filho de Deus", "(15:39)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O texto não traz o nome do autor. Papias, que viveu entre os séculos 1 e 2, conta que João Marcos escreveu o que Pedro pregava. Os estudiosos discutem se o autor foi mesmo esse João Marcos, companheiro de Pedro.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O Evangelho mais antigo", "texto": "A maioria dos estudiosos pensa que Marcos foi escrito primeiro, por volta do ano 70, e que Mateus e Lucas usaram o livro dele. É também o Evangelho mais curto, com 16 capítulos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como o livro começa?", "resposta": "“Princípio do Evangelho de Jesus Cristo, Filho de Deus” (1:1)."}, {"pergunta": "O que Pedro respondeu quando Jesus perguntou quem ele era?", "resposta": "“Tu és o Cristo” (8:29)."}]}
+      ]
+    },
+    {
+      "titulo": "Um dia com Jesus em Cafarnaum",
+      "objetivo": "Ver a autoridade e a compaixão de Jesus nos capítulos 1 a 3.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Do sábado à madrugada", "itens": [{"ref": "1:21-22", "titulo": "Na sinagoga", "texto": "Ele ensina com autoridade."}, {"ref": "1:23-26", "titulo": "Ainda ali", "texto": "Ele liberta um homem."}, {"ref": "1:29-31", "titulo": "Na casa de Simão", "texto": "Ele cura a sogra de Simão."}, {"ref": "1:32-34", "titulo": "Ao pôr do sol", "texto": "A cidade inteira se junta à porta."}, {"ref": "1:35", "titulo": "De madrugada", "texto": "Ele sai para orar sozinho."}]},
+        {"tipo": "texto", "titulo": "O segredo do dia cheio", "paragrafos": ["Todos buscavam Jesus, mas ele separou tempo para o Pai (1:35-37). Depois disso, ele não ficou onde era famoso. Foi às aldeias vizinhas, “pois para isso eu vim” (1:38)."]},
+        {"tipo": "cena", "de": "MAR-telhado", "legenda": "Quatro amigos abrem o telhado e baixam o paralítico.", "ref": "2:3-5"},
+        {"tipo": "verso", "ref": "Marcos 2:3-5"},
+        {"tipo": "texto", "titulo": "Quatro amigos", "paragrafos": ["O paralítico não podia chegar sozinho. Jesus viu “a fé deles” (2:5). Primeiro perdoou os pecados do homem, e só depois mandou andar. A cura mostrou que ele tinha poder para perdoar (2:10-12)."]},
+        {"tipo": "tabela", "titulo": "Cinco discussões seguidas", "colunas": ["Assunto", "A resposta de Jesus", "Onde ler"], "linhas": [["Perdoar pecados", "Ele tem esse poder", "(2:6-12)"], ["Comer com pecadores", "Os doentes é que precisam de médico", "(2:15-17)"], ["Jejum", "Ninguém jejua com o noivo presente", "(2:18-20)"], ["Espigas no sábado", "O sábado foi feito para o ser humano", "(2:23-28)"], ["Curar no sábado", "É hora de fazer o bem", "(3:1-6)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Casas antigas em Cafarnaum", "texto": "Cafarnaum era uma aldeia de pescadores na margem norte do mar da Galileia. A partir de 1968, escavaram ali uma casa do século 1, que muitos cristãos creem ter sido a de Pedro. Há estudiosos que discordam.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus fez de madrugada?", "resposta": "Foi a um lugar deserto orar (1:35)."}, {"pergunta": "Quantas pessoas carregavam o paralítico?", "resposta": "Quatro (2:3)."}, {"pergunta": "Para quem Jesus disse que veio?", "resposta": "Para chamar os pecadores ao arrependimento (2:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Mais forte do que tudo",
+      "objetivo": "Seguir quatro milagres, dos capítulos 4 e 5.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Quatro forças vencidas", "colunas": ["O que ameaçava", "O que Jesus fez", "Onde ler"], "linhas": [["A tempestade", "Mandou o mar se calar", "(4:35-41)"], ["Uma legião de demônios", "Libertou o homem", "(5:1-20)"], ["Doze anos de doença", "A mulher foi curada", "(5:25-34)"], ["A morte", "Levantou a menina", "(5:35-43)"]]},
+        {"tipo": "verso", "ref": "Marcos 4:39-41"},
+        {"tipo": "cena", "de": "MAR-gadareno", "legenda": "O homem agora está sentado, vestido e em são juízo.", "ref": "5:15"},
+        {"tipo": "texto", "titulo": "O homem das sepulturas", "paragrafos": ["Ninguém conseguia prender aquele homem, e ele se feria com pedras (5:3-5). Depois do encontro com Jesus, ele quis ir junto. Jesus o mandou contar em casa a misericórdia de Deus (5:18-19). Ele foi e falou disso em Decápolis (5:20)."]},
+        {"tipo": "mapa", "titulo": "Ao redor do mar da Galileia", "area": [34.8, 32.4, 36.2, 33.5], "rotas": [], "lugares": [{"nome": "Tiro", "em": [35.2, 33.27], "lado": "d"}, {"nome": "Cesareia de Filipe", "em": [35.69, 33.25], "lado": "c"}, {"nome": "Cafarnaum", "em": [35.575, 32.88], "lado": "e"}, {"nome": "Betsaida", "em": [35.63, 32.91], "lado": "d"}, {"nome": "Nazaré", "em": [35.3, 32.7], "lado": "e"}, {"nome": "Gadara", "em": [35.68, 32.65], "lado": "d"}], "nota": "Mapa simplificado. O lugar exato de Betsaida é discutido. Decápolis ficava quase toda a leste do rio Jordão."},
+        {"tipo": "texto", "titulo": "Duas filhas", "paragrafos": ["A menina tinha doze anos, e a mulher estava doente havia doze anos (5:25, 42). Uma era filha de um homem importante. A outra tinha gastado tudo com médicos. Jesus chamou a mulher de “Filha” (5:34) e tomou a menina pela mão (5:41)."]},
+        {"tipo": "cena", "de": "MAR-menina", "legenda": "“Talita cumi”: “Menina, eu te digo, levanta-te.”", "ref": "5:41-42"},
+        {"tipo": "tabela", "titulo": "Palavras na língua de Jesus", "colunas": ["Palavra", "O que significa", "Onde ler"], "linhas": [["Talita cumi", "Menina, levanta-te", "(5:41)"], ["Efatá", "Abre-te", "(7:34)"], ["Aba", "Pai", "(14:36)"], ["Eloí, Eloí, lamá sabactâni", "Deus meu, Deus meu, por que me desamparaste?", "(15:34)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Que língua Jesus falava?", "texto": "Os estudiosos concordam que Jesus falava e ensinava muitas vezes em aramaico. É provável que ele também soubesse hebraico e um pouco de grego.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Decápolis", "texto": "O nome quer dizer “dez cidades”. Era um grupo de cidades de cultura grega, quase todas a leste do Jordão. Gadara era uma delas.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um barco daquele tempo", "texto": "Em 1986, a seca baixou a água do mar da Galileia e apareceu um barco antigo. Ele tem uns 8 metros de comprimento e é de perto do tempo de Jesus. Nada indica que Jesus ou os discípulos o tenham usado.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os discípulos perguntaram depois da tempestade?", "resposta": "“Mas quem é este, que até o vento e o mar lhe obedecem?” (4:41)."}, {"pergunta": "O que Jesus disse a Jairo quando a menina morreu?", "resposta": "“Não temas; crê somente” (5:36)."}]}
+      ]
+    },
+    {
+      "titulo": "Pão, olhos e ouvidos",
+      "objetivo": "Acompanhar a viagem dos capítulos 6 a 8.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Marcos 6:34"},
+        {"tipo": "cena", "de": "MAR-paes", "legenda": "Grupos sentados na relva verde, e doze cestos no fim.", "ref": "6:39-43"},
+        {"tipo": "texto", "titulo": "Duas refeições", "paragrafos": ["Na primeira, foram cinco pães para quase cinco mil homens, e sobraram doze cestos (6:38-44). Na segunda, sete pães para quase quatro mil, e sobraram sete cestos (8:5-9). Antes do pão, Jesus teve compaixão da multidão (6:34; 8:2)."]},
+        {"tipo": "texto", "titulo": "O que suja a pessoa", "paragrafos": ["Alguns reclamavam de comer sem lavar as mãos do jeito da tradição. Jesus mostrou que o problema vem de dentro, do coração (7:20-23)."]},
+        {"tipo": "passos", "titulo": "Quem precisava de ajuda", "itens": [{"ref": "7:24-30", "titulo": "A mãe sirofenícia", "texto": "Uma estrangeira pede pela filha."}, {"ref": "7:31-37", "titulo": "O surdo", "texto": "Os ouvidos se abrem, e ele fala bem."}, {"ref": "8:22-26", "titulo": "O cego de Betsaida", "texto": "Ele é curado em duas etapas."}]},
+        {"tipo": "texto", "titulo": "Ver aos poucos", "paragrafos": ["O cego viu primeiro as pessoas “como árvores andando” (8:24). Só depois enxergou bem. Pouco antes, Jesus tinha perguntado aos discípulos: “Vós, tendo olhos, não vedes?” (8:18). Muitos leitores percebem uma ligação: os discípulos também estavam entendendo aos poucos."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O mar da Galileia", "texto": "Na verdade, é um lago de água doce. Tem uns 21 quilômetros de comprimento e 13 de largura. Fica a mais de 200 metros abaixo do nível do mar.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos cestos sobraram em cada refeição?", "resposta": "Doze na primeira e sete na segunda (8:19-20)."}, {"pergunta": "De onde vem o que contamina a pessoa?", "resposta": "De dentro, do coração (7:21-23)."}]}
+      ]
+    },
+    {
+      "titulo": "O caminho do servo",
+      "objetivo": "Entender o centro do livro, dos capítulos 8 a 10.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Três avisos e três tropeços", "colunas": ["Jesus avisa que vai morrer", "O que os discípulos fazem", "O que Jesus ensina"], "linhas": [["(8:31)", "Pedro o repreende (8:32)", "Tomar a cruz (8:34-35)"], ["(9:31)", "Discutem quem é o maior (9:34)", "Ser o servo de todos (9:35)"], ["(10:33-34)", "Tiago e João pedem os melhores lugares (10:37)", "Servir, como ele serviu (10:43-45)"]]},
+        {"tipo": "verso", "ref": "Marcos 10:42-45"},
+        {"tipo": "texto", "titulo": "O versículo que resume o livro", "paragrafos": ["“Porque o Filho do homem também não veio para ser servido, mas para servir, e dar sua vida em resgate por muitos” (10:45). A primeira parte de Marcos mostra Jesus servindo. A segunda mostra Jesus dando a vida."]},
+        {"tipo": "cena", "de": "MAR-criancas", "legenda": "“Deixai vir as crianças a mim, e não as impeçais.”", "ref": "10:14-16"},
+        {"tipo": "texto", "titulo": "Quem os outros afastavam", "paragrafos": ["Os discípulos repreendiam quem trazia crianças, e Jesus se indignou com isso (10:14). A multidão mandava o cego Bartimeu se calar, e Jesus parou para ouvi-lo (10:48-49)."]},
+        {"tipo": "cena", "de": "MAR-bartimeu", "legenda": "Bartimeu larga a capa e vai até Jesus.", "ref": "10:50"},
+        {"tipo": "texto", "titulo": "A mesma pergunta", "paragrafos": ["A Tiago e João, e também a Bartimeu, Jesus perguntou o que queriam que ele fizesse (10:36, 51). Os dois queriam lugar de honra. O cego queria ver, e depois seguiu Jesus pelo caminho (10:52)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é grande entre os seguidores de Jesus?", "resposta": "Quem serve (10:43)."}, {"pergunta": "O que o pai do menino doente disse?", "resposta": "“Creio, Senhor! Ajuda minha incredulidade” (9:24)."}, {"pergunta": "O que Bartimeu fez depois de ver?", "resposta": "Seguiu Jesus pelo caminho (10:52)."}]}
+      ]
+    },
+    {
+      "titulo": "A última semana",
+      "objetivo": "Seguir Jesus do templo ao túmulo vazio, nos capítulos 11 a 16.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAR-viuva", "legenda": "A viúva põe duas pequenas moedas na arca do tesouro.", "ref": "12:41-44"},
+        {"tipo": "texto", "titulo": "Duas moedinhas", "paragrafos": ["Os ricos deram do que sobrava. A viúva “lançou tudo o que tinha” (12:44). Pouco antes, Jesus tinha criticado os que “devoram as casas das viúvas” (12:40). Ele olha para o coração de quem dá e também para a injustiça contra quem é pobre."]},
+        {"tipo": "passos", "titulo": "Os últimos dias", "itens": [{"ref": "11:15-17", "titulo": "No templo", "texto": "“Casa de oração para todas as nações.”"}, {"ref": "12:28-31", "titulo": "O maior mandamento", "texto": "Amar a Deus e ao próximo."}, {"ref": "14:3-9", "titulo": "Em Betânia", "texto": "Uma mulher derrama perfume sobre Jesus."}, {"ref": "14:32-42", "titulo": "No Getsêmani", "texto": "Os discípulos dormem."}, {"ref": "14:66-72", "titulo": "No pátio", "texto": "Pedro nega três vezes e chora."}, {"ref": "15:16-39", "titulo": "No Gólgota", "texto": "Jesus é crucificado."}]},
+        {"tipo": "cena", "de": "MAR-getsemani", "legenda": "Jesus ora enquanto os três amigos dormem.", "ref": "14:35-37"},
+        {"tipo": "verso", "ref": "Marcos 14:36"},
+        {"tipo": "cena", "de": "MAR-cruz", "legenda": "O soldado romano reconhece quem ele é.", "ref": "15:39"},
+        {"tipo": "texto", "titulo": "A resposta final", "paragrafos": ["No começo do livro, os céus se abrem e a voz diz: “Tu és meu Filho amado” (1:10-11). No fim, o véu do templo se rasga, e um romano diz: “Verdadeiramente este homem era Filho de Deus” (15:38-39)."]},
+        {"tipo": "cena", "de": "MAR-sepulcro", "legenda": "A pedra já estava revolvida.", "ref": "16:4-6"},
+        {"tipo": "verso", "ref": "Marcos 16:6-7"},
+        {"tipo": "texto", "titulo": "“E a Pedro”", "paragrafos": ["O recado do túmulo vazio cita Pedro pelo nome (16:7). Ele tinha negado Jesus poucos dias antes. O convite para recomeçar era para ele também."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O fim do livro", "texto": "Os versículos de 16:9 a 16:20 faltam em dois dos manuscritos mais antigos, o Sinaítico e o Vaticano. Eles aparecem na grande tradição de manuscritos posteriores. A maioria dos estudiosos acha que foram acrescentados mais tarde. Muitas Bíblias os mantêm com um aviso, e a nossa os traz no texto.", "fontes": [7]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quanto valiam as moedas", "texto": "A menor moeda da Judeia era o lepto. As duas juntas valiam um quadrante, a menor moeda romana. Cada uma pagava só alguns minutos de um dia de trabalho.", "fontes": [8]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cruz romana", "texto": "Os romanos usavam a cruz para castigar em público escravos, piratas e rebeldes. Em 1968, acharam em Jerusalém o osso do calcanhar de um homem crucificado, ainda com o prego.", "fontes": [9]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que a oferta da viúva foi a maior?", "resposta": "Porque ela deu tudo o que tinha (12:44)."}, {"pergunta": "O que Jesus pediu no Getsêmani?", "resposta": "Que o cálice passasse dele, mas que fosse feita a vontade do Pai (14:36)."}, {"pergunta": "Quem foi ao sepulcro bem cedo?", "resposta": "Maria Madalena, Maria mãe de Tiago e Salomé (16:1-2)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Marcos ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Marcos e outros textos", "colunas": ["Em Marcos", "Em outro livro", "Ligação"], "linhas": [["(1:2)", "Malaquias 3:1", "O mensageiro que prepara o caminho"], ["(1:3)", "Isaías 40:3", "A voz no deserto"], ["(4:39)", "Salmos 107:29", "O mar que se acalma"], ["(10:45)", "Isaías 53:11-12", "O servo que carrega os pecados de muitos"], ["(11:17)", "Isaías 56:7", "Casa de oração"], ["(12:29-30)", "Deuteronômio 6:4-5", "Amar a Deus de todo o coração"], ["(15:34)", "Salmos 22:1", "O clamor na cruz"]]},
+        {"tipo": "verso", "ref": "Marcos 8:34-35"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "4:41", "titulo": "Quem é este?", "texto": "Até o vento e o mar obedecem."}, {"ref": "5:36", "titulo": "Crer mesmo com medo", "texto": "“Não temas; crê somente.”"}, {"ref": "10:45", "titulo": "Servir", "texto": "Jesus deu o exemplo."}, {"ref": "16:7", "titulo": "Recomeçar", "texto": "O recado chega também a Pedro."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que é ser importante?”"}, {"ref": "4:35-41", "titulo": "Leia a tempestade", "texto": "Do que nós temos medo?"}, {"ref": "10:35-45", "titulo": "Leia o pedido dos irmãos", "texto": "O que eles queriam, e o que Jesus ofereceu?"}, {"ref": "15:37-39", "titulo": "Leia a cruz", "texto": "O que o soldado viu?"}, {"titulo": "Feche com um passo", "texto": "Escolha alguém para servir nesta semana, sem contar a ninguém."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Pegar em serpentes e beber veneno (16:18) não são testes de fé. Ninguém deve tentar isso.", "Não use a viúva de 12:42 para pressionar pessoas pobres a dar o que não têm. Jesus não pediu a oferta. Ele notou o amor dela.", "Não diga que quem não foi curado não teve fé. O pai do menino pediu com fé fraca e foi ouvido (9:24).", "“Tomar a cruz” (8:34) não é aceitar maus-tratos calado. Quem sofre violência precisa de ajuda e proteção."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que versículo resume o livro?", "resposta": "Marcos 10:45: ele veio servir e dar a vida."}, {"pergunta": "O que Jesus pede a quem quer segui-lo?", "resposta": "Negar a si mesmo, tomar a cruz e segui-lo (8:34)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Gospel of Mark", "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"},
+    {"nome": "Wikipédia em inglês, Capernaum", "url": "https://en.wikipedia.org/wiki/Capernaum"},
+    {"nome": "Wikipédia em inglês, Language of Jesus", "url": "https://en.wikipedia.org/wiki/Language_of_Jesus"},
+    {"nome": "Wikipédia em inglês, Decapolis", "url": "https://en.wikipedia.org/wiki/Decapolis"},
+    {"nome": "Wikipédia em inglês, Sea of Galilee Boat", "url": "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat"},
+    {"nome": "Wikipédia em inglês, Sea of Galilee", "url": "https://en.wikipedia.org/wiki/Sea_of_Galilee"},
+    {"nome": "Wikipédia em inglês, Mark 16", "url": "https://en.wikipedia.org/wiki/Mark_16"},
+    {"nome": "Wikipédia em inglês, Lesson of the widow's mite", "url": "https://en.wikipedia.org/wiki/Lesson_of_the_widow%27s_mite"},
+    {"nome": "Wikipédia em inglês, Crucifixion", "url": "https://en.wikipedia.org/wiki/Crucifixion"}
+  ]
+}
