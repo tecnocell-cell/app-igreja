@@ -117,6 +117,24 @@ const A_MAO = [
   ["JOS", 7, 15, "porquae", "porque"],
   ["JOS", 19, 9, "escessiva", "excessiva"],
   ["LUK", 3, 1, "tetraca", "tetrarca"],
+  ["ISA", 2, 2, "no últimos dias", "nos últimos dias"],
+  ["ISA", 2, 2, "monte da cada", "monte da casa"],
+  ["ISA", 37, 21, "filho de Amós", "filho de Amoz"],
+  // O hebraico traz "e cinco", como em 2 Reis 19:35.
+  ["ISA", 37, 36, "cento e oitenta mil", "cento e oitenta e cinco mil"],
+  ["ISA", 38, 8, "voltarei voltar", "farei voltar"],
+  ["JER", 4, 14, "teus meus pensamentos", "teus maus pensamentos"],
+  ["JER", 37, 14, "disse Jeremias diz", "disse Jeremias"],
+  ["JER", 39, 5, "plancíes", "planícies"],
+  ["JER", 43, 5, "Em vez disse", "Em vez disso"],
+  ["JER", 44, 28, "do espada", "da espada"],
+  ["LAM", 1, 11, "todas os seus bens", "todos os seus bens"],
+  ["LAM", 1, 20, "tormentam-se", "atormentam-se"],
+  ["LAM", 3, 6, "já morrera", "já morreram"],
+  ["LAM", 5, 12, "por sua mãos", "por suas mãos"],
+  ["LAM", 5, 21, "renova o nossos dias", "renova os nossos dias"],
+  ["SOL", 7, 5, "dos cabelos cabeça", "dos cabelos da cabeça"],
+  ["SOL", 8, 8, "não têm seios", "não tem seios"],
   ["JOB", 39, 27, "a água voa", "a águia voa"],
   ["LUK", 9, 40, "exupulsassem", "expulsassem"],
   ["LUK", 11, 32, "aquie", "aqui"],
@@ -202,6 +220,8 @@ for (const nome of readdirSync(new URL("biblia/", raiz)).filter((n) => /^[1-3A-Z
     const l = original.ligacoes[c - 1][v - 1];
     const p = a.findIndex((x, i) => x !== d[i]);
     if (d.length < a.length) l.forEach((x, i) => typeof x === "number" && x > p && (l[i] = x - 1));
+    const novas = d.length - a.length;
+    if (novas > 0) l.forEach((x, i) => (l[i] = typeof x === "number" && x >= p ? x + novas : x === "and five" && d[p + 1] === "cinco" ? p + 1 : x));
     mudados++;
     mexeu = true;
   }
