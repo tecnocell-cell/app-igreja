@@ -77,7 +77,7 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
       </div>
       {COM_ESTUDO.includes(livro) && (
         <Link className="aprofundar-convite" to={`/panorama/aprofundar/${livro}`}>
-          <span><strong>Continue o estudo: mais 5 páginas</strong><span>{nome} passo a passo, com mapa, linha do tempo e perguntas com resposta.</span></span>
+          <span><strong>Continue o estudo com páginas ilustradas</strong><span>{nome} passo a passo, com mapa, linha do tempo e perguntas com resposta.</span></span>
           <Icone nome="avancar" />
         </Link>
       )}

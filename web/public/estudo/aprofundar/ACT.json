@@ -1,0 +1,167 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem escreveu, para quem, e como a mensagem saiu de Jerusalém e chegou a Roma.",
+      "blocos": [
+        {"tipo": "cena", "de": "ACT-pentecostes", "legenda": "“E todos eles foram cheios do Espírito Santo.”", "ref": "2:1-4"},
+        {"tipo": "verso", "ref": "Atos 1:8"},
+        {"tipo": "texto", "titulo": "O segundo livro", "paragrafos": ["O autor escreve a Teófilo e fala do “primeiro livro” (1:1). Esse primeiro livro é o Evangelho de Lucas, escrito também para Teófilo (Lucas 1:3). Lucas conta o que Jesus fez. Atos conta o que aconteceu depois que ele subiu ao céu."]},
+        {"tipo": "passos", "titulo": "O caminho do livro", "itens": [{"ref": "1:1-7:60", "titulo": "Em Jerusalém", "texto": "O Espírito vem, a igreja cresce e Estêvão morre."}, {"ref": "8:1-12:25", "titulo": "Judeia, Samaria e além", "texto": "Filipe, Saulo e Pedro levam a mensagem a gente nova."}, {"ref": "13:1-21:16", "titulo": "As viagens de Paulo", "texto": "Chipre, Turquia e Grécia de hoje."}, {"ref": "21:17-28:31", "titulo": "Preso, até Roma", "texto": "Paulo fala a multidões, governadores e reis."}]},
+        {"tipo": "texto", "titulo": "O versículo que serve de mapa", "paragrafos": ["Em 1:8, Jesus diz onde os discípulos seriam testemunhas: Jerusalém, Judeia, Samaria e “até os confins da terra”. O livro segue essa ordem."]},
+        {"tipo": "texto", "titulo": "Duas pessoas aparecem mais", "paragrafos": ["Pedro é o principal nos capítulos 1 a 12. Paulo é o principal do capítulo 13 em diante. Mas quem conduz tudo é o Espírito Santo: ele envia (13:4), impede (16:6-7) e dá coragem (4:31)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O livro não dá o nome do autor. A tradição antiga diz que foi Lucas, o médico que viajou com Paulo. Em algumas partes, o autor diz “nós”, como quem estava junto (16:10; 27:1). Os estudiosos se dividem sobre isso. A maioria data o livro entre os anos 70 e 90.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem o livro foi escrito?", "resposta": "Para Teófilo (1:1)."}, {"pergunta": "Quais são os lugares citados em 1:8?", "resposta": "Jerusalém, Judeia, Samaria e os confins da terra."}]}
+      ]
+    },
+    {
+      "titulo": "A igreja nasce",
+      "objetivo": "Ver a vinda do Espírito e a vida dos primeiros cristãos, nos capítulos 1 a 5.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Os primeiros dias", "itens": [{"ref": "1:9-11", "titulo": "Jesus sobe ao céu", "texto": "Dois homens de branco dizem que ele voltará."}, {"ref": "1:14", "titulo": "Todos oram", "texto": "Os apóstolos, as mulheres, Maria e os irmãos de Jesus."}, {"ref": "1:26", "titulo": "Matias é escolhido", "texto": "Ele ocupa o lugar de Judas."}, {"ref": "2:1-4", "titulo": "O Espírito vem", "texto": "Som de vento e línguas como de fogo."}, {"ref": "2:41", "titulo": "Quase três mil", "texto": "São batizados naquele dia."}]},
+        {"tipo": "verso", "ref": "Atos 2:1-4"},
+        {"tipo": "texto", "titulo": "Cada um na sua língua", "paragrafos": ["Havia em Jerusalém judeus de muitos lugares (2:5, 9-11). Cada um ouviu falar das grandezas de Deus na própria língua. Alguns zombaram e disseram que era vinho (2:13). Pedro explicou que era a promessa de Deus pelo profeta Joel (2:16-17)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que era Pentecostes", "texto": "Pentecostes quer dizer “quinquagésimo”. É o nome grego da festa das Semanas, no quinquagésimo dia depois da Páscoa. Era uma das três festas em que o povo ia a Jerusalém. Isso ajuda a entender por que havia tanta gente de fora.", "fontes": [2]},
+        {"tipo": "tabela", "titulo": "Como viviam os primeiros cristãos", "colunas": ["O que faziam", "Onde ler"], "linhas": [["Aprendiam com os apóstolos", "(2:42)"], ["Partiam o pão e oravam", "(2:42, 46)"], ["Repartiam com quem precisava", "(2:45; 4:34-35)"], ["Louvavam a Deus", "(2:47)"]]},
+        {"tipo": "cena", "de": "ACT-porta", "legenda": "Pedro pega o homem pela mão direita e o levanta.", "ref": "3:6-8"},
+        {"tipo": "verso", "ref": "Atos 3:6-8"},
+        {"tipo": "texto", "titulo": "Coragem diante dos chefes", "paragrafos": ["Pedro e João foram presos e proibidos de falar de Jesus (4:3, 18). Eles responderam que não podiam deixar de falar do que tinham “visto e ouvido” (4:20). Os chefes notaram que eram homens sem instrução, mas que tinham estado com Jesus (4:13)."]},
+        {"tipo": "texto", "titulo": "Ananias e Safira", "paragrafos": ["Barnabé vendeu um campo e entregou o valor (4:36-37). Ananias e Safira também venderam uma propriedade, mas esconderam parte do valor e mentiram (5:1-2, 8). Pedro deixou claro que ninguém os obrigava a vender nem a dar tudo (5:4). O erro foi a mentira."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Pedro disse ao homem da porta Formosa?", "resposta": "Que não tinha prata nem ouro, mas que ele andasse em nome de Jesus Cristo (3:6)."}, {"pergunta": "Qual foi o erro de Ananias?", "resposta": "Mentir a Deus (5:4)."}]}
+      ]
+    },
+    {
+      "titulo": "A mensagem sai de Jerusalém",
+      "objetivo": "Acompanhar Estêvão e Filipe, nos capítulos 6 a 8.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um problema bem resolvido", "paragrafos": ["As viúvas de um grupo estavam sendo esquecidas na distribuição de alimentos (6:1). A igreja escolheu sete homens de bom testemunho para cuidar disso (6:3-6). Servir às mesas também era serviço importante."]},
+        {"tipo": "texto", "titulo": "Estêvão", "paragrafos": ["Ele era um dos sete. Foi acusado por falsas testemunhas (6:13) e respondeu contando a história de Israel, de Abraão até Salomão (7:2-50). Disse que o povo tinha resistido muitas vezes a Deus (7:51). Por isso o apedrejaram (7:58)."]},
+        {"tipo": "verso", "ref": "Atos 7:59-60"},
+        {"tipo": "texto", "titulo": "Parecido com Jesus", "paragrafos": ["Na cruz, Jesus entregou seu espírito e pediu perdão pelos que o matavam (Lucas 23:34, 46). Estêvão morreu com palavras parecidas. Um jovem chamado Saulo viu tudo e concordou (7:58; 8:1)."]},
+        {"tipo": "mapa", "titulo": "De Jerusalém para fora", "area": [33.9, 31, 37, 33.9], "rotas": [{"nome": "Filipe vai a Samaria (aproximado)", "cor": "#1d4f91", "pontos": [[35.22, 31.78], [35.26, 32.05], [35.19, 32.27]]}, {"nome": "Filipe, da estrada de Gaza até Cesareia (aproximado)", "cor": "#2f7a3f", "pontos": [[35.22, 31.78], [34.85, 31.6], [34.65, 31.75], [34.75, 32.05], [34.89, 32.5]]}, {"nome": "Saulo vai a Damasco (aproximado)", "cor": "#a3271f", "pontos": [[35.22, 31.78], [35.5, 31.95], [35.6, 32.6], [35.95, 33.05], [36.3, 33.51]]}], "lugares": [{"nome": "Jerusalém", "em": [35.22, 31.78], "lado": "b"}, {"nome": "Samaria", "em": [35.19, 32.27], "lado": "d"}, {"nome": "Azoto", "em": [34.65, 31.75], "lado": "c"}, {"nome": "Gaza", "em": [34.46, 31.5], "lado": "b"}, {"nome": "Cesareia", "em": [34.89, 32.5], "lado": "d"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "c"}], "nota": "Mapa simplificado. O texto não diz em que ponto da estrada Filipe encontrou o etíope."},
+        {"tipo": "texto", "titulo": "A perseguição espalhou a mensagem", "paragrafos": ["Muitos fugiram de Jerusalém (8:1). Mas os que foram dispersos “passavam anunciando a palavra” (8:4). Filipe foi a Samaria, e houve grande alegria naquela cidade (8:5-8)."]},
+        {"tipo": "cena", "de": "ACT-etiope", "legenda": "Filipe explica Isaías ao homem etíope.", "ref": "8:30-35"},
+        {"tipo": "verso", "ref": "Atos 8:30-35"},
+        {"tipo": "texto", "titulo": "Um leitor que queria entender", "paragrafos": ["O homem cuidava dos tesouros da rainha da Etiópia e tinha ido a Jerusalém para adorar (8:27). Ele lia Isaías 53. Filipe partiu desse texto e lhe falou de Jesus. O homem foi batizado e seguiu seu caminho alegre (8:38-39)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem era Candace?", "texto": "Candace não era o nome de uma pessoa. Era um título usado para rainhas e rainhas-mães do reino de Cuxe, ao sul do Egito, no atual Sudão.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Estêvão pediu por quem o matava?", "resposta": "Que Deus não os culpasse por aquele pecado (7:60)."}, {"pergunta": "Que livro o etíope lia?", "resposta": "O profeta Isaías (8:28)."}]}
+      ]
+    },
+    {
+      "titulo": "Saulo e Cornélio",
+      "objetivo": "Ver Deus mudar um perseguidor e abrir a porta aos gentios, nos capítulos 9 a 12.",
+      "blocos": [
+        {"tipo": "cena", "de": "ACT-damasco", "legenda": "“Saulo, Saulo, por que me persegues?”", "ref": "9:3-4"},
+        {"tipo": "verso", "ref": "Atos 9:3-6"},
+        {"tipo": "passos", "titulo": "O que aconteceu com Saulo", "itens": [{"ref": "9:1-2", "titulo": "Vai prender cristãos", "texto": "Ele leva cartas para Damasco."}, {"ref": "9:3-5", "titulo": "Encontra Jesus", "texto": "Uma luz do céu o derruba."}, {"ref": "9:8-9", "titulo": "Fica sem ver", "texto": "Três dias sem comer nem beber."}, {"ref": "9:17-18", "titulo": "Ananias ora por ele", "texto": "Saulo volta a ver e é batizado."}, {"ref": "9:20", "titulo": "Começa a pregar", "texto": "Diz que Jesus é o Filho de Deus."}]},
+        {"tipo": "texto", "titulo": "Ananias e Barnabé", "paragrafos": ["Ananias teve medo, e com razão (9:13-14). Mesmo assim foi, e chamou Saulo de irmão (9:17). Em Jerusalém todos temiam Saulo, até que Barnabé ficou ao lado dele (9:26-27)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A rua chamada Direita", "texto": "A rua de 9:11 ainda existe em Damasco. Era a principal via romana da cidade, de leste a oeste, e corta a cidade antiga até hoje.", "fontes": [4]},
+        {"tipo": "cena", "de": "ACT-lencol", "legenda": "Pedro vê um grande lençol descer do céu, com animais.", "ref": "10:9-12"},
+        {"tipo": "verso", "ref": "Atos 10:34-35"},
+        {"tipo": "texto", "titulo": "A lição do lençol", "paragrafos": ["Pedro nunca tinha comido animais que a Lei chamava de impuros (10:14). A visão se repetiu três vezes (10:16). Logo chegaram homens da parte de Cornélio, um centurião romano. Pedro entendeu: Deus lhe mostrou que não chamasse “ninguém” de impuro (10:28). A visão falava de pessoas."]},
+        {"tipo": "texto", "titulo": "O Espírito vem sobre os gentios", "paragrafos": ["Enquanto Pedro falava, o Espírito Santo desceu sobre todos (10:44). Os que tinham vindo com Pedro ficaram admirados (10:45). Todos foram batizados (10:48)."]},
+        {"tipo": "texto", "titulo": "Um nome novo", "paragrafos": ["Em Antioquia, na Síria, a mensagem foi levada também aos gregos (11:20). Barnabé e Saulo ensinaram ali um ano. Foi ali que os discípulos “foram pela primeira vez chamados de cristãos” (11:26)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A morte do rei Herodes", "texto": "O Herodes do capítulo 12 é Agripa I, neto de Herodes, o Grande. O historiador judeu Josefo também conta que ele apareceu com roupas brilhantes, que o povo o tratou como um deus e que ele teve fortes dores e morreu. Foi no ano 44. Isso ajuda a datar esta parte do livro.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Ananias chamou Saulo?", "resposta": "“Irmão Saulo” (9:17)."}, {"pergunta": "O que Pedro aprendeu com a visão?", "resposta": "A não chamar ninguém de impuro (10:28)."}]}
+      ]
+    },
+    {
+      "titulo": "A primeira viagem",
+      "objetivo": "Seguir Paulo e Barnabé e entender a reunião de Jerusalém, nos capítulos 13 a 15.",
+      "blocos": [
+        {"tipo": "mapa", "titulo": "A primeira viagem", "area": [29.6, 34.1, 37, 39], "rotas": [{"nome": "Ida (aproximado)", "cor": "#a3271f", "pontos": [[36.16, 36.2], [35.93, 36.12], [33.9, 35.18], [32.41, 34.76], [30.75, 36.6], [30.85, 36.96], [31.19, 38.31], [32.48, 37.87], [32.34, 37.58], [33.36, 37.35]]}, {"nome": "Volta por mar, de Atália a Antioquia (aproximado)", "cor": "#1d4f91", "pontos": [[30.7, 36.89], [31.4, 36.2], [33.6, 35.85], [35.6, 36.02], [36.16, 36.2]]}], "lugares": [{"nome": "Antioquia", "em": [36.16, 36.2], "lado": "c"}, {"nome": "Selêucia", "em": [35.93, 36.12], "lado": "b"}, {"nome": "Salamina", "em": [33.9, 35.18], "lado": "d"}, {"nome": "Pafos", "em": [32.41, 34.76], "lado": "b"}, {"nome": "Perge", "em": [30.85, 36.96], "lado": "d"}, {"nome": "Atália", "em": [30.7, 36.89], "lado": "e"}, {"nome": "Antioquia da Pisídia", "em": [31.19, 38.31], "lado": "c"}, {"nome": "Icônio", "em": [32.48, 37.87], "lado": "d"}, {"nome": "Listra", "em": [32.34, 37.58], "lado": "e"}, {"nome": "Derbe", "em": [33.36, 37.35], "lado": "d"}], "nota": "Mapa simplificado. De Derbe, eles voltaram pelas mesmas cidades até Atália (14:21-25)."},
+        {"tipo": "passos", "titulo": "Parada por parada", "itens": [{"ref": "13:2-3", "titulo": "Antioquia", "texto": "O Espírito separa Barnabé e Saulo."}, {"ref": "13:6-12", "titulo": "Pafos", "texto": "O governador Sérgio Paulo crê."}, {"ref": "13:14-49", "titulo": "Antioquia da Pisídia", "texto": "Paulo prega na sinagoga. Muitos gentios creem."}, {"ref": "14:8-18", "titulo": "Listra", "texto": "Um homem anda, e o povo pensa que eles são deuses."}, {"ref": "14:19-20", "titulo": "Listra", "texto": "Paulo é apedrejado, mas se levanta."}, {"ref": "14:21-23", "titulo": "A volta", "texto": "Eles animam as igrejas e escolhem anciãos."}]},
+        {"tipo": "texto", "titulo": "Saulo ou Paulo?", "paragrafos": ["A partir de 13:9, o livro passa a usar o nome Paulo. O texto não diz que Deus trocou o nome dele. Diz que ele era “também [chamado] Paulo”. Saulo era o nome judeu, e Paulo, um nome romano."]},
+        {"tipo": "verso", "ref": "Atos 13:38-39"},
+        {"tipo": "texto", "titulo": "“Homens como vós”", "paragrafos": ["Em Listra, queriam oferecer sacrifício a Paulo e Barnabé. Eles rasgaram as roupas e disseram: “Também nós somos homens como vós” (14:14-15). O servo de Deus não aceita a adoração que é só de Deus."]},
+        {"tipo": "texto", "titulo": "A pergunta que podia dividir a igreja", "paragrafos": ["Alguns ensinavam que os gentios só seriam salvos se fossem circuncidados (15:1). Os apóstolos e anciãos se reuniram em Jerusalém para tratar do assunto (15:6)."]},
+        {"tipo": "verso", "ref": "Atos 15:8-11"},
+        {"tipo": "tabela", "titulo": "O que foi decidido", "colunas": ["Assunto", "Resposta"], "linhas": [["Os gentios precisam ser circuncidados?", "Não. Deus lhes deu o Espírito sem isso (15:8-10, 19)"], ["Como alguém é salvo?", "Pela graça do Senhor Jesus (15:11)"], ["O que foi pedido a eles?", "Afastar-se dos ídolos, do pecado sexual, da carne sufocada e do sangue (15:20, 29)"]]},
+        {"tipo": "texto", "titulo": "Uma briga sem final escondido", "paragrafos": ["Paulo e Barnabé discordaram sobre levar João Marcos e se separaram (15:37-40). O livro não esconde isso. Mais tarde, Paulo diria que Marcos lhe era útil (2 Timóteo 4:11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os dois fizeram quando foram tratados como deuses?", "resposta": "Rasgaram as roupas e disseram que eram homens (14:14-15)."}, {"pergunta": "Segundo Pedro, como somos salvos?", "resposta": "Pela graça do Senhor Jesus Cristo (15:11)."}]}
+      ]
+    },
+    {
+      "titulo": "A mensagem chega à Europa",
+      "objetivo": "Acompanhar a segunda viagem, nos capítulos 16 a 18.",
+      "blocos": [
+        {"tipo": "mapa", "titulo": "A segunda viagem", "area": [20.8, 31, 37.3, 42], "rotas": [{"nome": "Ida (aproximado)", "cor": "#a3271f", "pontos": [[36.16, 36.2], [35.5, 37], [33.36, 37.35], [32.34, 37.58], [31, 38.6], [29, 39.6], [26.16, 39.75], [25.55, 40.3], [24.41, 40.94], [24.28, 41.01], [22.95, 40.64], [22.2, 40.52], [22.75, 40.1], [23.7, 39.1], [24.35, 37.9], [23.73, 37.97], [22.88, 37.91]]}, {"nome": "Volta (aproximado)", "cor": "#1d4f91", "pontos": [[22.88, 37.91], [23.6, 37.6], [25.4, 37.55], [27.34, 37.94], [27, 36.3], [29, 35.5], [34.89, 32.5]]}], "lugares": [{"nome": "Antioquia", "em": [36.16, 36.2], "lado": "c"}, {"nome": "Listra", "em": [32.34, 37.58], "lado": "b"}, {"nome": "Trôade", "em": [26.16, 39.75], "lado": "d"}, {"nome": "Filipos", "em": [24.28, 41.01], "lado": "c"}, {"nome": "Tessalônica", "em": [22.95, 40.64], "lado": "c"}, {"nome": "Bereia", "em": [22.2, 40.52], "lado": "b"}, {"nome": "Atenas", "em": [23.73, 37.97], "lado": "d"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "b"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Cesareia", "em": [34.89, 32.5], "lado": "d"}], "nota": "Mapa simplificado. O texto não dá todo o caminho dentro da Turquia de hoje. No fim, Paulo voltou a Antioquia (18:22)."},
+        {"tipo": "texto", "titulo": "Uma porta fechada, outra aberta", "paragrafos": ["O Espírito não deixou que fossem para a Ásia nem para a Bitínia (16:6-7). A “Ásia” de Atos era uma província romana, na Turquia de hoje. Em Trôade, Paulo viu em visão um homem pedindo: “Passa à Macedônia, e ajuda-nos!” (16:9)."]},
+        {"tipo": "cena", "de": "ACT-lidia", "legenda": "Lídia ouve Paulo perto de Filipos, fora da cidade.", "ref": "16:13-14"},
+        {"tipo": "texto", "titulo": "Lídia", "paragrafos": ["Ela vendia púrpura e vinha de Tiatira. O Senhor lhe abriu o coração (16:14). Ela foi batizada com a sua casa e hospedou os missionários (16:15)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Por que a púrpura era cara", "texto": "A tinta mais famosa vinha de caramujos do mar. Eram precisos muitos milhares deles e muito trabalho. Por isso o tecido custava caro e mostrava posição social. O texto não diz que tipo de púrpura Lídia vendia.", "fontes": [6]},
+        {"tipo": "cena", "de": "ACT-prisao", "legenda": "À meia-noite, Paulo e Silas oram e cantam.", "ref": "16:24-25"},
+        {"tipo": "verso", "ref": "Atos 16:29-34"},
+        {"tipo": "tabela", "titulo": "Três lugares, três respostas", "colunas": ["Lugar", "O que aconteceu"], "linhas": [["Tessalônica", "Alguns creram, e outros fizeram tumulto (17:4-5)"], ["Bereia", "Ouviram com boa vontade e conferiram tudo nas Escrituras, todos os dias (17:11)"], ["Atenas", "Uns zombaram, outros quiseram ouvir mais, e alguns creram (17:32-34)"]]},
+        {"tipo": "cena", "de": "ACT-atenas", "legenda": "Paulo fala do altar “AO DEUS DESCONHECIDO”.", "ref": "17:22-23"},
+        {"tipo": "verso", "ref": "Atos 17:24-28"},
+        {"tipo": "texto", "titulo": "Como Paulo falou em Atenas", "paragrafos": ["Nas sinagogas, ele começava pelas Escrituras (17:2). Em Atenas, começou por algo que o povo conhecia: um altar da cidade. Depois falou do Criador, do arrependimento e da ressurreição (17:24, 30-31). Mudou o começo da conversa, mas não a mensagem."]},
+        {"tipo": "texto", "titulo": "Corinto", "paragrafos": ["Ali Paulo trabalhou fazendo tendas com Áquila e Priscila (18:2-3). O Senhor lhe disse: “Não temas, mas fala, e não te cales” (18:9). Ele ficou um ano e meio (18:11)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma data gravada em pedra", "texto": "Em Delfos, na Grécia, acharam pedaços de uma carta do imperador Cláudio, do ano 52, que cita Gálio, o procônsul de 18:12. Com ela, os estudiosos calculam que Paulo esteve em Corinto por volta dos anos 50 e 51.", "fontes": [7]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os bereanos faziam todos os dias?", "resposta": "Examinavam as Escrituras para ver se tudo era assim (17:11)."}, {"pergunta": "Qual era o ofício de Paulo?", "resposta": "Fazer tendas (18:3)."}]}
+      ]
+    },
+    {
+      "titulo": "Éfeso e a despedida",
+      "objetivo": "Seguir a terceira viagem, nos capítulos 18 a 21.",
+      "blocos": [
+        {"tipo": "mapa", "titulo": "A terceira viagem", "area": [21.6, 31, 37.3, 42], "rotas": [{"nome": "Ida (aproximado)", "cor": "#a3271f", "pontos": [[36.16, 36.2], [35.5, 37], [32.34, 37.58], [31, 38.4], [29, 38.2], [27.34, 37.94], [26.5, 39.6], [25.2, 40.5], [24.28, 41.01], [22.95, 40.64], [22.6, 39.5], [22.88, 37.91]]}, {"nome": "Volta (aproximado)", "cor": "#1d4f91", "pontos": [[22.88, 37.91], [22.6, 39.3], [22.75, 40.5], [24.28, 41.01], [25.4, 40.2], [26.16, 39.75], [26.25, 38.8], [27.05, 37.6], [27.28, 37.45], [27.6, 36.5], [28.3, 36.35], [29.31, 36.26], [32, 34.4], [35.2, 33.27], [34.89, 32.5], [35.22, 31.78]]}], "lugares": [{"nome": "Antioquia", "em": [36.16, 36.2], "lado": "c"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Filipos", "em": [24.28, 41.01], "lado": "c"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "b"}, {"nome": "Trôade", "em": [26.16, 39.75], "lado": "d"}, {"nome": "Mileto", "em": [27.28, 37.53], "lado": "d"}, {"nome": "Pátara", "em": [29.31, 36.26], "lado": "d"}, {"nome": "Tiro", "em": [35.2, 33.27], "lado": "d"}, {"nome": "Cesareia", "em": [34.89, 32.5], "lado": "e"}, {"nome": "Jerusalém", "em": [35.22, 31.78], "lado": "b"}], "nota": "Mapa simplificado. O texto diz que Paulo passou três meses na Grécia (20:2-3). Corinto é o lugar mais provável."},
+        {"tipo": "texto", "titulo": "Éfeso, por mais de dois anos", "paragrafos": ["Paulo falou três meses na sinagoga e depois dois anos na escola de Tirano (19:8-10). Muitos confessaram o que faziam e queimaram seus livros de magia, que valiam cinquenta mil moedas de prata (19:18-19)."]},
+        {"tipo": "texto", "titulo": "O tumulto dos artesãos", "paragrafos": ["Demétrio fazia objetos de prata para o templo de Diana. Ele viu que o lucro ia cair (19:24-27). A cidade correu para o teatro e gritou por cerca de duas horas (19:29, 34). “A maioria não sabia por que causa estavam aglomerados” (19:32). O escrivão acalmou todos e lembrou que havia tribunais para isso (19:35-39)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O templo e o teatro", "texto": "O templo de Ártemis, que os romanos chamavam de Diana, era uma das sete maravilhas do mundo antigo. Hoje restam só partes da base e pedaços. O teatro de Éfeso ainda pode ser visitado. Calcula-se que cabiam nele até 24 mil pessoas, no tamanho que teve mais tarde.", "fontes": [8, 9]},
+        {"tipo": "verso", "ref": "Atos 20:22-24"},
+        {"tipo": "passos", "titulo": "Paulo se despede em Mileto", "itens": [{"ref": "20:19-20", "titulo": "Ele lembra", "texto": "Serviu com humildade e lágrimas, e não escondeu nada."}, {"ref": "20:28", "titulo": "Ele pede", "texto": "Cuidem de vocês e do rebanho."}, {"ref": "20:29-30", "titulo": "Ele avisa", "texto": "Virão lobos cruéis, até do meio deles."}, {"ref": "20:33-35", "titulo": "Ele dá exemplo", "texto": "Trabalhou com as próprias mãos."}, {"ref": "20:36-38", "titulo": "Eles oram", "texto": "Todos choram e o levam até o navio."}]},
+        {"tipo": "texto", "titulo": "Uma palavra de Jesus que só está aqui", "paragrafos": ["Paulo cita Jesus: “Mais bem-aventurado é dar do que receber” (20:35). Essa frase não aparece nos quatro Evangelhos."]},
+        {"tipo": "texto", "titulo": "Ele sabia do perigo", "paragrafos": ["Em Tiro e em Cesareia, avisaram Paulo do que o esperava (21:4, 10-12). Ele respondeu que estava pronto até para morrer pelo nome de Jesus (21:13). Os amigos disseram: “Faça-se a vontade do Senhor” (21:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Demétrio ficou preocupado?", "resposta": "Porque o lucro com os objetos de Diana ia cair (19:25-27)."}, {"pergunta": "Que frase de Jesus Paulo lembrou?", "resposta": "“Mais bem-aventurado é dar do que receber” (20:35)."}]}
+      ]
+    },
+    {
+      "titulo": "Preso, mas não calado",
+      "objetivo": "Ver Paulo diante das autoridades e a caminho de Roma, nos capítulos 21 a 28.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A prisão no templo", "paragrafos": ["Acusaram Paulo de levar gregos para dentro do templo (21:28). Era engano: só o tinham visto na cidade com Trófimo (21:29). Os soldados romanos o tiraram das mãos da multidão (21:31-33)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A placa do templo", "texto": "Havia no templo placas em grego e em latim. Elas avisavam que o estrangeiro que passasse dali seria morto. Uma placa inteira foi achada em 1871 e está em Istambul. Um pedaço de outra está em Jerusalém.", "fontes": [10]},
+        {"tipo": "tabela", "titulo": "Paulo diante de quem manda", "colunas": ["Quem ouviu", "O que aconteceu"], "linhas": [["O povo de Jerusalém", "Paulo conta o seu encontro com Jesus (22:1-21)"], ["O conselho dos judeus", "Ele fala da ressurreição, e o conselho se divide (23:6-9)"], ["Félix, o governador", "Teme, mas adia e espera dinheiro (24:25-26)"], ["Festo, o governador", "Paulo apela a César (25:11-12)"], ["O rei Agripa", "Diz que Paulo podia ser solto (26:32)"]]},
+        {"tipo": "verso", "ref": "Atos 23:11"},
+        {"tipo": "verso", "ref": "Atos 26:15-18"},
+        {"tipo": "mapa", "titulo": "A viagem até Roma", "area": [11.2, 30.9, 36.4, 42.8], "rotas": [{"nome": "De Cesareia a Roma (aproximado)", "cor": "#a3271f", "pontos": [[34.89, 32.5], [35.37, 33.56], [34.3, 35.9], [32.5, 36], [29.98, 36.2], [27.37, 36.6], [26.45, 35.15], [24.8, 34.85], [24, 34.7], [20, 35.3], [14.45, 36.02], [15.35, 37.05], [15.6, 38.1], [14.9, 39.2], [14.12, 40.75], [12.49, 41.89]]}], "lugares": [{"nome": "Cesareia", "em": [34.89, 32.5], "lado": "e"}, {"nome": "Sidom", "em": [35.37, 33.56], "lado": "e"}, {"nome": "Mira", "em": [29.98, 36.26], "lado": "c"}, {"nome": "Cnido", "em": [27.37, 36.69], "lado": "c"}, {"nome": "Bons Portos", "em": [24.8, 34.93], "lado": "b"}, {"nome": "Malta", "em": [14.45, 35.95], "lado": "b"}, {"nome": "Siracusa", "em": [15.29, 37.06], "lado": "d"}, {"nome": "Régio", "em": [15.65, 38.11], "lado": "d"}, {"nome": "Putéoli", "em": [14.12, 40.82], "lado": "d"}, {"nome": "Roma", "em": [12.49, 41.89], "lado": "d"}], "nota": "Mapa simplificado. O caminho do navio durante a tempestade é aproximado."},
+        {"tipo": "cena", "de": "ACT-tempestade", "legenda": "Paulo anima as 276 pessoas do navio.", "ref": "27:20-25"},
+        {"tipo": "verso", "ref": "Atos 27:22-25"},
+        {"tipo": "passos", "titulo": "Catorze dias de medo", "itens": [{"ref": "27:9-11", "titulo": "O aviso", "texto": "Paulo avisa do perigo, mas não o ouvem."}, {"ref": "27:14-15", "titulo": "O vento", "texto": "Um vento violento arrasta o navio."}, {"ref": "27:18-20", "titulo": "Tudo ao mar", "texto": "Perdem a carga e a esperança."}, {"ref": "27:33-36", "titulo": "O pão", "texto": "Paulo agradece a Deus, e todos comem."}, {"ref": "27:41-44", "titulo": "Todos vivos", "texto": "O navio se quebra, mas ninguém morre."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um vento conhecido", "texto": "O Euroaquilão de 27:14 é um vento forte de nordeste do Mediterrâneo, comum no outono e no inverno. O “jejum” de 27:9 costuma ser entendido como o Dia da Expiação, que cai em setembro ou outubro, quando navegar já ficava perigoso.", "fontes": [11, 12]},
+        {"tipo": "texto", "titulo": "Malta", "paragrafos": ["O povo da ilha acendeu uma fogueira e recebeu todos (28:2). Uma víbora mordeu Paulo, e ele nada sofreu (28:3-5). Muitos doentes da ilha foram curados (28:8-9)."]},
+        {"tipo": "cena", "de": "ACT-roma", "legenda": "Preso em Roma, Paulo recebe todos os que o procuram.", "ref": "28:30-31"},
+        {"tipo": "verso", "ref": "Atos 28:30-31"},
+        {"tipo": "texto", "titulo": "Um final aberto", "paragrafos": ["O livro termina sem contar o julgamento nem a morte de Paulo. A tradição antiga diz que ele foi morto em Roma no tempo do imperador Nero, mas isso não está em Atos. A última cena mostra a mensagem de Jesus sendo pregada sem impedimento."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantas pessoas estavam no navio?", "resposta": "Duzentas e setenta e seis, e todas se salvaram (27:37, 44)."}, {"pergunta": "O que Paulo fazia em Roma?", "resposta": "Recebia todos, pregava o Reino de Deus e ensinava sobre Jesus (28:30-31)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Atos ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Atos e outros textos", "colunas": ["Em Atos", "Em outro livro", "Ligação"], "linhas": [["(2:17-21)", "Joel 2:28-32", "O Espírito derramado"], ["(2:25-28)", "Salmos 16:8-11", "O Santo não fica na morte"], ["(3:25)", "Gênesis 22:18", "A bênção para todas as famílias"], ["(4:11)", "Salmos 118:22", "A pedra rejeitada"], ["(8:32-33)", "Isaías 53:7-8", "O cordeiro que não abriu a boca"], ["(13:47)", "Isaías 49:6", "Luz para os gentios"], ["(15:16-17)", "Amós 9:11-12", "O tabernáculo de Davi levantado"]]},
+        {"tipo": "verso", "ref": "Atos 4:12"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:8", "titulo": "O Espírito dá poder", "texto": "Para ser testemunha de Jesus."}, {"ref": "2:42", "titulo": "A igreja caminha junta", "texto": "Ensino, comunhão, pão e oração."}, {"ref": "10:34-35", "titulo": "Deus não faz diferença entre pessoas", "texto": "A mensagem é para todos os povos."}, {"ref": "28:31", "titulo": "Nada detém a mensagem", "texto": "Nem prisão, nem tempestade."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você faria preso, à meia-noite?”"}, {"ref": "16:22-25", "titulo": "Leia a prisão", "texto": "O que Paulo e Silas tinham sofrido? O que fizeram?"}, {"ref": "16:26-28", "titulo": "Continue", "texto": "Por que o carcereiro ia se matar? Quem o impediu?"}, {"ref": "16:29-34", "titulo": "Leia o fim", "texto": "O que mudou naquela casa?"}, {"titulo": "Feche com um passo", "texto": "Convide cada um a orar por alguém que precisa ouvir de Jesus."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Atos conta o que aconteceu. Nem tudo o que é contado é ordem para nós. Pergunte: outras partes da Bíblia ensinam isso a todos?", "Cristãos sinceros discordam sobre o falar em línguas hoje. Ensine com respeito o que a sua igreja crê.", "A partilha dos bens era de coração, sem obrigação (5:4). Não use esse texto para pressionar ninguém a dar.", "Os lenços de Paulo (19:12) aparecem como “milagres extraordinários” que Deus fez (19:11). O texto não manda repetir nem vender nada parecido.", "Quando Atos fala dos “judeus” que perseguiam, fala de alguns grupos. Os apóstolos e os primeiros milhares de cristãos também eram judeus (21:20)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em quem há salvação, segundo Pedro?", "resposta": "Só em Jesus. Não há outro nome (4:12)."}, {"pergunta": "Que coisas a primeira igreja mantinha?", "resposta": "O ensino dos apóstolos, a comunhão, o partir do pão e as orações (2:42)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Acts of the Apostles", "url": "https://en.wikipedia.org/wiki/Acts_of_the_Apostles"},
+    {"nome": "Wikipédia em inglês, Pentecost", "url": "https://en.wikipedia.org/wiki/Pentecost"},
+    {"nome": "Wikipédia em inglês, Kandake", "url": "https://en.wikipedia.org/wiki/Kandake"},
+    {"nome": "Wikipédia em inglês, Straight Street", "url": "https://en.wikipedia.org/wiki/Straight_Street"},
+    {"nome": "Wikipédia em inglês, Herod Agrippa", "url": "https://en.wikipedia.org/wiki/Herod_Agrippa"},
+    {"nome": "Wikipédia em inglês, Tyrian purple", "url": "https://en.wikipedia.org/wiki/Tyrian_purple"},
+    {"nome": "Wikipédia em inglês, Delphi Inscription", "url": "https://en.wikipedia.org/wiki/Delphi_Inscription"},
+    {"nome": "Wikipédia em inglês, Temple of Artemis", "url": "https://en.wikipedia.org/wiki/Temple_of_Artemis"},
+    {"nome": "Wikipédia em inglês, Ephesus", "url": "https://en.wikipedia.org/wiki/Ephesus"},
+    {"nome": "Wikipédia em inglês, Temple Warning inscription", "url": "https://en.wikipedia.org/wiki/Temple_Warning_inscription"},
+    {"nome": "Wikipédia em inglês, Euroclydon", "url": "https://en.wikipedia.org/wiki/Euroclydon"},
+    {"nome": "Wikipédia em inglês, Acts 27", "url": "https://en.wikipedia.org/wiki/Acts_27"}
+  ]
+}

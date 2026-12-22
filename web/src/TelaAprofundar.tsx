@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { COM_ESTUDO, NOME_DA_MARCA, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
 import { carregarLivro, livros, nomeDoLivro } from "./biblia";
@@ -151,6 +151,12 @@ export function TelaAprofundar({ id }: { id: string }) {
   const total = estudo?.paginas.length ?? 0;
   const atual = Math.min(Math.max(1, Math.trunc(Number(parametros.get("p"))) || 1), total || 1);
   useEffect(() => void window.scrollTo(0, 0), [atual]);
+  // No celular, os botões das páginas ficam numa fila que rola: a página aberta tem de aparecer.
+  const fila = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const aberta = fila.current?.querySelector<HTMLElement>("[aria-current]");
+    if (fila.current && aberta) fila.current.scrollLeft += aberta.getBoundingClientRect().left - fila.current.getBoundingClientRect().left - 40;
+  }, [atual, total]);
 
   if (!existe) return <main className="pagina"><Topo titulo="Estudo aprofundado" voltar={{ para: "/panorama", nome: "Panorama" }} /><p className="discreto">Este livro ainda não tem o estudo aprofundado.</p></main>;
 
@@ -176,7 +182,7 @@ export function TelaAprofundar({ id }: { id: string }) {
       {estudo === null && <p className="aviso" role="alert">O estudo não abriu. Confira a conexão e tente de novo.</p>}
       {estudo && (
         <>
-          <nav className="aprofundar-paginas" aria-label="Páginas do estudo">
+          <nav ref={fila} className="aprofundar-paginas" aria-label="Páginas do estudo">
             {estudo.paginas.map((p, i) => (
               <Link key={p.titulo} to={endereco(i + 1)} aria-current={i + 1 === atual ? "page" : undefined}><strong>{i + 1}</strong><span>{p.titulo}</span></Link>
             ))}
