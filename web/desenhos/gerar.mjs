@@ -12,10 +12,11 @@ import * as eclesiastesECanticos from "./eclesiastes-e-canticos.mjs";
 import * as isaiasALamentacoes from "./isaias-a-lamentacoes.mjs";
 import * as ezequielEDaniel from "./ezequiel-e-daniel.mjs";
 import * as oseiasAAmos from "./oseias-a-amos.mjs";
+import * as obadiasAHabacuque from "./obadias-a-habacuque.mjs";
 import * as reis from "./reis.mjs";
 import * as cronicasEEsdras from "./cronicas-e-esdras.mjs";
 import * as samuel from "./samuel.mjs";
 import { comSemente } from "./traco.mjs";
 
-for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos])
+for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos, obadiasAHabacuque])
   for (const [nome, desenhar] of Object.entries(comSemente(livro.cenas))) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());

@@ -1,0 +1,83 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Naum e por que ele falou de Nínive.",
+      "blocos": [
+        {"tipo": "cena", "de": "NAH-ninive", "legenda": "Nínive, a capital da Assíria, com seus muros e carros de guerra.", "ref": "2:3-4"},
+        {"tipo": "texto", "titulo": "Quem foi Naum", "paragrafos": ["Só sabemos o nome e a origem: “Naum o elcosita” (1:1). Ele era de Elcós. O livro inteiro é um recado sobre a cidade de Nínive."]},
+        {"tipo": "verso", "ref": "Naum 1:1-3"},
+        {"tipo": "texto", "titulo": "Depois de Jonas", "paragrafos": ["No livro de Jonas, Nínive ouviu o aviso e se arrependeu (Jonas 3:5-10). Em Naum, ela voltou à violência (3:1). Agora o recado é de juízo."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulo", "Assunto"], "linhas": [["1", "Quem é o Deus que julga e que protege"], ["2", "O ataque a Nínive"], ["3", "Por que Nínive caiu"]]},
+        {"tipo": "linha", "titulo": "O tempo de Naum", "itens": [{"quando": "722 ou 721", "nome": "A Assíria toma Samaria"}, {"quando": "701", "nome": "Senaqueribe invade Judá"}, {"quando": "663", "nome": "A Assíria saqueia Tebas, no Egito", "ref": "3:8"}, {"quando": "612", "nome": "Nínive cai", "ref": "3:7"}], "nota": "Datas antes de Cristo."},
+        {"tipo": "mapa", "titulo": "Nínive e Tebas", "area": [30.2, 25, 46.5, 38.2], "rotas": [], "lugares": [{"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Tebas (Nô-Amom)", "em": [32.64, 25.72], "lado": "d"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "e"}], "nota": "Mapa simplificado. Nô-Amom é o nome antigo de Tebas, no Egito (3:8)."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como sabemos a época", "texto": "Naum fala da queda de Tebas como coisa passada (3:8-10). Isso foi em 663 antes de Cristo. E fala da queda de Nínive, que foi em 612. Por isso, a maioria põe o livro entre essas duas datas. O nome Naum quer dizer “consolo”.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Onde ficava Elcós?", "texto": "Não se sabe. Já sugeriram a Galileia e também Alqosh, uma cidade no norte do Iraque.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Sobre que cidade Naum falou?", "resposta": "Nínive (1:1)."}, {"pergunta": "Que outro profeta foi enviado a Nínive?", "resposta": "Jonas (Jonas 1:1-2)."}]}
+      ]
+    },
+    {
+      "titulo": "Quem é esse Deus?",
+      "objetivo": "Ler o capítulo 1 e juntar a justiça e a bondade.",
+      "blocos": [
+        {"tipo": "cena", "de": "NAH-tempestade", "legenda": "A tempestade é forte, mas há abrigo para quem confia.", "ref": "1:3-7"},
+        {"tipo": "verso", "ref": "Naum 1:3-8"},
+        {"tipo": "tabela", "titulo": "Os dois lados do mesmo Deus", "colunas": ["Justiça", "Bondade"], "linhas": [["Não trata o culpado como inocente (1:3)", "É tardio para se irar (1:3)"], ["Os montes tremem diante dele (1:5)", "É fortaleza no dia da angústia (1:7)"], ["Acaba com o opressor (1:8)", "Conhece os que nele confiam (1:7)"]]},
+        {"tipo": "texto", "titulo": "O versículo do meio", "paragrafos": ["No meio da tempestade aparece uma frase calma: “O SENHOR é bom, é fortaleza no dia da angústia” (1:7). Para Judá, a mesma notícia que assustava Nínive era alívio."]},
+        {"tipo": "texto", "titulo": "O jugo quebrado", "paragrafos": ["A Assíria dominava Judá havia muitos anos. Deus promete: “quebrarei o seu jugo de sobre ti, e romperei as tuas correntes” (1:13)."]},
+        {"tipo": "cena", "de": "NAH-boas-novas", "legenda": "Sobre os montes vem quem anuncia a paz.", "ref": "1:15"},
+        {"tipo": "texto", "titulo": "Pés sobre os montes", "paragrafos": ["O mensageiro traz a boa notícia, e o povo pode voltar a festejar (1:15). Isaías usa a mesma imagem (Isaías 52:7), e Paulo a aplica a quem anuncia o evangelho (Romanos 10:15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus é no dia da angústia?", "resposta": "Fortaleza (1:7)."}, {"pergunta": "O que o mensageiro anuncia?", "resposta": "Boas novas e paz (1:15)."}]}
+      ]
+    },
+    {
+      "titulo": "A cidade cai",
+      "objetivo": "Acompanhar a cena de guerra do capítulo 2.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Como um filme", "paragrafos": ["Naum escreve com frases curtas e rápidas. O leitor vê escudos vermelhos, carros correndo e gente fugindo (2:3-8)."]},
+        {"tipo": "passos", "titulo": "As cenas do ataque", "itens": [{"ref": "2:3", "titulo": "Os soldados", "texto": "Escudos vermelhos e roupa escarlate."}, {"ref": "2:4", "titulo": "Os carros", "texto": "Correm pelas ruas como relâmpagos."}, {"ref": "2:6", "titulo": "As águas", "texto": "“As comportas dos rios são abertas, e o palácio é arruinado”."}, {"ref": "2:8", "titulo": "A fuga", "texto": "“Parai, parai; mas ninguém olha para trás”."}, {"ref": "2:9", "titulo": "O saque", "texto": "A cidade que roubava é roubada."}]},
+        {"tipo": "cena", "de": "NAH-comportas", "legenda": "As comportas se abrem, e a água invade a cidade.", "ref": "2:6"},
+        {"tipo": "verso", "ref": "Naum 2:6-10"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O fim de Nínive", "texto": "Em 612 antes de Cristo, babilônios e medos cercaram a cidade por cerca de três meses, de maio a agosto. O rei Sin-shar-ishkun morreu. Uma tábua de barro da Babilônia, guardada no Museu Britânico, conta essa queda.", "fontes": [2]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Houve mesmo uma enchente?", "texto": "Um escritor grego antigo, Diodoro, disse que o rio inundou Nínive. Muitos desconfiam do relato dele. Outra ideia é que os atacantes desviaram o Khosr, um rio que passava pela cidade.", "fontes": [2]},
+        {"tipo": "cena", "de": "NAH-leoes", "legenda": "A toca dos leões está vazia.", "ref": "2:11"},
+        {"tipo": "texto", "titulo": "Onde estão os leões?", "paragrafos": ["O leão caçava e enchia a toca (2:12). Assim fazia a Assíria com os outros povos. Agora Naum pergunta: “Onde está a morada dos leões?” (2:11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com o que Naum compara os reis de Nínive?", "resposta": "Com leões que enchiam a toca de presas (2:11-12)."}, {"pergunta": "Que povos derrubaram Nínive?", "resposta": "Os babilônios e os medos."}]}
+      ]
+    },
+    {
+      "titulo": "Por que Nínive caiu",
+      "objetivo": "Ver as acusações e as comparações do capítulo 3.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Naum 3:1-3"},
+        {"tipo": "texto", "titulo": "Cidade sanguinária", "paragrafos": ["Deus não julgou Nínive por ser estrangeira. Julgou por mentira, roubo e violência (3:1). Os povos vizinhos conheciam bem essa maldade (3:19)."]},
+        {"tipo": "tabela", "titulo": "Comparações do capítulo 3", "colunas": ["Imagem", "O que quer dizer", "Onde ler"], "linhas": [["Figos maduros", "As fortalezas caem com uma sacudida", "(3:12)"], ["Gafanhotos no muro", "Os oficiais somem quando o sol esquenta", "(3:17)"], ["Pastores cochilando", "Os líderes já não cuidam", "(3:18)"], ["Ferida sem cura", "O império chegou ao fim", "(3:19)"]]},
+        {"tipo": "cena", "de": "NAH-gafanhotos", "legenda": "Quando o sol se levanta, os gafanhotos voam e somem.", "ref": "3:17"},
+        {"tipo": "texto", "titulo": "Lembre de Tebas", "paragrafos": ["Tebas era cercada de água e tinha aliados fortes. Mesmo assim, caiu (3:8-10). Foi a própria Assíria que a saqueou. Naum pergunta: “És tu melhor que Nô-Amom?”"]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O saque de Tebas", "texto": "Em 663 antes de Cristo, o rei assírio Assurbanípal tomou Tebas. Seus textos falam em ouro, prata, cavalos, pessoas levadas e dois obeliscos.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma parede que mostra a guerra", "texto": "No palácio de Senaqueribe, em Nínive, placas de pedra mostravam a tomada de Laquis, em Judá, com prisioneiros e bens levados. Hoje estão em Londres. Elas ajudam a entender o medo que a Assíria causava.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "As palmas do fim", "paragrafos": ["O livro termina com os povos batendo palmas (3:19). Não é maldade de vizinho. É o alívio de quem sofreu muito tempo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que cidade do Egito serve de aviso?", "resposta": "Nô-Amom, também chamada Tebas (3:8)."}, {"pergunta": "Por que os povos bateram palmas?", "resposta": "Porque a maldade da Assíria tinha atingido a todos (3:19)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Naum ensina e como ensinar",
+      "objetivo": "Reunir os temas e preparar uma aula com cuidado.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:3", "titulo": "Paciência não é descuido", "texto": "Deus demora a se irar, mas não ignora o mal."}, {"ref": "1:7", "titulo": "Deus é abrigo", "texto": "Ele conhece quem confia nele."}, {"ref": "1:13", "titulo": "O jugo tem fim", "texto": "Nenhum opressor dura para sempre."}, {"ref": "3:8", "titulo": "Nenhum império é eterno", "texto": "Tebas caiu, e Nínive também."}]},
+        {"tipo": "tabela", "titulo": "Naum e outros textos", "colunas": ["Em Naum", "Em outro livro", "Ligação"], "linhas": [["(1:3)", "Êxodo 34:6-7", "Tardio para a ira, mas justo"], ["(1:7)", "Salmo 46:1", "Socorro na angústia"], ["(1:15)", "Romanos 10:15", "Os pés de quem anuncia boas novas"], ["(3:1)", "Habacuque 2:12", "Ai da cidade feita com sangue"]]},
+        {"tipo": "texto", "titulo": "Jonas e Naum juntos", "paragrafos": ["Leia os dois. Jonas mostra que Deus perdoa até Nínive, quando ela se arrepende. Naum mostra que ele não fecha os olhos quando a violência volta."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você sente quando vê alguém fazer o mal e nada acontecer?”"}, {"ref": "1:2-8", "titulo": "Leia quem é Deus", "texto": "Marque o que fala de justiça e o que fala de bondade."}, {"ref": "1:15", "titulo": "Leia a boa notícia", "texto": "Para quem ela era boa?"}, {"ref": "3:1-7", "titulo": "Leia a acusação", "texto": "O que a cidade fazia?"}, {"titulo": "Feche com um passo", "texto": "Ore por um povo que hoje sofre com a guerra."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O livro não ensina a festejar a dor de ninguém. Deus julga. Nós somos chamados a não nos vingar (Romanos 12:19).", "O capítulo 3 compara a cidade a uma mulher envergonhada em público (3:4-7). É figura da época para a queda de uma capital. Não serve para justificar humilhação ou violência contra mulheres.", "Não diga que um país de hoje é a “Nínive” da profecia. O texto fala da antiga Assíria.", "As cenas de guerra são fortes (3:3, 10). Com crianças, fique no capítulo 1."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Lido há muito tempo", "texto": "Entre os Manuscritos do Mar Morto há um comentário de Naum, copiado no século primeiro antes de Cristo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Naum 1:7 diz sobre Deus?", "resposta": "Que ele é bom e é fortaleza no dia da angústia."}, {"pergunta": "Que livro mostra Nínive arrependida?", "resposta": "Jonas (Jonas 3:5)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Nahum", "url": "https://en.wikipedia.org/wiki/Book_of_Nahum"},
+    {"nome": "Wikipédia em inglês, Battle of Nineveh (612 BC)", "url": "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)"},
+    {"nome": "Wikipédia em inglês, Sack of Thebes", "url": "https://en.wikipedia.org/wiki/Sack_of_Thebes"},
+    {"nome": "Wikipédia em inglês, Lachish reliefs", "url": "https://en.wikipedia.org/wiki/Lachish_reliefs"}
+  ]
+}

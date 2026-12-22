@@ -1,0 +1,75 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber de que trata o menor livro do Antigo Testamento.",
+      "blocos": [
+        {"tipo": "cena", "de": "OBA-penhasco", "legenda": "Edom morava no alto, nas fendas das rochas.", "ref": "1:3"},
+        {"tipo": "texto", "titulo": "Quem foi Obadias", "paragrafos": ["Não sabemos quase nada dele. O livro não diz o nome do pai, a cidade nem o rei da época. Começa direto: “Visão de Obadias” (1:1). Há outras pessoas com esse nome na Bíblia, e nada prova que uma delas seja o profeta."]},
+        {"tipo": "verso", "ref": "Obadias 1:1-4"},
+        {"tipo": "texto", "titulo": "Para quem é o recado", "paragrafos": ["O recado é sobre Edom, o povo que descendia de Esaú, irmão de Jacó (Gênesis 36:8). Israel descendia de Jacó. Por isso o livro chama os dois povos de irmãos (1:10)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Versículos", "Assunto"], "linhas": [["(1:1-9)", "O orgulho de Edom vai cair"], ["(1:10-14)", "O que Edom fez ao irmão"], ["(1:15-21)", "O dia do SENHOR e o futuro de Sião"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O menor livro", "texto": "Obadias é o livro mais curto do Antigo Testamento. Tem 21 versículos e 440 palavras em hebraico.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "A maioria dos estudiosos põe o livro pouco depois da queda de Jerusalém, em 587 antes de Cristo. Outros pensam numa invasão bem mais antiga, no tempo do rei Jeorão, por volta de 850. Há também quem veja partes escritas depois do exílio.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem Edom descendia?", "resposta": "De Esaú, irmão de Jacó (Gênesis 36:8)."}, {"pergunta": "Quantos capítulos tem Obadias?", "resposta": "Um só, com 21 versículos."}]}
+      ]
+    },
+    {
+      "titulo": "Dois irmãos, dois povos",
+      "objetivo": "Entender a longa briga por trás do livro.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Começou antes do nascimento", "paragrafos": ["Deus disse a Rebeca que havia duas nações no ventre dela (Gênesis 25:23). O nome Edom é ligado à cor vermelha da comida que Esaú pediu a Jacó (Gênesis 25:30)."]},
+        {"tipo": "passos", "titulo": "Uma história de família", "itens": [{"titulo": "Esaú odeia Jacó", "texto": "Por causa da bênção, ele planeja matar o irmão (Gênesis 27:41)."}, {"titulo": "Os dois se abraçam", "texto": "Anos depois, Esaú corre, abraça e beija Jacó (Gênesis 33:4)."}, {"titulo": "Edom fecha a estrada", "texto": "No tempo de Moisés, o povo pede passagem, e Edom recusa (Números 20:20-21)."}, {"titulo": "Deus pede respeito", "texto": "“Não abominarás ao edomita, que teu irmão é” (Deuteronômio 23:7)."}, {"ref": "1:11", "titulo": "Jerusalém cai", "texto": "Edom fica do lado dos inimigos."}]},
+        {"tipo": "mapa", "titulo": "Judá e Edom", "area": [33.6, 29.4, 37, 32.4], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Bosra", "em": [35.6, 30.73], "lado": "d"}, {"nome": "Sela", "em": [35.58, 30.77], "lado": "e"}, {"nome": "Petra", "em": [35.44, 30.33], "lado": "e"}], "nota": "Mapa simplificado. Edom ficava ao sul do mar Morto. Bosra era a capital. O lugar de Sela é o mais aceito hoje."},
+        {"tipo": "nota", "marca": "historia", "titulo": "A terra de Edom", "texto": "Edom ficava no sul das atuais terras de Israel e da Jordânia. Ali havia minas de cobre muito antigas, como as de Timna e Faynan. A capital, Bosra, é hoje Busaira, na Jordânia.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade chamada Rocha", "texto": "“Sela” quer dizer rocha em hebraico. O lugar mais aceito é es-Sela, uma fortaleza de pedra perto de Bosra. Numa parede da rocha há uma inscrição de Nabonido, o último rei da Babilônia. Muita gente confunde esse lugar com Petra, que fica mais ao sul.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que nome Esaú também recebeu?", "resposta": "Edom (Gênesis 36:8)."}, {"pergunta": "O que Edom fez quando Israel pediu passagem?", "resposta": "Não deixou passar (Números 20:21)."}]}
+      ]
+    },
+    {
+      "titulo": "O orgulho no alto da rocha",
+      "objetivo": "Ler com atenção os versículos 1 a 9.",
+      "blocos": [
+        {"tipo": "cena", "de": "OBA-aguia", "legenda": "Nem o ninho entre as estrelas é alto demais para Deus.", "ref": "1:4"},
+        {"tipo": "texto", "titulo": "Quem me derrubará?", "paragrafos": ["Edom confiava nas montanhas. Dizia: “Quem me derrubará ao chão?” (1:3). A resposta vem logo: “dali eu te derrubarei, diz o SENHOR” (1:4)."]},
+        {"tipo": "verso", "ref": "Obadias 1:3-4"},
+        {"tipo": "tabela", "titulo": "Tudo em que Edom confiava", "colunas": ["Apoio", "O que aconteceria", "Onde ler"], "linhas": [["As rochas altas", "Deus derruba de lá", "(1:3-4)"], ["Os tesouros", "São levados", "(1:6)"], ["Os aliados", "Enganam e armam cilada", "(1:7)"], ["Os sábios", "Perecem", "(1:8)"], ["Os guerreiros", "Ficam com medo", "(1:9)"]]},
+        {"tipo": "texto", "titulo": "Pior que um roubo", "paragrafos": ["O ladrão leva o que quer e vai embora. Quem colhe uvas deixa algumas. Com Edom não sobraria nada (1:5-6)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Obadias e Jeremias", "texto": "Obadias 1:1-9 é muito parecido com Jeremias 49:7-22. Compare, por exemplo, 1:3 com Jeremias 49:16. Uma explicação é que os dois usaram uma mensagem mais antiga, que se perdeu.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que enganou Edom?", "resposta": "A arrogância do coração (1:3)."}, {"pergunta": "Que ave aparece em 1:4?", "resposta": "A águia."}]}
+      ]
+    },
+    {
+      "titulo": "Ficar olhando também é pecado",
+      "objetivo": "Ver o que Deus cobrou de Edom nos versículos 10 a 14.",
+      "blocos": [
+        {"tipo": "cena", "de": "OBA-irmao", "legenda": "Jerusalém cai, e Edom assiste de braços cruzados.", "ref": "1:11"},
+        {"tipo": "verso", "ref": "Obadias 1:10-14"},
+        {"tipo": "passos", "titulo": "Um degrau de cada vez", "itens": [{"ref": "1:11", "titulo": "Ficou de longe", "texto": "Viu estrangeiros levarem o povo e não ajudou."}, {"ref": "1:12", "titulo": "Gostou de ver", "texto": "Olhou com prazer e falou com arrogância."}, {"ref": "1:13", "titulo": "Aproveitou", "texto": "Entrou pela porta e roubou os bens."}, {"ref": "1:14", "titulo": "Ajudou o inimigo", "texto": "Parou os fugitivos e entregou os sobreviventes."}]},
+        {"tipo": "cena", "de": "OBA-encruzilhada", "legenda": "Nas encruzilhadas, Edom fecha o caminho de quem foge.", "ref": "1:14"},
+        {"tipo": "texto", "titulo": "“Tu também eras como um deles”", "paragrafos": ["Essa é a frase mais dura (1:11). Quem devia ser irmão ficou igual ao invasor. Outros textos lembram a mesma dor: Salmo 137:7 e Lamentações 4:21-22."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que aconteceu com Edom", "texto": "Os edomitas podem ter ajudado a saquear Jerusalém. Pouco depois, por volta de 553 antes de Cristo, o próprio Edom foi conquistado por Nabonido, rei da Babilônia. Muitos edomitas passaram a viver no sul de Judá, região que gregos e romanos chamaram de Idumeia. Herodes, o Grande, vinha de família idumeia.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Edom fez nas encruzilhadas?", "resposta": "Parou e entregou os que fugiam (1:14)."}, {"pergunta": "Que salmo lembra Edom no dia de Jerusalém?", "resposta": "O Salmo 137, no versículo 7."}]}
+      ]
+    },
+    {
+      "titulo": "O que Obadias ensina e como ensinar",
+      "objetivo": "Entender o fim do livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "cena", "de": "OBA-siao", "legenda": "No monte Sião haverá livramento.", "ref": "1:17"},
+        {"tipo": "verso", "ref": "Obadias 1:15-17"},
+        {"tipo": "texto", "titulo": "A colheita volta", "paragrafos": ["“Como tu fizeste, assim se fará a ti” (1:15). O aviso começa com Edom e se estende a todas as nações."]},
+        {"tipo": "texto", "titulo": "A última frase", "paragrafos": ["O livro termina com esperança: “o reino pertencerá ao SENHOR” (1:21). Nem Edom nem a Babilônia têm a palavra final. O Apocalipse repete essa certeza (Apocalipse 11:15)."]},
+        {"tipo": "tabela", "titulo": "Obadias e outros textos", "colunas": ["Em Obadias", "Em outro livro", "Ligação"], "linhas": [["(1:12)", "Provérbios 24:17", "Não se alegrar com a queda do outro"], ["(1:15)", "Romanos 12:19", "A vingança pertence a Deus"], ["(1:21)", "Apocalipse 11:15", "O reino é do Senhor"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já viu alguém precisando de ajuda e ficou só olhando?”"}, {"ref": "1:3-4", "titulo": "Leia o orgulho", "texto": "Em que Edom confiava?"}, {"ref": "1:10-14", "titulo": "Leia as acusações", "texto": "Conte quantas vezes aparece “não devias” ou “nem devias”."}, {"ref": "1:17", "titulo": "Leia a promessa", "texto": "Onde haverá livramento?"}, {"titulo": "Feche com um passo", "texto": "Pense num parente ou irmão da igreja que está sofrendo e procure-o nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O versículo 18 é uma imagem forte de juízo. Não é ordem para alguém se vingar. No fim, quem reina e julga é Deus (1:21).", "Não chame um povo de hoje de “Edom”. O reino de Edom acabou na Antiguidade.", "Não use o livro para dizer que toda pessoa rica ou bem protegida é orgulhosa. O problema estava no coração (1:3)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A quem pertencerá o reino?", "resposta": "Ao SENHOR (1:21)."}, {"pergunta": "Qual a regra de 1:15?", "resposta": "O que a pessoa fez volta sobre ela."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Obadiah", "url": "https://en.wikipedia.org/wiki/Book_of_Obadiah"},
+    {"nome": "Wikipédia em inglês, Edom", "url": "https://en.wikipedia.org/wiki/Edom"},
+    {"nome": "Wikipédia em inglês, Sela (Edom)", "url": "https://en.wikipedia.org/wiki/Sela_(Edom)"}
+  ]
+}

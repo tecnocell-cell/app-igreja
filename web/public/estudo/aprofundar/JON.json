@@ -1,0 +1,86 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Jonas, onde ficava Nínive e como a história anda.",
+      "blocos": [
+        {"tipo": "cena", "de": "JON-porto", "legenda": "Em Jope, Jonas paga a passagem e entra no navio.", "ref": "1:3"},
+        {"tipo": "texto", "titulo": "Quem foi Jonas", "paragrafos": ["Era filho de Amitai (1:1). Fora deste livro, ele aparece no tempo do rei Jeroboão, filho de Joás. Era de Gate-Hefer e anunciou que Israel recuperaria terras (2 Reis 14:25)."]},
+        {"tipo": "verso", "ref": "Jonas 1:1-3"},
+        {"tipo": "mapa", "titulo": "Para o lado contrário", "area": [29.3, 29.5, 45.5, 38], "rotas": [{"nome": "O caminho que Deus mandou, até Nínive (traçado provável)", "cor": "#2f6f5c", "pontos": [[35.33, 32.74], [36.3, 33.5], [37.15, 36.2], [39.03, 36.86], [41.2, 36.9], [42.95, 36.42]]}, {"nome": "A fuga por mar, para o oeste", "cor": "#a3271f", "pontos": [[34.75, 32.05], [33.4, 32.5], [31.9, 33.9], [29.8, 34.2]]}], "lugares": [{"nome": "Gate-Hefer", "em": [35.33, 32.74], "lado": "d"}, {"nome": "Jope", "em": [34.75, 32.05], "lado": "b"}, {"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}], "nota": "Mapa simplificado. Deus mandou Jonas para o leste. Ele foi para o oeste. A posição exata de Társis não é conhecida."},
+        {"tipo": "tabela", "titulo": "O livro em quatro cenas", "colunas": ["Capítulo", "Onde Jonas está", "O que acontece"], "linhas": [["1", "No mar", "Foge, e vem a tempestade"], ["2", "No peixe", "Ora e é salvo"], ["3", "Em Nínive", "Prega, e a cidade se arrepende"], ["4", "Fora da cidade", "Fica irado, e Deus conversa com ele"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade de Jonas", "texto": "Gate-Hefer ficava na Galileia, a uns cinco quilômetros de Nazaré. Moradores ainda mostram ali um túmulo que seria de Jonas.", "fontes": [3]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Onde era Társis?", "texto": "Ninguém tem certeza. As propostas mais citadas são Tartessos, no sul da Espanha, a ilha da Sardenha, na Itália, e Tarso, na atual Turquia.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para onde Deus mandou Jonas?", "resposta": "Para Nínive (1:2)."}, {"pergunta": "Em que porto ele entrou no navio?", "resposta": "Em Jope (1:3)."}]}
+      ]
+    },
+    {
+      "titulo": "A tempestade",
+      "objetivo": "Comparar Jonas com os marinheiros do capítulo 1.",
+      "blocos": [
+        {"tipo": "cena", "de": "JON-tempestade", "legenda": "Os marinheiros clamam e jogam a carga no mar.", "ref": "1:4-5"},
+        {"tipo": "texto", "titulo": "Todos oram, menos um", "paragrafos": ["Cada marinheiro clamava ao seu deus. Jonas dormia no fundo do navio. Foi o capitão, que não conhecia o SENHOR, quem pediu que o profeta orasse (1:5-6)."]},
+        {"tipo": "cena", "de": "JON-dorme", "legenda": "O capitão acorda Jonas: “Levanta-te, e clama a teu deus”.", "ref": "1:6"},
+        {"tipo": "verso", "ref": "Jonas 1:9-12"},
+        {"tipo": "tabela", "titulo": "Quem age melhor?", "colunas": ["Jonas", "Os marinheiros"], "linhas": [["Foge de Deus (1:3)", "Clamam (1:5)"], ["Dorme (1:5)", "Trabalham para salvar todos (1:5)"], ["Diz que teme ao SENHOR, mas desobedece (1:9)", "Tentam poupar a vida dele (1:13)"], ["Pede para ser lançado ao mar (1:12)", "Oram, sacrificam e fazem votos ao SENHOR (1:14-16)"]]},
+        {"tipo": "cena", "de": "JON-mar", "legenda": "Jonas é lançado ao mar, e as ondas se acalmam.", "ref": "1:15"},
+        {"tipo": "texto", "titulo": "Descendo", "paragrafos": ["A história mostra Jonas sempre para baixo: desceu a Jope (1:3), desceu ao fundo do navio (1:5) e desceu até “aos fundamentos dos montes” (2:6). Fugir de Deus o levou cada vez mais para o fundo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os marinheiros fizeram antes de lançar Jonas ao mar?", "resposta": "Remaram com força para voltar à terra (1:13) e oraram (1:14)."}, {"pergunta": "O que Jonas disse que Deus fez?", "resposta": "O mar e a terra (1:9)."}]}
+      ]
+    },
+    {
+      "titulo": "No ventre do peixe",
+      "objetivo": "Ler a oração do capítulo 2.",
+      "blocos": [
+        {"tipo": "cena", "de": "JON-peixe", "legenda": "Deus prepara um grande peixe.", "ref": "1:17"},
+        {"tipo": "texto", "titulo": "Peixe que salva", "paragrafos": ["O peixe costuma ser lembrado como castigo. Mas Jonas estava se afogando (2:3-5). Foi por meio do peixe que Deus guardou a vida dele."]},
+        {"tipo": "cena", "de": "JON-oracao", "legenda": "Do fundo do mar, Jonas ora a Deus.", "ref": "2:1-2"},
+        {"tipo": "verso", "ref": "Jonas 2:2-9"},
+        {"tipo": "passos", "titulo": "Os passos da oração", "itens": [{"ref": "2:2", "titulo": "Clamou", "texto": "“Clamei da minha angústia ao SENHOR, e ele me respondeu”."}, {"ref": "2:3-5", "titulo": "Contou a dor", "texto": "Ondas, abismo e algas na cabeça."}, {"ref": "2:7", "titulo": "Lembrou", "texto": "“eu me lembrei do SENHOR”."}, {"ref": "2:9", "titulo": "Agradeceu", "texto": "Prometeu cumprir o voto."}, {"ref": "2:9", "titulo": "Confessou", "texto": "“A salvação [vem] do SENHOR”."}]},
+        {"tipo": "cena", "de": "JON-praia", "legenda": "Jonas volta à terra firme.", "ref": "2:10"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Peixe ou baleia?", "texto": "O hebraico diz apenas “grande peixe”. A ideia da baleia veio das traduções. Em Mateus 12:40, a palavra grega indica um enorme animal do mar.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que tipo de história é essa?", "texto": "Muitos cristãos leem o livro como relato de fatos. Já Agostinho defendia o milagre e também via nele um sentido figurado. A maior parte dos estudiosos de hoje o lê como narrativa escrita para ensinar, com um tom de ironia, e a põe depois do exílio. Nas duas leituras, o recado é o mesmo: Deus tem misericórdia de todos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quanto tempo Jonas ficou no peixe?", "resposta": "Três dias e três noites (1:17)."}, {"pergunta": "De onde vem a salvação?", "resposta": "Do SENHOR (2:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Nínive ouve, e Jonas se zanga",
+      "objetivo": "Percorrer os capítulos 3 e 4.",
+      "blocos": [
+        {"tipo": "cena", "de": "JON-ninive", "legenda": "“Daqui a quarenta dias Nínive será destruída”.", "ref": "3:4"},
+        {"tipo": "texto", "titulo": "A segunda chance", "paragrafos": ["“E a palavra do SENHOR veio pela segunda vez a Jonas” (3:1). O pedido era o mesmo. Dessa vez, ele foi."]},
+        {"tipo": "verso", "ref": "Jonas 3:4-10"},
+        {"tipo": "cena", "de": "JON-rei", "legenda": "O rei deixa o trono e se senta em cinzas.", "ref": "3:6"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A grande cidade", "texto": "Nínive ficava na margem leste do rio Tigre, onde hoje está Mossul, no Iraque. No seu auge, depois do tempo de Jonas, tinha uma muralha de cerca de doze quilômetros e mais de cem mil moradores.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "O motivo da fuga", "paragrafos": ["Só no capítulo 4 Jonas explica por que fugiu. Não era medo. Ele sabia que Deus perdoaria os inimigos dele: “tu és Deus gracioso e misericordioso” (4:2). São quase as palavras de Êxodo 34:6."]},
+        {"tipo": "cena", "de": "JON-planta", "legenda": "A sombra da planta alegra Jonas.", "ref": "4:6"},
+        {"tipo": "passos", "titulo": "Uma aula ao ar livre", "itens": [{"ref": "4:6", "titulo": "A planta", "texto": "Deus dá sombra, e Jonas se alegra."}, {"ref": "4:7", "titulo": "A lagarta", "texto": "A planta seca."}, {"ref": "4:8", "titulo": "O vento e o sol", "texto": "Jonas passa mal e deseja a morte."}, {"ref": "4:9", "titulo": "A pergunta", "texto": "“É correta a tua ira pela planta?”"}, {"ref": "4:10-11", "titulo": "A lição", "texto": "Se Jonas teve pena de uma planta, Deus não teria pena de uma cidade?"}]},
+        {"tipo": "cena", "de": "JON-sol", "legenda": "A planta secou, e o sol bate na cabeça de Jonas.", "ref": "4:7-8"},
+        {"tipo": "verso", "ref": "Jonas 4:10-11"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que planta era?", "texto": "O nome hebraico, qiqayon, não é claro. As traduções já usaram aboboreira, hera, trepadeira e mamona.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Um final aberto", "paragrafos": ["O livro termina com uma pergunta de Deus. A resposta de Jonas não aparece. Quem lê é que precisa responder."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem se vestiu de saco em Nínive?", "resposta": "Todos, do maior ao menor, e até os animais (3:5-8)."}, {"pergunta": "Quantas pessoas Deus cita no fim?", "resposta": "Mais de cento e vinte mil (4:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Jonas ensina e como ensinar",
+      "objetivo": "Ver Jonas nas palavras de Jesus e preparar a aula.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O sinal de Jonas", "paragrafos": ["Pediram a Jesus um sinal. Ele falou dos três dias e três noites de Jonas, apontando para a sua própria morte e ressurreição (Mateus 12:39-40). E disse que o povo de Nínive se arrependeu com a pregação de Jonas (Mateus 12:41)."]},
+        {"tipo": "verso", "ref": "Mateus 12:39-41"},
+        {"tipo": "tabela", "titulo": "Jonas e outros textos", "colunas": ["Em Jonas", "Em outro livro", "Ligação"], "linhas": [["(1:17)", "Mateus 12:40", "Três dias e três noites"], ["(3:5)", "Lucas 11:32", "Nínive se arrependeu"], ["(4:2)", "Êxodo 34:6", "Deus misericordioso e tardio para a ira"], ["(1:5-6)", "Marcos 4:38-39", "Jesus também dormia no barco, mas acalmou o mar"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Lido no dia do perdão", "texto": "Os judeus leem o livro de Jonas na tarde do Yom Kippur, o Dia da Expiação. Ele lembra que Deus está pronto a perdoar quem se arrepende.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:3", "titulo": "Ninguém foge de Deus", "texto": "Nem para o outro lado do mar."}, {"ref": "2:2", "titulo": "Deus ouve no fundo", "texto": "Não há lugar baixo demais para orar."}, {"ref": "3:10", "titulo": "Deus perdoa quem muda", "texto": "Até os piores inimigos."}, {"ref": "4:11", "titulo": "Deus tem pena da cidade", "texto": "Das pessoas e até dos animais."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que lugar ou pessoa você não gostaria de visitar?”"}, {"ref": "1:1-3", "titulo": "Leia a fuga", "texto": "Para que lado ele foi?"}, {"ref": "2:1-9", "titulo": "Leia a oração", "texto": "O que Jonas aprendeu?"}, {"ref": "4:1-11", "titulo": "Leia a conversa", "texto": "Por que Jonas ficou irado?"}, {"titulo": "Feche com um passo", "texto": "Ore pelo nome de alguém de quem você não gosta."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não conte só a parte do peixe. O centro do livro é a misericórdia de Deus (4:2).", "Nem toda dificuldade é castigo por fugir de Deus. Aqui, o próprio texto diz que era.", "Jonas pediu para morrer (4:3, 8). Deus não o humilhou: conversou com ele. Se alguém na turma fala assim, leve a sério, fique perto e procure ajuda. No Brasil, o CVV atende de graça no número 188."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem falou do sinal de Jonas?", "resposta": "Jesus (Mateus 12:39)."}, {"pergunta": "Como o livro termina?", "resposta": "Com uma pergunta de Deus (4:11)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Jonah", "url": "https://en.wikipedia.org/wiki/Book_of_Jonah"},
+    {"nome": "Wikipédia em inglês, Nineveh", "url": "https://en.wikipedia.org/wiki/Nineveh"},
+    {"nome": "Wikipédia em inglês, Gath-hepher", "url": "https://en.wikipedia.org/wiki/Gath-hepher"},
+    {"nome": "Wikipédia em inglês, Tarshish", "url": "https://en.wikipedia.org/wiki/Tarshish"}
+  ]
+}

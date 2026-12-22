@@ -1,0 +1,84 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Habacuque e por que o livro é diferente.",
+      "blocos": [
+        {"tipo": "cena", "de": "HAB-clamor", "legenda": "“Até quando, SENHOR, eu clamarei, e tu não ouvirás?”", "ref": "1:2"},
+        {"tipo": "texto", "titulo": "Quem foi Habacuque", "paragrafos": ["O livro só diz que era profeta (1:1). O capítulo 3 é uma oração para ser cantada, com instrumentos de cordas (3:1, 19). De resto, não sabemos a cidade nem a família dele."]},
+        {"tipo": "verso", "ref": "Habacuque 1:1-4"},
+        {"tipo": "texto", "titulo": "Um livro em forma de conversa", "paragrafos": ["Outros profetas falam ao povo em nome de Deus. Habacuque fala a Deus em nome de quem sofre. Ele pergunta, espera, ouve e, no fim, canta."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulo", "O que acontece"], "linhas": [["1", "Duas perguntas do profeta e a primeira resposta"], ["2", "A segunda resposta e os cinco “ais”"], ["3", "A oração cantada"]]},
+        {"tipo": "linha", "titulo": "O tempo de Habacuque", "itens": [{"quando": "612", "nome": "Nínive cai diante de babilônios e medos"}, {"quando": "609 a 597", "nome": "Reinado de Jeoaquim, em Judá", "ref": "1:2-4"}, {"quando": "605", "nome": "A Babilônia vence o Egito em Carquemis", "ref": "1:6"}, {"quando": "587", "nome": "Jerusalém é destruída"}], "nota": "Datas antes de Cristo."},
+        {"tipo": "mapa", "titulo": "A Babilônia avança", "area": [30, 29.8, 46.5, 38], "rotas": [{"nome": "Avanço babilônico até Carquemis e o sul (traçado aproximado)", "cor": "#a3271f", "pontos": [[44.42, 32.54], [42.8, 33.9], [40.4, 35.4], [38.2, 36.7], [36.9, 35], [36.3, 33.5], [35.35, 31.95]]}], "lugares": [{"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}, {"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}, {"nome": "Carquemis", "em": [38.015, 36.83], "lado": "c"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}], "nota": "Mapa simplificado. Os caldeus de 1:6 são os babilônios."},
+        {"tipo": "nota", "marca": "debate", "titulo": "A data", "texto": "A maioria dos estudiosos põe o livro no reinado de Jeoaquim, quando a Babilônia crescia. O nome Habacuque pode vir de uma palavra hebraica para “abraçar” ou do nome de uma planta.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A batalha de Carquemis", "texto": "Por volta de 605 antes de Cristo, Nabucodonosor venceu o faraó Neco em Carquemis. Com isso, o Egito perdeu a influência na região de Judá.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem Habacuque fala no começo do livro?", "resposta": "Com Deus (1:2)."}, {"pergunta": "Quem são os caldeus?", "resposta": "Os babilônios (1:6)."}]}
+      ]
+    },
+    {
+      "titulo": "As perguntas difíceis",
+      "objetivo": "Acompanhar a conversa do capítulo 1.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "A conversa", "itens": [{"ref": "1:2-4", "titulo": "Primeira pergunta", "texto": "Por que há tanta injustiça em Judá e nada muda?"}, {"ref": "1:5-11", "titulo": "Primeira resposta", "texto": "Deus vai usar os caldeus para julgar."}, {"ref": "1:12-17", "titulo": "Segunda pergunta", "texto": "Como Deus pode usar um povo pior ainda?"}, {"ref": "2:1", "titulo": "A espera", "texto": "O profeta fica de vigia."}, {"ref": "2:2-20", "titulo": "Segunda resposta", "texto": "O soberbo vai cair. O justo viverá pela fé."}]},
+        {"tipo": "verso", "ref": "Habacuque 1:12-13"},
+        {"tipo": "cena", "de": "HAB-rede", "legenda": "O império pesca os povos como peixes numa rede.", "ref": "1:14-15"},
+        {"tipo": "texto", "titulo": "Gente tratada como peixe", "paragrafos": ["A Babilônia apanhava nações e depois adorava a própria rede (1:15-16). É o retrato de quem faz da força o seu deus (1:11)."]},
+        {"tipo": "tabela", "titulo": "Como eram os caldeus", "colunas": ["Imagem", "Onde ler"], "linhas": [["Cavalos mais rápidos que leopardos", "(1:8)"], ["Cavaleiros que voam como águias", "(1:8)"], ["Cativos juntados como areia", "(1:9)"], ["Passam como o vento", "(1:11)"]]},
+        {"tipo": "texto", "titulo": "Perguntar não é falta de fé", "paragrafos": ["Habacuque não se afasta de Deus para reclamar. Ele leva a queixa a Deus e o chama de “meu Deus, meu Santo” (1:12). Deus não o repreende por perguntar."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que povo Deus ia levantar?", "resposta": "Os caldeus (1:6)."}, {"pergunta": "Qual foi a segunda dúvida do profeta?", "resposta": "Como um Deus puro deixaria o perverso devorar o mais justo (1:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O justo viverá por sua fé",
+      "objetivo": "Entender a resposta do capítulo 2.",
+      "blocos": [
+        {"tipo": "cena", "de": "HAB-torre", "legenda": "De vigia na torre, o profeta espera a resposta.", "ref": "2:1"},
+        {"tipo": "verso", "ref": "Habacuque 2:1-4"},
+        {"tipo": "cena", "de": "HAB-tabuas", "legenda": "A visão é escrita em tábuas, com letras fáceis de ler.", "ref": "2:2"},
+        {"tipo": "texto", "titulo": "Se tardar, espera", "paragrafos": ["A visão tinha um tempo certo: “se tardar, espera, porque virá” (2:3). Esperar, aqui, não é cruzar os braços. É continuar fiel enquanto a resposta não chega."]},
+        {"tipo": "texto", "titulo": "A frase central", "paragrafos": ["De um lado está o soberbo, que confia em si. Do outro, “o justo viverá por sua fé” (2:4). Fé, nesse texto, é confiar em Deus e permanecer firme."]},
+        {"tipo": "tabela", "titulo": "Os cinco “ais”", "colunas": ["Contra quem", "Onde ler"], "linhas": [["Quem junta o que não é seu", "(2:6)"], ["Quem enriquece a casa por meios malignos", "(2:9)"], ["Quem constrói a cidade com sangue", "(2:12)"], ["Quem embebeda o próximo para humilhar", "(2:15)"], ["Quem fala com imagens de madeira e pedra", "(2:19)"]]},
+        {"tipo": "cena", "de": "HAB-aguas", "legenda": "A terra cheia do conhecimento de Deus, como as águas cobrem o mar.", "ref": "2:14"},
+        {"tipo": "texto", "titulo": "Duas frases no meio dos “ais”", "paragrafos": ["“Porque a terra se encherá de conhecimento da glória do SENHOR, como as águas cobrem o mar” (2:14). E, no fim: “que toda a terra se cale diante dele” (2:20). Os impérios passam. Deus fica."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Fé ou fidelidade?", "texto": "A palavra hebraica é emuná. Ela pode ser entendida como fé ou como fidelidade. Os estudiosos discutem qual pesa mais em 2:4.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde a visão devia ser escrita?", "resposta": "Em tábuas, de forma clara (2:2)."}, {"pergunta": "Como o justo viverá?", "resposta": "Por sua fé (2:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma canção no meio da crise",
+      "objetivo": "Ler o capítulo 3 como uma oração cantada.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Ainda sem resposta fácil", "paragrafos": ["Nada mudou do lado de fora. Os caldeus continuam vindo. Quem mudou foi o profeta."]},
+        {"tipo": "passos", "titulo": "O caminho da oração", "itens": [{"ref": "3:2", "titulo": "Pede", "texto": "“na ira lembra-te da misericórdia”."}, {"ref": "3:3-15", "titulo": "Lembra", "texto": "Deus já salvou o seu povo antes, com grande poder."}, {"ref": "3:16", "titulo": "Treme", "texto": "O corpo sente medo: lábios, ossos e pernas."}, {"ref": "3:17-18", "titulo": "Decide", "texto": "Alegrar-se em Deus mesmo sem colheita."}, {"ref": "3:19", "titulo": "Caminha", "texto": "Pés firmes como os das corças."}]},
+        {"tipo": "verso", "ref": "Habacuque 3:2"},
+        {"tipo": "cena", "de": "HAB-figueira", "legenda": "Sem figos, sem uvas e sem gado, ele ainda se alegra em Deus.", "ref": "3:17-18"},
+        {"tipo": "verso", "ref": "Habacuque 3:17-19"},
+        {"tipo": "tabela", "titulo": "O que podia faltar", "colunas": ["Falta", "O que era na vida deles"], "linhas": [["Figos e uvas", "Fruta e vinho"], ["Azeite", "Comida e luz para a casa"], ["O produto dos campos", "O pão"], ["Ovelhas", "Lã e leite"], ["Vacas nos currais", "Trabalho e sustento"]]},
+        {"tipo": "texto", "titulo": "Alegria com os pés no chão", "paragrafos": ["Ele não diz que a fome é boa nem finge que não dói. Diz: “Mesmo assim eu me alegrarei no SENHOR” (3:18). A alegria está em quem Deus é."]},
+        {"tipo": "cena", "de": "HAB-corca", "legenda": "Pés como os das corças, firmes nos lugares altos.", "ref": "3:19"},
+        {"tipo": "texto", "titulo": "Uma imagem de Davi", "paragrafos": ["Davi também cantou sobre pés como os das corças (2 Samuel 22:34; Salmo 18:33). A corça não tira a montanha do caminho. Ela aprende a andar nela."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cópia do mar Morto", "texto": "Em 1947, numa caverna em Qumran, acharam um comentário antigo de Habacuque. Ele explica só os capítulos 1 e 2. Por isso alguns pensam que o 3 circulava à parte. Outros acham que ele foi deixado de fora de propósito.", "fontes": [1, 3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde o profeta vai se alegrar?", "resposta": "No SENHOR (3:18)."}, {"pergunta": "A que animal ele compara os seus pés?", "resposta": "À corça (3:19)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Habacuque ensina e como ensinar",
+      "objetivo": "Ver Habacuque no Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Habacuque e o Novo Testamento", "colunas": ["Em Habacuque", "Em outro livro", "Ligação"], "linhas": [["(2:4)", "Romanos 1:17", "O justo viverá pela fé"], ["(2:4)", "Gálatas 3:11", "Ninguém é justificado pela Lei"], ["(2:4)", "Hebreus 10:38", "Não voltar atrás"], ["(1:5)", "Atos 13:41", "Aviso de Paulo em Antioquia"], ["(3:18)", "Lucas 1:47", "Maria se alegra em Deus, seu Salvador"]]},
+        {"tipo": "verso", "ref": "Romanos 1:16-17"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um versículo que marcou a Reforma", "texto": "A frase “O justo viverá pela fé” foi muito importante para Martinho Lutero. Ele viu nela que a pessoa é aceita por Deus pela fé.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:2", "titulo": "Pode perguntar", "texto": "Deus aguenta as nossas dúvidas."}, {"ref": "2:3", "titulo": "Pode esperar", "texto": "A resposta tem o tempo de Deus."}, {"ref": "2:4", "titulo": "Pode confiar", "texto": "O justo vive pela fé."}, {"ref": "3:18", "titulo": "Pode cantar", "texto": "Mesmo antes de tudo se resolver."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que pergunta você faria a Deus hoje?”"}, {"ref": "1:2-4", "titulo": "Leia a queixa", "texto": "Ela parece com alguma oração sua?"}, {"ref": "2:1-4", "titulo": "Leia a espera", "texto": "O que o profeta fez enquanto esperava?"}, {"ref": "3:17-19", "titulo": "Leia o canto", "texto": "Troque a figueira e as ovelhas por coisas da sua vida."}, {"titulo": "Feche com um passo", "texto": "Escreva um “ainda que… mesmo assim…” e ore com ele."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 3:17-18 para mandar alguém sorrir no luto. O profeta clamou e tremeu antes de cantar (1:2; 3:16).", "Quem tem fome precisa de comida, e não só de um versículo.", "O texto de 2:2 costuma ser usado para falar de metas e projetos. No livro, a visão é a resposta de Deus sobre a justiça, e não um plano nosso.", "Em 2:15 a culpa é de quem embebeda o outro para abusar dele, e nunca da vítima."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em que livros do Novo Testamento aparece Habacuque 2:4?", "resposta": "Romanos, Gálatas e Hebreus."}, {"pergunta": "O que é a “visão” de 2:2?", "resposta": "A resposta de Deus ao profeta sobre o fim do soberbo e a vida do justo."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Habakkuk", "url": "https://en.wikipedia.org/wiki/Book_of_Habakkuk"},
+    {"nome": "Wikipédia em inglês, Battle of Carchemish", "url": "https://en.wikipedia.org/wiki/Battle_of_Carchemish"},
+    {"nome": "Wikipédia em inglês, Habakkuk Commentary", "url": "https://en.wikipedia.org/wiki/Habakkuk_Commentary"}
+  ]
+}

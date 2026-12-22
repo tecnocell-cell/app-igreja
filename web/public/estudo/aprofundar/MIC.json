@@ -1,0 +1,83 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Miqueias, em que época falou e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "MIC-campos", "legenda": "Poderosos tomam as terras das famílias do campo.", "ref": "2:2"},
+        {"tipo": "texto", "titulo": "Quem foi Miqueias", "paragrafos": ["Era de Moresete, uma cidade pequena do interior de Judá (1:1, 14). Falou nos dias de Jotão, Acaz e Ezequias. Viveu no mesmo tempo de Isaías (Isaías 1:1)."]},
+        {"tipo": "verso", "ref": "Miqueias 1:1-4"},
+        {"tipo": "mapa", "titulo": "A terra de Miqueias", "area": [34.3, 31.3, 35.8, 32.5], "rotas": [], "lugares": [{"nome": "Moresete", "em": [34.93, 31.64], "lado": "d"}, {"nome": "Laquis", "em": [34.85, 31.565], "lado": "e"}, {"nome": "Gate", "em": [34.85, 31.7], "lado": "e"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Belém", "em": [35.2, 31.705], "lado": "d"}, {"nome": "Samaria", "em": [35.19, 32.28], "lado": "d"}], "nota": "Mapa simplificado. O lugar de Moresete é o mais provável, mas não é certo."},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Começa com", "Vai do aviso à esperança"], "linhas": [["1 e 2", "“Ouvi vós todos os povos” (1:2)", "Termina com o rebanho reunido (2:12-13)"], ["3 a 5", "“Ouvi agora, vós líderes” (3:1)", "Chega ao governador de Belém (5:2)"], ["6 e 7", "“Ouvi agora o que o SENHOR diz” (6:1)", "Termina com o perdão (7:18-20)"]]},
+        {"tipo": "linha", "titulo": "O tempo de Miqueias", "itens": [{"quando": "Entre 750 e 700", "nome": "Miqueias anuncia a mensagem", "ref": "1:1"}, {"quando": "722 ou 721", "nome": "Samaria cai diante da Assíria", "ref": "1:6"}, {"quando": "701", "nome": "Senaqueribe invade Judá", "ref": "1:9"}], "nota": "Datas aproximadas, antes de Cristo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que o nome quer dizer", "texto": "Miqueias vem de uma frase em hebraico: “Quem é como o SENHOR?”. O livro termina com uma pergunta parecida (7:18).", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Onde ficava Moresete", "texto": "O lugar mais indicado é um monte de ruínas chamado Tell ej-Judeideh, no sudoeste de Judá. Foi escavado entre 1898 e 1900.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De que cidade era Miqueias?", "resposta": "De Moresete (1:1)."}, {"pergunta": "Sobre quais capitais ele falou?", "resposta": "Samaria e Jerusalém (1:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Ai dos que tomam o que é dos outros",
+      "objetivo": "Ler as acusações dos capítulos 1 a 3.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Miqueias 2:1-3"},
+        {"tipo": "texto", "titulo": "O plano na cama", "paragrafos": ["Os poderosos passavam a noite pensando em como tomar casas e campos. De manhã, faziam, “porque têm o poder em suas mãos” (2:1)."]},
+        {"tipo": "tabela", "titulo": "Quem devia cuidar e não cuidou", "colunas": ["Quem", "O que fazia", "Onde ler"], "linhas": [["Os líderes", "Julgavam por suborno", "(3:11)"], ["Os sacerdotes", "Ensinavam por salário", "(3:11)"], ["Os profetas", "Prometiam paz a quem dava comida", "(3:5)"], ["Os ricos", "Tiravam mulheres e crianças de casa", "(2:9)"], ["Os comerciantes", "Usavam balança falsa", "(6:11)"]]},
+        {"tipo": "texto", "titulo": "Religião como escudo", "paragrafos": ["Eles diziam: “Por acaso o SENHOR não está entre nós? Nenhum mal virá sobre nós” (3:11). Miqueias responde que Jerusalém seria um monte de pedras (3:12)."]},
+        {"tipo": "texto", "titulo": "Um aviso que foi ouvido", "paragrafos": ["Cerca de cem anos depois, queriam matar Jeremias por falar contra Jerusalém. Alguém lembrou de Miqueias. O rei Ezequias não o matou. Temeu a Deus e orou, e o castigo foi adiado (Jeremias 26:18-19)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A invasão assíria", "texto": "Em 701 antes de Cristo, Senaqueribe atacou Judá. Ele se gabou de ter tomado 46 cidades muradas. Laquis caiu, mas Jerusalém não foi tomada (2 Reis 18:13; 19:36).", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Laquis em pedra", "texto": "A tomada de Laquis (1:13) foi esculpida nas paredes do palácio de Senaqueribe, em Nínive. As placas foram achadas entre 1845 e 1847 e estão no Museu Britânico, em Londres. Somadas, têm uns 18 metros de largura.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os poderosos planejavam na cama?", "resposta": "Tomar campos e casas (2:1-2)."}, {"pergunta": "Que rei ouviu o aviso de Miqueias?", "resposta": "Ezequias (Jeremias 26:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Paz e um governador de Belém",
+      "objetivo": "Conhecer as promessas dos capítulos 4 e 5.",
+      "blocos": [
+        {"tipo": "cena", "de": "MIC-espadas", "legenda": "Espadas viram enxadas, e lanças viram foices.", "ref": "4:3"},
+        {"tipo": "verso", "ref": "Miqueias 4:1-4"},
+        {"tipo": "texto", "titulo": "O mesmo monte", "paragrafos": ["O monte que seria destruído (3:12) aparece agora no alto, com as nações chegando para aprender (4:1-2). Quase as mesmas palavras estão em Isaías 2:2-4."]},
+        {"tipo": "cena", "de": "MIC-videira", "legenda": "Cada um debaixo da sua videira e da sua figueira, sem medo.", "ref": "4:4"},
+        {"tipo": "texto", "titulo": "Uma paz bem simples", "paragrafos": ["Não é uma paz só no papel. É poder sentar no próprio quintal sem medo de ninguém. Quem perdeu a terra no capítulo 2 entendia bem essa promessa."]},
+        {"tipo": "cena", "de": "MIC-belem", "legenda": "Da pequena Belém sairá o governador.", "ref": "5:2"},
+        {"tipo": "verso", "ref": "Miqueias 5:2-5"},
+        {"tipo": "passos", "titulo": "Como será esse governador", "itens": [{"ref": "5:2", "titulo": "Vem de um lugar pequeno", "texto": "Belém Efrata, a terra de Davi."}, {"ref": "5:2", "titulo": "Tem origem antiga", "texto": "“desde os dias antigos”."}, {"ref": "5:4", "titulo": "Cuida com a força de Deus", "texto": "O povo vive seguro."}, {"ref": "5:4", "titulo": "Alcança o mundo", "texto": "Até os confins da terra."}, {"ref": "5:5", "titulo": "É a nossa paz", "texto": "“E este será nossa paz”."}]},
+        {"tipo": "texto", "titulo": "Belém no Novo Testamento", "paragrafos": ["Quando os magos perguntaram onde nasceria o rei, os escribas citaram esse texto (Mateus 2:5-6). O povo também sabia que o Cristo viria de Belém (João 7:42)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em que se transformam as espadas?", "resposta": "Em enxadas (4:3)."}, {"pergunta": "Quem citou Miqueias 5:2 em Mateus?", "resposta": "Os sacerdotes e escribas, na resposta sobre o nascimento do Cristo (Mateus 2:4-6)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Deus pede de ti",
+      "objetivo": "Entender o processo do capítulo 6 e a esperança do 7.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um tribunal ao ar livre", "paragrafos": ["Deus chama os montes como testemunhas (6:1-2). E faz uma pergunta triste: “Ó povo meu, o que eu tenho feito a ti? Em que eu te incomodei?” (6:3)."]},
+        {"tipo": "passos", "titulo": "A oferta que só aumenta", "itens": [{"ref": "6:6", "titulo": "Bezerros de um ano", "texto": "Uma boa oferta."}, {"ref": "6:7", "titulo": "Milhares de carneiros", "texto": "Uma oferta de rei."}, {"ref": "6:7", "titulo": "Dez mil ribeiros de azeite", "texto": "Ninguém tem tanto."}, {"ref": "6:7", "titulo": "O próprio filho", "texto": "Algo que Deus nunca pediu ao povo e que a Lei proíbe (Levítico 18:21)."}]},
+        {"tipo": "verso", "ref": "Miqueias 6:6-8"},
+        {"tipo": "tabela", "titulo": "Três coisas simples", "colunas": ["O que Deus pede", "No dia a dia"], "linhas": [["Fazer o que é justo", "Pagar certo, medir certo, não mentir"], ["Amar a bondade", "Ajudar com gosto, e não por obrigação"], ["Andar humildemente com Deus", "Ouvir a Deus e reconhecer o erro"]]},
+        {"tipo": "cena", "de": "MIC-luz", "legenda": "Mesmo em trevas, o SENHOR é a minha luz.", "ref": "7:8"},
+        {"tipo": "verso", "ref": "Miqueias 7:7-9"},
+        {"tipo": "texto", "titulo": "Cair e levantar", "paragrafos": ["O capítulo 7 começa com um lamento: não há em quem confiar (7:2-6). Mas o profeta muda o olhar: “Eu, porém, observarei ao SENHOR” (7:7)."]},
+        {"tipo": "cena", "de": "MIC-mar", "legenda": "Deus lança os pecados nas profundezas do mar.", "ref": "7:19"},
+        {"tipo": "verso", "ref": "Miqueias 7:18-20"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais as três coisas que Deus pede?", "resposta": "Fazer o que é justo, amar a bondade e andar humildemente com Deus (6:8)."}, {"pergunta": "Para onde vão os pecados perdoados?", "resposta": "Para as profundezas do mar (7:19)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Miqueias ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Miqueias e o Novo Testamento", "colunas": ["Em Miqueias", "Em outro livro", "Ligação"], "linhas": [["(5:2)", "Mateus 2:5-6", "O nascimento em Belém"], ["(5:5)", "Efésios 2:14", "Cristo é a nossa paz"], ["(6:8)", "Mateus 23:23", "O mais importante da Lei"], ["(7:6)", "Mateus 10:35-36", "Divisão dentro de casa"], ["(7:20)", "Lucas 1:72-73", "O juramento a Abraão"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:2", "titulo": "Deus vê a injustiça", "texto": "Até a que é planejada em segredo."}, {"ref": "5:2", "titulo": "Deus usa o que é pequeno", "texto": "Belém era quase esquecida."}, {"ref": "6:8", "titulo": "A fé aparece na vida", "texto": "Culto e justiça andam juntos."}, {"ref": "7:18", "titulo": "Deus tem prazer em perdoar", "texto": "Ele não guarda a ira para sempre."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você acha que Deus mais espera de você?”"}, {"ref": "6:1-5", "titulo": "Leia a queixa de Deus", "texto": "O que ele já tinha feito pelo povo?"}, {"ref": "6:6-8", "titulo": "Leia a resposta", "texto": "Qual das três coisas é mais difícil para você?"}, {"ref": "7:18-19", "titulo": "Leia o perdão", "texto": "O que acontece com os pecados?"}, {"titulo": "Feche com um passo", "texto": "Escolha uma das três coisas de 6:8 e pratique nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Miqueias 6:8 não diz que alguém se salva por ser bom. Quem fala é o Deus que já tinha libertado o povo (6:4) e que perdoa (7:18).", "O capítulo 3 usa a imagem de gente devorando o povo (3:2-3). É figura da exploração. Explique antes, se houver crianças.", "Não use 7:5-6 para ensinar a desconfiar da família. É o retrato de um tempo ruim, e não um conselho para a vida toda.", "A crítica aos profetas de 3:5 e 3:11 é para quem muda a mensagem conforme o pagamento."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Tudo é de Miqueias?", "texto": "Muitos estudiosos aceitam que os capítulos 1 a 3 trazem as palavras do profeta. Vários pensam que outras partes foram acrescentadas e organizadas mais tarde, até depois do exílio. Não há acordo sobre quanto do livro é mais antigo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que versículo de Miqueias fala de Belém?", "resposta": "O 5:2."}, {"pergunta": "Quem é a nossa paz, segundo Efésios 2:14?", "resposta": "Cristo."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Micah", "url": "https://en.wikipedia.org/wiki/Book_of_Micah"},
+    {"nome": "Wikipédia em inglês, Moresheth-Gath", "url": "https://en.wikipedia.org/wiki/Moresheth-Gath"},
+    {"nome": "Wikipédia em inglês, Sennacherib’s campaign in the Levant", "url": "https://en.wikipedia.org/wiki/Sennacherib%27s_campaign_in_the_Levant"},
+    {"nome": "Wikipédia em inglês, Lachish reliefs", "url": "https://en.wikipedia.org/wiki/Lachish_reliefs"}
+  ]
+}
