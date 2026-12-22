@@ -1,0 +1,77 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Entender por que Levítico existe, como ele se organiza e perder o medo de lê-lo.",
+      "blocos": [
+        {"tipo": "cena", "de": "LEV-altar", "legenda": "O holocausto sobre o altar, à porta do tabernáculo.", "ref": "1:3-9"},
+        {"tipo": "texto", "titulo": "Como viver perto de um Deus santo", "paragrafos": ["Êxodo terminou com um problema: a glória de Deus encheu a tenda, e Moisés não podia entrar (Êxodo 40:35). Levítico começa com Deus chamando Moisés de dentro dessa tenda (1:1). O livro ensina como um povo pecador pode viver perto de Deus.", "Quase tudo no livro é fala de Deus. A história quase não anda: o povo continua acampado ao pé do Sinai do começo ao fim (27:34). Por isso, leia devagar e procure o motivo de cada lei."]},
+        {"tipo": "verso", "ref": "Levítico 19:2"},
+        {"tipo": "tabela", "titulo": "O livro em cinco partes", "colunas": ["Capítulos", "Assunto", "Pergunta que responde"], "linhas": [["(caps. 1-7)", "As ofertas", "Como me aproximar de Deus?"], ["(caps. 8-10)", "Os sacerdotes", "Quem serve no altar?"], ["(caps. 11-15)", "O puro e o impuro", "Como fica a vida em casa?"], ["(caps. 16-22)", "O Dia da Expiação e a vida santa", "Como o pecado é tratado, e como viver depois?"], ["(caps. 23-27)", "Festas, descanso, bênçãos e votos", "Como organizar o tempo e a terra?"]]},
+        {"tipo": "texto", "titulo": "Três palavras para entender antes", "paragrafos": ["Santo é o que foi separado para Deus. Impuro não quer dizer sempre pecador: uma doença de pele ou um parto deixavam a pessoa impura por um tempo, e isso não era culpa dela. Expiação é o ato que trata o pecado e refaz a paz com Deus (17:11)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro repete que o SENHOR falou a Moisés e termina dizendo que estes são os mandamentos dados a ele no Sinai (27:34). A tradição judaica e a cristã consideram Moisés o autor."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Dois rolos muito antigos", "texto": "Numa caverna de Qumran, junto ao mar Morto, foi achado um rolo de Levítico em letras hebraicas antigas, de perto do tempo de Jesus. Em En-Gedi havia outro, queimado num incêndio. Em 2015 os cientistas o “abriram” por computador e leram o começo de Levítico.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Impuro é a mesma coisa que pecador?", "resposta": "Não. Doença de pele e parto deixavam a pessoa impura sem que ela tivesse pecado."}, {"pergunta": "Onde o povo estava quando recebeu estas leis?", "resposta": "No Sinai (27:34)."}]}
+      ]
+    },
+    {
+      "titulo": "As ofertas e os sacerdotes",
+      "objetivo": "Distinguir as cinco ofertas e acompanhar a consagração de Arão e dos filhos.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Como era trazer um holocausto", "itens": [{"ref": "1:3", "titulo": "A escolha", "texto": "A pessoa traz um animal macho, sem defeito, até a porta do tabernáculo."}, {"ref": "1:4", "titulo": "A mão na cabeça", "texto": "Ela põe a mão sobre a cabeça do animal, que será aceito em favor dela."}, {"ref": "1:5", "titulo": "A morte e o sangue", "texto": "O animal é morto, e os sacerdotes espargem o sangue ao redor do altar."}, {"ref": "1:9", "titulo": "O fogo", "texto": "Tudo é queimado sobre o altar."}]},
+        {"tipo": "tabela", "titulo": "As cinco ofertas (caps. 1-7)", "colunas": ["Oferta", "O que se trazia", "Para quê"], "linhas": [["Holocausto (cap. 1)", "Boi, carneiro, bode ou ave, queimado inteiro", "Entrega total e expiação"], ["De alimentos (cap. 2)", "Farinha, azeite e incenso, com sal", "Reconhecer que tudo vem de Deus"], ["Pacífica (cap. 3)", "Boi, ovelha ou cabra; parte era comida", "Comunhão e gratidão (7:12-15)"], ["Pelo pecado (cap. 4)", "Varia conforme a pessoa; o pobre podia trazer aves", "Pecado sem intenção"], ["Pela culpa (5:14-6:7)", "Um carneiro, mais a devolução com um quinto", "Quando houve prejuízo"]]},
+        {"tipo": "texto", "titulo": "Ninguém ficava de fora", "paragrafos": ["Quem não podia pagar um cordeiro trazia duas rolinhas ou dois pombinhos (5:7). Quem nem isso tinha trazia um pouco de farinha (5:11). E quem tinha roubado precisava devolver e acrescentar a quinta parte (6:5). Pedir perdão a Deus não dispensava acertar com o próximo."]},
+        {"tipo": "cena", "de": "LEV-uncao", "legenda": "Moisés unge Arão com o azeite.", "ref": "8:12"},
+        {"tipo": "passos", "titulo": "Capítulos 8 a 10", "itens": [{"ref": "8", "titulo": "A consagração", "texto": "Moisés lava, veste e unge Arão e os filhos. Eles ficam sete dias à porta do tabernáculo (8:33)."}, {"ref": "9", "titulo": "O primeiro culto", "texto": "Arão abençoa o povo. Sai fogo de diante do SENHOR e consome a oferta (9:24)."}, {"ref": "10", "titulo": "Nadabe e Abiú", "texto": "Dois filhos de Arão oferecem “fogo estranho”, que Deus não tinha mandado, e morrem (10:1-2). Arão se cala."}]},
+        {"tipo": "texto", "titulo": "O que era o “fogo estranho”?", "paragrafos": ["O texto só explica que era algo que o SENHOR “nunca lhes mandou” (10:1). Logo depois vem a ordem de os sacerdotes não beberem vinho antes de entrar no tabernáculo (10:9). Alguns ligam as duas coisas, mas a Bíblia não diz que eles estavam bêbados."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o pobre podia oferecer?", "resposta": "Duas rolinhas ou dois pombinhos (5:7), ou um pouco de farinha (5:11)."}, {"pergunta": "Além da oferta, o que devia fazer quem roubou?", "resposta": "Devolver tudo e acrescentar a quinta parte (6:5)."}]}
+      ]
+    },
+    {
+      "titulo": "A pureza e o Dia da Expiação",
+      "objetivo": "Entender as leis de pureza e seguir, passo a passo, o dia mais importante do ano.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Puro e impuro (caps. 11-15)", "paragrafos": ["Estes capítulos tratam de comida, parto, doenças de pele e fluxos do corpo. O motivo aparece no próprio texto: o povo devia ser santo porque Deus é santo (11:44), e a impureza não podia chegar ao tabernáculo (15:31).", "A palavra traduzida por “lepra” é mais ampla que a doença de hoje. No texto, ela aparece também em roupas (13:47) e em paredes de casas (14:34). O sacerdote não era médico: ele examinava e dizia se a pessoa podia ficar no acampamento."]},
+        {"tipo": "verso", "ref": "Levítico 17:11"},
+        {"tipo": "passos", "titulo": "O Dia da Expiação (cap. 16)", "itens": [{"ref": "16:4", "titulo": "Roupa simples", "texto": "Arão se lava e veste linho, sem as roupas de glória."}, {"ref": "16:6", "titulo": "Primeiro, ele mesmo", "texto": "Oferece um bezerro pelo próprio pecado e pela sua casa."}, {"ref": "16:8", "titulo": "Dois bodes", "texto": "Lança sortes: um bode é do SENHOR, e o outro é para Azazel."}, {"ref": "16:12-14", "titulo": "Atrás do véu", "texto": "Entra no lugar santíssimo com incenso e com o sangue."}, {"ref": "16:15", "titulo": "O bode do povo", "texto": "O sangue do primeiro bode é levado para dentro do véu."}, {"ref": "16:21-22", "titulo": "O bode que vai embora", "texto": "Com as mãos na cabeça do bode vivo, ele confessa os pecados do povo. O animal é levado ao deserto."}, {"ref": "16:29-30", "titulo": "O povo", "texto": "Ninguém trabalha, e todos se humilham diante de Deus."}]},
+        {"tipo": "cena", "de": "LEV-bode", "legenda": "O bode é levado ao deserto.", "ref": "16:21-22"},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que é Azazel?", "texto": "A palavra aparece neste capítulo, e o texto não a explica. Uns entendem “o bode que vai embora”, outros, um lugar no deserto ou o nome de um ser. O sentido do rito é claro: os pecados são levados para longe (16:22).", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O dia ainda é lembrado", "texto": "Os judeus guardam até hoje esse dia, o Yom Kippur, com jejum e oração. Sem o templo, não há mais os sacrifícios.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantas vezes por ano acontecia o Dia da Expiação?", "resposta": "Uma vez no ano (16:34)."}, {"pergunta": "O que cada bode mostrava?", "resposta": "Um morria, e o sangue era levado para dentro do véu (16:15). O outro levava os pecados para longe (16:22)."}]}
+      ]
+    },
+    {
+      "titulo": "Festas, descanso e jubileu",
+      "objetivo": "Conhecer o calendário do povo e as leis que protegiam a terra e os pobres.",
+      "blocos": [
+        {"tipo": "cena", "de": "LEV-cabanas", "legenda": "O povo mora em cabanas durante a festa.", "ref": "23:40-43"},
+        {"tipo": "tabela", "titulo": "As festas do ano (cap. 23)", "colunas": ["Festa", "Quando", "O que lembrava", "Onde ler"], "linhas": [["Páscoa", "Mês 1, dia 14", "A noite da saída do Egito", "(23:5)"], ["Pães sem fermento", "Mês 1, do dia 15, por sete dias", "A saída às pressas", "(23:6)"], ["Primeiros frutos", "No começo da colheita", "A colheita é de Deus", "(23:10)"], ["Semanas (Pentecostes)", "50 dias depois", "Gratidão pela colheita", "(23:15-16)"], ["Trombetas", "Mês 7, dia 1", "Descanso e reunião", "(23:24)"], ["Dia da Expiação", "Mês 7, dia 10", "Perdão dos pecados", "(23:27)"], ["Cabanas", "Mês 7, do dia 15, por sete dias", "A vida em cabanas depois do Egito", "(23:34)"]]},
+        {"tipo": "texto", "titulo": "Antes de todas, o sábado", "paragrafos": ["A lista começa pelo descanso de cada semana (23:3). O descanso valia também para a terra: de sete em sete anos, ela não era semeada (25:4)."]},
+        {"tipo": "linha", "titulo": "O caminho até o jubileu", "itens": [{"quando": "6 dias", "nome": "Trabalho, e o sétimo é de descanso", "ref": "23:3"}, {"quando": "6 anos", "nome": "Plantio, e no sétimo a terra descansa", "ref": "25:3-4"}, {"quando": "49 anos", "nome": "Sete vezes sete anos", "ref": "25:8"}, {"quando": "Ano 50", "nome": "Liberdade, e cada um volta à sua terra", "ref": "25:10"}], "nota": "O jubileu era anunciado com a trombeta no Dia da Expiação (25:9)."},
+        {"tipo": "texto", "titulo": "Para que servia o jubileu", "paragrafos": ["Quem ficava pobre podia vender a terra ou o próprio trabalho. No ano cinquenta, ele voltava à família e à terra dela (25:10). O motivo: a terra é de Deus, e o povo mora nela como estrangeiro (25:23). A Bíblia não conta nenhum jubileu sendo celebrado."]},
+        {"tipo": "cena", "de": "LEV-espigas", "legenda": "O canto do campo fica para o pobre e o estrangeiro.", "ref": "19:9-10"},
+        {"tipo": "passos", "titulo": "Santidade na vida comum (cap. 19)", "itens": [{"ref": "19:9-10", "titulo": "Na colheita", "texto": "Deixar o canto do campo para o pobre."}, {"ref": "19:13", "titulo": "No trabalho", "texto": "Pagar o assalariado no mesmo dia."}, {"ref": "19:14", "titulo": "Com os mais fracos", "texto": "Não amaldiçoar o surdo nem pôr tropeço diante do cego."}, {"ref": "19:15", "titulo": "No tribunal", "texto": "Não favorecer nem o pobre nem o poderoso."}, {"ref": "19:34", "titulo": "Com o estrangeiro", "texto": "Amá-lo como a si mesmo."}, {"ref": "19:36", "titulo": "No comércio", "texto": "Ter balança e peso justos."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que acontecia no ano do jubileu?", "resposta": "Liberdade era anunciada, e cada um voltava à sua terra e à sua família (25:10)."}, {"pergunta": "De quem é a terra, segundo Levítico?", "resposta": "De Deus (25:23)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Levítico ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa Levítico e preparar a aula.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Levítico 19:18"},
+        {"tipo": "cena", "de": "LEV-pombinhos", "legenda": "Uma família traz duas aves, a oferta de quem tinha pouco.", "ref": "12:8"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "11:44-45", "titulo": "Deus é santo e separa um povo", "texto": "O motivo das leis é parecer com ele."}, {"ref": "17:11", "titulo": "O pecado custa vida", "texto": "A pessoa via com os próprios olhos o preço do pecado."}, {"ref": "16:30", "titulo": "Deus oferece o caminho de volta", "texto": "É ele quem dá o sangue sobre o altar para expiar. O perdão parte dele."}, {"ref": "19:18", "titulo": "Santidade aparece no trato com o outro", "texto": "Amar o próximo está no meio das leis de santidade."}]},
+        {"tipo": "tabela", "titulo": "Levítico lido pelo Novo Testamento", "colunas": ["Em Levítico", "No Novo Testamento", "O que é dito"], "linhas": [["(11:44)", "1 Pedro 1:15-16", "Sede santos, porque eu sou santo"], ["(12:8)", "Lucas 2:22-24", "Maria e José levam a oferta das duas aves"], ["(14:2)", "Mateus 8:4", "Jesus manda o leproso curado ao sacerdote"], ["(cap. 16)", "Hebreus 9:11-12", "Cristo entrou uma vez por todas, com o próprio sangue"], ["(16:27)", "Hebreus 13:11-12", "Jesus sofreu fora da cidade"], ["(19:18)", "Mateus 22:39", "Amar o próximo, o segundo grande mandamento"], ["(24:20)", "Mateus 5:38-39", "Jesus ensina a não revidar"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você faria antes de receber alguém muito importante em casa?”"}, {"ref": "1:1-4", "titulo": "Leia a primeira oferta", "texto": "Peça que imaginem a mão sobre a cabeça do animal. O que a pessoa sentia?"}, {"ref": "16:20-22", "titulo": "Leia o bode do deserto", "texto": "O que aconteceu com os pecados?"}, {"ref": "19:9-18", "titulo": "Leia as leis do dia a dia", "texto": "Cada um escolhe uma para praticar na semana."}, {"titulo": "Feche com Hebreus 9:11-12", "texto": "Mostre que Cristo fez de uma vez o que se repetia todo ano. Ore agradecendo."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use as leis de pureza para envergonhar mulheres ou doentes. O texto trata de poder entrar no tabernáculo, e não do valor da pessoa.", "“Olho por olho” (24:20) punha limite no castigo: a pena não podia passar do dano.", "Os cristãos não oferecem mais sacrifícios porque creem que o de Cristo bastou (Hebreus 10:10-12). Quais outras leis ainda valem ao pé da letra é assunto em que as igrejas diferem. Pergunte ao seu pastor como a sua igreja ensina."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que oferta os pais de Jesus levaram, e o que isso mostra?", "resposta": "Duas aves (Lucas 2:24), a oferta de quem não alcançava um cordeiro (12:8)."}, {"pergunta": "De que livro Jesus tirou “amarás a teu próximo como a ti mesmo”?", "resposta": "De Levítico 19:18."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Paleo-Hebrew Leviticus scroll", "url": "https://en.wikipedia.org/wiki/Paleo-Hebrew_Leviticus_scroll"},
+    {"nome": "Wikipédia em inglês, En-Gedi Scroll", "url": "https://en.wikipedia.org/wiki/En-Gedi_Scroll"},
+    {"nome": "Wikipédia em inglês, Yom Kippur", "url": "https://en.wikipedia.org/wiki/Yom_Kippur"},
+    {"nome": "Wikipédia em inglês, Azazel", "url": "https://en.wikipedia.org/wiki/Azazel"}
+  ]
+}

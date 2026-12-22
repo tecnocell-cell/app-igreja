@@ -1,5 +1,11 @@
 // Desenha as cenas do estudo aprofundado: node web/desenhos/gerar.mjs
 import { writeFileSync } from "node:fs";
-import { cenas } from "./genesis.mjs";
+import * as genesis from "./genesis.mjs";
+import * as exodo from "./exodo.mjs";
+import * as levitico from "./levitico.mjs";
+import * as numeros from "./numeros.mjs";
+import * as deuteronomio from "./deuteronomio.mjs";
+import { comSemente } from "./traco.mjs";
 
-for (const [nome, desenhar] of Object.entries(cenas)) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());
+for (const livro of [genesis, exodo, levitico, numeros, deuteronomio])
+  for (const [nome, desenhar] of Object.entries(comSemente(livro.cenas))) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());

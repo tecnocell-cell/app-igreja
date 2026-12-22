@@ -29,7 +29,7 @@ const RIOS: Coordenada[][] = [
   [[35.6, 33.2], [35.6, 32.9]], [[35.57, 32.72], [35.55, 32.2], [35.52, 31.76]],
 ];
 const NOMES: [Coordenada, string][] = [
-  [[32.2, 33.4], "mar Mediterrâneo"], [[40.4, 33.6], "rio Eufrates"], [[44.6, 35.4], "rio Tigre"], [[30, 28.9], "rio Nilo"], [[35.7, 27], "mar Vermelho"], [[50.2, 28.2], "golfo Pérsico"],
+  [[32.2, 33.4], "mar Mediterrâneo"], [[40.4, 33.6], "rio Eufrates"], [[44.6, 35.4], "rio Tigre"], [[30.7, 28.9], "rio Nilo"], [[35.7, 27], "mar Vermelho"], [[50.2, 28.2], "golfo Pérsico"],
 ];
 
 const LARGURA = 640;

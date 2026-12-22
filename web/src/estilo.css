@@ -1862,6 +1862,11 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .aprofundar-mapa li span { height: 5px; border-radius: 3px; }
 .aprofundar-lugar { fill: #241a00; stroke: #fff8e6; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; font-size: 17px; font-weight: 700; }
 .aprofundar-agua { fill: #1f5f82; font-size: 14px; font-style: italic; }
+.etapa-vizinhas .botao { max-width: 100%; white-space: normal; text-align: left; }
+@media (max-width: 600px) {
+  .aprofundar-lugar { font-size: 25px; }
+  .aprofundar-agua { font-size: 19px; }
+}
 .aprofundar-nota { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border-left: 5px solid #3f6f9f; border-radius: 0 12px 12px 0; background: var(--relevo); }
 .aprofundar-nota.debate { border-color: #b4572a; }
 .aprofundar-nota.tradicao { border-color: #c79a3b; }

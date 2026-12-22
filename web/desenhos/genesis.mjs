@@ -1,9 +1,4 @@
-import { L, A, acaso, arvore, brilho, camelo, capim, degrade, estrelas, morro, nuvem, ovelha, palmeira, pedras, pessoa, pico, quadro, repetir, semear, tenda } from "./traco.mjs";
-
-const ceu = (id = "ceu") => `<rect width="${L}" height="${A}" fill="url(#${id})"/>`;
-const sol = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#sol)"/>`;
-const raios = (x, y, quantos, cor, o, r = 900) => `<g fill="${cor}" opacity="${o}">${repetir(quantos, (i) => { const a = (Math.PI * 2 * i) / quantos, b = a + Math.PI / quantos * 0.7; return `<path d="M${x} ${y}L${(x + Math.cos(a) * r).toFixed(0)} ${(y + Math.sin(a) * r).toFixed(0)}L${(x + Math.cos(b) * r).toFixed(0)} ${(y + Math.sin(b) * r).toFixed(0)}z"/>`; })}</g>`;
-const ondas = (y0, y1, cor, quantas, o = 0.5) => `<path d="${repetir(quantas, () => { const y = acaso(y0, y1), t = 14 + (y - y0) / (y1 - y0) * 60, x = acaso(0, L); return `M${x.toFixed(0)} ${y.toFixed(0)}q${(t / 2).toFixed(0)} ${(-t / 9).toFixed(1)} ${t.toFixed(0)} 0`; })}" stroke="${cor}" stroke-width="2" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+import { L, A, acaso, arvore, brilho, camelo, capim, ceu, degrade, estrelas, morro, nuvem, ondas, ovelha, palmeira, pedras, pessoa, pico, quadro, raios, repetir, sol, tenda } from "./traco.mjs";
 
 export const cenas = {
   // 1:1-3: trevas sobre o abismo, as águas e a luz
@@ -121,4 +116,3 @@ export const cenas = {
     ${pessoa(516, 512, 1.62, { tunica: "#c98a4a", manto: "#7f9a5a", cabelo: "#3a2618", barba: "", vira: -1 })}${pessoa(462, 514, 1.8, { tunica: "#fffaf0", manto: "#f1ead8", cabelo: "#17100c", barba: "", extra: '<path d="M-8 -78Q0 -68 8 -78" fill="none" stroke="#e0a92e" stroke-width="4"/><path d="M-11.600 -47Q0 -42 12 -47L12.600 -42Q0 -37 -12.200 -42z" fill="#e0a92e"/>', braco: "abraco" })}
     <path d="M508 384Q490 392 470 386" stroke="#7f9a5a" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="462" cy="384" r="5.500" fill="#b07a50"/>`),
 };
-for (const [nome, f] of Object.entries(cenas)) { const g = f; cenas[nome] = () => (semear([...nome].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) % 2147483646 + 1), g()); }

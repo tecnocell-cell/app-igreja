@@ -1,0 +1,83 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quando e onde Moisés fala, como o livro se divide e o que se discute sobre ele.",
+      "blocos": [
+        {"tipo": "cena", "de": "DEU-fala", "legenda": "Moisés fala a todo Israel antes da travessia do Jordão.", "ref": "1:1-5"},
+        {"tipo": "texto", "titulo": "As últimas palavras de Moisés", "paragrafos": ["O povo está nos campos de Moabe, do outro lado do Jordão. É o primeiro dia do mês onze do ano quarenta (1:3). Moisés tem 120 anos (31:2) e sabe que não vai entrar na terra. Então ele fala.", "O nome do livro quer dizer “segunda lei”. Não é uma lei diferente. É a mesma aliança explicada de novo, agora para os filhos, que eram crianças ou nem tinham nascido no Sinai."]},
+        {"tipo": "verso", "ref": "Deuteronômio 6:4-5"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Primeiro discurso", "(1:1-4:43)", "O que aconteceu no caminho"], ["Segundo discurso", "(4:44-28:68)", "Os mandamentos, as leis, bênçãos e maldições"], ["Terceiro discurso", "(29:1-30:20)", "A aliança renovada e a escolha"], ["Final", "(31:1-34:12)", "Josué, o cântico, a bênção e a morte de Moisés"]]},
+        {"tipo": "texto", "titulo": "A palavra que mais ajuda", "paragrafos": ["Preste atenção em “lembra-te” e “não te esqueças”. O perigo do deserto era a falta. O perigo da terra boa seria a fartura: comer, construir casas e achar que a riqueza veio da própria força (8:17)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro diz que Moisés escreveu esta lei e a entregou aos sacerdotes (31:9). A tradição judaica e a cristã o consideram o autor. O último capítulo conta a morte dele, e por isso muitos pensam que essa parte foi escrita por outra pessoa."},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que os estudiosos discutem", "texto": "A maioria dos pesquisadores de hoje data o livro, como o temos, entre os séculos 7 e 5 a.C. Muitos o ligam ao “livro da lei” achado no templo no tempo do rei Josias (2 Reis 22:8). Outros notam que a forma do livro lembra tratados antigos dos hititas.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde o povo estava quando Moisés falou?", "resposta": "Em Moabe, do lado oriental do Jordão (1:5)."}, {"pergunta": "Qual seria o perigo da terra boa?", "resposta": "Esquecer de Deus e achar que tudo veio da própria força (8:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Lembrar e amar, passo a passo",
+      "objetivo": "Seguir os capítulos 1 a 11: a memória do caminho e o maior dos mandamentos.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 11", "itens": [{"ref": "1-3", "titulo": "A lembrança do caminho", "texto": "Moisés conta os anos no deserto, a falta de fé em Cades e as primeiras vitórias."}, {"ref": "3:23-29", "titulo": "O pedido negado", "texto": "Ele pede para entrar na terra, e Deus diz: “Basta-te” (3:26). Poderá só vê-la de longe."}, {"ref": "4", "titulo": "Não esquecer", "texto": "O povo não viu forma nenhuma de Deus no Sinai, só ouviu a voz. Por isso, nada de imagens (4:15-16)."}, {"ref": "5", "titulo": "Os Dez Mandamentos de novo", "texto": "A aliança é “conosco todos os que estamos aqui hoje vivos” (5:3)."}, {"ref": "6", "titulo": "Ouve, Israel", "texto": "Amar a Deus com tudo e ensinar os filhos."}, {"ref": "7-8", "titulo": "Escolhidos por amor", "texto": "Deus não escolheu Israel por ser grande: era o menor dos povos (7:7)."}, {"ref": "9-11", "titulo": "Sem merecer", "texto": "A terra não vem por causa da justiça do povo (9:4). O que Deus pede é temor, amor e serviço (10:12)."}]},
+        {"tipo": "cena", "de": "DEU-familia", "legenda": "Pais ensinam os filhos em casa.", "ref": "6:6-9"},
+        {"tipo": "texto", "titulo": "Ensinar o dia inteiro", "paragrafos": ["O texto dá quatro momentos: em casa, no caminho, ao deitar e ao levantar (6:7). Não é uma aula por semana. É conversa de todo dia, começando pelo coração dos pais (6:6)."]},
+        {"tipo": "tabela", "titulo": "O sábado, com dois motivos", "colunas": ["Em Êxodo", "Em Deuteronômio"], "linhas": [["Porque Deus fez o mundo em seis dias e descansou (Êxodo 20:11)", "Porque você foi escravo, e Deus o tirou de lá (5:15)"], ["Lembrar da criação", "Lembrar da libertação, e deixar o servo descansar também (5:14)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "“Ouve, Israel” até hoje", "texto": "Os judeus praticantes recitam essas palavras duas vezes por dia. Muitos também usam pequenas caixas com versículos no braço e na testa, por causa de Deuteronômio 6:8.", "fontes": [3, 4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma folha muito antiga", "texto": "O Papiro Nash, do Egito, é de cerca de 150 a 100 a.C. Ele traz os Dez Mandamentos e o começo de “Ouve, Israel”.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Deus escolheu Israel?", "resposta": "Porque amou o povo e guardou o juramento feito aos pais (7:8)."}, {"pergunta": "Em que momentos os pais deviam falar das palavras de Deus?", "resposta": "Em casa, no caminho, ao deitar e ao levantar (6:7)."}]}
+      ]
+    },
+    {
+      "titulo": "As leis para a vida na terra",
+      "objetivo": "Conhecer as leis dos capítulos 12 a 26 e descobrir o cuidado que há por trás delas.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Leis para gente de verdade", "paragrafos": ["Estes capítulos juntam assuntos que hoje separamos: culto, justiça, família, trabalho, guerra e comércio. Para o livro, tudo é vida diante de Deus."]},
+        {"tipo": "tabela", "titulo": "Leis que protegem", "colunas": ["Lei", "Quem ela protege", "Onde ler"], "linhas": [["Perdoar as dívidas de sete em sete anos", "O endividado", "(15:1)"], ["Abrir a mão ao pobre", "O necessitado", "(15:11)"], ["Pagar o salário no mesmo dia", "O trabalhador", "(24:15)"], ["Deixar o feixe esquecido no campo", "Estrangeiro, órfão e viúva", "(24:19)"], ["Fazer parapeito no terraço", "Quem visita a casa", "(22:8)"], ["Não tomar a pedra do moinho como garantia", "O sustento da família", "(24:6)"], ["Exigir duas ou três testemunhas", "O acusado", "(19:15)"], ["Ter pesos justos", "Quem compra", "(25:13-15)"], ["Não amordaçar o boi que trilha", "O animal", "(25:4)"]]},
+        {"tipo": "cena", "de": "DEU-feixe", "legenda": "O feixe esquecido fica para o estrangeiro, o órfão e a viúva.", "ref": "24:19"},
+        {"tipo": "passos", "titulo": "Quem manda também obedece (caps. 16-18)", "itens": [{"ref": "16:18-20", "titulo": "Os juízes", "texto": "Devem julgar com justiça e não aceitar suborno."}, {"ref": "17:14-20", "titulo": "O rei", "texto": "Não pode juntar cavalos, mulheres nem ouro. Deve copiar a lei e lê-la todos os dias (17:19)."}, {"ref": "18:1-8", "titulo": "Os sacerdotes", "texto": "Não têm terra: vivem das ofertas do povo."}, {"ref": "18:15-22", "titulo": "O profeta", "texto": "Fala o que Deus mandou. Se o que ele diz não acontece, não veio de Deus (18:22)."}]},
+        {"tipo": "cena", "de": "DEU-terraco", "legenda": "A casa com parapeito no terraço.", "ref": "22:8"},
+        {"tipo": "texto", "titulo": "O motivo que se repete", "paragrafos": ["“Lembra-te que foste servo na terra do Egito” (24:22). Essa lembrança aparece junto das leis sobre o servo (15:15), sobre as festas (16:12) e sobre a colheita. Quem foi socorrido aprende a socorrer."]},
+        {"tipo": "texto", "titulo": "Leis difíceis", "paragrafos": ["Há leis duras nestes capítulos, sobre guerra (cap. 20) e penas de morte (cap. 21). Leia dentro do tempo e do lugar em que foram dadas, a um povo antigo que ia entrar numa terra. Não as aplique direto a hoje. Quando não souber explicar, diga que não sabe e procure o seu pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o rei devia fazer todos os dias?", "resposta": "Ler a cópia da lei (17:19)."}, {"pergunta": "Para quem ficava o feixe esquecido no campo?", "resposta": "Para o estrangeiro, o órfão e a viúva (24:19)."}]}
+      ]
+    },
+    {
+      "titulo": "A escolha e a despedida",
+      "objetivo": "Seguir os capítulos 27 a 34, ver os montes no mapa e acompanhar o fim da vida de Moisés.",
+      "blocos": [
+        {"tipo": "cena", "de": "DEU-montes", "legenda": "As tribos nos montes Gerizim e Ebal.", "ref": "27:11-13"},
+        {"tipo": "passos", "titulo": "Capítulos 27 a 34", "itens": [{"ref": "27", "titulo": "Dois montes", "texto": "Seis tribos ficam no Gerizim, para abençoar, e seis no Ebal, para a maldição (27:12-13). Josué cumpriu isso mais tarde, com a arca no meio do povo (Josué 8:33)."}, {"ref": "28", "titulo": "Bênçãos e maldições", "texto": "Obedecer traz vida na terra. Abandonar a Deus leva à perda dela (28:64)."}, {"ref": "29-30", "titulo": "A escolha", "texto": "“Escolhe, pois, a vida” (30:19). E há promessa para depois da queda: Deus trará o povo de volta (30:3)."}, {"ref": "31", "titulo": "Josué assume", "texto": "Moisés anima Josué diante de todos (31:7) e escreve a lei (31:9)."}, {"ref": "32", "titulo": "O cântico", "texto": "Um cântico para o povo guardar de memória. Deus é a Rocha (32:4)."}, {"ref": "33", "titulo": "A bênção", "texto": "Moisés abençoa as tribos antes de morrer."}, {"ref": "34", "titulo": "A morte de Moisés", "texto": "Ele vê a terra do alto e morre ali. Ninguém sabe onde é a sepultura (34:6)."}]},
+        {"tipo": "verso", "ref": "Deuteronômio 30:19"},
+        {"tipo": "mapa", "titulo": "A terra que Moisés viu", "area": [33.9, 30.7, 37.2, 33.5], "rotas": [], "lugares": [{"nome": "Monte Nebo", "em": [35.73, 31.77], "lado": "d"}, {"nome": "Jericó", "em": [35.44, 31.87], "lado": "e"}, {"nome": "Gerizim e Ebal", "em": [35.27, 32.22], "lado": "e"}, {"nome": "Dã", "em": [35.65, 33.25], "lado": "d"}, {"nome": "Gileade", "em": [35.95, 32.3], "lado": "d"}, {"nome": "Neguebe (o sul)", "em": [34.85, 31.15], "lado": "b"}], "nota": "Mapa simplificado. O Neguebe e Gileade são regiões, e o ponto marca só a posição aproximada. Do monte Nebo a Jericó são cerca de 30 km em linha reta. A lista do que Moisés viu está em 34:1-3."},
+        {"tipo": "cena", "de": "DEU-nebo", "legenda": "Moisés vê a terra do alto do monte Nebo.", "ref": "34:1-4"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O monte Nebo", "texto": "Fica na Jordânia. Os cristãos marcam ali o lugar da visão de Moisés desde a segunda metade do século 4, quando construíram uma igreja no alto.", "fontes": [6]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Um altar no monte Ebal?", "texto": "O arqueólogo Adam Zertal achou no Ebal uma construção de pedra e pensou no altar que Josué fez ali. Vários arqueólogos não concordam.", "fontes": [7]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os samaritanos e o Gerizim", "texto": "Para os samaritanos, o monte santo é o Gerizim, e não Jerusalém. A mulher de João 4:20 falava dele.", "fontes": [8]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Moisés viu do monte Nebo?", "resposta": "A terra prometida, de Gileade até Dã e até o sul (34:1-3)."}, {"pergunta": "Onde está a sepultura de Moisés?", "resposta": "Em Moabe, mas ninguém sabe o lugar (34:6)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Deuteronômio ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Deuteronômio 8:3"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "6:4-5", "titulo": "Um só Deus, amor inteiro", "texto": "A obediência nasce do amor, e não só do medo."}, {"ref": "8:2-18", "titulo": "Lembrar para não se perder", "texto": "A fartura pode fazer esquecer mais do que a fome."}, {"ref": "10:17-19", "titulo": "Deus defende o fraco", "texto": "Ele ama o estrangeiro e faz justiça ao órfão e à viúva. O povo deve fazer igual."}, {"ref": "30:6", "titulo": "Deus muda o coração", "texto": "O próprio Deus promete fazer no coração o que a lei pedia."}]},
+        {"tipo": "cena", "de": "DEU-josue", "legenda": "Moisés anima Josué diante do povo.", "ref": "31:7-8"},
+        {"tipo": "tabela", "titulo": "Deuteronômio lido pelo Novo Testamento", "colunas": ["Em Deuteronômio", "No Novo Testamento", "O que é dito"], "linhas": [["(6:5)", "Marcos 12:29-30", "O primeiro de todos os mandamentos"], ["(8:3)", "Mateus 4:4", "Jesus responde ao diabo: não só de pão"], ["(6:16)", "Mateus 4:7", "Não tentar o Senhor"], ["(6:13)", "Mateus 4:10", "Só a Deus adorar"], ["(18:15)", "Atos 3:22", "Jesus, o profeta como Moisés"], ["(21:23)", "Gálatas 3:13", "Cristo se fez maldição por nós"], ["(25:4)", "1 Timóteo 5:18", "O trabalhador merece o salário"], ["(30:14)", "Romanos 10:8", "A palavra está perto de ti"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Se você tivesse um último dia com a sua família, o que diria?”"}, {"ref": "6:4-9", "titulo": "Leia “Ouve, Israel”", "texto": "Onde a turma pode falar de Deus em casa nesta semana? Peça exemplos simples."}, {"ref": "8:11-18", "titulo": "Leia o aviso sobre a fartura", "texto": "O que nos faz esquecer de Deus?"}, {"ref": "30:15-20", "titulo": "Leia a escolha", "texto": "O que Moisés chama de vida?"}, {"titulo": "Feche com a tentação de Jesus", "texto": "Em Mateus 4:1-11, Jesus responde três vezes com Deuteronômio. Ore pedindo essa mesma firmeza."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["As bênçãos e maldições do capítulo 28 foram ditas a Israel, dentro daquela aliança. Não use o capítulo para dizer que quem está doente ou pobre foi amaldiçoado. O próprio livro diz que sempre haveria pobres na terra (15:11), e manda ajudar.", "O texto não explica como Moisés foi sepultado. Diz só que foi no vale, em Moabe, e que ninguém conhece o lugar (34:6)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com que livro Jesus respondeu às três tentações?", "resposta": "Com Deuteronômio (8:3), (6:16) e (6:13)."}, {"pergunta": "O que Deus promete em 30:6?", "resposta": "Mudar o coração do povo, para que o ame de verdade."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Deuteronomy", "url": "https://en.wikipedia.org/wiki/Book_of_Deuteronomy"},
+    {"nome": "Wikipédia em inglês, Josiah", "url": "https://en.wikipedia.org/wiki/Josiah"},
+    {"nome": "Wikipédia em inglês, Shema Yisrael", "url": "https://en.wikipedia.org/wiki/Shema_Yisrael"},
+    {"nome": "Wikipédia em inglês, Tefillin", "url": "https://en.wikipedia.org/wiki/Tefillin"},
+    {"nome": "Wikipédia em inglês, Nash Papyrus", "url": "https://en.wikipedia.org/wiki/Nash_Papyrus"},
+    {"nome": "Wikipédia em inglês, Mount Nebo", "url": "https://en.wikipedia.org/wiki/Mount_Nebo"},
+    {"nome": "Wikipédia em inglês, Mount Ebal", "url": "https://en.wikipedia.org/wiki/Mount_Ebal"},
+    {"nome": "Wikipédia em inglês, Mount Gerizim", "url": "https://en.wikipedia.org/wiki/Mount_Gerizim"}
+  ]
+}

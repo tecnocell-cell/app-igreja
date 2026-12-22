@@ -38,7 +38,7 @@ export interface EstudoAprofundado { paginas: PaginaDoEstudo[]; fontes: { nome: 
 export const NOME_DA_MARCA: Record<Marca, string> = { tradicao: "Tradição", debate: "Em debate", historia: "Fora da Bíblia" };
 
 /** Os livros que já têm as cinco páginas. */
-export const COM_ESTUDO: readonly string[] = ["GEN"];
+export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU"];
 
 /** Indefinido enquanto carrega; `null` quando não abriu. */
 export function useEstudo(livro: string) {
