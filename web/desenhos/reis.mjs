@@ -7,7 +7,7 @@ const luz = () => brilho("luz", [[0, "#fff6d8", 0.95], [0.5, "#ffd98a", 0.4], [1
 const ELIAS = { tunica: "#a08460", manto: "#5f4630", pano: "#b59a72", barba: "#8a8078" };
 const ELISEU = { tunica: "#d8c39a", manto: "#4f6a86", barba: "#4a3222" };
 const REI = { tunica: "#e8d3a0", manto: "#7a2f5c", cabelo: "#3a2618", barba: "#4a2f1a" };
-const corvo = (x, y, e, vira = 1) => `<g transform="translate(${x} ${y}) scale(${e * vira} ${e})"><path d="M-30 4Q-10 -8 12 -6Q20 -14 28 -8L40 -4L28 0Q18 12 -4 10z" fill="#1f1d26"/><path d="M-6 -4Q-20 -34 -46 -38Q-30 -16 6 4zM4 -4Q6 -34 24 -46Q28 -20 14 2z" fill="#33303d"/><circle cx="25" cy="-6" r="1.800" fill="#fff"/><path d="M36 -8q14 -6 20 2q-2 10 -16 8z" fill="#c9843c"/></g>`;
+export const corvo = (x, y, e, vira = 1) => `<g transform="translate(${x} ${y}) scale(${e * vira} ${e})"><path d="M-30 4Q-10 -8 12 -6Q20 -14 28 -8L40 -4L28 0Q18 12 -4 10z" fill="#1f1d26"/><path d="M-6 -4Q-20 -34 -46 -38Q-30 -16 6 4zM4 -4Q6 -34 24 -46Q28 -20 14 2z" fill="#33303d"/><circle cx="25" cy="-6" r="1.800" fill="#fff"/><path d="M36 -8q14 -6 20 2q-2 10 -16 8z" fill="#c9843c"/></g>`;
 const vaso = (x, y, e, cor = "#a8623a") => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-14 0Q-28 -28 -10 -44V-56H10V-44Q28 -28 14 0z" fill="${cor}"/><path d="M4 0Q20 -28 2 -44V-56H10V-44Q28 -28 14 0z" fill="#000" opacity=".15"/><ellipse cy="-56" rx="12" ry="4" fill="#5a3018"/></g>`;
 
 export const cenas = {

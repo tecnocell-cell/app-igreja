@@ -1,0 +1,77 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber de que o livro trata, como ele é montado e por que é quase todo poesia.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOB-oferta", "legenda": "De madrugada, Jó oferece holocaustos pelos filhos.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "A pergunta do livro", "paragrafos": ["Jó era íntegro e temia a Deus (1:1). Mesmo assim, perdeu quase tudo. O livro pergunta por que um justo sofre. Pergunta também se alguém ama a Deus sem receber nada em troca (1:9).", "O leitor sabe desde o começo o que acontece no céu. Jó nunca fica sabendo."]},
+        {"tipo": "verso", "ref": "Jó 1:21"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["A história começa", "(1:1-2:13)", "As perdas e a chegada dos amigos"], ["As conversas", "(3:1-31:40)", "Jó e os três amigos discutem"], ["Eliú", "(32:1-37:24)", "Um jovem fala"], ["Deus fala", "(38:1-42:6)", "Perguntas sobre a criação"], ["A história termina", "(42:7-17)", "Jó ora pelos amigos e é restaurado"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu e quando?", "texto": "O livro não diz quem é o autor. Pela língua usada, muitos estudiosos pensam no tempo do domínio persa, entre 540 e 330 a.C. Outras datas também são propostas.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Jó em outros livros", "paragrafos": ["Ezequiel cita Jó ao lado de Noé e Daniel (Ezequiel 14:14). Tiago lembra a paciência dele (Tiago 5:11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Jó é descrito no começo?", "resposta": "Íntegro, correto, temente a Deus e afastado do mal (1:1)."}, {"pergunta": "O que Jó nunca fica sabendo?", "resposta": "A conversa no céu, contada nos capítulos 1 e 2."}]}
+      ]
+    },
+    {
+      "titulo": "As perdas e o silêncio",
+      "objetivo": "Ler com calma os capítulos 1 a 3.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 3", "itens": [{"ref": "1:1-5", "titulo": "A família", "texto": "Sete filhos, três filhas e muitos animais. Jó ora pelos filhos."}, {"ref": "1:6-12", "titulo": "A acusação", "texto": "Satanás diz que Jó só teme a Deus porque recebe bênçãos."}, {"ref": "1:13-22", "titulo": "Quatro mensageiros", "texto": "Num dia, Jó perde os bens, os servos e os filhos. Ele chora e adora."}, {"ref": "2:1-10", "titulo": "A doença", "texto": "Feridas cobrem o corpo dele. A mulher, também de luto, desespera."}, {"ref": "2:11-13", "titulo": "Os amigos", "texto": "Eles sentam ao lado dele por sete dias, calados."}, {"ref": "3", "titulo": "O lamento", "texto": "Jó amaldiçoa o dia em que nasceu."}]},
+        {"tipo": "cena", "de": "JOB-noticias", "legenda": "Um mensageiro ainda fala, e outro já chega.", "ref": "1:14-19"},
+        {"tipo": "mapa", "titulo": "Onde ficava Uz?", "area": [34, 29.3, 38.6, 34.2], "rotas": [], "lugares": [{"nome": "Damasco (região de Arã)", "em": [36.3, 33.51], "lado": "b"}, {"nome": "Edom", "em": [35.6, 30.4], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}], "nota": "Mapa simplificado. Ninguém sabe ao certo onde ficava a terra de Uz (1:1). As duas propostas mais comuns são Arã, na atual Síria, e Edom, no sul da atual Jordânia."},
+        {"tipo": "nota", "marca": "debate", "titulo": "A terra de Uz", "texto": "A favor de Edom está Lamentações 4:21, que põe os edomitas em Uz. A favor de Arã está o comentarista judeu Rashi. E Jeremias 25:20-21 cita Uz e Edom em separado. Também é possível que houvesse dois lugares com esse nome. Alguns estudiosos acham que o nome é simbólico.", "fontes": [2]},
+        {"tipo": "cena", "de": "JOB-amigos", "legenda": "Os três amigos sentam no chão com Jó, em silêncio.", "ref": "2:12-13"},
+        {"tipo": "texto", "titulo": "O melhor que os amigos fizeram", "paragrafos": ["Eles vieram de longe, choraram e ficaram sete dias sem falar (2:12-13). Os erros começaram depois, quando tentaram explicar a dor dele."]},
+        {"tipo": "verso", "ref": "Jó 3:11"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quanto tempo os amigos ficaram calados?", "resposta": "Sete dias e sete noites (2:13)."}, {"pergunta": "O que Jó fez ao receber as notícias?", "resposta": "Rasgou a capa, caiu em terra e adorou (1:20)."}]}
+      ]
+    },
+    {
+      "titulo": "A discussão",
+      "objetivo": "Entender o que cada amigo dizia e o que Jó respondia, nos capítulos 4 a 37.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Três rodadas de conversa", "paragrafos": ["Elifaz, Bildade e Zofar falam, e Jó responde a cada um. São três rodadas (4:1-27:23), e na última Zofar já não fala. A ideia dos três é parecida: quem sofre fez alguma coisa errada."]},
+        {"tipo": "tabela", "titulo": "Quem fala e o que diz", "colunas": ["Quem", "A ideia principal", "Onde ler"], "linhas": [["Elifaz", "Nenhum inocente pereceu", "(4:7-8)"], ["Bildade", "Se os filhos morreram, foi porque pecaram", "(8:4)"], ["Zofar", "Jó recebe menos castigo do que merece", "(11:6)"], ["Elifaz, no fim", "Inventa pecados que Jó não cometeu", "(22:5-9)"], ["Eliú", "Deus fala com o aflito por meio da dor", "(36:15)"]]},
+        {"tipo": "tabela", "titulo": "O que Jó diz a Deus", "colunas": ["Sentimento", "Frase ou ideia", "Onde ler"], "linhas": [["Cansaço", "Pergunta por que não morreu ao nascer", "(3:11)"], ["Falta de alguém no meio", "“Não há entre nós árbitro”", "(9:33)"], ["Confiança", "“ainda que ele me mate, nele esperarei”", "(13:15)"], ["Esperança", "“Pois eu sei que meu Redentor vive”", "(19:25)"], ["Desejo de ser ouvido", "Quer que o Todo-Poderoso responda", "(31:35)"]]},
+        {"tipo": "verso", "ref": "Jó 19:25-27"},
+        {"tipo": "texto", "titulo": "Uma pausa para perguntar", "paragrafos": ["O capítulo 28 é um poema. O homem cava a terra e acha ouro, mas onde se acha a sabedoria (28:12)? Só Deus sabe o caminho (28:23). Temer ao Senhor é a sabedoria (28:28)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Os discursos de Eliú", "texto": "Eliú não aparece antes do capítulo 32, e ninguém responde a ele. Por isso, muitos estudiosos acham que a parte dele foi acrescentada depois. Outros, mais recentes, preferem ler o livro como uma obra só.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Como ler as falas dos amigos", "paragrafos": ["Há frases bonitas e até verdadeiras nas falas deles. Paulo cita uma, de 5:13, em 1 Coríntios 3:19. Mas, no fim, Deus diz que eles não falaram dele o que era correto (42:7). Antes de usar um versículo de Jó, veja quem está falando."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual era a ideia principal dos amigos?", "resposta": "Que quem sofre está sendo castigado por algum pecado."}, {"pergunta": "Quem é o quarto homem a falar?", "resposta": "Eliú, mais jovem que os outros (32:4-6)."}]}
+      ]
+    },
+    {
+      "titulo": "Deus responde",
+      "objetivo": "Seguir os capítulos 38 a 42 e notar o que Deus diz e o que não diz.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOB-redemoinho", "legenda": "O SENHOR responde a Jó do meio de um redemoinho.", "ref": "38:1"},
+        {"tipo": "passos", "titulo": "Capítulos 38 a 42", "itens": [{"ref": "38:1-38", "titulo": "A terra, o mar e o céu", "texto": "Deus pergunta onde Jó estava quando o mundo foi feito."}, {"ref": "38:39-39:30", "titulo": "Os animais", "texto": "Leões, corvos, cabras, cavalos e águias vivem sob o cuidado dele."}, {"ref": "40:1-5", "titulo": "A primeira resposta", "texto": "Jó põe a mão sobre a boca."}, {"ref": "40:6-41:34", "titulo": "Beemote e leviatã", "texto": "Criaturas que o homem não consegue dominar."}, {"ref": "42:1-6", "titulo": "A segunda resposta", "texto": "Antes Jó só ouvira falar de Deus. Agora o vê."}, {"ref": "42:7-17", "titulo": "O final", "texto": "Jó ora pelos amigos e recebe em dobro o que tinha."}]},
+        {"tipo": "cena", "de": "JOB-criacao", "legenda": "Deus mostra a Jó os animais e as estrelas que ele fez.", "ref": "38:31-41; 39:1-30"},
+        {"tipo": "texto", "titulo": "O que Deus não explica", "paragrafos": ["Deus não conta a Jó o que houve no céu. Também não o acusa dos pecados que os amigos inventaram. Ele mostra um mundo muito maior do que Jó podia entender, e cuidado até com os filhotes dos corvos (38:41)."]},
+        {"tipo": "verso", "ref": "Jó 42:5"},
+        {"tipo": "cena", "de": "JOB-restaurado", "legenda": "Jó, já idoso, com a família e as três filhas.", "ref": "42:12-16"},
+        {"tipo": "texto", "titulo": "O final não apaga a dor", "paragrafos": ["Os bens dobram (42:12). Jó tem outros sete filhos e três filhas (42:13), mas os primeiros não voltaram. Os parentes ainda o consolam (42:11). Ele deu herança também às filhas (42:15), o que não era costume quando havia filhos homens (Números 27:8)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Beemote e leviatã", "texto": "Muitos leem os dois como animais reais, descritos em poesia: o hipopótamo e o crocodilo são as propostas mais comuns. Outros pensam em monstros que representam a desordem.", "fontes": [3, 4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde Deus falou com Jó?", "resposta": "De um redemoinho (38:1)."}, {"pergunta": "O que Jó fez pelos amigos?", "resposta": "Orou por eles (42:8-10)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Jó ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:3", "titulo": "Sofrer não é prova de pecado", "texto": "O próprio Deus diz que Jó era íntegro."}, {"ref": "7:11", "titulo": "Deus aceita o lamento", "texto": "Jó reclama com Deus, e não longe dele."}, {"ref": "2:13", "titulo": "Presença antes de resposta", "texto": "Às vezes, o melhor é sentar ao lado."}, {"ref": "42:5", "titulo": "Conhecer a Deus", "texto": "Jó não recebeu explicação, mas encontrou a Deus."}]},
+        {"tipo": "tabela", "titulo": "Jó e o resto da Bíblia", "colunas": ["Em Jó", "Em outro livro", "O que é dito"], "linhas": [["(1:21)", "1 Timóteo 6:7", "Nada trouxemos ao mundo, e nada levaremos"], ["(9:33)", "1 Timóteo 2:5", "Jesus é o mediador entre Deus e as pessoas"], ["(41:11)", "Romanos 11:35", "Ninguém deu primeiro a Deus"], ["(4:7)", "João 9:2-3", "Jesus nega que a cegueira fosse castigo"], ["(4:7)", "Lucas 13:4-5", "Os que morreram não eram mais culpados"], ["(42:10)", "Tiago 5:11", "O Senhor é cheio de misericórdia"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que ajuda e o que atrapalha quando alguém está sofrendo?”"}, {"ref": "1:13-22", "titulo": "Leia as perdas", "texto": "Como Jó reage?"}, {"ref": "2:11-13", "titulo": "Leia sobre os amigos", "texto": "O que eles acertaram?"}, {"ref": "42:1-9", "titulo": "Leia o final", "texto": "Quem Deus corrige, e por quê?"}, {"titulo": "Feche com um passo", "texto": "Visite ou ligue para alguém que sofre. Ouça mais do que fala."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não diga a quem sofre que falta fé ou que há pecado escondido. Foi isso que os amigos fizeram, e Deus os corrigiu (42:7).", "Não prometa que Deus vai devolver tudo em dobro. O livro conta o que aconteceu com Jó, e não uma regra para todos.", "Se alguém da turma falar que quer morrer, como Jó falou, leve a sério. Fique com a pessoa e procure ajuda. No Brasil, o CVV atende pelo telefone 188, de graça, a qualquer hora."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Deus corrigiu os amigos?", "resposta": "Porque não falaram dele o que era correto (42:7)."}, {"pergunta": "Que erro o livro nos ajuda a evitar?", "resposta": "Achar que todo sofrimento é castigo."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Job", "url": "https://en.wikipedia.org/wiki/Book_of_Job"},
+    {"nome": "Wikipédia em inglês, Land of Uz", "url": "https://en.wikipedia.org/wiki/Land_of_Uz"},
+    {"nome": "Wikipédia em inglês, Behemoth", "url": "https://en.wikipedia.org/wiki/Behemoth"},
+    {"nome": "Wikipédia em inglês, Leviathan", "url": "https://en.wikipedia.org/wiki/Leviathan"}
+  ]
+}

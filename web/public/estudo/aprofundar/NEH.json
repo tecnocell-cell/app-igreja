@@ -1,0 +1,78 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Neemias, onde ele estava e por que voltou a Jerusalém.",
+      "blocos": [
+        {"tipo": "cena", "de": "NEH-copeiro", "legenda": "Neemias, triste, serve o vinho ao rei Artaxerxes.", "ref": "2:1-4"},
+        {"tipo": "texto", "titulo": "Um homem que chorou pela cidade", "paragrafos": ["Neemias servia vinho ao rei da Pérsia, em Susã (1:1; 2:1). Ele soube que o muro de Jerusalém continuava quebrado e as portas, queimadas. Sentou, chorou, jejuou e orou (1:3-4).", "Grande parte do livro é contada por ele mesmo, em primeira pessoa. Por isso há tantas orações curtas no meio da história."]},
+        {"tipo": "verso", "ref": "Neemias 1:4"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["O muro", "(1:1-7:73)", "A viagem, a obra e a oposição"], ["A lei", "(8:1-10:39)", "A leitura, a confissão e o compromisso"], ["A cidade", "(11:1-12:47)", "Os moradores e a festa do muro"], ["A segunda visita", "(13:1-31)", "Problemas antigos que voltaram"]]},
+        {"tipo": "linha", "titulo": "Datas aproximadas", "itens": [{"quando": "516 a.C.", "nome": "O templo reconstruído fica pronto (Esdras 6:15)"}, {"quando": "458 a.C.", "nome": "Esdras chega a Jerusalém (Esdras 7:8)"}, {"quando": "445 a.C.", "nome": "Neemias chega, e o muro fica pronto", "ref": "6:15"}, {"quando": "433 a.C.", "nome": "Neemias volta ao rei, depois de doze anos", "ref": "13:6"}], "nota": "As datas consideram que o rei é Artaxerxes I, a opinião mais aceita."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O copeiro do rei", "texto": "Servir o vinho do rei era um cargo oficial importante. Depois, Neemias foi governador de Judá, que era então uma província da Pérsia.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rei Artaxerxes", "texto": "Artaxerxes I reinou de 465 a 424 a.C. Era filho de Xerxes, que costuma ser identificado com o Assuero do livro de Ester.", "fontes": [4]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "Em hebraico, Esdras e Neemias eram um livro só, que se costumava atribuir a Esdras. Uma tradição dos rabinos diz que o autor foi o próprio Neemias. Muitos estudiosos pensam que as memórias dele foram juntadas depois ao resto.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual era o trabalho de Neemias?", "resposta": "Ele servia vinho ao rei da Pérsia (2:1)."}, {"pergunta": "O que ele fez ao receber a notícia?", "resposta": "Chorou, jejuou e orou (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Da oração ao plano",
+      "objetivo": "Seguir os capítulos 1 a 3 e ver como a obra foi preparada.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 3", "itens": [{"ref": "1:5-11", "titulo": "A oração", "texto": "Ele lembra as promessas de Deus e confessa o pecado do povo, incluindo o seu."}, {"ref": "2:1-8", "titulo": "O pedido", "texto": "Ora ali mesmo, diante do rei, e depois pede licença, cartas e madeira."}, {"ref": "2:9-10", "titulo": "A viagem", "texto": "Vai com soldados do rei. Os vizinhos não gostam."}, {"ref": "2:11-16", "titulo": "A inspeção", "texto": "De noite, ele olha os muros sem contar o plano a ninguém."}, {"ref": "2:17-20", "titulo": "O convite", "texto": "“Vinde, e reconstruamos o muro de Jerusalém”."}, {"ref": "3", "titulo": "As equipes", "texto": "Cada grupo recebe um trecho do muro."}]},
+        {"tipo": "mapa", "titulo": "De Susã a Jerusalém", "area": [33, 29.5, 49, 38], "rotas": [{"nome": "Caminho provável", "cor": "#a3271f", "pontos": [[48.25, 32.19], [44.42, 32.54], [41, 34.4], [38.2, 36], [36.5, 34.55], [35.235, 31.775]]}], "lugares": [{"nome": "Susã", "em": [48.25, 32.19], "lado": "c"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "b"}], "nota": "Mapa simplificado. O livro não descreve o caminho. As viagens antigas costumavam seguir o rio Eufrates em vez de cruzar o deserto."},
+        {"tipo": "cena", "de": "NEH-noite", "legenda": "De noite, Neemias examina os muros quebrados.", "ref": "2:12-15"},
+        {"tipo": "texto", "titulo": "Orar e planejar", "paragrafos": ["Entre a notícia, no mês de Quisleu (1:1), e o pedido ao rei, no mês de Nisã (2:1), passaram uns quatro meses. Neemias orou nesse tempo. Quando o rei perguntou, ele já sabia do que precisava: prazo, cartas e madeira (2:6-8)."]},
+        {"tipo": "tabela", "titulo": "Quem trabalhou no muro", "colunas": ["Quem", "O que chama atenção", "Onde ler"], "linhas": [["O sumo sacerdote e os sacerdotes", "Começaram pela porta das Ovelhas", "(3:1)"], ["Ourives e perfumistas", "Fizeram um serviço fora do seu ofício", "(3:8)"], ["Salum e suas filhas", "As mulheres também aparecem na lista", "(3:12)"], ["Os nobres de Tecoa", "Recusaram o serviço, mas o povo de lá trabalhou", "(3:5)"], ["Muitos moradores", "Consertaram o trecho em frente da própria casa", "(3:28)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Neemias fez antes de responder ao rei?", "resposta": "Orou ao Deus dos céus (2:4)."}, {"pergunta": "Por que ele saiu de noite?", "resposta": "Para ver o muro antes de contar o plano (2:12-16)."}]}
+      ]
+    },
+    {
+      "titulo": "A obra e a oposição",
+      "objetivo": "Seguir os capítulos 4 a 7 e aprender como Neemias respondeu a cada ataque.",
+      "blocos": [
+        {"tipo": "cena", "de": "NEH-muro", "legenda": "Uns constroem, outros montam guarda, e todos ouvem a trombeta.", "ref": "4:16-20"},
+        {"tipo": "tabela", "titulo": "Cada ataque e a resposta", "colunas": ["O ataque", "A resposta", "Onde ler"], "linhas": [["Zombaria", "Orar e continuar a obra", "(4:1-6)"], ["Ameaça de guerra", "Orar e pôr guardas", "(4:7-9)"], ["Convite para uma conversa perigosa", "“Eu faço uma grande obra, por isso não posso descer”", "(6:2-3)"], ["Carta com mentiras", "Negar e pedir forças a Deus", "(6:5-9)"], ["Profeta pago", "Perceber o engano e não fugir", "(6:10-13)"]]},
+        {"tipo": "mapa", "titulo": "Os vizinhos que se opunham", "area": [34.2, 30.8, 36.5, 32.9], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Samaria (Sambalate)", "em": [35.19, 32.28], "lado": "c"}, {"nome": "Amonitas (Tobias)", "em": [35.93, 31.95], "lado": "c"}, {"nome": "Asdode", "em": [34.65, 31.76], "lado": "b"}, {"nome": "Vale de Ono", "em": [34.87, 32.02], "lado": "c"}, {"nome": "Árabes (Gesém)", "em": [35.1, 31.05], "lado": "b"}], "nota": "Mapa simplificado, com posições aproximadas. O livro cita Samaria (4:2), os árabes, os amonitas e os de Asdode (4:7). Havia oposição dos quatro lados."},
+        {"tipo": "verso", "ref": "Neemias 4:14"},
+        {"tipo": "cena", "de": "NEH-divida", "legenda": "Neemias sacode a roupa diante dos que cobravam juros do povo.", "ref": "5:12-13"},
+        {"tipo": "texto", "titulo": "O problema de dentro", "paragrafos": ["No capítulo 5, o perigo não vem dos vizinhos. Famílias pobres perdiam terras e entregavam os filhos como servos para pagar dívidas aos próprios irmãos (5:3-5).", "Neemias ficou irado, pensou bem e só depois falou (5:6-7). Reconheceu que ele e os seus também emprestavam (5:10). As terras e as casas foram devolvidas (5:11-12). Em doze anos, ele não usou a comida a que o governador tinha direito (5:14)."]},
+        {"tipo": "texto", "titulo": "Pronto em cinquenta e dois dias", "paragrafos": ["O muro ficou pronto em cinquenta e dois dias (6:15). Até os inimigos reconheceram que Deus tinha feito aquilo (6:16)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Sambalate numa carta antiga", "texto": "Em Elefantina, uma ilha do Egito, foi achada uma carta de 407 a.C. Judeus que moravam ali pediam ajuda ao governador de Judá para refazer o templo deles. A carta cita também os filhos de Sambalate, de Samaria. É um sinal de que essa família era conhecida fora da Bíblia.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em quantos dias o muro ficou pronto?", "resposta": "Em cinquenta e dois (6:15)."}, {"pergunta": "Que problema havia entre os próprios judeus?", "resposta": "Os juros e as dívidas que tomavam terras e filhos (5:1-7)."}]}
+      ]
+    },
+    {
+      "titulo": "A lei, a festa e os problemas que voltam",
+      "objetivo": "Seguir os capítulos 8 a 13 e ver que muro pronto não é o fim da história.",
+      "blocos": [
+        {"tipo": "cena", "de": "NEH-leitura", "legenda": "Esdras abre o livro da lei, e o povo se põe de pé.", "ref": "8:4-6"},
+        {"tipo": "passos", "titulo": "Capítulos 8 a 13", "itens": [{"ref": "8:1-12", "titulo": "A leitura", "texto": "Esdras lê do amanhecer ao meio-dia. Os levitas explicam o sentido."}, {"ref": "8:13-18", "titulo": "As tendas", "texto": "O povo descobre a festa na lei e a celebra com alegria."}, {"ref": "9", "titulo": "A confissão", "texto": "Uma longa oração conta a história de Israel, da criação até aquele dia."}, {"ref": "10", "titulo": "O compromisso", "texto": "Eles assinam um acordo sobre casamento, sábado e ofertas."}, {"ref": "11", "titulo": "Os moradores", "texto": "De cada dez pessoas, uma vai morar em Jerusalém, por sorteio."}, {"ref": "12:27-43", "titulo": "A dedicação", "texto": "Dois coros caminham sobre o muro."}, {"ref": "13", "titulo": "A volta de Neemias", "texto": "Ele encontra quase tudo o que fora prometido sendo quebrado."}]},
+        {"tipo": "verso", "ref": "Neemias 8:10"},
+        {"tipo": "texto", "titulo": "Primeiro choro, depois festa", "paragrafos": ["Ao ouvir a lei, o povo chorou (8:9). Os líderes disseram que aquele dia era de alegria e que deviam repartir comida com quem não tinha (8:10). A tristeza pelo pecado teve seu lugar dias depois (9:1-3)."]},
+        {"tipo": "cena", "de": "NEH-coros", "legenda": "Dois coros agradecem a Deus sobre o muro pronto.", "ref": "12:31-43"},
+        {"tipo": "tabela", "titulo": "O que prometeram e o que aconteceu", "colunas": ["Promessa", "Anos depois"], "linhas": [["Guardar o sábado (10:31)", "Compra e venda no sábado (13:15-16)"], ["Cuidar da casa de Deus (10:39)", "Os levitas foram embora por falta de sustento (13:10)"], ["Não casar com os povos de outros deuses (10:30)", "Novos casamentos (13:23)"]]},
+        {"tipo": "texto", "titulo": "Um final sem festa", "paragrafos": ["O livro termina com Neemias corrigindo o povo. Em 13:25, ele chega a bater em alguns homens. O texto conta o que ele fez, mas não manda ninguém repetir. A última frase é uma oração (13:31)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Esdras e Neemias juntos?", "texto": "Os dois aparecem juntos em 8:9. Mesmo assim, alguns estudiosos acham que Esdras veio depois, no tempo de outro Artaxerxes. A maioria mantém Esdras no reinado do primeiro, como a ordem dos livros sugere.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem ajudava o povo a entender a leitura?", "resposta": "Os levitas (8:7-8)."}, {"pergunta": "Como termina o livro?", "resposta": "Com uma oração curta de Neemias (13:31)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Neemias ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:4", "titulo": "Oração no meio do trabalho", "texto": "Há orações longas e outras de uma frase."}, {"ref": "4:9", "titulo": "Orar e vigiar", "texto": "Eles oraram e puseram guardas. Uma coisa não dispensou a outra."}, {"ref": "5:9", "titulo": "Justiça dentro de casa", "texto": "Não adiantava fazer o muro e explorar o irmão."}, {"ref": "8:8", "titulo": "Entender a Palavra", "texto": "Ler, explicar e obedecer."}]},
+        {"tipo": "tabela", "titulo": "Neemias e o resto da Bíblia", "colunas": ["Em Neemias", "Em outro livro", "O que é dito"], "linhas": [["(1:8-9)", "Deuteronômio 30:1-4", "A promessa de juntar os espalhados"], ["(5:1-13)", "Êxodo 22:25", "Não cobrar juros do pobre"], ["(8:14-17)", "Levítico 23:42", "Morar em tendas durante a festa"], ["(9:17)", "Êxodo 34:6", "Deus perdoa e é paciente"], ["(4:9)", "Marcos 14:38", "Jesus manda vigiar e orar"], ["(13:14)", "Hebreus 6:10", "Deus não esquece o serviço feito"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você faz primeiro quando recebe uma notícia ruim?”"}, {"ref": "1:1-11", "titulo": "Leia a oração", "texto": "O que Neemias lembra sobre Deus?"}, {"ref": "4:1-9", "titulo": "Leia sobre a oposição", "texto": "Como ele junta oração e ação?"}, {"ref": "8:1-12", "titulo": "Leia sobre a leitura", "texto": "Por que o povo chora e depois festeja?"}, {"titulo": "Feche com um passo", "texto": "Que trecho do muro está em frente da sua casa? Escolha um serviço perto de você."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O livro não promete que toda obra de quem ora vai terminar depressa. Ele mostra o que Deus fez naquele tempo.", "Não use Neemias para chamar de inimigo quem faz uma pergunta honesta na igreja. Sambalate e Tobias queriam fazer mal (6:2).", "A lista do capítulo 3 parece cansativa. Peça à turma para procurar as profissões e as famílias."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que dois verbos aparecem juntos em 4:9?", "resposta": "Orar e pôr guarda, isto é, orar e vigiar."}, {"pergunta": "O que o livro mostra no capítulo 5?", "resposta": "Que a injustiça dentro do povo também ameaçava a obra."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Nehemiah", "url": "https://en.wikipedia.org/wiki/Book_of_Nehemiah"},
+    {"nome": "Wikipédia em inglês, Nehemiah", "url": "https://en.wikipedia.org/wiki/Nehemiah"},
+    {"nome": "Wikipédia em inglês, Elephantine papyri", "url": "https://en.wikipedia.org/wiki/Elephantine_papyri_and_ostraca"},
+    {"nome": "Wikipédia em inglês, Artaxerxes I", "url": "https://en.wikipedia.org/wiki/Artaxerxes_I"}
+  ]
+}

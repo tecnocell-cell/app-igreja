@@ -1,0 +1,75 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber onde e quando a história acontece e quem são as pessoas.",
+      "blocos": [
+        {"tipo": "cena", "de": "EST-coroa", "legenda": "Assuero põe a coroa real na cabeça de Ester.", "ref": "2:17"},
+        {"tipo": "texto", "titulo": "Uma história longe de Jerusalém", "paragrafos": ["Nem todos os judeus voltaram com Zorobabel. Muitos ficaram espalhados pelo império persa. Ester conta como eles escaparam de um plano para matar todos (3:13).", "O livro não cita o nome de Deus. Mas mostra jejum, coragem e muitas coincidências no momento certo."]},
+        {"tipo": "verso", "ref": "Ester 4:14"},
+        {"tipo": "tabela", "titulo": "Quem é quem", "colunas": ["Pessoa", "Quem é", "Onde ler"], "linhas": [["Assuero", "Rei da Pérsia", "(1:1)"], ["Vasti", "A rainha que se recusou a ser exibida", "(1:11-12)"], ["Ester", "Órfã judia, também chamada Hadassa, que se torna rainha", "(2:7)"], ["Mardoqueu", "O primo que a criou", "(2:5-7)"], ["Hamã", "O homem mais poderoso depois do rei, inimigo dos judeus", "(3:1)"], ["Zeres", "A mulher de Hamã", "(5:14)"]]},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Ester vira rainha", "(1:1-2:23)", "A queda de Vasti e a escolha de Ester"], ["O perigo", "(3:1-5:14)", "O plano de Hamã e a decisão de Ester"], ["A virada", "(6:1-8:17)", "A noite sem sono e o banquete"], ["A festa", "(9:1-10:3)", "A defesa e o Purim"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem era Assuero?", "texto": "Ele costuma ser identificado com Xerxes I, que reinou de 486 a 465 a.C. Traduções antigas, como a grega, pensavam em Artaxerxes.", "fontes": [1, 2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro sem o nome de Deus", "texto": "Ester e Cântico dos Cânticos são os únicos livros da Bíblia hebraica que não citam Deus de forma clara. A tradição judaica entende que ele age por trás dos acontecimentos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Ester e Mardoqueu eram parentes?", "resposta": "Eram primos: ela era filha do tio dele (2:7)."}, {"pergunta": "O que falta no livro?", "resposta": "O nome de Deus."}]}
+      ]
+    },
+    {
+      "titulo": "Uma rainha no palácio",
+      "objetivo": "Seguir os capítulos 1 a 3 e ver como o perigo começou.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 3", "itens": [{"ref": "1:1-9", "titulo": "O banquete", "texto": "O rei mostra sua riqueza por cento e oitenta dias. Depois dá outra festa, de sete dias."}, {"ref": "1:10-22", "titulo": "Vasti", "texto": "Ela se recusa a ser exibida e perde o lugar."}, {"ref": "2:1-18", "titulo": "Ester", "texto": "Muitas moças são levadas ao palácio. Ester é escolhida."}, {"ref": "2:19-23", "titulo": "O plano contra o rei", "texto": "Mardoqueu denuncia dois homens. O caso fica anotado e esquecido."}, {"ref": "3:1-6", "titulo": "Hamã", "texto": "Mardoqueu não se inclina. Hamã quer matar todo o povo dele."}, {"ref": "3:7-15", "titulo": "A sorte e o decreto", "texto": "Hamã lança a sorte, e o dia cai no último mês do ano."}]},
+        {"tipo": "mapa", "titulo": "Onde fica Susã", "area": [33, 29.5, 49, 38], "rotas": [], "lugares": [{"nome": "Susã", "em": [48.25, 32.19], "lado": "b"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}, {"nome": "Ecbatana", "em": [48.516, 34.8], "lado": "e"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "b"}], "nota": "Mapa simplificado. O império era muito maior do que o mapa: ia da Índia até Cuxe, ao sul do Egito (1:1)."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Susã existiu mesmo", "texto": "As ruínas ficam junto da cidade de Shush, no sudoeste do Irã. Era a capital de inverno dos reis persas. Dario construiu ali um palácio, e Xerxes continuou a obra. Várias equipes de arqueólogos escavaram o lugar desde o século dezenove.", "fontes": [3, 2]},
+        {"tipo": "texto", "titulo": "Levada ao palácio", "paragrafos": ["O texto diz que Ester foi levada (2:8). Ele não pergunta se ela queria. Não é uma história de namoro nem um concurso de beleza como os de hoje. É a vida de uma moça sem poder nas mãos de um rei."]},
+        {"tipo": "texto", "titulo": "Uma inimizade antiga", "paragrafos": ["Mardoqueu era de Benjamim, da família de um homem chamado Quis (2:5). O pai do rei Saul tinha esse mesmo nome e era da mesma tribo (1 Samuel 9:1-2). Hamã é chamado de agagita (3:1), e Agague era o rei de Amaleque que Saul poupou (1 Samuel 15:8-9). Muitos leitores veem aqui a antiga guerra entre Israel e Amaleque (Êxodo 17:16)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Hamã ficou furioso?", "resposta": "Porque Mardoqueu não se inclinava diante dele (3:5)."}, {"pergunta": "Como Hamã escolheu o dia?", "resposta": "Lançando a sorte, chamada Pur (3:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Para um tempo como este",
+      "objetivo": "Seguir os capítulos 4 e 5 e entender o risco que Ester correu.",
+      "blocos": [
+        {"tipo": "cena", "de": "EST-lamento", "legenda": "Mardoqueu, vestido de saco, chora diante da porta do rei.", "ref": "4:1-2"},
+        {"tipo": "passos", "titulo": "Capítulos 4 e 5", "itens": [{"ref": "4:1-9", "titulo": "O luto", "texto": "Mardoqueu chora em público e manda a Ester uma cópia do decreto."}, {"ref": "4:10-12", "titulo": "O medo", "texto": "Quem entrasse sem ser chamado podia morrer. Fazia trinta dias que o rei não a chamava."}, {"ref": "4:13-14", "titulo": "A resposta", "texto": "O palácio não vai proteger Ester. E talvez ela esteja ali por esse motivo."}, {"ref": "4:15-17", "titulo": "A decisão", "texto": "Ela pede três dias de jejum e resolve ir."}, {"ref": "5:1-8", "titulo": "O cetro", "texto": "O rei a recebe. Ela o convida para um banquete, junto com Hamã."}, {"ref": "5:9-14", "titulo": "O orgulho", "texto": "Hamã tem tudo, mas não suporta um homem que não se inclina. Manda fazer uma forca."}]},
+        {"tipo": "verso", "ref": "Ester 4:16"},
+        {"tipo": "cena", "de": "EST-cetro", "legenda": "O rei estende o cetro de ouro, e Ester pode se aproximar.", "ref": "5:1-2"},
+        {"tipo": "texto", "titulo": "Coragem com medo", "paragrafos": ["Ester não começa valente. Primeiro ela explica o perigo (4:11). Depois pede que outros jejuem com ela e só então vai. Diz “se eu perecer, perecerei” (4:16) sem ter nenhuma garantia.", "Mardoqueu também não diz que sabe o futuro. Ele pergunta: “quem sabe?” (4:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ester pediu antes de falar com o rei?", "resposta": "Três dias de jejum (4:16)."}, {"pergunta": "O que significava o cetro estendido?", "resposta": "Que a pessoa podia viver (4:11)."}]}
+      ]
+    },
+    {
+      "titulo": "A grande virada",
+      "objetivo": "Seguir os capítulos 6 a 10 e ver como tudo se inverte.",
+      "blocos": [
+        {"tipo": "cena", "de": "EST-cavalo", "legenda": "Hamã leva Mardoqueu pelas ruas, com honras de rei.", "ref": "6:10-11"},
+        {"tipo": "passos", "titulo": "Capítulos 6 a 10", "itens": [{"ref": "6:1-3", "titulo": "A noite sem sono", "texto": "O rei manda ler as crônicas e descobre que Mardoqueu o salvou."}, {"ref": "6:4-14", "titulo": "A honra trocada", "texto": "Hamã pensa que a homenagem é para ele e tem de dá-la a Mardoqueu."}, {"ref": "7", "titulo": "O segundo banquete", "texto": "Ester revela quem é o seu povo e quem é o inimigo."}, {"ref": "8", "titulo": "O novo decreto", "texto": "O primeiro não podia ser anulado. O segundo permite que os judeus se defendam."}, {"ref": "9:1-19", "titulo": "O dia marcado", "texto": "Eles se defendem e vencem."}, {"ref": "9:20-32", "titulo": "O Purim", "texto": "A data vira festa todos os anos."}, {"ref": "10", "titulo": "Mardoqueu", "texto": "Ele se torna o segundo depois do rei."}]},
+        {"tipo": "cena", "de": "EST-banquete", "legenda": "No banquete, Ester aponta Hamã como o inimigo.", "ref": "7:3-6"},
+        {"tipo": "tabela", "titulo": "Tudo ao contrário", "colunas": ["Antes", "Depois"], "linhas": [["Hamã recebe o anel do rei (3:10)", "Mardoqueu recebe o anel do rei (8:2)"], ["Mardoqueu veste saco (4:1)", "Mardoqueu veste roupa real (8:15)"], ["Hamã espera receber honra (6:6)", "Hamã honra Mardoqueu (6:11)"], ["A forca é feita para Mardoqueu (5:14)", "Hamã morre nela (7:10)"], ["Luto e jejum (4:3)", "Alegria e banquete (8:17)"]]},
+        {"tipo": "texto", "titulo": "A parte difícil", "paragrafos": ["O capítulo 9 conta muitas mortes. O decreto falava em defesa contra quem atacasse (8:11). O texto repete três vezes que os judeus não pegaram os bens dos mortos (9:10,15-16). Leia essa parte com seriedade, sem festejar a morte de ninguém."]},
+        {"tipo": "cena", "de": "EST-purim", "legenda": "No Purim, há comida, presentes e ajuda aos pobres.", "ref": "9:22"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O Purim até hoje", "texto": "A festa é no dia 14 do mês judaico de Adar, entre fevereiro e março. Em Jerusalém, é no dia 15. O livro de Ester é lido em voz alta, à noite e de manhã. As pessoas trocam comida, ajudam os pobres e usam fantasias. O nome vem de “pur”, que quer dizer sorte.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o rei descobriu na noite sem sono?", "resposta": "Que Mardoqueu tinha salvado sua vida (6:1-3)."}, {"pergunta": "Por que a festa se chama Purim?", "resposta": "Por causa da sorte, Pur, lançada por Hamã (9:26)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Ester ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "4:14", "titulo": "Deus age em silêncio", "texto": "O livro não cita o nome dele, mas o povo é guardado."}, {"ref": "4:16", "titulo": "Coragem junto com outros", "texto": "Ester não foi sozinha: muitos jejuaram com ela."}, {"ref": "5:13", "titulo": "O orgulho nunca se satisfaz", "texto": "Hamã tinha quase tudo e continuava infeliz."}, {"ref": "9:22", "titulo": "Alegria que reparte", "texto": "A festa inclui os pobres."}]},
+        {"tipo": "tabela", "titulo": "Ester e o resto da Bíblia", "colunas": ["Em Ester", "Em outro livro", "O que é dito"], "linhas": [["(3:1)", "Êxodo 17:16", "A guerra antiga com Amaleque"], ["(4:14)", "Gênesis 45:7", "José também estava no lugar certo para salvar vidas"], ["(6:1)", "Provérbios 21:1", "O coração do rei está na mão de Deus"], ["(7:10)", "Provérbios 26:27", "Quem cava a cova cai nela"], ["(8:17)", "Salmos 30:11", "O choro vira dança"], ["(4:14)", "Romanos 8:28", "Deus faz tudo cooperar para o bem dos que o amam"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já percebeu só depois que Deus cuidou de uma situação?”"}, {"ref": "4:10-17", "titulo": "Leia a decisão", "texto": "O que Ester tinha a perder?"}, {"ref": "6:1-11", "titulo": "Leia a virada", "texto": "Conte as coincidências deste capítulo."}, {"ref": "9:20-22", "titulo": "Leia sobre a festa", "texto": "Quem não podia ficar de fora?"}, {"titulo": "Feche com um passo", "texto": "Onde Deus colocou você? Quem precisa da sua voz ali?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não transforme Ester num conto de princesa. Há violência e abuso de poder na história.", "Não apresente Vasti como exemplo de má esposa. O texto diz só que o rei, alegre do vinho, quis exibir sua beleza, e ela recusou (1:10-12).", "O livro não ensina ódio a nenhum povo. Ele mostra Deus preservando os judeus, o povo de quem veio Jesus."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "História ou novela?", "texto": "Tradicionalmente, o livro é lido como história. Muitos estudiosos de hoje o consideram uma narrativa escrita para explicar o Purim e apontam dificuldades nos dados persas. Outros respondem que essas dificuldades podem ser resolvidas.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Ester em grego", "texto": "A tradução grega antiga tem seis trechos a mais. As Bíblias católicas e ortodoxas os incluem. As evangélicas seguem o texto hebraico.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que pergunta de Mardoqueu resume o livro?", "resposta": "Se Ester chegou a ser rainha para um tempo como aquele (4:14)."}, {"pergunta": "O que fazer com os pobres na festa?", "resposta": "Dar presentes a eles (9:22)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Esther", "url": "https://en.wikipedia.org/wiki/Book_of_Esther"},
+    {"nome": "Wikipédia em inglês, Xerxes I", "url": "https://en.wikipedia.org/wiki/Xerxes_I"},
+    {"nome": "Wikipédia em inglês, Susa", "url": "https://en.wikipedia.org/wiki/Susa"},
+    {"nome": "Wikipédia em inglês, Purim", "url": "https://en.wikipedia.org/wiki/Purim"}
+  ]
+}

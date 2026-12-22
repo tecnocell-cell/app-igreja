@@ -1,0 +1,88 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber como os 150 salmos foram organizados e quem aparece nos títulos.",
+      "blocos": [
+        {"tipo": "cena", "de": "PSA-arvore", "legenda": "Quem medita na lei do SENHOR é como árvore junto às águas.", "ref": "1:1-3"},
+        {"tipo": "texto", "titulo": "Um livro para orar e cantar", "paragrafos": ["Salmos reúne 150 orações e cânticos. Há festa, medo, raiva, culpa, saudade e gratidão. Nos outros livros, muitas vezes Deus fala ao povo. Aqui, na maior parte, é o povo que fala com Deus."]},
+        {"tipo": "verso", "ref": "Salmos 1:1-3"},
+        {"tipo": "tabela", "titulo": "Cinco livros dentro de um", "colunas": ["Livro", "Salmos", "Como termina"], "linhas": [["Primeiro", "1 a 41", "(41:13)"], ["Segundo", "42 a 72", "(72:18-20)"], ["Terceiro", "73 a 89", "(89:52)"], ["Quarto", "90 a 106", "(106:48)"], ["Quinto", "107 a 150", "(150:1-6)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Por que cinco livros?", "texto": "Os organizadores provavelmente imitaram os cinco livros da lei de Moisés. Cada parte termina com um louvor a Deus.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Nomes nos títulos", "colunas": ["Nome", "Quantos salmos", "Exemplo"], "linhas": [["Davi", "73", "(23:1)"], ["Asafe", "12", "(73:1)"], ["Filhos de Coré", "11", "(42:1)"], ["Salomão", "2", "(127:1)"], ["Moisés", "1", "(90:1)"], ["Hemã e Etã", "1 cada", "(88:1; 89:1)"]]},
+        {"tipo": "texto", "titulo": "Uma conta que se repete", "paragrafos": ["O Salmo 88 traz no título os filhos de Coré e também Hemã. Por isso, ele entra nas duas contas da tabela."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Davi escreveu todos os 73?", "texto": "A tradição entende que sim. Muitos estudiosos de hoje pensam que os títulos ligam os salmos a pessoas conhecidas, sem garantir o autor.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Números diferentes em outras Bíblias", "texto": "A tradução grega antiga junta e divide alguns salmos de outro modo. Por isso, o nosso Salmo 23 aparece como 22 em alguns textos católicos e ortodoxos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em quantos livros os Salmos se dividem?", "resposta": "Em cinco."}, {"pergunta": "Que nome aparece mais nos títulos?", "resposta": "Davi, em 73 salmos."}]}
+      ]
+    },
+    {
+      "titulo": "Como ler a poesia",
+      "objetivo": "Reconhecer a rima de ideias, as imagens e as palavras estranhas.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A segunda linha conversa com a primeira", "paragrafos": ["A poesia da Bíblia não depende de rima de sons. O autor diz uma coisa e, na linha seguinte, repete de outro modo, completa ou mostra o contrário. Esse recurso se chama paralelismo."]},
+        {"tipo": "tabela", "titulo": "Três jeitos de combinar as linhas", "colunas": ["Jeito", "O que acontece", "Onde ler"], "linhas": [["Repetir", "“Os céus declaram a glória de Deus” e o firmamento anuncia a obra dele", "(19:1)"], ["Contrastar", "Deus conhece o caminho dos justos, mas o dos maus perece", "(1:6)"], ["Completar", "O SENHOR é pastor, e por isso nada falta", "(23:1)"]]},
+        {"tipo": "cena", "de": "PSA-pastor", "legenda": "O pastor leva as ovelhas a pastos verdes e águas tranquilas.", "ref": "23:1-3"},
+        {"tipo": "verso", "ref": "Salmos 23:1-4"},
+        {"tipo": "cena", "de": "PSA-corca", "legenda": "A corça procura água, como a alma que tem sede de Deus.", "ref": "42:1-2"},
+        {"tipo": "texto", "titulo": "Imagens, e não definições", "paragrafos": ["Deus é chamado de pastor (23:1), escudo (3:3), refúgio e fortaleza (46:1). Pergunte sempre: o que essa imagem me faz ver e sentir?"]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que é “Selá”?", "texto": "A palavra aparece mais de setenta vezes na Bíblia hebraica, quase todas nos Salmos. Ninguém sabe ao certo o que ela quer dizer. Deve ser um sinal para os músicos ou para a leitura, como uma pausa. Não precisa ser lida em voz alta como parte da frase.", "fontes": [5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Poemas de A a Z", "texto": "Alguns salmos seguem a ordem do alfabeto hebraico, como o 25, o 34 e o 145. O maior é o 119, com 176 versículos: são 22 grupos de oito, um para cada letra. Em português, isso se perde.", "fontes": [4, 7]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A harpa de Davi", "texto": "O instrumento se chamava “kinnor”. Era de cordas, e hoje costuma ser traduzido por harpa ou lira. Um relevo assírio mostra exilados de Laquis, cidade de Judá, obrigados a tocar um instrumento desses.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que é paralelismo?", "resposta": "É quando a segunda linha repete, completa ou contrasta a ideia da primeira."}, {"pergunta": "Quantos versículos tem o Salmo 119?", "resposta": "176, em 22 grupos de oito."}]}
+      ]
+    },
+    {
+      "titulo": "Um salmo para cada momento",
+      "objetivo": "Conhecer os principais tipos de salmo e saber onde achar cada um.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Tipos de salmo", "colunas": ["Tipo", "Para quando", "Exemplos"], "linhas": [["Louvor", "Quero dizer quem Deus é", "(8:1; 100:1; 145:3)"], ["Lamento", "Estou sofrendo ou com medo", "(13:1; 42:5; 88:1)"], ["Gratidão", "Deus me ajudou", "(30:1; 116:1)"], ["Arrependimento", "Eu pequei", "(32:5; 51:1)"], ["Confiança", "Preciso descansar em Deus", "(23:1; 46:1; 121:1)"], ["Sabedoria", "Quero viver direito", "(1:1; 37:1)"], ["Do rei", "Oração pelo rei e esperança no Ungido", "(2:1; 72:1; 110:1)"]]},
+        {"tipo": "passos", "titulo": "Os passos de um lamento: Salmo 13", "itens": [{"ref": "13:1-2", "titulo": "Reclamar com Deus", "texto": "“Até quando?” aparece quatro vezes."}, {"ref": "13:3-4", "titulo": "Pedir", "texto": "Ele diz com clareza o que precisa."}, {"ref": "13:5", "titulo": "Confiar", "texto": "Nada mudou ainda, mas ele lembra quem Deus é."}, {"ref": "13:6", "titulo": "Louvar", "texto": "O salmo que começou no choro termina em canto."}]},
+        {"tipo": "verso", "ref": "Salmos 13:1-2"},
+        {"tipo": "texto", "titulo": "Nem todo lamento termina bem", "paragrafos": ["O Salmo 88 acaba na escuridão (88:18). Ele está na Bíblia mesmo assim. Quem ainda não consegue louvar também tem um salmo para orar."]},
+        {"tipo": "cena", "de": "PSA-ceus", "legenda": "Diante da lua e das estrelas, o homem se vê pequeno.", "ref": "8:3-4"},
+        {"tipo": "texto", "titulo": "Os salmos que pedem castigo", "paragrafos": ["Alguns pedem que Deus castigue os maus (69:22-28; 109:6-15; 137:7-9). São palavras de gente que sofreu violência. Quem ora assim leva a raiva a Deus, em vez de se vingar com as próprias mãos. Jesus nos ensina a orar pelos inimigos (Mateus 5:44)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como surgiram esses tipos", "texto": "Os estudiosos separam os salmos em grupos, como hinos, lamentos do povo, lamentos de uma pessoa, salmos do rei e agradecimentos. Os lamentos de uma pessoa são os mais comuns. A tabela acima simplifica essa divisão.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que salmo lê quem quer pedir perdão?", "resposta": "O 51 ou o 32."}, {"pergunta": "Quais são os passos do Salmo 13?", "resposta": "Reclamar com Deus, pedir, confiar e louvar."}]}
+      ]
+    },
+    {
+      "titulo": "Os salmos na vida do povo",
+      "objetivo": "Ver como os salmos acompanharam as viagens, o exílio e o templo.",
+      "blocos": [
+        {"tipo": "cena", "de": "PSA-degraus", "legenda": "Peregrinos sobem a Jerusalém cantando.", "ref": "122:1-4"},
+        {"tipo": "texto", "titulo": "Quinze cânticos dos degraus", "paragrafos": ["Os salmos 120 a 134 têm o mesmo título: cântico dos degraus. São curtos e fáceis de guardar. Falam de viagem, proteção, família, trabalho e união."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Por que “dos degraus”?", "texto": "Muitos acham que eram cantados por quem subia a Jerusalém para as festas. Outros pensam nos levitas, nos quinze degraus do templo. A Mishná, um livro antigo dos judeus, nota que são quinze cânticos e quinze degraus.", "fontes": [3]},
+        {"tipo": "passos", "titulo": "Três paradas da viagem", "itens": [{"ref": "120:1", "titulo": "Longe de casa", "texto": "O primeiro cântico começa na angústia."}, {"ref": "122:1-2", "titulo": "A chegada", "texto": "Os pés já estão dentro das portas de Jerusalém."}, {"ref": "134:1-3", "titulo": "A despedida", "texto": "O último abençoa quem serve no templo."}]},
+        {"tipo": "verso", "ref": "Salmos 121:1-4"},
+        {"tipo": "cena", "de": "PSA-rios", "legenda": "Junto aos rios da Babilônia, as harpas ficam nos salgueiros.", "ref": "137:1-4"},
+        {"tipo": "texto", "titulo": "Cantar em terra estranha", "paragrafos": ["O Salmo 137 nasceu do exílio. Os opressores pediam músicas alegres de Sião, e o povo não conseguia cantar (137:3-4). O Salmo 126 lembra a volta: “nossa boca se encheu de riso” (126:2)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os salmos do Mar Morto", "texto": "Em 1956, foi achado numa caverna, perto do Mar Morto, um rolo de couro com mais de quatro metros. Tem cerca de cinquenta composições, e umas quarenta são salmos da nossa Bíblia. Foi copiado há quase dois mil anos.", "fontes": [2]},
+        {"tipo": "nota", "marca": "debate", "titulo": "De quando são os salmos?", "texto": "Datar cada um é muito difícil. Alguns são de antes do exílio na Babilônia, e outros, de depois. O livro foi sendo reunido aos poucos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais são os cânticos dos degraus?", "resposta": "Os salmos 120 a 134."}, {"pergunta": "Onde os exilados penduraram as harpas?", "resposta": "Nos salgueiros (137:2)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Salmos ensina e como ensinar",
+      "objetivo": "Ver Jesus nos salmos e preparar a aula.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Jesus orava com os salmos", "paragrafos": ["Na cruz, ele disse as palavras do Salmo 22:1 (Mateus 27:46). Depois de ressuscitar, disse que os Salmos falavam dele (Lucas 24:44)."]},
+        {"tipo": "tabela", "titulo": "Salmos e o Novo Testamento", "colunas": ["Em Salmos", "Em outro livro", "O que é dito"], "linhas": [["(2:7)", "Hebreus 1:5", "“Tu és meu Filho”"], ["(16:10)", "Atos 2:27", "Deus não o deixou na morte"], ["(22:18)", "João 19:24", "As roupas repartidas por sorteio"], ["(69:21)", "Mateus 27:34", "A bebida amarga oferecida na cruz"], ["(110:1)", "Mateus 22:44", "“Assenta-te à minha direita”"], ["(118:22)", "Atos 4:11", "A pedra rejeitada"], ["(51:4)", "Romanos 3:4", "Deus é justo quando julga"]]},
+        {"tipo": "cena", "de": "PSA-louvor", "legenda": "Trombeta, harpa, tamborim e címbalos: tudo o que respira louva.", "ref": "150:1-6"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "46:10", "titulo": "Deus reina", "texto": "“Aquietai-vos, e sabei que eu sou Deus”."}, {"ref": "62:8", "titulo": "Falar tudo a Deus", "texto": "Derramar o coração diante dele."}, {"ref": "51:17", "titulo": "Ele recebe quem se arrepende", "texto": "O coração quebrantado não é desprezado."}, {"ref": "150:6", "titulo": "O fim é louvor", "texto": "O livro termina chamando todos a louvar."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Qual sentimento é mais difícil de contar a Deus?”"}, {"ref": "13:1-6", "titulo": "Leia um lamento", "texto": "Peça à turma para achar onde o tom muda."}, {"ref": "23:1-6", "titulo": "Leia um salmo de confiança", "texto": "Que imagens aparecem?"}, {"titulo": "Escrevam um salmo", "texto": "Use os passos do 13: reclamar, pedir, confiar e louvar."}, {"titulo": "Feche com um passo", "texto": "Escolha um salmo e ore com ele todos os dias desta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Leia o salmo inteiro antes de usar um versículo.", "Um salmo é oração e poesia, e não um contrato. “nada me faltará” (23:1) foi escrito por quem também passou pelo vale (23:4).", "Não apresse quem está triste a chegar ao louvor. Os próprios salmos dão tempo para o choro."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que salmo Jesus citou na cruz?", "resposta": "O Salmo 22 (Mateus 27:46)."}, {"pergunta": "Como termina o livro?", "resposta": "Com um chamado para que tudo o que respira louve ao SENHOR (150:6)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Psalms", "url": "https://en.wikipedia.org/wiki/Psalms"},
+    {"nome": "Wikipédia em inglês, Great Psalms Scroll", "url": "https://en.wikipedia.org/wiki/Great_Psalms_Scroll"},
+    {"nome": "Wikipédia em inglês, Song of Ascents", "url": "https://en.wikipedia.org/wiki/Song_of_Ascents"},
+    {"nome": "Wikipédia em inglês, Psalm 119", "url": "https://en.wikipedia.org/wiki/Psalm_119"},
+    {"nome": "Wikipédia em inglês, Selah", "url": "https://en.wikipedia.org/wiki/Selah"},
+    {"nome": "Wikipédia em inglês, Kinnor", "url": "https://en.wikipedia.org/wiki/Kinnor"},
+    {"nome": "Wikipédia em inglês, Biblical poetry", "url": "https://en.wikipedia.org/wiki/Biblical_poetry"}
+  ]
+}

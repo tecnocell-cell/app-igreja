@@ -1,0 +1,75 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber para que serve o livro, quem aparece nele e como está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "PRO-conselho", "legenda": "Pai e mãe ensinam o filho a viver com sabedoria.", "ref": "1:8"},
+        {"tipo": "texto", "titulo": "Sabedoria para o dia a dia", "paragrafos": ["Provérbios fala de trabalho, dinheiro, língua, amizade, família e justiça. O próprio livro diz para que serve: dar inteligência aos simples e conhecimento aos jovens. O sábio também pode crescer (1:4-5)."]},
+        {"tipo": "verso", "ref": "Provérbios 1:7"},
+        {"tipo": "tabela", "titulo": "Várias coleções num livro só", "colunas": ["Parte", "Capítulos", "De quem são"], "linhas": [["Conselhos ao filho", "(1:1-9:18)", "Provérbios de Salomão"], ["Provérbios curtos", "(10:1-22:16)", "Provérbios de Salomão"], ["Palavras dos sábios", "(22:17-24:34)", "Mestres sem nome"], ["Cópia do tempo de Ezequias", "(25:1-29:27)", "Provérbios de Salomão"], ["Palavras de Agur", "(30:1-33)", "Agur, filho de Jaque"], ["Palavras de Lemuel", "(31:1-9)", "O que a mãe do rei ensinou"], ["A mulher de valor", "(31:10-31)", "Um poema sem nome de autor"]]},
+        {"tipo": "cena", "de": "PRO-copistas", "legenda": "Os homens do rei Ezequias copiam provérbios de Salomão.", "ref": "25:1"},
+        {"tipo": "texto", "titulo": "Séculos entre um e outro", "paragrafos": ["Salomão propôs três mil provérbios (1 Reis 4:32). Uns duzentos e cinquenta anos depois, os homens de Ezequias ainda copiavam alguns deles (25:1). O livro foi crescendo com o tempo."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu e quando?", "texto": "A tradição liga o livro a Salomão. Para muitos estudiosos, os títulos separam coleções e não provam o autor de cada frase. Dizem também que não dá para datar os provérbios com exatidão. Os capítulos 1 a 9 talvez sejam os mais recentes.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é o princípio do conhecimento?", "resposta": "O temor ao SENHOR (1:7)."}, {"pergunta": "Quem copiou os provérbios dos capítulos 25 a 29?", "resposta": "Os homens de Ezequias, rei de Judá (25:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Dois caminhos e dois convites",
+      "objetivo": "Seguir os capítulos 1 a 9, em que um pai fala com o filho.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 9", "itens": [{"ref": "1:8-19", "titulo": "Más companhias", "texto": "O primeiro aviso é sobre amigos que chamam para roubar."}, {"ref": "2:1-9", "titulo": "Procurar", "texto": "Buscar sabedoria como quem busca um tesouro."}, {"ref": "3:1-12", "titulo": "Confiar", "texto": "Não se apoiar só no próprio entendimento."}, {"ref": "4:20-27", "titulo": "Guardar o coração", "texto": "Dele saem as fontes da vida."}, {"ref": "5:1-23", "titulo": "Ser fiel", "texto": "O adultério parece doce e termina amargo."}, {"ref": "6:1-19", "titulo": "Dívida, preguiça e brigas", "texto": "E a lista do que o SENHOR odeia."}, {"ref": "8:1-36", "titulo": "A Sabedoria fala", "texto": "Ela estava com Deus antes da criação."}, {"ref": "9:1-18", "titulo": "Dois convites", "texto": "A Sabedoria e a Loucura chamam quem passa."}]},
+        {"tipo": "cena", "de": "PRO-praca", "legenda": "A Sabedoria chama em voz alta no meio da cidade.", "ref": "1:20-23"},
+        {"tipo": "texto", "titulo": "A Sabedoria como mulher", "paragrafos": ["No livro, a Sabedoria é descrita como uma mulher que fala nas ruas, onde todos passam. É um jeito poético de ensinar. Ela não é segredo de poucos: está à vista de quem quiser ouvir."]},
+        {"tipo": "tabela", "titulo": "Os dois convites do capítulo 9", "colunas": ["A Sabedoria", "A mulher louca"], "linhas": [["Construiu a casa e preparou a mesa (9:1-2)", "Fica sentada à porta (9:14)"], ["Chama os ingênuos (9:4)", "Chama os mesmos ingênuos (9:16)"], ["Oferece pão e vinho (9:5)", "Oferece água roubada e pão escondido (9:17)"], ["O fim é vida (9:6)", "O fim é morte (9:18)"]]},
+        {"tipo": "verso", "ref": "Provérbios 3:5-6"},
+        {"tipo": "cena", "de": "PRO-formiga", "legenda": "O preguiçoso é mandado observar a formiga.", "ref": "6:6-8"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde a Sabedoria chama?", "resposta": "Nas ruas, nas praças e nas portas da cidade (1:20-21)."}, {"pergunta": "O que se deve guardar acima de tudo?", "resposta": "O coração (4:23)."}]}
+      ]
+    },
+    {
+      "titulo": "Frases curtas para a vida",
+      "objetivo": "Aprender a ler os capítulos 10 a 29 e juntar os provérbios por assunto.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Como um provérbio funciona", "paragrafos": ["Do capítulo 10 em diante, quase cada versículo é uma frase completa. Muitas têm um “mas” no meio e comparam dois jeitos de viver. Leia poucas por dia e pense nelas."]},
+        {"tipo": "tabela", "titulo": "Provérbios por assunto", "colunas": ["Assunto", "Ideia", "Onde ler"], "linhas": [["Língua", "A resposta suave acalma", "(15:1)"], ["Língua", "Quem fala demais acaba errando", "(10:19)"], ["Trabalho", "O campo do preguiçoso enche de espinhos", "(24:30-34)"], ["Dinheiro", "Bom nome vale mais que riqueza", "(22:1)"], ["Pobres", "Quem ajuda o pobre empresta ao SENHOR", "(19:17)"], ["Amizade", "O amigo ama em todo tempo", "(17:17)"], ["Orgulho", "A soberba vem antes da queda", "(16:18)"], ["Planos", "O homem planeja, e o SENHOR dirige", "(16:9)"]]},
+        {"tipo": "cena", "de": "PRO-balanca", "legenda": "No mercado, o peso justo agrada ao SENHOR.", "ref": "11:1"},
+        {"tipo": "texto", "titulo": "Negócio também é assunto de Deus", "paragrafos": ["Alguns vendedores usavam pesos falsos para enganar. O livro diz que Deus detesta isso (11:1; 20:10). Honestidade no caixa faz parte da vida com ele."]},
+        {"tipo": "texto", "titulo": "Dois conselhos que parecem brigar", "paragrafos": ["“Não respondas ao tolo conforme sua loucura” (26:4). Logo depois: “Responde ao tolo conforme sua loucura” (26:5). Os dois estão certos, em horas diferentes. Sabedoria é saber qual serve agora."]},
+        {"tipo": "verso", "ref": "Provérbios 26:4-5"},
+        {"tipo": "texto", "titulo": "Regra geral não é promessa", "paragrafos": ["Um provérbio mostra como a vida costuma ser. O trabalhador costuma prosperar (10:4), mas também há quem roube o pobre (22:22). Por isso, a Bíblia também tem Jó, o justo que sofreu."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que desvia o furor?", "resposta": "A resposta suave (15:1)."}, {"pergunta": "Um provérbio é uma promessa sem exceção?", "resposta": "Não. É uma regra geral, que pede sabedoria para usar."}]}
+      ]
+    },
+    {
+      "titulo": "Sábios, Agur e a mulher de valor",
+      "objetivo": "Conhecer as últimas coleções e o poema que fecha o livro.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 22 a 31", "itens": [{"ref": "22:17-24:22", "titulo": "Palavras dos sábios", "texto": "Não roubar o pobre, não beber demais, não invejar os maus."}, {"ref": "24:23-34", "titulo": "Mais palavras dos sábios", "texto": "Julgar sem favorecer ninguém."}, {"ref": "25:1-29:27", "titulo": "A coleção de Ezequias", "texto": "Muitas comparações: ouro, neve, nuvem, fogo."}, {"ref": "30:1-33", "titulo": "Agur", "texto": "Ele confessa que sabe pouco e ora por uma vida simples."}, {"ref": "31:1-9", "titulo": "A mãe de Lemuel", "texto": "O rei deve ficar longe da bebida e defender quem não tem voz."}, {"ref": "31:10-31", "titulo": "A mulher de valor", "texto": "Um poema em ordem alfabética."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Um livro parecido no Egito", "texto": "A “Instrução de Amenemope” é uma obra egípcia de trinta capítulos, provavelmente mais antiga que Salomão. Vários conselhos se parecem com Provérbios 22:17 a 23:11. A maioria dos estudiosos acha que os sábios de Israel a conheciam. Uma minoria discorda.", "fontes": [2]},
+        {"tipo": "verso", "ref": "Provérbios 30:8-9"},
+        {"tipo": "texto", "titulo": "Quatro bichos pequenos", "paragrafos": ["Agur aprende com a formiga, com um roedor das rochas, com o gafanhoto e com a lagartixa (30:24-28). Eles são fracos, mas vivem com sabedoria."]},
+        {"tipo": "cena", "de": "PRO-mulher", "legenda": "A mulher de valor trabalha a lã e ajuda os necessitados.", "ref": "31:19-20"},
+        {"tipo": "texto", "titulo": "Força e bondade", "paragrafos": ["Ela compra um campo, planta, vende tecidos, cuida da casa e ajuda os pobres (31:16-24). Fala com sabedoria (31:26). O poema não elogia a aparência: diz que a beleza passa e que a mulher que teme ao SENHOR será louvada (31:30)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "De A a Z", "texto": "Os versículos 10 a 31 formam um poema em ordem alfabética: cada um começa com uma letra do alfabeto hebraico. A palavra traduzida por “virtuosa” também pode indicar força e valentia. Em muitas casas judaicas, o poema é cantado no jantar do sábado.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Agur pediu a Deus?", "resposta": "Nem pobreza nem riqueza, só o necessário (30:8)."}, {"pergunta": "Quem ensinou o rei Lemuel?", "resposta": "A mãe dele (31:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Provérbios ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:7", "titulo": "Tudo começa em Deus", "texto": "Sem temor ao SENHOR, o conhecimento fica sem base."}, {"ref": "4:23", "titulo": "O coração vem primeiro", "texto": "Os atos nascem do que está dentro."}, {"ref": "18:21", "titulo": "Palavras têm poder", "texto": "Elas podem ferir ou curar (12:18)."}, {"ref": "14:31", "titulo": "Deus defende o pobre", "texto": "Oprimir o pobre é insultar o Criador."}]},
+        {"tipo": "tabela", "titulo": "Provérbios e o resto da Bíblia", "colunas": ["Em Provérbios", "Em outro livro", "O que é dito"], "linhas": [["(3:11-12)", "Hebreus 12:5-6", "Deus corrige a quem ama"], ["(3:34)", "Tiago 4:6", "Graça para os humildes"], ["(10:12)", "1 Pedro 4:8", "O amor cobre pecados"], ["(25:21-22)", "Romanos 12:20", "Dar de comer ao inimigo"], ["(27:1)", "Tiago 4:13-14", "Ninguém sabe o dia de amanhã"], ["(2:6)", "Tiago 1:5", "Quem precisa de sabedoria deve pedir"], ["(8:22-31)", "1 Coríntios 1:24", "Cristo é a sabedoria de Deus"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que ditado seus pais ou avós sempre repetiam?”"}, {"ref": "1:1-7", "titulo": "Leia para que serve o livro", "texto": "Quem pode aprender com ele?"}, {"ref": "9:1-18", "titulo": "Leia os dois convites", "texto": "O que é igual e o que é diferente?"}, {"titulo": "Trabalho em grupos", "texto": "Cada grupo escolhe um assunto da página 3 e conta um caso de hoje."}, {"titulo": "Feche com um passo", "texto": "Decore um provérbio e pratique durante a semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 22:6 para culpar pais de filhos que se afastaram. É uma orientação, e o filho também faz escolhas.", "Os textos sobre a vara (13:24) falam de corrigir com amor. Não autorizam bater, humilhar nem machucar uma criança.", "Não use o capítulo 31 como lista de cobrança para as mulheres. É um poema de elogio, e termina pedindo que ela seja reconhecida (31:31)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que carta do Novo Testamento manda pedir sabedoria?", "resposta": "A de Tiago (Tiago 1:5)."}, {"pergunta": "Como o livro termina?", "resposta": "Com um elogio à mulher que teme ao SENHOR (31:30-31)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Proverbs", "url": "https://en.wikipedia.org/wiki/Book_of_Proverbs"},
+    {"nome": "Wikipédia em inglês, Instruction of Amenemope", "url": "https://en.wikipedia.org/wiki/Instruction_of_Amenemope"},
+    {"nome": "Wikipédia em inglês, Proverbs 31", "url": "https://en.wikipedia.org/wiki/Proverbs_31"}
+  ]
+}
