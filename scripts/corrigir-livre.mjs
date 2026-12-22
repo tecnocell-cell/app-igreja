@@ -272,6 +272,50 @@ const A_MAO = [
   ["HAB", 1, 15, "em seu rede", "em sua rede"],
   ["HAB", 2, 6, "daquele de se enriquece", "daquele que se enriquece"],
   ["HAB", 3, 19, "altos\\.\\(Para", "altos. (Para"],
+  ["ZEP", 1, 16, "cidades forte e", "cidades fortes e"],
+  ["ZEP", 1, 16, "torres as altas", "torres altas"],
+  ["ZEP", 2, 14, "todas os animais", "todos os animais"],
+  ["ZEP", 2, 14, "o corvo a coruja", "o corvo e a coruja"],
+  ["ZEP", 3, 8, "pelo o fogo", "pelo fogo"],
+  ["ZEP", 3, 18, "uma peso", "um peso"],
+  ["HAG", 1, 1, "segundo ano segundo do", "segundo ano do"],
+  ["HAG", 1, 11, "os homens sobre e os animais", "os homens e sobre os animais"],
+  ["HAG", 2, 18, "vigésimo quatro dia", "vigésimo quarto dia"],
+  ["HAG", 2, 19, "e oliveira ainda", "e a oliveira ainda"],
+  ["ZEC", 1, 10, "os murtas", "as murtas"],
+  ["ZEC", 1, 11, "os murtas", "as murtas"],
+  ["ZEC", 1, 19, "dissiparam Judá", "dissiparam a Judá"],
+  ["ZEC", 2, 6, "dos céu,", "dos céus,"],
+  ["ZEC", 3, 4, "diante de dele", "diante dele"],
+  ["ZEC", 4, 5, "não sabes que é isto", "não sabes o que é isto"],
+  ["ZEC", 4, 6, "Esta é palavra", "Esta é a palavra"],
+  ["ZEC", 4, 8, "E palavra do", "E a palavra do"],
+  ["ZEC", 4, 12, "de lado dos", "ao lado dos"],
+  ["ZEC", 5, 11, "pronta, e seja posto", "pronta, seja posto"],
+  ["ZEC", 6, 3, "na quarto carruagem", "na quarta carruagem"],
+  ["ZEC", 6, 7, "ir a andarem pela", "ir andar pela"],
+  ["ZEC", 7, 1, "noquarto", "no quarto"],
+  ["ZEC", 7, 13, "tamb\\sem", "também"],
+  ["ZEC", 8, 17, "diz o SENHOR$", "diz o SENHOR."],
+  ["ZEC", 8, 19, "se voltarão à casa de Judá", "à casa de Judá"],
+  ["ZEC", 9, 1, "contra terra de", "contra a terra de"],
+  ["ZEC", 10, 2, "e falado sonhos", "e falam sonhos"],
+  ["ZEC", 10, 4, "De ele", "Dele"],
+  ["ZEC", 10, 11, "pela mar", "pelo mar"],
+  ["ZEC", 11, 8, "a almas deles", "as almas deles"],
+  ["ZEC", 12, 8, "o que mais fraco", "o mais fraco"],
+  ["ZEC", 12, 12, "prateará", "pranteará"],
+  ["ZEC", 12, 14, "Todos as demais", "Todas as demais"],
+  ["ZEC", 13, 2, "de modo nunca", "de modo que nunca"],
+  ["ZEC", 13, 4, "para mentir$", "para mentir."],
+  ["ZEC", 14, 6, "naquele dias", "naquele dia"],
+  ["ZEC", 14, 7, "acontecerá no tempo", "acontecerá que no tempo"],
+  ["ZEC", 14, 20, "as sinos", "os sinos"],
+  ["MAL", 1, 2, "mas vos dizeis", "mas vós dizeis"],
+  ["MAL", 2, 17, "aos olhos ao SENHOR", "aos olhos do SENHOR"],
+  ["MAL", 3, 10, "dos céu,", "dos céus,"],
+  ["MAL", 3, 11, "para não corrompa", "para que não corrompa"],
+  ["MAL", 3, 16, "que se honraram", "que honraram"],
 ];
 
 const gravar = process.argv.includes("--gravar");
@@ -312,7 +356,7 @@ for (const nome of readdirSync(new URL("biblia/", raiz)).filter((n) => /^[1-3A-Z
     const [a, d] = [palavras(antes), palavras(depois)];
     const l = original.ligacoes[c - 1][v - 1];
     const p = a.findIndex((x, i) => x !== d[i]);
-    if (d.length < a.length) l.forEach((x, i) => typeof x === "number" && x > p && (l[i] = x - 1));
+    if (d.length < a.length) l.forEach((x, i) => typeof x === "number" && x > p && (l[i] = x - (a.length - d.length)));
     const novas = d.length - a.length;
     if (novas > 0) l.forEach((x, i) => (l[i] = typeof x === "number" && x >= p ? x + novas : x === "and five" && d[p + 1] === "cinco" ? p + 1 : x));
     mudados++;
