@@ -1,0 +1,213 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber por que Paulo escreveu outra vez aos coríntios.",
+      "blocos": [
+        {"tipo": "cena", "de": "2CO-carta", "legenda": "Paulo e Timóteo escrevem à igreja de Corinto.", "ref": "1:1"},
+        {"tipo": "verso", "ref": "2 Coríntios 1:1-2"},
+        {"tipo": "texto", "titulo": "Uma carta de coração aberto", "paragrafos": ["Nesta carta, Paulo conta suas dores, seus medos e suas alegrias. Ele fala como um pai fala com os filhos (6:11-13). Algumas pessoas em Corinto diziam que ele era fraco e não cumpria a palavra (1:17; 10:10). Ele responde com a verdade e com amor."]},
+        {"tipo": "passos", "titulo": "O que aconteceu antes", "itens": [{"ref": "2:1", "titulo": "Uma visita triste", "texto": "Paulo decide não voltar a Corinto com tristeza."}, {"ref": "2:4", "titulo": "Uma carta com lágrimas", "texto": "Ele escreve em grande aflição."}, {"ref": "2:12-13", "titulo": "A espera em Trôade", "texto": "Ele procura Tito e não o encontra."}, {"ref": "7:5-7", "titulo": "A boa notícia", "texto": "Tito chega à Macedônia e conta que os coríntios mudaram."}]},
+        {"tipo": "mapa", "titulo": "O caminho até a boa notícia", "area": [20.5, 36.3, 28.6, 42], "rotas": [{"nome": "De Éfeso à Macedônia, passando por Trôade (aproximado)", "cor": "#1d4f91", "pontos": [[27.34, 37.94], [26.6, 38.1], [26.1, 38.7], [25.9, 39.3], [26.16, 39.75], [25.2, 40.4], [24.41, 40.94], [24.29, 41.01]]}, {"nome": "Depois, até a Grécia (aproximado)", "cor": "#a8322a", "pontos": [[24.29, 41.01], [22.94, 40.64], [22.6, 40.1], [22.4, 39.6], [22.5, 38.9], [23.3, 38.3], [22.88, 37.91]]}], "lugares": [{"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Trôade", "em": [26.16, 39.75], "lado": "d"}, {"nome": "Filipos", "em": [24.29, 41.01], "lado": "d"}, {"nome": "Tessalônica", "em": [22.94, 40.64], "lado": "e"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "c"}], "nota": "Mapa simplificado. Nossa Bíblia escreve “Troas” (2:12). A carta não diz em que cidade da Macedônia Paulo estava. A viagem até a Grécia está em Atos 20:1-3."},
+        {"tipo": "tabela", "titulo": "As cartas de Paulo aos coríntios", "colunas": ["Carta", "O que sabemos"], "linhas": [["A primeira de todas", "Paulo fala dela em 1 Coríntios 5:9. Não chegou até nós."], ["1 Coríntios", "Está na nossa Bíblia."], ["A carta das lágrimas", "Paulo fala dela em 2:4 e 7:8. Muitos pensam que se perdeu."], ["2 Coríntios", "Está na nossa Bíblia."]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Uma carta ou mais de uma?", "texto": "Quase ninguém duvida de que Paulo é o autor. Mas o tom muda muito no capítulo 10. Por isso, alguns estudiosos pensam que os capítulos 10 a 13 vieram de outra carta. Outros entendem que é uma carta só.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde ela foi escrita", "texto": "A carta fala da Macedônia (7:5; 9:2). Os estudiosos costumam pensar em Filipos ou Tessalônica, pouco depois de Paulo sair de Éfeso. A frase entre colchetes, no fim de 13:14, é uma nota antiga. Ela não faz parte do texto de Paulo.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-2:17", "titulo": "Consolo e perdão", "texto": "Deus consola, e Paulo explica a mudança de planos."}, {"ref": "3:1-7:16", "titulo": "O trabalho de Paulo", "texto": "A nova aliança, os vasos de barro e a paz com Deus."}, {"ref": "8:1-9:15", "titulo": "A oferta", "texto": "Ajuda para os cristãos de Jerusalém."}, {"ref": "10:1-13:14", "titulo": "A defesa de Paulo", "texto": "A força de Deus aparece na fraqueza."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem escreve junto com Paulo?", "resposta": "Timóteo (1:1)."}, {"pergunta": "Quem trouxe a boa notícia de Corinto?", "resposta": "Tito (7:6-7)."}]}
+      ]
+    },
+    {
+      "titulo": "Deus consola e perdoa",
+      "objetivo": "Descobrir para que serve o consolo de Deus, nos capítulos 1 e 2.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Coríntios 1:3-5"},
+        {"tipo": "texto", "titulo": "O consolo passa adiante", "paragrafos": ["Deus nos consola para que possamos consolar outras pessoas (1:4). Quem já chorou sabe ficar perto de quem chora. A dor não é boa, mas Deus não a desperdiça."]},
+        {"tipo": "texto", "titulo": "Paulo também chegou ao limite", "paragrafos": ["Na Ásia, ele sofreu “mais do que podíamos suportar” (1:8). Pensou que ia morrer. Ali aprendeu a não confiar em si mesmo, mas em Deus, que ressuscita os mortos (1:9). A carta não conta o que aconteceu."]},
+        {"tipo": "cena", "de": "2CO-consolo", "legenda": "Quem foi consolado aprende a consolar.", "ref": "1:4"},
+        {"tipo": "verso", "ref": "2 Coríntios 1:8-10"},
+        {"tipo": "texto", "titulo": "Por que Paulo mudou os planos", "paragrafos": ["Ele queria passar por Corinto duas vezes (1:15-16). Não foi. Alguns o acusaram de não ter palavra (1:17). Paulo explica que não foi para poupar a igreja (1:23). Ele não queria outra visita triste (2:1)."]},
+        {"tipo": "texto", "titulo": "O “sim” de Deus", "paragrafos": ["Os planos de Paulo podiam mudar. As promessas de Deus, não. Em Jesus, todas elas são “sim” (1:20)."]},
+        {"tipo": "verso", "ref": "2 Coríntios 1:20-22"},
+        {"tipo": "texto", "titulo": "Selo e penhor", "paragrafos": ["O selo mostrava quem era o dono. O penhor é uma parte dada antes, como garantia do resto. O Espírito em nós é a garantia do que Deus ainda vai dar (1:22; 5:5)."]},
+        {"tipo": "passos", "titulo": "Como tratar quem errou e se arrependeu", "itens": [{"ref": "2:6", "titulo": "Pare o castigo", "texto": "A repreensão já foi suficiente."}, {"ref": "2:7", "titulo": "Perdoe e console", "texto": "Para que a tristeza não acabe com ele."}, {"ref": "2:8", "titulo": "Mostre amor", "texto": "A igreja deve confirmar que o ama."}, {"ref": "2:11", "titulo": "Fique atento", "texto": "Satanás se aproveita da falta de perdão."}]},
+        {"tipo": "texto", "titulo": "Quem era esse homem?", "paragrafos": ["Paulo não diz o nome nem o que ele fez (2:5-6). Alguns pensam no homem de 1 Coríntios 5. Outros, em alguém que ofendeu Paulo. O importante é o que a igreja devia fazer agora: perdoar."]},
+        {"tipo": "cena", "de": "2CO-triunfo", "legenda": "O desenho junta duas figuras de Paulo: o desfile de vitória e o cheiro que se espalha.", "ref": "2:14"},
+        {"tipo": "verso", "ref": "2 Coríntios 2:14-16"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O desfile de vitória", "texto": "Quando um general romano vencia uma guerra, podia desfilar em Roma num carro de quatro cavalos, com coroa de louro e roupa púrpura. Os prisioneiros também iam no desfile. Essa festa se chamava triunfo.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "Qual é o nosso lugar no desfile?", "paragrafos": ["Uns entendem que marchamos com o vencedor. Outros, que somos como prisioneiros que Cristo conquistou e agora leva com ele. Nos dois casos, a vitória é de Deus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Deus nos consola?", "resposta": "Para que possamos consolar os outros (1:4)."}, {"pergunta": "O que a igreja devia fazer com o homem arrependido?", "resposta": "Perdoar, consolar e confirmar o amor (2:7-8)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma carta viva",
+      "objetivo": "Comparar a antiga e a nova aliança, no capítulo 3.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Coríntios 3:1-3"},
+        {"tipo": "texto", "titulo": "A carta de recomendação", "paragrafos": ["Quem viajava podia levar uma carta que dizia: “Recebam bem esta pessoa”. Paulo fez isso por Febe (Romanos 16:1-2). Mas ele não precisava de uma carta dessas em Corinto. A própria igreja era a prova do seu trabalho."]},
+        {"tipo": "texto", "titulo": "Escrita em gente", "paragrafos": ["Essa carta não foi escrita com tinta. Foi escrita pelo Espírito de Deus, no coração (3:3). Todos podiam ler, porque viam a vida deles (3:2)."]},
+        {"tipo": "tabela", "titulo": "Duas alianças no capítulo 3", "colunas": ["A antiga", "A nova"], "linhas": [["Letras em pedra (3:7)", "O Espírito no coração (3:3)"], ["A letra mata (3:6)", "O Espírito dá vida (3:6)"], ["Condenação (3:9)", "Justiça (3:9)"], ["Glória que se extinguia (3:7, 11)", "Glória que permanece (3:11)"]]},
+        {"tipo": "verso", "ref": "2 Coríntios 3:5-6"},
+        {"tipo": "texto", "titulo": "“A letra mata” não é contra estudar", "paragrafos": ["Paulo não está falando mal da leitura nem do estudo da Bíblia. “Letra”, aqui, é a lei escrita em pedra (3:7). Ela mostra o pecado e condena, mas não muda o coração. Quem muda o coração é o Espírito."]},
+        {"tipo": "cena", "de": "2CO-veu", "legenda": "Moisés cobre o rosto com um véu.", "ref": "3:13"},
+        {"tipo": "texto", "titulo": "O véu de Moisés", "paragrafos": ["Quando Moisés falava com Deus, o rosto dele brilhava. Depois de falar com o povo, ele punha um véu (Êxodo 34:29-35). Paulo usa esse véu como figura: há um véu no coração de quem lê e não vê Cristo (3:14-15)."]},
+        {"tipo": "passos", "titulo": "O que acontece em Cristo", "itens": [{"ref": "3:16", "titulo": "O véu é tirado", "texto": "Quando a pessoa se converte ao Senhor."}, {"ref": "3:17", "titulo": "Há liberdade", "texto": "Onde está o Espírito do Senhor."}, {"ref": "3:18", "titulo": "Somos transformados", "texto": "De glória em glória, para ficarmos parecidos com ele."}]},
+        {"tipo": "verso", "ref": "2 Coríntios 3:16-18"},
+        {"tipo": "texto", "titulo": "Cuidado com os judeus", "paragrafos": ["Este capítulo não é motivo para desprezar o povo judeu. Paulo era judeu e amava o seu povo (Romanos 9:1-5). A lei veio com glória, e ele diz isso (3:7). O ponto é que a glória de Cristo é maior."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem era a carta de recomendação de Paulo?", "resposta": "Os próprios coríntios (3:2)."}, {"pergunta": "O que acontece quando alguém se converte ao Senhor?", "resposta": "O véu é tirado (3:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Tesouro em vasos de barro",
+      "objetivo": "Entender como a força de Deus aparece em gente fraca, de 4:1 a 5:10.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Coríntios 4:5-7"},
+        {"tipo": "texto", "titulo": "O tesouro e o vaso", "paragrafos": ["O tesouro é conhecer a glória de Deus em Jesus (4:6). O vaso somos nós, frágeis como barro. Assim fica claro que o poder é de Deus (4:7)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Louça do dia a dia", "texto": "No tempo dos romanos, as vasilhas comuns de barro serviam para cozinhar, guardar e levar coisas. Muitas eram feitas e compradas ali perto. Era um objeto que todos conheciam.", "fontes": [3]},
+        {"tipo": "cena", "de": "2CO-vasos", "legenda": "Um tesouro guardado num vaso comum e rachado.", "ref": "4:7"},
+        {"tipo": "tabela", "titulo": "Apertados, mas não vencidos", "colunas": ["O que acontece", "Mas não"], "linhas": [["Afligidos (4:8)", "Esmagados (4:8)"], ["Perplexos (4:8)", "Desesperados (4:8)"], ["Perseguidos (4:9)", "Desamparados (4:9)"], ["Abatidos (4:9)", "Destruídos (4:9)"]]},
+        {"tipo": "verso", "ref": "2 Coríntios 4:16-18"},
+        {"tipo": "texto", "titulo": "“Leve” e “momentânea”?", "paragrafos": ["Paulo não diz que a dor é pequena. Ele apanhou, passou fome e quase morreu (11:23-27). Ele compara a dor com o que virá: um peso eterno de glória. Perto disso, ela é leve. Não use este versículo para diminuir a dor de alguém."]},
+        {"tipo": "texto", "titulo": "Luz nas trevas", "paragrafos": ["Paulo lembra a criação: Deus disse, e a luz brilhou (Gênesis 1:3). O mesmo Deus brilhou no nosso coração (4:6). A fé também é obra de Deus."]},
+        {"tipo": "cena", "de": "2CO-tenda", "legenda": "A tenda se desgasta, mas a casa que Deus dá é eterna.", "ref": "5:1"},
+        {"tipo": "verso", "ref": "2 Coríntios 5:1-2"},
+        {"tipo": "texto", "titulo": "A tenda e a casa", "paragrafos": ["“Tabernáculo” quer dizer tenda. Paulo fazia tendas (Atos 18:3), e sabia que elas se gastam. Nosso corpo é assim. Deus nos dará uma morada que não se acaba."]},
+        {"tipo": "tabela", "titulo": "Agora e depois", "colunas": ["Agora", "Com o Senhor"], "linhas": [["Gememos (5:2)", "A vida vence a morte (5:4)"], ["Andamos pela fé (5:7)", "Habitamos com o Senhor (5:8)"], ["Queremos agradar a ele (5:9)", "Cada um recebe pelo que fez (5:10)"]]},
+        {"tipo": "verso", "ref": "2 Coríntios 5:6-8"},
+        {"tipo": "texto", "titulo": "O tribunal de Cristo", "paragrafos": ["Todos vamos comparecer diante de Cristo (5:10). Isso não quer dizer que somos salvos pelas obras. O mesmo Paulo ensina que a salvação é pela graça, por meio da fé (Efésios 2:8-9). Mas o que fazemos com a vida é importante para Deus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o tesouro está em vasos de barro?", "resposta": "Para mostrar que o poder é de Deus, e não nosso (4:7)."}, {"pergunta": "Como andamos agora?", "resposta": "Pela fé, e não pela vista (5:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Em paz com Deus",
+      "objetivo": "Conhecer a mensagem da reconciliação, de 5:11 a 7:1.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Coríntios 5:14-15"},
+        {"tipo": "texto", "titulo": "O amor que move", "paragrafos": ["O que empurrava Paulo não era fama nem dinheiro. Era o amor de Cristo (5:14). Jesus morreu por todos, para que ninguém viva só para si (5:15)."]},
+        {"tipo": "texto", "titulo": "Olhar de um jeito novo", "paragrafos": ["Antes, Paulo julgava as pessoas pela aparência. Agora não (5:16). Quem está em Cristo é uma nova criatura (5:17). Isso muda também o jeito de olhar para o irmão que tem um passado difícil."]},
+        {"tipo": "verso", "ref": "2 Coríntios 5:17-19"},
+        {"tipo": "cena", "de": "2CO-paz", "legenda": "Dois homens que estavam brigados fazem as pazes.", "ref": "5:18-20"},
+        {"tipo": "texto", "titulo": "O que é reconciliar", "paragrafos": ["É fazer as pazes depois de uma briga. Nós é que nos afastamos de Deus. Mas foi ele quem deu o primeiro passo, por meio de Jesus (5:18). Ele não pôs os nossos pecados na nossa conta (5:19)."]},
+        {"tipo": "texto", "titulo": "Embaixadores", "paragrafos": ["Um embaixador fala em nome de quem o enviou. Não inventa a mensagem. A nossa é esta: “Reconciliai-vos com Deus” (5:20)."]},
+        {"tipo": "verso", "ref": "2 Coríntios 5:20-21"},
+        {"tipo": "passos", "titulo": "A troca de 5:21", "itens": [{"ref": "5:21", "titulo": "Jesus não tinha pecado", "texto": "Ele nunca pecou."}, {"ref": "5:21", "titulo": "Ele ficou no nosso lugar", "texto": "Deus o tratou como pecado por nós."}, {"ref": "5:21", "titulo": "Nós ganhamos o que é dele", "texto": "Nele somos feitos justiça de Deus."}]},
+        {"tipo": "texto", "titulo": "Hoje é o dia", "paragrafos": ["Paulo cita Isaías 49:8 e diz: agora é o dia da salvação (6:2). Não deixe para depois o que Deus oferece hoje."]},
+        {"tipo": "tabela", "titulo": "A vida de um servo de Deus", "colunas": ["Parece", "Mas é"], "linhas": [["Enganador (6:8)", "Verdadeiro (6:8)"], ["Morrendo (6:9)", "Vivendo (6:9)"], ["Entristecido (6:10)", "Sempre alegre (6:10)"], ["Pobre (6:10)", "Enriquece a muitos (6:10)"], ["Sem nada (6:10)", "Possui tudo (6:10)"]]},
+        {"tipo": "cena", "de": "2CO-jugo", "legenda": "Boi e jumento no mesmo jugo: um puxa diferente do outro.", "ref": "6:14"},
+        {"tipo": "verso", "ref": "2 Coríntios 6:14-16"},
+        {"tipo": "texto", "titulo": "O jugo desigual", "paragrafos": ["Jugo é a peça de madeira que prende dois animais para puxar o arado. A lei proibia juntar boi e jumento (Deuteronômio 22:10). Paulo usa essa figura para falar de alianças que afastam de Deus. O exemplo que ele dá é o culto aos ídolos (6:16)."]},
+        {"tipo": "texto", "titulo": "Isso fala de casamento?", "paragrafos": ["O texto não cita casamento, mas muitas igrejas aplicam a ele, e faz sentido: é a aliança mais forte da vida. Paulo também ensina que a viúva se case “no Senhor” (1 Coríntios 7:39). Quem já é casado com alguém que não crê não deve se separar por isso (1 Coríntios 7:12-13)."]},
+        {"tipo": "texto", "titulo": "Não é para fugir das pessoas", "paragrafos": ["Paulo já tinha explicado que não é para sair do mundo (1 Coríntios 5:9-10). Jesus comia com pecadores (Marcos 2:15-17). Podemos ser amigos sem participar do que é errado."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem é Belial?", "texto": "A palavra vem do hebraico e tinha o sentido de maldade ou de coisa sem valor. Com o tempo virou um nome para o diabo. É assim que ela aparece em 6:15.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem deu o primeiro passo para a paz?", "resposta": "Deus, por meio de Jesus Cristo (5:18)."}, {"pergunta": "Qual é a mensagem do embaixador?", "resposta": "Reconciliai-vos com Deus (5:20)."}]}
+      ]
+    },
+    {
+      "titulo": "A tristeza que faz bem",
+      "objetivo": "Ver a diferença entre remorso e arrependimento, no capítulo 7.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Paulo sem descanso", "paragrafos": ["Na Macedônia, ele tinha “lutas por fora, temores por dentro” (7:5). Um apóstolo também sentia medo. Ele esperava notícias de Corinto e não sabia como a igreja tinha recebido a sua carta."]},
+        {"tipo": "cena", "de": "2CO-tito", "legenda": "Tito chega, e Paulo se alegra.", "ref": "7:6-7"},
+        {"tipo": "verso", "ref": "2 Coríntios 7:5-7"},
+        {"tipo": "texto", "titulo": "Deus consola por meio de gente", "paragrafos": ["Deus consolou Paulo com a chegada de um amigo (7:6). Às vezes, a visita que você faz é a resposta de Deus para alguém."]},
+        {"tipo": "texto", "titulo": "Quem era Tito", "paragrafos": ["Era um grego que ajudava Paulo (Gálatas 2:3). Paulo o chama de companheiro e cooperador (8:23). Ele levou o assunto difícil até Corinto e voltou alegre (7:13). Depois, aceitou ir de novo (8:17)."]},
+        {"tipo": "verso", "ref": "2 Coríntios 7:9-10"},
+        {"tipo": "tabela", "titulo": "Duas tristezas", "colunas": ["Tristeza segundo Deus", "Tristeza do mundo"], "linhas": [["Vem segundo a vontade de Deus (7:10)", "Vem do mundo (7:10)"], ["Leva ao arrependimento e à salvação (7:10)", "Opera a morte (7:10)"]]},
+        {"tipo": "texto", "titulo": "Um exemplo", "paragrafos": ["Pedro negou Jesus, chorou e voltou (Lucas 22:61-62; João 21:15-17). Judas sentiu remorso, mas não voltou (Mateus 27:3-5). Os dois ficaram tristes. A diferença foi para onde cada um levou a tristeza."]},
+        {"tipo": "texto", "titulo": "Tristeza não é sempre pecado", "paragrafos": ["Paulo fala da tristeza por ter errado. Ele não fala de luto nem de depressão. Quem está assim precisa de carinho, oração e, muitas vezes, de médico. Não é falta de fé."]},
+        {"tipo": "passos", "titulo": "O que o arrependimento produziu", "itens": [{"ref": "7:11", "titulo": "Empenho", "texto": "Eles quiseram resolver o assunto."}, {"ref": "7:11", "titulo": "Temor e saudade", "texto": "Levaram a sério e sentiram falta de Paulo."}, {"ref": "7:11", "titulo": "Desejo de justiça", "texto": "Quiseram fazer o que é certo."}, {"ref": "7:15", "titulo": "Obediência", "texto": "Receberam Tito com respeito."}]},
+        {"tipo": "texto", "titulo": "Como corrigir alguém", "paragrafos": ["Paulo não gostou de causar tristeza (7:8). Ele escreveu com lágrimas (2:4). O alvo dele era salvar, e não ferir. Depois, elogiou a igreja e disse que confiava nela (7:16)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Deus consolou Paulo?", "resposta": "Com a chegada de Tito (7:6)."}, {"pergunta": "O que a tristeza segundo Deus produz?", "resposta": "Arrependimento para a salvação (7:10)."}]}
+      ]
+    },
+    {
+      "titulo": "A alegria de dar",
+      "objetivo": "Aprender com a oferta para Jerusalém, nos capítulos 8 e 9.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Para quem era a oferta", "paragrafos": ["Havia cristãos pobres em Jerusalém (Romanos 15:26). Paulo juntou ajuda nas igrejas de fora. Assim, gente de povos diferentes cuidava uns dos outros como uma família."]},
+        {"tipo": "cena", "de": "2CO-oferta", "legenda": "As igrejas da Macedônia eram pobres e deram com alegria.", "ref": "8:1-2"},
+        {"tipo": "verso", "ref": "2 Coríntios 8:1-5"},
+        {"tipo": "texto", "titulo": "O exemplo da Macedônia", "paragrafos": ["Eles passavam por aflição e muita pobreza (8:2). Mesmo assim, pediram para participar (8:4). O segredo está em 8:5: primeiro, eles se entregaram ao Senhor."]},
+        {"tipo": "verso", "ref": "2 Coríntios 8:9"},
+        {"tipo": "texto", "titulo": "Jesus é o motivo", "paragrafos": ["Paulo não começa pedindo dinheiro. Ele aponta para Jesus. Ele era rico e se fez pobre por nós (8:9). Quem recebeu essa graça aprende a dar."]},
+        {"tipo": "passos", "titulo": "Como dar", "itens": [{"ref": "8:12", "titulo": "Conforme o que você tem", "texto": "Deus não pede o que você não tem."}, {"ref": "8:13-14", "titulo": "Com equilíbrio", "texto": "Um ajuda hoje e pode ser ajudado amanhã."}, {"ref": "9:7", "titulo": "Com decisão e alegria", "texto": "Sem tristeza e sem obrigação."}, {"ref": "8:20-21", "titulo": "Com contas claras", "texto": "Para que ninguém tenha do que acusar."}]},
+        {"tipo": "cena", "de": "2CO-semear", "legenda": "Quem semeia bastante colhe bastante.", "ref": "9:6"},
+        {"tipo": "verso", "ref": "2 Coríntios 9:6-8"},
+        {"tipo": "texto", "titulo": "O que a colheita não é", "paragrafos": ["Dar não é um negócio para ficar rico. Os macedônios deram muito e eram pobres (8:2). A colheita de que Paulo fala é ter o suficiente para fazer o bem (9:8), crescer em justiça (9:10) e levar pessoas a agradecer a Deus (9:11)."]},
+        {"tipo": "verso", "ref": "2 Coríntios 9:10-11"},
+        {"tipo": "tabela", "titulo": "Cuidado com o dinheiro da igreja", "colunas": ["O que Paulo fez", "Para quê"], "linhas": [["Enviou Tito e mais dois irmãos (8:16-22)", "Não ficou tudo na mão de um só"], ["As igrejas escolheram um deles (8:19)", "A escolha não foi só de Paulo"], ["Fez tudo às claras (8:20-21)", "Agir bem diante de Deus e das pessoas"], ["Avisou antes (9:3-5)", "Que a oferta fosse de boa vontade"]]},
+        {"tipo": "texto", "titulo": "Quem eram os dois irmãos?", "paragrafos": ["Paulo não diz os nomes (8:18, 22). Um era elogiado por todas as igrejas. A tradição antiga pensou em Lucas, mas a Bíblia não confirma."]},
+        {"tipo": "texto", "titulo": "O resultado", "paragrafos": ["A carta aos Romanos conta que a Macedônia e a Acaia, a região de Corinto, fizeram a oferta (Romanos 15:26). Os coríntios foram até o fim."]},
+        {"tipo": "verso", "ref": "2 Coríntios 9:15"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Deus quer que cada um contribua?", "resposta": "Como propôs no coração, com alegria (9:7)."}, {"pergunta": "Quem é o maior exemplo de generosidade?", "resposta": "Jesus, que era rico e se fez pobre por nós (8:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Paulo se defende",
+      "objetivo": "Entender a resposta de Paulo aos seus críticos, nos capítulos 10 e 11.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que diziam dele", "paragrafos": ["Diziam que suas cartas eram fortes, mas que ele era fraco em pessoa e falava mal (10:10). Também estranhavam que ele não cobrasse nada (11:7). Outros pregadores se gabavam e se comparavam entre si (10:12)."]},
+        {"tipo": "verso", "ref": "2 Coríntios 10:3-5"},
+        {"tipo": "texto", "titulo": "Que guerra é essa", "paragrafos": ["As armas de Paulo não são espada nem força (10:4). As fortalezas são ideias e orgulho contra o conhecimento de Deus (10:5). Ele vence com a verdade. Este texto não autoriza violência contra ninguém."]},
+        {"tipo": "verso", "ref": "2 Coríntios 10:17"},
+        {"tipo": "tabela", "titulo": "Como reconhecer um falso apóstolo", "colunas": ["Sinal", "Onde está"], "linhas": [["Prega outro Jesus e outro evangelho", "(11:4)"], ["Finge ser o que não é", "(11:13)"], ["Explora e humilha as pessoas", "(11:20)"], ["Louva a si mesmo", "(10:12)"]]},
+        {"tipo": "verso", "ref": "2 Coríntios 11:13-15"},
+        {"tipo": "texto", "titulo": "O “currículo” de Paulo", "paragrafos": ["Os outros se orgulhavam dos seus feitos. Paulo diz que vai falar “como tolo” (11:23) e faz a lista ao contrário. Em vez de vitórias, ele mostra feridas."]},
+        {"tipo": "verso", "ref": "2 Coríntios 11:24-27"},
+        {"tipo": "cena", "de": "2CO-naufragio", "legenda": "Paulo passa uma noite e um dia no mar.", "ref": "11:25"},
+        {"tipo": "tabela", "titulo": "A lista de Paulo e o livro de Atos", "colunas": ["Na carta", "Em Atos"], "linhas": [["Cinco vezes açoitado (11:24)", "Atos não conta"], ["Três vezes espancado com varas (11:25)", "Conta uma, em Filipos (Atos 16:22-23)"], ["Uma vez apedrejado (11:25)", "Em Listra (Atos 14:19)"], ["Três naufrágios (11:25)", "Não conta esses; o de Atos 27 veio depois"], ["A fuga de Damasco (11:32-33)", "Conta também (Atos 9:23-25)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quarenta menos um", "texto": "A lei permitia no máximo quarenta açoites (Deuteronômio 25:3). A Mishná, livro antigo de regras judaicas, fala em 39.", "fontes": [5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "As varas", "texto": "O feixe de varas era o sinal do poder das autoridades romanas. Em Roma, os ajudantes que levavam o feixe às vezes usavam as varas para castigar.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "A dor que não aparece", "paragrafos": ["No fim da lista, Paulo põe outro peso: a preocupação de cada dia com todas as igrejas (11:28). Ore pelos seus pastores e líderes."]},
+        {"tipo": "cena", "de": "2CO-cesto", "legenda": "Paulo foge de Damasco num cesto, por uma janela da muralha.", "ref": "11:32-33"},
+        {"tipo": "verso", "ref": "2 Coríntios 11:30-33"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rei Aretas", "texto": "Aretas IV foi rei dos nabateus, um povo vizinho da Judeia, até cerca do ano 40. Não se sabe ao certo se ele mandava em Damasco inteira ou só no grupo nabateu que vivia ali.", "fontes": [7]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De que Paulo escolheu se orgulhar?", "resposta": "Das suas fraquezas (11:30)."}, {"pergunta": "Como são as armas de Paulo?", "resposta": "Não são carnais, mas poderosas em Deus (10:4)."}]}
+      ]
+    },
+    {
+      "titulo": "A graça basta",
+      "objetivo": "Ler com calma os capítulos 12 e 13.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma visão que Paulo quase não conta", "paragrafos": ["Paulo fala de “um homem em Cristo” levado ao terceiro céu, catorze anos antes (12:2). Quase todos entendem que é ele mesmo, por causa de 12:7. Ele ouviu coisas que não podia repetir (12:4). E não usou isso para ganhar fama (12:6)."]},
+        {"tipo": "texto", "titulo": "O terceiro céu", "paragrafos": ["Paulo não explica essa expressão. Em 12:4 ele o chama também de paraíso. Uma explicação comum é: o primeiro céu é o das nuvens, o segundo é o das estrelas e o terceiro é onde Deus está. A Bíblia não dá essa lista."]},
+        {"tipo": "verso", "ref": "2 Coríntios 12:7-9"},
+        {"tipo": "cena", "de": "2CO-graca", "legenda": "Paulo ora três vezes, e o Senhor responde.", "ref": "12:8-9"},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que era o espinho?", "texto": "Paulo não conta. Já pensaram em doença, em perseguição, em inimigos e em tentação. Vários estudiosos dizem que não dá para saber. Talvez seja bom assim: cada pessoa pode pensar no seu próprio espinho.", "fontes": [8]},
+        {"tipo": "passos", "titulo": "A oração de Paulo", "itens": [{"ref": "12:8", "titulo": "Ele pediu três vezes", "texto": "Pedir alívio não é falta de fé."}, {"ref": "12:9", "titulo": "O espinho ficou", "texto": "Deus não tirou, mas respondeu."}, {"ref": "12:9", "titulo": "A graça bastou", "texto": "O poder de Deus aparece na fraqueza."}, {"ref": "12:10", "titulo": "Paulo descansou", "texto": "“Quando estou fraco, então fico forte.”"}]},
+        {"tipo": "verso", "ref": "2 Coríntios 12:10"},
+        {"tipo": "texto", "titulo": "Não culpe quem não foi curado", "paragrafos": ["Paulo orou com fé, e o espinho continuou. Por isso, nunca diga a um doente que ele não foi curado porque não teve fé. Ore com ele, fique perto, e apoie o tratamento."]},
+        {"tipo": "texto", "titulo": "Isso não é aceitar maus-tratos", "paragrafos": ["Ter prazer nas fraquezas não é procurar a dor nem aceitar violência em casa. O próprio Paulo fugiu quando quiseram prendê-lo (11:32-33). Quem corre perigo deve pedir ajuda."]},
+        {"tipo": "texto", "titulo": "Um pai que se gasta", "paragrafos": ["Paulo não queria o dinheiro deles. Queria a eles (12:14). “Me gastarei, e me deixarei gastar por vossas almas” (12:15). Assim é o coração de quem cuida da igreja."]},
+        {"tipo": "verso", "ref": "2 Coríntios 13:5"},
+        {"tipo": "texto", "titulo": "Examinai-vos", "paragrafos": ["Os coríntios pediam provas de Paulo (13:3). Ele responde: examinem a si mesmos (13:5). A pergunta não é para dar medo. Paulo espera que eles vejam que Cristo está neles."]},
+        {"tipo": "passos", "titulo": "Os últimos conselhos", "itens": [{"ref": "13:11", "titulo": "Alegrem-se", "texto": "A carta difícil termina com alegria."}, {"ref": "13:11", "titulo": "Consolem-se", "texto": "É o assunto do começo da carta."}, {"ref": "13:11", "titulo": "Vivam em paz", "texto": "E o Deus de amor e paz estará com vocês."}]},
+        {"tipo": "verso", "ref": "2 Coríntios 13:11"},
+        {"tipo": "verso", "ref": "2 Coríntios 13:14"},
+        {"tipo": "texto", "titulo": "Uma bênção conhecida", "paragrafos": ["Muitas igrejas terminam o culto com esse versículo. Ele junta o Senhor Jesus Cristo, Deus e o Espírito Santo. É um dos textos que os cristãos lembram quando falam da Trindade."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o Senhor respondeu a Paulo?", "resposta": "“Minha graça te basta” (12:9)."}, {"pergunta": "Quem cada um deve examinar?", "resposta": "A si mesmo (13:5)."}]}
+      ]
+    },
+    {
+      "titulo": "O que a carta ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(3:3)", "Ezequiel 36:26", "O coração de carne no lugar do de pedra"], ["(3:6)", "Jeremias 31:31-33", "A nova aliança"], ["(3:13)", "Êxodo 34:33-35", "O véu de Moisés"], ["(4:6)", "Gênesis 1:3", "A luz que brilhou nas trevas"], ["(4:13)", "Salmos 116:10", "Cri, por isso falei"], ["(6:2)", "Isaías 49:8", "O dia da salvação"], ["(6:16)", "Levítico 26:11-12", "Deus mora com o seu povo"], ["(8:15)", "Êxodo 16:18", "O maná repartido"], ["(9:9)", "Salmos 112:9", "Quem dá aos pobres"], ["(10:17)", "Jeremias 9:24", "Orgulhar-se no Senhor"], ["(11:3)", "Gênesis 3:1-6", "A serpente enganou Eva"], ["(13:1)", "Deuteronômio 19:15", "Duas ou três testemunhas"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:4", "titulo": "Deus consola", "texto": "E nos ensina a consolar."}, {"ref": "4:7", "titulo": "Somos vasos de barro", "texto": "O poder é de Deus."}, {"ref": "5:20", "titulo": "Deus quer paz conosco", "texto": "Nós levamos esse convite."}, {"ref": "9:7", "titulo": "Dar com alegria", "texto": "Porque Jesus se deu por nós."}, {"ref": "12:9", "titulo": "A graça basta", "texto": "Mesmo quando o espinho fica."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quem já consolou você num dia difícil?”"}, {"ref": "1:3-4", "titulo": "Leia o começo", "texto": "Para que Deus nos consola?"}, {"ref": "4:7-9", "titulo": "Leia a figura do vaso", "texto": "Mostre um vaso de barro e pergunte: onde está o valor?"}, {"ref": "12:7-10", "titulo": "Leia a oração de Paulo", "texto": "O que Deus tirou? O que Deus deu?"}, {"titulo": "Feche com um passo", "texto": "Cada um escolhe uma pessoa que sofre e faz uma visita nesta semana."}]},
+        {"tipo": "texto", "titulo": "Um só fio", "paragrafos": ["O consolo, o vaso, a oferta e o espinho falam da mesma coisa. Deus age por meio de gente fraca. O maior exemplo é Jesus, que foi crucificado em fraqueza e vive pelo poder de Deus (13:4)."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use “a letra mata” (3:6) para desanimar quem quer estudar.", "Não use 9:6-7 para pressionar ninguém a dar. O texto diz que não deve ser por obrigação.", "Não use a lista de 11:24-27 para dizer que todo cristão precisa sofrer assim.", "Não diga que sabe o que era o espinho. Paulo não contou.", "Quando houver erro na igreja, lembre os dois lados: corrigir (7:8-9) e perdoar (2:7)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde a força de Deus aparece?", "resposta": "Na fraqueza (12:9)."}, {"pergunta": "O que fazemos com o consolo que recebemos?", "resposta": "Consolamos outras pessoas (1:4)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Second Epistle to the Corinthians", "url": "https://en.wikipedia.org/wiki/Second_Epistle_to_the_Corinthians"},
+    {"nome": "Wikipédia em inglês, Roman triumph", "url": "https://en.wikipedia.org/wiki/Roman_triumph"},
+    {"nome": "Wikipédia em inglês, Ancient Roman pottery", "url": "https://en.wikipedia.org/wiki/Ancient_Roman_pottery"},
+    {"nome": "Wikipédia em inglês, Belial", "url": "https://en.wikipedia.org/wiki/Belial"},
+    {"nome": "Wikipédia em inglês, Makkot", "url": "https://en.wikipedia.org/wiki/Makkot"},
+    {"nome": "Wikipédia em inglês, Fasces", "url": "https://en.wikipedia.org/wiki/Fasces"},
+    {"nome": "Wikipédia em inglês, Aretas IV Philopatris", "url": "https://en.wikipedia.org/wiki/Aretas_IV_Philopatris"},
+    {"nome": "Wikipédia em inglês, Thorn in the flesh", "url": "https://en.wikipedia.org/wiki/Thorn_in_the_flesh"}
+  ]
+}
