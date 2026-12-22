@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import { livros, nomeDoLivro } from "./biblia";
+import { COM_ESTUDO } from "./aprofundar";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import { ConteudoDoMapa } from "./MapaDoLivro";
@@ -28,6 +29,9 @@ function Secao({ mapas, nome, cor, icone, ids }: { mapas: Mapas; nome: string; c
     </section>
   );
 }
+
+/** No lugar da frase do material, que fala só da página do mapa. */
+const INDICE = `Antigo Testamento: 39 livros • Novo Testamento: 27 livros • 1 página de mapa para cada um, na ordem da Bíblia. ${COM_ESTUDO.length < 66 ? `${COM_ESTUDO.length} livros já têm` : "Todos têm"} também 5 páginas de estudo.`;
 
 /** O material inteiro: capa, como usar, índice, bônus e os próximos passos. */
 export function TelaMapas() {
@@ -64,7 +68,7 @@ export function TelaMapas() {
             <p>{mapas.uso.nota}</p>
           </details>
 
-          <p className="discreto">{mapas.indice.texto}</p>
+          <p className="discreto">{INDICE}</p>
           {mapas.secoes.map((s) => <Secao key={s.nome} mapas={mapas} nome={s.nome} cor={s.cor} icone={s.icone} ids={s.livros} />)}
           <p className="discreto">{mapas.indice.nota}</p>
 

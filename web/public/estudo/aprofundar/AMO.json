@@ -1,0 +1,85 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Amós, em que época falou e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "AMO-rebanho", "legenda": "Amós cuidava de gado e colhia frutos de sicômoro.", "ref": "7:14"},
+        {"tipo": "texto", "titulo": "Um homem do campo", "paragrafos": ["Amós vivia entre os pastores de Tecoa (1:1). Ele mesmo disse que não era profeta nem filho de profeta. Era criador de gado e colhedor de frutos de sicômoro, uma árvore parecida com a figueira (7:14). Deus o tirou de lá e o mandou falar em Israel (7:15)."]},
+        {"tipo": "verso", "ref": "Amós 1:1-2"},
+        {"tipo": "mapa", "titulo": "Do sul para o norte", "area": [34.2, 31.2, 36.2, 32.7], "rotas": [{"nome": "Caminho provável de Amós", "cor": "#a3271f", "pontos": [[35.255, 31.635], [35.235, 31.775], [35.22, 31.93]]}], "lugares": [{"nome": "Tecoa", "em": [35.255, 31.635], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Betel", "em": [35.22, 31.93], "lado": "d"}, {"nome": "Samaria", "em": [35.19, 32.28], "lado": "e"}], "nota": "Mapa simplificado, com caminho provável. Amós saiu de Tecoa, em Judá, e falou em Betel, no Reino do Norte (7:10-13)."},
+        {"tipo": "texto", "titulo": "Um país rico e injusto", "paragrafos": ["No tempo de Jeroboão, filho de Joás, Israel recuperou terras (2 Reis 14:25). Havia casas de marfim (3:15), camas de luxo e festas (6:4-6). Mas os pobres eram vendidos “por um par de sapatos” (2:6)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Assunto", "Exemplo"], "linhas": [["1 e 2", "Recados a oito povos", "(1:3)"], ["3 a 6", "Avisos a Israel", "(5:24)"], ["7 a 9", "Cinco visões e uma promessa", "(7:8)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O terremoto", "texto": "Amós falou dois anos antes de um terremoto (1:1). Zacarias ainda lembrava dele muito tempo depois (Zacarias 14:5). Em Hazor e em Laquis, arqueólogos acharam camadas de destruição que muitos ligam a esse tremor, por volta de 760 antes de Cristo.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O selo de um servo do rei", "texto": "Em 1904, acharam em Megido um selo com um leão rugindo e as palavras “de Sema, servo de Jeroboão”. É do século oitavo antes de Cristo, e costuma ser ligado ao Jeroboão do tempo de Amós.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual era o trabalho de Amós?", "resposta": "Criador de gado e colhedor de frutos de sicômoro (7:14)."}, {"pergunta": "Em que reino ele foi pregar?", "resposta": "No Reino do Norte, em Betel (7:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O leão rugiu",
+      "objetivo": "Ler os recados às nações e a Israel, nos capítulos 1 a 4.",
+      "blocos": [
+        {"tipo": "cena", "de": "AMO-leao", "legenda": "O leão ruge. Quem não vai temer?", "ref": "3:8"},
+        {"tipo": "texto", "titulo": "Um círculo que se fecha", "paragrafos": ["Amós começa pelos vizinhos: Damasco, Gaza, Tiro, Edom, Amom e Moabe. Depois fala de Judá. Quem ouvia em Israel devia concordar com tudo. Então chega a vez deles (2:6)."]},
+        {"tipo": "tabela", "titulo": "Os oito povos", "colunas": ["Povo", "Acusação", "Onde ler"], "linhas": [["Damasco", "Crueldade contra Gileade", "(1:3)"], ["Gaza", "Levou um povo inteiro como escravo", "(1:6)"], ["Tiro", "Entregou cativos e esqueceu o pacto", "(1:9)"], ["Edom", "Perseguiu o irmão", "(1:11)"], ["Amom", "Violência na guerra para ganhar terra", "(1:13)"], ["Moabe", "Queimou os ossos de um rei", "(2:1)"], ["Judá", "Rejeitou a lei do SENHOR", "(2:4)"], ["Israel", "Vendeu o justo e o pobre", "(2:6)"]]},
+        {"tipo": "mapa", "titulo": "As nações dos capítulos 1 e 2", "area": [33.4, 30, 37.4, 34.2], "rotas": [], "lugares": [{"nome": "Damasco", "em": [36.3, 33.51], "lado": "e"}, {"nome": "Tiro", "em": [35.2, 33.27], "lado": "e"}, {"nome": "Gaza", "em": [34.46, 31.5], "lado": "e"}, {"nome": "Rabá", "em": [35.93, 31.95], "lado": "d"}, {"nome": "Moabe", "em": [35.75, 31.35], "lado": "d"}, {"nome": "Bosra", "em": [35.6, 30.73], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Samaria", "em": [35.19, 32.28], "lado": "d"}], "nota": "Mapa simplificado. Rabá era a capital de Amom, e Bosra, uma cidade de Edom. Jerusalém era a capital de Judá, e Samaria, a de Israel."},
+        {"tipo": "verso", "ref": "Amós 2:6-7"},
+        {"tipo": "texto", "titulo": "Escolhido para dar exemplo", "paragrafos": ["“Somente reconheci a vós mesmos de todas as famílias da terra; por isso punirei” (3:2). Ser povo de Deus não era licença para o mal. Era mais responsabilidade."]},
+        {"tipo": "passos", "titulo": "Cinco avisos que o povo não ouviu", "itens": [{"ref": "4:6", "titulo": "Fome", "texto": "“contudo não vos convertestes a mim”"}, {"ref": "4:7-8", "titulo": "Falta de chuva", "texto": "Choveu numa cidade e não em outra."}, {"ref": "4:9", "titulo": "Pragas nas plantas", "texto": "O gafanhoto comeu vinhas e figueiras."}, {"ref": "4:10", "titulo": "Peste e guerra", "texto": "Os rapazes morreram à espada."}, {"ref": "4:11", "titulo": "Destruição", "texto": "Como Sodoma e Gomorra."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos povos recebem recado nos capítulos 1 e 2?", "resposta": "Oito, contando Judá e Israel."}, {"pergunta": "Por que Israel seria punido?", "resposta": "Por seus pecados. Quem conhecia a Deus tinha mais responsabilidade (3:2)."}]}
+      ]
+    },
+    {
+      "titulo": "Corra a justiça",
+      "objetivo": "Entender o que Deus cobrou da religião e do comércio.",
+      "blocos": [
+        {"tipo": "cena", "de": "AMO-marfim", "legenda": "Camas de marfim, harpa e vinho, sem ligar para a ruína do povo.", "ref": "6:4-6"},
+        {"tipo": "texto", "titulo": "Conforto sem compaixão", "paragrafos": ["O erro não era ter cama ou música. Era não se importar: “não se afligem pela ruína de José” (6:6). José, aqui, é um nome para Israel."]},
+        {"tipo": "verso", "ref": "Amós 5:21-24"},
+        {"tipo": "cena", "de": "AMO-ribeiro", "legenda": "Corra a justiça como um ribeiro impetuoso.", "ref": "5:24"},
+        {"tipo": "texto", "titulo": "Culto que Deus não aceita", "paragrafos": ["Havia festa, oferta e cântico. Faltava justiça. Deus chegou a dizer: “Afasta de mim os teus muitos cânticos” (5:23). Ele não é contra o louvor. É contra usar o louvor para cobrir a maldade."]},
+        {"tipo": "cena", "de": "AMO-balanca", "legenda": "Comerciantes diminuem a medida e enganam os pobres.", "ref": "8:5-6"},
+        {"tipo": "passos", "titulo": "Onde estava a injustiça", "itens": [{"ref": "2:8", "titulo": "No empréstimo", "texto": "Ficavam com a roupa dada em garantia."}, {"ref": "5:11", "titulo": "Nos impostos", "texto": "Tiravam trigo do pobre."}, {"ref": "5:12", "titulo": "No tribunal", "texto": "Aceitavam suborno."}, {"ref": "8:5", "titulo": "No comércio", "texto": "Mediam errado e subiam o preço."}]},
+        {"tipo": "texto", "titulo": "Três convites", "paragrafos": ["No meio dos avisos, Deus ainda chama: “Buscai-me, e vivereis” (5:4), “Buscai ao SENHOR, e vivereis” (5:6) e “Buscai o bem, e não o mal, para que vivais” (5:14)."]},
+        {"tipo": "texto", "titulo": "O dia do SENHOR", "paragrafos": ["O povo esperava esse dia como festa. Amós avisa que, para quem pratica o mal, ele será trevas, e não luz (5:18-20)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que deve correr como um ribeiro?", "resposta": "A justiça (5:24)."}, {"pergunta": "O que os comerciantes esperavam passar logo?", "resposta": "A lua nova e o sábado, para voltar a vender (8:5)."}]}
+      ]
+    },
+    {
+      "titulo": "As visões e a promessa",
+      "objetivo": "Percorrer os capítulos 7 a 9.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "As cinco visões", "colunas": ["O que Amós viu", "O que aconteceu", "Onde ler"], "linhas": [["Gafanhotos", "Amós pediu perdão, e Deus parou", "(7:1-3)"], ["Fogo", "Amós pediu de novo, e Deus parou", "(7:4-6)"], ["Um prumo", "O povo foi medido e estava torto", "(7:7-9)"], ["Um cesto de frutos de verão", "“Chegou o fim”", "(8:1-3)"], ["O Senhor sobre o altar", "O santuário é derrubado", "(9:1-4)"]]},
+        {"tipo": "cena", "de": "AMO-prumo", "legenda": "O prumo mostra se o muro está reto.", "ref": "7:7-8"},
+        {"tipo": "texto", "titulo": "Um profeta que pede pelo povo", "paragrafos": ["Antes de anunciar o castigo, Amós orou: “como Jacó poderá sobreviver? Pois é pequeno” (7:2). Quem fala de pecado precisa também orar por quem pecou."]},
+        {"tipo": "verso", "ref": "Amós 7:12-15"},
+        {"tipo": "texto", "titulo": "Mandado embora", "paragrafos": ["Amazias, sacerdote de Betel, disse que Amós fosse ganhar o pão em Judá. Para ele, aquele era “o santuário do rei” (7:13). Amós respondeu que não estava ali por profissão. Deus o tinha enviado."]},
+        {"tipo": "cena", "de": "AMO-cesto", "legenda": "O cesto de frutos maduros: chegou o fim da estação.", "ref": "8:1-2"},
+        {"tipo": "texto", "titulo": "Um jogo de palavras", "paragrafos": ["Em hebraico, “frutos de verão” e “fim” têm sons parecidos: qáyits e qets. Quem ouvia percebia na hora (8:2)."]},
+        {"tipo": "texto", "titulo": "Outra fome", "paragrafos": ["Amós fala de uma fome que não é de pão, mas de ouvir a palavra do SENHOR (8:11). Quem não quis ouvir um dia vai procurar."]},
+        {"tipo": "verso", "ref": "Amós 9:11-15"},
+        {"tipo": "texto", "titulo": "A última palavra é esperança", "paragrafos": ["Depois de tantos avisos, Deus promete levantar a tenda caída de Davi, reconstruir cidades e plantar de novo o seu povo (9:11-15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Amós fez nas duas primeiras visões?", "resposta": "Pediu a Deus pelo povo (7:2, 5)."}, {"pergunta": "O que Deus promete levantar?", "resposta": "A tenda caída de Davi (9:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Amós ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "5:24", "titulo": "Fé e justiça andam juntas", "texto": "Uma não substitui a outra."}, {"ref": "9:7", "titulo": "Deus cuida de todas as nações", "texto": "Ele também guiou outros povos."}, {"ref": "3:7", "titulo": "Deus avisa antes", "texto": "Fala por seus servos, os profetas."}, {"ref": "7:15", "titulo": "Deus chama gente comum", "texto": "Do rebanho para a pregação."}]},
+        {"tipo": "tabela", "titulo": "Amós e o Novo Testamento", "colunas": ["Em Amós", "Em outro livro", "O que é dito"], "linhas": [["(9:11-12)", "Atos 15:15-18", "A igreja recebe pessoas de todas as nações"], ["(5:25-27)", "Atos 7:42-43", "Estêvão lembra os ídolos do deserto"], ["(2:6-7)", "Tiago 2:1-4", "Não tratar mal o pobre"], ["(8:4-6)", "Tiago 5:1-6", "Aviso aos ricos que exploram"]]},
+        {"tipo": "texto", "titulo": "Amós na primeira reunião da igreja", "paragrafos": ["Em Jerusalém, os apóstolos discutiam se quem não era judeu podia entrar na igreja sem virar judeu. Tiago citou Amós 9 para mostrar que Deus já tinha prometido incluir as nações (Atos 15:13-19)."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já foi enganado numa compra? Como se sentiu?”"}, {"ref": "8:4-6", "titulo": "Leia os comerciantes", "texto": "Que enganos parecidos existem hoje?"}, {"ref": "5:21-24", "titulo": "Leia o que Deus rejeita", "texto": "Por que Deus não quis os cânticos?"}, {"ref": "7:10-15", "titulo": "Leia o conflito", "texto": "O que Amós respondeu?"}, {"titulo": "Feche com um passo", "texto": "Faça nesta semana um ato de justiça: pague o que deve ou ajude alguém a ser ouvido."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Amós não ensina que todo rico é mau nem que todo pobre é bom. Ele condena a exploração e a indiferença.", "Não use Amós para atacar um partido ou defender outro. Ele cobrou do próprio povo de Deus, dos juízes, dos comerciantes e do rei.", "A frase “vacas de Basã” (4:1) fala de mulheres ricas que oprimiam os pobres. Não é apelido para usar com ninguém."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Onde ficava Tecoa?", "texto": "A maioria aponta uma cidade ao sul de Jerusalém. Um estudioso defende que seria outra Tecoa, na Galileia, no Reino do Norte.", "fontes": [2]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Tudo é de Amós?", "texto": "O livro costuma ser datado de cerca de 750 antes de Cristo. Alguns estudiosos pensam que o título e a história com Amazias foram escritos mais tarde.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem citou Amós na reunião de Jerusalém?", "resposta": "Tiago (Atos 15:13-18)."}, {"pergunta": "Amós era profeta de profissão?", "resposta": "Não. Deus o chamou enquanto ele cuidava do gado (7:14-15)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Amos", "url": "https://en.wikipedia.org/wiki/Book_of_Amos"},
+    {"nome": "Wikipédia em inglês, Amos (prophet)", "url": "https://en.wikipedia.org/wiki/Amos_(prophet)"},
+    {"nome": "Wikipédia em inglês, Jeroboam II", "url": "https://en.wikipedia.org/wiki/Jeroboam_II"}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Ezequiel, onde ele vivia e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "EZE-visao", "legenda": "Quatro seres com asas, rodas cheias de olhos e um trono acima.", "ref": "1:4-28"},
+        {"tipo": "texto", "titulo": "Um sacerdote longe do templo", "paragrafos": ["Ezequiel era sacerdote, filho de Buzi (1:3). Foi levado para a Babilônia junto com o rei Joaquim, também chamado Jeconias, e morava com outros exilados junto ao rio Quebar (1:1-3; 3:15). Ali, longe do templo, Deus falou com ele."]},
+        {"tipo": "verso", "ref": "Ezequiel 1:1-3"},
+        {"tipo": "texto", "titulo": "Uma visão difícil de descrever", "paragrafos": ["Ezequiel viu quatro seres, cada um com quatro rostos e quatro asas: homem, leão, boi e águia (1:6-10). Ao lado deles havia rodas, e acima, um trono. Ele repete “semelhança” e “aparência” porque faltam palavras. O recado é claro: Deus não ficou preso em Jerusalém. Ele estava também na Babilônia."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Assunto", "Exemplo"], "linhas": [["1 a 24", "Avisos a Judá e Jerusalém, antes da queda", "(5:5)"], ["25 a 32", "Recados às nações vizinhas", "(26:3)"], ["33 a 48", "Esperança depois da queda", "(36:26)"]]},
+        {"tipo": "linha", "titulo": "As datas de Ezequiel", "itens": [{"quando": "597", "nome": "O rei e muitos do povo são levados para a Babilônia", "ref": "1:2"}, {"quando": "593", "nome": "A primeira visão", "ref": "1:1-3"}, {"quando": "587 ou 586", "nome": "Jerusalém cai, e a notícia chega ao profeta", "ref": "33:21"}, {"quando": "573", "nome": "A visão do novo templo", "ref": "40:1"}, {"quando": "571", "nome": "O último recado com data", "ref": "29:17"}], "nota": "O livro conta os anos a partir do exílio do rei. Datas aproximadas, antes de Cristo."},
+        {"tipo": "mapa", "titulo": "Do lar ao exílio", "area": [33, 30.2, 46.8, 38], "rotas": [{"nome": "Caminho provável dos exilados", "cor": "#a3271f", "pontos": [[35.235, 31.775], [36.3, 33.51], [36.75, 35.13], [38.0, 36.3], [40.1, 35.3], [42.0, 34.2], [44.42, 32.54]]}], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "b"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "c"}, {"nome": "Nipur", "em": [45.23, 32.13], "lado": "b"}], "nota": "Mapa simplificado, com caminho provável. Os estudiosos põem o rio Quebar perto de Nipur. O lugar exato de Tel-Abibe (3:15) não foi achado."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rio Quebar", "texto": "Tabuinhas de barro achadas em Nipur, do século quinto antes de Cristo, citam um canal com nome parecido, Kabaru. Ele fazia parte de uma rede de canais usada para regar a terra e transportar cargas.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ezequiel era, além de profeta?", "resposta": "Sacerdote (1:3)."}, {"pergunta": "Que rostos tinha cada um dos seres?", "resposta": "De homem, de leão, de boi e de águia (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "O chamado e os sinais",
+      "objetivo": "Ver como Ezequiel foi enviado e os sinais que ele fez antes da queda.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Ezequiel 3:1-3"},
+        {"tipo": "cena", "de": "EZE-rolo", "legenda": "Ezequiel come o rolo, e ele é doce como o mel.", "ref": "3:3"},
+        {"tipo": "texto", "titulo": "Primeiro para dentro, depois para fora", "paragrafos": ["O rolo tinha “lamentações, suspiros, e ais” (2:10). Mesmo assim foi doce na boca. Antes de falar, o profeta precisava receber a palavra dentro de si."]},
+        {"tipo": "cena", "de": "EZE-vigia", "legenda": "O vigia toca a trombeta quando o perigo chega.", "ref": "33:2-6"},
+        {"tipo": "texto", "titulo": "O vigia", "paragrafos": ["Deus pôs Ezequiel como vigia da casa de Israel (3:17). O vigia não obriga ninguém a se salvar. O dever dele é avisar (3:18-19)."]},
+        {"tipo": "tabela", "titulo": "Recados sem palavras", "colunas": ["O que ele fez", "O que queria dizer", "Onde ler"], "linhas": [["Desenhou Jerusalém num tijolo e a cercou", "A cidade seria cercada", "(4:1-3)"], ["Deitou-se de um lado e depois do outro", "Os anos de culpa de Israel e de Judá", "(4:4-6)"], ["Comeu e bebeu por medida", "A fome durante o cerco", "(4:9-17)"], ["Cortou o cabelo e a barba e dividiu em partes", "O que aconteceria com os moradores", "(5:1-4)"], ["Saiu com a bagagem por um buraco na parede", "A partida para o exílio", "(12:3-7)"]]},
+        {"tipo": "cena", "de": "EZE-tijolo", "legenda": "Com um tijolo e uma chapa de ferro, ele mostra o cerco de Jerusalém.", "ref": "4:1-3"},
+        {"tipo": "texto", "titulo": "A glória vai embora", "paragrafos": ["Em visão, Ezequiel viu ídolos dentro do templo (8:9-12). Depois viu a glória do SENHOR sair da casa, parar na porta e seguir para o monte ao oriente (10:18-19; 11:23). O templo já estava vazio antes de cair."]},
+        {"tipo": "texto", "titulo": "Um dia muito triste", "paragrafos": ["A mulher de Ezequiel morreu, e Deus mandou que ele não fizesse o luto de costume (24:16-18). Foi um sinal: o povo também perderia o que mais amava, o templo (24:21). O texto não diz que a dor dele era pequena. Manda que ele gema em silêncio (24:17)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é o dever do vigia?", "resposta": "Avisar do perigo (3:17-19)."}, {"pergunta": "O que Ezequiel desenhou no tijolo?", "resposta": "A cidade de Jerusalém (4:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Cada um responde por si",
+      "objetivo": "Ler os recados sobre culpa, mudança de vida e as nações.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um ditado antigo", "paragrafos": ["O povo dizia que os pais comeram uvas verdes, e os dentes dos filhos é que se estragaram (18:2). Queriam dizer: “A culpa é dos nossos pais, não há nada a fazer”."]},
+        {"tipo": "verso", "ref": "Ezequiel 18:20-23"},
+        {"tipo": "texto", "titulo": "A porta está aberta", "paragrafos": ["Deus não quer a morte do perverso. Quer que ele mude de caminho e viva (18:23; 33:11). O passado da família não prende ninguém, e o passado da própria pessoa também não precisa prender."]},
+        {"tipo": "passos", "titulo": "Imagens fortes dos capítulos 13 a 24", "itens": [{"ref": "13:10-12", "titulo": "A parede mal rebocada", "texto": "Profetas que diziam paz quando não havia paz."}, {"ref": "15:1-8", "titulo": "A madeira da videira", "texto": "Sem fruto, ela não serve para mais nada."}, {"ref": "16:1-14", "titulo": "A menina abandonada", "texto": "Deus a encontrou, cuidou dela e a fez rainha."}, {"ref": "17:22-24", "titulo": "O ramo de cedro", "texto": "Deus planta um raminho que vira árvore grande."}, {"ref": "22:30", "titulo": "A brecha no muro", "texto": "Deus procurou alguém que ficasse ali e não achou."}]},
+        {"tipo": "tabela", "titulo": "Recados às nações", "colunas": ["Nação", "Motivo ou recado", "Onde ler"], "linhas": [["Amom", "Zombou quando o templo foi profanado", "(25:3)"], ["Tiro", "Achou que ia lucrar com a queda de Jerusalém", "(26:2)"], ["O príncipe de Tiro", "Disse: “Eu sou um deus”", "(28:2)"], ["Egito", "O faraó dizia que o rio era dele", "(29:3)"]]},
+        {"tipo": "texto", "titulo": "Quem é o rei de Tiro?", "paragrafos": ["O capítulo 28 fala de um rei orgulhoso e cita o Éden (28:12-13). Muitos cristãos leem ali também a queda de Satanás. O texto, porém, diz que o recado é para o rei de Tiro. Ao ensinar, comece pelo que está escrito."]},
+        {"tipo": "texto", "titulo": "A notícia chega", "paragrafos": ["Um homem que escapou contou: “A cidade já foi ferida” (33:21). O que Ezequiel avisava havia anos tinha acontecido. A partir daqui, o livro muda de tom e passa a falar de esperança."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como viviam os exilados", "texto": "Cerca de duzentas tabuinhas de barro falam de judeus que viviam na Babilônia nos séculos sexto e quinto antes de Cristo. Um dos lugares se chamava “cidade de Judá”. Eles arrendavam terras, plantavam tâmaras e cevada e prestavam serviços ao rei. Não se sabe onde as tabuinhas foram desenterradas, e por isso o estudo delas pede cuidado.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rei Jeconias nos recibos", "texto": "Em Babilônia, perto do portão de Istar, acharam tabuinhas que registram porções de azeite para Jeconias, rei de Judá, e seus cinco filhos. São do tempo de Ezequiel.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O filho paga pela maldade do pai?", "resposta": "Não. Cada um responde por si (18:20)."}, {"pergunta": "O que Deus prefere: a morte do ímpio ou a sua mudança?", "resposta": "Que ele se converta e viva (18:23)."}]}
+      ]
+    },
+    {
+      "titulo": "Deus promete vida nova",
+      "objetivo": "Percorrer os capítulos 34 a 48: o pastor, o coração novo, os ossos e o rio.",
+      "blocos": [
+        {"tipo": "cena", "de": "EZE-pastor", "legenda": "O pastor busca a perdida e cuida da ferida.", "ref": "34:16"},
+        {"tipo": "texto", "titulo": "Pastores que só cuidavam de si", "paragrafos": ["Os líderes comiam a gordura, vestiam a lã e não cuidavam das ovelhas (34:2-4). Deus diz: “eu mesmo, procurarei minhas ovelhas” (34:11). E promete um só pastor, da família de Davi (34:23)."]},
+        {"tipo": "verso", "ref": "Ezequiel 36:25-27"},
+        {"tipo": "cena", "de": "EZE-ossos", "legenda": "No vale, os ossos secos se juntam e voltam a viver.", "ref": "37:7-10"},
+        {"tipo": "texto", "titulo": "O vale dos ossos", "paragrafos": ["O próprio texto explica a visão: os ossos são a casa de Israel, que dizia “nossa esperança pereceu” (37:11). Deus promete abrir as sepulturas e levar o povo de volta à sua terra (37:12-14)."]},
+        {"tipo": "verso", "ref": "Ezequiel 37:3-6"},
+        {"tipo": "passos", "titulo": "Os últimos capítulos", "itens": [{"ref": "37:15-22", "titulo": "Duas varas viram uma", "texto": "Judá e Israel serão um só povo."}, {"ref": "38:1-39:29", "titulo": "Gogue, da terra de Magogue", "texto": "Um ataque enorme, que Deus derrota."}, {"ref": "40:1-5", "titulo": "Um templo medido", "texto": "Um homem com uma cana mede cada parte."}, {"ref": "43:1-5", "titulo": "A glória volta", "texto": "Entra pela porta do oriente."}, {"ref": "47:1-12", "titulo": "O rio", "texto": "Sai do templo e leva vida até o mar."}, {"ref": "48:35", "titulo": "O nome da cidade", "texto": "“O SENHOR Está Ali.”"}]},
+        {"tipo": "cena", "de": "EZE-rio", "legenda": "A água sai do templo, vira um rio e faz a terra viver.", "ref": "47:1-12"},
+        {"tipo": "texto", "titulo": "Quanto mais longe, mais fundo", "paragrafos": ["A água chega aos tornozelos, aos joelhos, à cintura, e depois só se passa a nado (47:3-5). Onde o rio passa, tudo vive (47:9)."]},
+        {"tipo": "texto", "titulo": "O que ainda se discute", "paragrafos": ["Alguns cristãos esperam que esse templo seja construído um dia. Outros leem os capítulos 40 a 48 como um quadro da presença de Deus com o seu povo. Sobre Gogue também há várias explicações. O livro não dá uma data. Evite ligar esses nomes a países de hoje como se fosse certo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus tira e o que Deus dá em 36:26?", "resposta": "Tira o coração de pedra e dá um coração de carne."}, {"pergunta": "O que os ossos representam?", "resposta": "Toda a casa de Israel (37:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Ezequiel ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "11:16", "titulo": "Deus vai junto", "texto": "Ele foi santuário para o povo no exílio."}, {"ref": "18:30-32", "titulo": "É possível mudar", "texto": "“convertei-vos, pois, e vivereis.”"}, {"ref": "36:26-27", "titulo": "Mudança por dentro", "texto": "Coração novo e o Espírito de Deus."}, {"ref": "36:23", "titulo": "Saberão que eu sou o SENHOR", "texto": "Uma frase que o livro repete muito."}]},
+        {"tipo": "tabela", "titulo": "Ezequiel e o Novo Testamento", "colunas": ["Em Ezequiel", "Em outro livro", "O que é dito"], "linhas": [["(34:11-16)", "João 10:11-16", "O bom Pastor"], ["(34:16)", "Lucas 19:10", "Buscar o que se perdeu"], ["(36:25-27)", "João 3:5", "Nascer da água e do Espírito"], ["(37:27)", "2 Coríntios 6:16", "Deus mora com o seu povo"], ["(1:10)", "Apocalipse 4:7", "Leão, boi, homem e águia"], ["(3:3)", "Apocalipse 10:9-10", "O livro doce como mel"], ["(38:2)", "Apocalipse 20:8", "Gogue e Magogue"], ["(47:12)", "Apocalipse 22:1-2", "O rio e as folhas que curam"]]},
+        {"tipo": "texto", "titulo": "Ouvir não é o mesmo que obedecer", "paragrafos": ["O povo gostava de ouvir Ezequiel como quem ouve um bom cantor. Ouvia e não praticava (33:31-32). É um aviso para quem prega e para quem escuta."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você faria se perdesse sua casa e sua igreja no mesmo dia?”"}, {"ref": "1:1-3", "titulo": "Situe a turma", "texto": "Mostre no mapa onde Ezequiel estava."}, {"ref": "37:1-14", "titulo": "Leia o vale dos ossos", "texto": "O que parecia sem jeito? O que Deus fez?"}, {"ref": "36:26-27", "titulo": "Leia a promessa", "texto": "O que é um coração de pedra?"}, {"titulo": "Feche com um passo", "texto": "Ore por alguém que perdeu a esperança e procure essa pessoa."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Os capítulos 16 e 23 falam de infidelidade com palavras muito fortes. Não são para crianças. Com adultos, prepare antes e explique que são comparações sobre a nação.", "O capítulo 18 não apaga o sofrimento que passa de pai para filho. Ele diz que a culpa não passa.", "A ordem de não fazer luto (24:16-17) foi um sinal só para Ezequiel. Quem perdeu alguém pode e deve chorar."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "A maioria dos estudiosos aceita que o livro vem mesmo de Ezequiel, com acréscimos feitos por seguidores. Uma tradição judaica diz que os homens da Grande Assembleia o puseram por escrito. A tradução grega antiga é um pouco mais curta que o texto hebraico.", "fontes": [1]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O túmulo de Ezequiel", "texto": "A Bíblia não conta como ele morreu. Uma tradição mostra o túmulo dele em al-Kifl, no Iraque, perto da antiga Babilônia. Outra aponta um lugar na Turquia.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem são os maus pastores do capítulo 34?", "resposta": "Os líderes de Israel, que só cuidavam de si (34:2)."}, {"pergunta": "Que promessa de Ezequiel lembra João 3:5?", "resposta": "A água pura e o Espírito novo (36:25-27)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Ezekiel", "url": "https://en.wikipedia.org/wiki/Book_of_Ezekiel"},
+    {"nome": "Wikipédia em inglês, Ezekiel", "url": "https://en.wikipedia.org/wiki/Ezekiel"},
+    {"nome": "Wikipédia em inglês, Tel Abib", "url": "https://en.wikipedia.org/wiki/Tel_Abib"},
+    {"nome": "Wikipédia em inglês, Al-Yahudu Tablets", "url": "https://en.wikipedia.org/wiki/Al-Yahudu_Tablets"},
+    {"nome": "Wikipédia em inglês, Jehoiachin's Rations Tablets", "url": "https://en.wikipedia.org/wiki/Jehoiachin%27s_Rations_Tablets"}
+  ]
+}

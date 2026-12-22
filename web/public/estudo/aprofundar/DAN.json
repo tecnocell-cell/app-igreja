@@ -1,0 +1,89 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Daniel, onde a história se passa e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "DAN-legumes", "legenda": "Daniel e os amigos pedem legumes e água.", "ref": "1:12"},
+        {"tipo": "texto", "titulo": "Quatro jovens numa terra estranha", "paragrafos": ["Nabucodonosor levou de Judá rapazes de famílias importantes para servir no palácio (1:1-4). Quatro deles são Daniel, Ananias, Misael e Azarias. Na Babilônia, receberam outros nomes: Beltessazar, Sadraque, Mesaque e Abednego (1:6-7)."]},
+        {"tipo": "verso", "ref": "Daniel 1:8-9"},
+        {"tipo": "texto", "titulo": "Firme e educado", "paragrafos": ["Daniel decidiu não se contaminar com a comida do rei. Mas não fez escândalo: pediu com respeito e propôs um teste de dez dias (1:8-13). No fim, os quatro estavam com aparência melhor (1:15)."]},
+        {"tipo": "tabela", "titulo": "O livro em duas partes", "colunas": ["Capítulos", "O que há", "Exemplo"], "linhas": [["1 a 6", "Histórias de Daniel e dos amigos na corte", "(6:16)"], ["7 a 12", "Visões que Daniel recebeu", "(7:13)"]]},
+        {"tipo": "linha", "titulo": "Os reis do livro", "itens": [{"quando": "Capítulos 1 a 4", "nome": "Nabucodonosor, da Babilônia", "ref": "1:1"}, {"quando": "Capítulo 5", "nome": "Belsazar, na última noite da Babilônia", "ref": "5:30"}, {"quando": "Capítulos 6 e 9", "nome": "Dario, o medo", "ref": "5:31"}, {"quando": "Capítulo 10", "nome": "Ciro, rei da Pérsia", "ref": "10:1"}], "nota": "O livro não segue sempre a ordem do tempo: os capítulos 7 e 8 voltam ao reinado de Belsazar."},
+        {"tipo": "mapa", "titulo": "Os lugares de Daniel", "area": [33, 29.4, 50, 37.4], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "c"}, {"nome": "Susã", "em": [48.26, 32.19], "lado": "c"}], "nota": "Mapa simplificado. Daniel foi levado de Jerusalém para a Babilônia (1:1-6). Numa visão, ele se viu em Susã (8:2). Hoje a Babilônia fica no Iraque, e Susã, no Irã."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Duas línguas no mesmo livro", "texto": "O capítulo 1 e os capítulos 8 a 12 estão em hebraico. Do meio de 2:4 até o fim do capítulo 7, o livro está em aramaico, uma língua muito usada naquela região.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Daniel pediu para comer e beber?", "resposta": "Legumes e água (1:12)."}, {"pergunta": "Quantos dias durou o teste?", "resposta": "Dez (1:14)."}]}
+      ]
+    },
+    {
+      "titulo": "Nabucodonosor aprende",
+      "objetivo": "Ler os capítulos 2 a 4: a estátua, a fornalha e a árvore.",
+      "blocos": [
+        {"tipo": "cena", "de": "DAN-estatua", "legenda": "A estátua do sonho e a pedra que a derruba.", "ref": "2:31-35"},
+        {"tipo": "texto", "titulo": "Um sonho que ninguém sabia", "paragrafos": ["O rei queria que os sábios contassem o sonho e a explicação (2:5). Daniel chamou os amigos para orar (2:17-18). Deus mostrou o mistério, e Daniel agradeceu antes de ir ao rei (2:19-23)."]},
+        {"tipo": "tabela", "titulo": "A estátua", "colunas": ["Parte", "Material", "Explicação do texto"], "linhas": [["Cabeça", "Ouro", "Nabucodonosor (2:38)"], ["Peito e braços", "Prata", "Outro reino, inferior (2:39)"], ["Ventre e coxas", "Bronze", "O terceiro reino (2:39)"], ["Pernas e pés", "Ferro, e nos pés também barro", "O quarto reino, forte e frágil (2:40-42)"], ["A pedra", "Cortada sem mãos", "O reino que Deus levanta (2:44-45)"]]},
+        {"tipo": "verso", "ref": "Daniel 2:44"},
+        {"tipo": "cena", "de": "DAN-fornalha", "legenda": "O rei vê quatro homens soltos no meio do fogo.", "ref": "3:24-25"},
+        {"tipo": "verso", "ref": "Daniel 3:16-18"},
+        {"tipo": "texto", "titulo": "“E se não”", "paragrafos": ["Os três sabiam que Deus podia livrar. E disseram que, mesmo sem o livramento, não adorariam a estátua (3:17-18). A fé deles não dependia do resultado."]},
+        {"tipo": "cena", "de": "DAN-arvore", "legenda": "A árvore grande do sonho abriga aves e animais.", "ref": "4:10-12"},
+        {"tipo": "passos", "titulo": "O rei orgulhoso", "itens": [{"ref": "4:10-14", "titulo": "O sonho", "texto": "Uma árvore enorme é cortada."}, {"ref": "4:27", "titulo": "O conselho", "texto": "Daniel pede que o rei tenha misericórdia dos pobres."}, {"ref": "4:30", "titulo": "O orgulho", "texto": "“Não é esta a grande Babilônia, que eu edifiquei”"}, {"ref": "4:33", "titulo": "A queda", "texto": "Ele vive como os animais do campo."}, {"ref": "4:34-37", "titulo": "A volta", "texto": "Levanta os olhos ao céu e louva a Deus."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade que ele construiu", "texto": "Nabucodonosor mandou fazer em Babilônia o portão de Istar, de tijolos azuis, com figuras de touros, leões e dragões. A parte da frente foi remontada e está num museu de Berlim.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é a cabeça de ouro?", "resposta": "Nabucodonosor (2:38)."}, {"pergunta": "Quantos homens o rei viu na fornalha?", "resposta": "Quatro, soltos e sem dano (3:25)."}]}
+      ]
+    },
+    {
+      "titulo": "A parede e os leões",
+      "objetivo": "Ler os capítulos 5 e 6 e ver o que a história de fora conta.",
+      "blocos": [
+        {"tipo": "cena", "de": "DAN-parede", "legenda": "Dedos de uma mão escrevem na parede do palácio.", "ref": "5:5"},
+        {"tipo": "texto", "titulo": "A festa de Belsazar", "paragrafos": ["O rei bebeu vinho nos vasos tirados do templo e louvou deuses de ouro e de pedra (5:2-4). Então apareceu a escrita."]},
+        {"tipo": "tabela", "titulo": "O que estava escrito", "colunas": ["Palavra", "Explicação de Daniel"], "linhas": [["MENE", "Deus contou o reino e o acabou (5:26)"], ["TEQUEL", "Foi pesado e achado em falta (5:27)"], ["PERES", "O reino foi dividido e entregue a medos e persas (5:28)"]]},
+        {"tipo": "texto", "titulo": "Ele sabia", "paragrafos": ["Daniel lembrou ao rei o que tinha acontecido com Nabucodonosor e disse que ele não se humilhou “mesmo sabendo de tudo isto” (5:22). Naquela noite, Belsazar foi morto (5:30)."]},
+        {"tipo": "cena", "de": "DAN-janela", "legenda": "Daniel ora de joelhos, com as janelas abertas para Jerusalém.", "ref": "6:10"},
+        {"tipo": "verso", "ref": "Daniel 6:10"},
+        {"tipo": "cena", "de": "DAN-leoes", "legenda": "Na cova, os leões não fazem mal a Daniel.", "ref": "6:22"},
+        {"tipo": "texto", "titulo": "Sem nada para acusar", "paragrafos": ["Os inimigos procuraram um erro no trabalho de Daniel e não acharam (6:4). Só podiam atacar a sua fé. Daniel não mudou o costume: continuou orando três vezes ao dia (6:10)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem era Belsazar?", "texto": "Textos da Babilônia mostram que Belsazar existiu. Era filho do rei Nabonido e cuidou do governo enquanto o pai passou cerca de dez anos fora. Esses textos o chamam de príncipe herdeiro, não de rei. Daniel o chama de filho de Nabucodonosor (5:22). Talvez fosse neto dele, mas isso não é certo.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A queda da cidade", "texto": "Os persas entraram na Babilônia em outubro de 539 antes de Cristo. As crônicas da Babilônia dizem que foi sem batalha. Escritores gregos falam de um cerco.", "fontes": [4]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem foi Dario, o medo?", "texto": "Nenhum texto fora da Bíblia fala de um rei Dario, o medo, entre Belsazar e Ciro. A maioria dos estudiosos o vê como personagem literário. Outros pensam que era um segundo nome de Ciro ou de um governador dele, como Gubaru. A questão está em aberto.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Daniel fazia três vezes ao dia?", "resposta": "Orava e dava graças a Deus (6:10)."}, {"pergunta": "Quem fechou a boca dos leões?", "resposta": "O anjo que Deus enviou (6:22)."}]}
+      ]
+    },
+    {
+      "titulo": "As visões",
+      "objetivo": "Conhecer os capítulos 7 a 12 e separar o que o texto diz do que ainda se discute.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "O que Daniel viu", "itens": [{"ref": "7:1-8", "titulo": "Quatro animais", "texto": "Um como leão, outro como urso, outro como leopardo e um quarto, terrível."}, {"ref": "7:9-10", "titulo": "O Ancião de dias", "texto": "O julgamento começa, e os livros são abertos."}, {"ref": "7:13-14", "titulo": "Um como filho do homem", "texto": "Recebe um reino que não passa."}, {"ref": "8:1-8", "titulo": "O carneiro e o bode", "texto": "Um derruba o outro."}, {"ref": "9:24-27", "titulo": "As setenta semanas", "texto": "A resposta à oração de Daniel."}, {"ref": "10:4-6", "titulo": "O homem à beira do Tigre", "texto": "Rosto como relâmpago."}, {"ref": "12:1-3", "titulo": "A ressurreição", "texto": "Muitos que dormem no pó vão acordar."}]},
+        {"tipo": "verso", "ref": "Daniel 7:13-14"},
+        {"tipo": "tabela", "titulo": "O que o próprio livro explica", "colunas": ["Imagem", "Explicação", "Onde ler"], "linhas": [["Quatro animais", "Quatro reis", "(7:17)"], ["Carneiro de dois chifres", "Reis da Média e da Pérsia", "(8:20)"], ["Bode", "O rei da Grécia", "(8:21)"], ["Chifre grande quebrado", "O primeiro rei; depois surgem quatro reinos", "(8:21-22)"]]},
+        {"tipo": "texto", "titulo": "O que ele não explica", "paragrafos": ["O livro não diz o nome do quarto reino dos capítulos 2 e 7. Muitos cristãos leem Roma. Outros leem a Grécia. As setenta semanas também têm várias explicações, e as contas não batem todas entre si. Conte à turma que há mais de uma leitura."]},
+        {"tipo": "texto", "titulo": "A oração do capítulo 9", "paragrafos": ["Daniel leu Jeremias, viu que os setenta anos estavam no fim e foi orar (9:2-3). Ele confessou o pecado do povo dizendo “Nós pecamos” (9:5). Não pediu por merecimento, mas pela misericórdia de Deus (9:18)."]},
+        {"tipo": "verso", "ref": "Daniel 9:18-19"},
+        {"tipo": "texto", "titulo": "Nem Daniel entendeu tudo", "paragrafos": ["No fim, ele disse: “E eu ouvi, mas não entendi” (12:8). A resposta foi que seguisse o seu caminho, porque iria descansar e ressuscitar (12:9, 13)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando o livro foi escrito?", "texto": "A leitura tradicional diz que Daniel escreveu no século sexto antes de Cristo. A maioria dos estudiosos de hoje pensa que o livro ficou pronto por volta de 165 antes de Cristo, quando o rei Antíoco perseguia os judeus, usando histórias mais antigas. Jesus citou o livro falando do “profeta Daniel” (Mateus 24:15).", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Cópias muito antigas", "texto": "Entre os rolos do Mar Morto há oito cópias de Daniel. As mais velhas são de mais ou menos 125 antes de Cristo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem recebe o reino eterno em 7:13-14?", "resposta": "Um como filho do homem."}, {"pergunta": "O que o bode representa?", "resposta": "O rei da Grécia (8:21)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Daniel ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:21", "titulo": "Deus está acima dos reis", "texto": "Ele tira e põe reis."}, {"ref": "1:8", "titulo": "Fidelidade no dia a dia", "texto": "Começa nas coisas pequenas."}, {"ref": "6:10", "titulo": "Vida de oração", "texto": "Um costume que o medo não mudou."}, {"ref": "12:2", "titulo": "A morte não é o fim", "texto": "Uma das promessas mais claras de ressurreição no Antigo Testamento."}]},
+        {"tipo": "tabela", "titulo": "Daniel e o Novo Testamento", "colunas": ["Em Daniel", "Em outro livro", "O que é dito"], "linhas": [["(7:13)", "Marcos 14:62", "Jesus fala do Filho do Homem nas nuvens"], ["(7:13)", "Mateus 24:30", "A vinda do Filho do homem"], ["(9:27)", "Mateus 24:15", "A abominação da desolação"], ["(6:22)", "Hebreus 11:33", "Fecharam bocas de leões"], ["(3:27)", "Hebreus 11:34", "Apagaram o poder do fogo"], ["(7:9)", "Apocalipse 1:14", "Cabelos brancos como a lã"], ["(7:14)", "Apocalipse 11:15", "O reino que não acaba"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Onde é mais difícil ser fiel a Deus: em casa, no trabalho ou na escola?”"}, {"ref": "1:3-16", "titulo": "Leia a escolha", "texto": "Como Daniel disse não sem ofender?"}, {"ref": "3:13-18", "titulo": "Leia a resposta dos três", "texto": "O que quer dizer “E se não”?"}, {"ref": "6:1-23", "titulo": "Leia a cova", "texto": "O que Daniel fazia antes do perigo?"}, {"titulo": "Feche com um passo", "texto": "Escolha um horário fixo de oração para esta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Deus livrou os três do fogo e Daniel dos leões. Mas nem todo fiel é livrado assim. Hebreus 11 fala dos que escaparam e também dos que morreram (Hebreus 11:33-37).", "A comida do capítulo 1 não é uma dieta para emagrecer nem uma regra para a igreja. Era uma questão de fidelidade.", "Não marque datas para o fim. O livro manda viver com fé enquanto se espera (12:12-13).", "Com crianças, conte as histórias dos capítulos 1, 3 e 6. Deixe de lado o castigo das famílias (6:24)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Histórias a mais", "texto": "A tradução grega antiga de Daniel traz partes que não estão no texto hebraico e aramaico: a oração de Azarias com o cântico dos três jovens, Susana, e Bel e o dragão. As Bíblias católicas têm essas partes. As evangélicas, não.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que nome Jesus usou para si, que lembra Daniel 7?", "resposta": "Filho do Homem (Marcos 14:62)."}, {"pergunta": "O que Daniel fez quando soube da lei contra a oração?", "resposta": "Foi para casa e orou como sempre (6:10)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Daniel", "url": "https://en.wikipedia.org/wiki/Book_of_Daniel"},
+    {"nome": "Wikipédia em inglês, Ishtar Gate", "url": "https://en.wikipedia.org/wiki/Ishtar_Gate"},
+    {"nome": "Wikipédia em inglês, Belshazzar", "url": "https://en.wikipedia.org/wiki/Belshazzar"},
+    {"nome": "Wikipédia em inglês, Fall of Babylon", "url": "https://en.wikipedia.org/wiki/Fall_of_Babylon"},
+    {"nome": "Wikipédia em inglês, Darius the Mede", "url": "https://en.wikipedia.org/wiki/Darius_the_Mede"}
+  ]
+}

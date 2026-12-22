@@ -1,0 +1,83 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Oseias, em que época falou e como o livro está dividido.",
+      "blocos": [
+        {"tipo": "cena", "de": "HOS-familia", "legenda": "Oseias e Gômer com o primeiro filho, Jezreel.", "ref": "1:3-4"},
+        {"tipo": "texto", "titulo": "Quem foi Oseias", "paragrafos": ["Era filho de Beeri e falou ao Reino do Norte, Israel, no século oitavo antes de Cristo (1:1). O livro também chama Israel de Efraim, o nome da tribo mais forte de lá (5:13)."]},
+        {"tipo": "verso", "ref": "Oseias 1:1-3"},
+        {"tipo": "texto", "titulo": "Um tempo de fartura e de queda", "paragrafos": ["No reinado de Jeroboão, filho de Joás, Israel tinha terras e riqueza (2 Reis 14:25). Depois da morte dele vieram conspirações e reis assassinados (2 Reis 15:8-10). Oseias viu essa mudança: “todos os seus reis caem” (7:7)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Assunto", "Exemplo"], "linhas": [["1 a 3", "A família de Oseias, um retrato de Deus e Israel", "(3:1)"], ["4 a 13", "A acusação de Deus contra o povo", "(4:1)"], ["14", "O convite para voltar", "(14:1)"]]},
+        {"tipo": "linha", "titulo": "Israel no tempo de Oseias", "itens": [{"quando": "Até cerca de 750", "nome": "Reinado de Jeroboão, com fartura", "ref": "1:1"}, {"quando": "Depois dele", "nome": "Reis derrubados uns pelos outros", "ref": "7:7"}, {"quando": "734 a 732", "nome": "Guerra entre Israel e Judá", "ref": "5:8"}, {"quando": "722 ou 721", "nome": "Samaria cai diante da Assíria", "ref": "13:16"}], "nota": "Datas aproximadas, antes de Cristo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os doze profetas menores", "texto": "Oseias, Joel e Amós fazem parte de um grupo de doze livros curtos. Na Bíblia hebraica, os doze formam um livro só. Agostinho os chamou de “menores” por causa do tamanho, não da importância.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O único do norte", "texto": "Oseias é o único profeta do Reino do Norte, no seu tempo, que deixou um livro. O nome dele quer dizer “salvação”.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que outro nome o livro dá a Israel?", "resposta": "Efraim (5:13)."}, {"pergunta": "Que povo venceu Israel no fim?", "resposta": "A Assíria (11:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Um casamento que virou recado",
+      "objetivo": "Ler com respeito os capítulos 1 a 3.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma ordem difícil", "paragrafos": ["Deus mandou Oseias se casar com uma mulher infiel (1:2). A dor dele em casa mostrava ao povo a dor de Deus: Israel recebia tudo de Deus e agradecia a Baal (2:8)."]},
+        {"tipo": "tabela", "titulo": "Os três filhos", "colunas": ["Nome", "Recado", "Depois, a promessa"], "linhas": [["Jezreel", "Deus vai julgar a casa de Jeú (1:4)", "Deus vai semear o povo na terra (2:22-23)"], ["Não-Amada", "O perdão chegou ao limite (1:6)", "“amarei a Não-Amada” (2:23)"], ["Não-Meu-Povo", "O pacto foi quebrado (1:9)", "“Tu és meu povo” (2:23)"]]},
+        {"tipo": "verso", "ref": "Oseias 2:19-20"},
+        {"tipo": "texto", "titulo": "O vale de Acor", "paragrafos": ["Foi um lugar de vergonha no tempo de Josué (Josué 7:24-26). Deus promete fazer dele uma “porta de esperança” (2:15)."]},
+        {"tipo": "texto", "titulo": "Comprada de volta", "paragrafos": ["No capítulo 3, Oseias paga prata e cevada por uma mulher e a leva para casa (3:1-3). É o retrato de Deus, que ama mesmo quem o deixou."]},
+        {"tipo": "verso", "ref": "Oseias 3:1"},
+        {"tipo": "nota", "marca": "debate", "titulo": "É a mesma mulher?", "texto": "O capítulo 3 não diz o nome dela. Muitos leem que é Gômer outra vez. Outros pensam em outra mulher. Também se discute se ela já era infiel antes do casamento.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "O que esse texto não ensina", "paragrafos": ["Oseias recebeu uma ordem para um momento único. O texto não manda ninguém aguentar traição ou violência em casa. Quem sofre agressão precisa de proteção. No Brasil, a Central de Atendimento à Mulher atende no número 180."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem Israel agradecia pelo trigo e pelo vinho?", "resposta": "Baal, sem reconhecer que vinha de Deus (2:8)."}, {"pergunta": "Em que Deus vai transformar o vale de Acor?", "resposta": "Em porta de esperança (2:15)."}]}
+      ]
+    },
+    {
+      "titulo": "A acusação",
+      "objetivo": "Conhecer as comparações dos capítulos 4 a 10.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Oseias 4:1-2"},
+        {"tipo": "texto", "titulo": "Falta de conhecimento", "paragrafos": ["“Meu povo é destruído por falta de conhecimento” (4:6). Não é falta de estudo. É ter deixado de conhecer a Deus e esquecido a sua lei. A culpa maior era dos sacerdotes, que deviam ensinar."]},
+        {"tipo": "cena", "de": "HOS-vento", "legenda": "Semearam vento e colherão tempestade.", "ref": "8:7"},
+        {"tipo": "tabela", "titulo": "Comparações de Oseias", "colunas": ["Imagem", "O que quer dizer", "Onde ler"], "linhas": [["Neblina da manhã", "Uma bondade que logo some", "(6:4)"], ["Forno aceso", "Desejo e conspiração que queimam", "(7:4-7)"], ["Bolo que não foi virado", "Queimado de um lado, cru do outro", "(7:8)"], ["Cabelo grisalho", "Enfraquece e não percebe", "(7:9)"], ["Pomba sem juízo", "Voa para o Egito e para a Assíria", "(7:11)"], ["Vinha fértil", "Quanto mais fruto, mais altares", "(10:1)"]]},
+        {"tipo": "cena", "de": "HOS-pomba", "legenda": "Como pomba sem direção, Israel busca ajuda no Egito e na Assíria.", "ref": "7:11"},
+        {"tipo": "texto", "titulo": "O que Deus quer", "paragrafos": ["“Pois eu quero misericórdia, e não sacrifício” (6:6). O culto continuava, mas o coração estava longe. Jesus repetiu essa frase duas vezes (Mateus 9:13; 12:7)."]},
+        {"tipo": "texto", "titulo": "O bezerro", "paragrafos": ["Havia ídolos em forma de bezerro no norte desde o primeiro Jeroboão (1 Reis 12:28-29). Oseias diz o óbvio: “um artífice o fez; isso não é Deus” (8:6)."]},
+        {"tipo": "verso", "ref": "Oseias 10:12"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus quer mais do que sacrifício?", "resposta": "Misericórdia (6:6)."}, {"pergunta": "Para onde a pomba voava?", "resposta": "Para o Egito e para a Assíria (7:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O amor que não desiste",
+      "objetivo": "Ler os capítulos 6, 11 e 14 com calma.",
+      "blocos": [
+        {"tipo": "cena", "de": "HOS-andar", "legenda": "Deus como um pai que ensina o filho a andar.", "ref": "11:3"},
+        {"tipo": "verso", "ref": "Oseias 11:1-4"},
+        {"tipo": "texto", "titulo": "O coração de Deus", "paragrafos": ["O povo merecia o castigo. Mesmo assim, Deus pergunta: “Como posso te abandonar, ó Efraim?” (11:8). Ele explica por quê: “eu sou Deus, e não homem” (11:9)."]},
+        {"tipo": "cena", "de": "HOS-chuva", "legenda": "Deus vem como o nascer do sol e como a chuva da primavera.", "ref": "6:3"},
+        {"tipo": "verso", "ref": "Oseias 6:1-3"},
+        {"tipo": "texto", "titulo": "Palavras bonitas não bastam", "paragrafos": ["Esse convite é lindo. Mas logo depois Deus diz que a bondade do povo sumia como neblina (6:4). Voltar para Deus é mais do que falar bonito num dia difícil."]},
+        {"tipo": "passos", "titulo": "O caminho de volta, no capítulo 14", "itens": [{"ref": "14:1", "titulo": "Reconhecer", "texto": "“caíste por tua maldade”"}, {"ref": "14:2", "titulo": "Falar com Deus", "texto": "“Tomai convosco palavras” e peçam perdão."}, {"ref": "14:3", "titulo": "Largar os falsos apoios", "texto": "Nem a Assíria, nem cavalos, nem ídolos."}, {"ref": "14:4", "titulo": "Receber", "texto": "Deus cura e ama de boa vontade."}, {"ref": "14:5-7", "titulo": "Florescer", "texto": "Orvalho, lírio, oliveira e videira."}]},
+        {"tipo": "cena", "de": "HOS-lirio", "legenda": "Com o orvalho de Deus, o povo floresce como o lírio.", "ref": "14:5-6"},
+        {"tipo": "texto", "titulo": "A última frase", "paragrafos": ["O livro termina com um conselho: o sábio entende que os caminhos do SENHOR são retos (14:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que imagem de cuidado aparece em 11:3?", "resposta": "Ensinar uma criança a andar, segurando pelos braços."}, {"pergunta": "Como Deus promete ser para Israel em 14:5?", "resposta": "Como o orvalho."}]}
+      ]
+    },
+    {
+      "titulo": "O que Oseias ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:8", "titulo": "Reconhecer quem dá", "texto": "O pão vem de Deus."}, {"ref": "6:6", "titulo": "Misericórdia antes do rito", "texto": "O culto sem amor é vazio."}, {"ref": "8:7", "titulo": "Toda semente dá fruto", "texto": "Vento vira tempestade."}, {"ref": "14:4", "titulo": "Deus recebe quem volta", "texto": "Ele cura a rebeldia."}]},
+        {"tipo": "tabela", "titulo": "Oseias e o Novo Testamento", "colunas": ["Em Oseias", "Em outro livro", "O que é dito"], "linhas": [["(11:1)", "Mateus 2:15", "“Do Egito chamei meu Filho”"], ["(6:6)", "Mateus 9:13", "Misericórdia, e não sacrifício"], ["(1:10)", "Romanos 9:26", "Filhos do Deus vivo"], ["(2:23)", "1 Pedro 2:10", "Agora sois povo de Deus"], ["(10:8)", "Lucas 23:30", "“Caí sobre nós”"], ["(13:14)", "1 Coríntios 15:55", "“Onde está, ó morte”"]]},
+        {"tipo": "texto", "titulo": "Mateus e o Egito", "paragrafos": ["Em Oseias, o filho chamado do Egito é o povo de Israel (11:1). Mateus vê Jesus refazendo esse caminho: ele também saiu do Egito, e foi fiel onde o povo falhou."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quem teve paciência com você quando você não merecia?”"}, {"ref": "11:1-4", "titulo": "Leia o pai e o filho", "texto": "O que esse pai faz pela criança?"}, {"ref": "6:4-6", "titulo": "Leia a queixa de Deus", "texto": "Em que a nossa bondade parece neblina?"}, {"ref": "14:1-4", "titulo": "Leia a volta", "texto": "Quais são os passos?"}, {"titulo": "Feche com um passo", "texto": "Escreva uma oração curta de volta a Deus."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Os capítulos 1 a 3 são para adultos. Com crianças, use o capítulo 11 e o 14.", "Não use Oseias para culpar só as mulheres. No livro, a esposa infiel representa a nação inteira, a começar pelos sacerdotes e reis (4:4-6; 7:3-7).", "Não use Oseias para pressionar alguém a voltar para um casamento com agressão ou traição.", "O capítulo 13 tem imagens de guerra muito duras (13:16). Leia antes e avise a turma."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Como o livro foi montado", "texto": "Muitos estudiosos pensam que a maior parte vem do tempo de Jeroboão e dos anos seguintes. Desde 1980, vários defendem que editores deram ao livro a forma final. Não há acordo sobre como isso aconteceu.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que frase de Oseias Jesus citou para defender a misericórdia?", "resposta": "“Quero misericórdia, e não sacrifício” (Mateus 9:13)."}, {"pergunta": "Quem é o filho chamado do Egito em 11:1?", "resposta": "O povo de Israel."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Hosea", "url": "https://en.wikipedia.org/wiki/Book_of_Hosea"},
+    {"nome": "Wikipédia em inglês, Twelve Minor Prophets", "url": "https://en.wikipedia.org/wiki/Twelve_Minor_Prophets"},
+    {"nome": "Wikipédia em inglês, Hosea", "url": "https://en.wikipedia.org/wiki/Hosea"}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber o que se sabe de Joel e por que ele escreveu.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOE-gafanhotos", "legenda": "A nuvem de gafanhotos chega aos campos.", "ref": "1:4"},
+        {"tipo": "texto", "titulo": "Quem foi Joel", "paragrafos": ["O livro só diz o nome do pai: Petuel (1:1). Não cita nenhum rei. Joel fala muito de Sião, dos sacerdotes e do templo (1:9; 2:1), e por isso muitos pensam que ele vivia em Judá."]},
+        {"tipo": "verso", "ref": "Joel 1:2-4"},
+        {"tipo": "texto", "titulo": "Uma história para passar adiante", "paragrafos": ["Aconteceu uma desgraça tão grande que os velhos não lembravam de outra igual (1:2). Joel pede que ela seja contada aos filhos, aos netos e aos bisnetos (1:3)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Trecho", "Assunto"], "linhas": [["(1:1-2:17)", "A praga e o chamado para voltar a Deus"], ["(2:18-32)", "A resposta de Deus: chuva, fartura e o Espírito"], ["(3:1-21)", "O julgamento das nações e a bênção de Judá"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando Joel viveu?", "texto": "Ninguém sabe ao certo. As propostas vão do século nono ao século quarto antes de Cristo, e alguns estudiosos falam em partes ainda mais novas. Calvino achava que a data não faz muita diferença para entender o livro.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Três ou quatro capítulos?", "texto": "Em muitas Bíblias, como a deste app, Joel tem três capítulos. Em outras, tem quatro. O texto é o mesmo: 2:28-32 vira o capítulo 3, e o nosso capítulo 3 vira o 4.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem era o pai de Joel?", "resposta": "Petuel (1:1)."}, {"pergunta": "A quem a história devia ser contada?", "resposta": "Aos filhos e às gerações seguintes (1:3)."}]}
+      ]
+    },
+    {
+      "titulo": "A praga",
+      "objetivo": "Ver o tamanho do estrago no capítulo 1.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "O que se perdeu", "colunas": ["Perda", "Quem chorou", "Onde ler"], "linhas": [["O vinho novo", "Os que bebiam", "(1:5)"], ["As ofertas do templo", "Os sacerdotes", "(1:9)"], ["O trigo e a cevada", "Os agricultores", "(1:11)"], ["A figueira, a romeira, a palmeira e a macieira", "Todo o povo", "(1:12)"], ["O pasto", "O gado e as ovelhas", "(1:18)"]]},
+        {"tipo": "cena", "de": "JOE-campo", "legenda": "Os lavradores choram: a colheita do campo se perdeu.", "ref": "1:11-12"},
+        {"tipo": "verso", "ref": "Joel 1:10-12"},
+        {"tipo": "texto", "titulo": "Quatro nomes", "paragrafos": ["Joel usa quatro palavras para os insetos (1:4). Podem ser quatro tipos, quatro fases da vida do gafanhoto ou um jeito de dizer que não sobrou nada."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que uma nuvem faz", "texto": "Uma nuvem de gafanhotos do deserto pode cobrir centenas de quilômetros quadrados. Num só dia, cada quilômetro quadrado dela come o mesmo que umas 35 mil pessoas. Com o vento, ela pode voar mais de cem quilômetros por dia.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Aconteceu também em 1915", "texto": "De março a outubro de 1915, gafanhotos cobriram a Palestina, o Líbano e a Síria e comeram quase toda a vegetação. Boa parte das frutas e verduras se perdeu, e os preços subiram muito.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "Chorar diante de Deus", "paragrafos": ["Joel não manda fingir que está tudo bem. Manda vestir saco, jejuar e clamar juntos (1:13-14). Ele mesmo ora: “A ti, ó SENHOR, eu clamo” (1:19)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o povo devia fazer junto?", "resposta": "Jejuar, reunir-se e clamar ao SENHOR (1:14)."}, {"pergunta": "Os animais também sofreram?", "resposta": "Sim, por falta de pasto e de água (1:18-20)."}]}
+      ]
+    },
+    {
+      "titulo": "Rasgai o coração",
+      "objetivo": "Entender o dia do SENHOR e o chamado do capítulo 2.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOE-trombeta", "legenda": "A trombeta toca em Sião e chama todo o povo.", "ref": "2:15-16"},
+        {"tipo": "texto", "titulo": "O dia do SENHOR", "paragrafos": ["É o dia em que Deus vem julgar e salvar. Joel o descreve com trevas, fogo e um exército que ninguém segura (2:1-11). O jardim fica como deserto (2:3)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Insetos ou soldados?", "texto": "A maioria dos estudiosos de hoje pensa numa praga real, usada como aviso do dia do SENHOR. Antigos leitores judeus viam nos gafanhotos os inimigos de Israel. Calvino lia o capítulo 1 como praga e o 2 como figura.", "fontes": [1]},
+        {"tipo": "verso", "ref": "Joel 2:12-13"},
+        {"tipo": "texto", "titulo": "Não a roupa", "paragrafos": ["Rasgar a roupa era sinal de luto. Deus pede mais: “Rasgai vosso coração, e não vossas vestes” (2:13). O motivo para voltar é o jeito de Deus: piedoso, misericordioso e tardio em irar-se."]},
+        {"tipo": "passos", "titulo": "Todos foram chamados", "itens": [{"ref": "2:16", "titulo": "Os anciãos", "texto": "Os mais velhos vêm."}, {"ref": "2:16", "titulo": "As crianças", "texto": "Até as que mamam."}, {"ref": "2:16", "titulo": "Os noivos", "texto": "Saem até do próprio casamento."}, {"ref": "2:17", "titulo": "Os sacerdotes", "texto": "Choram e pedem: “Poupa teu povo, SENHOR”."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus manda rasgar?", "resposta": "O coração, e não as roupas (2:13)."}, {"pergunta": "Quem ficou fora da reunião?", "resposta": "Ninguém. Até bebês e noivos foram chamados (2:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Deus responde",
+      "objetivo": "Ler as promessas de 2:18 até o fim do livro.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A virada", "paragrafos": ["“Então o SENHOR teve zelo de sua terra, e se compadeceu de seu povo” (2:18). Daqui em diante, o livro muda de tom."]},
+        {"tipo": "cena", "de": "JOE-chuva", "legenda": "A chuva volta, e as eiras se enchem de trigo.", "ref": "2:23-24"},
+        {"tipo": "verso", "ref": "Joel 2:23-26"},
+        {"tipo": "texto", "titulo": "Os anos perdidos", "paragrafos": ["Deus promete restituir o que os gafanhotos comeram (2:25). No texto, isso é trigo, vinho e azeite para aquele povo. Mostra que Deus sabe recomeçar uma história estragada. Não é promessa de devolver a cada pessoa todo bem perdido."]},
+        {"tipo": "cena", "de": "JOE-espirito", "legenda": "Velhos, jovens, servos e servas recebem o Espírito.", "ref": "2:28-29"},
+        {"tipo": "verso", "ref": "Joel 2:28-32"},
+        {"tipo": "texto", "titulo": "Sem escolher pessoa", "paragrafos": ["Filhos e filhas, idosos e jovens, servos e servas. O Espírito não seria só para reis e profetas (2:28-29)."]},
+        {"tipo": "passos", "titulo": "O capítulo 3", "itens": [{"ref": "3:1-3", "titulo": "O julgamento", "texto": "As nações respondem pelo que fizeram, até por vender crianças."}, {"ref": "3:9-10", "titulo": "Enxadas viram espadas", "texto": "O contrário de Isaías 2:4. Aqui é o chamado para a batalha."}, {"ref": "3:14", "titulo": "O vale da decisão", "texto": "Quem decide ali é o SENHOR, o juiz."}, {"ref": "3:16", "titulo": "O refúgio", "texto": "Deus protege o seu povo."}, {"ref": "3:18", "titulo": "A fonte", "texto": "Sai da casa do SENHOR e rega o vale."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Sobre quem o Espírito será derramado?", "resposta": "Sobre toda a gente (2:28)."}, {"pergunta": "Quem será salvo?", "resposta": "“todo aquele que invocar o nome do SENHOR” (2:32)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Joel ensina e como ensinar",
+      "objetivo": "Ver Joel no dia de Pentecostes e preparar a aula.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Pentecostes", "paragrafos": ["Quando o Espírito veio sobre os discípulos em Jerusalém, Pedro explicou: “isto é o que foi dito por meio do profeta Joel” (Atos 2:16). Ele citou quase inteiro o trecho de 2:28-32 (Atos 2:17-21)."]},
+        {"tipo": "tabela", "titulo": "Joel e o Novo Testamento", "colunas": ["Em Joel", "Em outro livro", "O que é dito"], "linhas": [["(2:28-32)", "Atos 2:16-21", "O Espírito derramado"], ["(2:32)", "Romanos 10:13", "Quem invocar o Senhor será salvo"], ["(2:4-5)", "Apocalipse 9:7", "Gafanhotos como cavalos de guerra"], ["(1:15)", "1 Tessalonicenses 5:2", "O dia do Senhor"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:14", "titulo": "Clamar juntos", "texto": "A dor de todos pede oração de todos."}, {"ref": "2:13", "titulo": "Voltar de verdade", "texto": "O coração antes da aparência."}, {"ref": "2:25", "titulo": "Deus restaura", "texto": "O estrago não é a última palavra."}, {"ref": "2:28", "titulo": "O Espírito para todos", "texto": "Idade e posição não impedem."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Qual foi a maior perda que nossa cidade já teve?”"}, {"ref": "1:2-12", "titulo": "Leia a praga", "texto": "O que cada grupo perdeu?"}, {"ref": "2:12-17", "titulo": "Leia o chamado", "texto": "Qual a diferença entre rasgar a roupa e rasgar o coração?"}, {"ref": "2:28-32", "titulo": "Leia a promessa", "texto": "Depois leia Atos 2:14-21 e compare."}, {"titulo": "Feche com um passo", "texto": "Faça uma oração com crianças, jovens e idosos juntos."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Joel não diz qual pecado causou a praga. Não diga a quem passou por enchente, seca ou doença que foi castigo por um pecado.", "Jejum é bom, mas quem tem doença, está grávida ou toma remédio deve falar antes com o médico.", "O “vale da decisão” (3:14) costuma ser usado como convite para aceitar Jesus. No texto, é a decisão de Deus como juiz. Explique as duas coisas."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem citou Joel no dia de Pentecostes?", "resposta": "Pedro (Atos 2:16)."}, {"pergunta": "Que versículo de Joel Paulo cita em Romanos 10:13?", "resposta": "O 2:32: todo aquele que invocar o nome do SENHOR."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Joel", "url": "https://en.wikipedia.org/wiki/Book_of_Joel"},
+    {"nome": "Wikipédia em inglês, Desert locust", "url": "https://en.wikipedia.org/wiki/Desert_locust"},
+    {"nome": "Wikipédia em inglês, 1915 Ottoman Syria locust plague", "url": "https://en.wikipedia.org/wiki/1915_Ottoman_Syria_locust_plague"}
+  ]
+}
