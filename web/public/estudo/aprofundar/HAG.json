@@ -1,0 +1,80 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Ageu e por que o templo estava parado.",
+      "blocos": [
+        {"tipo": "cena", "de": "HAG-casas", "legenda": "As casas do povo têm telhado. A casa de Deus continua em ruínas.", "ref": "1:4"},
+        {"tipo": "texto", "titulo": "Quem foi Ageu", "paragrafos": ["O livro o chama de profeta e de “mensageiro do SENHOR” (1:13). Não diz o nome do pai nem a cidade. Esdras conta que ele e Zacarias animaram a obra (Esdras 5:1-2)."]},
+        {"tipo": "verso", "ref": "Ageu 1:2-4"},
+        {"tipo": "texto", "titulo": "O que tinha acontecido", "paragrafos": ["O povo voltou da Babilônia e lançou os alicerces do templo com festa e choro (Esdras 3:12-13). Depois, a obra parou até o segundo ano do rei Dario (Esdras 4:24)."]},
+        {"tipo": "mapa", "titulo": "A volta para casa", "area": [34, 29.8, 46.5, 37.6], "rotas": [{"nome": "Volta da Babilônia (caminho provável)", "cor": "#2f6f5c", "pontos": [[44.42, 32.54], [42.8, 33.9], [40.4, 35.4], [38.2, 36.2], [36.75, 35.13], [36.3, 33.5], [35.235, 31.775]]}], "lugares": [{"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}, {"nome": "Hamate", "em": [36.75, 35.13], "lado": "d"}, {"nome": "Damasco", "em": [36.3, 33.5], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}], "nota": "Mapa simplificado. O caminho é provável, porque a Bíblia não descreve a viagem passo a passo."},
+        {"tipo": "linha", "titulo": "Da volta ao templo pronto", "itens": [{"quando": "538", "nome": "Ciro permite a volta"}, {"quando": "520", "nome": "Ageu fala, e a obra recomeça", "ref": "1:1"}, {"quando": "516", "nome": "O templo fica pronto"}], "nota": "Datas antes de Cristo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Judá era uma província", "texto": "No tempo de Ageu, Judá não tinha rei. Era uma pequena província do Império Persa, chamada Yehud. As estimativas para Jerusalém vão de algumas centenas a três mil moradores.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome do profeta", "texto": "O nome Ageu vem de uma raiz hebraica ligada a festa e peregrinação.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem era o rei da Pérsia?", "resposta": "Dario (1:1)."}, {"pergunta": "Que outro profeta animou a obra?", "resposta": "Zacarias (Esdras 5:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Quatro mensagens com data",
+      "objetivo": "Ver a ordem do livro pelas datas.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um livro com calendário", "paragrafos": ["Ageu marca o dia de cada mensagem. Tudo acontece no segundo ano de Dario, em menos de quatro meses."]},
+        {"tipo": "passos", "titulo": "As mensagens", "itens": [{"ref": "1:1-11", "titulo": "Dia 1 do sexto mês", "texto": "“Considerai vossos caminhos”."}, {"ref": "1:12-15", "titulo": "Dia 24 do sexto mês", "texto": "O povo começa a obra."}, {"ref": "2:1-9", "titulo": "Dia 21 do sétimo mês", "texto": "Ânimo para quem achou o templo pequeno."}, {"ref": "2:10-19", "titulo": "Dia 24 do nono mês", "texto": "Pergunta sobre pureza e promessa de bênção."}, {"ref": "2:20-23", "titulo": "No mesmo dia", "texto": "Palavra para Zorobabel."}]},
+        {"tipo": "tabela", "titulo": "As pessoas do livro", "colunas": ["Nome", "Função", "Onde ler"], "linhas": [["Ageu", "Profeta", "(1:1)"], ["Zorobabel", "Governador de Judá", "(1:1)"], ["Josué, filho de Jeozadaque", "Sumo sacerdote", "(1:1)"], ["Dario", "Rei da Pérsia", "(1:1)"], ["O resto do povo", "Trabalha na obra", "(1:14)"]]},
+        {"tipo": "cena", "de": "HAG-obra", "legenda": "Governador, sacerdote, profeta e povo voltam ao trabalho.", "ref": "1:14"},
+        {"tipo": "verso", "ref": "Ageu 1:12-15"},
+        {"tipo": "texto", "titulo": "Outro Josué", "paragrafos": ["Este Josué é o sumo sacerdote que voltou da Babilônia. Não é o Josué que entrou na terra com o povo depois de Moisés. Em Esdras, o nome aparece como Jesua (Esdras 5:2)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "O livro fala de Ageu como “ele”, e não como “eu”. Por isso, muitos pensam que um discípulo juntou as mensagens, pouco tempo depois.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos dias se passaram entre a primeira mensagem e o começo da obra?", "resposta": "Vinte e três dias: do dia 1 ao dia 24 do sexto mês (1:1, 15)."}, {"pergunta": "Quem era o governador?", "resposta": "Zorobabel (1:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Considerai vossos caminhos",
+      "objetivo": "Estudar o capítulo 1 com calma.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Ageu 1:5-8"},
+        {"tipo": "cena", "de": "HAG-bolsa", "legenda": "O salário entra e some, como numa bolsa furada.", "ref": "1:6"},
+        {"tipo": "texto", "titulo": "Trabalho sem fartura", "paragrafos": ["Eles plantavam, comiam, bebiam e se vestiam, mas nada bastava (1:6). A explicação vem em 1:9: a casa de Deus estava deserta, e cada um corria para a sua."]},
+        {"tipo": "texto", "titulo": "Uma desculpa comum", "paragrafos": ["O povo dizia que o tempo não tinha chegado (1:2). A obra não estava negada, só adiada. Mas para as próprias casas havia tempo."]},
+        {"tipo": "cena", "de": "HAG-madeira", "legenda": "“Subi vós à montanha, trazei madeira.”", "ref": "1:8"},
+        {"tipo": "tabela", "titulo": "Três ordens simples", "colunas": ["Ordem", "O que era"], "linhas": [["Subir", "Sair do lugar"], ["Trazer madeira", "Juntar o material"], ["Reconstruir", "Fazer a obra"]]},
+        {"tipo": "texto", "titulo": "A resposta", "paragrafos": ["O povo ouviu e temeu ao SENHOR (1:12). Logo veio uma frase curta: “Eu estou convosco” (1:13). Foi Deus quem despertou o ânimo deles (1:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A que se compara o salário em 1:6?", "resposta": "A dinheiro posto em bolsa furada."}, {"pergunta": "O que Deus disse quando o povo obedeceu?", "resposta": "“Eu estou convosco” (1:13)."}]}
+      ]
+    },
+    {
+      "titulo": "A glória da nova casa",
+      "objetivo": "Entender as três mensagens do capítulo 2.",
+      "blocos": [
+        {"tipo": "cena", "de": "HAG-gloria", "legenda": "Os mais velhos lembram o templo de Salomão.", "ref": "2:3"},
+        {"tipo": "texto", "titulo": "Quando o começo parece pequeno", "paragrafos": ["Alguns idosos tinham visto o primeiro templo. Para eles, o novo parecia nada (2:3). Deus não discute o tamanho. Ele diz três vezes “esforça-te” e repete: “eu estou convosco” (2:4)."]},
+        {"tipo": "verso", "ref": "Ageu 2:4-9"},
+        {"tipo": "texto", "titulo": "A pergunta sobre pureza", "paragrafos": ["A carne santa não santifica o que toca, mas a impureza se espalha (2:12-13). A lição é que mexer na obra do templo não limpa ninguém por si só. O povo precisava voltar para Deus (2:14, 17)."]},
+        {"tipo": "texto", "titulo": "“A partir de hoje”", "paragrafos": ["A colheita ainda não tinha vindo, mas Deus marcou o dia: “a partir de hoje, eu [vos] abençoarei” (2:19)."]},
+        {"tipo": "cena", "de": "HAG-anel", "legenda": "Zorobabel será como um anel de selar.", "ref": "2:23"},
+        {"tipo": "texto", "titulo": "O anel", "paragrafos": ["O anel de selar marcava documentos com a autoridade do dono. Deus tinha dito que arrancaria o rei Conias como um anel da mão (Jeremias 22:24). Zorobabel era da família dele, e agora a imagem volta como sinal de escolha (2:23)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que houve com esse templo", "texto": "Ele ficou pronto por volta de 516 antes de Cristo. Uns quinhentos anos depois, Herodes fez nele uma grande reforma. Os romanos o destruíram no ano 70.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Ageu na música", "texto": "Ageu 2:6-7 é cantado no oratório “Messias”, de Handel, na antiga tradução inglesa da Bíblia.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus daria naquele lugar?", "resposta": "Paz (2:9)."}, {"pergunta": "A que Zorobabel é comparado?", "resposta": "A um anel de selar (2:23)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Ageu ensina e como ensinar",
+      "objetivo": "Ligar o livro ao Novo Testamento e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Ageu e o Novo Testamento", "colunas": ["Em Ageu", "Em outro livro", "Ligação"], "linhas": [["(2:6)", "Hebreus 12:26", "“Ainda uma vez”"], ["(2:23)", "Mateus 1:12", "Zorobabel na família de Jesus"], ["(1:8)", "1 Coríntios 3:16", "O povo como templo de Deus"], ["(2:9)", "Efésios 2:20-22", "Um templo santo no Senhor"]]},
+        {"tipo": "verso", "ref": "Hebreus 12:26-28"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:5", "titulo": "Parar e pensar", "texto": "Olhar para onde a vida está indo."}, {"ref": "1:8", "titulo": "Pôr Deus em primeiro lugar", "texto": "E não no que sobra."}, {"ref": "2:4", "titulo": "Trabalhar com ânimo", "texto": "Deus está com o povo."}, {"ref": "2:9", "titulo": "Esperar mais", "texto": "A glória não depende do tamanho."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que você vive deixando para depois?”"}, {"ref": "1:2-4", "titulo": "Leia a desculpa", "texto": "O que o povo dizia?"}, {"ref": "1:5-8", "titulo": "Leia o conselho", "texto": "Separe um minuto de silêncio para pensar."}, {"ref": "2:3-5", "titulo": "Leia o ânimo", "texto": "Que obra pequena Deus nos deu?"}, {"titulo": "Feche com um passo", "texto": "Escolha uma tarefa parada e marque o dia de começar."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não prometa riqueza a quem ajudar na construção da igreja. O recado foi dado àquele povo, naquela hora.", "Não diga que toda pessoa com pouco dinheiro está em pecado. O livro de Jó mostra o contrário.", "No Novo Testamento, o templo de Deus é o povo (1 Coríntios 3:16). Cuidar de gente também é cuidar da casa de Deus.", "Não use 1:4 para condenar quem tem uma casa boa. O problema era a ordem das prioridades."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde o Novo Testamento cita Ageu?", "resposta": "Em Hebreus 12:26, que lembra 2:6."}, {"pergunta": "Que frase Deus repete para dar ânimo?", "resposta": "“Eu estou convosco” (1:13; 2:4)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Haggai", "url": "https://en.wikipedia.org/wiki/Book_of_Haggai"},
+    {"nome": "Wikipédia em inglês, Second Temple", "url": "https://en.wikipedia.org/wiki/Second_Temple"},
+    {"nome": "Wikipédia em inglês, Yehud (província persa)", "url": "https://en.wikipedia.org/wiki/Yehud_(Persian_province)"}
+  ]
+}

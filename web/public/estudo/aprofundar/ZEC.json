@@ -1,0 +1,87 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Zacarias e como o livro se divide.",
+      "blocos": [
+        {"tipo": "cena", "de": "ZEC-pracas", "legenda": "Idosos na praça e crianças brincando: assim Deus promete Jerusalém.", "ref": "8:4-5"},
+        {"tipo": "texto", "titulo": "Quem foi Zacarias", "paragrafos": ["Era filho de Berequias e neto de Ido (1:1). Falou no mesmo tempo de Ageu, quando o povo reconstruía o templo (Esdras 5:1). O nome dele quer dizer “o SENHOR lembrou”."]},
+        {"tipo": "verso", "ref": "Zacarias 1:1-4"},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Capítulos", "Assunto"], "linhas": [["1 a 6", "Visões numa noite e a coroa de Josué"], ["7 e 8", "A pergunta sobre o jejum"], ["9 a 14", "O rei que vem, o pastor e o dia do SENHOR"]]},
+        {"tipo": "linha", "titulo": "O tempo de Zacarias", "itens": [{"quando": "522", "nome": "Dario começa a reinar"}, {"quando": "520", "nome": "Primeira mensagem, no oitavo mês", "ref": "1:1"}, {"quando": "519", "nome": "As visões da noite", "ref": "1:7"}, {"quando": "518", "nome": "A pergunta sobre o jejum", "ref": "7:1"}, {"quando": "516", "nome": "O templo fica pronto"}], "nota": "Datas antes de Cristo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rei Dario", "texto": "Dario governou o Império Persa de 522 a 486 antes de Cristo. Ele mandou gravar numa montanha, em Behistun, a história de como venceu as revoltas do começo do reinado.", "fontes": [2]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Um autor ou mais?", "texto": "Os capítulos 1 a 8 têm datas e o nome do profeta. Os capítulos 9 a 14 não têm. Muitos estudiosos pensam que essa parte veio de outra pessoa, mais tarde. Outros atribuem o livro inteiro a Zacarias.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem era o avô de Zacarias?", "resposta": "Ido (1:1)."}, {"pergunta": "Qual é o primeiro convite do livro?", "resposta": "“Voltai-vos a mim” (1:3)."}]}
+      ]
+    },
+    {
+      "titulo": "As visões da noite",
+      "objetivo": "Entender as visões dos capítulos 1 a 6.",
+      "blocos": [
+        {"tipo": "cena", "de": "ZEC-cavalos", "legenda": "Entre as murtas, cavaleiros contam o que viram pela terra.", "ref": "1:8"},
+        {"tipo": "texto", "titulo": "Uma noite cheia de imagens", "paragrafos": ["As visões vieram no dia 24 do mês de Sebate (1:7). Um anjo conversa com o profeta e explica o que ele vê. O jeito certo de ler é fazer como Zacarias: perguntar “o que é isto?” e ouvir a resposta do texto."]},
+        {"tipo": "passos", "titulo": "As oito visões", "itens": [{"ref": "1:8-17", "titulo": "Os cavaleiros", "texto": "Deus tem compaixão de Jerusalém."}, {"ref": "1:18-21", "titulo": "Quatro chifres e quatro ferreiros", "texto": "Os que espalharam o povo serão derrubados."}, {"ref": "2:1-13", "titulo": "A corda de medir", "texto": "Jerusalém sem muros, com Deus ao redor."}, {"ref": "3:1-10", "titulo": "Josué de roupa limpa", "texto": "Deus tira a culpa."}, {"ref": "4:1-14", "titulo": "O castiçal e as oliveiras", "texto": "A obra anda pelo Espírito."}, {"ref": "5:1-4", "titulo": "O rolo que voa", "texto": "Juízo contra o furto e o juramento falso."}, {"ref": "5:5-11", "titulo": "A mulher no cesto", "texto": "A maldade é levada para longe."}, {"ref": "6:1-8", "titulo": "Quatro carruagens", "texto": "Deus governa toda a terra."}]},
+        {"tipo": "cena", "de": "ZEC-muro", "legenda": "Um muro de fogo ao redor da cidade.", "ref": "2:5"},
+        {"tipo": "verso", "ref": "Zacarias 2:4-5"},
+        {"tipo": "cena", "de": "ZEC-rolo", "legenda": "Um rolo enorme voa sobre as casas.", "ref": "5:1-2"},
+        {"tipo": "cena", "de": "ZEC-carros", "legenda": "Quatro carruagens saem dentre dois montes de bronze.", "ref": "6:1"},
+        {"tipo": "texto", "titulo": "A menina do olho", "paragrafos": ["Sobre o seu povo, Deus diz: “quem vos toca, toca a menina de seu olho” (2:8). É a parte mais sensível do corpo."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Sete ou oito visões?", "texto": "A maioria conta oito. Alguns juntam duas delas e contam sete. O conteúdo é o mesmo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem explica as visões ao profeta?", "resposta": "Um anjo que falava com ele (1:9)."}, {"pergunta": "O que Deus seria ao redor de Jerusalém?", "resposta": "Um muro de fogo (2:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Não por força",
+      "objetivo": "Olhar de perto as visões de Josué e do castiçal.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Zacarias 3:1-3"},
+        {"tipo": "cena", "de": "ZEC-vestes", "legenda": "Josué recebe roupa limpa e turbante limpo.", "ref": "3:4-5"},
+        {"tipo": "texto", "titulo": "Acusado e perdoado", "paragrafos": ["Josué está com roupas impuras, e Satanás o acusa (3:1, 3). Deus não diz que a sujeira não existe. Ele repreende o acusador e troca a roupa (3:2, 4). Josué não fala nada em sua defesa."]},
+        {"tipo": "texto", "titulo": "O Renovo", "paragrafos": ["Deus promete trazer “meu servo, o Renovo” (3:8). Jeremias já usava essa palavra para um rei justo da família de Davi (Jeremias 23:5)."]},
+        {"tipo": "cena", "de": "ZEC-castical", "legenda": "Um castiçal de ouro entre duas oliveiras.", "ref": "4:2-3"},
+        {"tipo": "texto", "titulo": "Azeite que não acaba", "paragrafos": ["O azeite chega às lâmpadas sem ninguém carregar. A mensagem para Zorobabel é: “Não [se fará] por força, nem por violência, mas sim por meu espírito” (4:6)."]},
+        {"tipo": "tabela", "titulo": "O que as imagens ensinam", "colunas": ["Imagem", "Sentido no texto", "Onde ler"], "linhas": [["A montanha grande", "O obstáculo vira planície", "(4:7)"], ["As mãos de Zorobabel", "Quem começou vai terminar", "(4:9)"], ["As pequenas coisas", "Não desprezar o começo", "(4:10)"], ["As duas oliveiras", "Dois ungidos diante do Senhor", "(4:14)"]]},
+        {"tipo": "verso", "ref": "Zacarias 4:9-10"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Terminou mesmo", "texto": "A obra recomeçou no segundo ano de Dario, com o apoio de Ageu e Zacarias. O templo ficou pronto no sexto ano do rei, por volta de 516 antes de Cristo (Esdras 6:14-15).", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem acusava Josué?", "resposta": "Satanás (3:1)."}, {"pergunta": "Como a obra seria feita?", "resposta": "Pelo Espírito de Deus (4:6)."}]}
+      ]
+    },
+    {
+      "titulo": "Jejum, justiça e um rei humilde",
+      "objetivo": "Estudar os capítulos 7 a 14.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Uma pergunta sobre jejum", "paragrafos": ["Gente de Betel quis saber se devia continuar jejuando (7:2-3). Deus respondeu com outra pergunta: era mesmo para ele que jejuavam? (7:5). E lembrou o que mais queria."]},
+        {"tipo": "verso", "ref": "Zacarias 7:9-10"},
+        {"tipo": "tabela", "titulo": "Os quatro jejuns de 8:19", "colunas": ["Mês", "O que lembrava", "Onde ler"], "linhas": [["Décimo", "Começo do cerco", "2 Reis 25:1"], ["Quarto", "O muro é aberto", "2 Reis 25:3-4"], ["Quinto", "O templo é queimado", "2 Reis 25:8-9"], ["Sétimo", "Morte de Gedalias", "2 Reis 25:25"]]},
+        {"tipo": "mapa", "titulo": "Lugares do capítulo 9", "area": [33.4, 31, 38.2, 35.7], "rotas": [], "lugares": [{"nome": "Hamate", "em": [36.75, 35.13], "lado": "d"}, {"nome": "Damasco", "em": [36.3, 33.5], "lado": "d"}, {"nome": "Sidom", "em": [35.37, 33.56], "lado": "e"}, {"nome": "Tiro", "em": [35.2, 33.27], "lado": "e"}, {"nome": "Asquelom", "em": [34.55, 31.67], "lado": "c"}, {"nome": "Gaza", "em": [34.46, 31.5], "lado": "b"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}], "nota": "Mapa simplificado. A lista desce de Hamate, no norte, até as cidades dos filisteus."},
+        {"tipo": "cena", "de": "ZEC-rei", "legenda": "O rei vem humilde, montado num jumentinho.", "ref": "9:9"},
+        {"tipo": "verso", "ref": "Zacarias 9:9-10"},
+        {"tipo": "texto", "titulo": "Um rei diferente", "paragrafos": ["Ele não chega num cavalo de guerra. Acaba com os carros e os arcos e fala de paz às nações (9:10)."]},
+        {"tipo": "cena", "de": "ZEC-moedas", "legenda": "Trinta moedas de prata jogadas ao oleiro.", "ref": "11:12-13"},
+        {"tipo": "texto", "titulo": "O pastor rejeitado", "paragrafos": ["No capítulo 11, o profeta faz o papel de um pastor. Pelo trabalho, recebe trinta moedas de prata. Deus chama isso, com ironia, de “belo preço” (11:13)."]},
+        {"tipo": "cena", "de": "ZEC-fonte", "legenda": "Uma fonte aberta contra o pecado.", "ref": "13:1"},
+        {"tipo": "texto", "titulo": "Olhar, chorar e ser limpo", "paragrafos": ["O povo olhará para aquele a quem traspassaram e chorará (12:10). Logo depois vem a fonte que limpa (13:1). No fim, “o SENHOR será rei sobre toda a terra” (14:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em que animal vem o rei?", "resposta": "Num jumentinho (9:9)."}, {"pergunta": "Quanto pesaram de salário?", "resposta": "Trinta moedas de prata (11:12)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Zacarias ensina e como ensinar",
+      "objetivo": "Ver Zacarias nos Evangelhos e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Zacarias e o Novo Testamento", "colunas": ["Em Zacarias", "Em outro livro", "Ligação"], "linhas": [["(9:9)", "Mateus 21:4-5", "Jesus entra em Jerusalém"], ["(11:12)", "Mateus 26:15", "As trinta moedas"], ["(13:7)", "Mateus 26:31", "O pastor ferido"], ["(12:10)", "João 19:37", "Aquele a quem traspassaram"], ["(4:3)", "Apocalipse 11:4", "As duas oliveiras"]]},
+        {"tipo": "verso", "ref": "Mateus 21:4-9"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Zacarias ou Jeremias?", "texto": "Mateus 27:9 conta das trinta moedas e cita o profeta Jeremias, mas as palavras lembram Zacarias 11:12-13. Muitos estudiosos pensam que o nome entrou por engano. Outros acham que Mateus tinha os dois profetas em mente, porque Jeremias também comprou um campo (Jeremias 32:6-9).", "fontes": [4]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:3", "titulo": "Voltar", "texto": "Deus volta para quem volta para ele."}, {"ref": "3:4", "titulo": "Ser limpo", "texto": "É Deus quem troca a roupa."}, {"ref": "4:6", "titulo": "Depender", "texto": "Pelo Espírito, e não pela força."}, {"ref": "9:9", "titulo": "Receber o rei", "texto": "Justo, salvador e humilde."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que obra pequena parece não valer a pena?”"}, {"ref": "3:1-5", "titulo": "Leia a troca de roupa", "texto": "Quem acusa? Quem limpa?"}, {"ref": "4:6-10", "titulo": "Leia o castiçal", "texto": "De onde vem a força?"}, {"ref": "9:9", "titulo": "Leia o rei", "texto": "Compare com Mateus 21:5."}, {"titulo": "Feche com um passo", "texto": "Pratique 7:9-10 com uma pessoa nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não invente sentido para cada cor de cavalo ou cada número. Fique com o que o anjo explica.", "Os capítulos 12 a 14 são difíceis, e cristãos sérios discordam sobre eles. Não marque datas nem ligue os versículos às notícias.", "A mulher no cesto (5:7-8) é uma figura da maldade. O texto não diz que as mulheres são más.", "Nunca use 12:10 para culpar os judeus. O próprio texto fala de graça derramada sobre Jerusalém."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que Evangelho liga 9:9 à entrada de Jesus em Jerusalém?", "resposta": "Mateus (Mateus 21:4-5). João também cita (João 12:14-15)."}, {"pergunta": "O que Deus pede em 7:9?", "resposta": "Juízo verdadeiro, piedade e misericórdia."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Zechariah", "url": "https://en.wikipedia.org/wiki/Book_of_Zechariah"},
+    {"nome": "Wikipédia em inglês, Darius the Great", "url": "https://en.wikipedia.org/wiki/Darius_the_Great"},
+    {"nome": "Wikipédia em inglês, Second Temple", "url": "https://en.wikipedia.org/wiki/Second_Temple"},
+    {"nome": "Wikipédia em inglês, Thirty pieces of silver", "url": "https://en.wikipedia.org/wiki/Thirty_pieces_of_silver"}
+  ]
+}

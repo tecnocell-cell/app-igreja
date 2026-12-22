@@ -1,0 +1,85 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber de que tempo é Malaquias e como ele conversa com o povo.",
+      "blocos": [
+        {"tipo": "cena", "de": "MAL-altar", "legenda": "O povo leva ao altar animais doentes e aleijados.", "ref": "1:8"},
+        {"tipo": "texto", "titulo": "Quem foi Malaquias", "paragrafos": ["O livro só dá o nome (1:1). Em hebraico, Malaquias quer dizer “meu mensageiro”. Não sabemos a família, a cidade nem a data exata."]},
+        {"tipo": "verso", "ref": "Malaquias 1:1-5"},
+        {"tipo": "texto", "titulo": "O tempo do livro", "paragrafos": ["O templo já funciona de novo, com altar e sacerdotes (1:7, 10). Judá tem um governador (1:8). A alegria da volta passou, e o culto virou rotina."]},
+        {"tipo": "tabela", "titulo": "Seis conversas", "colunas": ["Trecho", "Assunto"], "linhas": [["(1:2-5)", "O amor de Deus"], ["(1:6 a 2:9)", "O culto sem respeito"], ["(2:10-16)", "A traição no casamento"], ["(2:17 a 3:5)", "Onde está o Deus do juízo?"], ["(3:6-12)", "Voltar e trazer o dízimo"], ["(3:13 a 4:3)", "Vale a pena servir a Deus?"]]},
+        {"tipo": "mapa", "titulo": "Lugares citados em Malaquias", "area": [31.6, 27.9, 37.8, 32.7], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "c"}, {"nome": "Bosra, em Edom", "em": [35.6, 30.73], "lado": "e"}, {"nome": "Horebe", "em": [33.97, 28.54], "lado": "d"}], "nota": "Mapa simplificado. Horebe é outro nome do monte Sinai (4:4). O ponto marcado é o lugar da tradição. Bosra era a capital de Edom (1:4)."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Nome ou título?", "texto": "Como Malaquias quer dizer “meu mensageiro”, alguns acham que não é nome de pessoa, mas um título. A mesma palavra aparece em 3:1. Outros entendem que era mesmo o nome do profeta.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A data", "texto": "O livro é de depois de 515 antes de Cristo, porque o templo já estava pronto. Judá era então uma província do Império Persa.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que quer dizer Malaquias?", "resposta": "“Meu mensageiro”."}, {"pergunta": "Qual é a primeira coisa que Deus diz ao povo?", "resposta": "“Eu vos tenho amado” (1:2)."}]}
+      ]
+    },
+    {
+      "titulo": "“Mas vós dizeis”",
+      "objetivo": "Ver as perguntas do povo e os capítulos 1 e 2.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um livro de perguntas e respostas", "paragrafos": ["Deus afirma algo, o povo contesta, e Deus responde. Esse vaivém mostra gente que já não percebia o próprio erro."]},
+        {"tipo": "tabela", "titulo": "As perguntas do povo", "colunas": ["Pergunta", "Onde ler"], "linhas": [["Em que nos amaste?", "(1:2)"], ["Em que temos desprezado o teu nome?", "(1:6)"], ["Em que te contaminamos?", "(1:7)"], ["Em que temos de voltar?", "(3:7)"], ["Em que te roubamos?", "(3:8)"], ["O que temos falado contra ti?", "(3:13)"]]},
+        {"tipo": "verso", "ref": "Malaquias 1:6-8"},
+        {"tipo": "texto", "titulo": "O resto para Deus", "paragrafos": ["A Lei proibia levar animal cego ou aleijado (Levítico 22:22). O povo levava, e os sacerdotes aceitavam. Deus propõe um teste: “Apresenta isso a teu governador” (1:8)."]},
+        {"tipo": "texto", "titulo": "O bom sacerdote", "paragrafos": ["O sacerdote devia guardar o conhecimento e ensinar com verdade, porque é mensageiro de Deus (2:6-7). Aqueles tinham feito muita gente tropeçar (2:8)."]},
+        {"tipo": "cena", "de": "MAL-casal", "legenda": "A mulher da juventude é companheira e parte de um pacto.", "ref": "2:14"},
+        {"tipo": "verso", "ref": "Malaquias 2:13-14"},
+        {"tipo": "texto", "titulo": "Traição dentro de casa", "paragrafos": ["Homens choravam no altar e, em casa, traíam a esposa (2:13-14). Deus não separa o culto do modo como a pessoa trata a família."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que estava acontecendo?", "texto": "Uma leitura é que homens deixavam a esposa judia para casar com estrangeira. Outra é o contrário: eles mandavam embora a esposa estrangeira. Nos dois casos, o profeta pede lealdade à mulher da juventude.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que animais o povo levava?", "resposta": "Cegos, aleijados e enfermos (1:8)."}, {"pergunta": "Como a esposa é chamada em 2:14?", "resposta": "Companheira e mulher do pacto."}]}
+      ]
+    },
+    {
+      "titulo": "O mensageiro e o fogo",
+      "objetivo": "Estudar o capítulo 3, versículos 1 a 6.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Malaquias 3:1-3"},
+        {"tipo": "cena", "de": "MAL-ourives", "legenda": "Como o refinador da prata, sentado junto ao fogo.", "ref": "3:3"},
+        {"tipo": "texto", "titulo": "Fogo que limpa", "paragrafos": ["A imagem é de limpeza. O ourives não quer destruir a prata. Ele se senta, cuida do fogo e tira a sujeira. O sabão dos lavandeiros diz a mesma coisa (3:2)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como se refinava a prata", "texto": "O metal era aquecido com chumbo a cerca de mil graus. O chumbo e as impurezas se separavam, e a prata ficava. Essa técnica já era usada na Idade do Bronze, muito antes de Malaquias.", "fontes": [3]},
+        {"tipo": "tabela", "titulo": "Contra quem Deus testemunha", "colunas": ["Grupo", "Onde ler"], "linhas": [["Feiticeiros e adúlteros", "(3:5)"], ["Quem jura falsamente", "(3:5)"], ["Quem oprime o empregado no salário", "(3:5)"], ["Quem oprime a viúva e o órfão", "(3:5)"], ["Quem nega o direito do estrangeiro", "(3:5)"]]},
+        {"tipo": "texto", "titulo": "Por que o povo não acabou", "paragrafos": ["“Eu o SENHOR, não me mudo” (3:6). O povo ainda existe porque Deus é fiel, e não porque mereceu."]},
+        {"tipo": "texto", "titulo": "Quem é o mensageiro", "paragrafos": ["Jesus aplicou 3:1 a João Batista (Mateus 11:10). Marcos começa o Evangelho com essa mesma ligação (Marcos 1:2-4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A que Deus se compara em 3:2?", "resposta": "Ao fogo do ourives e ao sabão de lavandeiros."}, {"pergunta": "Quem Jesus disse que era o mensageiro?", "resposta": "João Batista (Mateus 11:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Dízimo, livro de memória e sol da justiça",
+      "objetivo": "Ler com cuidado de 3:7 até o fim.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Malaquias 3:7-10"},
+        {"tipo": "cena", "de": "MAL-tesouro", "legenda": "O povo traz mantimento para a casa do tesouro.", "ref": "3:10"},
+        {"tipo": "texto", "titulo": "Para que servia", "paragrafos": ["O dízimo sustentava os levitas, que não tinham terra (Números 18:21). A casa do tesouro era o depósito de alimento do templo. Quando o povo parou de levar, os levitas foram embora para o campo (Neemias 13:10-12)."]},
+        {"tipo": "texto", "titulo": "Vale a pena?", "paragrafos": ["Alguns diziam: “É inútil servir a Deus” (3:14). Viam os maus prosperando (3:15). Deus não ignora a pergunta. Ele mostra que presta atenção em quem o teme."]},
+        {"tipo": "cena", "de": "MAL-livro", "legenda": "Um livro de memória para os que temem ao SENHOR.", "ref": "3:16"},
+        {"tipo": "verso", "ref": "Malaquias 3:16-18"},
+        {"tipo": "cena", "de": "MAL-sol", "legenda": "O Sol da justiça nasce, e o povo salta como bezerros soltos.", "ref": "4:2"},
+        {"tipo": "texto", "titulo": "O mesmo dia, dois efeitos", "paragrafos": ["Para os soberbos, o dia queima como forno (4:1). Para os que temem a Deus, nasce o Sol da justiça, com cura (4:2)."]},
+        {"tipo": "cena", "de": "MAL-familia", "legenda": "O coração dos pais se volta aos filhos.", "ref": "4:6"},
+        {"tipo": "texto", "titulo": "Moisés e Elias", "paragrafos": ["O livro termina olhando para trás, para a Lei de Moisés (4:4), e para a frente, para a vinda de Elias (4:5)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Três ou quatro capítulos", "texto": "Na Bíblia hebraica, Malaquias tem três capítulos. O nosso capítulo 4 é o fim do capítulo 3. O texto é o mesmo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que foi escrito diante de Deus?", "resposta": "Um livro de memória (3:16)."}, {"pergunta": "Quem viria antes do dia do SENHOR?", "resposta": "O profeta Elias (4:5)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Malaquias ensina e como ensinar",
+      "objetivo": "Ligar o fim do Antigo Testamento ao começo do Novo e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Malaquias e o Novo Testamento", "colunas": ["Em Malaquias", "Em outro livro", "Ligação"], "linhas": [["(3:1)", "Marcos 1:2-4", "O mensageiro prepara o caminho"], ["(4:5)", "Mateus 17:10-13", "Elias e João Batista"], ["(4:6)", "Lucas 1:17", "Pais e filhos"], ["(1:2-3)", "Romanos 9:13", "Jacó e Esaú"], ["(3:7)", "Tiago 4:8", "Aproximar-se de Deus"]]},
+        {"tipo": "verso", "ref": "Lucas 1:16-17"},
+        {"tipo": "texto", "titulo": "Amor e ódio em 1:2-3", "paragrafos": ["Aqui Jacó e Esaú representam dois povos, Israel e Edom (1:4). A linguagem é de escolha e rejeição. Não serve para dizer que Deus odeia uma pessoa que está na nossa frente."]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:2", "titulo": "Deus ama primeiro", "texto": "O livro começa por aí."}, {"ref": "1:8", "titulo": "Deus merece o melhor", "texto": "E não o que sobra."}, {"ref": "3:6", "titulo": "Deus não muda", "texto": "Por isso há esperança."}, {"ref": "3:16", "titulo": "Deus se lembra", "texto": "Ele ouve quem o teme."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quando o culto vira rotina para nós?”"}, {"ref": "1:6-8", "titulo": "Leia o teste", "texto": "Daríamos isso a uma autoridade?"}, {"ref": "2:13-14", "titulo": "Leia sobre a família", "texto": "O que o choro no altar escondia?"}, {"ref": "3:16-18", "titulo": "Leia a memória", "texto": "Quem Deus promete lembrar?"}, {"titulo": "Feche com um passo", "texto": "Conserte algo em casa antes do próximo culto."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 3:9 para ameaçar quem não consegue contribuir. No Novo Testamento, a oferta é de coração, “não com tristeza, ou por obrigação” (2 Coríntios 9:7).", "Não prometa riqueza a partir de 3:10. A bênção ali é chuva e colheita para a nação.", "As igrejas pensam de formas diferentes sobre o dízimo hoje. Explique a posição da sua com respeito.", "Não use 2:16 para prender alguém a um lar violento. O próprio versículo condena a violência.", "Ao falar de dízimo, leia também 3:5. Deus cobra o salário do empregado e o cuidado com a viúva, o órfão e o estrangeiro."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem veio no espírito e poder de Elias?", "resposta": "João Batista (Lucas 1:17)."}, {"pergunta": "Com que frase Deus abre o livro?", "resposta": "“Eu vos tenho amado” (1:2)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Malachi", "url": "https://en.wikipedia.org/wiki/Book_of_Malachi"},
+    {"nome": "Wikipédia em inglês, Yehud (província persa)", "url": "https://en.wikipedia.org/wiki/Yehud_(Persian_province)"},
+    {"nome": "Wikipédia em inglês, Cupellation", "url": "https://en.wikipedia.org/wiki/Cupellation"}
+  ]
+}

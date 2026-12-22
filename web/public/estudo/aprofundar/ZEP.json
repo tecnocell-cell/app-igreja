@@ -1,0 +1,78 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem foi Sofonias e em que tempo ele falou.",
+      "blocos": [
+        {"tipo": "cena", "de": "ZEP-dia", "legenda": "“Dia de trombeta”: o aviso soa sobre a cidade.", "ref": "1:16"},
+        {"tipo": "texto", "titulo": "Quem foi Sofonias", "paragrafos": ["Era filho de Cuxi e falou no tempo do rei Josias (1:1). O livro cita quatro gerações da família dele, até um homem chamado Ezequias."]},
+        {"tipo": "verso", "ref": "Sofonias 1:1-3"},
+        {"tipo": "texto", "titulo": "Um rei menino", "paragrafos": ["Josias começou a reinar com oito anos (2 Reis 22:1). No ano dezoito do reinado, o livro da Lei foi achado no templo (2 Reis 22:3, 8). Depois disso, o rei tirou a idolatria de Judá (2 Reis 23:4-5)."]},
+        {"tipo": "tabela", "titulo": "O livro em três partes", "colunas": ["Trecho", "Assunto"], "linhas": [["(1:1-18)", "O dia do SENHOR contra Judá"], ["(2:1-15)", "Um convite e o recado às nações"], ["(3:1-20)", "A culpa de Jerusalém e a alegria no fim"]]},
+        {"tipo": "linha", "titulo": "O tempo de Sofonias", "itens": [{"quando": "640", "nome": "Josias começa a reinar"}, {"quando": "622", "nome": "O livro da Lei é achado no templo"}, {"quando": "612", "nome": "Nínive cai", "ref": "2:13"}, {"quando": "609", "nome": "Josias morre em Megido"}, {"quando": "587", "nome": "Jerusalém é destruída"}], "nota": "Datas aproximadas, antes de Cristo."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que Ezequias é esse?", "texto": "Alguns leitores antigos, como Ibn Ezra, pensaram no famoso rei Ezequias. O livro não diz que era o rei. A palavra Cuxi também pode querer dizer “cuxita”, alguém da região ao sul do Egito. Outros acham que é só um nome.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A data", "texto": "Vários estudiosos põem as mensagens no começo do reinado de Josias, antes da grande reforma. Outros acham que parte do livro foi escrita ou organizada depois da queda de Jerusalém.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em que reinado Sofonias falou?", "resposta": "No de Josias, rei de Judá (1:1)."}, {"pergunta": "Quantos anos tinha Josias quando virou rei?", "resposta": "Oito (2 Reis 22:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O grande dia do SENHOR",
+      "objetivo": "Entender o aviso do capítulo 1.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que havia de errado", "paragrafos": ["O povo adorava as estrelas nos terraços e jurava por Deus e por Milcom ao mesmo tempo (1:5). Outros nem buscavam a Deus nem perguntavam por ele (1:6)."]},
+        {"tipo": "cena", "de": "ZEP-lampada", "legenda": "Deus procura em Jerusalém com lâmpadas.", "ref": "1:12"},
+        {"tipo": "texto", "titulo": "A busca com lâmpadas", "paragrafos": ["Deus examina cada canto da cidade. Ele procura os acomodados, que dizem no coração: “O SENHOR nem fará bem nem mal” (1:12). Eles não negavam que Deus existe. Só viviam como se ele não fizesse nada."]},
+        {"tipo": "verso", "ref": "Sofonias 1:12-15"},
+        {"tipo": "tabela", "titulo": "Quem ouve o aviso", "colunas": ["Grupo", "O problema", "Onde ler"], "linhas": [["Idólatras", "Misturam Deus com outros deuses", "(1:4-5)"], ["Príncipes e filhos do rei", "Vestem roupas estrangeiras", "(1:8)"], ["Servos dos senhores", "Enchem casas com violência e engano", "(1:9)"], ["Mercadores", "Perdem tudo", "(1:11)"], ["Acomodados", "Acham que Deus não age", "(1:12)"]]},
+        {"tipo": "texto", "titulo": "O que não salva", "paragrafos": ["Nem a prata nem o ouro livram alguém naquele dia (1:18). O profeta Amós já tinha falado do dia do SENHOR como dia de trevas (Amós 5:18)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um hino famoso", "texto": "O hino medieval em latim “Dies irae” (“dia de ira”) tira o título e as primeiras palavras de Sofonias 1:15-16, na tradução latina.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus usa para procurar em Jerusalém?", "resposta": "Lâmpadas (1:12)."}, {"pergunta": "O que os acomodados diziam?", "resposta": "Que Deus não faria nem bem nem mal (1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Buscai ao SENHOR",
+      "objetivo": "Ver o convite e o recado às nações no capítulo 2.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Sofonias 2:1-3"},
+        {"tipo": "cena", "de": "ZEP-mansos", "legenda": "Os mansos da terra buscam ao SENHOR.", "ref": "2:3"},
+        {"tipo": "texto", "titulo": "Três vezes “buscai”", "paragrafos": ["Antes que o dia venha, há um convite: buscar ao SENHOR, buscar justiça e buscar mansidão (2:3)."]},
+        {"tipo": "mapa", "titulo": "Os vizinhos de Judá", "area": [33.9, 30.9, 36.6, 32.5], "rotas": [], "lugares": [{"nome": "Gaza", "em": [34.46, 31.5], "lado": "b"}, {"nome": "Asquelom", "em": [34.55, 31.67], "lado": "e"}, {"nome": "Asdode", "em": [34.65, 31.8], "lado": "c"}, {"nome": "Ecrom", "em": [34.85, 31.78], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "d"}, {"nome": "Rabá", "em": [35.93, 31.95], "lado": "c"}, {"nome": "Dibom", "em": [35.78, 31.5], "lado": "d"}], "nota": "Mapa simplificado. Gaza, Asquelom, Asdode e Ecrom eram cidades dos filisteus. Rabá ficava em Amom, e Dibom, em Moabe."},
+        {"tipo": "tabela", "titulo": "Nos quatro lados de Judá", "colunas": ["Lado", "Povo", "Onde ler"], "linhas": [["Oeste", "Filisteus", "(2:4-7)"], ["Leste", "Moabe e Amom", "(2:8-11)"], ["Sul", "Cuxitas", "(2:12)"], ["Norte", "Assíria e Nínive", "(2:13-15)"]]},
+        {"tipo": "cena", "de": "ZEP-ruina", "legenda": "Onde havia uma cidade orgulhosa, agora descansam animais.", "ref": "2:14-15"},
+        {"tipo": "texto", "titulo": "A cidade que se achava única", "paragrafos": ["Nínive dizia no coração: “Nenhuma outra há como eu sou” (2:15). O livro de Naum fala da queda dela com mais detalhes."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O sentido do nome", "texto": "O nome hebraico Tsefanyah costuma ser explicado como “o SENHOR escondeu” ou “o SENHOR protege”. Combina com a esperança de ser preservado em 2:3.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os mansos devem buscar?", "resposta": "Ao SENHOR, a justiça e a mansidão (2:3)."}, {"pergunta": "O que Nínive dizia de si mesma?", "resposta": "Que não havia outra como ela (2:15)."}]}
+      ]
+    },
+    {
+      "titulo": "Da cidade suja ao canto de alegria",
+      "objetivo": "Acompanhar a virada do capítulo 3.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O problema estava em casa", "paragrafos": ["Depois de falar das nações, o profeta olha para Jerusalém: “não confia no SENHOR, não se achega a seu Deus” (3:2)."]},
+        {"tipo": "tabela", "titulo": "Líderes que falharam", "colunas": ["Quem", "Como são descritos", "Onde ler"], "linhas": [["Príncipes", "Leões que rugem", "(3:3)"], ["Juízes", "Lobos da noite", "(3:3)"], ["Profetas", "Levianos e enganadores", "(3:4)"], ["Sacerdotes", "Profanam o santuário", "(3:4)"], ["O SENHOR", "Justo, e nunca falha", "(3:5)"]]},
+        {"tipo": "passos", "titulo": "A virada", "itens": [{"ref": "3:9", "titulo": "Lábios puros", "texto": "Os povos invocam juntos o nome do SENHOR."}, {"ref": "3:10", "titulo": "Adoradores de longe", "texto": "Vêm de além dos rios de Cuxe."}, {"ref": "3:12", "titulo": "Um povo humilde", "texto": "Confia no nome do SENHOR."}, {"ref": "3:14", "titulo": "Um canto", "texto": "Sião grita de alegria."}, {"ref": "3:20", "titulo": "A volta", "texto": "Deus ajunta os seus."}]},
+        {"tipo": "cena", "de": "ZEP-povos", "legenda": "Gente de muito longe vem adorar.", "ref": "3:9-10"},
+        {"tipo": "verso", "ref": "Sofonias 3:14-17"},
+        {"tipo": "cena", "de": "ZEP-canto", "legenda": "Jerusalém canta, porque o SENHOR está no meio dela.", "ref": "3:14-15"},
+        {"tipo": "texto", "titulo": "Deus também se alegra", "paragrafos": ["No versículo 14, o povo é chamado a cantar. No 17, é Deus quem se enche de alegria por causa do seu povo. O livro que começa com destruição termina com festa."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A que animais os juízes são comparados?", "resposta": "A lobos da noite (3:3)."}, {"pergunta": "Quem se alegra em 3:17?", "resposta": "O próprio Deus, por causa do seu povo."}]}
+      ]
+    },
+    {
+      "titulo": "O que Sofonias ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Sofonias e outros textos", "colunas": ["Em Sofonias", "Em outro livro", "Ligação"], "linhas": [["(1:15)", "Joel 2:2", "Dia de trevas e escuridão"], ["(2:3)", "Mateus 5:5", "Os mansos"], ["(3:9)", "Atos 2:21", "Invocar o nome do Senhor"], ["(3:15)", "João 1:49", "O Rei de Israel"]]},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:12", "titulo": "Deus não é indiferente", "texto": "Ele vê e age."}, {"ref": "2:3", "titulo": "Ainda dá tempo", "texto": "O convite vem antes do dia."}, {"ref": "3:12", "titulo": "Deus guarda os humildes", "texto": "Eles confiam no nome dele."}, {"ref": "3:17", "titulo": "Deus se alegra", "texto": "Ele tem prazer no seu povo."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Em que área da vida nós agimos como se Deus não visse?”"}, {"ref": "1:12", "titulo": "Leia a lâmpada", "texto": "O que Deus acharia na nossa casa?"}, {"ref": "2:3", "titulo": "Leia o convite", "texto": "Conte os três “buscai”."}, {"ref": "3:14-17", "titulo": "Leia o canto", "texto": "Quem canta e quem se alegra?"}, {"titulo": "Feche com um passo", "texto": "Escolha uma forma simples de buscar a Deus nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não pregue só 3:17. A alegria do fim fica mais clara depois do aviso do capítulo 1.", "“Roupas estrangeiras” (1:8) não é regra sobre moda. O trecho fala da elite de Jerusalém, e o versículo não explica o motivo.", "A palavra “talvez” em 2:3 pede humildade. Ela não quer dizer que Deus despreza quem o busca."]},
+        {"tipo": "verso", "ref": "Sofonias 3:17"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual a grande promessa de 3:17?", "resposta": "O SENHOR está no meio do seu povo e se alegra com ele."}, {"pergunta": "Quem deve ouvir o aviso de 1:12?", "resposta": "Quem está acomodado e acha que Deus não faz nada."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Zephaniah", "url": "https://en.wikipedia.org/wiki/Book_of_Zephaniah"},
+    {"nome": "Wikipédia em inglês, Josiah", "url": "https://en.wikipedia.org/wiki/Josiah"}
+  ]
+}
