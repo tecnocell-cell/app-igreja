@@ -1,0 +1,78 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem são as três grandes pessoas do livro e como Israel passou a ter rei.",
+      "blocos": [
+        {"tipo": "cena", "de": "1SA-ana", "legenda": "Ana ora em Siló, e Eli a observa.", "ref": "1:9-13"},
+        {"tipo": "texto", "titulo": "Dos juízes aos reis", "paragrafos": ["O livro começa com uma mulher chorando e termina com um rei morto. No meio, Israel deixa de ser um grupo de tribos e passa a ter rei. Três vidas se cruzam: a de Samuel, a de Saul e a de Davi.", "Em hebraico, 1 e 2 Samuel eram um livro só. A divisão veio com a tradução grega."]},
+        {"tipo": "verso", "ref": "1 Samuel 16:7"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Samuel", "(1:1-7:17)", "O menino, a arca e a volta a Deus"], ["Saul", "(8:1-15:35)", "O povo pede um rei, e o rei desobedece"], ["Davi e Saul", "(16:1-31:13)", "Davi ungido, amado e perseguido"]]},
+        {"tipo": "texto", "titulo": "O cântico de Ana", "paragrafos": ["Ana não tinha filhos e pediu um. Quando Samuel nasceu, ela o entregou a Deus (1:28) e cantou. O cântico diz que Deus abate e levanta (2:7). É um bom resumo do livro: Eli e Saul descem, Samuel e Davi sobem. Compare com o cântico de Maria, em Lucas 1:46-53."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz. A tradição judaica o atribui a Samuel, com a continuação feita pelos profetas Gade e Natã. Samuel morre em 25:1, antes do fim da história.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Como o livro foi formado?", "texto": "Muitos estudiosos pensam que ele juntou relatos mais antigos, sobre a arca, Saul e Davi, e ganhou a forma final entre os séculos 7 e 6 a.C.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Cópias antigas", "texto": "Entre os Manuscritos do Mar Morto há pedaços de quatro cópias de Samuel, dos séculos 2 e 1 a.C.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ana fez quando o filho nasceu?", "resposta": "Ela o entregou ao SENHOR em Siló (1:24-28)."}, {"pergunta": "Quais são as três pessoas principais do livro?", "resposta": "Samuel, Saul e Davi."}]}
+      ]
+    },
+    {
+      "titulo": "Samuel e a arca",
+      "objetivo": "Seguir os capítulos 1 a 7: um menino que ouve e um povo que aprende.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 7", "itens": [{"ref": "1", "titulo": "A oração de Ana", "texto": "Ela ora em silêncio, e Eli pensa que está bêbada (1:13-14)."}, {"ref": "2", "titulo": "Os filhos de Eli", "texto": "Eles roubam as ofertas e desprezam a Deus. O pai fala, mas não os detém."}, {"ref": "3", "titulo": "A voz na noite", "texto": "Deus chama Samuel pelo nome. Eli ensina o menino a responder."}, {"ref": "4", "titulo": "A arca capturada", "texto": "Israel leva a arca para a guerra como um amuleto e perde. Morrem Hofni, Fineias e Eli."}, {"ref": "5", "titulo": "Dagom cai", "texto": "Na terra dos filisteus, a imagem do deus deles cai diante da arca (5:3-4)."}, {"ref": "6", "titulo": "A volta", "texto": "Depois de sete meses, duas vacas levam a arca de volta (6:12)."}, {"ref": "7", "titulo": "Ebenézer", "texto": "O povo se arrepende. Samuel levanta uma pedra: “Até aqui nos ajudou o SENHOR” (7:12)."}]},
+        {"tipo": "cena", "de": "1SA-samuel", "legenda": "“Fala, que o teu servo está ouvindo.”", "ref": "3:10"},
+        {"tipo": "texto", "titulo": "A palavra era rara", "paragrafos": ["Naqueles dias, quase ninguém ouvia a Deus (3:1). A resposta dele começou com uma criança que dormia no templo. A primeira mensagem de Samuel foi difícil: o juízo sobre a casa de Eli (3:11-14). Ele contou tudo (3:18)."]},
+        {"tipo": "cena", "de": "1SA-vacas", "legenda": "As vacas levam a arca para Bete-Semes.", "ref": "6:10-13"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade de Siló", "texto": "Siló é identificada com Khirbet Seilun, 31 km ao norte de Jerusalém. As escavações mostram que ela foi destruída ou abandonada perto de 1050 a.C. Jeremias 7:12 lembra essa ruína.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem eram os filisteus", "texto": "Eles viviam em cinco cidades: Gaza, Asdode, Ascalom, Ecrom e Gate. Muitos estudiosos pensam que vieram da região do mar Egeu, por volta de 1175 a.C. Um estudo de DNA de 2019, em Ascalom, achou sinais de gente vinda do sul da Europa.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Eli ensinou Samuel a dizer?", "resposta": "“Fala, SENHOR, que teu servo ouve” (3:9)."}, {"pergunta": "Por que levar a arca para a guerra não deu certo?", "resposta": "O povo confiou no objeto, sem voltar para Deus (4:3) e (7:3)."}]}
+      ]
+    },
+    {
+      "titulo": "Saul, o primeiro rei",
+      "objetivo": "Seguir os capítulos 8 a 15: o pedido do povo, o bom começo e a queda.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 8 a 15", "itens": [{"ref": "8", "titulo": "“Dá-nos rei”", "texto": "O povo quer ser como as outras nações (8:5). Deus diz que rejeitaram a ele (8:7), mas atende."}, {"ref": "9-10", "titulo": "A escolha de Saul", "texto": "Ele procura jumentas perdidas e encontra Samuel, que o unge. No dia da escolha, está escondido entre a bagagem (10:22)."}, {"ref": "11", "titulo": "A primeira vitória", "texto": "Saul salva a cidade de Jabes de Gileade e não se vinga de quem o desprezou (11:13)."}, {"ref": "12", "titulo": "O discurso de Samuel", "texto": "Povo e rei devem temer ao SENHOR."}, {"ref": "13", "titulo": "A pressa", "texto": "Com medo de perder o povo, Saul oferece o sacrifício sem esperar Samuel (13:8-10)."}, {"ref": "14", "titulo": "A coragem de Jônatas", "texto": "Ele ataca com um só companheiro: para Deus não é difícil salvar com muitos ou com poucos (14:6)."}, {"ref": "15", "titulo": "A desobediência", "texto": "Saul guarda o melhor do despojo e põe a culpa no povo (15:21)."}]},
+        {"tipo": "verso", "ref": "1 Samuel 15:22"},
+        {"tipo": "tabela", "titulo": "Saul e Davi, lado a lado", "colunas": ["", "Saul", "Davi"], "linhas": [["Como é escolhido", "O mais alto do povo (9:2)", "O mais novo, que estava com as ovelhas (16:11)"], ["Diante do gigante", "Fica com medo (17:11)", "Vai em nome do SENHOR (17:45)"], ["Com o inimigo na mão", "Persegue Davi (24:2)", "Poupa Saul duas vezes (24:6) e (26:9)"], ["Quando erra", "Se explica (15:20-21)", "Confessa (2 Samuel 12:13)"]]},
+        {"tipo": "texto", "titulo": "Querer um rei era errado?", "paragrafos": ["A lei já previa um rei (Deuteronômio 17:14-15). O problema foi o motivo: ser como as outras nações e ter alguém que lutasse por eles (8:20). Samuel avisa o preço: o rei vai tomar filhos, campos e rebanhos (8:11-17)."]},
+        {"tipo": "texto", "titulo": "Quanto tempo Saul reinou?", "paragrafos": ["O versículo 13:1 é difícil em hebraico, e parece faltar um número. Atos 13:21 fala em quarenta anos."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o povo queria um rei?", "resposta": "Para ser como todas as nações (8:5)."}, {"pergunta": "O que é melhor do que o sacrifício?", "resposta": "Obedecer (15:22)."}]}
+      ]
+    },
+    {
+      "titulo": "Davi: do campo à caverna",
+      "objetivo": "Seguir os capítulos 16 a 31 e ver no mapa os lugares da fuga.",
+      "blocos": [
+        {"tipo": "cena", "de": "1SA-uncao", "legenda": "Samuel unge Davi no meio dos irmãos.", "ref": "16:11-13"},
+        {"tipo": "passos", "titulo": "Capítulos 16 a 31", "itens": [{"ref": "16", "titulo": "O ungido e a harpa", "texto": "Davi é ungido em Belém. Depois toca para acalmar Saul (16:23)."}, {"ref": "17", "titulo": "Golias", "texto": "Um pastor com uma funda enfrenta o guerreiro de Gate."}, {"ref": "18-20", "titulo": "A amizade e a inveja", "texto": "Jônatas faz aliança com Davi. Saul tenta matá-lo."}, {"ref": "21-23", "titulo": "Fugitivo", "texto": "Davi come o pão sagrado em Nobe e junta quatrocentos homens na caverna de Adulão (22:1-2)."}, {"ref": "24-26", "titulo": "Duas chances de vingança", "texto": "Davi poupa Saul em En-Gedi e em Zife. No meio, Abigail o impede de derramar sangue (25:33)."}, {"ref": "27-30", "titulo": "Entre os filisteus", "texto": "Cansado, Davi vai morar em Ziclague."}, {"ref": "28-31", "titulo": "O fim de Saul", "texto": "Ele procura uma mulher que consulta mortos. No dia seguinte, morre no monte Gilboa."}]},
+        {"tipo": "cena", "de": "1SA-golias", "legenda": "Davi corre com a funda ao encontro de Golias.", "ref": "17:45-49"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Qual era a altura de Golias?", "texto": "O texto hebraico tradicional diz seis côvados e um palmo, quase 3 metros (17:4). A tradução grega e um manuscrito do Mar Morto dizem quatro côvados e um palmo, cerca de 2 metros.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um caco de Gate", "texto": "Gate é identificada com Tell es-Safi. Em 2005, foi achado ali um caco com dois nomes parecidos com o de Golias. Ele não prova que Golias existiu. Mostra que nomes assim eram usados na região, perto daquela época.", "fontes": [5]},
+        {"tipo": "mapa", "titulo": "Os lugares de Davi e de Saul", "area": [34.2, 31, 36.2, 32.8], "rotas": [{"nome": "A fuga de Davi (alguns lugares, caminho aproximado)", "cor": "#a3271f", "pontos": [[35.23, 31.82], [34.847, 31.7], [34.99, 31.62], [35.13, 31.48], [35.388, 31.46]]}], "lugares": [{"nome": "Siló", "em": [35.29, 32.055], "lado": "d"}, {"nome": "Gibeá", "em": [35.23, 31.82], "lado": "c"}, {"nome": "Belém", "em": [35.2, 31.705], "lado": "d"}, {"nome": "Gate", "em": [34.847, 31.7], "lado": "c"}, {"nome": "Adulão", "em": [34.99, 31.62], "lado": "e"}, {"nome": "Zife", "em": [35.13, 31.48], "lado": "b"}, {"nome": "En-Gedi", "em": [35.388, 31.46], "lado": "d"}, {"nome": "Gilboa", "em": [35.41, 32.44], "lado": "e"}, {"nome": "Bete-Seã", "em": [35.5, 32.497], "lado": "c"}], "nota": "Mapa simplificado. A ordem exata das andanças tem mais paradas do que as marcadas aqui."},
+        {"tipo": "cena", "de": "1SA-caverna", "legenda": "Davi corta a ponta do manto de Saul e o deixa ir.", "ref": "24:3-7"},
+        {"tipo": "texto", "titulo": "O fim de Saul", "paragrafos": ["Os filisteus prenderam o corpo dele no muro de Bete-Seã (31:10). Os homens de Jabes de Gileade andaram a noite toda para buscá-lo (31:11-13). Eram da cidade que Saul tinha salvado no começo (11:1-11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Davi disse que o SENHOR não usa para salvar?", "resposta": "Espada nem lança (17:47)."}, {"pergunta": "Por que Davi não matou Saul?", "resposta": "Porque ele era o ungido do SENHOR (24:6)."}]}
+      ]
+    },
+    {
+      "titulo": "O que 1 Samuel ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "cena", "de": "1SA-harpa", "legenda": "Davi toca harpa, e Saul encontra alívio.", "ref": "16:23"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:10-20", "titulo": "Deus ouve quem chora", "texto": "A história de um povo muda com a oração de uma mulher."}, {"ref": "3:10", "titulo": "Ouvir antes de falar", "texto": "Samuel serve a Deus primeiro com os ouvidos."}, {"ref": "15:22", "titulo": "Obedecer", "texto": "O culto não substitui a obediência."}, {"ref": "16:7", "titulo": "O coração", "texto": "As pessoas olham a aparência. Deus olha o coração."}]},
+        {"tipo": "tabela", "titulo": "1 Samuel lido pelo Novo Testamento", "colunas": ["Em 1 Samuel", "No Novo Testamento", "O que é dito"], "linhas": [["(2:1-10)", "Lucas 1:46-53", "O cântico de Maria lembra o de Ana"], ["(2:26)", "Lucas 2:52", "Jesus também crescia diante de Deus e das pessoas"], ["(3:20)", "Atos 13:20", "Samuel, o profeta depois dos juízes"], ["(13:14)", "Atos 13:22", "Davi, homem conforme o coração de Deus"], ["(16:1)", "Mateus 2:5-6", "O rei que nasce em Belém"], ["(21:6)", "Mateus 12:3-4", "Jesus lembra o pão que Davi comeu"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Alguém já julgou você pela aparência?”"}, {"ref": "16:1-7", "titulo": "Leia a visita a Jessé", "texto": "Por que Samuel pensou que era o primeiro?"}, {"ref": "16:11-13", "titulo": "Leia sobre o filho esquecido", "texto": "Onde Davi estava? O que fazia?"}, {"ref": "17:32-37", "titulo": "Leia a conversa com Saul", "texto": "De onde vinha a confiança de Davi?"}, {"ref": "17:45-47", "titulo": "Feche com as palavras de Davi", "texto": "A luta é de quem? Ore pelas lutas da turma."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["A história de Golias não ensina que todo problema cai com fé e coragem. Davi luta para que saibam que há Deus em Israel (17:46). O centro é Deus, e não o tamanho do nosso problema.", "Uma vez o texto diz que um espírito mau “da parte de Deus” atormentava Saul (16:14). É um assunto difícil. Diga que o livro mostra Deus no controle, e não tente explicar tudo.", "A visita à mulher de En-Dor (cap. 28) é contada como erro de Saul. A lei proibia consultar mortos (Deuteronômio 18:10-12), e 1 Crônicas 10:13 confirma a culpa."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus olha?", "resposta": "O coração (16:7)."}, {"pergunta": "Quando Jesus lembrou o pão que Davi comeu?", "resposta": "Ao responder sobre o sábado, em Mateus 12:3-4."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Books of Samuel", "url": "https://en.wikipedia.org/wiki/Books_of_Samuel"},
+    {"nome": "Wikipédia em inglês, Shiloh (biblical city)", "url": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)"},
+    {"nome": "Wikipédia em inglês, Philistines", "url": "https://en.wikipedia.org/wiki/Philistines"},
+    {"nome": "Wikipédia em inglês, Goliath", "url": "https://en.wikipedia.org/wiki/Goliath"},
+    {"nome": "Wikipédia em inglês, Gath (city)", "url": "https://en.wikipedia.org/wiki/Gath_(city)"}
+  ]
+}

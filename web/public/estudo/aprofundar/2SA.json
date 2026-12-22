@@ -1,0 +1,77 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber como o reino de Davi começa, cresce e sofre.",
+      "blocos": [
+        {"tipo": "cena", "de": "2SA-arca", "legenda": "Davi dança enquanto a arca entra em Jerusalém.", "ref": "6:14-15"},
+        {"tipo": "texto", "titulo": "O reinado de Davi", "paragrafos": ["Saul morreu. O livro conta os quarenta anos em que Davi reinou (5:4). A primeira metade sobe: ele se torna rei, toma Jerusalém e recebe uma promessa de Deus. No capítulo 11, tudo muda, e a segunda metade mostra as consequências."]},
+        {"tipo": "verso", "ref": "2 Samuel 7:16"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Rei de Judá", "(1:1-4:12)", "O luto por Saul e a guerra entre as duas casas"], ["Rei de todo Israel", "(5:1-10:19)", "Jerusalém, a arca, a promessa e as vitórias"], ["O pecado e as consequências", "(11:1-20:26)", "Bate-Seba, Urias, Amnom e Absalão"], ["Final", "(21:1-24:25)", "Cânticos, valentes e o altar na eira"]]},
+        {"tipo": "linha", "titulo": "Davi em números", "itens": [{"quando": "30 anos", "nome": "Idade ao começar a reinar", "ref": "5:4"}, {"quando": "7 anos e meio", "nome": "Rei em Hebrom, sobre Judá", "ref": "5:5"}, {"quando": "33 anos", "nome": "Rei em Jerusalém, sobre todos", "ref": "5:5"}, {"quando": "40 anos", "nome": "Tempo total do reinado", "ref": "5:4"}], "nota": "O texto dá estes dados sobre o reinado."},
+        {"tipo": "texto", "titulo": "Um luto sincero", "paragrafos": ["Davi não festeja a morte de Saul. Ele chora e escreve um cântico para Saul e Jônatas (1:17-27)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "Em hebraico, 1 e 2 Samuel eram um livro só. A tradição judaica atribui esta parte aos profetas Gade e Natã, que aparecem na história.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "“Casa de Davi” numa pedra", "texto": "Em 1993, em Tel Dan, no norte de Israel, foi achado um pedaço de uma pedra escrita por um rei inimigo, em geral datada do século 9 a.C. A maioria dos estudiosos lê nela “casa de Davi”. Alguns discordam da leitura.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos anos Davi reinou?", "resposta": "Quarenta (5:4)."}, {"pergunta": "Em que capítulo a história muda de rumo?", "resposta": "No capítulo 11, com Bate-Seba e Urias."}]}
+      ]
+    },
+    {
+      "titulo": "O reino cresce",
+      "objetivo": "Seguir os capítulos 1 a 10: Hebrom, Jerusalém, a arca e a grande promessa.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 10", "itens": [{"ref": "1", "titulo": "O luto", "texto": "Davi chora por Saul e por Jônatas."}, {"ref": "2-4", "titulo": "Duas casas em guerra", "texto": "Judá segue Davi, e o resto segue Is-Bosete, filho de Saul. Abner e Is-Bosete são assassinados, e Davi não aprova."}, {"ref": "5", "titulo": "Jerusalém", "texto": "Todas as tribos ungem Davi. Ele toma a fortaleza dos jebuseus (5:7)."}, {"ref": "6", "titulo": "A arca", "texto": "Uzá morre ao segurar a arca. Três meses depois, ela entra na cidade com festa."}, {"ref": "7", "titulo": "A promessa", "texto": "Davi quer fazer uma casa para Deus. Deus promete fazer uma casa para Davi."}, {"ref": "8", "titulo": "As vitórias", "texto": "Davi governa com direito e justiça (8:15)."}, {"ref": "9-10", "titulo": "A bondade e a guerra", "texto": "Mefibosete recebe um lugar à mesa. Começa a guerra com os amonitas."}]},
+        {"tipo": "cena", "de": "2SA-cidade", "legenda": "A fortaleza de Sião, que passou a se chamar Cidade de Davi.", "ref": "5:6-9"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A Cidade de Davi hoje", "texto": "A parte mais antiga de Jerusalém fica numa encosta ao sul do monte do templo. Os arqueólogos escavam ali há muito tempo. Eles discutem se uma grande construção de pedra achada no lugar era o palácio de Davi.", "fontes": [3]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Por onde entraram?", "texto": "Davi fala em subir pela passagem de água (5:8). Alguns pensaram num poço na rocha achado por Charles Warren em 1867. Isso é só uma suposição, e o sentido da palavra hebraica é discutido.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Duas casas", "paragrafos": ["No capítulo 7, a palavra “casa” tem dois sentidos. Davi pensa num prédio. Deus fala de uma família de reis (7:11). O filho de Davi fará o templo (7:13), e o trono será firmado para sempre (7:16). Essa promessa sustenta a esperança do Messias."]},
+        {"tipo": "cena", "de": "2SA-mesa", "legenda": "Mefibosete come à mesa do rei.", "ref": "9:7-13"},
+        {"tipo": "texto", "titulo": "Bondade por causa de Jônatas", "paragrafos": ["Mefibosete era neto de Saul e coxo dos dois pés (9:13). Outro rei talvez o matasse. Davi o traz para a sua mesa, por causa da aliança que tinha feito com Jônatas (9:7)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus prometeu a Davi?", "resposta": "Firmar o reino e o trono dele para sempre (7:16)."}, {"pergunta": "Por que Davi cuidou de Mefibosete?", "resposta": "Por amor a Jônatas, o pai dele (9:7)."}]}
+      ]
+    },
+    {
+      "titulo": "O pecado e a confissão",
+      "objetivo": "Ler os capítulos 11 e 12 com cuidado e entender o que Davi fez.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 11 e 12", "itens": [{"ref": "11:1-5", "titulo": "O rei fica em casa", "texto": "Davi vê Bate-Seba, manda buscá-la e dorme com ela. Ela era casada com Urias."}, {"ref": "11:6-13", "titulo": "A tentativa de esconder", "texto": "Davi chama Urias de volta. Ele não vai para casa enquanto os companheiros estão na guerra."}, {"ref": "11:14-27", "titulo": "A carta", "texto": "Urias leva a própria sentença de morte na mão. O que Davi fez desagradou ao SENHOR."}, {"ref": "12:1-6", "titulo": "A história da cordeira", "texto": "Natã conta sobre um rico que tomou a única cordeira de um pobre. Davi se revolta."}, {"ref": "12:7-12", "titulo": "“Tu és aquele homem”", "texto": "O profeta mostra que a história é sobre o rei."}, {"ref": "12:13-14", "titulo": "A confissão", "texto": "Davi não se explica. Diz: “Pequei contra o SENHOR”."}, {"ref": "12:15-25", "titulo": "A dor e um novo filho", "texto": "A criança morre. Depois nasce Salomão, e o SENHOR o amou."}]},
+        {"tipo": "cena", "de": "2SA-nata", "legenda": "Natã diz a Davi: “Tu és aquele homem”.", "ref": "12:7"},
+        {"tipo": "texto", "titulo": "O que o texto não esconde", "paragrafos": ["A Bíblia não protege a imagem do rei. A história mostra um homem com poder que manda buscar uma mulher e manda matar o marido dela. Natã acusa Davi, e não Bate-Seba."]},
+        {"tipo": "tabela", "titulo": "Perdão e consequência", "colunas": ["O perdão", "A consequência"], "linhas": [["O SENHOR removeu o pecado, e Davi não morre (12:13)", "A espada não se aparta da casa dele (12:10)"], ["Nasce Salomão, amado por Deus (12:24)", "O filho morre (12:18)"], ["A promessa do capítulo 7 continua (23:5)", "O que ele fez em segredo volta contra ele em público (12:12)"]]},
+        {"tipo": "texto", "titulo": "Leia junto com o Salmo 51", "paragrafos": ["O título do Salmo 51 liga a oração a este momento. Davi pede misericórdia e um coração puro (Salmos 51:10)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Natã mostrou a Davi o seu pecado?", "resposta": "Com a história da cordeira do homem pobre (12:1-7)."}, {"pergunta": "O que Davi respondeu?", "resposta": "“Pequei contra o SENHOR” (12:13)."}]}
+      ]
+    },
+    {
+      "titulo": "A casa dividida e o altar",
+      "objetivo": "Seguir os capítulos 13 a 24 e acompanhar no mapa a fuga de Davi.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 13 a 24", "itens": [{"ref": "13", "titulo": "Tamar, Amnom e Absalão", "texto": "Amnom violenta a irmã. Davi se irrita, mas não age. Absalão mata Amnom."}, {"ref": "14-15", "titulo": "A revolta", "texto": "Absalão ganha o coração do povo (15:6) e se faz rei em Hebrom."}, {"ref": "15-17", "titulo": "A fuga", "texto": "Davi sai de Jerusalém chorando e sobe o monte das Oliveiras descalço."}, {"ref": "18", "titulo": "A morte de Absalão", "texto": "Davi pediu que o poupassem (18:5). Joabe o mata. O rei chora: “Filho meu Absalão”."}, {"ref": "19-20", "titulo": "A volta", "texto": "Davi volta a Jerusalém e enfrenta outra revolta, a de Seba."}, {"ref": "21-23", "titulo": "Cânticos e valentes", "texto": "O cântico do capítulo 22 é quase igual ao Salmo 18."}, {"ref": "24", "titulo": "O censo e a eira", "texto": "Davi conta o povo e se arrepende. A praga para, e ele faz um altar na eira de Araúna."}]},
+        {"tipo": "cena", "de": "2SA-oliveiras", "legenda": "Davi sobe o monte das Oliveiras chorando.", "ref": "15:30"},
+        {"tipo": "mapa", "titulo": "A fuga de Davi", "area": [34.5, 31.1, 36.5, 32.8], "rotas": [{"nome": "De Jerusalém a Maanaim (aproximado)", "cor": "#a3271f", "pontos": [[35.235, 31.775], [35.5, 31.85], [35.56, 32.05], [35.69, 32.19]]}], "lugares": [{"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Hebrom", "em": [35.1, 31.53], "lado": "e"}, {"nome": "Gibeão", "em": [35.185, 31.85], "lado": "c"}, {"nome": "Maanaim", "em": [35.69, 32.19], "lado": "d"}, {"nome": "Rabá dos amonitas", "em": [35.93, 31.95], "lado": "b"}], "nota": "Mapa simplificado. O lugar exato de Maanaim é discutido."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O tanque de Gibeão", "texto": "O capítulo 2 conta uma luta junto ao tanque de Gibeão (2:13). Em el-Jib há um tanque enorme cavado na rocha, com uma escada em volta. Pode ser o mesmo, mas não há como provar.", "fontes": [5]},
+        {"tipo": "cena", "de": "2SA-eira", "legenda": "Davi levanta um altar na eira de Araúna.", "ref": "24:18-25"},
+        {"tipo": "texto", "titulo": "Um altar que custou", "paragrafos": ["Araúna quer dar tudo de graça. Davi paga, porque não quer oferecer a Deus o que não lhe custou nada (24:24). Segundo 2 Crônicas 3:1, foi nesse lugar que Salomão construiu o templo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Davi sentiu quando Absalão morreu?", "resposta": "Chorou e desejou ter morrido no lugar dele (18:33)."}, {"pergunta": "Por que Davi pagou pela eira?", "resposta": "Porque não queria oferecer a Deus o que não lhe custou nada (24:24)."}]}
+      ]
+    },
+    {
+      "titulo": "O que 2 Samuel ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Samuel 22:2-3"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "7:11-16", "titulo": "A promessa é maior que Davi", "texto": "Ela não depende de um rei perfeito."}, {"ref": "9:7", "titulo": "Bondade que cumpre a palavra", "texto": "Davi procura a quem fazer o bem."}, {"ref": "11:27", "titulo": "Ninguém está acima de Deus", "texto": "Nem o rei."}, {"ref": "12:13", "titulo": "Confessar", "texto": "Davi não é modelo por não cair, e sim por não fugir da verdade."}]},
+        {"tipo": "tabela", "titulo": "2 Samuel lido pelo Novo Testamento", "colunas": ["Em 2 Samuel", "No Novo Testamento", "O que é dito"], "linhas": [["(7:12-13)", "Atos 2:30", "Deus prometeu a Davi um descendente no trono"], ["(7:14)", "Hebreus 1:5", "“Eu lhe serei por Pai”"], ["(7:16)", "Lucas 1:32-33", "Jesus recebe o trono de Davi, e o reino não tem fim"], ["(12:24)", "Mateus 1:6", "Davi, Salomão e a que fora mulher de Urias"], ["(12:13)", "Romanos 4:7-8", "Benditos os que são perdoados, palavras de Davi"], ["(22:50)", "Romanos 15:9", "Louvor a Deus entre as nações"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Conte uma história", "texto": "Conte a da cordeira com as suas palavras, sem dizer de onde vem. Pergunte o que a turma sente."}, {"ref": "12:1-7", "titulo": "Leia o texto", "texto": "Por que Natã não acusou Davi logo de início?"}, {"ref": "12:13", "titulo": "Leia a resposta de Davi", "texto": "O que ele poderia ter dito para se desculpar?"}, {"titulo": "Leia o Salmo 51:1-12", "texto": "Marque os pedidos de Davi."}, {"titulo": "Feche em silêncio", "texto": "Dê tempo para cada um falar com Deus. Leia 1 João 1:9."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não ponha a culpa em Bate-Seba. O texto não diz que ela quis seduzir o rei. Ele culpa Davi (12:9).", "O capítulo 13 fala de violência dentro da família. Pode haver na turma alguém que passou por isso. Fale com cuidado e ofereça ajuda.", "No censo, 24:1 diz que Deus incitou Davi, e 1 Crônicas 21:1 diz que foi Satanás. Os números também diferem (24:9) e (1 Crônicas 21:5). Se alguém perguntar, mostre os dois textos e diga que há mais de uma explicação.", "Em 21:19, Elanã mata Golias. Em 1 Crônicas 20:5, ele mata o irmão de Golias. Muitos cristãos seguem Crônicas. Muitos estudiosos pensam que Crônicas quis resolver a diferença."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que promessa feita a Davi o anjo repetiu a Maria?", "resposta": "A do trono e do reino sem fim, em Lucas 1:32-33."}, {"pergunta": "O que Davi fez quando o profeta mostrou o seu pecado?", "resposta": "Confessou (12:13)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Books of Samuel", "url": "https://en.wikipedia.org/wiki/Books_of_Samuel"},
+    {"nome": "Wikipédia em inglês, Tel Dan stele", "url": "https://en.wikipedia.org/wiki/Tel_Dan_stele"},
+    {"nome": "Wikipédia em inglês, City of David (archaeological site)", "url": "https://en.wikipedia.org/wiki/City_of_David_(archaeological_site)"},
+    {"nome": "Wikipédia em inglês, Warren’s Shaft", "url": "https://en.wikipedia.org/wiki/Warren%27s_Shaft"},
+    {"nome": "Wikipédia em inglês, Gibeon (ancient city)", "url": "https://en.wikipedia.org/wiki/Gibeon_(ancient_city)"}
+  ]
+}

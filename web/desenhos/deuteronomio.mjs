@@ -1,8 +1,6 @@
-import { CEU_DIA, CEU_NOITE, CEU_TARDE, acaso, alguem, areia, arvore, brilho, capim, casa, ceu, degrade, estrelas, fogo, luzSol, morro, multidao, nuvem, palmeira, pedras, pessoa, pico, quadro, raios, repetir, sol, tenda } from "./traco.mjs";
+import { arca, feixe, CEU_DIA, CEU_NOITE, CEU_TARDE, acaso, alguem, areia, arvore, brilho, capim, casa, ceu, degrade, estrelas, fogo, luzSol, morro, multidao, nuvem, palmeira, pedras, pessoa, pico, quadro, raios, repetir, sol, tenda } from "./traco.mjs";
 
 const moises = (x, y, e, o = {}) => pessoa(x, y, e, { tunica: "#e0cda6", manto: "#8c3b2a", barba: "#f3f0e8", cajado: !o.braco, ...o });
-const feixe = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9 0L-16 -46H16L9 0z" fill="#d9a63c"/><path d="M-16 -46L-24 -62M-8 -46L-11 -68M0 -46V-70M8 -46L11 -68M16 -46L24 -62M-5 0L-8 -46M5 0L8 -46" stroke="#b98427" stroke-width="3"/><path d="M-13 -24H13" stroke="#7a5320" stroke-width="5"/></g>`;
-const arca = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-74 -14H74" stroke="#c08a2e" stroke-width="6" stroke-linecap="round"/><path d="M-42 0V-36H42V0z" fill="#e0a92e" stroke="#8a5f12" stroke-width="2"/><path d="M-46 -36H46V-42H-46z" fill="#f3cf6a" stroke="#8a5f12"/><path d="M-30 -42Q-34 -64 -20 -66Q-8 -72 -2 -58Q-14 -58 -18 -42zM30 -42Q34 -64 20 -66Q8 -72 2 -58Q14 -58 18 -42z" fill="#e8b83e" stroke="#8a5f12"/></g>`;
 
 export const cenas = {
   "DEU-fala": () => quadro(degrade("ceu", [[0, "#79a9cf"], [0.65, "#fbe2b0"]]) + luzSol() + areia(),

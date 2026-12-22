@@ -1,0 +1,72 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Entender quem eram os juízes e a história que se repete no livro.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDG-ciclo", "legenda": "A história que se repete no livro de Juízes.", "ref": "2:11-19"},
+        {"tipo": "texto", "titulo": "Não eram juízes de tribunal", "paragrafos": ["No livro, juiz é principalmente quem Deus levanta para livrar o povo dos inimigos e governar por um tempo (2:16). Alguns também resolviam causas, como Débora (4:5).", "Josué morreu. Os que viram as obras de Deus também morreram. Veio uma geração que não conhecia o SENHOR (2:10). É daí que nasce o problema do livro."]},
+        {"tipo": "verso", "ref": "Juízes 2:16"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Começo", "(1:1-3:6)", "A conquista incompleta e o resumo da história"], ["Os juízes", "(3:7-16:31)", "Doze libertadores, de Otniel a Sansão"], ["Fim", "(17:1-21:25)", "Idolatria e violência dentro de Israel"]]},
+        {"tipo": "texto", "titulo": "A frase que fecha o livro", "paragrafos": ["Naqueles dias não havia rei em Israel, e cada um fazia o que parecia certo aos seus próprios olhos (21:25). O livro não elogia essa liberdade. Ele mostra aonde ela levou."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu e quando?", "texto": "O livro não diz quem o escreveu. Muitos estudiosos pensam que ele juntou histórias antigas e recebeu a forma final séculos depois, perto do exílio. O cântico de Débora (cap. 5) costuma ser visto como um dos textos mais antigos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que fazia um juiz neste livro?", "resposta": "Livrava o povo dos inimigos (2:16)."}, {"pergunta": "Por que a nova geração se perdeu?", "resposta": "Porque não conhecia o SENHOR nem o que ele tinha feito (2:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Os doze juízes",
+      "objetivo": "Conhecer cada juiz e ver de perto a história de Débora.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Um por um", "colunas": ["Juiz", "O que o texto conta", "Tempo"], "linhas": [["Otniel", "Parente de Calebe, venceu o rei da Síria (3:9-10)", "40 anos de paz (3:11)"], ["Eúde", "Canhoto, livrou o povo de Moabe (3:15)", "80 anos de paz (3:30)"], ["Sangar", "Venceu filisteus com uma aguilhada de bois (3:31)", "Não diz"], ["Débora", "Profetisa, com Baraque venceu Sísera (4:4-7)", "40 anos de paz (5:31)"], ["Gideão", "Venceu Midiã com 300 homens (7:7)", "40 anos de paz (8:28)"], ["Tolá", "Morava em Samir (10:1)", "Julgou 23 anos (10:2)"], ["Jair", "Era de Gileade (10:3)", "Julgou 22 anos (10:3)"], ["Jefté", "Venceu os amonitas (11:32)", "Julgou 6 anos (12:7)"], ["Ibsã", "Era de Belém (12:8)", "Julgou 7 anos (12:9)"], ["Elom", "Era da tribo de Zebulom (12:11)", "Julgou 10 anos (12:11)"], ["Abdom", "Filho de Hilel (12:13)", "Julgou 8 anos (12:14)"], ["Sansão", "Lutou contra os filisteus (13:5)", "Julgou 20 anos (16:31)"]]},
+        {"tipo": "texto", "titulo": "Atenção às datas", "paragrafos": ["Se você somar todos os anos, a conta fica longa. Muitos leitores pensam que alguns juízes viveram ao mesmo tempo, em regiões diferentes. O livro não diz isso com clareza."]},
+        {"tipo": "cena", "de": "JDG-debora", "legenda": "Débora julga o povo debaixo da palmeira.", "ref": "4:4-5"},
+        {"tipo": "passos", "titulo": "Débora, Baraque e Jael (caps. 4-5)", "itens": [{"ref": "4:1-3", "titulo": "A opressão", "texto": "Jabim, rei de Canaã, oprime Israel por vinte anos. Ele tem novecentos carros de ferro."}, {"ref": "4:6-9", "titulo": "O chamado", "texto": "Débora manda Baraque reunir o povo no monte Tabor. Ele só vai se ela for."}, {"ref": "4:14-16", "titulo": "A batalha", "texto": "O SENHOR derrota Sísera, que foge a pé."}, {"ref": "4:17-22", "titulo": "O fim de Sísera", "texto": "Ele se esconde na tenda de Jael, e ela o mata enquanto dorme."}, {"ref": "5:1-31", "titulo": "O cântico", "texto": "Débora e Baraque cantam a vitória e louvam os que se ofereceram para lutar."}]},
+        {"tipo": "mapa", "titulo": "Onde os juízes agiram", "area": [33.9, 31, 36.6, 33.5], "rotas": [], "lugares": [{"nome": "Débora: monte de Efraim", "em": [35.25, 31.95], "lado": "b"}, {"nome": "Monte Tabor", "em": [35.39, 32.687], "lado": "d"}, {"nome": "Gideão: vale de Jezreel", "em": [35.35, 32.55], "lado": "b"}, {"nome": "Jefté: Gileade", "em": [35.85, 32.2], "lado": "b"}, {"nome": "Sansão: Zorá", "em": [34.985, 31.775], "lado": "e"}, {"nome": "Gaza", "em": [34.466, 31.5], "lado": "b"}, {"nome": "Dã (Laís)", "em": [35.652, 33.249], "lado": "e"}], "nota": "Mapa simplificado. Gileade e o monte de Efraim são regiões, e o ponto marca só a posição aproximada."},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem foi com Baraque para a batalha?", "resposta": "Débora (4:9)."}, {"pergunta": "Quantos juízes o livro apresenta?", "resposta": "Doze, de Otniel a Sansão."}]}
+      ]
+    },
+    {
+      "titulo": "Gideão e Jefté",
+      "objetivo": "Seguir os capítulos 6 a 12 e aprender com dois homens cheios de dúvidas e de erros.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Gideão, capítulos 6 a 8", "itens": [{"ref": "6:11-16", "titulo": "O chamado", "texto": "Ele malha trigo escondido no lugar de pisar uvas. O anjo o chama de homem esforçado, e ele responde que é o menor da casa."}, {"ref": "6:25-32", "titulo": "O altar de Baal", "texto": "Gideão derruba o altar do próprio pai e ganha o nome de Jerubaal."}, {"ref": "6:36-40", "titulo": "O velo de lã", "texto": "Ele pede dois sinais, e Deus responde com paciência."}, {"ref": "7:1-8", "titulo": "De 32 mil para 300", "texto": "Deus diminui o exército para que Israel não diga que venceu sozinho (7:2)."}, {"ref": "7:16-22", "titulo": "Trombetas, cântaros e tochas", "texto": "O acampamento inimigo entra em confusão."}, {"ref": "8:22-27", "titulo": "O bom não e o tropeço", "texto": "Gideão recusa ser rei. Mas faz um éfode de ouro, e o povo passa a adorá-lo."}]},
+        {"tipo": "cena", "de": "JDG-velo", "legenda": "Gideão espreme o orvalho do velo de lã.", "ref": "6:36-38"},
+        {"tipo": "cena", "de": "JDG-tochas", "legenda": "Os trezentos com tochas e trombetas em volta do acampamento.", "ref": "7:19-22"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome Jerubaal num jarro", "texto": "Em 2021, arqueólogos anunciaram um pedaço de jarro achado em Khirbet er-Ra’i, em Israel, do século 12 a.C. O nome escrito nele foi lido como Jerubaal. A leitura não é certa, porque falta um pedaço, e pode ser outra pessoa.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "Jefté e o voto", "paragrafos": ["Jefté foi expulso de casa pelos irmãos (11:2) e depois chamado de volta para comandar. Antes da batalha, fez um voto que Deus não pediu (11:30-31). Quem saiu para recebê-lo foi a única filha dele (11:34)."]},
+        {"tipo": "texto", "titulo": "O que aconteceu com a filha de Jefté?", "paragrafos": ["O texto diz que ele fez conforme o voto (11:39). Muitos entendem que ela morreu. Outros pensam que ela ficou sem casar, dedicada a Deus, porque ela chora a sua virgindade (11:37). O livro não aprova o que ele fez, e a lei proibia sacrificar filhos (Deuteronômio 12:31)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Deus diminuiu o exército de Gideão?", "resposta": "Para que Israel não dissesse que se salvou pela própria mão (7:2)."}, {"pergunta": "Quem pediu o voto a Jefté?", "resposta": "Ninguém. Foi ideia dele (11:30)."}]}
+      ]
+    },
+    {
+      "titulo": "Sansão e os dias sem rei",
+      "objetivo": "Seguir os capítulos 13 a 21: um homem forte e fraco, e um povo sem direção.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Sansão, capítulos 13 a 16", "itens": [{"ref": "13", "titulo": "O nascimento", "texto": "Um anjo anuncia o filho. Ele será nazireu desde o ventre e começará a salvar Israel (13:5)."}, {"ref": "14-15", "titulo": "Festas, enigma e vingança", "texto": "Quase tudo o que ele faz contra os filisteus nasce de brigas pessoais."}, {"ref": "16:1-3", "titulo": "As portas de Gaza", "texto": "Ele arranca as portas da cidade e as leva para o alto do monte."}, {"ref": "16:4-22", "titulo": "Dalila", "texto": "Ele conta o segredo. Não sabia que o SENHOR já se tinha retirado dele (16:20)."}, {"ref": "16:23-31", "titulo": "A última oração", "texto": "Cego, no templo de Dagom, ele pede força só mais uma vez."}]},
+        {"tipo": "cena", "de": "JDG-portas", "legenda": "Sansão carrega as portas de Gaza.", "ref": "16:3"},
+        {"tipo": "cena", "de": "JDG-colunas", "legenda": "Sansão entre as duas colunas do templo de Dagom.", "ref": "16:28-30"},
+        {"tipo": "texto", "titulo": "Um detalhe cheio de esperança", "paragrafos": ["Depois da queda, o texto diz que o cabelo de Sansão começou a crescer (16:22). A força, porém, não estava no cabelo como num amuleto. Ela vinha do Espírito do SENHOR (14:6), e o cabelo era o sinal da consagração."]},
+        {"tipo": "passos", "titulo": "Os capítulos finais", "itens": [{"ref": "17-18", "titulo": "A imagem de Mica", "texto": "Um homem faz o próprio santuário e contrata um sacerdote. A tribo de Dã leva tudo e toma a cidade de Laís."}, {"ref": "19", "titulo": "O crime de Gibeá", "texto": "Uma mulher é violentada e morre. É um dos textos mais duros da Bíblia."}, {"ref": "20-21", "titulo": "A guerra entre irmãos", "texto": "Israel luta contra Benjamim, e a tribo quase desaparece."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade de Dã", "texto": "O lugar da antiga Laís é conhecido hoje como Tel Dan, no norte de Israel. As escavações acharam uma porta da cidade israelita, do século 9 a.C., e uma área de culto com um grande altar.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde vinha a força de Sansão?", "resposta": "Do Espírito do SENHOR (14:6)."}, {"pergunta": "O que Sansão pediu na última oração?", "resposta": "Que Deus se lembrasse dele e lhe desse força só mais uma vez (16:28)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Juízes ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "2:10", "titulo": "Uma geração pode esquecer", "texto": "A fé dos pais não passa sozinha para os filhos."}, {"ref": "2:18", "titulo": "Deus ouve o gemido", "texto": "O povo volta a errar, e ele volta a socorrer."}, {"ref": "6:15-16", "titulo": "Deus usa gente pequena", "texto": "O que conta é quem vai junto."}, {"ref": "8:23", "titulo": "O rei que faltava", "texto": "Gideão diz que o SENHOR é quem deve governar."}]},
+        {"tipo": "tabela", "titulo": "Juízes lido pelo Novo Testamento", "colunas": ["Em Juízes", "No Novo Testamento", "O que é dito"], "linhas": [["(2:16)", "Atos 13:20", "Deus deu juízes até o profeta Samuel"], ["(4:6)", "Hebreus 11:32", "Baraque está na lista dos que creram"], ["(6:12)", "Hebreus 11:32", "Gideão também"], ["(11:29)", "Hebreus 11:32", "E Jefté"], ["(16:28)", "Hebreus 11:32-34", "E Sansão: da fraqueza tiraram forças"]]},
+        {"tipo": "texto", "titulo": "Heróis com defeitos", "paragrafos": ["Hebreus elogia a fé desses homens, e não tudo o que fizeram. Isso ajuda a ler o livro: Deus salvou por meio deles, apesar deles."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que erro você já repetiu, mesmo sabendo que era erro?”"}, {"ref": "2:11-19", "titulo": "Leia o resumo da história", "texto": "Peça que a turma desenhe o círculo: erro, sofrimento, clamor, socorro, paz."}, {"ref": "6:11-16", "titulo": "Leia o chamado de Gideão", "texto": "Como ele se via? Como Deus o chamou?"}, {"ref": "7:2-7", "titulo": "Leia a escolha dos trezentos", "texto": "Por que menos gente?"}, {"titulo": "Feche com a oração", "texto": "Ore pelos que vão receber a fé depois de nós: filhos, netos e alunos."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Os capítulos 19 a 21 têm violência sexual e matança. Não leia em turma de crianças. Com adultos, avise antes. O livro conta o que aconteceu, e não o que deve ser feito.", "Não use o velo de lã como modelo para tomar decisões. Deus já tinha falado com Gideão, e o próprio Gideão teme irritá-lo com o segundo pedido (6:39).", "O texto não chama Dalila de prostituta nem de esposa. Diz só que Sansão a amou (16:4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais juízes aparecem em Hebreus 11:32?", "resposta": "Gideão, Baraque, Sansão e Jefté."}, {"pergunta": "Por que não devemos copiar tudo o que os juízes fizeram?", "resposta": "Porque o livro conta os erros deles também. Hebreus elogia a fé, e não cada ação."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Judges", "url": "https://en.wikipedia.org/wiki/Book_of_Judges"},
+    {"nome": "Wikipédia em inglês, Khirbet er-Ra’i", "url": "https://en.wikipedia.org/wiki/Khirbet_er-Ra%27i"},
+    {"nome": "Wikipédia em inglês, Dan (ancient city)", "url": "https://en.wikipedia.org/wiki/Dan_(ancient_city)"}
+  ]
+}

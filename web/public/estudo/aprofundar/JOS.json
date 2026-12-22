@@ -1,0 +1,74 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem é Josué, como o livro se divide e o que se discute sobre ele.",
+      "blocos": [
+        {"tipo": "cena", "de": "JOS-jordao", "legenda": "Os sacerdotes param com a arca, e o povo atravessa o Jordão em seco.", "ref": "3:14-17"},
+        {"tipo": "texto", "titulo": "A promessa vira chão", "paragrafos": ["Moisés morreu (1:2). Josué, que era o seu ajudante, recebe a tarefa de levar o povo para dentro da terra. O livro começa com uma ordem para atravessar o rio e termina com o povo morando na terra.", "Josué era um dos dois que confiaram em Deus quarenta anos antes (Números 14:6-9). O nome dele quer dizer “o SENHOR salva”. Em grego, é o mesmo nome de Jesus."]},
+        {"tipo": "verso", "ref": "Josué 1:9"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Entrar", "(1:1-5:15)", "A travessia do Jordão e a páscoa em Gilgal"], ["Conquistar", "(6:1-12:24)", "Jericó, Ai, o sul e o norte"], ["Repartir", "(13:1-21:45)", "A terra dada a cada tribo"], ["Permanecer", "(22:1-24:33)", "A despedida e a aliança em Siquém"]]},
+        {"tipo": "texto", "titulo": "Duas frases que andam juntas", "paragrafos": ["O livro diz que Josué tomou toda a terra (11:23). Também diz que ainda restava muita terra por possuir (13:1). As duas valem: as grandes batalhas acabaram, mas cada tribo ainda tinha trabalho a fazer."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz o nome do autor. Ele conta que Josué escreveu palavras no livro da lei de Deus (24:26). A antiga tradição judaica considera Josué o autor.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que os estudiosos discutem", "texto": "Muitos pesquisadores de hoje pensam que o livro foi escrito séculos depois, a partir do tempo do rei Josias, e duvidam de que a conquista tenha sido como está contada. Outros defendem o relato. Nesta discussão, a data e as escavações pesam muito.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus prometeu a Josué?", "resposta": "Estar com ele onde quer que fosse (1:9)."}, {"pergunta": "Em que Josué devia meditar de dia e de noite?", "resposta": "No livro da lei (1:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Entrar na terra, passo a passo",
+      "objetivo": "Seguir os capítulos 1 a 8: Raabe, o Jordão, Jericó e a lição de Ai.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 8", "itens": [{"ref": "1", "titulo": "A ordem", "texto": "Deus manda atravessar e repete: esforça-te e sê valente."}, {"ref": "2", "titulo": "Raabe e os espias", "texto": "Uma mulher de Jericó esconde os dois homens e confessa que o Deus de Israel é Deus no céu e na terra (2:11)."}, {"ref": "3", "titulo": "O Jordão para", "texto": "Era época de cheia (3:15). As águas param quando os pés dos sacerdotes tocam o rio."}, {"ref": "4", "titulo": "As doze pedras", "texto": "Uma por tribo, tiradas do meio do rio, para os filhos perguntarem o que elas significam (4:6-7)."}, {"ref": "5", "titulo": "A páscoa em Gilgal", "texto": "O povo come do fruto da terra, e o maná para de cair (5:12)."}, {"ref": "6", "titulo": "Jericó", "texto": "Uma volta por dia durante seis dias. No sétimo, sete voltas, as trombetas e o grito (6:3-5)."}, {"ref": "7-8", "titulo": "A derrota e a vitória em Ai", "texto": "Acã esconde o que era proibido, e o povo perde. Resolvido o pecado, Ai é tomada (8:28)."}]},
+        {"tipo": "cena", "de": "JOS-raabe", "legenda": "Raabe desce os espias pela janela da casa no muro.", "ref": "2:15"},
+        {"tipo": "texto", "titulo": "Uma estrangeira que creu", "paragrafos": ["Raabe era prostituta e morava em Jericó. O sinal combinado foi um cordão vermelho na janela (2:18). Ela e a família foram salvas (6:25). Mateus a coloca entre os antepassados de Jesus (Mateus 1:5)."]},
+        {"tipo": "cena", "de": "JOS-pedras", "legenda": "Doze pedras em Gilgal para lembrar a travessia.", "ref": "4:20-24"},
+        {"tipo": "cena", "de": "JOS-jerico", "legenda": "No sétimo dia, o povo grita e o muro cai.", "ref": "6:20"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Jericó e as escavações", "texto": "A arqueóloga Kathleen Kenyon escavou o lugar nos anos 1950. Ela concluiu que a cidade murada caiu por volta de 1500 a.C., antes da data em que muitos põem Josué, e que o lugar estava vazio depois. Uma minoria de estudiosos discorda e defende o relato bíblico.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os filhos perguntariam ao ver as doze pedras?", "resposta": "O que elas significam. Os pais contariam que o Jordão se abriu (4:6-7)."}, {"pergunta": "Por que Israel perdeu em Ai na primeira vez?", "resposta": "Porque Acã tomou o que era proibido (7:1)."}]}
+      ]
+    },
+    {
+      "titulo": "A conquista no mapa",
+      "objetivo": "Acompanhar os capítulos 9 a 12 e ver onde ficam os lugares.",
+      "blocos": [
+        {"tipo": "mapa", "titulo": "As campanhas de Josué", "area": [34, 31, 36.6, 33.4], "rotas": [{"nome": "Centro e sul (aproximado)", "cor": "#a3271f", "pontos": [[35.47, 31.87], [35.26, 31.92], [35.185, 31.85], [34.95, 31.72], [34.85, 31.565], [35.1, 31.53]]}, {"nome": "Norte (aproximado)", "cor": "#1d4f91", "pontos": [[35.47, 31.9], [35.42, 32.4], [35.47, 32.85], [35.568, 33.017]]}], "lugares": [{"nome": "Jericó", "em": [35.44, 31.87], "lado": "d"}, {"nome": "Ai", "em": [35.26, 31.92], "lado": "c"}, {"nome": "Gibeão", "em": [35.185, 31.85], "lado": "e"}, {"nome": "Laquis", "em": [34.85, 31.565], "lado": "e"}, {"nome": "Hebrom", "em": [35.1, 31.53], "lado": "b"}, {"nome": "Siquém", "em": [35.28, 32.21], "lado": "e"}, {"nome": "Hazor", "em": [35.568, 33.017], "lado": "e"}], "nota": "Mapa simplificado. O livro dá os nomes das cidades, mas não o caminho exato entre elas. O lugar de Ai é discutido."},
+        {"tipo": "passos", "titulo": "Capítulos 9 a 12", "itens": [{"ref": "9", "titulo": "O engano dos gibeonitas", "texto": "Eles fingem vir de longe, com pão mofado e sapatos velhos (9:5). Israel não consulta o SENHOR (9:14) e faz aliança."}, {"ref": "10:1-15", "titulo": "A batalha de Gibeão", "texto": "Cinco reis atacam Gibeão. Josué cumpre a aliança e vai socorrer a cidade."}, {"ref": "10:16-43", "titulo": "O sul", "texto": "Josué toma várias cidades, como Laquis e Hebrom."}, {"ref": "11", "titulo": "O norte", "texto": "Reis do norte se juntam contra Israel. Hazor é queimada (11:11)."}, {"ref": "12", "titulo": "A lista", "texto": "São trinta e um reis vencidos do lado ocidental (12:24)."}]},
+        {"tipo": "texto", "titulo": "O dia mais longo", "paragrafos": ["Josué falou ao SENHOR, e o sol se deteve (10:12-13). O texto não explica como isso aconteceu. Ele diz o que o fato mostrou: o SENHOR lutava por Israel (10:14)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Israel numa pedra do Egito", "texto": "A Estela de Merneptá, de cerca de 1208 a.C., foi achada em 1896 em Tebas. Ela traz a menção mais antiga conhecida de um povo chamado Israel.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O incêndio de Hazor", "texto": "Os escavadores acharam em Hazor restos de um grande incêndio no fim da Idade do Bronze. Um deles, Amnon Ben-Tor, o liga ao relato de Josué. Outros propõem uma revolta interna ou outros povos.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Gibeão", "texto": "A cidade é identificada com el-Jib, ao norte de Jerusalém. Asas de jarros achadas ali ajudaram a confirmar o lugar. Um enorme tanque foi cavado na rocha.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual foi o erro de Israel com os gibeonitas?", "resposta": "Decidir sem consultar o SENHOR (9:14)."}, {"pergunta": "O que Josué fez depois, quando Gibeão pediu socorro?", "resposta": "Cumpriu a palavra e foi ajudar (10:6-7)."}]}
+      ]
+    },
+    {
+      "titulo": "A terra repartida e a despedida",
+      "objetivo": "Seguir os capítulos 13 a 24 e ouvir as últimas palavras de Josué.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 13 a 24", "itens": [{"ref": "13-19", "titulo": "A herança das tribos", "texto": "A terra é repartida por sorte (14:2). Judá, Efraim e Manassés vêm primeiro. As outras recebem em Siló (18:1)."}, {"ref": "14:6-15", "titulo": "Calebe pede o monte", "texto": "Aos 85 anos, ele pede justamente a região dos gigantes (14:12)."}, {"ref": "20", "titulo": "As cidades de refúgio", "texto": "Quedes, Siquém e Hebrom de um lado. Bezer, Ramote e Golã do outro (20:7-8)."}, {"ref": "21", "titulo": "As cidades dos levitas", "texto": "Quarenta e oito cidades espalhadas entre as tribos (21:41)."}, {"ref": "22", "titulo": "O altar do testemunho", "texto": "As tribos do outro lado do Jordão fazem um altar. Quase há guerra, mas eles explicam que é só para lembrar (22:26-28)."}, {"ref": "23-24", "titulo": "A despedida", "texto": "Josué reúne o povo e chama à escolha."}]},
+        {"tipo": "cena", "de": "JOS-calebe", "legenda": "Calebe, com 85 anos, aponta para o monte que pediu.", "ref": "14:10-12"},
+        {"tipo": "verso", "ref": "Josué 21:45"},
+        {"tipo": "cena", "de": "JOS-carvalho", "legenda": "A pedra do testemunho debaixo do carvalho, em Siquém.", "ref": "24:26-27"},
+        {"tipo": "texto", "titulo": "Escolhei hoje", "paragrafos": ["Josué conta a história desde Abraão e só então pede uma resposta (24:2-13). Primeiro vem o que Deus fez, depois a escolha do povo. Ele também dá o exemplo: ele e a casa dele servirão ao SENHOR (24:15).", "O livro termina com três sepulturas: a de Josué, a dos ossos de José e a de Eleazar (24:29-33). José tinha pedido para ser levado do Egito (Gênesis 50:25). O pedido foi cumprido."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos anos Calebe tinha quando pediu o monte?", "resposta": "Oitenta e cinco (14:10)."}, {"pergunta": "O que Josué disse que faria com a sua casa?", "resposta": "Servir ao SENHOR (24:15)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Josué ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:8-9", "titulo": "Coragem com a palavra", "texto": "A coragem de Josué vem da presença de Deus e da lei que ele medita."}, {"ref": "4:6-7", "titulo": "Contar aos filhos", "texto": "As pedras existem para provocar perguntas em casa."}, {"ref": "7:11-13", "titulo": "O pecado escondido", "texto": "O que um esconde atinge todos."}, {"ref": "21:43-45", "titulo": "Deus cumpre", "texto": "Nenhuma palavra boa que ele falou se perdeu."}]},
+        {"tipo": "tabela", "titulo": "Josué lido pelo Novo Testamento", "colunas": ["Em Josué", "No Novo Testamento", "O que é dito"], "linhas": [["(1:5)", "Hebreus 13:5", "“Não te deixarei, nem te desampararei”"], ["(2:1)", "Tiago 2:25", "A fé de Raabe apareceu no que ela fez"], ["(6:20)", "Hebreus 11:30", "Os muros caíram pela fé"], ["(6:25)", "Hebreus 11:31", "Raabe não pereceu"], ["(22:4)", "Hebreus 4:8-9", "Ainda resta um repouso para o povo de Deus"], ["(3:14)", "Atos 7:45", "O tabernáculo entrou na terra com Josué"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com um objeto", "texto": "Mostre uma pedra ou uma foto antiga. “O que na sua casa faz você lembrar do que Deus fez?”"}, {"ref": "4:1-9", "titulo": "Leia sobre as doze pedras", "texto": "De onde elas vieram? Quem as carregou?"}, {"ref": "4:20-24", "titulo": "Leia a explicação", "texto": "O que os pais deviam responder?"}, {"ref": "24:14-15", "titulo": "Leia a escolha de Josué", "texto": "Por que ele fala da própria casa?"}, {"titulo": "Feche com uma tarefa", "texto": "Cada um conta nesta semana, a alguém da família, uma coisa que Deus fez."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["O livro conta guerras em que cidades inteiras foram destruídas. É um assunto difícil, e a turma vai perguntar. O texto apresenta isso como juízo de Deus sobre aqueles povos, naquele tempo (Deuteronômio 9:4-5). Não é ordem para a igreja. Jesus mandou amar os inimigos (Mateus 5:44).", "Não use Jericó como receita para conseguir coisas. O povo deu voltas porque Deus mandou, naquele dia e naquele lugar.", "A Bíblia não diz que o cordão vermelho de Raabe representa o sangue de Jesus. Essa é uma comparação antiga feita por cristãos. Se usar, diga que é comparação."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como a fé de Raabe apareceu?", "resposta": "No que ela fez: recebeu os espias (Tiago 2:25)."}, {"pergunta": "Que promessa feita a Josué o livro de Hebreus repete para a igreja?", "resposta": "A de não deixar nem desamparar, em Hebreus 13:5."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Joshua", "url": "https://en.wikipedia.org/wiki/Book_of_Joshua"},
+    {"nome": "Wikipédia em inglês, Fall of Jericho", "url": "https://en.wikipedia.org/wiki/Fall_of_Jericho"},
+    {"nome": "Wikipédia em inglês, Merneptah Stele", "url": "https://en.wikipedia.org/wiki/Merneptah_Stele"},
+    {"nome": "Wikipédia em inglês, Tel Hazor", "url": "https://en.wikipedia.org/wiki/Tel_Hazor"},
+    {"nome": "Wikipédia em inglês, Gibeon (ancient city)", "url": "https://en.wikipedia.org/wiki/Gibeon_(ancient_city)"}
+  ]
+}

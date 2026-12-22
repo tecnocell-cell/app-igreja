@@ -1,0 +1,72 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quando a história acontece, quem são as pessoas e por que o livro é importante.",
+      "blocos": [
+        {"tipo": "cena", "de": "RUT-caminho", "legenda": "Rute decide seguir com Noemi para Belém.", "ref": "1:16-18"},
+        {"tipo": "texto", "titulo": "Uma luz no tempo dos juízes", "paragrafos": ["A história acontece nos dias dos juízes (1:1). Juízes termina com violência. Rute mostra, no mesmo tempo, gente simples que age com bondade. Não há guerra nem milagre grande: há uma família, uma colheita e um casamento.", "São só quatro capítulos. Começam com três mortes (1:3-5) e terminam com um nascimento (4:13)."]},
+        {"tipo": "verso", "ref": "Rute 1:16"},
+        {"tipo": "tabela", "titulo": "As pessoas", "colunas": ["Nome", "Quem é", "Onde ler"], "linhas": [["Noemi", "Viúva de Belém, perdeu o marido e os dois filhos", "(1:3-5)"], ["Rute", "Moabita, viúva de Malom, um dos filhos", "(4:10)"], ["Orfa", "A outra nora, que volta para o seu povo", "(1:14-15)"], ["Boaz", "Parente do marido de Noemi, homem de posses", "(2:1)"], ["O parente mais próximo", "Tinha o primeiro direito, e o texto não dá o nome", "(4:1)"], ["Obede", "O filho de Rute e Boaz, avô de Davi", "(4:17)"]]},
+        {"tipo": "texto", "titulo": "Uma estrangeira", "paragrafos": ["Rute era de Moabe. A lei tinha uma regra dura sobre os moabitas (Deuteronômio 23:3). O livro repete várias vezes que ela é “a moabita” (1:22) e mostra Deus a acolhendo debaixo das suas asas (2:12)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz quem o escreveu. A tradição judaica o atribui ao profeta Samuel. Ele é lido nas sinagogas na festa das Semanas, que cai no tempo da colheita.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "A história é do tempo dos juízes, mas o livro já conhece Davi (4:22). Muitos estudiosos pensam que ele foi escrito bem depois, no tempo dos persas. A data é discutida.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em que tempo a história acontece?", "resposta": "No tempo em que os juízes governavam (1:1)."}, {"pergunta": "De que povo era Rute?", "resposta": "De Moabe (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Da fome à colheita",
+      "objetivo": "Seguir os capítulos 1 e 2 e ver a coragem de Rute e a bondade de Boaz.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 e 2", "itens": [{"ref": "1:1-5", "titulo": "A fome e as perdas", "texto": "A família sai de Belém para Moabe. Em cerca de dez anos, os três homens morrem."}, {"ref": "1:6-14", "titulo": "Na estrada", "texto": "Noemi manda as noras voltarem. Orfa se despede. Rute fica."}, {"ref": "1:19-22", "titulo": "A volta", "texto": "Noemi pede para ser chamada de Mara, “amarga”. Chegam no começo da colheita da cevada."}, {"ref": "2:1-7", "titulo": "Rute vai ao campo", "texto": "Ela pede para apanhar as espigas que sobram. Cai, sem saber, no campo de Boaz."}, {"ref": "2:8-16", "titulo": "Boaz cuida dela", "texto": "Ele oferece água, comida e proteção, e manda deixar espigas de propósito."}, {"ref": "2:17-23", "titulo": "A boa notícia", "texto": "Rute volta com quase um efa de cevada. Noemi reconhece: Boaz é parente e pode resgatar."}]},
+        {"tipo": "mapa", "titulo": "De Belém a Moabe", "area": [34.7, 30.9, 36.3, 32.2], "rotas": [{"nome": "O caminho (suposto)", "cor": "#a3271f", "pontos": [[35.8, 31.4], [35.77, 31.7], [35.53, 31.84], [35.25, 31.78], [35.2, 31.705]]}], "lugares": [{"nome": "Belém", "em": [35.2, 31.705], "lado": "e"}, {"nome": "Jericó", "em": [35.44, 31.87], "lado": "c"}, {"nome": "Campos de Moabe", "em": [35.8, 31.4], "lado": "b"}], "nota": "Mapa simplificado. O livro não diz em que parte de Moabe a família morou nem por onde as duas voltaram."},
+        {"tipo": "cena", "de": "RUT-campo", "legenda": "Rute apanha espigas no campo de Boaz.", "ref": "2:5-9"},
+        {"tipo": "texto", "titulo": "Uma lei que virou comida", "paragrafos": ["A lei mandava não colher tudo, para o pobre e o estrangeiro poderem apanhar (Levítico 19:9-10). Rute era as duas coisas. Boaz faz mais do que a lei pede: manda tirar espigas dos feixes e deixar para ela (2:16)."]},
+        {"tipo": "texto", "titulo": "A palavra que atravessa o livro", "paragrafos": ["Noemi pede que o SENHOR trate as noras com misericórdia, como elas trataram a família (1:8). A mesma palavra hebraica, que quer dizer bondade fiel, volta quando ela fala de Boaz (2:20) e quando Boaz fala de Rute (3:10)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O povo de Moabe", "texto": "A Estela de Mesa, uma pedra de cerca de 840 a.C. achada em 1868 na Jordânia, foi escrita por um rei de Moabe. É a principal fonte para conhecer a língua dos moabitas.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Rute prometeu a Noemi?", "resposta": "Ir aonde ela fosse e ter o mesmo povo e o mesmo Deus (1:16)."}, {"pergunta": "O que Boaz fez além do que a lei mandava?", "resposta": "Mandou deixar cair espigas de propósito para Rute (2:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Na eira e na porta da cidade",
+      "objetivo": "Seguir os capítulos 3 e 4 e entender o costume do parente que resgata.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 3 e 4", "itens": [{"ref": "3:1-6", "titulo": "O plano de Noemi", "texto": "Rute vai à eira, onde Boaz dorme junto do monte de cevada."}, {"ref": "3:7-13", "titulo": "O pedido", "texto": "Ela pede que ele estenda a capa sobre ela, porque é parente próximo. É um pedido de casamento."}, {"ref": "3:14-18", "titulo": "Seis medidas de cevada", "texto": "Boaz não a manda embora de mãos vazias."}, {"ref": "4:1-6", "titulo": "Na porta da cidade", "texto": "Um parente mais próximo quer a terra, mas desiste ao saber que Rute vem junto."}, {"ref": "4:7-12", "titulo": "A sandália", "texto": "O negócio é fechado diante de dez anciãos."}, {"ref": "4:13-17", "titulo": "Obede", "texto": "Nasce o menino que será avô de Davi."}]},
+        {"tipo": "cena", "de": "RUT-eira", "legenda": "Boaz mede a cevada para Rute levar.", "ref": "3:15"},
+        {"tipo": "texto", "titulo": "O que era o parente que resgata", "paragrafos": ["Quando alguém empobrecia e vendia a terra, o parente próximo podia comprá-la de volta para a família (Levítico 25:25). Outra lei mandava o irmão casar com a viúva para o nome do morto não se perder (Deuteronômio 25:5-6). No livro de Rute, as duas ideias aparecem juntas (4:5)."]},
+        {"tipo": "tabela", "titulo": "O outro parente e Boaz", "colunas": ["", "O outro parente", "Boaz"], "linhas": [["Sobre a terra", "Diz que vai redimir (4:4)", "Compra tudo diante de testemunhas (4:9)"], ["Sobre Rute", "Teme perder a sua propriedade (4:6)", "Toma Rute por mulher (4:10)"], ["O nome", "Ninguém sabe (4:1)", "Está na lista dos reis (4:21)"]]},
+        {"tipo": "cena", "de": "RUT-sandalia", "legenda": "O parente tira a sandália e passa o direito a Boaz.", "ref": "4:7-9"},
+        {"tipo": "texto", "titulo": "O encontro à noite", "paragrafos": ["O texto é discreto. Rute pede proteção, e Boaz a chama de mulher virtuosa (3:11). Ele cuida do nome dela (3:14) e diz a verdade: há um parente com direito antes dele (3:12)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o outro parente desistiu?", "resposta": "Porque poderia perder a sua propriedade (4:6)."}, {"pergunta": "Como se confirmava um negócio naquele costume?", "resposta": "Um tirava o sapato e o dava ao outro (4:7)."}]}
+      ]
+    },
+    {
+      "titulo": "De Rute a Davi e a Jesus",
+      "objetivo": "Ver como a história de uma família pobre chega até o rei.",
+      "blocos": [
+        {"tipo": "cena", "de": "RUT-obede", "legenda": "Noemi com o menino Obede no colo.", "ref": "4:14-17"},
+        {"tipo": "texto", "titulo": "Quem estava vazia", "paragrafos": ["Noemi disse que saiu cheia e voltou vazia (1:21). No fim, ela tem um menino no colo (4:16). As vizinhas dizem que Rute vale mais do que sete filhos (4:15)."]},
+        {"tipo": "linha", "titulo": "Dez gerações", "itens": [{"quando": "1", "nome": "Perez, filho de Judá", "ref": "4:18"}, {"quando": "2", "nome": "Hezrom", "ref": "4:18"}, {"quando": "3", "nome": "Rão", "ref": "4:19"}, {"quando": "4", "nome": "Aminadabe", "ref": "4:19"}, {"quando": "5", "nome": "Naassom", "ref": "4:20"}, {"quando": "6", "nome": "Salmom", "ref": "4:20"}, {"quando": "7", "nome": "Boaz", "ref": "4:21"}, {"quando": "8", "nome": "Obede", "ref": "4:21"}, {"quando": "9", "nome": "Jessé", "ref": "4:22"}, {"quando": "10", "nome": "Davi", "ref": "4:22"}], "nota": "A lista que fecha o livro. Mateus 1:3-6 traz a mesma lista."},
+        {"tipo": "texto", "titulo": "Mulheres na lista de Jesus", "paragrafos": ["Mateus cita Tamar, Raabe, Rute e a que foi mulher de Urias (Mateus 1:3-6), além de Maria. Raabe era de Jericó, e Rute, de Moabe. Deus colocou gente de fora na família do Messias."]},
+        {"tipo": "texto", "titulo": "A lista está completa?", "paragrafos": ["São só dez nomes para um tempo muito longo. Era comum, em listas antigas, pular gerações. Por isso muitos leitores pensam que alguns nomes ficaram de fora. O livro não comenta isso."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que parentesco Rute tem com Davi?", "resposta": "Ela é bisavó dele: Obede, Jessé e Davi (4:17)."}, {"pergunta": "Quem ficou com o menino no colo?", "resposta": "Noemi (4:16)."}]}
+      ]
+    },
+    {
+      "titulo": "O que Rute ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Rute 2:12"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "1:16-17", "titulo": "Lealdade", "texto": "Rute fica quando não tinha nada a ganhar."}, {"ref": "2:3", "titulo": "Deus nos dias comuns", "texto": "Ela foi parar por acaso no campo certo. O livro mostra Deus agindo sem alarde."}, {"ref": "2:12", "titulo": "Lugar para o estrangeiro", "texto": "Quem se abriga em Deus é da família."}, {"ref": "4:14", "titulo": "Um resgatador", "texto": "Alguém que pode, que quer e que paga o preço."}]},
+        {"tipo": "tabela", "titulo": "Rute e o resto da Bíblia", "colunas": ["Em Rute", "Em outro livro", "O que é dito"], "linhas": [["(2:2)", "Levítico 19:9-10", "A sobra da colheita é do pobre e do estrangeiro"], ["(4:5)", "Deuteronômio 25:5-6", "O nome do morto não se perde"], ["(4:11)", "Gênesis 35:23-26", "Raquel e Lia, mães de Israel"], ["(4:13)", "Mateus 1:5", "Rute na lista dos antepassados de Jesus"], ["(2:12)", "Efésios 2:12-13", "Quem estava longe chegou perto"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Quem ficou ao seu lado num dia ruim?”"}, {"ref": "1:1-18", "titulo": "Leia a despedida", "texto": "Peça que três pessoas leiam as falas de Noemi, Orfa e Rute."}, {"ref": "2:4-16", "titulo": "Leia o encontro no campo", "texto": "Liste cada gesto de bondade de Boaz."}, {"ref": "4:13-17", "titulo": "Leia o final", "texto": "Compare Noemi aqui com Noemi em 1:20-21."}, {"titulo": "Feche com uma decisão", "texto": "Quem está sozinho e precisa da nossa companhia? Escolham uma pessoa para visitar."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["As palavras de Rute em 1:16-17 são lidas em casamentos. Tudo bem, mas lembre à turma que elas foram ditas por uma nora à sogra.", "Muitos cristãos veem em Boaz uma figura de Cristo, que nos resgata. O Novo Testamento não faz essa ligação diretamente. Apresente como comparação.", "Orfa não é a vilã. Ela obedeceu à sogra e chorou ao partir (1:14).", "O livro não diz a idade de Rute nem a de Boaz. Só sabemos que ele a chama de filha e elogia que ela não foi atrás dos jovens (3:10)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A quem Rute disse “Teu povo será meu povo”?", "resposta": "A Noemi, a sogra (1:16)."}, {"pergunta": "Em que lista do Novo Testamento Rute aparece?", "resposta": "Na dos antepassados de Jesus, em Mateus 1:5."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Ruth", "url": "https://en.wikipedia.org/wiki/Book_of_Ruth"},
+    {"nome": "Wikipédia em inglês, Mesha Stele", "url": "https://en.wikipedia.org/wiki/Mesha_Stele"}
+  ]
+}
