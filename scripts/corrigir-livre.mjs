@@ -620,10 +620,29 @@ const A_MAO = [
     ["ACT", 28, 15, "tendo os visto", "tendo-os visto"],
     ["ACT", 28, 25, "tendo Paulo disto", "tendo Paulo dito"],
     ["ACT", 28, 27, "em maneira nenhuma", "de maneira nenhuma"],
+    // Romanos. Em 5:1, a nota de rodapé sobre os manuscritos tinha entrado no versículo.
+    ["ROM", 4, 3, "isso lhe foi lhe imputado", "isso lhe foi imputado"],
+    ["ROM", 4, 22, "Por esse motivo que também", "Por esse motivo também"],
+    ["ROM", 5, 1, "temos RP, TR, NA e SBL: temos paz", "temos paz"],
+    ["ROM", 7, 2, "enquanto o ele viver", "enquanto ele viver"],
+    ["ROM", 9, 26, "E será que, no lugar onde lhes foi dito: “Vós não sois meu povo, Aí serão", "“E será que, no lugar onde lhes foi dito: ‘Vós não sois meu povo’, aí serão"],
+    ["ROM", 9, 31, "não alcançou a Lei da justiça$", "não alcançou a Lei da justiça."],
+    ["ROM", 12, 8, "com empenho, o que usa", "com empenho; o que usa"],
+    ["ROM", 13, 3, "medo de autoridade", "medo da autoridade"],
+    ["ROM", 14, 22, "tenha-a para ti", "tem-na para ti"],
+    ["ROM", 15, 17, "relacionadas a Deus,", "relacionadas a Deus."],
+    ["ROM", 16, 26, "Mas agora se manifestou", "mas agora se manifestou"],
+    ["ROM", 16, 27, "Ao único Deus", "ao único Deus"],
+    ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "ROM 4:3": ["What", 0, 1, 5, 3, 7, "then", 6, 4, 9, 10, 14, 12, "for", 16],
+  "ROM 7:2": [1, 0, "married", 2, 8, "living", 9, 7, 6, "if", 13, 17, "", 16, "she has been cleared", "from", 21, 22, 23, 24],
+  "ROM 9:26": [0, 1, 3, 18, 4, 5, 8, 6, 10, 13, 12, 9, "there", 16, 17, 19, 20],
+  "ROM 13:3": [1, 0, "rulers", 5, "are", 7, "to the", 9, 10, 11, "to the", "evil", 15, "now", 17, 19, 20, 21, 23, 24, 22, 25, "you will have", 28, 26, "him"],
+  "ROM 14:22": [8, "the faith", 4, "to", 3, "do keep", 10, "", 12, "Blessed is", 0, 16, "judging", 9, "in", 20, 21],
   "ACT 13:19": [0, "having destroyed", 4, 3, 5, 6, 8, "He gave as an inheritance", 10, "the", 14, 15],
   "ACT 16:23": [5, "then", "having laid", 2, 6, 8, 12, 10, "having charged", 15, 13, 18, "to keep", "them"],
   "ACT 21:25": [1, 0, 6, 4, 7, 8, 10, "having adjudged", 13, "such", "to keep", 20, 21, 17, 15, "them", 16, "both", 25, 28, 29, 30, 31, 34, 35, 38],
