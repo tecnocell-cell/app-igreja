@@ -1,0 +1,75 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Entender por que a história de Davi é contada de novo e o que há de diferente.",
+      "blocos": [
+        {"tipo": "cena", "de": "1CH-arvore", "legenda": "Os nomes que ligam Adão a Davi e à volta do exílio.", "ref": "1:1"},
+        {"tipo": "texto", "titulo": "A mesma história, outro momento", "paragrafos": ["Quem leu Samuel vai reconhecer muita coisa. Mas este livro foi escrito para quem já tinha perdido o reino e voltado do exílio (9:1-2). A pergunta dessa gente era: ainda somos o povo de Deus?", "A resposta começa com uma lista de nomes que vai de Adão até os que voltaram. Deus não perdeu ninguém de vista."]},
+        {"tipo": "verso", "ref": "1 Crônicas 16:11"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["As famílias", "(1:1-9:44)", "De Adão aos que voltaram da Babilônia"], ["Davi vira rei", "(10:1-12:40)", "O fim de Saul e os homens que apoiaram Davi"], ["A arca e a promessa", "(13:1-17:27)", "A arca em Jerusalém e a aliança com Davi"], ["Guerras e o altar", "(18:1-21:30)", "Vitórias, o censo e a eira de Ornã"], ["Preparar o templo", "(22:1-29:30)", "Materiais, levitas, músicos e ofertas"]]},
+        {"tipo": "tabela", "titulo": "Samuel e Crônicas", "colunas": ["Assunto", "2 Samuel", "1 Crônicas"], "linhas": [["Bate-Seba e Urias", "Contado em detalhe (2 Samuel 11:1-27)", "Não aparece"], ["A revolta de Absalão", "Contada em detalhe (2 Samuel 15:1-14)", "Não aparece"], ["Os músicos do templo", "Quase nada", "Muito espaço (25:1-31)"], ["Preparativos do templo", "Não conta", "Oito capítulos (22:1-29:30)"]]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz. A tradição judaica e cristã o atribui a Esdras. Em hebraico, 1 e 2 Crônicas eram um livro só.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "Muitos estudiosos põem o livro entre 400 e 250 a.C. e chamam o autor de “o cronista”. A maioria pensa que ele usou Samuel e Reis.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O último livro da Bíblia hebraica", "texto": "Nas Bíblias judaicas, Crônicas fecha a coleção. Em grego, o livro ganhou um nome que quer dizer “coisas deixadas de fora”.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem o livro foi escrito?", "resposta": "Para gente que já tinha voltado do exílio (9:1-2)."}, {"pergunta": "Que assunto ganha mais espaço aqui do que em Samuel?", "resposta": "A preparação do templo e do louvor (22:1-29:30)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma família de Adão até a volta",
+      "objetivo": "Aprender a ler as listas dos capítulos 1 a 9 sem se perder.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 9", "itens": [{"ref": "1", "titulo": "De Adão a Israel", "texto": "Toda a humanidade vem primeiro. Depois a lista se estreita até Abraão, Isaque e Israel."}, {"ref": "2-4", "titulo": "Judá", "texto": "A tribo de Davi vem na frente e ocupa mais espaço."}, {"ref": "3", "titulo": "A casa de Davi", "texto": "Os reis e os descendentes depois do exílio, com Zorobabel (3:19)."}, {"ref": "5", "titulo": "As tribos do outro lado do Jordão", "texto": "Foram levadas pela Assíria (5:26)."}, {"ref": "6", "titulo": "Levi", "texto": "Sacerdotes e músicos."}, {"ref": "7-8", "titulo": "As outras tribos", "texto": "Entre elas, Benjamim, a tribo de Saul."}, {"ref": "9", "titulo": "Os que voltaram", "texto": "Sacerdotes, levitas e porteiros que moraram de novo em Jerusalém."}]},
+        {"tipo": "texto", "titulo": "Como ler uma lista", "paragrafos": ["Não leia correndo. Procure três coisas: quem abre a lista, quem recebe mais espaço e onde o autor para e conta uma história. Essas paradas são importantes."]},
+        {"tipo": "tabela", "titulo": "Paradas no meio dos nomes", "colunas": ["Pessoa ou grupo", "O que o texto conta", "Onde ler"], "linhas": [["Jabez", "Orou, e Deus lhe deu o que pediu", "(4:9-10)"], ["Os oleiros", "Trabalhavam para o rei", "(4:23)"], ["As tribos do leste", "Clamaram a Deus na batalha", "(5:20)"], ["Os cantores", "Serviam com música", "(6:31-32)"], ["Os porteiros", "Eram 212 homens de confiança", "(9:22)"]]},
+        {"tipo": "linha", "titulo": "Do começo à volta", "itens": [{"quando": "Começo", "nome": "Adão", "ref": "1:1"}, {"quando": "Dilúvio", "nome": "Noé", "ref": "1:4"}, {"quando": "A promessa", "nome": "Abraão", "ref": "1:27"}, {"quando": "As doze tribos", "nome": "Israel", "ref": "2:1"}, {"quando": "A tribo real", "nome": "Judá", "ref": "2:3"}, {"quando": "O rei", "nome": "Davi", "ref": "2:15"}, {"quando": "A volta", "nome": "Zorobabel", "ref": "3:19"}], "nota": "Alguns nomes da lista, em ordem."},
+        {"tipo": "texto", "titulo": "Nomes iguais em lugares diferentes", "paragrafos": ["Pequenas diferenças entre as listas da Bíblia são comuns. Alguns nomes têm mais de uma forma de escrever, e algumas listas pulam gerações."]},
+        {"tipo": "verso", "ref": "1 Crônicas 4:10"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem a lista começa?", "resposta": "Com Adão (1:1)."}, {"pergunta": "Que profissões simples aparecem no meio dos nomes?", "resposta": "Oleiros (4:23) e porteiros (9:22), por exemplo."}]}
+      ]
+    },
+    {
+      "titulo": "Davi, os amigos e a arca",
+      "objetivo": "Seguir os capítulos 10 a 17 e aprender com um erro e um acerto.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 10 a 17", "itens": [{"ref": "10", "titulo": "O fim de Saul", "texto": "O livro diz por que ele morreu: não buscou ao SENHOR (10:13-14)."}, {"ref": "11:1-9", "titulo": "Davi rei", "texto": "Todo Israel o unge em Hebrom, e ele toma Jerusalém."}, {"ref": "11:10-12:40", "titulo": "Os valentes", "texto": "Gente de todas as tribos se junta a Davi de coração inteiro (12:38)."}, {"ref": "13", "titulo": "A primeira tentativa", "texto": "A arca vai num carro de bois. Uzá a segura e morre."}, {"ref": "15", "titulo": "A segunda tentativa", "texto": "Desta vez os levitas a levam nos ombros, como a lei mandava (15:2) e (15:15)."}, {"ref": "16", "titulo": "O cântico", "texto": "Davi entrega um salmo a Asafe e aos cantores."}, {"ref": "17", "titulo": "A promessa", "texto": "Deus fará uma casa para Davi, um trono firme para sempre (17:12-14)."}]},
+        {"tipo": "cena", "de": "1CH-poco", "legenda": "Três valentes trazem a Davi água do poço de Belém.", "ref": "11:17-19"},
+        {"tipo": "texto", "titulo": "Água cara demais", "paragrafos": ["Davi só suspirou de saudade do poço de Belém. Três homens arriscaram a vida para trazer a água. Ele não bebeu: derramou-a diante do SENHOR (11:18). Era o sangue daqueles homens (11:19)."]},
+        {"tipo": "cena", "de": "1CH-arca", "legenda": "Os levitas carregam a arca nos ombros até Jerusalém.", "ref": "15:15"},
+        {"tipo": "tabela", "titulo": "Duas viagens da arca", "colunas": ["", "Primeira", "Segunda"], "linhas": [["Como foi levada", "Num carro novo (13:7)", "Nos ombros dos levitas (15:15)"], ["Preparação", "Conselho com os chefes (13:1)", "Consulta à lei (15:13)"], ["Resultado", "Uzá morre, e a festa para (13:10-11)", "Alegria e música (15:28)"]]},
+        {"tipo": "texto", "titulo": "Um salmo feito de salmos", "paragrafos": ["O cântico do capítulo 16 junta trechos que estão no livro de Salmos. Compare o começo (16:8) com Salmos 105:1. Compare também (16:23) com Salmos 96:1."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que mudou da primeira para a segunda viagem da arca?", "resposta": "Os levitas a levaram nos ombros, como a lei mandava (15:15)."}, {"pergunta": "Por que Davi não bebeu a água?", "resposta": "Porque três homens arriscaram a vida por ela (11:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Preparar uma casa que outro vai construir",
+      "objetivo": "Seguir os capítulos 18 a 29: a eira, os músicos e as ofertas.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 18 a 29", "itens": [{"ref": "18-20", "titulo": "As vitórias", "texto": "Davi faz juízo e justiça a todo o povo (18:14)."}, {"ref": "21", "titulo": "O censo", "texto": "Davi conta o povo, erra e se arrepende."}, {"ref": "21:18-22:1", "titulo": "A eira de Ornã", "texto": "Deus responde com fogo, e Davi escolhe ali o lugar do templo."}, {"ref": "22", "titulo": "Os materiais", "texto": "Davi junta ferro, bronze, cedro, ouro e prata para o filho usar."}, {"ref": "23-26", "titulo": "Os levitas", "texto": "Turnos de sacerdotes, músicos, porteiros e tesoureiros."}, {"ref": "28", "titulo": "A planta", "texto": "Davi entrega o desenho do templo a Salomão (28:11)."}, {"ref": "29", "titulo": "As ofertas e a oração", "texto": "O povo dá com alegria, e Davi agradece."}]},
+        {"tipo": "cena", "de": "1CH-musicos", "legenda": "Os levitas louvam com harpas, címbalos e trombetas.", "ref": "25:1-7"},
+        {"tipo": "cena", "de": "1CH-planta", "legenda": "Davi entrega a Salomão a planta do templo.", "ref": "28:11-12"},
+        {"tipo": "texto", "titulo": "Por que Davi não construiu", "paragrafos": ["Deus disse que ele tinha derramado muito sangue nas guerras (22:8). O filho seria homem de paz (22:9). Davi não ficou amargo. Ele passou os últimos anos preparando tudo para outro terminar."]},
+        {"tipo": "tabela", "titulo": "Quem servia no templo", "colunas": ["Grupo", "Quantos", "Onde ler"], "linhas": [["Os que cuidavam da obra", "24 mil", "(23:4)"], ["Oficiais e juízes", "6 mil", "(23:4)"], ["Porteiros", "4 mil", "(23:5)"], ["Os que louvavam com instrumentos", "4 mil", "(23:5)"], ["Mestres de canto", "288", "(25:7)"]]},
+        {"tipo": "verso", "ref": "1 Crônicas 29:14"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma bênção mais antiga que o livro", "texto": "Os levitas serviam, e os sacerdotes abençoavam o povo. Em 1979, em Ketef Hinom, em Jerusalém, foram achados dois rolinhos de prata com palavras parecidas com as de Números 6:24-26. A maioria os data de cerca de 600 a.C.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Davi disse sobre as ofertas?", "resposta": "Que tudo vem de Deus, e só devolvemos o que recebemos (29:14)."}, {"pergunta": "Por que Davi não construiu o templo?", "resposta": "Porque tinha feito muitas guerras (22:8)."}]}
+      ]
+    },
+    {
+      "titulo": "O que 1 Crônicas ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver as ligações com o resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "cena", "de": "1CH-ofertas", "legenda": "O povo traz ofertas com alegria para a casa de Deus.", "ref": "29:6-9"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "9:1-2", "titulo": "Deus guarda os nomes", "texto": "Gente esquecida pelo mundo está na lista."}, {"ref": "16:11", "titulo": "Buscar ao SENHOR", "texto": "É o verbo mais importante do livro."}, {"ref": "25:1", "titulo": "O louvor é serviço", "texto": "Cantar e tocar também era trabalho separado para Deus."}, {"ref": "29:14", "titulo": "Dar do que se recebeu", "texto": "A oferta começa com gratidão."}]},
+        {"tipo": "tabela", "titulo": "1 Crônicas e o Novo Testamento", "colunas": ["Em 1 Crônicas", "No Novo Testamento", "O que é dito"], "linhas": [["(3:17-19)", "Mateus 1:12", "Zorobabel está na família de Jesus"], ["(17:13)", "Hebreus 1:5", "“Eu lhe serei por Pai”"], ["(17:14)", "Lucas 1:32-33", "Um reino que não tem fim"], ["(24:10)", "Lucas 1:5", "Zacarias, pai de João Batista, era do turno de Abias"], ["(29:9)", "2 Coríntios 9:7", "Deus ama quem dá com alegria"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com nomes", "texto": "Cada um diz o nome de alguém que lhe ensinou a fé."}, {"ref": "13:7-10", "titulo": "Leia a primeira viagem", "texto": "A intenção era boa. O que faltou?"}, {"ref": "15:13-15", "titulo": "Leia a segunda", "texto": "O que Davi aprendeu?"}, {"ref": "29:10-14", "titulo": "Leia a oração", "texto": "Marque tudo o que Davi diz que é de Deus."}, {"titulo": "Feche com um plano", "texto": "O que podemos preparar hoje para quem vem depois de nós?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não pule as listas nem as leia inteiras em aula. Escolha uma parada, como a de Jabez, e explique por que os nomes importam.", "A oração de Jabez não é fórmula para ficar rico. O texto diz que Deus atendeu aquele homem (4:10). Não promete o mesmo a quem repetir as palavras.", "Crônicas deixa de fora o pecado de Davi com Bate-Seba. O livro não nega o que aconteceu. Quem leu primeiro já conhecia a história. Leia os dois livros juntos.", "No censo, 21:1 fala de Satanás, e 2 Samuel 24:1 fala da ira de Deus. Mostre os dois textos com honestidade."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que ligação há entre 1 Crônicas e o pai de João Batista?", "resposta": "Ele era do turno de Abias, em Lucas 1:5."}, {"pergunta": "Que tipo de oferta Deus ama?", "resposta": "A de quem dá com alegria, em 2 Coríntios 9:7."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Books of Chronicles", "url": "https://en.wikipedia.org/wiki/Books_of_Chronicles"},
+    {"nome": "Wikipédia em inglês, Ketef Hinnom scrolls", "url": "https://en.wikipedia.org/wiki/Ketef_Hinnom_scrolls"}
+  ]
+}

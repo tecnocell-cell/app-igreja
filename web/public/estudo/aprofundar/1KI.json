@@ -1,0 +1,80 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Entender como um reino forte se divide em dois e quem passa a falar por Deus.",
+      "blocos": [
+        {"tipo": "cena", "de": "1KI-templo", "legenda": "A glória do SENHOR enche o templo que Salomão construiu.", "ref": "8:10-11"},
+        {"tipo": "texto", "titulo": "Do auge à divisão", "paragrafos": ["O livro começa com Davi velho e Salomão no trono. O reino está unido, rico e em paz. Termina uns cento e vinte anos depois, com dois reinos separados e um rei morto em batalha.", "No meio do livro, a atenção muda. Os reis falham, e Deus fala pelos profetas. O maior deles é Elias."]},
+        {"tipo": "verso", "ref": "1 Reis 8:27"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Salomão", "(1:1-11:43)", "Sabedoria, templo, riqueza e queda"], ["Dois reinos", "(12:1-16:34)", "A divisão e os primeiros reis"], ["Elias e Acabe", "(17:1-22:53)", "O profeta enfrenta o rei e Baal"]]},
+        {"tipo": "texto", "titulo": "Como o livro julga um rei", "paragrafos": ["Ele não pergunta se o rei foi rico ou se venceu guerras. Pergunta se o coração dele foi inteiro com Deus (11:4). Acabe reinou vinte e dois anos e construiu cidades (22:39), mas o livro o lembra pelo mal que fez (16:30)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz o nome do autor. A tradição judaica o atribui a Jeremias. O texto cita livros mais antigos que não temos mais, como o das crônicas dos reis de Israel (22:39).", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "Em hebraico, 1 e 2 Reis eram um livro só. Muitos estudiosos pensam numa primeira versão no fim do século 7 a.C. e na forma final em meados do século 6 a.C., durante o exílio.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o livro observa em cada rei?", "resposta": "Se o coração dele era inteiro com Deus (11:4)."}, {"pergunta": "Quem ganha destaque quando os reis falham?", "resposta": "Os profetas, principalmente Elias (17:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Salomão: sabedoria, templo e queda",
+      "objetivo": "Seguir os capítulos 1 a 11 e ver como um bom começo pode se perder.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 11", "itens": [{"ref": "1-2", "titulo": "O trono", "texto": "Adonias tenta ser rei (1:5). Davi manda ungir Salomão e lhe dá os últimos conselhos (2:2-3)."}, {"ref": "3:5-15", "titulo": "O pedido", "texto": "Deus diz: pede o que queres. Salomão pede um coração que saiba julgar."}, {"ref": "3:16-28", "titulo": "As duas mulheres", "texto": "Duas mães disputam um bebê. Salomão descobre a verdadeira pelo amor dela."}, {"ref": "5-7", "titulo": "A construção", "texto": "O templo leva sete anos (6:38). O palácio leva treze (7:1)."}, {"ref": "8", "titulo": "A dedicação", "texto": "A arca entra, a nuvem enche a casa, e Salomão ora."}, {"ref": "9-10", "titulo": "A fama", "texto": "A rainha de Sabá vem de longe com perguntas difíceis."}, {"ref": "11", "titulo": "A queda", "texto": "O coração de Salomão se divide, e Deus anuncia que o reino também vai se dividir (11:11)."}]},
+        {"tipo": "cena", "de": "1KI-sabedoria", "legenda": "As duas mães diante de Salomão.", "ref": "3:24-27"},
+        {"tipo": "verso", "ref": "1 Reis 3:9"},
+        {"tipo": "tabela", "titulo": "O templo em números", "colunas": ["Parte", "Medida ou tempo", "Onde ler"], "linhas": [["Comprimento", "60 côvados", "(6:2)"], ["Largura", "20 côvados", "(6:2)"], ["Altura", "30 côvados", "(6:2)"], ["As duas colunas", "Jaquim e Boaz", "(7:21)"], ["Construção", "Sete anos, e as pedras já vinham prontas", "(6:7) e (6:38)"]]},
+        {"tipo": "texto", "titulo": "Uma oração com lugar para todos", "paragrafos": ["Salomão sabe que Deus não cabe numa casa (8:27). Mesmo assim, pede que ele ouça quem orar voltado para lá. Pede também pelo estrangeiro que vier de longe (8:41-43)."]},
+        {"tipo": "texto", "titulo": "Como ele caiu", "paragrafos": ["A lei dizia que o rei não devia juntar muitos cavalos, muitas mulheres nem muita prata e ouro (Deuteronômio 17:16-17). Salomão juntou as três coisas (10:26-27) e (11:3). A queda não veio num dia. Ela veio aos poucos, na velhice (11:4)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Há restos do templo de Salomão?", "texto": "Até hoje nenhum foi identificado. Não se fazem escavações no monte do templo, por motivos religiosos e políticos. O que sabemos dele vem quase todo da Bíblia. Os estudiosos discutem a data e o tamanho da construção.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Salomão pediu a Deus?", "resposta": "Um coração com entendimento para julgar o povo (3:9)."}, {"pergunta": "O que desviou o coração dele?", "resposta": "As muitas mulheres e os deuses delas (11:3-4)."}]}
+      ]
+    },
+    {
+      "titulo": "O reino se parte em dois",
+      "objetivo": "Seguir os capítulos 12 a 16 e guardar quem é quem nos dois reinos.",
+      "blocos": [
+        {"tipo": "cena", "de": "1KI-capa", "legenda": "Aías rasga a capa nova em doze pedaços diante de Jeroboão.", "ref": "11:29-31"},
+        {"tipo": "passos", "titulo": "Capítulos 12 a 16", "itens": [{"ref": "12:1-15", "titulo": "O conselho errado", "texto": "O povo pede um jugo mais leve. Roboão despreza os mais velhos e ouve os amigos."}, {"ref": "12:16-24", "titulo": "A divisão", "texto": "Dez tribos seguem Jeroboão. Judá fica com a casa de Davi."}, {"ref": "12:26-33", "titulo": "Os bezerros de ouro", "texto": "Jeroboão tem medo de que o povo volte a Jerusalém. Põe um bezerro em Betel e outro em Dã."}, {"ref": "14:25-28", "titulo": "O ataque do Egito", "texto": "Sisaque leva os tesouros do templo e do palácio."}, {"ref": "15:9-15", "titulo": "Asa", "texto": "Um bom rei em Judá. O coração dele foi inteiro com Deus."}, {"ref": "16:23-33", "titulo": "Onri e Acabe", "texto": "Onri funda Samaria. Acabe casa com Jezabel e serve a Baal."}]},
+        {"tipo": "tabela", "titulo": "Os dois reinos", "colunas": ["", "Reino do norte", "Reino do sul"], "linhas": [["Nome", "Israel", "Judá"], ["Capital", "Siquém e Tirsa no começo, depois Samaria (16:24)", "Jerusalém"], ["Primeiro rei", "Jeroboão (12:20)", "Roboão (12:17)"], ["Culto", "Betel e Dã (12:29)", "O templo"], ["Família real", "Mudou várias vezes, com golpes (16:8-10)", "Quase sempre a de Davi"]]},
+        {"tipo": "tabela", "titulo": "Os primeiros reis", "colunas": ["Rei", "Reino", "Tempo"], "linhas": [["Jeroboão", "Israel", "22 anos (14:20)"], ["Nadabe", "Israel", "2 anos (15:25)"], ["Baasa", "Israel", "24 anos (15:33)"], ["Elá", "Israel", "2 anos (16:8)"], ["Zinri", "Israel", "7 dias (16:15)"], ["Onri", "Israel", "12 anos (16:23)"], ["Acabe", "Israel", "22 anos (16:29)"], ["Roboão", "Judá", "17 anos (14:21)"], ["Abião", "Judá", "3 anos (15:2)"], ["Asa", "Judá", "41 anos (15:10)"], ["Josafá", "Judá", "25 anos (22:42)"]]},
+        {"tipo": "mapa", "titulo": "Os dois reinos", "area": [33.9, 31, 36.6, 33.8], "rotas": [], "lugares": [{"nome": "Dã", "em": [35.652, 33.249], "lado": "e"}, {"nome": "Tirsa", "em": [35.34, 32.287], "lado": "d"}, {"nome": "Samaria", "em": [35.19, 32.276], "lado": "e"}, {"nome": "Siquém", "em": [35.28, 32.21], "lado": "b"}, {"nome": "Betel", "em": [35.22, 31.93], "lado": "c"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "e"}, {"nome": "Carmelo", "em": [35.05, 32.73], "lado": "d"}, {"nome": "Jezreel", "em": [35.33, 32.557], "lado": "d"}, {"nome": "Berseba", "em": [34.79, 31.245], "lado": "c"}, {"nome": "Sarepta", "em": [35.295, 33.457], "lado": "d"}], "nota": "De Betel para o norte ficava Israel. De Jerusalém para o sul ficava Judá. A fronteira mudou de lugar ao longo dos anos."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Sisaque", "texto": "Os estudiosos em geral o identificam com o faraó Sheshonk I. Ele deixou em Karnak, no Egito, uma lista de cidades. Jerusalém não aparece nela, e há mais de uma explicação para isso. A campanha costuma ser datada de cerca de 925 a.C.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Onri nas pedras antigas", "texto": "A Estela de Mesa, de Moabe, chama Onri de rei de Israel. Os assírios chamavam o reino do norte de “casa de Onri”.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o reino se dividiu?", "resposta": "Por causa do pecado de Salomão (11:11) e da dureza de Roboão (12:14)."}, {"pergunta": "Por que Jeroboão fez os bezerros?", "resposta": "Por medo de que o povo voltasse a Jerusalém (12:26-28)."}]}
+      ]
+    },
+    {
+      "titulo": "Elias diante de Acabe",
+      "objetivo": "Seguir os capítulos 17 a 22: a seca, o fogo, a caverna e a vinha.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 17 a 22", "itens": [{"ref": "17:1-6", "titulo": "A seca e os corvos", "texto": "Elias anuncia que não vai chover. Deus o sustenta junto a um ribeiro."}, {"ref": "17:8-24", "titulo": "A viúva de Sarepta", "texto": "A farinha e o azeite não acabam. O filho dela volta a viver."}, {"ref": "18", "titulo": "O monte Carmelo", "texto": "Dois altares, dois sacrifícios. O Deus que responder com fogo é Deus."}, {"ref": "19:1-8", "titulo": "O cansaço", "texto": "Ameaçado por Jezabel, Elias foge e pede para morrer. Um anjo lhe dá pão e água."}, {"ref": "19:9-18", "titulo": "Horebe", "texto": "Vento, terremoto e fogo passam. Depois vem uma voz suave."}, {"ref": "19:19-21", "titulo": "Eliseu", "texto": "Elias lança o manto sobre quem vai continuar a obra."}, {"ref": "21", "titulo": "A vinha de Nabote", "texto": "Jezabel manda matar um homem inocente por um pedaço de terra."}, {"ref": "22", "titulo": "A morte de Acabe", "texto": "O profeta Micaías diz a verdade sozinho. Acabe se disfarça, mas é atingido."}]},
+        {"tipo": "cena", "de": "1KI-corvos", "legenda": "Os corvos trazem pão e carne para Elias.", "ref": "17:5-6"},
+        {"tipo": "cena", "de": "1KI-carmelo", "legenda": "O fogo do SENHOR cai sobre o altar encharcado.", "ref": "18:36-39"},
+        {"tipo": "verso", "ref": "1 Reis 18:21"},
+        {"tipo": "cena", "de": "1KI-horebe", "legenda": "Elias cobre o rosto na entrada da caverna.", "ref": "19:12-13"},
+        {"tipo": "texto", "titulo": "Deus cuida de um profeta cansado", "paragrafos": ["Logo depois da grande vitória, Elias desanima. Deus não começa com uma bronca. Dá sono, comida e água (19:5-8). Depois faz uma pergunta, ouve a resposta e lhe dá trabalho e companhia (19:15-18). Elias pensava estar só. Havia sete mil fiéis (19:18)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Acabe numa pedra assíria", "texto": "Um monólito assírio achado em 1861 em Kurkh, na atual Turquia, conta uma batalha contra uma aliança de reis. Um deles é lido como Acabe de Israel, com muitos carros de guerra. A Bíblia não fala dessa batalha. Alguns estudiosos discordam da leitura do nome. A pedra está no Museu Britânico.", "fontes": [5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A casa de marfim", "texto": "O livro diz que Acabe fez uma casa de marfim (22:39). Nas escavações de Samaria foram achados pedaços de marfim esculpido. Alguns estudiosos os ligam a esse palácio.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Deus tratou Elias quando ele quis morrer?", "resposta": "Deu descanso, comida e água, e depois falou com ele (19:5-9)."}, {"pergunta": "Quantos fiéis Deus tinha em Israel?", "resposta": "Sete mil (19:18)."}]}
+      ]
+    },
+    {
+      "titulo": "O que 1 Reis ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "3:9", "titulo": "Pedir sabedoria", "texto": "Salomão pede para servir melhor, e não para ter mais."}, {"ref": "8:27", "titulo": "Deus é maior que o templo", "texto": "A casa é lugar de encontro. Ela não prende Deus."}, {"ref": "11:4", "titulo": "O coração dividido", "texto": "Começar bem não garante terminar bem."}, {"ref": "18:21", "titulo": "Escolher", "texto": "Não dá para seguir a Deus e a Baal."}]},
+        {"tipo": "tabela", "titulo": "1 Reis lido pelo Novo Testamento", "colunas": ["Em 1 Reis", "No Novo Testamento", "O que é dito"], "linhas": [["(8:27)", "Atos 7:47-49", "Deus não habita em casas feitas por mãos"], ["(10:1)", "Mateus 12:42", "A rainha veio de longe ouvir Salomão, e Jesus é maior"], ["(10:4-5)", "Mateus 6:29", "Nem Salomão se vestiu como os lírios"], ["(17:9)", "Lucas 4:25-26", "Elias foi enviado a uma viúva estrangeira"], ["(18:42-45)", "Tiago 5:17-18", "Elias era humano como nós, e orou"], ["(19:18)", "Romanos 11:2-5", "Sempre há um grupo fiel, pela graça"], ["(16:31)", "Apocalipse 2:20", "Jezabel vira o nome de quem engana a igreja"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Você já se sentiu sozinho fazendo a coisa certa?”"}, {"ref": "18:21", "titulo": "Leia a pergunta de Elias", "texto": "Quais eram os dois pensamentos do povo?"}, {"ref": "18:30-39", "titulo": "Leia o que aconteceu no monte", "texto": "Por que Elias molhou o altar?"}, {"ref": "19:1-18", "titulo": "Leia sobre a caverna", "texto": "Liste tudo o que Deus fez por Elias."}, {"titulo": "Feche com cuidado", "texto": "Pergunte quem está cansado e ore por essas pessoas."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Depois do Carmelo, os profetas de Baal são mortos (18:40). É um fato daquele tempo, e não um modelo. Quando os discípulos quiseram imitar o fogo de Elias, Jesus os repreendeu (Lucas 9:54-55).", "Não trate o desânimo de Elias como falta de fé. O texto mostra cansaço e medo, e Deus cuidando dele. Quem pensa em morrer precisa de companhia e de ajuda de profissionais de saúde, além de oração.", "A voz suave não quer dizer que Deus nunca age com força. Um capítulo antes, ele tinha mandado fogo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que rainha estrangeira Jesus lembrou?", "resposta": "A rainha do sul, em Mateus 12:42."}, {"pergunta": "O que Tiago destaca em Elias?", "resposta": "Que ele era humano como nós e orou, em Tiago 5:17."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Books of Kings", "url": "https://en.wikipedia.org/wiki/Books_of_Kings"},
+    {"nome": "Wikipédia em inglês, Solomon’s Temple", "url": "https://en.wikipedia.org/wiki/Solomon%27s_Temple"},
+    {"nome": "Wikipédia em inglês, Shoshenq I", "url": "https://en.wikipedia.org/wiki/Shoshenq_I"},
+    {"nome": "Wikipédia em inglês, Omri", "url": "https://en.wikipedia.org/wiki/Omri"},
+    {"nome": "Wikipédia em inglês, Kurkh Monoliths", "url": "https://en.wikipedia.org/wiki/Kurkh_Monoliths"},
+    {"nome": "Wikipédia em inglês, Samaria (ancient city)", "url": "https://en.wikipedia.org/wiki/Samaria_(ancient_city)"}
+  ]
+}

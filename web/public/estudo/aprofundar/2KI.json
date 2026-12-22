@@ -1,0 +1,81 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Ver como os dois reinos chegam ao fim e o que fica de esperança.",
+      "blocos": [
+        {"tipo": "cena", "de": "2KI-carro", "legenda": "Elias sobe ao céu, e Eliseu fica com o manto.", "ref": "2:11-13"},
+        {"tipo": "texto", "titulo": "Dois finais tristes", "paragrafos": ["O livro continua a história sem parar. O reino do norte cai diante da Assíria (17:6). Mais de cem anos depois, o reino do sul cai diante da Babilônia (25:8-11).", "No caminho há muita bondade: uma viúva sai das dívidas, um general é curado, dois reis levam o povo de volta a Deus. E a última cena é uma mesa posta para um rei preso (25:27-30)."]},
+        {"tipo": "verso", "ref": "2 Reis 17:13"},
+        {"tipo": "tabela", "titulo": "Como o livro se divide", "colunas": ["Parte", "Capítulos", "Assunto"], "linhas": [["Eliseu", "(1:1-8:15)", "A sucessão de Elias e os milagres"], ["Até a queda do norte", "(8:16-17:41)", "Reis dos dois reinos e o fim de Samaria"], ["Só Judá", "(18:1-25:30)", "Ezequias, Josias e o fim de Jerusalém"]]},
+        {"tipo": "texto", "titulo": "A explicação do próprio livro", "paragrafos": ["O capítulo 17 para a história e explica por que o norte caiu. O povo temeu outros deuses (17:7). Deus avisou por todos os profetas, e ninguém ouviu (17:13-14)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Quem escreveu?", "texto": "O livro não diz. A tradição judaica atribui Reis a Jeremias. A primeira parte da história está em 1 Reis, e os dois eram um livro só.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Um livro escrito no exílio?", "texto": "O último fato contado é a saída do rei Joaquim da prisão, na Babilônia. Por isso muitos estudiosos pensam que a forma final é desse tempo, em meados do século 6 a.C.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que império derrubou cada reino?", "resposta": "A Assíria derrubou o norte (17:6), e a Babilônia, o sul (25:8-9)."}, {"pergunta": "Que explicação o livro dá?", "resposta": "O povo abandonou a Deus e não ouviu os profetas (17:13-14)."}]}
+      ]
+    },
+    {
+      "titulo": "Eliseu, o profeta das casas",
+      "objetivo": "Seguir os capítulos 1 a 8 e ver o cuidado de Deus com gente comum.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 1 a 8", "itens": [{"ref": "2:1-15", "titulo": "A despedida de Elias", "texto": "Eliseu pede porção dobrada do espírito de Elias e recolhe o manto."}, {"ref": "4:1-7", "titulo": "O azeite da viúva", "texto": "Ela tem só uma botija. O azeite para quando acabam os vasos."}, {"ref": "4:8-37", "titulo": "A mulher de Suném", "texto": "Ela prepara um quarto para o profeta. O filho dela morre e volta a viver."}, {"ref": "4:42-44", "titulo": "Vinte pães para cem", "texto": "Todos comem, e ainda sobra."}, {"ref": "5", "titulo": "Naamã", "texto": "Um general estrangeiro é curado da lepra no Jordão."}, {"ref": "6:1-7", "titulo": "O machado", "texto": "O ferro emprestado flutua."}, {"ref": "6:8-23", "titulo": "Olhos abertos", "texto": "O servo vê o monte cheio de carros de fogo. Os inimigos recebem comida e vão embora."}, {"ref": "6:24-7:20", "titulo": "O fim da fome", "texto": "Quatro leprosos descobrem o acampamento vazio e dão a boa notícia."}]},
+        {"tipo": "cena", "de": "2KI-azeite", "legenda": "A viúva enche os vasos emprestados pelos vizinhos.", "ref": "4:3-6"},
+        {"tipo": "cena", "de": "2KI-naama", "legenda": "Naamã mergulha sete vezes no Jordão.", "ref": "5:14"},
+        {"tipo": "texto", "titulo": "Quem ajudou Naamã", "paragrafos": ["O general era importante, mas quem apontou o caminho foi uma menina levada como cativa (5:2-3). E quem o convenceu a obedecer foram os seus servos (5:13). O rei de Israel só ficou com medo (5:7)."]},
+        {"tipo": "tabela", "titulo": "Elias e Eliseu", "colunas": ["", "Elias", "Eliseu"], "linhas": [["Onde aparece mais", "Diante dos reis (1 Reis 18:17)", "Nas casas e com os discípulos (4:1) e (6:1)"], ["A viúva", "Farinha e azeite em Sarepta (1 Reis 17:14-16)", "Azeite para pagar a dívida (4:7)"], ["O filho que volta a viver", "O da viúva (1 Reis 17:22)", "O da mulher de Suném (4:35)"], ["O Jordão", "Abre com o manto (2:8)", "Abre com o mesmo manto (2:14)"]]},
+        {"tipo": "verso", "ref": "2 Reis 6:16"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Mesa, rei de Moabe", "texto": "O capítulo 3 fala da revolta do rei de Moabe (3:4-5). Uma pedra escrita em nome desse rei foi achada em 1868 em Dibom, na atual Jordânia. Ela conta a mesma revolta do ponto de vista dele, com diferenças. Está no Museu do Louvre, em Paris.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem falou do profeta para a casa de Naamã?", "resposta": "Uma menina cativa de Israel (5:2-3)."}, {"pergunta": "O que os quatro leprosos concluíram?", "resposta": "Que não podiam guardar para si uma boa notícia (7:9)."}]}
+      ]
+    },
+    {
+      "titulo": "A queda do reino do norte",
+      "objetivo": "Seguir os capítulos 9 a 17 e conhecer os últimos reis de Israel.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 9 a 17", "itens": [{"ref": "9-10", "titulo": "Jeú", "texto": "Ele derruba a casa de Acabe e o culto de Baal, mas mantém os bezerros de ouro (10:29)."}, {"ref": "11", "titulo": "O menino escondido", "texto": "Atalia manda matar a família real. Joás é escondido no templo por seis anos (11:2-3)."}, {"ref": "12", "titulo": "O conserto do templo", "texto": "Joás e o sacerdote Joiada juntam ofertas num cofre (12:9)."}, {"ref": "14:23-29", "titulo": "Jeroboão II", "texto": "O reino do norte cresce. O texto cita o profeta Jonas (14:25)."}, {"ref": "15", "titulo": "Golpe atrás de golpe", "texto": "Quatro reis de Israel são mortos por quem toma o lugar deles."}, {"ref": "17", "titulo": "O fim de Samaria", "texto": "Depois de três anos de cerco, a cidade cai, e o povo é levado."}]},
+        {"tipo": "tabela", "titulo": "Os últimos reis de Israel", "colunas": ["Rei", "Tempo", "Onde ler"], "linhas": [["Acazias", "2 anos", "(1 Reis 22:51)"], ["Jorão", "12 anos", "(3:1)"], ["Jeú", "28 anos", "(10:36)"], ["Jeoacaz", "17 anos", "(13:1)"], ["Joás", "16 anos", "(13:10)"], ["Jeroboão II", "41 anos", "(14:23)"], ["Zacarias", "6 meses", "(15:8)"], ["Salum", "1 mês", "(15:13)"], ["Menaém", "10 anos", "(15:17)"], ["Pecaías", "2 anos", "(15:23)"], ["Peca", "20 anos", "(15:27)"], ["Oseias", "9 anos", "(17:1)"]]},
+        {"tipo": "texto", "titulo": "Atenção às contas", "paragrafos": ["Somar os anos de todos os reis não dá uma conta certa entre os dois reinos. Uma explicação comum é que alguns pais e filhos reinaram juntos por um tempo."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O retrato de um rei de Israel", "texto": "O Obelisco Negro, achado em 1846 em Nimrud, no atual Iraque, mostra um rei curvado diante do rei da Assíria. A legenda costuma ser lida como Jeú. Alguns estudiosos discordam. É considerada a única imagem antiga conhecida de um rei de Israel ou de Judá. Está no Museu Britânico.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os levados de Samaria", "texto": "A queda de Samaria é datada de cerca de 722 a.C. O rei assírio Sargão II escreveu que levou 27.290 pessoas. Muitas outras ficaram na terra.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "De onde vieram os samaritanos", "paragrafos": ["A Assíria trouxe outros povos para morar em Samaria (17:24). Eles temiam ao SENHOR e serviam também aos seus deuses (17:33). Séculos depois, judeus e samaritanos não se davam (João 4:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quanto tempo durou o cerco de Samaria?", "resposta": "Três anos (17:5)."}, {"pergunta": "Quem escondeu o menino Joás?", "resposta": "Jeoseba, sua tia (11:2)."}]}
+      ]
+    },
+    {
+      "titulo": "Judá: duas reformas e o fim",
+      "objetivo": "Seguir os capítulos 18 a 25: Ezequias, Josias e a queda de Jerusalém.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Capítulos 18 a 25", "itens": [{"ref": "18-19", "titulo": "Ezequias e a Assíria", "texto": "Senaqueribe cerca Jerusalém. O rei leva a carta ao templo e ora."}, {"ref": "20", "titulo": "Quinze anos a mais", "texto": "Ezequias adoece, ora e é curado."}, {"ref": "21", "titulo": "Manassés", "texto": "Cinquenta e cinco anos de idolatria (21:1-2)."}, {"ref": "22-23", "titulo": "Josias", "texto": "O livro da lei é achado no templo. O rei rasga as roupas e muda o país."}, {"ref": "24", "titulo": "A primeira leva", "texto": "Nabucodonosor leva o rei Joaquim e dez mil pessoas (24:14)."}, {"ref": "25:1-21", "titulo": "A destruição", "texto": "O templo é queimado, e os muros são derrubados."}, {"ref": "25:27-30", "titulo": "Uma luz no fim", "texto": "O rei Joaquim sai da prisão e come à mesa do rei da Babilônia."}]},
+        {"tipo": "cena", "de": "2KI-carta", "legenda": "Ezequias estende a carta diante do SENHOR.", "ref": "19:14-19"},
+        {"tipo": "cena", "de": "2KI-livro", "legenda": "Safã lê o livro da lei, e Josias rasga as roupas.", "ref": "22:10-11"},
+        {"tipo": "tabela", "titulo": "Os reis de Judá", "colunas": ["Rei", "Tempo", "Onde ler"], "linhas": [["Jeorão", "8 anos", "(8:17)"], ["Acazias", "1 ano", "(8:26)"], ["Atalia", "Governou por 6 anos", "(11:3)"], ["Joás", "40 anos", "(12:1)"], ["Amazias", "29 anos", "(14:2)"], ["Azarias, ou Uzias", "52 anos", "(15:2)"], ["Jotão", "16 anos", "(15:33)"], ["Acaz", "16 anos", "(16:2)"], ["Ezequias", "29 anos", "(18:2)"], ["Manassés", "55 anos", "(21:1)"], ["Amom", "2 anos", "(21:19)"], ["Josias", "31 anos", "(22:1)"], ["Jeoacaz", "3 meses", "(23:31)"], ["Jeoaquim", "11 anos", "(23:36)"], ["Joaquim", "3 meses", "(24:8)"], ["Zedequias", "11 anos", "(24:18)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que Senaqueribe escreveu", "texto": "O rei da Assíria deixou a sua versão num prisma de barro. Diz que tomou 46 cidades de Judá e que prendeu Ezequias em Jerusalém como um pássaro na gaiola. Não diz que tomou a cidade.", "fontes": [5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Laquis em pedra", "texto": "No palácio de Senaqueribe, em Nínive, foram achadas placas de pedra com o cerco de uma cidade. Em geral ela é identificada com Laquis, onde o rei estava (18:14). As placas estão no Museu Britânico.", "fontes": [6]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O túnel de Ezequias", "texto": "O livro diz que Ezequias fez um tanque e um aqueduto para levar água à cidade (20:20). Em Jerusalém há um túnel de 533 metros cavado na rocha. A opinião mais comum é que seja dele. Alguns pesquisadores pensam que é um pouco mais antigo.", "fontes": [7]},
+        {"tipo": "mapa", "titulo": "Os impérios em volta", "area": [33, 29.5, 49, 38], "rotas": [{"nome": "Para a Assíria (aproximado)", "cor": "#1d4f91", "pontos": [[35.19, 32.28], [36.3, 33.5], [37, 35.5], [40.5, 36.8], [43.15, 36.36]]}, {"nome": "Para a Babilônia (aproximado)", "cor": "#a3271f", "pontos": [[35.235, 31.775], [36.5, 34.55], [38.2, 36], [41, 34.4], [44.42, 32.54]]}], "lugares": [{"nome": "Samaria", "em": [35.19, 32.28], "lado": "d"}, {"nome": "Jerusalém", "em": [35.235, 31.775], "lado": "b"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "d"}, {"nome": "Ribla", "em": [36.55, 34.46], "lado": "d"}, {"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}], "nota": "Mapa simplificado. O livro dá os lugares de saída e de chegada, mas não o caminho exato."},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ezequias fez com a carta?", "resposta": "Estendeu-a diante do SENHOR e orou (19:14-15)."}, {"pergunta": "A quem Josias mandou perguntar sobre o livro?", "resposta": "À profetisa Hulda (22:14)."}]}
+      ]
+    },
+    {
+      "titulo": "O que 2 Reis ensina e como ensinar",
+      "objetivo": "Reunir os temas, ver como o Novo Testamento usa o livro e preparar a aula.",
+      "blocos": [
+        {"tipo": "cena", "de": "2KI-exilio", "legenda": "O povo é levado de Jerusalém para a Babilônia.", "ref": "25:8-11"},
+        {"tipo": "passos", "titulo": "Quatro temas para guardar", "itens": [{"ref": "5:14", "titulo": "A graça não tem fronteira", "texto": "Deus cura um general do país inimigo."}, {"ref": "6:16-17", "titulo": "Mais do que se vê", "texto": "O servo só via o cerco. Deus abriu os olhos dele."}, {"ref": "17:13", "titulo": "Deus avisa antes", "texto": "O juízo só veio depois de muitos profetas."}, {"ref": "22:11", "titulo": "A palavra acorda", "texto": "Uma leitura mudou um rei e um país."}]},
+        {"tipo": "tabela", "titulo": "2 Reis lido pelo Novo Testamento", "colunas": ["Em 2 Reis", "No Novo Testamento", "O que é dito"], "linhas": [["(1:8)", "Mateus 3:4", "João Batista se vestia como Elias"], ["(1:10)", "Lucas 9:54", "Os discípulos lembram o fogo de Elias"], ["(2:11)", "Mateus 17:3", "Elias aparece com Moisés diante de Jesus"], ["(4:36)", "Hebreus 11:35", "Mulheres receberam de volta os seus mortos"], ["(4:42-44)", "João 6:9", "Jesus também usa pães de cevada"], ["(5:14)", "Lucas 4:27", "Só Naamã, o sírio, foi purificado"], ["(24:15)", "Mateus 1:11-12", "O exílio entra na história de Jesus"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com um objeto", "texto": "Mostre uma vasilha vazia. “O que você faz quando falta?”"}, {"ref": "5:1-3", "titulo": "Leia sobre a menina", "texto": "O que ela tinha perdido? O que ela ofereceu?"}, {"ref": "5:9-14", "titulo": "Leia sobre o Jordão", "texto": "Por que Naamã ficou irritado? Quem o ajudou?"}, {"ref": "5:15", "titulo": "Leia o que ele disse depois", "texto": "O que mudou, além da pele?"}, {"titulo": "Feche com uma decisão", "texto": "Que coisa simples Deus já pediu e nós ainda não fizemos?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["A história dos rapazes de Betel e das ursas (2:23-24) assusta. O texto é curto e não explica. O que ele mostra é que zombavam do profeta de Deus. Não use para ameaçar crianças.", "Não prometa que o azeite ou a cura virão do mesmo jeito para todos. O próprio Eliseu adoeceu e morreu (13:14).", "Hoje, “lepra” tem tratamento e cura, e o nome usado na saúde é hanseníase. Cuide para que ninguém da turma seja tratado com preconceito."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que estrangeiro Jesus lembrou ao falar de Eliseu?", "resposta": "Naamã, em Lucas 4:27."}, {"pergunta": "Com que cena o livro termina?", "resposta": "O rei Joaquim comendo à mesa do rei da Babilônia (25:29)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Books of Kings", "url": "https://en.wikipedia.org/wiki/Books_of_Kings"},
+    {"nome": "Wikipédia em inglês, Mesha Stele", "url": "https://en.wikipedia.org/wiki/Mesha_Stele"},
+    {"nome": "Wikipédia em inglês, Black Obelisk of Shalmaneser III", "url": "https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III"},
+    {"nome": "Wikipédia em inglês, Assyrian captivity", "url": "https://en.wikipedia.org/wiki/Assyrian_captivity"},
+    {"nome": "Wikipédia em inglês, Sennacherib’s Annals", "url": "https://en.wikipedia.org/wiki/Sennacherib%27s_Annals"},
+    {"nome": "Wikipédia em inglês, Lachish reliefs", "url": "https://en.wikipedia.org/wiki/Lachish_reliefs"},
+    {"nome": "Wikipédia em inglês, Siloam tunnel", "url": "https://en.wikipedia.org/wiki/Siloam_tunnel"}
+  ]
+}

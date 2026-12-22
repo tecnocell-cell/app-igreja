@@ -6,8 +6,10 @@ import * as levitico from "./levitico.mjs";
 import * as numeros from "./numeros.mjs";
 import * as deuteronomio from "./deuteronomio.mjs";
 import * as josueARute from "./josue-a-rute.mjs";
+import * as reis from "./reis.mjs";
+import * as cronicasEEsdras from "./cronicas-e-esdras.mjs";
 import * as samuel from "./samuel.mjs";
 import { comSemente } from "./traco.mjs";
 
-for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel])
+for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras])
   for (const [nome, desenhar] of Object.entries(comSemente(livro.cenas))) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());
