@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { COM_ESTUDO, NOME_DA_MARCA, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
+import { COM_ESTUDO, NOME_DA_MARCA, emDuplas, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
 import { carregarLivro, livros, nomeDoLivro } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
@@ -199,7 +199,10 @@ export function TelaAprofundar({ id }: { id: string }) {
                   Os números entre parênteses abrem o texto na Bíblia. O que não está escrito nela vem separado, com uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora da Bíblia</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
                 </p>
               )}
-              {p.blocos.map((b, k) => <ConteudoDoBloco key={k} b={b} livro={id} abrir={abrir} />)}
+              {emDuplas(p.blocos).map((grupo, k) => {
+                const conteudo = grupo.map((b, n) => <ConteudoDoBloco key={n} b={b} livro={id} abrir={abrir} />);
+                return grupo.length > 1 ? <div key={k} className="aprofundar-dupla">{conteudo}</div> : <Fragment key={k}>{conteudo}</Fragment>;
+              })}
               {i + 1 === total && (
                 <section className="aprofundar-fontes">
                   <h3>Fontes</h3>

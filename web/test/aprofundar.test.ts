@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { COM_ESTUDO, type EstudoAprofundado } from "../src/aprofundar";
+import { COM_ESTUDO, emDuplas, type EstudoAprofundado } from "../src/aprofundar";
 import { nomeDoLivro, type Capitulos, type Local } from "../src/biblia";
 import { gravuras } from "../src/gravuras";
 import { localDoTrecho, localNoLivro } from "../src/panorama";
@@ -20,6 +20,18 @@ function existe(local: Local | undefined, rotulo: string) {
 
 test("a lista de livros com estudo é a mesma dos arquivos", () => {
   assert.deepEqual(readdirSync(new URL("estudo/aprofundar/", publico)).map((n) => n.replace(".json", "")).sort(), [...COM_ESTUDO].sort());
+});
+
+test("os blocos de leitura vizinhos vão de dois em dois, sem mudar a ordem nem perder nenhum", () => {
+  for (const id of COM_ESTUDO)
+    for (const { blocos } of ler<EstudoAprofundado>(`estudo/aprofundar/${id}.json`).paginas) {
+      const grupos = emDuplas(blocos);
+      assert.deepEqual(grupos.flat(), blocos);
+      for (const g of grupos) {
+        assert.ok(g.length <= 2);
+        if (g.length === 2) for (const b of g) assert.ok(["texto", "nota", "passos", "linha"].includes(b.tipo));
+      }
+    }
 });
 
 for (const id of COM_ESTUDO) {

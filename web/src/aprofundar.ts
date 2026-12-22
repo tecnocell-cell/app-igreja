@@ -40,6 +40,19 @@ export const NOME_DA_MARCA: Record<Marca, string> = { tradicao: "Tradição", de
 /** Os livros que já têm as cinco páginas. */
 export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SOL", "ISA", "JER", "LAM", "EZE", "DAN", "HOS", "JOE", "AMO", "OBA", "JON", "MIC", "NAH", "HAB", "ZEP", "HAG", "ZEC", "MAL", "MAT", "MAR", "LUK", "JOH", "ACT", "ROM", "1CO"];
 
+const DE_COLUNA: ReadonlySet<Bloco["tipo"]> = new Set(["texto", "nota", "passos", "linha"]);
+
+/** Junta de dois em dois os blocos de leitura vizinhos, para ficarem lado a lado na tela larga. A ordem não muda. */
+export function emDuplas(blocos: Bloco[]): Bloco[][] {
+  const grupos: Bloco[][] = [];
+  for (const b of blocos) {
+    const ultimo = grupos.at(-1);
+    if (ultimo?.length === 1 && DE_COLUNA.has(ultimo[0]!.tipo) && DE_COLUNA.has(b.tipo)) ultimo.push(b);
+    else grupos.push([b]);
+  }
+  return grupos;
+}
+
 /** Indefinido enquanto carrega; `null` quando não abriu. */
 export function useEstudo(livro: string) {
   const [estudo, setEstudo] = useState<EstudoAprofundado | null>();
