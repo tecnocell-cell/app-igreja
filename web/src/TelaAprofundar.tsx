@@ -127,7 +127,7 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
           <p className="aprofundar-marcador">{NOME_DA_MARCA[b.marca]}</p>
           <h3>{b.titulo}</h3>
           <p>{refs(b.texto)}</p>
-          {b.fontes && <p className="discreto miudo">{b.fontes.length > 1 ? "Fontes" : "Fonte"} {b.fontes.join(" e ")}, no fim da página 5.</p>}
+          {b.fontes && <p className="discreto miudo">{b.fontes.length > 1 ? "Fontes" : "Fonte"} {b.fontes.join(" e ")}, no fim da última página.</p>}
         </aside>
       );
     case "perguntas":

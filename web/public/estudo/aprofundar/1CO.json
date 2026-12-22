@@ -1,0 +1,200 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a cidade e a carta",
+      "objetivo": "Saber como era Corinto, quem escreveu e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "1CO-corinto", "legenda": "Paulo chega a Corinto, a cidade ao pé da grande rocha.", "ref": "1:2"},
+        {"tipo": "verso", "ref": "1 Coríntios 1:1-3"},
+        {"tipo": "texto", "titulo": "Uma cidade de passagem", "paragrafos": ["Corinto ficava numa faixa estreita de terra, entre dois mares. Quem ia por terra para o sul da Grécia passava por ali. Perto da cidade havia até um caminho de pedra para levar barcos de um mar ao outro. Por isso circulavam ali muita gente e muito comércio."]},
+        {"tipo": "linha", "titulo": "Corinto e Paulo", "itens": [{"quando": "146 a.C.", "nome": "Os romanos destroem a cidade"}, {"quando": "44 a.C.", "nome": "Júlio César manda reconstruí-la"}, {"quando": "49 ou 50", "nome": "Paulo chega a Corinto (Atos 18:1)"}, {"quando": "51 ou 52", "nome": "Paulo é levado ao tribunal de Gálio (Atos 18:12)"}, {"quando": "53 a 57", "nome": "Paulo escreve esta carta, em Éfeso", "ref": "16:8"}], "nota": "As datas do tempo de Paulo são aproximadas."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma cidade nova e misturada", "texto": "Depois de reconstruída, Corinto virou a capital da província da Acaia. Tinha romanos, gregos e judeus. O caminho dos barcos se chamava Diolkos e tinha entre 6 e 8 quilômetros e meio.", "fontes": [2, 3]},
+        {"tipo": "tabela", "titulo": "Como a igreja começou", "colunas": ["O que aconteceu", "Como foi"], "linhas": [["Paulo trabalha", "Faz tendas com Áquila e Priscila (Atos 18:2-3)"], ["Muitos creem", "Crispo, chefe da sinagoga, crê com toda a sua casa (Atos 18:8)"], ["Paulo fica", "Ensina ali por um ano e seis meses (Atos 18:11)"], ["Apolo ajuda", "Vai para lá depois que Paulo saiu (Atos 18:27; 19:1)"]]},
+        {"tipo": "cena", "de": "1CO-noticias", "legenda": "Paulo recebe notícias da igreja.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "Por que Paulo escreveu", "paragrafos": ["As pessoas da casa de Cloé contaram que havia brigas na igreja (1:11). Os coríntios também tinham mandado uma carta com perguntas (7:1). E três irmãos vieram de lá visitar Paulo: Estéfanas, Fortunato e Acaico (16:17)."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-4:21", "titulo": "A igreja dividida", "texto": "Cada grupo tinha o seu líder preferido."}, {"ref": "5:1-7:40", "titulo": "Corpo, justiça e casamento", "texto": "Paulo corrige e responde perguntas."}, {"ref": "8:1-11:1", "titulo": "Liberdade e amor", "texto": "A comida oferecida aos ídolos."}, {"ref": "11:2-14:40", "titulo": "O culto", "texto": "A ceia, os dons e o amor."}, {"ref": "15:1-58", "titulo": "A ressurreição", "texto": "Cristo ressuscitou, e nós também vamos ressuscitar."}, {"ref": "16:1-24", "titulo": "Planos e saudações", "texto": "A coleta, a viagem e o adeus."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi mesmo a primeira carta?", "texto": "Paulo diz que já tinha escrito antes para eles (5:9). Essa carta mais antiga não chegou até nós. Quase ninguém duvida de que Paulo é o autor desta aqui.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde Paulo escreveu?", "resposta": "De Éfeso (16:8)."}, {"pergunta": "Como ele soube das brigas?", "resposta": "Pelas pessoas da casa de Cloé (1:11)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma igreja dividida",
+      "objetivo": "Entender por que a cruz acaba com o orgulho, nos capítulos 1 a 4.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Coríntios 1:10-13"},
+        {"tipo": "texto", "titulo": "Cada um com o seu líder", "paragrafos": ["Uns diziam ser de Paulo. Outros, de Apolo, de Cefas ou de Cristo (1:12). Cefas é Pedro (João 1:42). Os líderes não estavam brigando. Paulo chama Apolo de irmão e até pediu que ele fosse visitar Corinto (16:12)."]},
+        {"tipo": "tabela", "titulo": "Duas maneiras de ver a cruz", "colunas": ["Quem olha", "O que vê"], "linhas": [["Os judeus, que pedem um sinal", "Motivo de ofensa (1:22-23)"], ["Os gregos, que buscam sabedoria", "Loucura (1:22-23)"], ["Os que são chamados", "Poder e sabedoria de Deus (1:24)"]]},
+        {"tipo": "verso", "ref": "1 Coríntios 1:22-25"},
+        {"tipo": "texto", "titulo": "Por que era loucura", "paragrafos": ["A cruz era castigo de criminosos. Parecia absurdo dizer que um crucificado salva o mundo. Mas foi assim que Deus quis agir, para que ninguém se orgulhasse diante dele (1:27-29)."]},
+        {"tipo": "texto", "titulo": "Como Paulo pregou", "paragrafos": ["Ele não confiou em palavras bonitas. Chegou “em fraqueza, em temor, e em grande tremor” (2:3). Queria que a fé deles estivesse no poder de Deus (2:5)."]},
+        {"tipo": "cena", "de": "1CO-plantar", "legenda": "Paulo plantou, Apolo regou, e Deus deu o crescimento.", "ref": "3:6"},
+        {"tipo": "verso", "ref": "1 Coríntios 3:6-9"},
+        {"tipo": "passos", "titulo": "Três figuras do capítulo 3", "itens": [{"ref": "3:1-2", "titulo": "Crianças", "texto": "Ainda precisavam de leite, e não de alimento sólido."}, {"ref": "3:6-9", "titulo": "Plantação", "texto": "Os servos trabalham, mas só Deus faz crescer."}, {"ref": "3:10-15", "titulo": "Construção", "texto": "O alicerce é Jesus. O fogo vai mostrar como cada um construiu."}]},
+        {"tipo": "verso", "ref": "1 Coríntios 3:16-17"},
+        {"tipo": "texto", "titulo": "“Vós” é a igreja toda", "paragrafos": ["Aqui o templo é o grupo inteiro. Por isso, dividir a igreja é coisa séria. Mais adiante, Paulo diz que o corpo de cada cristão também é templo (6:19)."]},
+        {"tipo": "texto", "titulo": "O que é um líder", "paragrafos": ["É um servo de Cristo que cuida do que é de Deus (4:1). Dele se espera uma coisa: que seja fiel (4:2)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Tutores e pais", "texto": "Paulo diz que eles podiam ter “dez mil tutores”, mas não muitos pais (4:15). O tutor, em grego paidagogos, era um escravo que tomava conta dos meninos da casa. Paulo se compara ao pai, porque levou o evangelho a eles.", "fontes": [4]},
+        {"tipo": "verso", "ref": "1 Coríntios 4:7"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é o alicerce da igreja?", "resposta": "Jesus Cristo (3:11)."}, {"pergunta": "O que se espera de um líder?", "resposta": "Que seja fiel (4:2)."}]}
+      ]
+    },
+    {
+      "titulo": "O corpo é do Senhor",
+      "objetivo": "Ver o que Paulo ensina sobre pureza, brigas e casamento, nos capítulos 5 a 7.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um pecado que ninguém corrigia", "paragrafos": ["Um homem vivia com a esposa do próprio pai (5:1). A igreja sabia e ainda se orgulhava (5:2). Paulo manda tirar esse homem do meio deles, para que no fim ele seja salvo (5:5). O alvo é a salvação, e não a vingança."]},
+        {"tipo": "cena", "de": "1CO-fermento", "legenda": "Um pouco de fermento faz crescer a massa toda.", "ref": "5:6-8"},
+        {"tipo": "verso", "ref": "1 Coríntios 5:6-8"},
+        {"tipo": "texto", "titulo": "O fermento e a Páscoa", "paragrafos": ["Na Páscoa, os israelitas tiravam todo o fermento de casa (Êxodo 12:15). Paulo usa esse costume como figura. Cristo é o nosso cordeiro, e já foi sacrificado. Agora é hora de deixar para trás a vida velha."]},
+        {"tipo": "texto", "titulo": "Quem está fora e quem está dentro", "paragrafos": ["Paulo não manda fugir das pessoas que não creem. Para isso seria preciso sair do mundo (5:10). Ele fala de quem se diz irmão e não quer largar o pecado (5:11)."]},
+        {"tipo": "texto", "titulo": "Irmãos no tribunal", "paragrafos": ["Eles levavam uns aos outros a juízes que não criam (6:1). Paulo pergunta se não havia na igreja ninguém sábio para resolver (6:5). E vai mais longe: “Por que não aceitais o prejuízo?” (6:7). O assunto são coisas desta vida (6:3-4). O texto não manda esconder crimes. As autoridades existem para castigar quem faz o mal (Romanos 13:4)."]},
+        {"tipo": "verso", "ref": "1 Coríntios 6:11"},
+        {"tipo": "texto", "titulo": "Uma lista com porta de saída", "paragrafos": ["Antes desse versículo há uma lista de pecados (6:9-10). Ela tem pecados sexuais, e também roubo, ganância, bebedeira e maledicência. O centro é a mudança: alguns eram assim, mas foram lavados."]},
+        {"tipo": "verso", "ref": "1 Coríntios 6:19-20"},
+        {"tipo": "nota", "marca": "debate", "titulo": "A fama de Corinto", "texto": "Um escritor antigo dizia que o templo da deusa Afrodite tinha mil prostitutas. Isso se referia à cidade antiga, antes da destruição. Hoje muitos historiadores duvidam de que a história seja verdadeira.", "fontes": [2, 5]},
+        {"tipo": "tabela", "titulo": "Casados e solteiros", "colunas": ["Situação", "O conselho"], "linhas": [["Marido e mulher", "Um se dá ao outro, por igual (7:3-4)"], ["Solteiros e viúvas", "É bom ficar assim, mas podem se casar (7:8-9)"], ["Casados", "Não se separem (7:10-11)"], ["Casado com quem não crê", "Se o outro quer ficar, fique (7:12-13)"], ["Se quem não crê for embora", "O irmão não está preso; Deus chama para a paz (7:15)"], ["Viúva que quer casar", "Está livre, contanto que seja no Senhor (7:39)"]]},
+        {"tipo": "texto", "titulo": "Casar é pior?", "paragrafos": ["Não. Paulo diz que cada um tem o seu dom de Deus (7:7). Ele pensa na “necessidade atual” (7:26) e quer evitar preocupações (7:32). Quem casa não peca (7:28)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que devemos glorificar a Deus com o corpo?", "resposta": "Porque fomos comprados por alto preço (6:20)."}, {"pergunta": "O que o fermento representa em 5:8?", "resposta": "O mal e a perversão."}]}
+      ]
+    },
+    {
+      "titulo": "Livres para amar",
+      "objetivo": "Aprender a usar a liberdade pensando no outro, de 8:1 a 11:1.",
+      "blocos": [
+        {"tipo": "cena", "de": "1CO-mercado", "legenda": "No mercado, um cristão pensa no que pode comprar.", "ref": "10:25"},
+        {"tipo": "texto", "titulo": "Qual era o problema", "paragrafos": ["Em Corinto, parte da carne vinha de animais oferecidos aos ídolos. Um cristão podia comer? Uns diziam que sim, porque o ídolo não é nada (8:4). Outros ficavam com a consciência ferida (8:7)."]},
+        {"tipo": "verso", "ref": "1 Coríntios 8:1-3"},
+        {"tipo": "tabela", "titulo": "Três situações", "colunas": ["Onde", "O conselho"], "linhas": [["No templo do ídolo", "Não participe (10:14, 20-21)"], ["No mercado", "Compre e coma sem perguntar (10:25)"], ["Na casa de um amigo", "Coma. Mas se alguém avisar que foi oferecida, não coma, por causa dele (10:27-28)"]]},
+        {"tipo": "verso", "ref": "1 Coríntios 8:9-13"},
+        {"tipo": "texto", "titulo": "Paulo dá o exemplo", "paragrafos": ["Ele tinha direito de receber sustento pelo trabalho (9:14). Mas abriu mão disso, para não atrapalhar o evangelho (9:12). Ele se fez servo de todos para ganhar mais pessoas (9:19)."]},
+        {"tipo": "verso", "ref": "1 Coríntios 9:22-23"},
+        {"tipo": "cena", "de": "1CO-corrida", "legenda": "Todos correm, e só um recebe a coroa.", "ref": "9:24-25"},
+        {"tipo": "verso", "ref": "1 Coríntios 9:24-25"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os Jogos Ístmicos", "texto": "Perto de Corinto havia grandes jogos, de dois em dois anos, na primavera. Vinha gente de toda a Grécia. O prêmio era uma coroa de plantas, que no começo era de aipo e depois foi de pinheiro. Ela logo secava. Paulo não diz o nome dos jogos, mas os leitores conheciam bem essa imagem.", "fontes": [6]},
+        {"tipo": "passos", "titulo": "O aviso do deserto", "itens": [{"ref": "10:1-4", "titulo": "Todos receberam", "texto": "Passaram pelo mar e comeram o que Deus deu."}, {"ref": "10:5", "titulo": "Muitos caíram", "texto": "A maioria não agradou a Deus."}, {"ref": "10:6-10", "titulo": "Os erros", "texto": "Cobiça, ídolos, pecado sexual e murmuração."}, {"ref": "10:11-12", "titulo": "A lição", "texto": "Quem pensa que está de pé, cuide para não cair."}]},
+        {"tipo": "verso", "ref": "1 Coríntios 10:13"},
+        {"tipo": "texto", "titulo": "O que 10:13 não diz", "paragrafos": ["O versículo fala de tentação. Ele não diz que ninguém passa por dor maior do que aguenta. O próprio Paulo contou que já passou por um peso acima das suas forças (2 Coríntios 1:8). A promessa é que, na tentação, Deus dá uma saída."]},
+        {"tipo": "verso", "ref": "1 Coríntios 10:31-33"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o conhecimento faz, e o que o amor faz?", "resposta": "O conhecimento incha de orgulho, e o amor edifica (8:1)."}, {"pergunta": "Para que devemos fazer tudo?", "resposta": "Para a glória de Deus (10:31)."}]}
+      ]
+    },
+    {
+      "titulo": "A mesa do Senhor",
+      "objetivo": "Entender a ceia e o que estava errado em Corinto, no capítulo 11.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que estava acontecendo", "paragrafos": ["A igreja comia junta, mas cada um comia a sua própria comida, sem esperar. Um ficava com fome e outro ficava bêbado (11:21). Os pobres passavam vergonha (11:22). Paulo diz que aquilo já não era a ceia do Senhor (11:20)."]},
+        {"tipo": "cena", "de": "1CO-ceia", "legenda": "“Esperai uns pelos outros.”", "ref": "11:33"},
+        {"tipo": "verso", "ref": "1 Coríntios 11:23-26"},
+        {"tipo": "passos", "titulo": "Para onde a ceia olha", "itens": [{"ref": "11:24-25", "titulo": "Para trás", "texto": "Lembramos o que Jesus fez."}, {"ref": "10:16-17", "titulo": "Para o lado", "texto": "Somos um só corpo, porque há um só pão."}, {"ref": "11:28", "titulo": "Para dentro", "texto": "Cada um examina a si mesmo."}, {"ref": "11:26", "titulo": "Para a frente", "texto": "Anunciamos a morte do Senhor até que ele venha."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma refeição de verdade", "texto": "Nos primeiros tempos, os cristãos lembravam a morte de Jesus durante uma refeição em comum. Mais tarde ela foi chamada de ágape, ou festa do amor. Com o passar dos anos, a ceia foi separada da refeição.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "O que é comer “indignamente”", "paragrafos": ["Ninguém é digno por merecer. O erro em Corinto era o jeito: egoísmo, bebedeira e desprezo pelos pobres (11:21-22). Por isso o conselho é examinar-se e depois comer (11:28). Paulo não manda ficar sem a ceia."]},
+        {"tipo": "verso", "ref": "1 Coríntios 11:27-29"},
+        {"tipo": "texto", "titulo": "O corpo do Senhor", "paragrafos": ["Há mais de uma explicação para o que é discernir o corpo do Senhor (11:29). Pode ser reconhecer o corpo de Cristo no pão. Pode ser lembrar que a igreja é o corpo dele (12:27). As duas ideias aparecem na carta."]},
+        {"tipo": "texto", "titulo": "O véu e o costume", "paragrafos": ["No começo do capítulo, Paulo fala de cobrir a cabeça (11:4-6). As mulheres oravam e profetizavam no culto, e deviam fazer isso com a cabeça coberta (11:5). Algumas igrejas seguem a regra até hoje. Outras entendem que era um costume daquele tempo. Todas podem guardar o que está em 11:11-12: no Senhor, homem e mulher dependem um do outro, e tudo vem de Deus."]},
+        {"tipo": "verso", "ref": "1 Coríntios 11:11-12"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que anunciamos quando tomamos a ceia?", "resposta": "A morte do Senhor, até que ele venha (11:26)."}, {"pergunta": "O que cada um deve fazer antes de comer?", "resposta": "Examinar a si mesmo (11:28)."}]}
+      ]
+    },
+    {
+      "titulo": "Um só corpo",
+      "objetivo": "Conhecer os dons e para que eles servem, nos capítulos 12 e 14.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Coríntios 12:4-7"},
+        {"tipo": "texto", "titulo": "Quem dá e para quê", "paragrafos": ["Os dons são diferentes, mas o Espírito é o mesmo (12:4). Ele reparte como quer (12:11). E o dom não é um prêmio. É dado para o bem de todos (12:7)."]},
+        {"tipo": "tabela", "titulo": "Os dons de 12:8-10", "colunas": ["Grupo", "Dons"], "linhas": [["Para ensinar", "Palavra de sabedoria e palavra de conhecimento"], ["Para agir", "Fé, curas e milagres"], ["Para falar", "Profecia, línguas e interpretação de línguas"], ["Para proteger", "Discernir os espíritos"]]},
+        {"tipo": "texto", "titulo": "Sobre essa tabela", "paragrafos": ["Paulo não divide os dons em grupos. A divisão aqui é só para ajudar a memória. Há outra lista em 12:28, que inclui socorros e lideranças."]},
+        {"tipo": "verso", "ref": "1 Coríntios 12:14-18"},
+        {"tipo": "passos", "titulo": "O que o corpo ensina", "itens": [{"ref": "12:15-16", "titulo": "Ninguém é menos", "texto": "O pé não deixa de ser do corpo por não ser mão."}, {"ref": "12:21", "titulo": "Ninguém se basta", "texto": "O olho não pode dizer à mão que não precisa dela."}, {"ref": "12:22", "titulo": "Os fracos fazem falta", "texto": "Eles são muito mais necessários."}, {"ref": "12:26", "titulo": "Um sente pelo outro", "texto": "Se um sofre, todos sofrem juntos."}]},
+        {"tipo": "cena", "de": "1CO-corpo", "legenda": "Quando um sofre, os outros cuidam.", "ref": "12:25-26"},
+        {"tipo": "verso", "ref": "1 Coríntios 12:25-27"},
+        {"tipo": "cena", "de": "1CO-musica", "legenda": "Se o som não for claro, ninguém entende.", "ref": "14:7-8"},
+        {"tipo": "tabela", "titulo": "Línguas e profecia no capítulo 14", "colunas": ["Dom", "O que o texto diz"], "linhas": [["Falar em línguas", "Fala a Deus e edifica quem fala (14:2, 4)"], ["Línguas com interpretação", "Edifica a igreja (14:5)"], ["Profecia", "Edifica, convence e consola a igreja (14:3-4)"]]},
+        {"tipo": "texto", "titulo": "As regras do culto", "paragrafos": ["No máximo dois ou três falam em línguas, um de cada vez, e alguém interpreta (14:27). Se não houver intérprete, a pessoa fala consigo e com Deus (14:28). Dois ou três profetas falam, e os outros avaliam (14:29)."]},
+        {"tipo": "verso", "ref": "1 Coríntios 14:18-19"},
+        {"tipo": "texto", "titulo": "Os dons continuam hoje?", "paragrafos": ["As igrejas respondem de formas diferentes. Umas creem que todos os dons continuam. Outras, que alguns foram só para o começo da igreja. Paulo deixou dois conselhos para o culto: não impedir as línguas (14:39) e fazer tudo com ordem (14:40)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "“Fiquem caladas”", "texto": "Em 14:34-35, Paulo pede que as mulheres fiquem caladas na igreja. Mas em 11:5 elas oram e profetizam. Uns entendem que ele proíbe só um tipo de conversa ou pergunta. Outros, que ele cita uma frase dos coríntios. Outros ainda acham que as linhas foram acrescentadas depois. Elas estão em todos os manuscritos gregos, mas em alguns aparecem depois do versículo 40.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que servem os dons?", "resposta": "Para o bem de todos e para edificar a igreja (12:7; 14:12)."}, {"pergunta": "O que acontece quando um membro sofre?", "resposta": "Todos sofrem com ele (12:26)."}]}
+      ]
+    },
+    {
+      "titulo": "O caminho mais excelente",
+      "objetivo": "Ler com calma o capítulo 13.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Coríntios 13:1-3"},
+        {"tipo": "texto", "titulo": "Por que este capítulo está aqui", "paragrafos": ["Muita gente lê o capítulo 13 em casamentos. Mas Paulo o escreveu para uma igreja que brigava por causa de líderes e de dons. Ele está entre dois capítulos sobre dons. O amor é o caminho “ainda mais excelente” (12:31)."]},
+        {"tipo": "tabela", "titulo": "Sem amor", "colunas": ["Mesmo que eu", "Sem amor"], "linhas": [["Fale todas as línguas", "Sou só barulho (13:1)"], ["Saiba tudo e tenha toda a fé", "Nada sou (13:2)"], ["Dê tudo aos pobres", "De nada me serve (13:3)"]]},
+        {"tipo": "verso", "ref": "1 Coríntios 13:4-7"},
+        {"tipo": "tabela", "titulo": "O amor e a igreja de Corinto", "colunas": ["O amor", "Em Corinto"], "linhas": [["Não é invejoso (13:4)", "Havia inveja e brigas (3:3)"], ["Não é arrogante (13:4)", "Alguns andavam arrogantes (4:18)"], ["Não busca os próprios interesses (13:5)", "Uns comiam sem esperar os outros (11:21)"], ["Não se alegra com a injustiça (13:6)", "Eles se orgulhavam de um pecado grave (5:1-2)"]]},
+        {"tipo": "texto", "titulo": "Amor que aguenta tudo?", "paragrafos": ["“Tudo suporta” (13:7) não quer dizer aceitar violência em silêncio. O mesmo texto diz que o amor não se alegra com a injustiça (13:6). Quem sofre maus-tratos deve pedir ajuda."]},
+        {"tipo": "cena", "de": "1CO-espelho", "legenda": "Num espelho de metal, a imagem não é perfeita.", "ref": "13:12"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O espelho daquele tempo", "texto": "Os espelhos eram de metal polido, como o bronze, e quase sempre pequenos, com cabo. A imagem era bem pior que a de um espelho de hoje.", "fontes": [8]},
+        {"tipo": "verso", "ref": "1 Coríntios 13:12-13"},
+        {"tipo": "texto", "titulo": "O que passa e o que fica", "paragrafos": ["Profecias, línguas e conhecimento vão terminar (13:8). Hoje conhecemos só uma parte (13:9). Um dia veremos face a face (13:12). A fé, a esperança e o amor continuam, e o maior é o amor (13:13)."]},
+        {"tipo": "texto", "titulo": "Quando vem “o que é completo”?", "paragrafos": ["Muitos entendem que é a volta de Cristo, quando o veremos face a face. Outros pensam no fim da escrita da Bíblia ou na maturidade da igreja. O versículo 12 é a principal razão de quem defende a primeira ideia."]},
+        {"tipo": "passos", "titulo": "Pratique nesta semana", "itens": [{"ref": "13:4", "titulo": "Seja paciente", "texto": "Escolha uma pessoa difícil e ouça até o fim."}, {"ref": "13:5", "titulo": "Não guarde rancor", "texto": "Entregue a Deus uma mágoa antiga."}, {"ref": "13:6", "titulo": "Alegre-se com a verdade", "texto": "Não espalhe conversa que machuca."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que valem os dons sem amor?", "resposta": "Nada (13:1-3)."}, {"pergunta": "Quais são as três coisas que continuam?", "resposta": "A fé, a esperança e o amor (13:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Cristo ressuscitou",
+      "objetivo": "Seguir o argumento do capítulo 15.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Coríntios 15:3-5"},
+        {"tipo": "texto", "titulo": "O resumo do evangelho", "paragrafos": ["Paulo não inventou essa mensagem. Ele a recebeu e a passou adiante (15:3). São quatro partes: Cristo morreu, foi sepultado, ressuscitou e foi visto."]},
+        {"tipo": "cena", "de": "1CO-quinhentos", "legenda": "Jesus ressuscitado é visto por mais de quinhentos irmãos.", "ref": "15:6"},
+        {"tipo": "passos", "titulo": "Quem viu Jesus, segundo Paulo", "itens": [{"ref": "15:5", "titulo": "Cefas e os doze", "texto": "Cefas é Pedro."}, {"ref": "15:6", "titulo": "Mais de quinhentos irmãos", "texto": "A maioria ainda estava viva quando a carta foi escrita."}, {"ref": "15:7", "titulo": "Tiago e todos os apóstolos", "texto": "A carta não explica qual Tiago. Muitos pensam no irmão do Senhor."}, {"ref": "15:8", "titulo": "Paulo", "texto": "O último de todos."}]},
+        {"tipo": "texto", "titulo": "Um detalhe importante", "paragrafos": ["Paulo diz que muitas testemunhas ainda viviam (15:6). A carta foi escrita uns vinte e poucos anos depois da cruz. Quem quisesse podia perguntar a elas."]},
+        {"tipo": "tabela", "titulo": "E se não houvesse ressurreição?", "colunas": ["Então", "Versículo"], "linhas": [["Cristo não ressuscitou", "15:13"], ["A pregação e a fé são vazias", "15:14"], ["Ainda estamos em nossos pecados", "15:17"], ["Os que morreram em Cristo pereceram", "15:18"]]},
+        {"tipo": "verso", "ref": "1 Coríntios 15:20-22"},
+        {"tipo": "texto", "titulo": "As primícias", "paragrafos": ["Eram os primeiros frutos da colheita, levados a Deus (Levítico 23:10). Eles mostravam que o resto viria. A ressurreição de Jesus é o começo. A nossa vem depois, na vinda dele (15:23)."]},
+        {"tipo": "cena", "de": "1CO-semente", "legenda": "A semente enterrada nasce diferente: Paulo compara isso à ressurreição.", "ref": "15:36-38"},
+        {"tipo": "tabela", "titulo": "O corpo de agora e o que virá", "colunas": ["Agora", "Na ressurreição"], "linhas": [["Se estraga (15:42)", "Não se estraga mais (15:42)"], ["Desonra (15:43)", "Glória (15:43)"], ["Fraqueza (15:43)", "Força (15:43)"], ["Corpo natural (15:44)", "Corpo espiritual (15:44)"]]},
+        {"tipo": "texto", "titulo": "Corpo espiritual não é fantasma", "paragrafos": ["Paulo continua falando de um corpo. A semente e a planta são diferentes, mas uma vem da outra. Jesus ressuscitado podia ser tocado e comeu com os discípulos (Lucas 24:39-43)."]},
+        {"tipo": "verso", "ref": "1 Coríntios 15:51-53"},
+        {"tipo": "texto", "titulo": "O batismo pelos mortos", "paragrafos": ["Em 15:29, Paulo cita gente que se batizava pelos mortos. Ninguém sabe ao certo o que era isso. Ele não manda fazer nem elogia. Só pergunta: por que fazem isso, se os mortos não ressuscitam?"]},
+        {"tipo": "verso", "ref": "1 Coríntios 15:57-58"},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo recebeu e passou adiante?", "resposta": "Que Cristo morreu por nossos pecados, foi sepultado e ressuscitou ao terceiro dia (15:3-4)."}, {"pergunta": "O que fazer enquanto esperamos?", "resposta": "Ficar firmes e trabalhar na obra do Senhor (15:58)."}]}
+      ]
+    },
+    {
+      "titulo": "Oferta, viagem e despedida",
+      "objetivo": "Conhecer os planos de Paulo e os amigos do capítulo 16.",
+      "blocos": [
+        {"tipo": "cena", "de": "1CO-coleta", "legenda": "Cada família separa um pouco no primeiro dia da semana.", "ref": "16:2"},
+        {"tipo": "verso", "ref": "1 Coríntios 16:1-3"},
+        {"tipo": "passos", "titulo": "Como era a coleta", "itens": [{"ref": "16:1", "titulo": "Para quem", "texto": "Para os santos, isto é, os cristãos de Jerusalém (16:3)."}, {"ref": "16:2", "titulo": "Quando", "texto": "No primeiro dia da semana."}, {"ref": "16:2", "titulo": "Quanto", "texto": "Conforme o que cada um tivesse ganhado."}, {"ref": "16:3", "titulo": "Quem leva", "texto": "Pessoas aprovadas pela própria igreja."}]},
+        {"tipo": "texto", "titulo": "Cuidado com o dinheiro", "paragrafos": ["Paulo não quis levar a oferta sozinho. A igreja escolheria os portadores (16:3). Isso protegia a oferta e o nome de todos."]},
+        {"tipo": "mapa", "titulo": "O plano de viagem de Paulo", "area": [20.5, 36.3, 28.6, 42], "rotas": [{"nome": "De Éfeso a Corinto, pela Macedônia (aproximado)", "cor": "#1d4f91", "pontos": [[27.34, 37.94], [26.6, 38.1], [26.1, 38.9], [25.9, 39.7], [25.2, 40.5], [24.41, 40.94], [24.29, 41.01], [22.94, 40.64], [22.6, 40.1], [22.4, 39.6], [22.5, 38.9], [23.3, 38.3], [22.88, 37.91]]}], "lugares": [{"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Filipos", "em": [24.29, 41.01], "lado": "d"}, {"nome": "Tessalônica", "em": [22.94, 40.64], "lado": "e"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "c"}], "nota": "Mapa simplificado. Paulo só diz que ia passar pela Macedônia (16:5). Filipos e Tessalônica são igrejas de lá que ele já conhecia. O traço é uma possibilidade."},
+        {"tipo": "texto", "titulo": "O que aconteceu depois", "paragrafos": ["Ele queria ficar em Éfeso até o Pentecostes (16:8). Mais tarde os planos mudaram, e ele explica isso na segunda carta (2 Coríntios 1:15-17, 23). Atos conta que ele passou pela Macedônia e ficou três meses na Grécia (Atos 20:1-3)."]},
+        {"tipo": "tabela", "titulo": "Gente do capítulo 16", "colunas": ["Quem", "O que a carta diz"], "linhas": [["Timóteo", "Fazia a mesma obra que Paulo; ninguém devia desprezá-lo (16:10-11)"], ["Apolo", "Não quis ir naquela hora, mas iria depois (16:12)"], ["Estéfanas", "A casa dele foi a primeira a crer na Acaia (16:15)"], ["Fortunato e Acaico", "Animaram Paulo com a visita (16:17-18)"], ["Áquila e Priscila", "A igreja se reunia na casa deles (16:19)"]]},
+        {"tipo": "verso", "ref": "1 Coríntios 16:13-14"},
+        {"tipo": "nota", "marca": "historia", "titulo": "“Vem, Senhor”", "texto": "No versículo 22 está uma expressão em aramaico, a língua falada por Jesus: maranata. Paulo a escreveu assim, com letras gregas. Pode querer dizer “vem, Senhor” ou “o Senhor veio”. Aqui a nossa Bíblia traduz “Vem, Senhor”.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "A mão de Paulo", "paragrafos": ["No fim, Paulo pega a pena e escreve a saudação ele mesmo (16:21). O resto da carta, pelo jeito, foi ditado. A última palavra dele é de carinho: “Meu amor esteja com todos vós” (16:24)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como cada um devia separar a oferta?", "resposta": "Conforme o que tivesse ganhado (16:2)."}, {"pergunta": "Como devem ser feitas todas as coisas?", "resposta": "Em amor (16:14)."}]}
+      ]
+    },
+    {
+      "titulo": "O que a carta ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(1:19)", "Isaías 29:14", "A sabedoria dos sábios acaba"], ["(1:31)", "Jeremias 9:24", "Orgulhar-se no Senhor"], ["(3:19)", "Jó 5:13", "Deus prende os sábios na astúcia deles"], ["(5:7)", "Êxodo 12:21", "O cordeiro da Páscoa"], ["(9:9)", "Deuteronômio 25:4", "O boi que trabalha pode comer"], ["(10:7)", "Êxodo 32:6", "O bezerro de ouro"], ["(10:26)", "Salmos 24:1", "A terra é do Senhor"], ["(14:21)", "Isaías 28:11-12", "Gente de outras línguas"], ["(15:45)", "Gênesis 2:7", "Adão, alma vivente"], ["(15:54)", "Isaías 25:8", "A morte é vencida"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:18", "titulo": "A cruz é o centro", "texto": "Ela derruba o nosso orgulho."}, {"ref": "6:19-20", "titulo": "O corpo é de Deus", "texto": "Ele nos comprou por alto preço."}, {"ref": "8:1", "titulo": "O amor vem antes do saber", "texto": "Saber muito não basta."}, {"ref": "12:27", "titulo": "Somos um corpo", "texto": "Cada um tem o seu lugar."}, {"ref": "15:20", "titulo": "Jesus está vivo", "texto": "Por isso temos esperança."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que mais causa briga entre irmãos?”"}, {"ref": "1:10-13", "titulo": "Leia o problema", "texto": "Por que eles estavam divididos?"}, {"ref": "12:21-26", "titulo": "Leia a figura do corpo", "texto": "Quem é o mais importante no corpo?"}, {"ref": "13:4-7", "titulo": "Leia o remédio", "texto": "Qual frase sobre o amor é mais difícil para você?"}, {"titulo": "Feche com um passo", "texto": "Cada um escolhe uma pessoa da igreja para servir nesta semana."}]},
+        {"tipo": "texto", "titulo": "Um número que parece diferente", "paragrafos": ["Paulo diz que vinte e três mil caíram num dia (10:8). Números 25:9 fala em vinte e quatro mil mortos na praga. Uma explicação comum é que Paulo conta só os de um dia. A Bíblia não explica a diferença."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a carta para envergonhar uma pessoa na frente dos outros. Paulo diz que escreveu para advertir como a filhos amados (4:14).", "“Todas as coisas me são lícitas” (6:12; 10:23) não é licença para fazer tudo. Nas duas vezes, Paulo logo põe um limite: nem tudo convém.", "Não assuste quem quer participar da ceia. Ensine a examinar-se e a comer (11:28).", "Não diga que quem não tem certo dom vale menos. Nem todos têm os mesmos dons (12:29-30).", "Nos pontos em que as igrejas pensam diferente, como o véu e as línguas, explique com respeito a prática da sua igreja."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que une uma igreja dividida?", "resposta": "Olhar para Cristo, que não está dividido (1:13), e fazer tudo em amor (16:14)."}, {"pergunta": "Por que o nosso trabalho não é em vão?", "resposta": "Porque Cristo ressuscitou e nos dá a vitória (15:57-58)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, First Epistle to the Corinthians", "url": "https://en.wikipedia.org/wiki/First_Epistle_to_the_Corinthians"},
+    {"nome": "Wikipédia em inglês, Ancient Corinth", "url": "https://en.wikipedia.org/wiki/Ancient_Corinth"},
+    {"nome": "Wikipédia em inglês, Diolkos", "url": "https://en.wikipedia.org/wiki/Diolkos"},
+    {"nome": "Wikipédia em inglês, Paedagogus (occupation)", "url": "https://en.wikipedia.org/wiki/Paedagogus_(occupation)"},
+    {"nome": "Wikipédia em inglês, Sacred prostitution", "url": "https://en.wikipedia.org/wiki/Sacred_prostitution"},
+    {"nome": "Wikipédia em inglês, Isthmian Games", "url": "https://en.wikipedia.org/wiki/Isthmian_Games"},
+    {"nome": "Wikipédia em inglês, Agape feast", "url": "https://en.wikipedia.org/wiki/Agape_feast"},
+    {"nome": "Wikipédia em inglês, Bronze mirror", "url": "https://en.wikipedia.org/wiki/Bronze_mirror"},
+    {"nome": "Wikipédia em inglês, Maranatha", "url": "https://en.wikipedia.org/wiki/Maranatha"}
+  ]
+}
