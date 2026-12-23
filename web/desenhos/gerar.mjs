@@ -20,6 +20,7 @@ import * as corintios from "./corintios.mjs";
 import * as corintios2 from "./corintios-2.mjs";
 import * as efesios from "./efesios.mjs";
 import * as tessalonicenses from "./tessalonicenses.mjs";
+import * as tessalonicenses2 from "./tessalonicenses-2.mjs";
 import * as colossenses from "./colossenses.mjs";
 import * as filipenses from "./filipenses.mjs";
 import * as galatas from "./galatas.mjs";
@@ -32,5 +33,5 @@ import * as cronicasEEsdras from "./cronicas-e-esdras.mjs";
 import * as samuel from "./samuel.mjs";
 import { comSemente } from "./traco.mjs";
 
-for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos, obadiasAHabacuque, sofoniasAMalaquias, mateus, marcos, lucas, joao, atos, romanos, corintios, corintios2, galatas, efesios, filipenses, colossenses, tessalonicenses])
+for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos, obadiasAHabacuque, sofoniasAMalaquias, mateus, marcos, lucas, joao, atos, romanos, corintios, corintios2, galatas, efesios, filipenses, colossenses, tessalonicenses, tessalonicenses2])
   for (const [nome, desenhar] of Object.entries(comSemente(livro.cenas))) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());
