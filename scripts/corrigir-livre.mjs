@@ -732,6 +732,13 @@ const A_MAO = [
     ["1TI", 4, 15, "nelas te ocupe", "nelas te ocupa"],
     ["1TI", 5, 21, "fazendo nada por", "nada fazendo por"],
     ["1TI", 6, 18, "generosos\\.", "generosos;"],
+    ["2TI", 1, 3, "de que sem cessar", "porque sem cessar"],
+    ["2TI", 1, 4, "alegria;", "alegria."],
+    ["2TI", 2, 17, "entre os quais são", "entre os quais estão"],
+    ["2TI", 2, 19, "de Cristo, se afaste", "de Cristo se afaste"],
+    ["2TI", 2, 23, "como sabes que", "pois sabes que"],
+    ["2TI", 3, 3, "dominio", "domínio"],
+    ["2TI", 3, 8, "opõem a verdade", "opõem à verdade"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
