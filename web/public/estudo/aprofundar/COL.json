@@ -1,0 +1,183 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber de onde a carta veio e para quem ela foi.",
+      "blocos": [
+        {"tipo": "cena", "de": "COL-noticia", "legenda": "Epafras conta a Paulo como vai a igreja de Colossos. É uma ideia de como foi.", "ref": "1:7-8"},
+        {"tipo": "verso", "ref": "Colossenses 1:1-2"},
+        {"tipo": "texto", "titulo": "Uma igreja que Paulo não fundou", "paragrafos": ["Quem levou o evangelho a Colossos foi Epafras (1:7). Ele era da cidade (4:12). Paulo ouviu falar da fé deles (1:4), mas muitos ali nunca tinham visto o seu rosto (2:1)."]},
+        {"tipo": "texto", "titulo": "Por que ele escreveu", "paragrafos": ["Paulo estava preso (4:3; 4:18). Epafras trouxe boas notícias do amor daquela igreja (1:8). Mas havia um perigo: pessoas querendo enganar os irmãos com belas palavras (2:4; 2:8)."]},
+        {"tipo": "texto", "titulo": "A ideia principal", "paragrafos": ["Jesus é suficiente. Tudo foi criado por ele (1:16), a paz com Deus vem por ele (1:20) e nele temos tudo de que precisamos (2:10)."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-23", "titulo": "Quem é Jesus", "texto": "Agradecimento, oração e o grande texto sobre Cristo."}, {"ref": "1:24-2:23", "titulo": "Não troquem Jesus por nada", "texto": "O trabalho de Paulo e o aviso contra os enganos."}, {"ref": "3:1-4:6", "titulo": "Vida nova", "texto": "No coração, na igreja, em casa e com os de fora."}, {"ref": "4:7-18", "titulo": "Os amigos", "texto": "Recados e saudações."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu?", "texto": "A carta traz o nome de Paulo e de Timóteo, e a igreja antiga aceitava isso. Hoje os estudiosos se dividem. Uns acham o estilo diferente e pensam em um discípulo de Paulo. Outros dizem que um secretário ou o próprio assunto explicam a diferença.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando e onde?", "texto": "Se foi Paulo, a data mais comum é perto do ano 62, na prisão em Roma. Outros pensam em Éfeso ou Cesareia.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem ensinou o evangelho em Colossos?", "resposta": "Epafras (1:7)."}, {"pergunta": "Onde Paulo estava?", "resposta": "Preso (4:3)."}]}
+      ]
+    },
+    {
+      "titulo": "O vale e a igreja",
+      "objetivo": "Conhecer o lugar onde moravam os primeiros leitores.",
+      "blocos": [
+        {"tipo": "cena", "de": "COL-vale", "legenda": "O vale do rio Lico, com três cidades: Hierápolis, Laodiceia e Colossos. É um desenho fora de escala.", "ref": "4:13"},
+        {"tipo": "mapa", "titulo": "Três cidades vizinhas", "area": [26.6, 37.2, 30.2, 38.7], "rotas": [], "lugares": [{"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Colossos", "em": [29.26, 37.79], "lado": "d"}, {"nome": "Laodiceia", "em": [29.11, 37.84], "lado": "e"}, {"nome": "Hierápolis", "em": [29.13, 37.92], "lado": "c"}], "nota": "Mapa simplificado. As três cidades ficavam bem perto umas das outras, na atual Turquia."},
+        {"tipo": "texto", "titulo": "Três igrejas irmãs", "paragrafos": ["Epafras tinha grande zelo pelas igrejas das três cidades (4:13). Paulo pede que as cartas sejam trocadas entre Colossos e Laodiceia (4:16)."]},
+        {"tipo": "texto", "titulo": "Como o evangelho chegou lá?", "paragrafos": ["A Bíblia não conta em detalhes. Mas Paulo ensinou dois anos em Éfeso, e a palavra correu por toda aquela região (Atos 19:10)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Epafras aprendeu com Paulo?", "texto": "É possível que ele tenha conhecido Jesus ouvindo Paulo em Éfeso. É uma dedução de estudiosos. Sabemos pouco sobre ele.", "fontes": [9]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Colossos", "texto": "Tinha sido uma cidade grande e rica, famosa pela lã. Uma cor de lã tinha até o nome da cidade. No tempo de Paulo, já era bem menor.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Laodiceia", "texto": "Era a vizinha rica. No ano 60, um terremoto destruiu a cidade. Os moradores não aceitaram ajuda do imperador e reconstruíram tudo com o próprio dinheiro.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Hierápolis", "texto": "Era famosa pelas águas quentes. Muita gente ia lá em busca de cura. As águas formam degraus brancos de pedra, que existem até hoje em Pamukkale.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Por que isso ajuda a ler a carta", "paragrafos": ["Paulo não escolheu só cidades importantes. Uma carta tão grande sobre Jesus foi para uma igreja de cidade pequena. Deus não mede uma igreja pelo tamanho."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais eram as duas cidades vizinhas de Colossos?", "resposta": "Laodiceia e Hierápolis (4:13)."}, {"pergunta": "Quem cuidava das três igrejas em oração?", "resposta": "Epafras (4:12-13)."}]}
+      ]
+    },
+    {
+      "titulo": "Jesus acima de tudo",
+      "objetivo": "Ler com calma o grande texto sobre Cristo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Colossenses 1:9-14"},
+        {"tipo": "texto", "titulo": "Uma oração para copiar", "paragrafos": ["Paulo pede que eles conheçam a vontade de Deus (1:9). Para quê? Para viver de um jeito que agrade a Deus, dar fruto e ter paciência com alegria (1:10-11)."]},
+        {"tipo": "cena", "de": "COL-reino", "legenda": "Deus nos tirou das trevas e nos levou para o reino do seu Filho.", "ref": "1:13"},
+        {"tipo": "texto", "titulo": "Mudança de reino", "paragrafos": ["A salvação aqui é como um resgate. Deus nos tirou do domínio das trevas e nos deu o perdão dos pecados (1:13-14)."]},
+        {"tipo": "verso", "ref": "Colossenses 1:15-20"},
+        {"tipo": "cena", "de": "COL-criacao", "legenda": "Todas as coisas, no céu e na terra, foram criadas por ele e para ele.", "ref": "1:16"},
+        {"tipo": "passos", "titulo": "O que o texto diz de Jesus", "itens": [{"ref": "1:15", "titulo": "A imagem do Deus invisível", "texto": "Quem quer saber como Deus é, olha para Jesus."}, {"ref": "1:16", "titulo": "O Criador", "texto": "Tudo foi criado por ele e para ele."}, {"ref": "1:17", "titulo": "Ele sustenta tudo", "texto": "Nele todas as coisas se mantêm."}, {"ref": "1:18", "titulo": "A cabeça da Igreja", "texto": "E o primeiro a vencer a morte para sempre."}, {"ref": "1:19", "titulo": "A plenitude de Deus", "texto": "Nada de Deus falta nele."}, {"ref": "1:20", "titulo": "Aquele que faz a paz", "texto": "Pelo sangue da sua cruz."}]},
+        {"tipo": "texto", "titulo": "“Primogênito” quer dizer que ele foi criado?", "paragrafos": ["Não. O versículo seguinte diz que todas as coisas foram criadas nele (1:16). E ele existe antes de todas elas (1:17). Na Bíblia, “primogênito” também é título de honra. Em Salmos, Deus chama o rei de primogênito, “o mais elevado” (Salmo 89:27)."]},
+        {"tipo": "texto", "titulo": "Por que falar de tronos e autoridades?", "paragrafos": ["Havia gente com medo de poderes invisíveis, ou querendo cultuar anjos (2:18). Paulo responde: tudo isso foi criado por Jesus. Ele está acima."]},
+        {"tipo": "verso", "ref": "Colossenses 1:21-23"},
+        {"tipo": "texto", "titulo": "Do universo para você", "paragrafos": ["Depois de falar do céu e da terra, Paulo diz: “agora ele vos reconciliou” (1:21). O Senhor de tudo cuidou de cada um deles."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por quem todas as coisas foram criadas?", "resposta": "Por Cristo e para ele (1:16)."}, {"pergunta": "Como ele fez a paz?", "resposta": "Pelo sangue da sua cruz (1:20)."}]}
+      ]
+    },
+    {
+      "titulo": "Raízes firmes",
+      "objetivo": "Entender o trabalho de Paulo e o que faz a fé crescer.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Colossenses 1:24-29"},
+        {"tipo": "texto", "titulo": "Faltou alguma coisa na cruz?", "paragrafos": ["Não. Paulo já disse que a paz foi feita pelo sangue da cruz (1:20), e que Deus perdoou todas as ofensas (2:13). Em 1:24 ele fala do que sofre para levar essa notícia. O seu sofrimento não paga pecados. Ele serve à igreja."]},
+        {"tipo": "texto", "titulo": "Um segredo contado a todos", "paragrafos": ["“Mistério” aqui não é coisa escondida para poucos. É o plano de Deus que estava oculto e agora foi mostrado (1:26). E qual é? “Cristo em vós, a esperança da glória” (1:27)."]},
+        {"tipo": "texto", "titulo": "Para toda pessoa", "paragrafos": ["Paulo repete “toda pessoa” três vezes em 1:28. O evangelho não tem uma turma especial que sabe mais."]},
+        {"tipo": "cena", "de": "COL-raizes", "legenda": "Raízes firmes, como as da árvore. Bem edificados, como a casa sobre a base.", "ref": "2:7"},
+        {"tipo": "verso", "ref": "Colossenses 2:6-7"},
+        {"tipo": "passos", "titulo": "Quatro figuras em dois versículos", "itens": [{"ref": "2:6", "titulo": "Andar", "texto": "A fé é um caminho, todo dia."}, {"ref": "2:7", "titulo": "Ter raízes", "texto": "Puxar força de Cristo, como a planta puxa da terra."}, {"ref": "2:7", "titulo": "Ser edificado", "texto": "Crescer aos poucos, como uma casa."}, {"ref": "2:7", "titulo": "Transbordar de gratidão", "texto": "Quem agradece não esquece o que recebeu."}]},
+        {"tipo": "texto", "titulo": "Continuar como começou", "paragrafos": ["Eles receberam Cristo pela fé. Agora devem viver do mesmo jeito (2:6). Não existe uma segunda etapa em que a pessoa deixa Jesus e passa para outra coisa."]},
+        {"tipo": "texto", "titulo": "Onde está o tesouro", "paragrafos": ["Em Cristo estão “todos os tesouros da sabedoria e do conhecimento” (2:3). Por isso Paulo não quer que ninguém os engane com palavras bonitas (2:4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é o mistério que Deus mostrou?", "resposta": "Cristo em nós, a esperança da glória (1:27)."}, {"pergunta": "Em quem devemos ter raízes?", "resposta": "Em Cristo (2:7)."}]}
+      ]
+    },
+    {
+      "titulo": "A dívida na cruz",
+      "objetivo": "Ver o que Jesus fez com a nossa culpa.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Colossenses 2:8-10"},
+        {"tipo": "texto", "titulo": "Paulo é contra estudar?", "paragrafos": ["Não. Ele fala de filosofias e “enganos vãos” que prendem as pessoas e deixam Cristo de fora (2:8). O estudo é bom. O problema é a ideia que toma o lugar de Jesus."]},
+        {"tipo": "texto", "titulo": "Vocês já têm tudo nele", "paragrafos": ["Em Cristo mora toda a plenitude de Deus (2:9). E quem está nele está completo (2:10). Não falta comprar, pagar ou aprender um segredo."]},
+        {"tipo": "verso", "ref": "Colossenses 2:12-15"},
+        {"tipo": "cena", "de": "COL-divida", "legenda": "A nossa dívida foi riscada e pregada na cruz.", "ref": "2:14"},
+        {"tipo": "passos", "titulo": "O que Deus fez por nós", "itens": [{"ref": "2:12", "titulo": "Sepultados e ressuscitados", "texto": "O batismo mostra isso."}, {"ref": "2:13", "titulo": "Vida para quem estava morto", "texto": "E perdão de todas as ofensas."}, {"ref": "2:14", "titulo": "A dívida foi riscada", "texto": "Ela foi tirada e cravada na cruz."}, {"ref": "2:15", "titulo": "Os poderes foram vencidos", "texto": "Eles não mandam mais em quem é de Cristo."}]},
+        {"tipo": "texto", "titulo": "A “certidão de nossa dívida”", "paragrafos": ["É como um papel assinado por quem deve. Ele prova a culpa. Deus não deixou o papel guardado para cobrar depois. Ele riscou e acabou com ele."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O desfile do vencedor", "texto": "Em Roma, um general vitorioso entrava na cidade em um carro puxado por quatro cavalos. Junto iam o exército, os presos e as riquezas tomadas do inimigo. A palavra “triunfou” (2:15) lembra esse desfile.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "A vitória ao contrário", "paragrafos": ["Para quem olhava, a cruz parecia a derrota de Jesus. Paulo diz que foi ali que ele venceu (2:15)."]},
+        {"tipo": "texto", "titulo": "Para quem vive com culpa", "paragrafos": ["Se você já pediu perdão e confia em Jesus, a dívida não volta. O texto diz “todas as ofensas” (2:13)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus fez com a nossa dívida?", "resposta": "Riscou e cravou na cruz (2:14)."}, {"pergunta": "Quantas ofensas ele perdoou?", "resposta": "Todas (2:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Sombra e realidade",
+      "objetivo": "Aprender a reconhecer regras que tomam o lugar de Jesus.",
+      "blocos": [
+        {"tipo": "cena", "de": "COL-sombra", "legenda": "A sombra mostra que alguém vem. Mas a pessoa é bem melhor do que a sombra.", "ref": "2:17"},
+        {"tipo": "verso", "ref": "Colossenses 2:16-19"},
+        {"tipo": "texto", "titulo": "O que estava acontecendo", "paragrafos": ["Alguns julgavam os irmãos por comida, bebida e dias de festa (2:16). Também falavam em culto aos anjos e em visões (2:18). A carta não diz o nome do grupo."]},
+        {"tipo": "texto", "titulo": "A sombra e a pessoa", "paragrafos": ["As festas do Antigo Testamento foram dadas por Deus e tinham valor. Elas apontavam para Cristo. Paulo diz que eram sombra. A realidade é ele (2:17)."]},
+        {"tipo": "texto", "titulo": "Falsa humildade", "paragrafos": ["A pessoa parece humilde, mas se orgulha das visões que diz ter (2:18). O sinal do erro é que ela se solta da cabeça, que é Cristo (2:19)."]},
+        {"tipo": "verso", "ref": "Colossenses 2:20-23"},
+        {"tipo": "tabela", "titulo": "Como perceber a diferença", "colunas": ["Regra que prende", "Vida em Cristo"], "linhas": [["“Não pegues, não proves, não toques” (2:21)", "Buscar as coisas de cima (3:1)"], ["Vem de mandamentos humanos (2:22)", "Vem da palavra de Cristo (3:16)"], ["Parece sábia por fora (2:23)", "Muda a pessoa por dentro (3:10)"], ["Leva a julgar o irmão (2:16)", "Leva a perdoar o irmão (3:13)"]]},
+        {"tipo": "texto", "titulo": "Então vale tudo?", "paragrafos": ["Não. O capítulo 3 pede uma vida bem diferente (3:5-10). A mudança vem de estar unido a Cristo, e não de uma lista para parecer santo."]},
+        {"tipo": "texto", "titulo": "Cuidado", "paragrafos": ["Não use 2:16 para zombar de quem guarda dias ou não come certas comidas. O texto diz para não julgar. Isso vale para os dois lados.", "Regras duras com o corpo não vencem o pecado (2:23). E deixar de comer pode adoecer. Quem quer jejuar e tem problema de saúde deve falar antes com o médico."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que ensino era esse?", "texto": "Alguns estudiosos pensam em um erro que crescia dentro da igreja. Outros acham que Paulo quer mais animar do que combater. A carta só mostra pistas.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "As festas eram sombra. E a realidade?", "resposta": "É Cristo (2:17)."}, {"pergunta": "Essas regras vencem o pecado?", "resposta": "Não. Elas não têm valor contra a satisfação da carne (2:23)."}]}
+      ]
+    },
+    {
+      "titulo": "Roupa nova",
+      "objetivo": "Trocar os velhos costumes pela vida de Cristo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Colossenses 3:1-4"},
+        {"tipo": "texto", "titulo": "Olhar para cima", "paragrafos": ["Pensar nas coisas de cima (3:2) não é fugir do mundo. Logo depois, Paulo fala de raiva, mentira, família e trabalho. Quem olha para Cristo vive melhor aqui."]},
+        {"tipo": "cena", "de": "COL-roupa", "legenda": "A roupa velha fica no chão. O amor vem por cima de tudo.", "ref": "3:12-14"},
+        {"tipo": "tabela", "titulo": "Tirar e vestir", "colunas": ["Tirar", "Vestir"], "linhas": [["Ira e fúria (3:8)", "Mansidão e paciência (3:12)"], ["Malícia (3:8)", "Bondade e misericórdia (3:12)"], ["Maledicência e palavras vergonhosas (3:8)", "Palavras que ensinam, e canto (3:16)"], ["Mentira (3:9)", "O novo ser humano, à imagem de Deus (3:10)"], ["Ganância, que é idolatria (3:5)", "Gratidão (3:15)"]]},
+        {"tipo": "verso", "ref": "Colossenses 3:12-14"},
+        {"tipo": "texto", "titulo": "Primeiro amados, depois mudados", "paragrafos": ["Paulo chama os irmãos de escolhidos, santos e amados (3:12). Só então pede que se vistam. Ninguém troca de roupa para ser amado por Deus. Troca porque já é."]},
+        {"tipo": "texto", "titulo": "Perdoar", "paragrafos": ["A medida é alta: “Como Cristo vos perdoou” (3:13). Mas perdoar não é aceitar violência. Quem sofre abuso pode perdoar e também sair de perto e pedir ajuda."]},
+        {"tipo": "cena", "de": "COL-todos", "legenda": "Em Cristo, todos têm lugar na mesma mesa.", "ref": "3:11"},
+        {"tipo": "texto", "titulo": "Uma família de todo tipo", "paragrafos": ["Paulo junta gente que não se misturava: grego e judeu, bárbaro e cita, escravo e livre (3:11). O que vale é Cristo, que é tudo e está em todos."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem eram os citas?", "texto": "Era um povo que andava a cavalo e vivia mudando de lugar, ao norte do mar Negro. Com o tempo, os gregos passaram a chamar de “citas” vários povos daquelas terras.", "fontes": [8]},
+        {"tipo": "texto", "titulo": "Na igreja de hoje", "paragrafos": ["Quem seriam os “citas” para nós? Pense em quem costuma ser olhado de lado. Em Cristo, essa pessoa é irmã."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que vestir por cima de tudo?", "resposta": "O amor (3:14)."}, {"pergunta": "Como devemos perdoar?", "resposta": "Como Cristo nos perdoou (3:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Igreja, casa e trabalho",
+      "objetivo": "Levar a vida nova para o dia a dia.",
+      "blocos": [
+        {"tipo": "cena", "de": "COL-canto", "legenda": "A igreja canta e ensina com salmos, hinos e cânticos espirituais.", "ref": "3:16"},
+        {"tipo": "verso", "ref": "Colossenses 3:15-17"},
+        {"tipo": "texto", "titulo": "Cantar também ensina", "paragrafos": ["A palavra de Cristo mora no meio do povo quando se ensina e quando se canta (3:16). Por isso é bom escolher hinos que digam a verdade sobre Jesus."]},
+        {"tipo": "texto", "titulo": "A gratidão aparece sem parar", "paragrafos": ["Olhe só: “sede gratos” (3:15), cantar com graça (3:16) e dar graças ao Pai (3:17)."]},
+        {"tipo": "verso", "ref": "Colossenses 3:18-21"},
+        {"tipo": "texto", "titulo": "Deveres dos dois lados", "paragrafos": ["Paulo não fala só com um lado. O marido deve amar e não tratar a esposa com amargura (3:19). O pai não deve irritar os filhos, para que não percam o ânimo (3:21)."]},
+        {"tipo": "texto", "titulo": "Cuidado com este texto", "paragrafos": ["Ele nunca autoriza bater, humilhar ou ameaçar. Quem faz isso desobedece a 3:19.", "No Brasil, a Central de Atendimento à Mulher atende de graça pelo número 180. Em perigo na hora, ligue 190. Para proteger crianças, ligue 100."]},
+        {"tipo": "cena", "de": "COL-trabalho", "legenda": "Um tecelão trabalha com lã tingida, produto famoso daquela cidade.", "ref": "3:23"},
+        {"tipo": "verso", "ref": "Colossenses 3:22-25"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A escravidão em Roma", "texto": "O escravo era visto como propriedade. Podia ser castigado no corpo. Quase ninguém naquele tempo pensava em acabar com a escravidão.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "A Bíblia aprova a escravidão?", "paragrafos": ["Paulo fala com pessoas que viviam presas a esse sistema. Ele não diz que era bom. Diz que diante de Deus não há preferidos (3:25), e que o senhor também tem um Senhor nos céus (4:1). E em Cristo não há escravo nem livre (3:11).", "Este texto já foi usado para defender a escravidão, também no Brasil. Foi um uso errado e cruel."]},
+        {"tipo": "texto", "titulo": "Para o nosso trabalho", "paragrafos": ["Faça “de coração, como para o Senhor” (3:23), mesmo quando ninguém vê. E quem é patrão deve ser justo (4:1). Buscar os seus direitos não é falta de fé."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem trabalhamos, no fundo?", "resposta": "Para o Senhor (3:23)."}, {"pergunta": "O que o patrão deve lembrar?", "resposta": "Que também tem um Senhor nos céus (4:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Porta aberta e amigos",
+      "objetivo": "Orar, falar bem com os de fora e conhecer a equipe de Paulo.",
+      "blocos": [
+        {"tipo": "cena", "de": "COL-porta", "legenda": "Preso, Paulo não pede para sair. Ele pede uma porta aberta para a palavra.", "ref": "4:3"},
+        {"tipo": "verso", "ref": "Colossenses 4:2-6"},
+        {"tipo": "texto", "titulo": "Uma oração diferente", "paragrafos": ["Paulo está preso e pede oração. O pedido é para falar de Cristo com clareza (4:3-4)."]},
+        {"tipo": "texto", "titulo": "Palavra com sal", "paragrafos": ["O sal dá sabor. A nossa conversa deve ter graça e ser boa de ouvir (4:6). E Paulo diz “a cada um”: cada pessoa precisa de uma resposta do jeito dela."]},
+        {"tipo": "cena", "de": "COL-viagem", "legenda": "Tíquico e Onésimo viajam com a carta.", "ref": "4:7-9"},
+        {"tipo": "tabela", "titulo": "A equipe de Paulo", "colunas": ["Nome", "O que sabemos"], "linhas": [["Tíquico", "Levou a carta e as notícias (4:7-8)"], ["Onésimo", "Era de Colossos (4:9). A sua história está em Filemom"], ["Aristarco", "Estava preso com Paulo (4:10)"], ["Marcos", "Primo de Barnabé (4:10)"], ["Jesus, chamado Justo", "Consolou Paulo (4:11)"], ["Epafras", "Lutava em oração pela igreja (4:12)"], ["Lucas", "O médico amado (4:14)"], ["Demas", "Mandou saudação (4:14)"], ["Ninfas", "A igreja se reunia em sua casa (4:15)"], ["Árquipo", "Recebeu um recado: cumprir o seu trabalho (4:17)"]]},
+        {"tipo": "texto", "titulo": "Onésimo, de escravo a irmão", "paragrafos": ["Ele era escravo de Filemom e tinha se separado dele. Paulo o manda de volta como “amado irmão” (Filemom 1:16). Aqui, diante de toda a igreja, ele é o “irmão fiel e amado” (4:9)."]},
+        {"tipo": "texto", "titulo": "Marcos teve outra chance", "paragrafos": ["Anos antes, Paulo não quis levar Marcos na viagem, porque ele tinha voltado no meio do caminho (Atos 15:37-39). Agora pede que o recebam bem (4:10). Quem falhou uma vez pode voltar a servir."]},
+        {"tipo": "texto", "titulo": "E Demas?", "paragrafos": ["Aqui ele está com a equipe. Em outra carta, Paulo conta com tristeza que Demas o deixou (2 Timóteo 4:10). Começar bem é bom. Continuar é preciso."]},
+        {"tipo": "cena", "de": "COL-leitura", "legenda": "A carta é lida em voz alta para a igreja reunida em uma casa.", "ref": "4:15-16"},
+        {"tipo": "nota", "marca": "debate", "titulo": "A carta de Laodiceia", "texto": "Paulo fala de uma carta que viria de Laodiceia (4:16). A maioria pensa que ela se perdeu. Outros acham que era a carta aos Efésios. Existe um texto antigo com esse nome, mas é uma imitação feita depois.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo pediu em oração?", "resposta": "Uma porta aberta para a palavra (4:3)."}, {"pergunta": "Quem levou a carta?", "resposta": "Tíquico, junto com Onésimo (4:7-9)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(1:15)", "Gênesis 1:26-27", "A imagem de Deus"], ["(1:15)", "Salmo 89:27", "O primogênito, o mais elevado"], ["(1:17)", "Provérbios 8:22-23", "Antes de todas as coisas"], ["(2:11)", "Deuteronômio 10:16", "A circuncisão do coração"], ["(2:22)", "Isaías 29:13", "Mandamentos humanos"], ["(3:1)", "Salmo 110:1", "Sentado à direita de Deus"], ["(3:10)", "Gênesis 1:27", "Renovados à imagem do Criador"]]},
+        {"tipo": "tabela", "titulo": "Colossenses e Efésios se parecem", "colunas": ["Colossenses", "Efésios"], "linhas": [["Cristo é a cabeça da Igreja (1:18)", "Efésios 1:22-23"], ["Tirar o velho, vestir o novo (3:9-10)", "Efésios 4:22-24"], ["Salmos, hinos e cânticos (3:16)", "Efésios 5:19"], ["Vida em família (3:18-21)", "Efésios 5:22-6:4"], ["Tíquico leva a carta (4:7)", "Efésios 6:21"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:17", "titulo": "Jesus sustenta tudo", "texto": "Nada fica fora do seu cuidado."}, {"ref": "1:27", "titulo": "Cristo em nós", "texto": "A esperança da glória."}, {"ref": "2:10", "titulo": "Completos nele", "texto": "Não falta um segredo a mais."}, {"ref": "2:14", "titulo": "Dívida riscada", "texto": "Perdão de verdade."}, {"ref": "3:14", "titulo": "Amor por cima de tudo", "texto": "É o que une as outras virtudes."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que as pessoas acham que falta para agradar a Deus?”"}, {"ref": "1:15-20", "titulo": "Leia sobre Jesus", "texto": "O que mais chamou a sua atenção?"}, {"ref": "2:14", "titulo": "Leia sobre a dívida", "texto": "Escreva “dívida” em um papel e risque."}, {"ref": "3:12-14", "titulo": "Leia sobre a roupa", "texto": "Que peça preciso vestir esta semana?"}, {"titulo": "Feche com um passo", "texto": "Cada um escolhe uma pessoa com quem vai ter mais paciência."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Leve algumas roupas. Em cada uma, prenda um papel com uma palavra de 3:12. As crianças vestem as peças, e a última é o amor."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não ensine as regras do capítulo 3 sem os capítulos 1 e 2. Primeiro, quem é Jesus. Depois, como viver.", "Não use 2:8 para dizer que estudar é pecado.", "Não invente detalhes sobre o falso ensino. A carta diz pouco."]},
+        {"tipo": "texto", "titulo": "E Laodiceia depois?", "paragrafos": ["No Apocalipse, Jesus diz a essa igreja que ela era morna. Ela pensava que não precisava de nada (Apocalipse 3:15-17). É o contrário do que a carta ensina: só em Cristo estamos completos (2:10)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a ideia principal da carta?", "resposta": "Jesus é suficiente: nele estamos completos (2:10)."}, {"pergunta": "O que vem primeiro, as regras ou Jesus?", "resposta": "Jesus. A vida nova vem dele (3:1)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to the Colossians", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Colossians"},
+    {"nome": "Wikipédia em inglês, Colossae", "url": "https://en.wikipedia.org/wiki/Colossae"},
+    {"nome": "Wikipédia em inglês, Laodicea on the Lycus", "url": "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus"},
+    {"nome": "Wikipédia em inglês, Hierapolis", "url": "https://en.wikipedia.org/wiki/Hierapolis"},
+    {"nome": "Wikipédia em inglês, Epistle to the Laodiceans", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Laodiceans"},
+    {"nome": "Wikipédia em inglês, Roman triumph", "url": "https://en.wikipedia.org/wiki/Roman_triumph"},
+    {"nome": "Wikipédia em inglês, Slavery in ancient Rome", "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome"},
+    {"nome": "Wikipédia em inglês, Scythians", "url": "https://en.wikipedia.org/wiki/Scythians"},
+    {"nome": "Wikipédia em inglês, Epaphras", "url": "https://en.wikipedia.org/wiki/Epaphras"}
+  ]
+}

@@ -38,7 +38,7 @@ export interface EstudoAprofundado { paginas: PaginaDoEstudo[]; fontes: { nome: 
 export const NOME_DA_MARCA: Record<Marca, string> = { tradicao: "Tradição", debate: "Em debate", historia: "Fora da Bíblia" };
 
 /** Os livros que já têm as cinco páginas. */
-export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SOL", "ISA", "JER", "LAM", "EZE", "DAN", "HOS", "JOE", "AMO", "OBA", "JON", "MIC", "NAH", "HAB", "ZEP", "HAG", "ZEC", "MAL", "MAT", "MAR", "LUK", "JOH", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHI"];
+export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SOL", "ISA", "JER", "LAM", "EZE", "DAN", "HOS", "JOE", "AMO", "OBA", "JON", "MIC", "NAH", "HAB", "ZEP", "HAG", "ZEC", "MAL", "MAT", "MAR", "LUK", "JOH", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHI", "COL"];
 
 const DE_COLUNA: ReadonlySet<Bloco["tipo"]> = new Set(["texto", "nota", "passos", "linha"]);
 
