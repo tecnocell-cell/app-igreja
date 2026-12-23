@@ -673,11 +673,25 @@ const A_MAO = [
     ["2CO", 12, 5, "^D \\[este\\] tal", "Deste tal"],
     ["2CO", 12, 8, "de afastasse", "se afastasse"],
     ["2CO", 12, 21, "se não arrependeram", "não se arrependeram"],
+    // Gálatas 1:19: faltava o "não", que está no grego.
+    ["GAL", 1, 6, "rapidamente desviastes", "rapidamente vos desviastes"],
+    ["GAL", 1, 15, "\\( que", "(que"],
+    ["GAL", 1, 19, "^E vi nenhum", "E não vi nenhum"],
+    ["GAL", 2, 6, "se interessa na aparência", "se interessa pela aparência"],
+    ["GAL", 2, 16, "Jesus Cristo Também", "Jesus Cristo. Também"],
+    ["GAL", 3, 6, "foi lhe reputado", "foi-lhe reputado"],
+    ["GAL", 3, 8, "Todas nas nações", "Todas as nações"],
+    ["GAL", 3, 13, "madeiro\\.\\)$", "madeiro),"],
+    ["GAL", 3, 14, "em Cristo Jesus para que", "em Cristo Jesus, para que"],
+    ["GAL", 3, 24, "fossemos", "fôssemos"],
+    ["GAL", 5, 2, "Cristo vos será útil em nada", "Cristo em nada vos será útil"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "GAL 1:19": [4, 0, 7, 6, 1, 2, 9, "except", 10, 11, 12, 13, 14],
+  "GAL 5:2": ["Behold", 2, 3, 5, 4, 6, 7, 10, 11, 14, 13, "will profit"],
   "2CO 12:8": ["For", 11, 1, 4, 5, "I begged", 9, 13, 14, 15],
   "2CO 6:12": [1, 3, 4, 5, 8, 6, 9, "", 11, 10],
   "2CO 10:18": [1, 0, 3, 7, 5, 17, 2, 20, 9, 13, 14, 15, 16],
