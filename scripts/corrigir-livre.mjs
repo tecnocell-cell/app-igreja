@@ -804,11 +804,25 @@ const A_MAO = [
     ["2PE", 2, 3, "vos farão de mercadoria com palavras falsamente inventadas; sobre os quais desde muito tempo não está a condenação sem efeito", "farão de vós mercadoria com palavras falsamente inventadas; sobre os quais desde muito tempo a condenação não está sem efeito"],
     ["2PE", 3, 8, "^Mas amados, desta uma coisa", "Mas, amados, esta uma coisa"],
     ["2PE", 3, 16, "em duas as", "em todas as"],
+    ["1JO", 1, 2, "demos testemunho", "damos testemunho"],
+    ["1JO", 2, 8, "as trevas passaram", "as trevas estão passando"],
+    ["1JO", 2, 20, "todas as coisas$", "todas as coisas."],
+    ["1JO", 2, 23, "confessa o filho", "confessa o Filho"],
+    ["1JO", 2, 26, "dos que vos tentam vos enganar", "dos que tentam vos enganar"],
+    ["1JO", 2, 27, "recebeste dele", "recebestes dele"],
+    ["1JO", 2, 27, "e não mentira", "e não é mentira"],
+    ["1JO", 3, 1, "tem nos dado", "nos tem dado"],
+    ["1JO", 5, 14, "a confiança que diante dele", "a confiança que temos diante dele"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "1JO 2:8": [1, 5, 6, 3, 2, 7, 8, 9, "in", 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, "", 21, 23, 24],
+  "1JO 2:26": [0, 3, 2, 4, 5, 9, 8],
+  "1JO 2:27": [0, "you yourselves", 1, 2, 3, 4, "from", 5, 6, 7, 8, 9, 10, 12, 11, 14, 15, 17, 16, 18, 19, 20, 21, 22, 24, 23, "concerning", 25, 26, 28, 27, 29, 30, 31, 32, 33, 34, 37, 36, 40, "in", 39],
+  "1JO 3:1": [0, 2, 3, 8, 6, 4, 5, 9, 12, 14, 11, 15, 16, 17, 18, 19, 21, 20, 22, 23, 24, 26],
+  "1JO 5:14": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11, 14, 15, 17, 16, 20, 19],
   "2PE 1:3": [0, 9, 6, 1, 3, 4, 2, 10, 13, 14, 15, 17, 8, 19, "the", 22, 23, 26, 25, "through", 28, 29, 30],
   "2PE 1:15": [2, 0, 1, 13, 12, 8, 4, "", 6, 7, "", 15, 14, "to make"],
   "2PE 1:17": [5, 0, 1, 2, 3, 6, 7, 8, 14, 12, 10, 13, 15, "the", 16, 17, "The", 22, 20, "", 21, 18, 19, 23, 24, 25, 26],
