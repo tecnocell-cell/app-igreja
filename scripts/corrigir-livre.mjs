@@ -660,11 +660,29 @@ const A_MAO = [
     ["1CO", 16, 6, "ou também passar o inverno", "ou também passe o inverno"],
     ["1CO", 16, 19, "vos saúdam-vos", "vos saúdam"],
     ["1CO", 16, 20, "uns as outros", "uns aos outros"],
+    // 2 Coríntios 6:12 e 10:18: o sentido estava trocado em relação ao grego.
+    ["2CO", 1, 22, "em nosso corações", "em nossos corações"],
+    ["2CO", 3, 1, "a recomendarmos a nós", "a recomendar a nós"],
+    ["2CO", 6, 2, "o dia da salvação$", "o dia da salvação."],
+    ["2CO", 6, 12, "^Nós não temos lhes estreitado, mas vós estais estreitos em nossos sentimentos", "Vós não estais estreitos em nós, mas estais estreitos em vossos sentimentos"],
+    ["2CO", 9, 4, "se caso vierem", "se acaso vierem"],
+    ["2CO", 10, 12, "mas estes tem falta", "mas estes têm falta"],
+    ["2CO", 10, 18, "mas sim o que louva ao Senhor; esse", "mas sim aquele a quem o Senhor louva; esse"],
+    ["2CO", 11, 17, "nesta firme orgulho", "neste firme orgulho"],
+    ["2CO", 11, 28, "me vem preocupações", "me vêm preocupações"],
+    ["2CO", 12, 5, "^D \\[este\\] tal", "Deste tal"],
+    ["2CO", 12, 8, "de afastasse", "se afastasse"],
+    ["2CO", 12, 21, "se não arrependeram", "não se arrependeram"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "2CO 12:8": ["For", 11, 1, 4, 5, "I begged", 9, 13, 14, 15],
+  "2CO 6:12": [1, 3, 4, 5, 8, 6, 9, "", 11, 10],
+  "2CO 10:18": [1, 0, 3, 7, 5, 17, 2, 20, 9, 13, 14, 15, 16],
+  "2CO 12:5": [0, "", 1, 4, "concerning", 5, 7, 9, 11, 14, 13, 15, "", 17, 16],
+  "2CO 12:21": [9, 6, 4, 11, 10, "the", 8, 7, 12, 13, 14, 15, 17, 18, 21, 29, 24, 26, "of", 27, 28, 31, 30, 29, 32, 33, 34],
   "1CO 2:9": [0, 2, 4, 7, 9, 10, 11, 12, 14, 15, 16, 17, 20, 21, 22, 18, 19, 25, 27, 29, 26, 31, 32, 30],
   "1CO 7:36": [1, 0, 3, 7, "to", 14, 10, 9, 4, 11, "she shall be", "beyond youth", 18, 19, "it ought", "to be", 23, 28, 22, 29, 30, "they should marry"],
   "1CO 15:24": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, "dominion", 17, 18, 19, 20, 21],
