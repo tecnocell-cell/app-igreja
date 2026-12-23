@@ -1,0 +1,209 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber de onde a carta veio e para quem ela foi.",
+      "blocos": [
+        {"tipo": "cena", "de": "EPH-carta", "legenda": "Paulo, acorrentado, entrega a carta a Tíquico.", "ref": "6:20-21"},
+        {"tipo": "verso", "ref": "Efésios 1:1-2"},
+        {"tipo": "texto", "titulo": "Uma carta da prisão", "paragrafos": ["Paulo escreve como prisioneiro (3:1; 4:1) e fala das suas correntes (6:20). Mesmo assim, começa louvando a Deus (1:3). Tíquico foi quem levou a carta e as notícias (6:21-22)."]},
+        {"tipo": "texto", "titulo": "Sobre o que ela fala", "paragrafos": ["A primeira metade conta o que Deus fez por nós em Cristo. A segunda mostra como viver por causa disso. A virada está na palavra “portanto”, em 4:1."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade de Éfeso", "texto": "Era uma grande cidade com porto, na atual Turquia. Tinha um teatro para cerca de 24 mil pessoas. Perto dela ficava o templo da deusa Ártemis, que a nossa Bíblia chama de Diana. Era uma das sete maravilhas do mundo antigo.", "fontes": [2, 3]},
+        {"tipo": "mapa", "titulo": "De Roma a Éfeso", "area": [9, 30.5, 38, 44], "rotas": [], "lugares": [{"nome": "Roma", "em": [12.48, 41.9], "lado": "d"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "e"}, {"nome": "Colossos", "em": [29.26, 37.79], "lado": "d"}, {"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "e"}], "nota": "Mapa simplificado. A tradição diz que Paulo escreveu de Roma. Tíquico também levou a carta aos colossenses (Colossenses 4:7)."},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-3:21", "titulo": "O que Deus fez", "texto": "Ele nos escolheu, nos deu vida e fez de nós um só povo."}, {"ref": "4:1-6:9", "titulo": "Como viver", "texto": "Unidos, com roupa nova, no amor e em casa."}, {"ref": "6:10-24", "titulo": "Ficar firme", "texto": "A armadura de Deus e a despedida."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem escreveu e quando?", "texto": "A carta diz que o autor é Paulo (1:1; 3:1). A igreja antiga também dizia. Nesse caso, seria perto do ano 62. Muitos estudiosos de hoje pensam que um discípulo escreveu depois, porque o estilo é diferente. Outros continuam defendendo que foi Paulo.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi só para Éfeso?", "texto": "As palavras “em Éfeso” não aparecem nas cópias mais antigas. E a carta não cita nenhum amigo de lá. Muitos pensam que ela foi feita para passar por várias igrejas da região.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde Paulo estava quando escreveu?", "resposta": "Preso. Ele se chama de embaixador acorrentado (6:20)."}, {"pergunta": "Quem levou a carta?", "resposta": "Tíquico (6:21)."}]}
+      ]
+    },
+    {
+      "titulo": "Paulo em Éfeso",
+      "objetivo": "Lembrar, em Atos, como a igreja começou.",
+      "blocos": [
+        {"tipo": "cena", "de": "EPH-cidade", "legenda": "Éfeso, com o porto, o teatro e o templo. É uma ideia de como era.", "ref": "1:1"},
+        {"tipo": "texto", "titulo": "Por que ler Atos primeiro", "paragrafos": ["A carta não conta a história da igreja. Atos conta. Com ela, muita coisa da carta fica mais clara, como a luta contra os poderes do mal (6:12)."]},
+        {"tipo": "tabela", "titulo": "O começo da igreja em Atos", "colunas": ["O que aconteceu", "Onde ler"], "linhas": [["Paulo passa por lá e deixa Priscila e Áquila", "Atos 18:19-21"], ["Apolo aprende melhor o caminho de Deus", "Atos 18:24-26"], ["Paulo ensina todos os dias, por dois anos", "Atos 19:9-10"], ["Pessoas queimam os seus livros de magia", "Atos 19:18-19"], ["Tumulto no teatro por causa da deusa Diana", "Atos 19:28-29"], ["Paulo se despede dos líderes, com choro", "Atos 20:36-38"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma cidade ligada à magia", "texto": "Existiam palavras mágicas famosas chamadas “letras de Éfeso”. As pessoas as repetiam para se proteger do mal. Um autor antigo conta que elas também estavam na estátua de Ártemis.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "Jesus está acima de todo nome", "paragrafos": ["Quem morava ali tinha medo de poderes invisíveis. Paulo escreve que Jesus está acima de todo poder e de todo nome (1:21). Quem é de Cristo não precisa de amuleto nem de palavra mágica."]},
+        {"tipo": "verso", "ref": "Efésios 1:20-23"},
+        {"tipo": "texto", "titulo": "Um templo de pedra e um de gente", "paragrafos": ["A cidade se orgulhava do seu templo. Paulo diz que o templo de Deus agora são as pessoas (2:21-22)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que sobrou do templo", "texto": "O templo foi destruído e refeito várias vezes. O último acabou no século 3. Hoje só restam as bases e alguns pedaços.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "Três anos de amizade", "paragrafos": ["Em Atos, Paulo diz que passou três anos com eles (Atos 20:31). Por isso alguns estranham que a carta não tenha recados pessoais. É mais um motivo para pensar numa carta para várias igrejas."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que algumas pessoas de Éfeso queimaram?", "resposta": "Os seus livros de magia (Atos 19:19)."}, {"pergunta": "Quem está acima de todo poder?", "resposta": "Jesus (1:21)."}]}
+      ]
+    },
+    {
+      "titulo": "Bênçãos em Cristo",
+      "objetivo": "Contar os presentes de Deus, no capítulo 1.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 1:3-6"},
+        {"tipo": "texto", "titulo": "Uma frase que não para", "paragrafos": ["Em grego, 1:3-14 é uma frase só, muito comprida. É como se Paulo não conseguisse parar de agradecer."]},
+        {"tipo": "tabela", "titulo": "O que recebemos em Cristo", "colunas": ["Presente", "Onde"], "linhas": [["Fomos escolhidos", "(1:4)"], ["Fomos adotados como filhos", "(1:5)"], ["Fomos libertados e perdoados", "(1:7)"], ["Conhecemos o plano de Deus", "(1:9-10)"], ["Temos uma herança", "(1:11)"], ["Recebemos o Espírito Santo", "(1:13)"]]},
+        {"tipo": "texto", "titulo": "“Em Cristo”", "paragrafos": ["Repare quantas vezes aparece “em Cristo”, “nele” ou “no Amado”. As bênçãos não estão soltas por aí. Elas vêm junto com Jesus."]},
+        {"tipo": "cena", "de": "EPH-selo", "legenda": "A carta fechada com o selo do dono.", "ref": "1:13"},
+        {"tipo": "verso", "ref": "Efésios 1:13-14"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Para que servia um selo", "texto": "Apertava-se um desenho na cera ou no barro. O selo mostrava de quem era o documento. Também mostrava se alguém tinha aberto.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Marcados por Deus", "paragrafos": ["O Espírito Santo é como esse selo: diz a quem pertencemos. Também é a garantia do que ainda vamos receber (1:14)."]},
+        {"tipo": "texto", "titulo": "Escolhidos: como entender?", "paragrafos": ["Os cristãos entendem 1:4-5 de modos diferentes. Uns dizem que Deus escolheu cada pessoa. Outros dizem que ele escolheu Cristo e todos os que estão nele. Todos concordam que a salvação começa em Deus, e não em nós."]},
+        {"tipo": "texto", "titulo": "Para que ela serve", "paragrafos": ["Paulo não fala da escolha de Deus para nos deixar com medo ou orgulho. Ele fala para louvar a Deus (1:6, 12, 14) e para vivermos uma vida santa (1:4)."]},
+        {"tipo": "verso", "ref": "Efésios 1:17-19"},
+        {"tipo": "texto", "titulo": "Uma oração para copiar", "paragrafos": ["Paulo não pede coisas. Ele pede que os irmãos conheçam melhor a Deus, a esperança, a herança e o poder dele. Faça esta oração por alguém hoje."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é a garantia da nossa herança?", "resposta": "O Espírito Santo (1:13-14)."}, {"pergunta": "O que Paulo pede em oração?", "resposta": "Que eles conheçam mais a Deus (1:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Salvos pela graça",
+      "objetivo": "Entender o antes e o depois, em 2:1-10.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 2:1-3"},
+        {"tipo": "texto", "titulo": "Uma notícia dura", "paragrafos": ["Paulo não diz que estávamos doentes ou fracos. Ele diz “mortos” (2:1). Um morto não se levanta sozinho. E ele se inclui: “todos nós” (2:3)."]},
+        {"tipo": "cena", "de": "EPH-vida", "legenda": "Da escuridão para a vida.", "ref": "2:4-6"},
+        {"tipo": "verso", "ref": "Efésios 2:4-7"},
+        {"tipo": "texto", "titulo": "“Mas Deus”", "paragrafos": ["Tudo muda nessas duas palavras (2:4). A mudança não veio porque melhoramos. Veio porque ele nos amou."]},
+        {"tipo": "tabela", "titulo": "Antes e depois", "colunas": ["Antes", "Em Cristo"], "linhas": [["Mortos (2:1)", "Com vida (2:5)"], ["Seguindo este mundo (2:2)", "Andando nas boas obras (2:10)"], ["Filhos da ira (2:3)", "Alcançados pelo amor (2:4)"]]},
+        {"tipo": "verso", "ref": "Efésios 2:8-10"},
+        {"tipo": "passos", "titulo": "Três palavras para guardar", "itens": [{"ref": "2:8", "titulo": "Graça", "texto": "É presente. Ninguém merece nem paga."}, {"ref": "2:8", "titulo": "Fé", "texto": "É a mão aberta que recebe o presente."}, {"ref": "2:10", "titulo": "Boas obras", "texto": "São o resultado, e não o preço."}]},
+        {"tipo": "texto", "titulo": "Salvos “por” ou “para”?", "paragrafos": ["Não somos salvos por boas obras (2:9). Somos salvos para boas obras (2:10). A ordem importa. A árvore viva dá fruto, mas o fruto não faz a árvore viver."]},
+        {"tipo": "texto", "titulo": "Ninguém pode se gabar", "paragrafos": ["Se a salvação é presente, ninguém é melhor do que ninguém na igreja (2:9). Isso prepara o próximo assunto: dois povos que se desprezavam viram um só."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como somos salvos?", "resposta": "Pela graça, por meio da fé (2:8)."}, {"pergunta": "Para que fomos criados em Cristo?", "resposta": "Para as boas obras (2:10)."}]}
+      ]
+    },
+    {
+      "titulo": "O muro caiu",
+      "objetivo": "Ver como Jesus junta quem estava separado, em 2:11-22.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Dois povos", "paragrafos": ["De um lado, os judeus. Do outro, todos os outros povos, chamados de gentios. Os gentios estavam longe da promessa e sem esperança (2:12)."]},
+        {"tipo": "verso", "ref": "Efésios 2:13-16"},
+        {"tipo": "cena", "de": "EPH-muro", "legenda": "O muro caiu, e os dois povos se abraçam.", "ref": "2:14"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um muro de verdade", "texto": "No templo de Jerusalém havia uma barreira com avisos em grego e latim. Quem não era judeu não podia passar, sob pena de morte. Duas dessas placas foram encontradas. A mais inteira está num museu de Istambul.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Paulo falava desse muro?", "paragrafos": ["Pode ser. Paulo foi preso porque disseram que ele levou ao templo um homem de Éfeso, Trófimo (Atos 21:28-29). Outros pensam que o “muro” é a própria lei, que separava os povos (2:15). A carta não cita o templo de Jerusalém."]},
+        {"tipo": "texto", "titulo": "Paz com Deus e entre nós", "paragrafos": ["A cruz faz as duas coisas (2:16). Quem está em paz com Deus não pode alimentar inimizade com o irmão."]},
+        {"tipo": "tabela", "titulo": "O que os gentios se tornaram", "colunas": ["Eram", "Agora são"], "linhas": [["Longe (2:13)", "Perto (2:13)"], ["Estrangeiros (2:19)", "Concidadãos dos santos (2:19)"], ["Forasteiros (2:19)", "Família de Deus (2:19)"]]},
+        {"tipo": "verso", "ref": "Efésios 2:19-22"},
+        {"tipo": "cena", "de": "EPH-edificio", "legenda": "Uma construção que cresce, com a pedra principal na esquina.", "ref": "2:20-21"},
+        {"tipo": "texto", "titulo": "A pedra da esquina", "paragrafos": ["Era a pedra que dava a direção das paredes. Jesus é essa pedra (2:20). Os apóstolos e profetas são o alicerce, e nós somos a construção."]},
+        {"tipo": "texto", "titulo": "E a nossa igreja?", "paragrafos": ["Hoje os muros têm outros nomes: dinheiro, cor, estudo, bairro, idade. Se Jesus derrubou o muro maior, não devemos levantar os menores."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é a nossa paz?", "resposta": "Jesus (2:14)."}, {"pergunta": "Quem é a pedra principal da esquina?", "resposta": "Jesus Cristo (2:20)."}]}
+      ]
+    },
+    {
+      "titulo": "O segredo e a oração",
+      "objetivo": "Descobrir o mistério e orar com Paulo, no capítulo 3.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 3:4-6"},
+        {"tipo": "texto", "titulo": "O que é o “mistério”", "paragrafos": ["Não é algo assustador nem só para alguns. É um plano que estava guardado e agora foi contado a todos. Ele é este: os outros povos também são herdeiros, no mesmo corpo (3:6)."]},
+        {"tipo": "texto", "titulo": "O menor de todos", "paragrafos": ["Paulo tinha perseguido a igreja (Atos 8:3). Por isso se chama “o menor de todos os santos” (3:8). Ele via o seu trabalho como graça, e não como título."]},
+        {"tipo": "texto", "titulo": "A igreja como vitrine", "paragrafos": ["Deus mostra a sua sabedoria por meio da igreja (3:10). Quando pessoas tão diferentes se amam, até os poderes do céu veem o que Deus fez."]},
+        {"tipo": "cena", "de": "EPH-joelhos", "legenda": "Paulo ora de joelhos.", "ref": "3:14"},
+        {"tipo": "verso", "ref": "Efésios 3:14-19"},
+        {"tipo": "passos", "titulo": "O que Paulo pede", "itens": [{"ref": "3:16", "titulo": "Força por dentro", "texto": "Pelo Espírito."}, {"ref": "3:17", "titulo": "Cristo no coração", "texto": "Pela fé."}, {"ref": "3:17", "titulo": "Raízes no amor", "texto": "Como árvore e como casa bem firmada."}, {"ref": "3:18-19", "titulo": "Conhecer o amor de Cristo", "texto": "Largo, comprido, alto e profundo."}]},
+        {"tipo": "texto", "titulo": "Um amor maior que a cabeça", "paragrafos": ["Paulo pede que eles conheçam um amor “que excede o entendimento” (3:19). Nunca vamos chegar ao fim dele. Mas podemos conhecer cada dia mais, junto com os irmãos (3:18)."]},
+        {"tipo": "verso", "ref": "Efésios 3:20-21"},
+        {"tipo": "texto", "titulo": "Cuidado com este versículo", "paragrafos": ["Paulo não promete que Deus dará tudo o que quisermos. Ele fala do poder que nos fortalece para amar e para glorificar a Deus (3:16-21). Ele mesmo escreveu isso preso."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é o mistério que foi revelado?", "resposta": "Que os gentios também são herdeiros, no mesmo corpo (3:6)."}, {"pergunta": "Que medidas Paulo usa para o amor de Cristo?", "resposta": "Largura, comprimento, profundidade e altura (3:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Um só corpo",
+      "objetivo": "Aprender a crescer juntos, em 4:1-16.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 4:1-3"},
+        {"tipo": "texto", "titulo": "Guardar, e não fabricar", "paragrafos": ["A unidade já foi dada pelo Espírito. A nossa parte é guardar (4:3). Isso pede humildade, mansidão e paciência (4:2)."]},
+        {"tipo": "tabela", "titulo": "Sete vezes “um só”", "colunas": ["Um só…", "Onde"], "linhas": [["Corpo", "(4:4)"], ["Espírito", "(4:4)"], ["Esperança", "(4:4)"], ["Senhor", "(4:5)"], ["Fé", "(4:5)"], ["Batismo", "(4:5)"], ["Deus e Pai de todos", "(4:6)"]]},
+        {"tipo": "texto", "titulo": "Um só, mas não iguais", "paragrafos": ["Cada um recebeu uma graça diferente (4:7). Unidade não é todo mundo fazer a mesma coisa."]},
+        {"tipo": "tabela", "titulo": "Pessoas dadas à igreja em 4:11", "colunas": ["Quem", "O que fazem"], "linhas": [["Apóstolos", "Foram enviados para começar a obra"], ["Profetas", "Falam da parte de Deus"], ["Evangelistas", "Levam a boa notícia"], ["Pastores e instrutores", "Cuidam e ensinam"]]},
+        {"tipo": "verso", "ref": "Efésios 4:11-13"},
+        {"tipo": "texto", "titulo": "Quem faz a obra?", "paragrafos": ["Os líderes preparam o povo, e o povo todo serve (4:12). A igreja não é um palco com plateia."]},
+        {"tipo": "cena", "de": "EPH-vento", "legenda": "Sem firmeza, qualquer vento leva o barco.", "ref": "4:14"},
+        {"tipo": "texto", "titulo": "Crianças ao vento", "paragrafos": ["Quem não cresce na fé é levado por qualquer ensino novo (4:14). O remédio tem duas partes: a verdade e o amor (4:15). Verdade sem amor machuca. Amor sem verdade engana."]},
+        {"tipo": "verso", "ref": "Efésios 4:15-16"},
+        {"tipo": "texto", "titulo": "Cada parte conta", "paragrafos": ["O corpo cresce quando cada parte faz o seu trabalho (4:16). Se você faltar, faz falta."]},
+        {"tipo": "texto", "titulo": "“Levou cativo o cativeiro”", "paragrafos": ["Em 4:8, Paulo usa o Salmo 68:18, que fala de um rei vencedor. Os cristãos entendem 4:9 de modos diferentes. Uns pensam na vinda de Jesus à terra. Outros, na sua morte e sepultura."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que devemos guardar?", "resposta": "A unidade do Espírito (4:3)."}, {"pergunta": "Como devemos seguir a verdade?", "resposta": "Em amor (4:15)."}]}
+      ]
+    },
+    {
+      "titulo": "Roupa nova",
+      "objetivo": "Trocar a vida velha pela nova, de 4:17 a 5:20.",
+      "blocos": [
+        {"tipo": "cena", "de": "EPH-roupa", "legenda": "A roupa velha fica para trás.", "ref": "4:22-24"},
+        {"tipo": "verso", "ref": "Efésios 4:22-24"},
+        {"tipo": "texto", "titulo": "Tirar, renovar, vestir", "paragrafos": ["São três passos: abandonar o velho (4:22), renovar a mente (4:23) e vestir o novo (4:24). Não basta parar de fazer o mal. É preciso pôr o bem no lugar."]},
+        {"tipo": "tabela", "titulo": "Trocas de todo dia", "colunas": ["Tire", "Ponha"], "linhas": [["Mentira (4:25)", "Verdade (4:25)"], ["Furto (4:28)", "Trabalho e partilha (4:28)"], ["Palavra ruim (4:29)", "Palavra que ajuda (4:29)"], ["Amargura e gritaria (4:31)", "Bondade e perdão (4:32)"], ["Piada suja (5:4)", "Gratidão (5:4)"]]},
+        {"tipo": "cena", "de": "EPH-ira", "legenda": "Fazer as pazes antes de o sol se pôr.", "ref": "4:26"},
+        {"tipo": "texto", "titulo": "A ira e o pôr do sol", "paragrafos": ["Sentir ira não é sempre pecado. O perigo é guardar (4:26). A ira guardada abre a porta para o diabo (4:27).", "Mas perdoar não é ficar calado diante da violência. Quem está em perigo deve sair, se proteger e pedir ajuda."]},
+        {"tipo": "verso", "ref": "Efésios 4:31-32"},
+        {"tipo": "verso", "ref": "Efésios 5:1-2"},
+        {"tipo": "cena", "de": "EPH-luz", "legenda": "Uma luz no meio da noite.", "ref": "5:8"},
+        {"tipo": "texto", "titulo": "Filhos da luz", "paragrafos": ["Paulo não diz que estávamos no escuro. Ele diz que éramos trevas, e agora somos luz no Senhor (5:8). A luz mostra o que é certo, sem precisar gritar."]},
+        {"tipo": "verso", "ref": "Efésios 5:15-18"},
+        {"tipo": "cena", "de": "EPH-canto", "legenda": "A igreja canta junta.", "ref": "5:19"},
+        {"tipo": "texto", "titulo": "Cheios do Espírito", "paragrafos": ["Paulo compara com o vinho (5:18). O vinho em excesso tira o controle. O Espírito nos leva a cantar, agradecer e servir (5:19-21)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais são os três passos da roupa nova?", "resposta": "Tirar o velho, renovar a mente e vestir o novo (4:22-24)."}, {"pergunta": "Por que devemos perdoar?", "resposta": "Porque Deus nos perdoou em Cristo (4:32)."}]}
+      ]
+    },
+    {
+      "titulo": "A fé dentro de casa",
+      "objetivo": "Ler com cuidado 5:21 a 6:9.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 5:21"},
+        {"tipo": "texto", "titulo": "A porta de entrada", "paragrafos": ["Esta frase vem antes de todas as outras. O respeito é de uns para com os outros, por causa de Cristo. Sem ela, o resto pode ser mal usado."]},
+        {"tipo": "cena", "de": "EPH-casa", "legenda": "Uma família que aprende a amar como Cristo.", "ref": "5:25"},
+        {"tipo": "verso", "ref": "Efésios 5:22-28"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Regras da casa", "texto": "Autores gregos e judeus também escreviam conselhos para maridos e esposas, pais e filhos, senhores e escravos. A carta usa esse modelo e muda coisas importantes. Ela dá deveres a quem mandava: amar, não provocar e não ameaçar.", "fontes": [8]},
+        {"tipo": "texto", "titulo": "O peso maior", "paragrafos": ["Paulo fala mais com os maridos do que com as esposas. O modelo deles é Jesus, que deu a vida pela igreja (5:25). Ser “cabeça”, aqui, é amar, alimentar e cuidar (5:28-29)."]},
+        {"tipo": "texto", "titulo": "O que este texto não permite", "paragrafos": ["Ele não permite gritar, humilhar, controlar ou bater. Quem faz isso não ama como Cristo. Se há violência em casa, é preciso buscar ajuda e proteção. No Brasil, a Central de Atendimento à Mulher atende pelo número 180. Em perigo na hora, ligue 190."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Como aplicar hoje?", "texto": "Os cristãos não concordam em tudo. Uns pensam que o marido tem um papel próprio de liderança com amor. Outros dão mais peso a 5:21 e veem uma parceria igual. Os dois lados concordam que o amor de Cristo é a medida.", "fontes": [8]},
+        {"tipo": "verso", "ref": "Efésios 6:1-4"},
+        {"tipo": "texto", "titulo": "Filhos e pais", "paragrafos": ["Os filhos devem obedecer e honrar (6:1-2). Mas os pais também recebem uma ordem: não provocar os filhos à ira (6:4). Corrigir é diferente de esmagar."]},
+        {"tipo": "verso", "ref": "Efésios 6:9"},
+        {"tipo": "texto", "titulo": "Sobre a escravidão", "paragrafos": ["Paulo fala com escravos porque muitos cristãos eram escravos. Ele não diz que a escravidão é boa. Ele lembra aos donos que os dois têm o mesmo Senhor, que não faz diferença entre pessoas (6:9).", "Mais tarde, alguns usaram este texto para defender a escravidão. Foi um uso errado. Hoje podemos aplicar o princípio ao trabalho: fazer bem feito e tratar com justiça."]},
+        {"tipo": "tabela", "titulo": "Deveres dos dois lados", "colunas": ["Um lado", "O outro lado"], "linhas": [["Esposa: respeitar (5:33)", "Marido: amar como Cristo (5:25)"], ["Filhos: obedecer (6:1)", "Pais: não provocar à ira (6:4)"], ["Servos: servir de coração (6:6-7)", "Senhores: não ameaçar (6:9)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como o marido deve amar?", "resposta": "Como Cristo amou a Igreja (5:25)."}, {"pergunta": "O que os pais não devem fazer?", "resposta": "Provocar os filhos à ira (6:4)."}]}
+      ]
+    },
+    {
+      "titulo": "A armadura de Deus",
+      "objetivo": "Aprender a ficar firme, em 6:10-20.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Efésios 6:10-12"},
+        {"tipo": "texto", "titulo": "Quem é o inimigo", "paragrafos": ["A luta não é contra gente (6:12). O vizinho difícil, o parente que não crê e quem pensa diferente não são o inimigo. São pessoas que Deus ama."]},
+        {"tipo": "cena", "de": "EPH-armadura", "legenda": "O soldado pronto, com cada peça no lugar.", "ref": "6:13-17"},
+        {"tipo": "verso", "ref": "Efésios 6:14-17"},
+        {"tipo": "tabela", "titulo": "As peças da armadura", "colunas": ["Peça", "Na prática"], "linhas": [["Cinturão da verdade (6:14)", "Viver sem mentira"], ["Couraça da justiça (6:14)", "Fazer o que é certo"], ["Calçado do evangelho da paz (6:15)", "Estar pronto para levar a paz"], ["Escudo da fé (6:16)", "Confiar em Deus quando vem a dúvida"], ["Capacete da salvação (6:17)", "Lembrar de quem você é"], ["Espada do Espírito (6:17)", "Conhecer e usar a palavra de Deus"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O escudo romano", "texto": "Era grande e curvo, feito de madeira colada e coberto de pano e couro. Protegia quase o corpo todo. Os soldados podiam juntar os escudos e formar uma parede contra as flechas.", "fontes": [6]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O calçado do soldado", "texto": "Era uma sandália forte, com pregos na sola. Ajudava em marchas longas e dava firmeza no chão.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "De quem é a armadura?", "paragrafos": ["É de Deus. No livro de Isaías, o próprio Senhor se veste de justiça como armadura e põe o capacete da salvação (Isaías 59:17). Ele empresta a nós o que é dele."]},
+        {"tipo": "texto", "titulo": "Ficar firme", "paragrafos": ["Paulo repete a ideia de ficar firme (6:11, 13, 14). Jesus já venceu e está acima de todo poder (1:20-21). Nós não conquistamos a vitória. Nós ficamos firmes nela."]},
+        {"tipo": "verso", "ref": "Efésios 6:18-20"},
+        {"tipo": "texto", "titulo": "Orar em todo tempo", "paragrafos": ["A oração não é mais uma peça. Ela acompanha tudo (6:18). Repare no pedido de Paulo: ele não pede para sair da prisão. Pede coragem para falar de Jesus (6:19-20)."]},
+        {"tipo": "texto", "titulo": "Cuidados", "paragrafos": ["Não veja demônio em tudo. Doença, tristeza e problemas também pedem médico, conversa e descanso.", "Não use “batalha espiritual” para atacar pessoas ou outras religiões. A luta não é contra carne e sangue (6:12)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Contra quem não é a nossa luta?", "resposta": "Contra carne e sangue, ou seja, contra pessoas (6:12)."}, {"pergunta": "Qual é a espada do Espírito?", "resposta": "A palavra de Deus (6:17)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(1:22)", "Salmo 8:6", "Tudo debaixo dos seus pés"], ["(2:17)", "Isaías 57:19", "Paz para quem está longe e perto"], ["(4:8)", "Salmo 68:18", "Subiu ao alto"], ["(4:25)", "Zacarias 8:16", "Falar a verdade ao próximo"], ["(4:26)", "Salmo 4:4", "Irar-se sem pecar"], ["(5:31)", "Gênesis 2:24", "Os dois serão uma só carne"], ["(6:2-3)", "Êxodo 20:12", "Honra teu pai e tua mãe"], ["(6:14-17)", "Isaías 59:17", "Justiça como armadura, e o capacete"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "2:8", "titulo": "Salvos pela graça", "texto": "É presente de Deus."}, {"ref": "2:14", "titulo": "Jesus é a nossa paz", "texto": "Ele derruba muros."}, {"ref": "4:4-6", "titulo": "Um só corpo", "texto": "Unidos, e não iguais."}, {"ref": "4:24", "titulo": "Vida nova", "texto": "Tirar o velho e vestir o novo."}, {"ref": "6:11", "titulo": "Ficar firme", "texto": "Com a armadura de Deus."}]},
+        {"tipo": "texto", "titulo": "Três jeitos de ver a carta", "paragrafos": ["Algumas pessoas resumem a carta com três verbos: sentar, andar e ficar firme. Estamos sentados com Cristo (2:6). Andamos em amor (5:2). E ficamos firmes na luta (6:14). A ordem ajuda: primeiro o que Deus fez, depois o que fazemos."]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que muros separam as pessoas hoje?”"}, {"ref": "2:4-5", "titulo": "Leia a virada", "texto": "O que muda com “Mas Deus”?"}, {"ref": "2:14", "titulo": "Leia sobre o muro", "texto": "Quem Jesus juntou?"}, {"ref": "4:31-32", "titulo": "Leia as trocas", "texto": "Qual roupa velha preciso tirar?"}, {"titulo": "Feche com um passo", "texto": "Cada um pensa em uma pessoa com quem precisa fazer as pazes e ora por ela."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 5:22 sozinho. Leia sempre com 5:21 e 5:25.", "Não diga a quem sofre violência para aguentar calado.", "Não transforme a armadura em brincadeira apenas. Com crianças, monte as peças, mas explique o que cada uma quer dizer.", "Não ensine as regras do capítulo 4 sem a graça do capítulo 2."]},
+        {"tipo": "texto", "titulo": "E a igreja de Éfeso depois?", "paragrafos": ["No Apocalipse, Jesus fala com essa igreja. Ele elogia o trabalho e a firmeza. Mas avisa que ela deixou o primeiro amor (Apocalipse 2:2-4). Saber a doutrina não basta. É preciso continuar amando."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que vem primeiro na carta, o que Deus fez ou o que devemos fazer?", "resposta": "O que Deus fez (capítulos 1 a 3)."}, {"pergunta": "O que faltou à igreja de Éfeso mais tarde?", "resposta": "O primeiro amor (Apocalipse 2:4)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to the Ephesians", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Ephesians"},
+    {"nome": "Wikipédia em inglês, Ephesus", "url": "https://en.wikipedia.org/wiki/Ephesus"},
+    {"nome": "Wikipédia em inglês, Temple of Artemis", "url": "https://en.wikipedia.org/wiki/Temple_of_Artemis"},
+    {"nome": "Wikipédia em inglês, Temple Warning inscription", "url": "https://en.wikipedia.org/wiki/Temple_Warning_inscription"},
+    {"nome": "Wikipédia em inglês, Seal (emblem)", "url": "https://en.wikipedia.org/wiki/Seal_(emblem)"},
+    {"nome": "Wikipédia em inglês, Scutum", "url": "https://en.wikipedia.org/wiki/Scutum"},
+    {"nome": "Wikipédia em inglês, Caligae", "url": "https://en.wikipedia.org/wiki/Caligae"},
+    {"nome": "Wikipédia em inglês, New Testament household code", "url": "https://en.wikipedia.org/wiki/New_Testament_household_code"},
+    {"nome": "Wikipédia em inglês, Ephesia Grammata", "url": "https://en.wikipedia.org/wiki/Ephesia_Grammata"}
+  ]
+}
