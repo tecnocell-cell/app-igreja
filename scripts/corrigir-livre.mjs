@@ -685,11 +685,22 @@ const A_MAO = [
     ["GAL", 3, 14, "em Cristo Jesus para que", "em Cristo Jesus, para que"],
     ["GAL", 3, 24, "fossemos", "fôssemos"],
     ["GAL", 5, 2, "Cristo vos será útil em nada", "Cristo em nada vos será útil"],
+    // Efésios 3:8: faltava "gentios", que está no grego.
+    ["EPH", 1, 18, "para a qual ele chamou", "para a qual ele vos chamou"],
+    ["EPH", 3, 8, "entre os por meio", "entre os gentios, por meio"],
+    ["EPH", 4, 11, "instrutores\\.$", "instrutores,"],
+    ["EPH", 4, 14, "dos pessoas", "das pessoas"],
+    ["EPH", 4, 26, "Quando irardes", "Quando vos irardes"],
+    ["EPH", 5, 13, "que se se torna", "que se torna"],
+    ["EPH", 5, 29, "à Igreja\\.$", "à Igreja;"],
+    ["EPH", 6, 7, "aos pessoas", "às pessoas"],
+    ["EPH", 6, 13, "no dia mal", "no dia mau"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "EPH 3:8": [1, 2, 3, 5, 6, 7, 9, 0, 11, 10, 14, 15, 16, 20, 19, 22, 23, 21, 25],
   "GAL 1:19": [4, 0, 7, 6, 1, 2, 9, "except", 10, 11, 12, 13, 14],
   "GAL 5:2": ["Behold", 2, 3, 5, 4, 6, 7, 10, 11, 14, 13, "will profit"],
   "2CO 12:8": ["For", 11, 1, 4, 5, "I begged", 9, 13, 14, 15],
