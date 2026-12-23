@@ -5,10 +5,10 @@ import { barco, crianca, lago } from "./mateus.mjs";
 import { moedas } from "./sofonias-a-malaquias.mjs";
 import { PAULO, broto, espiga, janela, mesa, temploGrego, terra } from "./corintios.mjs";
 
-const PAULO_SENTADO = { tunica: "#efe3c4", manto: "#35588a", pano: "#3a2418", barba: "#3a2418" };
-const TITO = { tunica: "#cfe0c4", manto: "#8a4a2c", cabelo: "#6a4a2a", barba: "#6a4a2a" };
-const TIMOTEO = { tunica: "#e9d3b0", manto: "#4f7a5a", cabelo: "#4a2c18", barba: "" };
-const bolsa = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9 -26Q-26 -6 -17 6Q0 14 17 6Q26 -6 9 -26z" fill="#8a5a34"/><path d="M-12 -36Q0 -30 12 -36L9 -26H-9z" fill="#a8744a"/><path d="M-11 -26H11" stroke="#e8bf56" stroke-width="4" stroke-linecap="round"/></g>`;
+export const PAULO_SENTADO = { tunica: "#efe3c4", manto: "#35588a", pano: "#3a2418", barba: "#3a2418" };
+export const TITO = { tunica: "#cfe0c4", manto: "#8a4a2c", cabelo: "#6a4a2a", barba: "#6a4a2a" };
+export const TIMOTEO = { tunica: "#e9d3b0", manto: "#4f7a5a", cabelo: "#4a2c18", barba: "" };
+export const bolsa = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9 -26Q-26 -6 -17 6Q0 14 17 6Q26 -6 9 -26z" fill="#8a5a34"/><path d="M-12 -36Q0 -30 12 -36L9 -26H-9z" fill="#a8744a"/><path d="M-11 -26H11" stroke="#e8bf56" stroke-width="4" stroke-linecap="round"/></g>`;
 
 export const cenas = {
   "2CO-carta": () => quadro(parede() + luz() + degrade("ceu", CEU_TARDE),

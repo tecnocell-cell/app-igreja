@@ -1,0 +1,182 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber para quem Paulo escreveu e qual era o problema.",
+      "blocos": [
+        {"tipo": "cena", "de": "GAL-carta", "legenda": "Paulo escreve com letras grandes, de próprio punho.", "ref": "6:11"},
+        {"tipo": "verso", "ref": "Gálatas 1:1-5"},
+        {"tipo": "texto", "titulo": "Uma carta urgente", "paragrafos": ["Paulo costuma agradecer a Deus pela igreja logo no começo das cartas (1 Coríntios 1:4). Aqui, não. Ele vai direto ao problema: “Admiro-me de que tão rapidamente desviastes” (1:6). O assunto era sério."]},
+        {"tipo": "texto", "titulo": "Qual era o problema", "paragrafos": ["Paulo ensinou que somos salvos pela fé em Jesus. Depois chegaram outros mestres. Eles diziam que os cristãos que não eram judeus também precisavam se circuncidar (6:12). Paulo responde: isso já é outro evangelho (1:6-7)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que era a circuncisão", "texto": "Era o sinal da aliança de Deus com Abraão, feito no corpo dos meninos (Gênesis 17:10-12). Nos primeiros anos da igreja, houve uma grande discussão: quem não era judeu precisava guardar a lei de Moisés para ser aceito?", "fontes": [1, 4]},
+        {"tipo": "mapa", "titulo": "Cidades da Galácia que Paulo visitou", "area": [27.4, 34, 39.6, 41], "rotas": [{"nome": "A ida, na primeira viagem (aproximado)", "cor": "#1d4f91", "pontos": [[36.16, 36.2], [35.95, 36.1], [34.6, 35.4], [33.9, 35.18], [32.9, 34.65], [32.42, 34.76], [31.4, 35.9], [30.85, 36.96], [31.19, 38.31], [32.49, 37.87], [32.34, 37.6], [33.36, 37.35]]}], "lugares": [{"nome": "Antioquia da Síria", "em": [36.16, 36.2], "lado": "c"}, {"nome": "Perge", "em": [30.85, 36.96], "lado": "e"}, {"nome": "Antioquia da Pisídia", "em": [31.19, 38.31], "lado": "c"}, {"nome": "Icônio", "em": [32.49, 37.87], "lado": "d"}, {"nome": "Listra", "em": [32.34, 37.6], "lado": "e"}, {"nome": "Derbe", "em": [33.36, 37.35], "lado": "d"}], "nota": "Mapa simplificado. A viagem está em Atos 13 e 14. Esta carta não diz o nome das cidades."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem eram os gálatas?", "texto": "Os gálatas eram um povo celta que se mudou para o centro da atual Turquia. Os romanos deram o nome de Galácia a uma província maior, que incluía cidades mais ao sul. Alguns pensam que a carta foi para o norte. Outros, para Antioquia da Pisídia, Icônio, Listra e Derbe.", "fontes": [1, 2, 3]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrita?", "texto": "Todos concordam que o autor é Paulo. A data vai do fim dos anos 40 até perto do ano 57. Pode ser uma das cartas mais antigas dele. A frase entre colchetes no fim de 6:18 é uma nota antiga, e não faz parte do texto de Paulo.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-2:21", "titulo": "De onde vem o evangelho", "texto": "Paulo conta a sua história."}, {"ref": "3:1-4:31", "titulo": "Fé ou lei?", "texto": "Ele explica com Abraão, o tutor e as duas mães."}, {"ref": "5:1-6:18", "titulo": "Como viver livre", "texto": "O Espírito, o amor e a cruz."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que notícia deixou Paulo admirado?", "resposta": "Os gálatas estavam indo atrás de outro evangelho (1:6)."}, {"pergunta": "Quem escreve a carta?", "resposta": "Paulo, com os irmãos que estavam com ele (1:1-2)."}]}
+      ]
+    },
+    {
+      "titulo": "O evangelho vem de Deus",
+      "objetivo": "Conhecer a história que Paulo conta, de 1:6 a 2:10.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Gálatas 1:6-9"},
+        {"tipo": "texto", "titulo": "Por que ele fala tão forte", "paragrafos": ["Se alguém põe outra coisa no lugar de Jesus, as pessoas perdem o caminho. Por isso Paulo não abre exceção: nem para ele mesmo, nem para um anjo (1:8). Quem julga a mensagem não é a fama de quem fala."]},
+        {"tipo": "texto", "titulo": "Agradar a quem?", "paragrafos": ["Paulo não queria aplauso (1:10). Quem quer agradar a todos acaba mudando a mensagem."]},
+        {"tipo": "verso", "ref": "Gálatas 1:11-12"},
+        {"tipo": "passos", "titulo": "A história de Paulo", "itens": [{"ref": "1:13-14", "titulo": "O perseguidor", "texto": "Ele tentava destruir a igreja e era muito zeloso das tradições."}, {"ref": "1:15-16", "titulo": "O chamado", "texto": "Deus o chamou pela graça e lhe revelou Jesus."}, {"ref": "1:17", "titulo": "Arábia e Damasco", "texto": "Ele não foi logo a Jerusalém."}, {"ref": "1:18-19", "titulo": "Quinze dias com Pedro", "texto": "Foi três anos depois. Ele também viu Tiago, o irmão do Senhor."}, {"ref": "1:21", "titulo": "Síria e Cilícia", "texto": "Paulo era de Tarso, na Cilícia (Atos 21:39)."}, {"ref": "2:1", "titulo": "De volta a Jerusalém", "texto": "Depois de catorze anos, com Barnabé e Tito."}]},
+        {"tipo": "cena", "de": "GAL-arabia", "legenda": "Paulo vai para a Arábia.", "ref": "1:17"},
+        {"tipo": "texto", "titulo": "O que ele fez na Arábia?", "paragrafos": ["A Bíblia não conta. Muitos imaginam um tempo de oração e estudo. Outros pensam que ele já pregava ali. Naquele tempo, “Arábia” podia ser a região perto de Damasco ou mais ao sul."]},
+        {"tipo": "verso", "ref": "Gálatas 1:22-24"},
+        {"tipo": "texto", "titulo": "Deus muda pessoas", "paragrafos": ["As igrejas ouviram que o perseguidor agora pregava a fé. E louvaram a Deus (1:24). Ninguém está longe demais para Deus alcançar."]},
+        {"tipo": "cena", "de": "GAL-colunas", "legenda": "Tiago, Cefas e João dão a mão a Paulo e a Barnabé.", "ref": "2:9"},
+        {"tipo": "texto", "titulo": "Um só evangelho", "paragrafos": ["Em Jerusalém, os líderes não acrescentaram nada à mensagem de Paulo (2:6). Tito era grego e não foi obrigado a se circuncidar (2:3). Eles combinaram o trabalho: uns iriam aos judeus, outros aos outros povos (2:9)."]},
+        {"tipo": "texto", "titulo": "Lembrar dos pobres", "paragrafos": ["Houve um só pedido: não esquecer dos pobres (2:10). Paulo levou isso a sério e juntou ofertas para Jerusalém (Romanos 15:25-26)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Qual foi essa visita?", "texto": "Muitos pensam que 2:1-10 é a reunião contada em Atos 15. Outros pensam na visita de Atos 11:30, quando Paulo e Barnabé levaram ajuda. A Bíblia não resolve essa dúvida.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem Paulo recebeu o evangelho?", "resposta": "De Jesus Cristo, por revelação (1:12)."}, {"pergunta": "O que os líderes pediram a Paulo?", "resposta": "Que se lembrasse dos pobres (2:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Aceitos pela fé",
+      "objetivo": "Entender a briga em Antioquia e o que é ser justificado, em 2:11-21.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A mesa em Antioquia", "paragrafos": ["Pedro comia com os cristãos que não eram judeus. Então chegaram pessoas ligadas a Tiago. Com medo delas, Pedro se afastou da mesa (2:12). Outros o imitaram, até Barnabé (2:13)."]},
+        {"tipo": "cena", "de": "GAL-antioquia", "legenda": "Paulo corrige Pedro, que tinha deixado a mesa.", "ref": "2:11-12"},
+        {"tipo": "verso", "ref": "Gálatas 2:11-14"},
+        {"tipo": "texto", "titulo": "Por que uma mesa importa tanto", "paragrafos": ["Ao se levantar dali, Pedro dizia sem palavras: “Vocês não são bons o bastante”. Isso ia contra o evangelho. Se Jesus aceitou essas pessoas, quem pode mandá-las para outra mesa?"]},
+        {"tipo": "texto", "titulo": "Líderes também erram", "paragrafos": ["Pedro sabia o que era certo (Atos 10:28). Errou por medo. Paulo falou na frente de todos porque o erro foi na frente de todos (2:14). Ele não espalhou o caso pelas costas."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Como a briga terminou?", "texto": "Paulo não conta o que Pedro respondeu. Os estudiosos têm opiniões diferentes. Mais tarde, uma carta de Pedro chama Paulo de “nosso irmão” (2 Pedro 3:15).", "fontes": [4]},
+        {"tipo": "verso", "ref": "Gálatas 2:16"},
+        {"tipo": "texto", "titulo": "O que é ser justificado", "paragrafos": ["É uma palavra de tribunal. O juiz declara que a pessoa é justa, sem culpa. Deus faz isso por quem crê em Jesus. Não é um prêmio por bom comportamento."]},
+        {"tipo": "tabela", "titulo": "Dois caminhos", "colunas": ["Pelas obras da Lei", "Pela fé em Jesus"], "linhas": [["Ninguém é justificado (2:16)", "Quem crê é justificado (2:16)"], ["Cristo teria morrido por nada (2:21)", "Cristo me amou e se entregou por mim (2:20)"], ["Volta a construir o que caiu (2:18)", "Cristo vive em mim (2:20)"]]},
+        {"tipo": "verso", "ref": "Gálatas 2:19-21"},
+        {"tipo": "texto", "titulo": "“Cristo vive em mim”", "paragrafos": ["Paulo não deixou de ser ele mesmo. Ele diz que a vida antiga, que tentava merecer o amor de Deus, morreu na cruz. Agora ele vive confiando em quem o amou."]},
+        {"tipo": "texto", "titulo": "A lei é ruim?", "paragrafos": ["Não. Paulo diz que a lei é santa e boa (Romanos 7:12). O erro é usar a lei como escada para chegar a Deus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Pedro se afastou da mesa?", "resposta": "Por medo dos que eram da circuncisão (2:12)."}, {"pergunta": "Como somos justificados?", "resposta": "Pela fé em Jesus Cristo (2:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Abraão e a promessa",
+      "objetivo": "Ver por que a promessa vem antes da lei, em 3:1-25.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Gálatas 3:1-3"},
+        {"tipo": "texto", "titulo": "Uma pergunta simples", "paragrafos": ["Paulo faz os gálatas lembrarem: como vocês receberam o Espírito (3:2)? Foi crendo na mensagem. Então, por que terminar de outro jeito o que começou pela fé (3:3)?"]},
+        {"tipo": "cena", "de": "GAL-promessa", "legenda": "Abraão creu em Deus. Em Gênesis, Deus lhe mostra as estrelas.", "ref": "3:6"},
+        {"tipo": "texto", "titulo": "O exemplo de Abraão", "paragrafos": ["Os outros mestres falavam da lei. Paulo volta mais atrás, até Abraão. Ele creu, e Deus o aceitou (Gênesis 15:5-6). Isso foi antes da circuncisão (Gênesis 17) e muito antes da lei de Moisés."]},
+        {"tipo": "texto", "titulo": "A família de Abraão", "paragrafos": ["Quem crê é filho de Abraão (3:7). Deus já tinha prometido abençoar todas as nações por meio dele (Gênesis 12:3). Os cristãos de outros povos não são convidados de última hora."]},
+        {"tipo": "linha", "titulo": "Primeiro a promessa, depois a lei", "itens": [{"quando": "Primeiro", "nome": "Deus promete a Abraão", "ref": "3:16"}, {"quando": "430 anos depois", "nome": "A lei é dada", "ref": "3:17"}, {"quando": "No tempo certo", "nome": "Vem o descendente, que é Cristo", "ref": "3:16"}, {"quando": "Agora", "nome": "Quem é de Cristo herda a promessa", "ref": "3:29"}], "nota": "Os números são os que Paulo usa na carta."},
+        {"tipo": "verso", "ref": "Gálatas 3:13-14"},
+        {"tipo": "texto", "titulo": "Jesus levou a maldição", "paragrafos": ["A lei diz que quem não cumpre tudo está sob maldição (3:10). Ninguém cumpre tudo. Jesus tomou o nosso lugar na cruz (3:13). Paulo lembra Deuteronômio 21:23, que fala de quem era pendurado num madeiro."]},
+        {"tipo": "tabela", "titulo": "Para que serviu a lei?", "colunas": ["O que Paulo diz", "Versículo"], "linhas": [["Veio por causa das transgressões", "(3:19)"], ["Não é contra as promessas", "(3:21)"], ["Não podia dar vida", "(3:21)"], ["Vigiou até a fé chegar", "(3:23)"], ["Foi um tutor até Cristo", "(3:24)"]]},
+        {"tipo": "cena", "de": "GAL-tutor", "legenda": "O tutor leva o menino até o mestre.", "ref": "3:24"},
+        {"tipo": "verso", "ref": "Gálatas 3:24-26"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem era o tutor", "texto": "Em grego, a palavra é paidagogos. Era um escravo que tomava conta do menino a partir dos sete anos. Ele cuidava e corrigia. Quando o menino crescia, esse trabalho acabava.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "E os Dez Mandamentos?", "paragrafos": ["Paulo não diz que agora podemos matar ou roubar. Ele diz que a lei não salva. Quem é guiado pelo Espírito ama o próximo, e o amor cumpre a lei (5:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que veio primeiro, a promessa ou a lei?", "resposta": "A promessa. A lei veio 430 anos depois (3:17)."}, {"pergunta": "Quem são os filhos de Abraão?", "resposta": "Os que são da fé (3:7)."}]}
+      ]
+    },
+    {
+      "titulo": "De escravos a filhos",
+      "objetivo": "Descobrir quem somos em Cristo, de 3:26 a 4:20.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Gálatas 3:26-29"},
+        {"tipo": "cena", "de": "GAL-um", "legenda": "Pessoas diferentes, e uma só família em Cristo.", "ref": "3:28"},
+        {"tipo": "texto", "titulo": "Todos um", "paragrafos": ["Naquele mundo, a origem, a condição e o sexo decidiam quanto a pessoa valia. Em Cristo, todos têm o mesmo lugar diante de Deus (3:28). As diferenças continuam existindo, mas ninguém vale menos por causa delas."]},
+        {"tipo": "texto", "titulo": "Vestidos de Cristo", "paragrafos": ["O batismo é como trocar de roupa: “já vos revestistes de Cristo” (3:27). Quando Deus olha para nós, vê filhos."]},
+        {"tipo": "verso", "ref": "Gálatas 4:4-7"},
+        {"tipo": "cena", "de": "GAL-filho", "legenda": "O pai recebe como filho quem antes era escravo.", "ref": "4:7"},
+        {"tipo": "tabela", "titulo": "O que mudou", "colunas": ["Antes", "Agora"], "linhas": [["Servo (4:7)", "Filho (4:7)"], ["Criança sob tutores (4:1-2)", "Herdeiro (4:7)"], ["Não conhecia a Deus (4:8)", "Conhecido por Deus (4:9)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A adoção entre os romanos", "texto": "Na lei romana, um homem podia adotar alguém para continuar a sua família. O adotado passava para a autoridade do novo pai e podia herdar. Muitas vezes o adotado já era adulto.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "“Aba, Pai!”", "paragrafos": ["“Aba” é “pai” em aramaico, a língua que Jesus falava. Ele orou assim no Getsêmani (Marcos 14:36). O Espírito nos ensina a chamar Deus do mesmo jeito (4:6)."]},
+        {"tipo": "texto", "titulo": "Se “pai” é uma palavra difícil", "paragrafos": ["Nem todos tiveram um bom pai. Deus não é uma cópia dos pais da terra. Ele enviou o Filho para nos buscar (4:4-5). Fale disso com carinho."]},
+        {"tipo": "verso", "ref": "Gálatas 4:8-11"},
+        {"tipo": "texto", "titulo": "Voltar para trás", "paragrafos": ["Os gálatas estavam guardando dias e tempos como se isso os salvasse (4:10). Paulo temia ter trabalhado em vão (4:11). Ter datas especiais não é o erro. O erro é achar que elas compram o amor de Deus."]},
+        {"tipo": "texto", "titulo": "Uma doença e uma amizade", "paragrafos": ["Paulo chegou doente à Galácia pela primeira vez (4:13). Eles o receberam muito bem e dariam até os olhos por ele (4:14-15). Alguns pensam que ele tinha um problema de visão, mas a carta não diz isso."]},
+        {"tipo": "texto", "titulo": "Como uma mãe", "paragrafos": ["Paulo compara a sua preocupação a dores de parto (4:19). Ele não queria ganhar a briga. Queria ver Cristo formado neles."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o Espírito clama em nosso coração?", "resposta": "“Aba, Pai!” (4:6)."}, {"pergunta": "Por que não há mais diferença de valor entre as pessoas?", "resposta": "Porque todos são um em Cristo Jesus (3:28)."}]}
+      ]
+    },
+    {
+      "titulo": "Livres de verdade",
+      "objetivo": "Entender as duas mães e a liberdade, de 4:21 a 5:15.",
+      "blocos": [
+        {"tipo": "cena", "de": "GAL-maes", "legenda": "Agar com Ismael, e Sara com Isaque.", "ref": "4:22-23"},
+        {"tipo": "texto", "titulo": "A história por trás", "paragrafos": ["Deus prometeu um filho a Abraão e Sara. O tempo passou, e eles tentaram resolver sozinhos. Abraão teve Ismael com Agar, a escrava (Gênesis 16:1-4). Depois nasceu Isaque, o filho da promessa (Gênesis 21:1-3)."]},
+        {"tipo": "tabela", "titulo": "A ilustração de Paulo", "colunas": ["Agar", "Sara"], "linhas": [["Escrava (4:22)", "Livre (4:22)"], ["Filho segundo a carne (4:23)", "Filho pela promessa (4:23)"], ["Monte Sinai (4:24)", "Jerusalém de cima (4:26)"], ["Escravidão (4:24)", "Liberdade (4:31)"]]},
+        {"tipo": "verso", "ref": "Gálatas 4:28-31"},
+        {"tipo": "texto", "titulo": "Cuidado com esta ilustração", "paragrafos": ["Paulo diz que é uma ilustração (4:24). Ela não ensina a desprezar Agar nem os seus descendentes. Em Gênesis, Deus viu Agar, ouviu o choro do menino e cuidou dos dois (Gênesis 16:13; 21:17-20). Também não é motivo para desprezar os judeus. Paulo era judeu."]},
+        {"tipo": "cena", "de": "GAL-liberdade", "legenda": "Livre das correntes e do jugo.", "ref": "5:1"},
+        {"tipo": "verso", "ref": "Gálatas 5:1"},
+        {"tipo": "texto", "titulo": "O que ele quer dizer com 5:4", "paragrafos": ["Paulo fala com quem queria ser aceito por Deus por meio da lei. Quem troca Cristo pela lei se afasta da graça. Ele não fala de quem tropeça e se arrepende."]},
+        {"tipo": "verso", "ref": "Gálatas 5:5-6"},
+        {"tipo": "texto", "titulo": "Correndo bem", "paragrafos": ["Os gálatas estavam correndo bem, até que alguém atrapalhou (5:7). Um pouco de ensino errado se espalha como fermento na massa (5:9)."]},
+        {"tipo": "texto", "titulo": "Uma frase dura", "paragrafos": ["Em 5:12, Paulo usa palavras muito fortes contra os que perturbavam a igreja. É a indignação de quem vê os seus filhos na fé em perigo. Não é um modelo para xingar pessoas. Logo depois ele pede amor (5:13-14)."]},
+        {"tipo": "verso", "ref": "Gálatas 5:13-15"},
+        {"tipo": "tabela", "titulo": "O que a liberdade é e não é", "colunas": ["Não é", "É"], "linhas": [["Voltar à escravidão (5:1)", "Ficar firme em Cristo (5:1)"], ["Desculpa para pecar (5:13)", "Servir uns aos outros (5:13)"], ["Morder e devorar (5:15)", "Amar o próximo (5:14)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que fomos chamados?", "resposta": "Para a liberdade (5:13)."}, {"pergunta": "Em que regra a lei se cumpre?", "resposta": "Amarás ao teu próximo como a ti mesmo (5:14)."}]}
+      ]
+    },
+    {
+      "titulo": "O fruto do Espírito",
+      "objetivo": "Ler com calma 5:16-26.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Gálatas 5:16-18"},
+        {"tipo": "texto", "titulo": "Uma luta dentro de nós", "paragrafos": ["“Carne”, aqui, não é o corpo. É a nossa vontade de viver longe de Deus. Ela puxa para um lado, e o Espírito puxa para o outro (5:17). Sentir essa luta não quer dizer que você não é cristão."]},
+        {"tipo": "texto", "titulo": "Andar no Espírito", "paragrafos": ["Andar é dar um passo depois do outro. Paulo não fala de um momento especial, mas da vida de cada dia: “também no Espírito andemos” (5:25)."]},
+        {"tipo": "tabela", "titulo": "As obras da carne em 5:19-21", "colunas": ["Tipo", "Exemplos"], "linhas": [["Sexo fora do plano de Deus", "Adultério, pecado sexual, impureza, devassidão"], ["Falsa adoração", "Idolatria, feitiçaria"], ["Brigas", "Inimizades, ciúmes, iras, rivalidades, desavenças, facções, invejas, homicídios"], ["Falta de controle", "Bebedices, orgias"]]},
+        {"tipo": "texto", "titulo": "Sobre essa tabela", "paragrafos": ["Paulo não divide a lista em grupos. A divisão é só para ajudar a memória. Repare que as brigas ocupam o maior espaço. Era o problema deles (5:15)."]},
+        {"tipo": "cena", "de": "GAL-fruto", "legenda": "Um só cacho com nove uvas: o fruto é um só.", "ref": "5:22-23"},
+        {"tipo": "verso", "ref": "Gálatas 5:22-23"},
+        {"tipo": "tabela", "titulo": "As nove partes do fruto", "colunas": ["Fruto", "Na prática"], "linhas": [["Amor", "Querer o bem do outro"], ["Alegria", "Contentamento em Deus, mesmo em dia difícil"], ["Paz", "Descansar em Deus e buscar acordo"], ["Paciência", "Aguentar sem explodir"], ["Benignidade", "Tratar bem as pessoas"], ["Bondade", "Fazer o que é certo"], ["Fidelidade", "Cumprir a palavra"], ["Mansidão", "Ter força sem ferir"], ["Domínio próprio", "Saber dizer não a si mesmo"]]},
+        {"tipo": "texto", "titulo": "Fruto, e não frutos", "paragrafos": ["Paulo fala das “obras” da carne, no plural, e do “fruto” do Espírito, no singular. As nove partes crescem juntas. Não dá para escolher só as mais fáceis."]},
+        {"tipo": "texto", "titulo": "Quem faz crescer?", "paragrafos": ["Fruto não se fabrica. Ele nasce quando o ramo está ligado à planta. Jesus disse isso em João 15:4-5. A nossa parte é ficar perto dele e obedecer."]},
+        {"tipo": "verso", "ref": "Gálatas 5:24-26"},
+        {"tipo": "passos", "titulo": "Pratique nesta semana", "itens": [{"ref": "5:22", "titulo": "Escolha uma parte do fruto", "texto": "Peça a Deus que ela cresça em você."}, {"ref": "5:25", "titulo": "Dê um passo", "texto": "Faça uma coisa simples por dia."}, {"ref": "5:26", "titulo": "Pare de se comparar", "texto": "Não provoque nem inveje ninguém."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais são as nove partes do fruto?", "resposta": "Amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão e domínio próprio (5:22-23)."}, {"pergunta": "O que devemos fazer se vivemos no Espírito?", "resposta": "Andar também no Espírito (5:25)."}]}
+      ]
+    },
+    {
+      "titulo": "Cargas, sementes e a cruz",
+      "objetivo": "Aprender a cuidar uns dos outros, no capítulo 6.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Gálatas 6:1-2"},
+        {"tipo": "texto", "titulo": "Como ajudar quem caiu", "paragrafos": ["O alvo é restaurar, e não envergonhar. O jeito é a mansidão. E quem ajuda também se cuida, porque pode cair (6:1)."]},
+        {"tipo": "cena", "de": "GAL-cargas", "legenda": "Dois levam juntos o peso que era de um só.", "ref": "6:2"},
+        {"tipo": "texto", "titulo": "Duas cargas diferentes", "paragrafos": ["Em 6:2, devemos levar as cargas uns dos outros. Em 6:5, cada um leva a sua. Não é contradição. Há pesos grandes demais para uma pessoa só. E há responsabilidades que ninguém pode assumir no nosso lugar."]},
+        {"tipo": "texto", "titulo": "Não se compare", "paragrafos": ["Cada um deve olhar para a sua própria obra (6:4). Comparar-se com o vizinho traz orgulho ou desânimo."]},
+        {"tipo": "texto", "titulo": "Cuidar de quem ensina", "paragrafos": ["Quem aprende a palavra deve repartir coisas boas com quem ensina (6:6). É uma forma de gratidão."]},
+        {"tipo": "verso", "ref": "Gálatas 6:7-10"},
+        {"tipo": "cena", "de": "GAL-colheita", "legenda": "No tempo certo, vem a colheita.", "ref": "6:9"},
+        {"tipo": "texto", "titulo": "Plantar e colher", "paragrafos": ["Paulo fala de semear para a carne ou para o Espírito (6:8). Não é uma regra para explicar toda dor. Jó sofreu e era íntegro (Jó 1:8). Nunca diga a quem sofre: “Você está colhendo o que plantou”."]},
+        {"tipo": "texto", "titulo": "Não se canse", "paragrafos": ["Fazer o bem cansa, e às vezes ninguém vê. A colheita tem hora, e quem marca é Deus (6:9). Faça o bem a todos, começando pela família da fé (6:10)."]},
+        {"tipo": "texto", "titulo": "Letras grandes", "paragrafos": ["Paulo pega a pena e escreve ele mesmo (6:11). As letras grandes podem ser para dar força às palavras. Também pode ser por causa da vista. A carta não explica."]},
+        {"tipo": "verso", "ref": "Gálatas 6:14-15"},
+        {"tipo": "texto", "titulo": "Orgulho só da cruz", "paragrafos": ["Os outros mestres queriam se orgulhar de quantas pessoas convenceram (6:13). Paulo só se orgulha da cruz de Jesus. O que vale é ser nova criatura (6:15)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "As marcas de Jesus", "texto": "Paulo diz que tem no corpo as marcas do Senhor Jesus (6:17). A palavra grega é stigmata, que quer dizer marca ou sinal feito na pele. O mais provável é que ele fale das cicatrizes das pedradas e surras que levou por pregar (Atos 14:19; 2 Coríntios 11:24-25).", "fontes": [7]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como cumprimos a lei de Cristo?", "resposta": "Levando as cargas uns dos outros (6:2)."}, {"pergunta": "De que Paulo se orgulhava?", "resposta": "Só da cruz do nosso Senhor Jesus Cristo (6:14)."}]}
+      ]
+    },
+    {
+      "titulo": "O que a carta ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(3:6)", "Gênesis 15:6", "Abraão creu em Deus"], ["(3:8)", "Gênesis 12:3", "A bênção para todas as nações"], ["(3:10)", "Deuteronômio 27:26", "Quem não cumpre toda a lei"], ["(3:11)", "Habacuque 2:4", "O justo viverá pela fé"], ["(3:12)", "Levítico 18:5", "Quem fizer viverá"], ["(3:13)", "Deuteronômio 21:23", "Pendurado num madeiro"], ["(4:22)", "Gênesis 16:15; 21:2", "Os dois filhos de Abraão"], ["(4:27)", "Isaías 54:1", "Alegra-te, ó estéril"], ["(5:14)", "Levítico 19:18", "Amar o próximo"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "2:16", "titulo": "Aceitos pela fé", "texto": "E não por merecer."}, {"ref": "3:28", "titulo": "Todos um em Cristo", "texto": "Ninguém vale menos."}, {"ref": "4:6", "titulo": "Deus é nosso Pai", "texto": "Somos filhos, e não escravos."}, {"ref": "5:22-23", "titulo": "O Espírito dá fruto", "texto": "Ele muda o nosso jeito de viver."}, {"ref": "6:14", "titulo": "A cruz basta", "texto": "É o nosso único orgulho."}]},
+        {"tipo": "tabela", "titulo": "Gálatas e Tiago", "colunas": ["Paulo", "Tiago"], "linhas": [["Somos justificados pela fé (2:16)", "A fé sem obras é morta (Tiago 2:26)"], ["Fala com quem queria merecer a salvação", "Fala com quem dizia ter fé e não fazia nada (Tiago 2:14)"], ["A fé opera por meio do amor (5:6)", "A fé se mostra pelas obras (Tiago 2:18)"]]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que as pessoas acham que precisam fazer para Deus gostar delas?”"}, {"ref": "2:16", "titulo": "Leia a resposta", "texto": "Pelo que somos aceitos?"}, {"ref": "4:4-7", "titulo": "Leia a figura do filho", "texto": "Qual a diferença entre um empregado e um filho em casa?"}, {"ref": "5:22-23", "titulo": "Leia o fruto", "texto": "Qual parte você mais precisa hoje?"}, {"titulo": "Feche com um passo", "texto": "Cada um escolhe uma carga de alguém para ajudar a levar nesta semana."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não fale mal dos judeus. Jesus, Paulo e os primeiros cristãos eram judeus. Paulo é contra exigir a lei para salvar.", "Não use “liberdade” como licença para pecar. O próprio Paulo avisa (5:13).", "Não use a lista de 5:19-21 só contra o pecado dos outros. Ela também fala de ciúme, briga e inveja.", "Não crie regras novas para alguém ser aceito na igreja, como roupa, dinheiro ou estudo.", "Quando corrigir alguém, use mansidão (6:1)."]},
+        {"tipo": "texto", "titulo": "Uma carta que marcou a história", "paragrafos": ["Gálatas teve enorme influência na história da igreja. Ela lembra, em todo tempo, que a salvação é presente de Deus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a diferença entre ser servo e ser filho?", "resposta": "O filho é amado e herdeiro de Deus por meio de Cristo (4:7)."}, {"pergunta": "Como a fé verdadeira aparece?", "resposta": "Ela opera por meio do amor (5:6)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to the Galatians", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Galatians"},
+    {"nome": "Wikipédia em inglês, Galatia", "url": "https://en.wikipedia.org/wiki/Galatia"},
+    {"nome": "Wikipédia em inglês, Galatia (Roman province)", "url": "https://en.wikipedia.org/wiki/Galatia_(Roman_province)"},
+    {"nome": "Wikipédia em inglês, Incident at Antioch", "url": "https://en.wikipedia.org/wiki/Incident_at_Antioch"},
+    {"nome": "Wikipédia em inglês, Paedagogus (occupation)", "url": "https://en.wikipedia.org/wiki/Paedagogus_(occupation)"},
+    {"nome": "Wikipédia em inglês, Adoption in ancient Rome", "url": "https://en.wikipedia.org/wiki/Adoption_in_ancient_Rome"},
+    {"nome": "Wikipédia em inglês, Stigmata", "url": "https://en.wikipedia.org/wiki/Stigmata"}
+  ]
+}
