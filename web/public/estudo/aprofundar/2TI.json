@@ -1,0 +1,215 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber de onde Paulo escreve e por que tem pressa.",
+      "blocos": [
+        {"tipo": "cena", "de": "2TI-carta", "legenda": "Paulo escreve preso. Lucas está com ele. É uma ideia de como foi.", "ref": "4:11"},
+        {"tipo": "verso", "ref": "2 Timóteo 1:1-2"},
+        {"tipo": "texto", "titulo": "A última carta", "paragrafos": ["Pela tradição, esta é a última carta que Paulo escreveu. Ele está preso (1:8), com cadeias (1:16), e sabe que vai morrer: “o tempo da minha partida está perto” (4:6)."]},
+        {"tipo": "texto", "titulo": "Para quem?", "paragrafos": ["Para Timóteo, o companheiro que Paulo chama de “amado filho” (1:2). Paulo quer vê-lo mais uma vez: “Procura vir logo até mim” (4:9)."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-18", "titulo": "Não tenha vergonha", "texto": "Reacende o dom e guarda o Evangelho."}, {"ref": "2:1-13", "titulo": "Aguente firme", "texto": "Soldado, atleta e lavrador."}, {"ref": "2:14-26", "titulo": "Trabalhe bem", "texto": "Menos briga, mais verdade."}, {"ref": "3:1-17", "titulo": "Fique na Palavra", "texto": "Os tempos são difíceis, mas a Escritura basta."}, {"ref": "4:1-8", "titulo": "Pregue", "texto": "Paulo passa a tarefa adiante."}, {"ref": "4:9-22", "titulo": "Venha logo", "texto": "Recados, saudades e despedida."}]},
+        {"tipo": "texto", "titulo": "Onde Paulo estava?", "paragrafos": ["Tudo indica Roma. Onesíforo foi até lá, procurou Paulo e o encontrou (1:17)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Paulo mesmo?", "texto": "A carta diz que sim (1:1), e há estudiosos que defendem isso. Muitos outros, desde o século 19, acham que um seguidor dele a escreveu depois. Alguns pensam que 2 Timóteo é de Paulo, mesmo que 1 Timóteo e Tito não sejam.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A prisão em Roma", "texto": "O lugar mais lembrado é a prisão Mamertina, com uma cela embaixo da outra. Os presos eram descidos por uma abertura. Em Roma, a cadeia era para esperar o julgamento ou a execução, e não uma pena longa.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "Cuidado com uma certeza", "paragrafos": ["A carta não diz o nome da prisão. Por isso, não dá para afirmar que Paulo a escreveu na Mamertina."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Paulo chama Timóteo?", "resposta": "De amado filho (1:2)."}, {"pergunta": "Quem estava com Paulo?", "resposta": "Só Lucas (4:11)."}]}
+      ]
+    },
+    {
+      "titulo": "Avó, mãe e filho",
+      "objetivo": "Ver como a fé passa de uma geração para outra.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 1:3-7"},
+        {"tipo": "cena", "de": "2TI-familia", "legenda": "Loide e Eunice ensinam as Escrituras ao menino Timóteo.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "Uma fé que morava na casa", "paragrafos": ["A fé “habitou primeiro na tua avó Loide, e na tua mãe Eunice” (1:5). Paulo não cita nenhum título delas. Cita a fé sem fingimento."]},
+        {"tipo": "texto", "titulo": "E o pai?", "paragrafos": ["Atos conta que o pai era grego (Atos 16:1). A carta não fala dele. Muita gente aprende a fé só com a mãe ou com a avó, e Deus usa isso."]},
+        {"tipo": "texto", "titulo": "Lágrimas e saudade", "paragrafos": ["Paulo se lembra das lágrimas de Timóteo (1:4). A Bíblia não esconde que os servos de Deus choram e sentem falta uns dos outros."]},
+        {"tipo": "cena", "de": "2TI-chama", "legenda": "Reacender é mexer na brasa para o fogo voltar a subir.", "ref": "1:6"},
+        {"tipo": "texto", "titulo": "Reacenda o dom", "paragrafos": ["A palavra grega fala de avivar o fogo. O dom estava em Timóteo, mas precisava de cuidado (1:6). Fogo que ninguém alimenta vai baixando."]},
+        {"tipo": "passos", "titulo": "Em vez de medo, Deus dá", "itens": [{"ref": "1:7", "titulo": "Força", "texto": "Para continuar."}, {"ref": "1:7", "titulo": "Amor", "texto": "Para cuidar das pessoas."}, {"ref": "1:7", "titulo": "Moderação", "texto": "Para agir com equilíbrio."}]},
+        {"tipo": "texto", "titulo": "Moderação", "paragrafos": ["É ter domínio de si e pensar com clareza. Força sem amor machuca. Amor sem moderação se perde. Os três andam juntos."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Quem ensinou a fé a você? Agradeça a essa pessoa. Se ela já morreu, agradeça a Deus por ela."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como se chamavam a avó e a mãe de Timóteo?", "resposta": "Loide e Eunice (1:5)."}, {"pergunta": "Que espírito Deus nos deu?", "resposta": "De força, de amor e de moderação (1:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Sem vergonha",
+      "objetivo": "Aprender a ficar ao lado de quem sofre.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 1:8-14"},
+        {"tipo": "texto", "titulo": "Uma palavra que se repete", "paragrafos": ["“Não te envergonhes” (1:8). “Porém não me envergonho” (1:12). Onesíforo “não se envergonhou” (1:16). Ter um amigo preso dava medo e vergonha. Paulo pede coragem."]},
+        {"tipo": "texto", "titulo": "Sei em quem tenho crido", "paragrafos": ["Paulo não diz só “sei em que creio”. Ele diz: “sei em quem tenho crido” (1:12). A segurança dele está em uma pessoa, Jesus."]},
+        {"tipo": "texto", "titulo": "O que Jesus fez", "paragrafos": ["Ele “anulou a morte, e trouxe para a luz a vida e a imortalidade” (1:10). Paulo escreve isso perto da própria morte."]},
+        {"tipo": "verso", "ref": "2 Timóteo 1:15-18"},
+        {"tipo": "cena", "de": "2TI-onesiforo", "legenda": "Onesíforo procurou Paulo em Roma até encontrar.", "ref": "1:16-17"},
+        {"tipo": "tabela", "titulo": "Dois jeitos de agir", "colunas": ["Fígelo e Hermógenes", "Onesíforo"], "linhas": [["Abandonaram Paulo (1:15)", "Procurou Paulo com empenho (1:17)"], ["Ficaram longe", "Consolou Paulo muitas vezes (1:16)"]]},
+        {"tipo": "texto", "titulo": "Quem era Onesíforo?", "paragrafos": ["Só esta carta fala dele. Ele já tinha ajudado Paulo em Éfeso (1:18). Não sabemos se era rico nem que cargo tinha. Sabemos que ele foi até o amigo preso."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um tempo de perigo em Roma", "texto": "No ano 64, um grande incêndio destruiu boa parte de Roma. O imperador Nero pôs a culpa nos cristãos, e muitos foram presos e mortos.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Guarda o bem", "paragrafos": ["Timóteo não guarda o Evangelho sozinho. Ele guarda “por meio do Espírito Santo que habita em nós” (1:14)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em alguém que ficou sozinho: um doente, um preso, uma pessoa de luto. Faça uma visita ou uma ligação."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem procurou Paulo em Roma?", "resposta": "Onesíforo (1:16-17)."}, {"pergunta": "O que Jesus fez com a morte?", "resposta": "Ele a anulou (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Três figuras",
+      "objetivo": "Aprender com o soldado, o atleta e o lavrador.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 2:1-7"},
+        {"tipo": "cena", "de": "2TI-tres", "legenda": "O soldado, o atleta e o lavrador. Cada um ensina uma coisa.", "ref": "2:3-6"},
+        {"tipo": "passos", "titulo": "O que cada um ensina", "itens": [{"ref": "2:4", "titulo": "O soldado", "texto": "Não se distrai. Quer agradar a quem o alistou."}, {"ref": "2:5", "titulo": "O atleta", "texto": "Segue as regras. Sem isso, não há coroa."}, {"ref": "2:6", "titulo": "O lavrador", "texto": "Trabalha duro e recebe primeiro dos frutos."}]},
+        {"tipo": "texto", "titulo": "Soldado de quê?", "paragrafos": ["Paulo não está falando de guerra com armas. Ele fala de aguentar as aflições sem largar a tarefa (2:3)."]},
+        {"tipo": "texto", "titulo": "A coroa do atleta", "paragrafos": ["Nos jogos gregos, o vencedor ganhava uma coroa de folhas. Ela secava. Paulo já tinha lembrado disso ao falar de uma coroa que não estraga (1 Coríntios 9:25)."]},
+        {"tipo": "texto", "titulo": "Quatro gerações em um versículo", "paragrafos": ["Veja a corrente em 2:2. Paulo ensina Timóteo. Timóteo ensina pessoas fiéis. E elas ensinam outros. Foi assim que o Evangelho chegou até nós."]},
+        {"tipo": "texto", "titulo": "Fiéis e competentes", "paragrafos": ["São duas coisas (2:2). Não basta saber falar, e não basta ter boa vontade. Quem ensina precisa ser de confiança e se preparar."]},
+        {"tipo": "texto", "titulo": "De onde vem a força", "paragrafos": ["Antes das três figuras, Paulo diz: “fortifica-te na graça que há em Cristo Jesus” (2:1). O esforço é nosso, mas a força vem da graça."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["A quem você pode ensinar o que aprendeu? Escolha uma pessoa e comece com um encontro."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quais são as três figuras?", "resposta": "Soldado, atleta e lavrador (2:3-6)."}, {"pergunta": "A quem Timóteo devia confiar o ensino?", "resposta": "A pessoas fiéis e competentes (2:2)."}]}
+      ]
+    },
+    {
+      "titulo": "A palavra não está presa",
+      "objetivo": "Ter esperança mesmo no sofrimento.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 2:8-13"},
+        {"tipo": "cena", "de": "2TI-corrente", "legenda": "Paulo está preso, mas o Evangelho continua andando.", "ref": "2:9"},
+        {"tipo": "texto", "titulo": "O centro de tudo", "paragrafos": ["“Lembra-te de Jesus Cristo, ressuscitado dos mortos, da descendência de Davi” (2:8). Ele é homem de verdade, da família do rei Davi, e venceu a morte."]},
+        {"tipo": "texto", "titulo": "Correntes que não prendem a mensagem", "paragrafos": ["Paulo é tratado “como um criminoso; mas a palavra de Deus não está presa” (2:9). Podem prender quem prega. O Evangelho segue."]},
+        {"tipo": "texto", "titulo": "Por que ele aguenta?", "paragrafos": ["Por causa das pessoas: para que outros também sejam salvos (2:10)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um hino antigo?", "texto": "Os versículos 2:11 a 2:13 têm ritmo de poesia. São considerados um dos hinos sobre Cristo que aparecem nas cartas.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Quatro frases para guardar", "colunas": ["Se nós...", "Então..."], "linhas": [["Morrermos com ele", "Com ele viveremos (2:11)"], ["Sofrermos", "Com ele reinaremos (2:12)"], ["O negarmos", "Ele nos negará (2:12)"], ["Formos infiéis", "Ele continua fiel (2:13)"]]},
+        {"tipo": "texto", "titulo": "Aviso e consolo", "paragrafos": ["As duas últimas frases vão juntas. Uma avisa: abandonar Jesus é coisa séria. A outra consola: nossa fraqueza não muda quem ele é."]},
+        {"tipo": "texto", "titulo": "Pedro negou e voltou", "paragrafos": ["Pedro negou Jesus três vezes, e Jesus o recebeu de volta (João 21:15-17). Quem caiu pode voltar."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que não está preso?", "resposta": "A palavra de Deus (2:9)."}, {"pergunta": "O que Jesus faz quando somos infiéis?", "resposta": "Ele continua fiel (2:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O bom trabalhador",
+      "objetivo": "Usar bem a palavra da verdade.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 2:14-19"},
+        {"tipo": "cena", "de": "2TI-obreiro", "legenda": "O bom trabalhador faz um muro reto e não tem vergonha dele.", "ref": "2:15"},
+        {"tipo": "texto", "titulo": "Usar bem a palavra", "paragrafos": ["A expressão grega quer dizer “cortar reto” (2:15). Pode lembrar uma estrada reta, uma pedra bem cortada ou um sulco de arado. A ideia é tratar a Palavra sem torcer."]},
+        {"tipo": "texto", "titulo": "Aprovado a Deus", "paragrafos": ["O trabalhador se apresenta a Deus, e não à plateia (2:15)."]},
+        {"tipo": "texto", "titulo": "Conversa que estraga", "paragrafos": ["Himeneu e Fileto diziam que a ressurreição já tinha acontecido (2:17-18). Isso tirava a esperança das pessoas. Paulo compara essa fala com uma gangrena, uma ferida que se espalha."]},
+        {"tipo": "texto", "titulo": "Um alicerce com selo", "paragrafos": ["Mesmo com gente se desviando, “o fundamento de Deus continua firme” (2:19). O selo diz duas coisas: Deus conhece os seus, e os seus deixam a injustiça."]},
+        {"tipo": "verso", "ref": "2 Timóteo 2:20-21"},
+        {"tipo": "cena", "de": "2TI-vasos", "legenda": "Em cima, ouro e prata. Embaixo, madeira e barro.", "ref": "2:20"},
+        {"tipo": "texto", "titulo": "O que vale é estar limpo", "paragrafos": ["Em uma casa grande há peças finas e peças simples (2:20). Mas Paulo não manda virar ouro. Manda se purificar (2:21). Um copo de barro limpo serve melhor que um de ouro sujo."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Antes de falar da Bíblia para alguém, leia o texto inteiro, e não só um versículo solto."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Himeneu e Fileto ensinavam?", "resposta": "Que a ressurreição já aconteceu (2:18)."}, {"pergunta": "O que torna alguém útil para Deus?", "resposta": "Purificar-se (2:21)."}]}
+      ]
+    },
+    {
+      "titulo": "Firme sem brigar",
+      "objetivo": "Corrigir com mansidão.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 2:22-26"},
+        {"tipo": "cena", "de": "2TI-manso", "legenda": "Timóteo conversa com calma com quem não concorda.", "ref": "2:24-25"},
+        {"tipo": "tabela", "titulo": "Foge e segue", "colunas": ["Foge de", "Segue"], "linhas": [["Desejos da juventude (2:22)", "Justiça, fé, amor e paz (2:22)"], ["Questões tolas (2:23)", "Mansidão com todos (2:24)"], ["Brigas (2:24)", "Ensino com paciência (2:24-25)"]]},
+        {"tipo": "texto", "titulo": "Desejos da juventude", "paragrafos": ["Não é só desejo sexual. O texto logo fala de discussão e briga. Querer ganhar toda conversa também pode ser um desses desejos."]},
+        {"tipo": "texto", "titulo": "Não se foge sozinho", "paragrafos": ["Timóteo segue a paz “com os que, de coração puro, invocam o Senhor” (2:22). Bons amigos na fé ajudam a gente a não cair."]},
+        {"tipo": "texto", "titulo": "Manso não é fraco", "paragrafos": ["O manso ainda ensina e corrige (2:25). A diferença está no jeito."]},
+        {"tipo": "texto", "titulo": "O adversário não é inimigo", "paragrafos": ["Paulo fala de pessoas presas em uma armadilha (2:26). A gente não bate em quem está preso. A gente ajuda a sair."]},
+        {"tipo": "texto", "titulo": "Quem muda o coração é Deus", "paragrafos": ["“Talvez Deus lhes dê arrependimento” (2:25). Nossa parte é falar com amor. A mudança é obra dele."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Antes de responder a uma provocação, espere. Pergunte: eu quero ajudar ou quero vencer?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como deve ser o servo do Senhor?", "resposta": "Manso com todos e apto para ensinar (2:24)."}, {"pergunta": "Quem dá o arrependimento?", "resposta": "Deus (2:25)."}]}
+      ]
+    },
+    {
+      "titulo": "Tempos difíceis",
+      "objetivo": "Reconhecer uma fé que é só aparência.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 3:1-5"},
+        {"tipo": "cena", "de": "2TI-tempos", "legenda": "Um olha o espelho, outro o dinheiro, outro vira as costas.", "ref": "3:2-4"},
+        {"tipo": "texto", "titulo": "Amores fora do lugar", "paragrafos": ["A lista começa com egoístas e gananciosos (3:2). E termina com os que “amam mais os prazeres que a Deus” (3:4). O problema é o que se ama primeiro."]},
+        {"tipo": "texto", "titulo": "Quando são os últimos dias?", "paragrafos": ["No Novo Testamento, os últimos dias já tinham começado com Jesus (Hebreus 1:2). Paulo fala de gente que Timóteo já conhecia, tanto que manda se afastar dela (3:5). Não use a lista para marcar a data do fim."]},
+        {"tipo": "texto", "titulo": "Só a casca", "paragrafos": ["“Eles têm uma aparência de devoção divina, mas negam o poder dela” (3:5). É possível parecer religioso e não deixar Deus mudar nada."]},
+        {"tipo": "verso", "ref": "2 Timóteo 3:6-9"},
+        {"tipo": "texto", "titulo": "As mulheres de 3:6", "paragrafos": ["Paulo fala de um grupo enganado por aproveitadores, e não de todas as mulheres. Na mesma carta ele elogia Loide e Eunice (1:5) e cumprimenta Prisca e Cláudia (4:19-21)."]},
+        {"tipo": "cena", "de": "2TI-magos", "legenda": "Os magos do Egito enfrentam Moisés diante do faraó.", "ref": "3:8"},
+        {"tipo": "texto", "titulo": "Quem são Janes e Jambres?", "paragrafos": ["São os magos que imitaram os sinais de Moisés (Êxodo 7:11). O livro de Êxodo não dá os nomes deles."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde vêm os nomes", "texto": "Os nomes vinham da tradição judaica. Um dos textos achados em Qumran, perto do Mar Morto, já fala de um desses magos e do irmão dele. Também existiu um livro antigo sobre os dois.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "A mentira tem limite", "paragrafos": ["Os magos não conseguiram ir até o fim (Êxodo 8:18). Paulo diz o mesmo dos falsos mestres: “não avançarão” (3:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que falta a quem só tem aparência?", "resposta": "O poder da devoção divina (3:5)."}, {"pergunta": "A quem Janes e Jambres se opuseram?", "resposta": "A Moisés (3:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Toda a Escritura",
+      "objetivo": "Saber para que serve a Bíblia.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 3:10-17"},
+        {"tipo": "cena", "de": "2TI-escritura", "legenda": "A Escritura serve para crianças, jovens e idosos.", "ref": "3:15-16"},
+        {"tipo": "texto", "titulo": "Timóteo viu de perto", "paragrafos": ["Paulo sofreu em Antioquia, em Icônio e em Listra (3:11). Em Listra, ele foi apedrejado (Atos 14:19). Timóteo era daquela região."]},
+        {"tipo": "texto", "titulo": "Sem propaganda enganosa", "paragrafos": ["“Todos os que querem viver devotamente em Cristo Jesus sofrerão perseguição” (3:12). Paulo não promete vida fácil."]},
+        {"tipo": "texto", "titulo": "Desde a infância", "paragrafos": ["Timóteo conhecia as Sagradas Escrituras desde pequeno (3:15). Eram os livros que chamamos de Antigo Testamento. Eles levam à salvação “pela fé em Cristo Jesus”."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma palavra especial", "texto": "“Divinamente inspirada” traduz uma só palavra grega, “theopneustos”. Ela junta “Deus” e “soprar”. Algumas Bíblias traduzem como “soprada por Deus”.", "fontes": [8]},
+        {"tipo": "passos", "titulo": "Para que ela serve", "itens": [{"ref": "3:16", "titulo": "Ensinar", "texto": "Mostra o caminho."}, {"ref": "3:16", "titulo": "Mostrar erros", "texto": "Avisa quando saímos dele."}, {"ref": "3:16", "titulo": "Corrigir", "texto": "Ajuda a voltar."}, {"ref": "3:16", "titulo": "Instruir na justiça", "texto": "Ensina a continuar nele."}]},
+        {"tipo": "texto", "titulo": "O alvo é a prática", "paragrafos": ["A Escritura prepara a pessoa “para toda boa obra” (3:17). Quem lê e não pratica parou no meio do caminho."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Leia um texto curto e faça quatro perguntas: o que ele ensina? O que me avisa? O que preciso mudar? O que vou fazer?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Desde quando Timóteo conhecia as Escrituras?", "resposta": "Desde a infância (3:15)."}, {"pergunta": "Para que a Escritura prepara a pessoa?", "resposta": "Para toda boa obra (3:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Terminei a carreira",
+      "objetivo": "Ver como Paulo passa a tarefa e se despede.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 4:1-5"},
+        {"tipo": "cena", "de": "2TI-pregar", "legenda": "Timóteo prega para quem quer ouvir e para quem não quer.", "ref": "4:2-4"},
+        {"tipo": "texto", "titulo": "Prega a palavra", "paragrafos": ["Prega, insiste, reprova, repreende e exorta (4:2). E sempre “com toda paciência e ensino”. Correção sem paciência afasta as pessoas."]},
+        {"tipo": "texto", "titulo": "Comichão no ouvido", "paragrafos": ["É querer ouvir só o que agrada (4:3). A pergunta certa sobre um sermão não é “eu gostei?”. É “isso é verdade?”."]},
+        {"tipo": "verso", "ref": "2 Timóteo 4:6-8"},
+        {"tipo": "cena", "de": "2TI-coroa", "legenda": "Paulo chega ao fim da corrida e espera a coroa.", "ref": "4:7-8"},
+        {"tipo": "texto", "titulo": "Uma oferta de derramamento", "paragrafos": ["No Antigo Testamento, derramava-se vinho junto com o sacrifício (Números 15:5). Paulo vê a própria vida assim: derramada até o fim para Deus (4:6)."]},
+        {"tipo": "passos", "titulo": "Três coisas que ele fez", "itens": [{"ref": "4:7", "titulo": "Lutou a boa luta", "texto": "Não fugiu da tarefa."}, {"ref": "4:7", "titulo": "Terminou a carreira", "texto": "Foi até o fim."}, {"ref": "4:7", "titulo": "Guardou a fé", "texto": "Não trocou a mensagem."}]},
+        {"tipo": "texto", "titulo": "A coroa não é só dele", "paragrafos": ["Ela é “também a todos os que amarem a sua vinda” (4:8)."]},
+        {"tipo": "linha", "titulo": "O fim da vida de Paulo", "itens": [{"quando": "Ano 64", "nome": "Grande incêndio de Roma. Nero culpa os cristãos."}, {"quando": "Perto do ano 67", "nome": "Data que a tradição dá para a morte de Paulo."}, {"quando": "Ano 68", "nome": "Morre o imperador Nero."}], "nota": "A Bíblia não conta a morte de Paulo. Estas datas vêm de fora dela."},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Como Paulo morreu", "texto": "Escritores cristãos antigos contam que ele foi decapitado em Roma, no tempo de Nero. Foi enterrado na estrada para Óstia, onde hoje fica a igreja de São Paulo Fora dos Muros.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como pregar?", "resposta": "Com toda paciência e ensino (4:2)."}, {"pergunta": "Quem recebe a coroa da justiça?", "resposta": "Todos os que amarem a vinda do Senhor (4:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Traz a capa",
+      "objetivo": "Conhecer o lado humano da despedida.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 Timóteo 4:9-13"},
+        {"tipo": "cena", "de": "2TI-capa", "legenda": "Timóteo busca a capa e os livros em Trôade. É uma ideia de como foi.", "ref": "4:13"},
+        {"tipo": "texto", "titulo": "Frio, livros e saudade", "paragrafos": ["Paulo pede três coisas: a companhia de Timóteo, uma capa e os livros (4:9-13). O inverno vinha chegando (4:21). O apóstolo também sentia frio e solidão."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Que capa era essa?", "texto": "A capa romana de viagem era uma peça grande de pano, com um buraco para a cabeça, que cobria o corpo todo. No começo, era roupa de escravos, soldados e gente simples.", "fontes": [6]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os pergaminhos", "texto": "Pergaminho é couro de animal preparado para escrever, quase sempre de ovelha, cabra ou bezerro. A carta não diz o que estava escrito neles.", "fontes": [5]},
+        {"tipo": "tabela", "titulo": "Onde estava cada um", "colunas": ["Pessoa", "Lugar"], "linhas": [["Demas", "Tessalônica (4:10)"], ["Crescente", "Galácia (4:10)"], ["Tito", "Dalmácia (4:10)"], ["Tíquico", "Éfeso (4:12)"], ["Erasto", "Corinto (4:20)"], ["Trófimo, doente", "Mileto (4:20)"], ["Lucas", "Com Paulo (4:11)"]]},
+        {"tipo": "mapa", "titulo": "Os amigos espalhados", "area": [7, 33.5, 38, 46.5], "rotas": [{"nome": "Caminho possível de Timóteo até Roma", "cor": "#b5482f", "pontos": [[27.34, 37.94], [26.16, 39.75], [22.94, 40.64], [12.48, 41.89]]}], "lugares": [{"nome": "Roma", "em": [12.48, 41.89], "lado": "c"}, {"nome": "Trôade", "em": [26.16, 39.75], "lado": "d"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Mileto", "em": [27.28, 37.53], "lado": "b"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "e"}, {"nome": "Tessalônica", "em": [22.94, 40.64], "lado": "c"}, {"nome": "Dalmácia", "em": [16.6, 43.6], "lado": "d"}, {"nome": "Galácia", "em": [32.85, 39.93], "lado": "c"}], "nota": "Mapa simplificado. A carta não diz por onde Timóteo viajaria, só pede que ele passe em Trôade (4:13). Galácia e Dalmácia são regiões, e os pontos mostram a área."},
+        {"tipo": "texto", "titulo": "Marcos, de volta", "paragrafos": ["Anos antes, Paulo não quis levar Marcos em uma viagem (Atos 15:37-39). Agora diz: “ele me é muito útil para o serviço” (4:11). Um erro antigo não precisa ser o fim."]},
+        {"tipo": "verso", "ref": "2 Timóteo 4:16-18"},
+        {"tipo": "cena", "de": "2TI-defesa", "legenda": "Na primeira defesa, ninguém ficou ao lado de Paulo. Mas o Senhor ficou.", "ref": "4:16-17"},
+        {"tipo": "texto", "titulo": "Sozinho, mas não abandonado", "paragrafos": ["Todos o deixaram, e Paulo pede que isso não seja cobrado deles (4:16). Jesus fez um pedido parecido na cruz (Lucas 23:34)."]},
+        {"tipo": "texto", "titulo": "Trófimo ficou doente", "paragrafos": ["Paulo deixou um amigo doente em Mileto (4:20). Nem todo doente é curado na hora, e isso não prova falta de fé."]},
+        {"tipo": "texto", "titulo": "Timóteo chegou a tempo?", "paragrafos": ["Não sabemos. A Bíblia não conta."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo pediu que Timóteo trouxesse?", "resposta": "A capa, os livros e os pergaminhos (4:13)."}, {"pergunta": "Quem ajudou Paulo na defesa?", "resposta": "O Senhor (4:17)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No Antigo Testamento"], "linhas": [["Jesus, da descendência de Davi (2:8)", "2 Samuel 7:12-13"], ["Deus conhece os que são seus (2:19)", "Números 16:5"], ["Janes e Jambres (3:8)", "Êxodo 7:11"], ["Oferta de derramamento (4:6)", "Números 15:5"], ["Livrado da boca do leão (4:17)", "Salmo 22:21"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:7", "titulo": "Coragem", "texto": "Força, amor e moderação."}, {"ref": "2:2", "titulo": "Passar adiante", "texto": "Ensinar quem vai ensinar outros."}, {"ref": "2:13", "titulo": "Fidelidade", "texto": "Ele continua fiel."}, {"ref": "3:16", "titulo": "Escritura", "texto": "Vem de Deus e serve para a vida."}, {"ref": "4:7", "titulo": "Ir até o fim", "texto": "Terminar bem a carreira."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Que recado você deixaria para quem ama?”"}, {"ref": "1:3-7", "titulo": "Leia sobre a família", "texto": "Quem ensinou a fé a Timóteo?"}, {"ref": "2:1-7", "titulo": "Leia as três figuras", "texto": "Com qual delas você se parece hoje?"}, {"ref": "3:14-17", "titulo": "Leia sobre a Escritura", "texto": "Para que ela serve?"}, {"ref": "4:6-8", "titulo": "Feche com a despedida", "texto": "Cada um escolhe um passo para continuar firme."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Leve uma capa ou um cobertor, um livro e uma vela. Conte que Paulo estava preso, com frio, e queria ver o amigo. Depois, façam juntos um cartão para alguém que está sozinho."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 3:6 para falar mal das mulheres.", "Não use 3:1-5 para marcar a data do fim do mundo.", "Não use 3:12 para dizer que todo problema é perseguição.", "Ao falar da morte de Paulo, diga o que é Bíblia e o que é tradição."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Na Bíblia, a próxima carta é a Tito. Ele também era companheiro de Paulo e cuidava das igrejas em Creta (Tito 1:5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual frase resume a vida de Paulo?", "resposta": "“Lutei a boa luta, terminei a carreira, guardei a fé” (4:7)."}, {"pergunta": "Qual é a última bênção da carta?", "resposta": "“A graça seja convosco” (4:22)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Second Epistle to Timothy", "url": "https://en.wikipedia.org/wiki/Second_Epistle_to_Timothy"},
+    {"nome": "Wikipédia em inglês, Mamertine Prison", "url": "https://en.wikipedia.org/wiki/Mamertine_Prison"},
+    {"nome": "Wikipédia em inglês, Paul the Apostle", "url": "https://en.wikipedia.org/wiki/Paul_the_Apostle"},
+    {"nome": "Wikipédia em inglês, Jannes and Jambres", "url": "https://en.wikipedia.org/wiki/Jannes_and_Jambres"},
+    {"nome": "Wikipédia em inglês, Parchment", "url": "https://en.wikipedia.org/wiki/Parchment"},
+    {"nome": "Wikipédia em inglês, Paenula", "url": "https://en.wikipedia.org/wiki/Paenula"},
+    {"nome": "Wikipédia em inglês, Great Fire of Rome", "url": "https://en.wikipedia.org/wiki/Great_Fire_of_Rome"},
+    {"nome": "Wikipédia em inglês, Biblical inspiration", "url": "https://en.wikipedia.org/wiki/Biblical_inspiration"}
+  ]
+}
