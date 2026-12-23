@@ -778,11 +778,23 @@ const A_MAO = [
     ["HEB", 12, 17, "benção", "bênção"],
     ["HEB", 13, 3, "também estivessem", "também estivésseis"],
     ["HEB", 13, 19, "rogo \\[vos\\]", "rogo[-vos]"],
+    ["JAM", 1, 13, "ele mesmo tenta ninguém", "ele mesmo não tenta ninguém"],
+    ["JAM", 3, 10, "benção", "bênção"],
+    ["JAM", 4, 5, "com ciúmes\\?”", "com ciúmes”?"],
+    ["JAM", 5, 4, "chegaram os ouvidos", "chegaram aos ouvidos"],
+    ["JAM", 5, 11, "considerarmos", "consideramos"],
+    ["JAM", 5, 19, "^Irmãos se", "Irmãos, se"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "JAM 1:13": [0, 3, 4, "that", 7, "", 8, 6, "", 9, 10, "unable to be tempted", 12, 15, 13, 16, 18, 21],
+  "JAM 3:10": [0, "the", 1, 2, 3, 4, 5, 6, 10, 11, 8, 7, 9, 13, 12],
+  "JAM 4:5": [0, 1, 5, 4, 6, 7, 8, 16, 17, 15, 9, 10, 11, 12, 13, 14],
+  "JAM 5:4": [0, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 15, 12, 13, 18, 19, 20, 21, 23, 26, 28, "", 29, 31, 33, 27],
+  "JAM 5:11": [0, 2, 5, 6, 10, 11, 13, 9, 14, 16, 17, 21, 15, 22, 27, 25, 23, 24, 28, 31],
+  "JAM 5:19": [0, 1, 2, 3, 4, 7, 8, "", 9, 10, 13, 11, 12],
   "HEB 1:5": [2, 0, 7, 6, 1, 4, 11, 10, 9, 8, 12, 13, 15, 14, 16, 18, 19, 21, 20, 22, 23, 24, 25, 27, 26, 28, 29],
   "HEB 2:10": [1, 0, 2, 3, 4, 10, 9, 5, 6, 7, "", 11, 15, 16, 17, 18, 14, 24, 25, 26, 27, 28, 20, 23, 19],
   "HEB 5:5": [0, 1, "", 2, 3, 6, 4, 10, 11, 13, 15, 18, "", 17, 22, 21, 20, 19, 23, 24, 26, 25],
