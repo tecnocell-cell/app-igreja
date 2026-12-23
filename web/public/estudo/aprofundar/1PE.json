@@ -1,0 +1,245 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu, para quem e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "1PE-carta", "legenda": "Pedro fala, e Silvano escreve. É uma ideia de como foi.", "ref": "5:12"},
+        {"tipo": "verso", "ref": "1 Pedro 1:1-2"},
+        {"tipo": "texto", "titulo": "Quem é Pedro?", "paragrafos": ["Era pescador e virou discípulo de Jesus (Mateus 4:18-20). Negou o Senhor três vezes e chorou (Mateus 26:74-75). Jesus o perdoou e mandou cuidar das ovelhas (João 21:15-17). Agora ele escreve para fortalecer os irmãos, como Jesus pediu (Lucas 22:32)."]},
+        {"tipo": "texto", "titulo": "Para quem?", "paragrafos": ["Para cristãos espalhados por cinco regiões da Ásia Menor, onde hoje fica a Turquia. Eles eram insultados por causa da fé (4:14)."]},
+        {"tipo": "mapa", "titulo": "As cinco regiões da carta", "area": [25.2, 35.6, 39.2, 43], "rotas": [{"nome": "Ordem da carta", "cor": "#b5482f", "pontos": [[35.83, 40.65], [32.86, 39.93], [35.49, 38.73], [27.34, 37.94], [29.92, 40.77]]}], "lugares": [{"nome": "Ponto", "em": [35.83, 40.65], "lado": "d"}, {"nome": "Galácia", "em": [32.86, 39.93], "lado": "c"}, {"nome": "Capadócia", "em": [35.49, 38.73], "lado": "b"}, {"nome": "Ásia", "em": [27.34, 37.94], "lado": "b"}, {"nome": "Bitínia", "em": [29.92, 40.77], "lado": "c"}], "nota": "Mapa simplificado. Cada ponto marca só um lugar dentro da região. A linha segue a ordem dos nomes em 1:1."},
+        {"tipo": "nota", "marca": "historia", "titulo": "A ordem dos nomes", "texto": "As cinco regiões eram províncias romanas. A ordem em que aparecem pode mostrar o caminho do mensageiro que levou a carta.", "fontes": [1]},
+        {"tipo": "cena", "de": "1PE-viajante", "legenda": "O mensageiro leva a carta de cidade em cidade.", "ref": "1:1"},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:3-12", "titulo": "Esperança viva", "texto": "A herança guardada no céu."}, {"ref": "1:13-2:10", "titulo": "Povo santo", "texto": "Pedras vivas em uma casa."}, {"ref": "2:11-3:12", "titulo": "Vida entre os outros", "texto": "No governo, no trabalho e em casa."}, {"ref": "3:13-4:19", "titulo": "Sofrer fazendo o bem", "texto": "Seguindo os passos de Jesus."}, {"ref": "5:1-14", "titulo": "Cuidar do rebanho", "texto": "Humildade, vigilância e paz."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Pedro mesmo?", "texto": "O texto e a tradição dizem que sim. Muitos estudiosos duvidam, porque o grego é bom demais para um pescador da Galileia. Outros respondem que Silvano pode ter ajudado a escrever (5:12). A questão continua aberta.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que Babilônia é essa?", "texto": "Pedro escreve da “Babilônia” (5:13). A maioria pensa que é um nome simbólico para Roma.", "fontes": [1, 2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantas regiões recebem a carta?", "resposta": "Cinco (1:1)."}, {"pergunta": "Por que Pedro escreve?", "resposta": "Para encorajar e mostrar a verdadeira graça de Deus (5:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Esperança viva",
+      "objetivo": "Descobrir a herança que ninguém tira.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 1:3-9"},
+        {"tipo": "texto", "titulo": "Por que viva?", "paragrafos": ["Porque Jesus está vivo (1:3). Pedro viu o túmulo vazio (João 20:6-7). A esperança dele tem um motivo."]},
+        {"tipo": "tabela", "titulo": "Duas heranças", "colunas": ["Na terra", "No céu"], "linhas": [["Pode estragar", "Incorruptível (1:4)"], ["Pode ser manchada", "Incontaminável (1:4)"], ["Pode perder o valor", "Não pode ser enfraquecida (1:4)"], ["Pode ser roubada", "Guardada nos céus (1:4)"]]},
+        {"tipo": "texto", "titulo": "Guardados dos dois lados", "paragrafos": ["A herança está guardada para nós (1:4). E nós também estamos guardados, no poder de Deus (1:5)."]},
+        {"tipo": "cena", "de": "1PE-ouro", "legenda": "O ouro passa pelo fogo e sai puro.", "ref": "1:7"},
+        {"tipo": "texto", "titulo": "O ouro e o fogo", "paragrafos": ["O fogo não destrói o ouro. Ele separa a sujeira. As provações mostram se a fé é verdadeira. E a fé vale mais que o ouro (1:7)."]},
+        {"tipo": "texto", "titulo": "Alegres e tristes", "paragrafos": ["Pedro põe as duas coisas na mesma frase (1:6). O cristão pode chorar e ter esperança no mesmo dia."]},
+        {"tipo": "texto", "titulo": "Amar sem ver", "paragrafos": ["Pedro viu Jesus. Os leitores, não. Mesmo assim, amavam (1:8). Jesus já tinha falado bem de quem crê sem ver (João 20:29)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escreva uma tristeza de agora. Ao lado, escreva uma promessa de 1:3-5."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde está a nossa herança?", "resposta": "Guardada nos céus (1:4)."}, {"pergunta": "O que vale mais que o ouro?", "resposta": "A prova da nossa fé (1:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Sede santos",
+      "objetivo": "Viver de um jeito diferente, porque custou caro.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 1:10-21"},
+        {"tipo": "cena", "de": "1PE-profeta", "legenda": "O profeta procura entender. Os anjos também querem olhar.", "ref": "1:10-12"},
+        {"tipo": "texto", "titulo": "O que os profetas procuravam", "paragrafos": ["Eles falaram do sofrimento e da glória do Cristo sem ver o dia chegar (1:11). Isaías 53 é um exemplo. Nós vivemos depois, e temos a história completa."]},
+        {"tipo": "texto", "titulo": "Santo não é perfeito e distante", "paragrafos": ["Santo quer dizer separado para Deus. “Sede santos, porque eu sou santo” (1:16) vem de Levítico 19:2. O filho vai ficando parecido com o Pai."]},
+        {"tipo": "passos", "titulo": "Como se preparar", "itens": [{"ref": "1:13", "titulo": "A mente pronta", "texto": "Pensar antes de agir."}, {"ref": "1:14", "titulo": "Sem voltar atrás", "texto": "Os velhos desejos já passaram."}, {"ref": "1:15", "titulo": "Santo em tudo", "texto": "Em casa, no trabalho, na rua."}, {"ref": "1:17", "titulo": "Com temor", "texto": "Respeito por Deus, que é Pai e Juiz."}]},
+        {"tipo": "cena", "de": "1PE-cordeiro", "legenda": "Nem prata nem ouro. O preço foi o sangue de Cristo.", "ref": "1:18-19"},
+        {"tipo": "texto", "titulo": "O preço do resgate", "paragrafos": ["Resgatar é pagar para alguém ficar livre. Na Páscoa, no Egito, o cordeiro sem defeito morreu no lugar do filho (Êxodo 12:5-13). Jesus é o Cordeiro (João 1:29)."]},
+        {"tipo": "texto", "titulo": "Antes do mundo", "paragrafos": ["O plano de Deus não foi um remendo. Cristo já era conhecido antes da fundação do mundo (1:20)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que devemos ser santos?", "resposta": "Porque Deus é santo (1:16)."}, {"pergunta": "Com o que fomos resgatados?", "resposta": "Com o sangue precioso de Cristo (1:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Nascer e crescer",
+      "objetivo": "Alimentar a vida nova com a palavra de Deus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 1:22-2:3"},
+        {"tipo": "cena", "de": "1PE-leite", "legenda": "A mãe cuida do bebê. Assim a palavra nos faz crescer.", "ref": "2:2"},
+        {"tipo": "texto", "titulo": "Uma semente que não morre", "paragrafos": ["A vida nova nasce da palavra de Deus (1:23). Tudo murcha como a erva, mas a palavra fica (1:24-25). Pedro cita Isaías 40:6-8."]},
+        {"tipo": "texto", "titulo": "Tire antes de comer", "paragrafos": ["Há cinco coisas que tiram a fome da alma: malícia, enganação, fingimentos, invejas e falas maldosas (2:1)."]},
+        {"tipo": "texto", "titulo": "Leite puro", "paragrafos": ["O bebê chora até mamar. Pedro quer que a gente tenha essa vontade (2:2). “Não falsificado” quer dizer sem mistura."]},
+        {"tipo": "texto", "titulo": "A prova do sabor", "paragrafos": ["Quem já experimentou “que o Senhor é bom” (2:3) quer mais. O Salmo 34:8 faz o mesmo convite."]},
+        {"tipo": "texto", "titulo": "Um sinal de quem nasceu de novo", "paragrafos": ["O amor sincero pelos irmãos (1:22). Não é só simpatia. É amar “intensamente”."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escolha uma hora fixa para ler a Bíblia nesta semana. Comece com cinco minutos."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De que semente nascemos?", "resposta": "De uma semente imperecível, a palavra de Deus (1:23)."}, {"pergunta": "Para que serve o leite?", "resposta": "Para crescer (2:2)."}]}
+      ]
+    },
+    {
+      "titulo": "Pedras vivas",
+      "objetivo": "Entender quem somos juntos em Cristo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 2:4-10"},
+        {"tipo": "cena", "de": "1PE-pedra", "legenda": "A pedra rejeitada virou a principal da construção.", "ref": "2:7"},
+        {"tipo": "texto", "titulo": "Três textos sobre a pedra", "paragrafos": ["Pedro junta três passagens: Isaías 28:16, Salmos 118:22 e Isaías 8:14. Jesus já tinha usado o salmo para falar de si mesmo (Mateus 21:42)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A pedra de esquina", "texto": "Era a primeira pedra colocada no alicerce. Todas as outras eram postas a partir dela. Ela marcava a posição da construção inteira.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "Pedro e a pedra", "paragrafos": ["O nome Pedro quer dizer “pedra”. Mas aqui ele não fala de si. A pedra viva é Jesus (2:4), e todos nós somos pedras vivas (2:5)."]},
+        {"tipo": "texto", "titulo": "Uma pedra sozinha não é casa", "paragrafos": ["Deus nos encaixa uns nos outros. A fé não foi feita para viver sozinha."]},
+        {"tipo": "cena", "de": "1PE-luz", "legenda": "Das trevas para a maravilhosa luz de Deus.", "ref": "2:9"},
+        {"tipo": "tabela", "titulo": "Nomes que Deus deu", "colunas": ["Na carta", "No Antigo Testamento"], "linhas": [["Geração escolhida (2:9)", "Isaías 43:20"], ["Sacerdócio real (2:9)", "Êxodo 19:6"], ["Nação santa (2:9)", "Êxodo 19:6"], ["Agora sois povo de Deus (2:10)", "Oseias 2:23"]]},
+        {"tipo": "texto", "titulo": "Todos são sacerdotes", "paragrafos": ["O sacerdote chegava perto de Deus e servia ao povo. Agora todos os que creem podem fazer isso. Os sacrifícios são louvor, bondade e partilha (2:5; Hebreus 13:15-16)."]},
+        {"tipo": "texto", "titulo": "Para quê?", "paragrafos": ["Para anunciar “as virtudes daquele que vos chamou” (2:9). O nome bonito vem com uma tarefa."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é a pedra viva rejeitada?", "resposta": "Jesus (2:4)."}, {"pergunta": "Para que somos povo de Deus?", "resposta": "Para anunciar as virtudes dele (2:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Longe de casa",
+      "objetivo": "Viver bem no meio de quem não crê.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 2:11-17"},
+        {"tipo": "cena", "de": "1PE-governo", "legenda": "Cristãos diante de um governador. É uma ideia de como foi.", "ref": "2:13-14"},
+        {"tipo": "texto", "titulo": "Peregrinos e estrangeiros", "paragrafos": ["Um estrangeiro mora em um lugar, mas pertence a outro (2:11). Os cristãos vivem aqui com responsabilidade, sem esquecer a casa do Pai."]},
+        {"tipo": "texto", "titulo": "A melhor resposta", "paragrafos": ["Falavam mal dos cristãos (2:12). Pedro não manda brigar. Ele manda fazer o bem, para calar as mentiras (2:15). Jesus ensinou assim (Mateus 5:16)."]},
+        {"tipo": "texto", "titulo": "Quatro ordens curtas", "paragrafos": ["“Honrai a todos: amai aos irmãos, temei a Deus, honrai ao rei” (2:17). O rei recebe honra. Só Deus recebe temor."]},
+        {"tipo": "texto", "titulo": "Obedecer sempre?", "paragrafos": ["O mesmo Pedro disse: “É mais necessário obedecer a Deus do que às pessoas” (Atos 5:29). Quando a autoridade manda pecar, Deus vem primeiro."]},
+        {"tipo": "texto", "titulo": "Livres para servir", "paragrafos": ["A liberdade em Cristo não é desculpa para fazer o mal (2:16)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em alguém que fala mal de você. Que bem você pode fazer a essa pessoa?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como calar a ignorância dos tolos?", "resposta": "Fazendo o bem (2:15)."}, {"pergunta": "Quem deve ser temido?", "resposta": "Deus (2:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Os passos de Jesus",
+      "objetivo": "Olhar para Cristo quando a injustiça dói.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 2:18-25"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem eram os servos?", "texto": "Muitos eram escravos. Para a lei romana, o escravo era propriedade do dono.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "Deus aprovava a escravidão?", "paragrafos": ["Pedro fala com pessoas que não podiam sair daquela situação. Ele não diz que o senhor cruel está certo: chama aquilo de sofrer “injustamente” (2:19). E dá a elas a maior honra: são parecidas com Jesus."]},
+        {"tipo": "texto", "titulo": "Cuidado ao usar este texto", "paragrafos": ["Ele não obriga ninguém a continuar apanhando. Hoje há leis e pessoas que protegem. Quem sofre violência em casa ou no trabalho deve buscar ajuda e sair do perigo."]},
+        {"tipo": "cena", "de": "1PE-cruz", "legenda": "Pedro diante da cruz, com as pegadas que devemos seguir.", "ref": "2:21"},
+        {"tipo": "tabela", "titulo": "Pedro lembra Isaías 53", "colunas": ["Na carta", "Em Isaías"], "linhas": [["Não cometeu pecado (2:22)", "Isaías 53:9"], ["Não insultava de volta (2:23)", "Isaías 53:7"], ["Levou nossos pecados (2:24)", "Isaías 53:4"], ["Pela ferida dele fostes sarados (2:24)", "Isaías 53:5"], ["Ovelhas desviadas (2:25)", "Isaías 53:6"]]},
+        {"tipo": "texto", "titulo": "Exemplo e Salvador", "paragrafos": ["Jesus é o exemplo que seguimos (2:21). Mas é mais que isso: ele levou os nossos pecados (2:24). Ninguém pode imitar essa parte. Só receber."]},
+        {"tipo": "cena", "de": "1PE-pastor", "legenda": "As ovelhas voltaram para o Pastor.", "ref": "2:25"},
+        {"tipo": "texto", "titulo": "O que Jesus fez com a raiva?", "paragrafos": ["Ele a entregou “ao que julga de maneira justa” (2:23). Não fingiu que estava tudo bem. Confiou no Juiz certo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus deixou para nós?", "resposta": "Um exemplo, para seguirmos os seus passos (2:21)."}, {"pergunta": "Quem é o Pastor das nossas almas?", "resposta": "Jesus (2:25)."}]}
+      ]
+    },
+    {
+      "titulo": "A fé em casa",
+      "objetivo": "Aprender respeito e cuidado no casamento.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 3:1-7"},
+        {"tipo": "cena", "de": "1PE-casal", "legenda": "Marido e mulher oram juntos.", "ref": "3:7"},
+        {"tipo": "texto", "titulo": "A situação", "paragrafos": ["Muitas mulheres creram, mas o marido não (3:1). Pedro ensina a ganhar o marido pelo jeito de viver, mais do que por discurso."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os penteados da época", "texto": "Mulheres romanas ricas tinham escravas só para o cabelo, que era refeito todo dia. Havia penteados tão altos que um escritor os comparou a prédios de vários andares.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Pode usar trança?", "paragrafos": ["Pedro não proíbe tranças ou roupas. Ele diz que a beleza verdadeira não está nelas (3:3-4). A beleza de dentro não envelhece."]},
+        {"tipo": "texto", "titulo": "Uma ordem forte para o marido", "paragrafos": ["Pedro não fala só com a esposa. Ele manda o marido honrar a mulher (3:7). Ela é herdeira da graça junto com ele. Quem trata mal a esposa atrapalha a própria oração."]},
+        {"tipo": "texto", "titulo": "Vaso mais fraco?", "paragrafos": ["O texto não diz que a mulher vale menos ou é menos inteligente. Fala de fragilidade, talvez do corpo ou da posição na sociedade. Por isso, pede mais cuidado e mais honra."]},
+        {"tipo": "texto", "titulo": "Sujeição não é aceitar violência", "paragrafos": ["Este texto nunca pode ser usado para prender uma mulher a um marido agressor. Quem agride quebra a ordem de 3:7. A vítima precisa de proteção, e a igreja deve ajudar."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Casado: diga uma palavra de honra em casa. Solteiro: faça isso com quem mora com você."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual beleza é preciosa para Deus?", "resposta": "A de um espírito manso e tranquilo (3:4)."}, {"pergunta": "O que acontece quando o marido não honra a mulher?", "resposta": "As orações dele são impedidas (3:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Pronto a responder",
+      "objetivo": "Explicar a nossa esperança com mansidão.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 3:8-17"},
+        {"tipo": "cena", "de": "1PE-resposta", "legenda": "Uma conversa na rua sobre a esperança.", "ref": "3:15"},
+        {"tipo": "texto", "titulo": "Quebre a corrente", "paragrafos": ["Mal por mal, insulto por insulto: isso não acaba nunca. Pedro manda responder com bênção (3:9). Depois cita o Salmo 34:12-16."]},
+        {"tipo": "texto", "titulo": "Alguém perguntou?", "paragrafos": ["A ordem é responder a quem pedir a razão da nossa esperança (3:15). A pergunta nasce quando a vida mostra algo diferente."]},
+        {"tipo": "passos", "titulo": "Como responder", "itens": [{"ref": "3:15", "titulo": "Cristo no centro", "texto": "Primeiro, no coração."}, {"ref": "3:15", "titulo": "Preparado", "texto": "Saber dizer em que você crê."}, {"ref": "3:15", "titulo": "Com mansidão", "texto": "Sem gritar e sem humilhar."}, {"ref": "3:16", "titulo": "Com boa consciência", "texto": "A vida confirma a fala."}]},
+        {"tipo": "texto", "titulo": "Monte a sua resposta", "paragrafos": ["Como eu era?", "O que Jesus fez por mim?", "O que mudou?", "Treine contar em dois minutos."]},
+        {"tipo": "texto", "titulo": "Não tenha medo", "paragrafos": ["Pedro sabe do que está falando. Uma vez, ele teve medo de uma criada e negou Jesus (Mateus 26:69-70). Agora ensina outros a responder."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como devemos responder?", "resposta": "Com mansidão e respeito (3:15)."}, {"pergunta": "O que fazer quando nos insultam?", "resposta": "Bendizer (3:9)."}]}
+      ]
+    },
+    {
+      "titulo": "A arca e o batismo",
+      "objetivo": "Ler com calma um trecho difícil.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 3:18-22"},
+        {"tipo": "cena", "de": "1PE-arca", "legenda": "Oito pessoas foram salvas na arca de Noé.", "ref": "3:20"},
+        {"tipo": "texto", "titulo": "Comece pelo que é claro", "paragrafos": ["“O justo pelos injustos; para que nos levasse a Deus” (3:18). Cristo morreu, ressuscitou, subiu ao céu e está acima de todos os poderes (3:22). Esse é o centro."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Os espíritos em prisão", "texto": "A maior parte dos teólogos acha 3:19 um dos trechos mais difíceis. Seja humilde ao explicar.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Três explicações comuns", "colunas": ["Explicação", "Ideia"], "linhas": [["Nos dias de Noé", "O Espírito de Cristo pregou por meio de Noé"], ["Aos mortos", "Cristo foi ao lugar dos mortos"], ["Aos anjos rebeldes", "Cristo anunciou a sua vitória"]]},
+        {"tipo": "texto", "titulo": "O que o texto não diz", "paragrafos": ["Ele não promete outra chance depois da morte. Não ensine isso com base neste versículo."]},
+        {"tipo": "texto", "titulo": "A água e o batismo", "paragrafos": ["A água que julgou o mundo levantou a arca. O batismo lembra isso (3:21). Pedro explica logo: não é a água lavando o corpo. É o pedido de boa consciência a Deus, por meio da ressurreição de Jesus."]},
+        {"tipo": "texto", "titulo": "Poucos, mas salvos", "paragrafos": ["Os leitores eram poucos no meio de muitos. Noé também era. Deus não esqueceu nenhum dos oito."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantas pessoas foram salvas na arca?", "resposta": "Oito (3:20)."}, {"pergunta": "Por que Cristo sofreu?", "resposta": "Para nos levar a Deus (3:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Amor que serve",
+      "objetivo": "Usar os dons para cuidar dos outros.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 4:1-11"},
+        {"tipo": "cena", "de": "1PE-mesa", "legenda": "A família abre a porta para um viajante.", "ref": "4:9"},
+        {"tipo": "texto", "titulo": "Os amigos estranharam", "paragrafos": ["Eles pararam de ir às festas de antes, e os amigos falaram mal (4:3-4). Mudar de vida às vezes custa amizades."]},
+        {"tipo": "texto", "titulo": "O evangelho pregado aos mortos?", "paragrafos": ["Muitos entendem que 4:6 fala de cristãos que ouviram o evangelho em vida e depois morreram. Eles não perderam nada: vivem diante de Deus."]},
+        {"tipo": "texto", "titulo": "O amor cobre pecados", "paragrafos": ["Cobrir não é esconder um crime ou um abuso. É não espalhar as falhas do irmão e estar pronto a perdoar (4:8; Provérbios 10:12)."]},
+        {"tipo": "texto", "titulo": "Sem murmurar", "paragrafos": ["Receber gente dá trabalho e custa comida. Pedro sabe disso, e pede hospitalidade “sem murmurações” (4:9). Os pregadores viajantes dependiam dela (3 João 1:5-8)."]},
+        {"tipo": "tabela", "titulo": "Dois tipos de dom", "colunas": ["Falar", "Servir"], "linhas": [["Ensinar, aconselhar, pregar", "Cozinhar, visitar, consertar"], ["Como as palavras de Deus (4:11)", "Segundo a força que Deus dá (4:11)"], ["Para a glória de Deus (4:11)", "Para a glória de Deus (4:11)"]]},
+        {"tipo": "texto", "titulo": "Administrador, não dono", "paragrafos": ["O dom não é meu. Deus me deu para eu repartir (4:10)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que cobre uma multidão de pecados?", "resposta": "O amor (4:8)."}, {"pergunta": "Para que recebemos dons?", "resposta": "Para servir aos outros (4:10)."}]}
+      ]
+    },
+    {
+      "titulo": "O fogo da prova",
+      "objetivo": "Não ter vergonha do nome de Cristo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 4:12-19"},
+        {"tipo": "cena", "de": "1PE-insulto", "legenda": "Os cristãos são insultados na rua, mas não respondem.", "ref": "4:14"},
+        {"tipo": "texto", "titulo": "Não é estranho", "paragrafos": ["Jesus foi perseguido. Quem anda com ele também pode ser (4:12-13; João 15:20). Pedro ouviu isso do próprio Jesus: Mateus 5:11-12."]},
+        {"tipo": "texto", "titulo": "Sofrer por quê?", "paragrafos": ["Há dois sofrimentos. Um vem do erro: matar, roubar, se meter na vida dos outros (4:15). O outro vem de ser cristão (4:16). Só o segundo é motivo de alegria."]},
+        {"tipo": "texto", "titulo": "Um nome raro", "paragrafos": ["A palavra “cristão” aparece só três vezes na Bíblia: Atos 11:26, Atos 26:28 e aqui (4:16)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Julgados pelo nome", "texto": "Perto do ano 110, Plínio governava a Bitínia e o Ponto, duas das regiões da carta. Ele escreveu ao imperador Trajano e perguntou: devo punir alguém só por ter o nome de cristão?", "fontes": [5]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Era perseguição do governo?", "texto": "Os estudiosos discutem. Pode ter sido oficial, ou pode ter sido o desprezo dos vizinhos: insultos, mentiras e exclusão.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "A quem entregar a vida", "paragrafos": ["Ao “fiel Criador, fazendo o bem” (4:19). Confiar e continuar fazendo o bem: as duas coisas juntas."]},
+        {"tipo": "texto", "titulo": "Lembre dos perseguidos", "paragrafos": ["Ainda hoje há cristãos presos por causa da fé. Ore por eles."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por qual sofrimento não devemos nos envergonhar?", "resposta": "Por sofrer como cristão (4:16)."}, {"pergunta": "Onde começa o julgamento?", "resposta": "Pela casa de Deus (4:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Cuidar do rebanho",
+      "objetivo": "Aprender a liderar como Jesus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 5:1-7"},
+        {"tipo": "cena", "de": "1PE-anciao", "legenda": "O ancião ensina o mais novo a cuidar das ovelhas.", "ref": "5:2-3"},
+        {"tipo": "texto", "titulo": "Pedro não se põe acima", "paragrafos": ["Ele é apóstolo, mas se apresenta como “ancião como eles” (5:1). Quem lidera caminha junto."]},
+        {"tipo": "tabela", "titulo": "Dois jeitos de liderar", "colunas": ["Errado", "Certo"], "linhas": [["Por obrigação (5:2)", "Voluntariamente (5:2)"], ["Por ganância (5:2)", "Com sincera prontidão (5:2)"], ["Dominando (5:3)", "Dando exemplo (5:3)"]]},
+        {"tipo": "texto", "titulo": "O rebanho tem dono", "paragrafos": ["É “o rebanho de Deus” (5:2). O pastor da igreja cuida do que não é dele, e vai prestar contas ao Pastor Principal (5:4)."]},
+        {"tipo": "texto", "titulo": "Uma lembrança da praia", "paragrafos": ["Jesus disse a Pedro três vezes para cuidar das ovelhas (João 21:15-17). Agora Pedro passa a mesma ordem adiante."]},
+        {"tipo": "texto", "titulo": "Vestidos de humildade", "paragrafos": ["“Revestidos de humildade” (5:5) lembra quem põe uma roupa de serviço. Jesus pegou uma toalha e lavou os pés dos discípulos, e também os de Pedro (João 13:4-6)."]},
+        {"tipo": "texto", "titulo": "Jogue sobre ele", "paragrafos": ["“Lançando sobre ele toda a vossa ansiedade” (5:7). O motivo é lindo: “ele tem cuidado de vós”. Veja também Salmos 55:22.", "Quem sofre muito com ansiedade pode orar e também procurar um médico. Uma coisa não tira a outra."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem é o rebanho?", "resposta": "De Deus (5:2)."}, {"pergunta": "O que fazer com a ansiedade?", "resposta": "Lançar sobre Deus (5:7)."}]}
+      ]
+    },
+    {
+      "titulo": "O leão que ruge",
+      "objetivo": "Vigiar, resistir e terminar em paz.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Pedro 5:8-14"},
+        {"tipo": "cena", "de": "1PE-leao", "legenda": "O leão ruge perto do acampamento. Eles ficam juntos.", "ref": "5:8"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Havia leões lá?", "texto": "Sim. O leão asiático viveu no leste da Turquia até o século 19. Os leitores entendiam bem a figura.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Quem o leão procura", "paragrafos": ["A ovelha sozinha, cansada ou distraída. Por isso: sobriedade e vigilância (5:8). Pedro dormiu quando devia vigiar (Mateus 26:40-41). Ele aprendeu."]},
+        {"tipo": "texto", "titulo": "Como resistir", "paragrafos": ["“Firmes na fé” (5:9). E lembrando que não estamos sozinhos: irmãos do mundo todo passam por isso."]},
+        {"tipo": "passos", "titulo": "Quatro coisas que Deus faz", "itens": [{"ref": "5:10", "titulo": "Aperfeiçoa", "texto": "Conserta o que quebrou."}, {"ref": "5:10", "titulo": "Confirma", "texto": "Deixa firme."}, {"ref": "5:10", "titulo": "Fortifica", "texto": "Dá força."}, {"ref": "5:10", "titulo": "Estabelece", "texto": "Põe sobre um bom alicerce."}]},
+        {"tipo": "texto", "titulo": "Os amigos de Pedro", "paragrafos": ["Silvano é o Silas que viajou com Paulo (Atos 15:40). Marcos é chamado de filho (5:13). Quando Pedro saiu da prisão, foi para a casa da mãe de Marcos (Atos 12:12)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Marcos e Pedro", "texto": "A tradição diz que o Evangelho de Marcos guarda a pregação e as lembranças de Pedro.", "fontes": [2]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "A morte de Pedro", "texto": "Segundo a tradição, Pedro morreu em Roma, no tempo do imperador Nero, crucificado de cabeça para baixo.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "A última palavra", "paragrafos": ["A carta fala muito de sofrimento e termina com paz (5:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com o que o diabo é comparado?", "resposta": "Com um leão que ruge (5:8)."}, {"pergunta": "Quem é chamado de filho por Pedro?", "resposta": "Marcos (5:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Pedro lembra o que viveu", "colunas": ["Na carta", "Nos Evangelhos"], "linhas": [["Pedra viva (2:4)", "Mateus 16:18"], ["Os passos de Jesus (2:21)", "Marcos 1:17"], ["Benditos os insultados (4:14)", "Mateus 5:11"], ["Pastorear o rebanho (5:2)", "João 21:16"], ["Roupa de humildade (5:5)", "João 13:4-5"], ["Vigiai (5:8)", "Mateus 26:41"]]},
+        {"tipo": "passos", "titulo": "Seis temas para guardar", "itens": [{"ref": "1:3", "titulo": "Esperança viva", "texto": "Jesus ressuscitou."}, {"ref": "1:16", "titulo": "Santidade", "texto": "Filhos parecidos com o Pai."}, {"ref": "2:9", "titulo": "Povo de Deus", "texto": "Com nome e tarefa."}, {"ref": "2:21", "titulo": "Sofrimento", "texto": "Nos passos de Jesus."}, {"ref": "4:10", "titulo": "Serviço", "texto": "Cada um com o seu dom."}, {"ref": "5:7", "titulo": "Confiança", "texto": "Deus cuida de nós."}]},
+        {"tipo": "passos", "titulo": "Um estudo em cinco encontros", "itens": [{"ref": "1:1-2:3", "titulo": "Esperança e vida nova", "texto": "Que herança ninguém tira?"}, {"ref": "2:4-17", "titulo": "Pedras vivas", "texto": "Quem somos juntos?"}, {"ref": "2:18-3:12", "titulo": "Trabalho e casa", "texto": "Como honrar as pessoas?"}, {"ref": "3:13-4:19", "titulo": "Sofrer fazendo o bem", "texto": "Qual é a razão da sua esperança?"}, {"ref": "5:1-14", "titulo": "O rebanho", "texto": "Que ansiedade você vai entregar?"}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Dê um bloco de montar a cada uma, com o nome dela. Construam uma casa juntos. Falta algum bloco? A casa fica com um buraco. Leia 2:5."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a carta para manter alguém em situação de violência.", "Não diga que todo sofrimento vem da vontade de Deus. Às vezes vem do nosso erro (4:15) ou da maldade dos outros.", "No trecho dos espíritos em prisão, diga o que é claro e admita o que é difícil."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem 2 Pedro, que avisa sobre os falsos mestres e lembra a volta de Jesus (2 Pedro 2:1; 2 Pedro 3:9-10)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "Quem sofre por Cristo tem uma esperança viva (1:3-6)."}, {"pergunta": "Que versículo guardar para os dias difíceis?", "resposta": "“Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós” (5:7)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, First Epistle of Peter", "url": "https://en.wikipedia.org/wiki/First_Epistle_of_Peter"},
+    {"nome": "Wikipédia em inglês, Saint Peter", "url": "https://en.wikipedia.org/wiki/Saint_Peter"},
+    {"nome": "Wikipédia em inglês, Cornerstone", "url": "https://en.wikipedia.org/wiki/Cornerstone"},
+    {"nome": "Wikipédia em inglês, Asiatic lion", "url": "https://en.wikipedia.org/wiki/Asiatic_lion"},
+    {"nome": "Wikipédia em inglês, Pliny the Younger on Christians", "url": "https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians"},
+    {"nome": "Wikipédia em inglês, Slavery in ancient Rome", "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome"},
+    {"nome": "Wikipédia em inglês, Roman hairstyles", "url": "https://en.wikipedia.org/wiki/Roman_hairstyles"}
+  ]
+}
