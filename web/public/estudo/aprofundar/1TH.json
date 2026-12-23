@@ -1,0 +1,181 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber de onde a carta veio e para quem ela foi.",
+      "blocos": [
+        {"tipo": "cena", "de": "1TH-carta", "legenda": "Paulo escreve, com Silvano e Timóteo ao lado.", "ref": "1:1"},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 1:1-3"},
+        {"tipo": "texto", "titulo": "Uma igreja bem nova", "paragrafos": ["Paulo tinha acabado de fundar aquela igreja quando precisou sair às pressas (Atos 17:10). Ele ficou preocupado: será que os novos irmãos iam aguentar a perseguição (3:5)?"]},
+        {"tipo": "texto", "titulo": "Por que ele escreveu", "paragrafos": ["Timóteo foi visitar a igreja e voltou com boas notícias (3:6). Paulo escreve aliviado. Ele agradece, anima e responde a dúvidas, como a tristeza pelos que morreram (4:13)."]},
+        {"tipo": "texto", "titulo": "Quem é Silvano?", "paragrafos": ["É o companheiro que Atos chama de Silas. Ele e Timóteo estavam com Paulo naquela viagem (Atos 17:14)."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-10", "titulo": "Obrigado, Deus", "texto": "A fé deles ficou conhecida por toda parte."}, {"ref": "2:1-3:13", "titulo": "A saudade de Paulo", "texto": "Como ele viveu ali, e a visita de Timóteo."}, {"ref": "4:1-12", "titulo": "Viver para agradar a Deus", "texto": "Pureza, amor e trabalho."}, {"ref": "4:13-5:11", "titulo": "Jesus vai voltar", "texto": "Consolo no luto e vida acordada."}, {"ref": "5:12-28", "titulo": "Conselhos finais", "texto": "Cuidar uns dos outros, orar e agradecer."}]},
+        {"tipo": "tabela", "titulo": "A volta de Jesus em todos os capítulos", "colunas": ["Onde ler", "O que diz"], "linhas": [["(1:10)", "Esperar dos céus o Filho de Deus"], ["(2:19)", "A alegria de Paulo naquele dia"], ["(3:13)", "Corações firmes e santos"], ["(4:16-17)", "O encontro com o Senhor"], ["(5:23)", "Guardados por inteiro até a vinda"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um dos textos mais antigos do Novo Testamento", "texto": "A maioria dos estudiosos coloca a carta entre os anos 49 e 51. Seria então um dos primeiros livros do Novo Testamento a ser escrito. Quase todos concordam que o autor é Paulo.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como se chegou a essa data?", "texto": "Atos diz que Paulo esteve diante de Gálio, em Corinto (Atos 18:12). Uma pedra achada em Delfos, na Grécia, traz uma carta do imperador do ano 52 que fala desse mesmo Gálio.", "fontes": [3]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Corinto ou Atenas?", "texto": "Uma nota antiga no fim da carta diz que ela foi escrita em Atenas. Mas a maioria pensa em Corinto, poucos meses depois da saída de Tessalônica.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem trouxe notícias da igreja?", "resposta": "Timóteo (3:6)."}, {"pergunta": "Que assunto aparece em todos os capítulos?", "resposta": "A volta de Jesus."}]}
+      ]
+    },
+    {
+      "titulo": "Paulo em Tessalônica",
+      "objetivo": "Lembrar, em Atos, como a igreja começou.",
+      "blocos": [
+        {"tipo": "cena", "de": "1TH-cidade", "legenda": "Tessalônica, cidade de porto, com o monte Olimpo ao longe. É uma ideia de como era.", "ref": "1:8"},
+        {"tipo": "mapa", "titulo": "O caminho de Paulo", "area": [17.5, 37.0, 28.5, 41.7], "rotas": [{"nome": "Viagem de Paulo", "cor": "#b5482f", "pontos": [[24.28, 41.01], [22.94, 40.64], [22.2, 40.52], [23.72, 37.98], [22.88, 37.91]]}], "lugares": [{"nome": "Filipos", "em": [24.28, 41.01], "lado": "d"}, {"nome": "Tessalônica", "em": [22.94, 40.64], "lado": "c"}, {"nome": "Bereia", "em": [22.2, 40.52], "lado": "e"}, {"nome": "Atenas", "em": [23.72, 37.98], "lado": "d"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "e"}], "nota": "Mapa simplificado, conforme Atos 17 e 18. As linhas mostram só a ordem das paradas."},
+        {"tipo": "tabela", "titulo": "O que Atos conta", "colunas": ["O que aconteceu", "Onde ler"], "linhas": [["Paulo ensina na sinagoga por três sábados", "Atos 17:2-3"], ["Judeus, muitos gregos e mulheres importantes creem", "Atos 17:4"], ["Um grupo agita a cidade e ataca a casa de Jasão", "Atos 17:5"], ["A acusação: eles dizem que há outro rei, Jesus", "Atos 17:7"], ["Paulo e Silas saem de noite para Bereia", "Atos 17:10"], ["Paulo segue para Atenas, sem Silas e Timóteo", "Atos 17:14-15"], ["Silas e Timóteo o encontram em Corinto", "Atos 18:5"]]},
+        {"tipo": "verso", "ref": "Atos 17:2-4"},
+        {"tipo": "texto", "titulo": "Fé que nasceu na dificuldade", "paragrafos": ["A igreja começou com tumulto e acusações. Por isso Paulo diz que eles receberam a palavra “em meio a muita aflição”, mas com alegria do Espírito Santo (1:6)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade", "texto": "Foi fundada perto do ano 315 antes de Cristo pelo rei Cassandro. Ele deu a ela o nome da esposa, Tessalônica, irmã por parte de pai de Alexandre, o Grande. No tempo de Paulo era a capital da Macedônia romana. Hoje é a segunda maior cidade da Grécia.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Lucas acertou o título", "texto": "Em Atos 17:6, as autoridades são chamadas em grego de “politarcas”. Esse título apareceu em pedras antigas da própria cidade. Uma delas está no Museu Britânico, em Londres.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Quanto tempo Paulo ficou lá?", "paragrafos": ["Atos fala de três sábados na sinagoga (Atos 17:2). Mas talvez tenha sido um pouco mais. Paulo trabalhou para se sustentar (2:9), e os filipenses mandaram ajuda para ele ali mais de uma vez (Filipenses 4:16)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De que acusaram Paulo e Silas?", "resposta": "De dizer que havia outro rei, Jesus (Atos 17:7)."}, {"pergunta": "Para onde eles foram de noite?", "resposta": "Para Bereia (Atos 17:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma fé que se espalhou",
+      "objetivo": "Ver como uma igreja nova virou exemplo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 1:4-10"},
+        {"tipo": "passos", "titulo": "Fé, amor e esperança", "itens": [{"ref": "1:3", "titulo": "A obra da fé", "texto": "Quem crê faz alguma coisa."}, {"ref": "1:3", "titulo": "O trabalho do amor", "texto": "Amar dá trabalho mesmo."}, {"ref": "1:3", "titulo": "A firmeza da esperança", "texto": "Quem espera Jesus não desiste."}]},
+        {"tipo": "texto", "titulo": "As três voltam no fim", "paragrafos": ["Paulo fala das mesmas três palavras em 5:8, como roupa de soldado. É um jeito fácil de guardar a carta."]},
+        {"tipo": "cena", "de": "1TH-idolos", "legenda": "Eles deixaram os ídolos para servir ao Deus vivo.", "ref": "1:9"},
+        {"tipo": "passos", "titulo": "O que é se converter", "itens": [{"ref": "1:9", "titulo": "Deixar", "texto": "Eles largaram os ídolos."}, {"ref": "1:9", "titulo": "Servir", "texto": "Passaram a servir ao Deus vivo e verdadeiro."}, {"ref": "1:10", "titulo": "Esperar", "texto": "Aguardam Jesus, que virá dos céus."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os deuses do Olimpo", "texto": "Os gregos diziam que os seus deuses moravam no monte Olimpo, o mais alto da Grécia, com mais de 2.900 metros.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "Deixar isso custava caro", "paragrafos": ["A religião estava nas festas, nos negócios e na família. Quem parava de adorar os ídolos ficava diferente de todo mundo. Muitos sofreram por parte dos próprios compatriotas (2:14)."]},
+        {"tipo": "texto", "titulo": "E os nossos ídolos?", "paragrafos": ["Ídolo é tudo o que toma o lugar de Deus. Pode ser dinheiro, fama ou até uma pessoa."]},
+        {"tipo": "texto", "titulo": "A notícia correu", "paragrafos": ["A palavra “ressoou” a partir deles (1:8). Tessalônica tinha porto e estrada. Mas o que mais chamou a atenção foi a mudança de vida."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que eles deixaram?", "resposta": "Os ídolos (1:9)."}, {"pergunta": "Quais são as três palavras de 1:3?", "resposta": "Fé, amor e esperança."}]}
+      ]
+    },
+    {
+      "titulo": "Como mãe e como pai",
+      "objetivo": "Aprender com o jeito de Paulo cuidar das pessoas.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 2:3-8"},
+        {"tipo": "cena", "de": "1TH-familia", "legenda": "Suaves como a mãe com o filho, e presentes como o pai que anima.", "ref": "2:7"},
+        {"tipo": "tabela", "titulo": "Como Paulo viveu ali", "colunas": ["O que ele não fez", "O que ele fez"], "linhas": [["Enganar (2:3)", "Falar para agradar a Deus (2:4)"], ["Usar palavras de lisonja (2:5)", "Ser suave, como mãe (2:7)"], ["Buscar dinheiro (2:5)", "Trabalhar noite e dia (2:9)"], ["Buscar elogio (2:6)", "Exortar e consolar, como pai (2:11)"]]},
+        {"tipo": "texto", "titulo": "Dar a própria vida", "paragrafos": ["Paulo não queria só passar uma mensagem. Queria dividir a própria vida com eles (2:8). Quem ensina a Bíblia ensina também com a amizade."]},
+        {"tipo": "cena", "de": "1TH-trabalho", "legenda": "Paulo trabalha à noite para não ser um peso para ninguém.", "ref": "2:9"},
+        {"tipo": "texto", "titulo": "O trabalho de Paulo", "paragrafos": ["Atos diz que o ofício dele era fazer tendas (Atos 18:3). Ele tinha direito de ser sustentado como apóstolo (2:6), mas preferiu trabalhar ali."]},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 2:9-12"},
+        {"tipo": "texto", "titulo": "Para quem lidera", "paragrafos": ["Este capítulo é um bom espelho. Um líder deve ser honesto com dinheiro, carinhoso e não viver atrás de elogio. Quem manda pelo medo não segue o exemplo de Paulo."]},
+        {"tipo": "texto", "titulo": "Cuidado com 2:14-16", "paragrafos": ["Paulo era judeu, e os primeiros cristãos também. Aqui ele fala de pessoas que perseguiram os profetas, Jesus e as igrejas. Ele não fala de todos os judeus.", "Este texto já foi usado para espalhar ódio contra os judeus. Isso é errado. Em Romanos, Paulo mostra um amor enorme pelo seu povo (Romanos 9:1-5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem Paulo compara o seu cuidado?", "resposta": "Com uma mãe (2:7) e com um pai (2:11)."}, {"pergunta": "Por que ele trabalhava noite e dia?", "resposta": "Para não ser um peso para eles (2:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Boas notícias",
+      "objetivo": "Sentir a saudade de Paulo e a alegria da visita de Timóteo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 2:17-20"},
+        {"tipo": "texto", "titulo": "Longe dos olhos, perto do coração", "paragrafos": ["Paulo estava separado deles “em presença, não no coração” (2:17). Ele quis voltar mais de uma vez, mas foi impedido (2:18). Não sabemos como."]},
+        {"tipo": "texto", "titulo": "Timóteo vai no lugar", "paragrafos": ["Paulo não aguentou esperar (3:1). Ficou sozinho em Atenas e mandou Timóteo para fortalecer os irmãos (3:2)."]},
+        {"tipo": "cena", "de": "1TH-timoteo", "legenda": "Timóteo volta com boas notícias da fé e do amor da igreja.", "ref": "3:6"},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 3:6-10"},
+        {"tipo": "texto", "titulo": "Um apóstolo que também sofria", "paragrafos": ["Paulo diz que não podia mais suportar (3:5). Ele teve medo de que tudo tivesse sido perdido. Ter fé não é nunca ficar preocupado. É continuar orando e fazendo o que é possível."]},
+        {"tipo": "texto", "titulo": "“Agora vivemos”", "paragrafos": ["Quando soube que estavam firmes, ele respirou aliviado (3:8). A fé dos novos irmãos consolou o missionário. Todos precisam uns dos outros."]},
+        {"tipo": "texto", "titulo": "Aflição não é castigo", "paragrafos": ["Paulo já tinha avisado que viriam dificuldades (3:4). Quem segue Jesus também sofre. Isso não quer dizer que Deus foi embora."]},
+        {"tipo": "passos", "titulo": "A oração de Paulo", "itens": [{"ref": "3:11", "titulo": "Pelo caminho", "texto": "Que Deus abra a estrada até eles."}, {"ref": "3:12", "titulo": "Pelo amor", "texto": "Que cresça entre eles e por todos."}, {"ref": "3:13", "titulo": "Pelo coração", "texto": "Que esteja firme quando Jesus voltar."}]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em alguém que começou na fé há pouco tempo. Uma visita ou uma mensagem pode ser o Timóteo que essa pessoa precisa."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem Paulo enviou?", "resposta": "Timóteo (3:2)."}, {"pergunta": "O que consolou Paulo?", "resposta": "Saber da fé deles (3:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Uma vida que agrada a Deus",
+      "objetivo": "Entender os conselhos sobre pureza, amor e trabalho.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 4:1-8"},
+        {"tipo": "texto", "titulo": "A vontade de Deus", "paragrafos": ["Muita gente pergunta qual é a vontade de Deus. Aqui está uma resposta clara: a nossa santificação (4:3). Santificação é ser cada vez mais de Deus, por dentro e por fora."]},
+        {"tipo": "texto", "titulo": "O corpo também é de Deus", "paragrafos": ["Paulo pede para fugir do pecado sexual (4:3) e viver em santidade e honra (4:4). E avisa que ninguém deve explorar nem enganar o irmão nesse assunto (4:6). Deus defende quem é usado e ferido."]},
+        {"tipo": "texto", "titulo": "O que é o “vaso”? (4:4)", "paragrafos": ["Uns entendem que é o próprio corpo. Outros, que é a esposa. Nos dois casos, a lição é a mesma: respeito, e não uso."]},
+        {"tipo": "texto", "titulo": "Para quem foi ferido", "paragrafos": ["Quem sofreu abuso não é culpado. O pecado é de quem fez. É certo contar para alguém de confiança e denunciar. No Brasil, o número 100 recebe denúncias de graça. Em perigo na hora, ligue 190."]},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 4:9-12"},
+        {"tipo": "cena", "de": "1TH-maos", "legenda": "Cada um trabalha com as próprias mãos: o carpinteiro, o pescador e a padeira.", "ref": "4:11"},
+        {"tipo": "texto", "titulo": "Ainda mais", "paragrafos": ["Eles já amavam os irmãos (4:10). Mesmo assim, Paulo pede que amem ainda mais. No amor, sempre dá para crescer."]},
+        {"tipo": "texto", "titulo": "Uma vida tranquila", "paragrafos": ["Cuidar da própria vida e trabalhar com as mãos (4:11) também é testemunho. Quem está de fora repara (4:12)."]},
+        {"tipo": "texto", "titulo": "Cuidado", "paragrafos": ["Não use 4:11 para humilhar quem está sem emprego. Paulo fala com quem podia trabalhar. A mesma carta manda apoiar os fracos (5:14)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a vontade de Deus em 4:3?", "resposta": "A nossa santificação."}, {"pergunta": "Por que trabalhar em paz?", "resposta": "Para andar de maneira respeitosa e não depender dos outros (4:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Esperança no luto",
+      "objetivo": "Encontrar consolo na volta de Jesus.",
+      "blocos": [
+        {"tipo": "cena", "de": "1TH-luto", "legenda": "A igreja chora junto, mas com esperança.", "ref": "4:13"},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 4:13-18"},
+        {"tipo": "texto", "titulo": "A dúvida deles", "paragrafos": ["Alguns irmãos tinham morrido. Os outros pensavam: será que eles vão perder a volta de Jesus? Paulo responde que não. Eles vão ressuscitar primeiro (4:16)."]},
+        {"tipo": "texto", "titulo": "Pode chorar", "paragrafos": ["Paulo não proíbe a tristeza. Ele diz para não ficar triste “como os outros que não têm esperança” (4:13). Jesus chorou quando Lázaro morreu (João 11:35)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O luto entre os gregos", "texto": "As mulheres da família lavavam o corpo e lideravam o lamento, com roupas escuras. No terceiro dia, antes de o sol nascer, o cortejo levava o corpo. Famílias ricas até pagavam pessoas para chorar.", "fontes": [7]},
+        {"tipo": "cena", "de": "1TH-vinda", "legenda": "O Senhor desce do céu, e todos os seus se encontram com ele. É só uma ideia: a Bíblia não descreve os detalhes.", "ref": "4:16-17"},
+        {"tipo": "passos", "titulo": "O que Paulo diz que vai acontecer", "itens": [{"ref": "4:16", "titulo": "O Senhor desce do céu", "texto": "Com aclamação, voz de arcanjo e trombeta."}, {"ref": "4:16", "titulo": "Os mortos em Cristo ressuscitam", "texto": "Eles vêm primeiro."}, {"ref": "4:17", "titulo": "Os vivos vão junto", "texto": "Todos se encontram com o Senhor."}, {"ref": "4:17", "titulo": "Para sempre com ele", "texto": "Esse é o centro da promessa."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A visita do rei", "texto": "A palavra grega para “vinda” (4:15) é “parusia”. Ela era usada para a visita de um rei a uma cidade.", "fontes": [5]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O arrebatamento", "texto": "“Seremos arrebatados” (4:17) quer dizer ser levado de repente. Muitas igrejas evangélicas ensinam que isso virá antes de um tempo de grande tribulação. Muitas outras entendem que é o mesmo dia da volta de Jesus. O primeiro ensino, no formato de hoje, ficou conhecido a partir dos anos 1830.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "No que todos concordam", "paragrafos": ["Jesus vai voltar. Os mortos em Cristo vão ressuscitar. E estaremos com ele para sempre. Paulo escreveu isso para consolar (4:18), e não para causar medo nem briga."]},
+        {"tipo": "texto", "titulo": "Ao visitar uma família de luto", "paragrafos": ["Fique perto, ouça e ajude nas coisas simples. Não diga “não chore”. Se a tristeza não deixar a pessoa viver, ela também pode procurar um médico ou psicólogo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem ressuscita primeiro?", "resposta": "Os que morreram em Cristo (4:16)."}, {"pergunta": "Para que servem essas palavras?", "resposta": "Para consolar uns aos outros (4:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Filhos da luz",
+      "objetivo": "Esperar Jesus acordado, sem medo e sem marcar data.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 5:1-6"},
+        {"tipo": "cena", "de": "1TH-ladrao", "legenda": "O ladrão não avisa a hora. Assim também será o dia do Senhor.", "ref": "5:2"},
+        {"tipo": "texto", "titulo": "Ninguém sabe a data", "paragrafos": ["Jesus já tinha usado a figura do ladrão que vem de noite (Mateus 24:43). Por isso, desconfie de quem marca o dia."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Muitas datas já falharam", "texto": "Ao longo da história, muita gente marcou o dia da volta de Jesus. Várias dessas datas já passaram, e nada aconteceu.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Não é para ter medo", "paragrafos": ["O ladrão assusta quem está no escuro. Mas nós somos filhos da luz (5:5). Quem anda com Jesus não será pego de surpresa (5:4)."]},
+        {"tipo": "cena", "de": "1TH-dia", "legenda": "Quem é do dia veste a couraça da fé e do amor, e o capacete da esperança.", "ref": "5:8"},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 5:8-11"},
+        {"tipo": "tabela", "titulo": "Noite e dia", "colunas": ["Noite", "Dia"], "linhas": [["Dormir, sem ligar para Deus (5:6)", "Vigiar (5:6)"], ["Ficar bêbado (5:7)", "Ser sóbrio (5:8)"], ["Falsa segurança (5:3)", "Esperança da salvação (5:8)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O capacete", "texto": "O soldado romano usava um capacete de metal chamado gálea. Havia modelos com proteção para o rosto.", "fontes": [8]},
+        {"tipo": "texto", "titulo": "Uma roupa que vem de Deus", "paragrafos": ["Isaías já falava de Deus vestido de justiça e com o “capacete da salvação” (Isaías 59:17). Mais tarde, a carta aos Efésios fala da armadura completa (Efésios 6:13-17)."]},
+        {"tipo": "texto", "titulo": "O que é vigiar", "paragrafos": ["Não é ficar olhando para o céu nem procurar sinais em toda notícia. É viver cada dia com fé, amor e esperança, e animar os outros (5:11)."]},
+        {"tipo": "texto", "titulo": "Ajuda com a bebida", "paragrafos": ["Quem luta com o álcool precisa de apoio, e não de vergonha. A igreja pode ajudar junto com o posto de saúde e grupos de apoio."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como virá o dia do Senhor?", "resposta": "Como um ladrão de noite (5:2)."}, {"pergunta": "Para que Deus nos destinou?", "resposta": "Para a salvação, e não para a ira (5:9)."}]}
+      ]
+    },
+    {
+      "titulo": "A vida em igreja",
+      "objetivo": "Guardar os conselhos curtos do fim da carta.",
+      "blocos": [
+        {"tipo": "verso", "ref": "1 Tessalonicenses 5:12-15"},
+        {"tipo": "cena", "de": "1TH-cuidado", "legenda": "Consolar quem está desanimado, apoiar o fraco e ter paciência com todos.", "ref": "5:14"},
+        {"tipo": "tabela", "titulo": "Cada pessoa precisa de um cuidado", "colunas": ["Quem", "O que fazer (5:14)"], "linhas": [["Os desordeiros", "Advertir"], ["Os de pouco ânimo", "Consolar"], ["Os fracos", "Apoiar"], ["Todos", "Ter paciência"]]},
+        {"tipo": "texto", "titulo": "Não trate todos igual", "paragrafos": ["Quem está desanimado não precisa de bronca. Precisa de consolo. Antes de falar, descubra como a pessoa está."]},
+        {"tipo": "cena", "de": "1TH-oracao", "legenda": "Alegria, oração e gratidão, todos os dias.", "ref": "5:16-18"},
+        {"tipo": "verso", "ref": "1 Tessalonicenses 5:16-24"},
+        {"tipo": "passos", "titulo": "Três frases para decorar", "itens": [{"ref": "5:16", "titulo": "Alegrai-vos sempre", "texto": "A alegria vem do Senhor, e não só dos dias bons."}, {"ref": "5:17", "titulo": "Orai sem cessar", "texto": "É viver em conversa com Deus, e não falar o dia todo."}, {"ref": "5:18", "titulo": "Agradecei em tudo", "texto": "“Em tudo”, até no dia difícil. O texto não manda chamar o mal de bem."}]},
+        {"tipo": "texto", "titulo": "Ouvir e examinar", "paragrafos": ["Paulo pede duas coisas juntas. Não desprezar as profecias (5:20) e examinar tudo (5:21). Nem rejeitar sem ouvir, nem aceitar sem pensar. Os irmãos de Bereia faziam isso com as Escrituras (Atos 17:11)."]},
+        {"tipo": "texto", "titulo": "Deus cuida da pessoa inteira", "paragrafos": ["Espírito, alma e corpo (5:23). E quem faz isso é o próprio Deus. Ele é fiel e o fará (5:24)."]},
+        {"tipo": "texto", "titulo": "O beijo santo", "paragrafos": ["Era o jeito de cumprimentar com carinho (5:26). Hoje cada lugar tem o seu: aperto de mão, abraço ou sorriso. É bom respeitar quem não quer ser tocado."]},
+        {"tipo": "texto", "titulo": "Lida para todos", "paragrafos": ["Paulo manda ler a carta a todos os irmãos (5:27). Muita gente não sabia ler. A palavra de Deus não era só para alguns."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que fazer com quem está desanimado?", "resposta": "Consolar (5:14)."}, {"pergunta": "O que fazer com o que ouvimos?", "resposta": "Examinar tudo e ficar com o que é bom (5:21)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No Antigo Testamento"], "linhas": [["Deus prova os corações (2:4)", "Jeremias 11:20"], ["Deus nos dá o seu Espírito (4:8)", "Ezequiel 36:27"], ["A trombeta quando Deus desce (4:16)", "Êxodo 19:16"], ["O encontro nas nuvens (4:17)", "Daniel 7:13"], ["O dia do Senhor (5:2)", "Joel 2:1"], ["O capacete da salvação (5:8)", "Isaías 59:17"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:3", "titulo": "Fé, amor e esperança", "texto": "Um resumo da vida cristã."}, {"ref": "2:8", "titulo": "Dividir a vida", "texto": "Ensinar com carinho."}, {"ref": "4:3", "titulo": "Santificação", "texto": "A vontade de Deus para nós."}, {"ref": "4:18", "titulo": "Consolo no luto", "texto": "Jesus vai voltar."}, {"ref": "5:24", "titulo": "Deus é fiel", "texto": "Ele termina o que promete."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“Do que você tem mais saudade?”"}, {"ref": "3:6-8", "titulo": "Leia sobre a notícia", "texto": "Como Paulo ficou?"}, {"ref": "4:13-18", "titulo": "Leia sobre a esperança", "texto": "O que mais consola neste texto?"}, {"ref": "5:14", "titulo": "Leia sobre o cuidado", "texto": "Quem precisa de consolo entre nós?"}, {"titulo": "Feche com um passo", "texto": "Cada um manda uma mensagem de ânimo para alguém ainda hoje."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Ensine 5:16-18 com gestos: um sorriso, mãos juntas e mãos abertas. Depois cada criança diz um motivo para agradecer."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a volta de Jesus para assustar, principalmente crianças. O texto foi escrito para consolar (4:18).", "Não marque datas (5:1-2).", "Fale do arrebatamento com respeito por quem pensa diferente.", "Não diga a quem está triste que falta alegria no Senhor."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Paulo escreveu outra carta para a mesma igreja. Alguns ficaram abalados, pensando que o dia do Senhor já tinha chegado (2 Tessalonicenses 2:1-2). Outros tinham parado de trabalhar (2 Tessalonicenses 3:11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que Paulo fala da volta de Jesus?", "resposta": "Para consolar (4:18)."}, {"pergunta": "Em quem está a nossa segurança?", "resposta": "Em Deus, que é fiel (5:24)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, First Epistle to the Thessalonians", "url": "https://en.wikipedia.org/wiki/First_Epistle_to_the_Thessalonians"},
+    {"nome": "Wikipédia em inglês, Thessaloniki", "url": "https://en.wikipedia.org/wiki/Thessaloniki"},
+    {"nome": "Wikipédia em inglês, Delphi Inscription", "url": "https://en.wikipedia.org/wiki/Delphi_Inscription"},
+    {"nome": "Wikipédia em inglês, Politarch", "url": "https://en.wikipedia.org/wiki/Politarch"},
+    {"nome": "Wikipédia em inglês, Second Coming", "url": "https://en.wikipedia.org/wiki/Second_Coming"},
+    {"nome": "Wikipédia em inglês, Rapture", "url": "https://en.wikipedia.org/wiki/Rapture"},
+    {"nome": "Wikipédia em inglês, Ancient Greek funeral and burial practices", "url": "https://en.wikipedia.org/wiki/Ancient_Greek_funeral_and_burial_practices"},
+    {"nome": "Wikipédia em inglês, Galea (helmet)", "url": "https://en.wikipedia.org/wiki/Galea_(helmet)"},
+    {"nome": "Wikipédia em inglês, Mount Olympus", "url": "https://en.wikipedia.org/wiki/Mount_Olympus"}
+  ]
+}
