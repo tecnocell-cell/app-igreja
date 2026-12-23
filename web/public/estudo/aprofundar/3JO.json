@@ -1,0 +1,137 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Conhecer os três homens da carta.",
+      "blocos": [
+        {"tipo": "cena", "de": "3JO-carta", "legenda": "O ancião escreve ao amigo Gaio. É uma ideia de como foi.", "ref": "1:1"},
+        {"tipo": "verso", "ref": "3 João 1:1-4"},
+        {"tipo": "texto", "titulo": "Uma carta para uma pessoa", "paragrafos": ["2 João fala com a “senhora eleita”. 3 João fala com um homem chamado Gaio. É uma carta pessoal, e nós a lemos por cima do ombro dele."]},
+        {"tipo": "tabela", "titulo": "Três homens", "colunas": ["Quem", "O que fazia"], "linhas": [["Gaio (1:1)", "Abria a casa para os irmãos"], ["Diótrefes (1:9)", "Queria mandar e fechava a porta"], ["Demétrio (1:12)", "Tinha bom testemunho de todos"]]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-4", "titulo": "Alegria", "texto": "Gaio anda na verdade."}, {"ref": "1:5-8", "titulo": "Elogio", "texto": "Ele acolhe os irmãos."}, {"ref": "1:9-11", "titulo": "Problema", "texto": "Diótrefes não recebe ninguém."}, {"ref": "1:12", "titulo": "Exemplo", "texto": "Demétrio é de confiança."}, {"ref": "1:13-14", "titulo": "Despedida", "texto": "Paz e saudações por nome."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A menor de todas", "texto": "No grego, 3 João é o livro mais curto da Bíblia em número de palavras. Tem quase o mesmo tamanho de 2 João. As duas deviam caber em uma folha de papiro cada uma.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem é o ancião?", "texto": "Quase certamente é o mesmo autor de 2 João. A tradição diz que é o apóstolo João. Outros pensam em outro João, chamado “o presbítero”. Não há como ter certeza.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Onde está o nome de Jesus?", "paragrafos": ["A carta não escreve “Jesus” nem “Cristo”. Mas diz que os irmãos partiram “por causa do Nome dele” (1:7). Os primeiros cristãos falavam assim de Jesus (Atos 5:41)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem é a carta?", "resposta": "Para Gaio (1:1)."}, {"pergunta": "Que outros dois homens ela cita?", "resposta": "Diótrefes e Demétrio (1:9, 1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "O amado Gaio",
+      "objetivo": "Ver um homem comum que ajudou muito.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:1-4"},
+        {"tipo": "cena", "de": "3JO-relato", "legenda": "Os irmãos contam à igreja o que Gaio fez por eles.", "ref": "1:3"},
+        {"tipo": "texto", "titulo": "Quatro vezes amado", "paragrafos": ["O ancião chama Gaio de “amado” em 1:1, 1:2, 1:5 e 1:11. Não tem vergonha de dizer o que sente."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "É o Gaio de outra carta?", "texto": "O nome aparece em outros lugares: um Gaio foi batizado por Paulo em Corinto (1 Coríntios 1:14), outro era de Derbe (Atos 20:4). O nome era usado por várias pessoas. Não há prova de que algum deles seja este.", "fontes": [1]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Gaio e Demétrio, bispos", "texto": "Um livro antigo, as Constituições Apostólicas, diz que Gaio foi bispo em Pérgamo e que Demétrio foi bispo em Filadélfia. Não há apoio mais antigo para isso.", "fontes": [1]},
+        {"tipo": "verso", "ref": "3 João 1:2"},
+        {"tipo": "cena", "de": "3JO-saude", "legenda": "O ancião ora pela saúde do amigo.", "ref": "1:2"},
+        {"tipo": "texto", "titulo": "Saúde do corpo e da alma", "paragrafos": ["O ancião deseja que o corpo de Gaio esteja tão bem quanto a alma dele (1:2). Orar pela saúde de um amigo é bom e bíblico."]},
+        {"tipo": "texto", "titulo": "Isto é promessa de riqueza?", "paragrafos": ["Não. É um desejo carinhoso, como dizemos “espero que você esteja bem”. O texto não promete dinheiro nem saúde a todo crente. Paulo, Timóteo e Epafrodito ficaram doentes (Filipenses 2:27, 1 Timóteo 5:23)."]},
+        {"tipo": "texto", "titulo": "Uma pergunta séria", "paragrafos": ["E se o seu corpo estivesse como a sua alma está hoje? Estaria forte ou fraco?"]},
+        {"tipo": "texto", "titulo": "A maior alegria", "paragrafos": ["“Ouvir que meus filhos andam na verdade” (1:4). O ancião não se alegra com fama nem com número. Ele se alegra com gente fiel."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o ancião deseja a Gaio?", "resposta": "Que esteja bem e tenha saúde (1:2)."}, {"pergunta": "Qual é a maior alegria dele?", "resposta": "Ouvir que os filhos andam na verdade (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "A casa aberta",
+      "objetivo": "Aprender com a hospitalidade de Gaio.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:5-6"},
+        {"tipo": "cena", "de": "3JO-gaio", "legenda": "Gaio recebe irmãos que ele nem conhecia.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "Até os de fora", "paragrafos": ["Gaio ajudava os irmãos, “inclusive aos forasteiros” (1:5). Receber amigo é fácil. Ele recebia quem não conhecia."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Receber bem era um dever", "texto": "Entre os gregos, tratar bem o viajante era uma obrigação. O dono da casa dava banho, comida e bebida, e ajudava o hóspede a seguir com segurança.", "fontes": [2]},
+        {"tipo": "tabela", "titulo": "O que Gaio dava", "colunas": ["O irmão precisava de", "Gaio podia dar"], "linhas": [["Descanso", "Cama e água"], ["Força", "Comida"], ["Proteção", "Uma casa segura"], ["Seguir viagem", "O necessário para o caminho"]]},
+        {"tipo": "texto", "titulo": "De modo digno de Deus", "paragrafos": ["O pedido é tratar os irmãos “de modo digno” (1:6). Não é dar a sobra. É fazer como se Jesus estivesse na porta: “Quem vos recebe, recebe a mim” (Mateus 10:40)."]},
+        {"tipo": "texto", "titulo": "Não precisa ser rico", "paragrafos": ["Um copo de água fria não fica sem recompensa (Mateus 10:42). Uma casa simples com amor vale mais que uma casa grande e fechada."]},
+        {"tipo": "texto", "titulo": "Com cuidado", "paragrafos": ["Hospitalidade também pede bom senso. Confira quem é a pessoa, e não coloque crianças em risco. A igreja pode ajudar junto."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Convide para uma refeição alguém que é novo na igreja."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A quem Gaio ajudava?", "resposta": "Aos irmãos, inclusive aos forasteiros (1:5)."}, {"pergunta": "Como ele devia ajudar?", "resposta": "De modo digno de Deus (1:6)."}]}
+      ]
+    },
+    {
+      "titulo": "Partir pelo Nome",
+      "objetivo": "Entender como todos ajudam a missão.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:7-8"},
+        {"tipo": "cena", "de": "3JO-partida", "legenda": "Os irmãos saem para anunciar Jesus. Quem fica ajuda.", "ref": "1:7-8"},
+        {"tipo": "texto", "titulo": "Quem eram eles?", "paragrafos": ["Irmãos que viajavam para falar de Jesus. Saíram “sem nada aceitar dos gentios” (1:7). Assim ninguém podia dizer que pregavam por dinheiro."]},
+        {"tipo": "texto", "titulo": "Então, quem ajuda?", "paragrafos": ["A própria igreja. “Portanto devemos acolher tais pessoas” (1:8). Quem anuncia o Evangelho pode viver dessa ajuda (1 Coríntios 9:14)."]},
+        {"tipo": "texto", "titulo": "Cooperadores da verdade", "paragrafos": ["Quem hospeda trabalha junto com quem prega (1:8). Gaio talvez nunca tenha viajado. Mesmo assim, fazia parte da missão."]},
+        {"tipo": "passos", "titulo": "Quatro jeitos de participar", "itens": [{"titulo": "Orar", "texto": "Diga o nome do missionário a Deus."}, {"titulo": "Contribuir", "texto": "Pouco ou muito, com alegria."}, {"titulo": "Receber", "texto": "Uma cama, uma carona, um almoço."}, {"titulo": "Ir", "texto": "Alguns são chamados para partir."}]},
+        {"tipo": "tabela", "titulo": "As duas cartas juntas", "colunas": ["2 João", "3 João"], "linhas": [["Quem nega Jesus chega à porta", "Quem serve a Jesus chega à porta"], ["Não o receba (2 João 1:10)", "Acolha (1:8)"], ["Quem ajuda participa do mal (2 João 1:11)", "Quem ajuda coopera com a verdade (1:8)"]]},
+        {"tipo": "texto", "titulo": "A diferença", "paragrafos": ["Não é simpatia, sotaque ou roupa. É a verdade sobre Jesus."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Descubra o nome de um missionário que a sua igreja apoia. Mande uma mensagem de ânimo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por causa de quem eles partiram?", "resposta": "Por causa do Nome dele, de Jesus (1:7)."}, {"pergunta": "O que somos quando acolhemos?", "resposta": "Cooperadores da verdade (1:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Diótrefes",
+      "objetivo": "Reconhecer o perigo de querer mandar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:9-10"},
+        {"tipo": "cena", "de": "3JO-diotrefes", "legenda": "Diótrefes fecha a porta para os irmãos.", "ref": "1:10"},
+        {"tipo": "texto", "titulo": "O que ele queria", "paragrafos": ["Ser “o comandante deles” (1:9). A palavra grega fala de quem gosta de ser o primeiro."]},
+        {"tipo": "passos", "titulo": "Aonde o orgulho leva", "itens": [{"ref": "1:9", "titulo": "Quer ser o primeiro", "texto": "Tudo gira em volta dele."}, {"ref": "1:9", "titulo": "Não ouve", "texto": "Não recebe nem o ancião."}, {"ref": "1:10", "titulo": "Fala mal", "texto": "Usa palavras maliciosas."}, {"ref": "1:10", "titulo": "Fecha a porta", "texto": "Não recebe os irmãos."}, {"ref": "1:10", "titulo": "Castiga", "texto": "Expulsa quem quer ajudar."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Qual era o problema?", "texto": "O ancião não acusa Diótrefes de ensinar mentiras. A briga parece ser por autoridade. Alguém pode ter a doutrina certa e o coração errado.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome dele", "texto": "Em grego, Diótrefes quer dizer “alimentado por Zeus”. Era um nome pouco comum.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "O jeito de Jesus", "paragrafos": ["“Quem entre vós quiser ser grande, seja vosso servidor” (Marcos 10:43). Na igreja, liderar é servir."]},
+        {"tipo": "texto", "titulo": "O que o ancião faz", "paragrafos": ["Ele não responde com fofoca. Avisa que vai pessoalmente tratar do assunto (1:10). O mal precisa ser enfrentado, com verdade e às claras."]},
+        {"tipo": "texto", "titulo": "Se você vive isso", "paragrafos": ["Há líder que manda, humilha e expulsa quem discorda. Isso não é o plano de Deus. Procure ajuda com irmãos maduros. Se houver crime, procure também a polícia."]},
+        {"tipo": "texto", "titulo": "Olhe para dentro", "paragrafos": ["É fácil ver Diótrefes nos outros. Pergunte: eu aceito quando não sou o primeiro?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Diótrefes buscava?", "resposta": "Ser o comandante da igreja (1:9)."}, {"pergunta": "O que ele fazia com quem ajudava os irmãos?", "resposta": "Expulsava da igreja (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Imite o bem",
+      "objetivo": "Escolher bons exemplos.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:11-12"},
+        {"tipo": "cena", "de": "3JO-imitar", "legenda": "A criança aprende a servir vendo o pai servir.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "Todos imitam alguém", "paragrafos": ["A pergunta não é se você imita, mas quem. “Não imites o mal, mas sim o bem” (1:11). Paulo dizia: “Sede meus imitadores, como eu também sou de Cristo” (1 Coríntios 11:1)."]},
+        {"tipo": "texto", "titulo": "Quem faz o bem é de Deus", "paragrafos": ["Fazer o bem não compra a salvação. Mostra de quem somos filhos. É a mesma ideia de 1 João 3:10."]},
+        {"tipo": "cena", "de": "3JO-demetrio", "legenda": "Todos falam bem de Demétrio.", "ref": "1:12"},
+        {"tipo": "tabela", "titulo": "Diótrefes e Demétrio", "colunas": ["Diótrefes", "Demétrio"], "linhas": [["Quer aparecer (1:9)", "É reconhecido (1:12)"], ["Fala mal dos outros (1:10)", "Falam bem dele (1:12)"], ["Fecha a porta (1:10)", "Anda na verdade (1:12)"]]},
+        {"tipo": "texto", "titulo": "Três testemunhas", "paragrafos": ["Demétrio tinha o testemunho de todos, da própria verdade e do ancião (1:12). A vida dele combinava com o que ele cria."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma carta de recomendação", "texto": "Demétrio devia ser um dos irmãos que viajavam. É provável que a carta servisse para apresentá-lo a Gaio. Cartas assim eram comuns na igreja antiga.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escreva o nome de alguém que imita Jesus. Diga a essa pessoa que ela é um exemplo para você."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que devemos imitar?", "resposta": "O bem (1:11)."}, {"pergunta": "Quem dava testemunho de Demétrio?", "resposta": "Todos, a própria verdade e o ancião (1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Cada um por nome",
+      "objetivo": "Ver a igreja como uma família de amigos.",
+      "blocos": [
+        {"tipo": "verso", "ref": "3 João 1:13-14"},
+        {"tipo": "cena", "de": "3JO-amigos", "legenda": "O ancião chega e saúda cada um. É uma ideia de como seria.", "ref": "1:14"},
+        {"tipo": "texto", "titulo": "Tinta e pena", "paragrafos": ["O ancião tinha mais a dizer, mas queria falar face a face (1:13-14). Ele disse quase a mesma coisa em 2 João 1:12."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A pena da época", "texto": "Era feita de um caniço, uma planta de lugar úmido. A ponta era amolecida na água, cortada com faca e rachada para segurar a tinta. Era o instrumento mais usado para escrever em papiro.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Paz seja contigo", "paragrafos": ["É uma saudação antiga dos judeus. Jesus ressuscitado disse “Paz seja convosco” aos discípulos (João 20:19)."]},
+        {"tipo": "texto", "titulo": "Os amigos", "paragrafos": ["A carta chama os irmãos de “amigos” (1:14). Jesus também: “eu vos chamo de amigos” (João 15:15)."]},
+        {"tipo": "texto", "titulo": "Cada um por nome", "paragrafos": ["Não é “um abraço a todos”. É um por um (1:14). O bom pastor chama as ovelhas pelo nome (João 10:3)."]},
+        {"tipo": "passos", "titulo": "Para lembrar os nomes", "itens": [{"titulo": "Repita", "texto": "Diga o nome na conversa."}, {"titulo": "Anote", "texto": "Escreva depois do culto."}, {"titulo": "Ore", "texto": "Quem ora por alguém não esquece o nome."}]},
+        {"tipo": "texto", "titulo": "Ninguém é número", "paragrafos": ["Uma igreja pode crescer muito. Mesmo assim, cada pessoa precisa de alguém que saiba o seu nome e sinta a sua falta."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o ancião desejou a Gaio no fim?", "resposta": "Paz (1:14)."}, {"pergunta": "Como os amigos deviam ser saudados?", "resposta": "Cada um por nome (1:14)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:4", "titulo": "Alegria", "texto": "Filhos que andam na verdade."}, {"ref": "1:5", "titulo": "Hospitalidade", "texto": "Acolher até quem não conheço."}, {"ref": "1:8", "titulo": "Missão", "texto": "Todos cooperam."}, {"ref": "1:9", "titulo": "Orgulho", "texto": "O perigo de querer ser o primeiro."}, {"ref": "1:11", "titulo": "Exemplo", "texto": "Imitar o bem."}]},
+        {"tipo": "tabela", "titulo": "A carta e outros textos", "colunas": ["Em 3 João", "Em outro livro"], "linhas": [["Acolher (1:8)", "Hebreus 13:2"], ["Partir pelo Nome (1:7)", "Atos 13:2-3"], ["Querer ser o primeiro (1:9)", "Marcos 10:42-45"], ["Fazer o bem (1:11)", "1 João 3:10"], ["Chamar por nome (1:14)", "João 10:3"]]},
+        {"tipo": "passos", "titulo": "Um estudo em três encontros", "itens": [{"ref": "1:1-8", "titulo": "Gaio", "texto": "A quem eu posso abrir a porta?"}, {"ref": "1:9-10", "titulo": "Diótrefes", "texto": "Quando eu quero mandar?"}, {"ref": "1:11-14", "titulo": "Demétrio", "texto": "O que as pessoas diriam de mim?"}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Faça uma porta de papelão. Uma criança bate, e outra decide como receber. Mostre o jeito de Diótrefes e o jeito de Gaio. Depois leia 1:11."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 1:2 para prometer riqueza ou cura.", "Não chame de Diótrefes todo líder que diz “não”. Às vezes, dizer não é cuidar.", "Não use a carta para expor uma pessoa da igreja. Siga o caminho de Mateus 18:15."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem Judas. Ela pede que a igreja lute pela fé, porque homens falsos entraram no meio dela (Judas 1:3-4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "Abra a porta para quem serve a Deus e imite o bem (1:8, 1:11)."}, {"pergunta": "Que versículo guardar?", "resposta": "“Amado, não imites o mal, mas sim o bem” (1:11)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Third Epistle of John", "url": "https://en.wikipedia.org/wiki/Third_Epistle_of_John"},
+    {"nome": "Wikipédia em inglês, Xenia (Greek)", "url": "https://en.wikipedia.org/wiki/Xenia_(Greek)"},
+    {"nome": "Wikipédia em inglês, Diotrephes", "url": "https://en.wikipedia.org/wiki/Diotrephes"},
+    {"nome": "Wikipédia em inglês, Reed pen", "url": "https://en.wikipedia.org/wiki/Reed_pen"}
+  ]
+}
