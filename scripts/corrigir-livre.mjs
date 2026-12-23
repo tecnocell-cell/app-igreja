@@ -795,11 +795,26 @@ const A_MAO = [
     ["1PE", 4, 4, "^Como eles estranham vós não agirdes como eles, que correm em busca da extrema devassidão, por isso", "Eles estranham que vós não ajais como eles, que correm em busca da extrema devassidão, e por isso"],
     ["1PE", 4, 12, "estivesse vos acontecendo", "vos estivesse acontecendo"],
     ["1PE", 4, 13, "de sua glória vos", "de sua glória, vos"],
+    ["2PE", 1, 2, "vos seja multiplicada", "vos sejam multiplicadas"],
+    ["2PE", 1, 3, "^Como seu divino poder ele tem nos dado", "Com o seu divino poder ele nos tem dado"],
+    ["2PE", 1, 5, "a vossa fé virtude", "à vossa fé, virtude"],
+    ["2PE", 1, 13, "de vos despertar", "vos despertar"],
+    ["2PE", 1, 15, "capazes de ter lembrança", "capazes de ter sempre lembrança"],
+    ["2PE", 1, 17, "tendo sido lhe enviada", "tendo-lhe sido enviada"],
+    ["2PE", 2, 3, "vos farão de mercadoria com palavras falsamente inventadas; sobre os quais desde muito tempo não está a condenação sem efeito", "farão de vós mercadoria com palavras falsamente inventadas; sobre os quais desde muito tempo a condenação não está sem efeito"],
+    ["2PE", 3, 8, "^Mas amados, desta uma coisa", "Mas, amados, esta uma coisa"],
+    ["2PE", 3, 16, "em duas as", "em todas as"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "2PE 1:3": [0, 9, 6, 1, 3, 4, 2, 10, 13, 14, 15, 17, 8, 19, "the", 22, 23, 26, 25, "through", 28, 29, 30],
+  "2PE 1:15": [2, 0, 1, 13, 12, 8, 4, "", 6, 7, "", 15, 14, "to make"],
+  "2PE 1:17": [5, 0, 1, 2, 3, 6, 7, 8, 14, 12, 10, 13, 15, "the", 16, 17, "The", 22, 20, "", 21, 18, 19, 23, 24, 25, 26],
+  "2PE 2:3": [0, 1, 2, 10, 9, 6, 7, 14, 18, 19, 17, 20, 22, 24, "", 26, 25, 27, 28],
+  "2PE 3:8": [3, 0, 2, 5, 6, "you", 1, 7, 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 22, 21],
+  "2PE 3:16": [0, 1, 2, 3, 4, 6, 8, "in", 9, 10, 11, 12, 14, 15, 18, 16, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 39, 38],
   "1PE 1:8": [1, 2, 4, 7, "on", 17, 14, 10, 13, 16, 15, 20, 22, 23, 24, 25],
   "1PE 2:12": [4, 6, 5, 7, 8, 9, 2, 3, 10, 13, 14, 15, 18, 19, 21, 30, 31, 33, 34, 37, 26, "", 28, 22, 23, 25],
   "1PE 2:20": [1, "for", 2, "if", 10, "and", 7, 5, 11, 12, 14, 19, 18, 20, 21, 23, 24, 25],
