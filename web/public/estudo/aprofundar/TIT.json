@@ -1,0 +1,160 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu, para quem e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "TIT-creta", "legenda": "Paulo parte, e Tito fica em Creta. É uma ideia de como foi.", "ref": "1:5"},
+        {"tipo": "verso", "ref": "Tito 1:1-5"},
+        {"tipo": "texto", "titulo": "Uma tarefa que ficou pela metade", "paragrafos": ["Paulo esteve em Creta com Tito e foi embora. Tito ficou para “pôr em ordem as coisas que estavam faltando” (1:5). A carta explica como fazer isso."]},
+        {"tipo": "texto", "titulo": "Uma carta pequena e forte", "paragrafos": ["São só 3 capítulos e 46 versículos. Dá para ler tudo em menos de dez minutos."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-4", "titulo": "Saudação", "texto": "Deus não pode mentir."}, {"ref": "1:5-9", "titulo": "Líderes", "texto": "Um retrato de quem cuida da igreja."}, {"ref": "1:10-16", "titulo": "Enganadores", "texto": "Gente que fala bem e vive mal."}, {"ref": "2:1-10", "titulo": "Cada pessoa", "texto": "Velhos, moças, rapazes e servos."}, {"ref": "2:11-3:8", "titulo": "A graça", "texto": "Por que vale a pena viver assim."}, {"ref": "3:9-15", "titulo": "Recados", "texto": "O que evitar e quem ajudar."}]},
+        {"tipo": "texto", "titulo": "A palavra que se repete", "paragrafos": ["“Boas obras” aparece várias vezes (2:7, 2:14, 3:8, 3:14). Mas atenção: elas não salvam (3:5). São o fruto de quem já foi salvo."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Paulo mesmo?", "texto": "A carta diz que sim (1:1), e essa é a visão tradicional. Alguns estudiosos acham que outra pessoa a escreveu depois da morte dele, por causa das palavras e do estilo. Outros lembram que Paulo podia usar um secretário para escrever.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Quando Paulo esteve em Creta?", "paragrafos": ["Atos conta que o navio dele passou por Creta, quando ia preso para Roma (Atos 27:8). Ali não aparece Tito, nem trabalho com igrejas. Por isso, muitos pensam em outra viagem, depois do fim de Atos."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde Tito ficou?", "resposta": "Em Creta (1:5)."}, {"pergunta": "As boas obras salvam?", "resposta": "Não. A salvação vem da misericórdia de Deus (3:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Quem foi Tito",
+      "objetivo": "Conhecer o ajudante que resolvia problemas.",
+      "blocos": [
+        {"tipo": "cena", "de": "TIT-ler", "legenda": "Tito lê a carta de Paulo em Creta. É uma ideia de como foi.", "ref": "1:4"},
+        {"tipo": "verso", "ref": "Gálatas 2:1-3"},
+        {"tipo": "texto", "titulo": "Um grego na equipe", "paragrafos": ["Tito era grego, não era judeu. Foi a Jerusalém com Paulo, e ninguém o obrigou a se circuncidar (Gálatas 2:3). A vida dele mostrava que a salvação é para todos os povos."]},
+        {"tipo": "texto", "titulo": "Filho na fé", "paragrafos": ["Paulo o chama de “verdadeiro filho, segundo a fé em comum” (1:4). É quase o mesmo que ele diz de Timóteo."]},
+        {"tipo": "tabela", "titulo": "O que sabemos de Tito", "colunas": ["O fato", "Onde ler"], "linhas": [["Consolou Paulo com sua chegada", "2 Coríntios 7:6"], ["Era companheiro e cooperador", "2 Coríntios 8:23"], ["Ajudou na oferta para os pobres", "2 Coríntios 8:6"], ["Organizou as igrejas de Creta", "Tito 1:5"], ["Foi para a Dalmácia", "2 Timóteo 4:10"]]},
+        {"tipo": "texto", "titulo": "Ele não aparece em Atos", "paragrafos": ["O livro de Atos não cita o nome de Tito. Tudo o que sabemos dele vem das cartas de Paulo."]},
+        {"tipo": "mapa", "titulo": "Os lugares de Tito", "area": [11, 29.5, 39, 46], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "e"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "e"}, {"nome": "Macedônia", "em": [24.28, 41.01], "lado": "c"}, {"nome": "Creta", "em": [24.95, 35.06], "lado": "b"}, {"nome": "Dalmácia", "em": [16.6, 43.6], "lado": "d"}, {"nome": "Nicópolis", "em": [20.73, 39.01], "lado": "e"}], "nota": "Mapa simplificado. São lugares ligados a Tito nas cartas de Paulo. Macedônia e Dalmácia são regiões."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Creta no tempo de Roma", "texto": "Creta é uma ilha grande do mar Mediterrâneo. Os romanos a conquistaram uns 60 anos antes de Jesus nascer. Ela formava uma província junto com Cirene, no norte da África, e a capital era Gortina.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "O Evangelho já tinha chegado lá?", "paragrafos": ["No dia de Pentecostes havia cretenses em Jerusalém ouvindo a pregação (Atos 2:11). Talvez alguns tenham levado a notícia para casa. A Bíblia não conta."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O fim da vida de Tito", "texto": "A tradição diz que ele foi o primeiro bispo de Creta e que morreu idoso, em Gortina. Lá ainda se veem as ruínas de uma igreja do século 6 com o nome dele.", "fontes": [2, 6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Tito era judeu ou grego?", "resposta": "Grego (Gálatas 2:3)."}, {"pergunta": "Como Paulo o chamava?", "resposta": "De verdadeiro filho (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Líderes na cidade",
+      "objetivo": "Ver o que se espera de quem cuida da igreja.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 1:5-9"},
+        {"tipo": "cena", "de": "TIT-presbiteros", "legenda": "Tito escolhe presbíteros de cidade em cidade.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "Presbítero e supervisor", "paragrafos": ["O texto fala de presbíteros (1:5) e logo depois de supervisor (1:7). Parece ser a mesma função. “Presbítero” quer dizer “mais velho”, e “supervisor” é quem cuida e vigia. Em outras Bíblias, aparece “bispo”."]},
+        {"tipo": "texto", "titulo": "A casa é de Deus", "paragrafos": ["O líder é “administrador da casa de Deus” (1:7). Administrador cuida do que é de outro. A igreja não é dele."]},
+        {"tipo": "tabela", "titulo": "Retrato de um bom líder", "colunas": ["Como ele é", "Como ele não é"], "linhas": [["Hospitaleiro (1:8)", "Arrogante (1:7)"], ["Ama o que é bom (1:8)", "Fácil de irar (1:7)"], ["Moderado e justo (1:8)", "Beberrão (1:7)"], ["Tem domínio próprio (1:8)", "Agressivo (1:7)"], ["Firme na palavra (1:9)", "Ganancioso (1:7)"]]},
+        {"tipo": "texto", "titulo": "Comece pela família", "paragrafos": ["Antes de olhar para o púlpito, Paulo olha para a casa (1:6). É ali que a vida de verdade aparece."]},
+        {"tipo": "texto", "titulo": "E se um filho se desvia?", "paragrafos": ["O texto é difícil. “Filhos fiéis” (1:6) pode ser “filhos que creem” ou “filhos leais”. As igrejas aplicam isso de jeitos diferentes. Não use o versículo para ferir pais que sofrem."]},
+        {"tipo": "texto", "titulo": "Duas tarefas", "paragrafos": ["O líder exorta com a boa doutrina e mostra o erro (1:9). Só animar não basta. Só corrigir também não."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Ore por quem lidera sua igreja. Escolha uma qualidade da lista e peça a mesma coisa para você."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem é a casa que o líder administra?", "resposta": "De Deus (1:7)."}, {"pergunta": "O que ele deve reter firme?", "resposta": "A fiel palavra (1:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Palavras vazias",
+      "objetivo": "Reconhecer quem ensina por interesse.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 1:10-16"},
+        {"tipo": "cena", "de": "TIT-engano", "legenda": "Um enganador fala por dinheiro, e uma família inteira se confunde.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "O estrago dentro de casa", "paragrafos": ["Eles transtornavam “casas inteiras” (1:11). As igrejas se reuniam em casas, e um falso mestre podia desmontar uma família e um grupo de uma vez."]},
+        {"tipo": "texto", "titulo": "Por que ensinavam?", "paragrafos": ["“Por causa da ganância” (1:11). Uma boa pergunta para fazer de qualquer mestre: o que ele ganha com isso?"]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O profeta de Creta", "texto": "Escritores cristãos antigos dizem que a frase de 1:12 é de Epimênides, um poeta de Creta que viveu uns 600 anos antes de Jesus. Já circulavam muitas lendas sobre ele, como a de ter dormido 57 anos em uma caverna.", "fontes": [3, 4]},
+        {"tipo": "texto", "titulo": "Paulo está xingando um povo?", "paragrafos": ["Ele repete um ditado que um cretense disse do próprio povo. E o alvo é curar: “para que sejam sãos na fé” (1:13). Entre os mesmos cretenses, Tito ia achar homens justos e santos para liderar (1:8).", "Não use este versículo para falar mal de um povo."]},
+        {"tipo": "texto", "titulo": "Tudo é puro para os puros", "paragrafos": ["A conversa é sobre regras humanas (1:14), como as de comida. Quem tem o coração limpo não se suja com isso. A frase não libera o pecado."]},
+        {"tipo": "texto", "titulo": "A prova está na vida", "paragrafos": ["“Declaram que conhecem a Deus, mas com as obras eles o negam” (1:16). A boca diz uma coisa, e a vida diz outra."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense: se alguém só visse o que eu faço, sem me ouvir, saberia que eu conheço a Deus?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que os enganadores ensinavam?", "resposta": "Por ganância (1:11)."}, {"pergunta": "Como eles negavam a Deus?", "resposta": "Com as obras (1:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Cada pessoa importa",
+      "objetivo": "Ver que todos aprendem e todos ensinam.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 2:1-10"},
+        {"tipo": "cena", "de": "TIT-idades", "legenda": "As mais velhas ensinam as mais novas a cuidar da família.", "ref": "2:3-4"},
+        {"tipo": "passos", "titulo": "Um recado para cada um", "itens": [{"ref": "2:2", "titulo": "Homens idosos", "texto": "Sóbrios, firmes na fé, no amor e na paciência."}, {"ref": "2:3", "titulo": "Mulheres idosas", "texto": "Mestras do que é bom."}, {"ref": "2:4-5", "titulo": "Moças", "texto": "Amor à família e vida pura."}, {"ref": "2:6", "titulo": "Rapazes", "texto": "Moderação."}, {"ref": "2:7-8", "titulo": "Tito", "texto": "Exemplo de boas obras."}]},
+        {"tipo": "texto", "titulo": "Idoso não é aposentado da fé", "paragrafos": ["As mulheres mais velhas são “instrutoras daquilo que é bom” (2:3). Quem já viveu muito tem muito para ensinar."]},
+        {"tipo": "cena", "de": "TIT-jovens", "legenda": "Tito trabalha com os rapazes e ensina pelo exemplo.", "ref": "2:6-7"},
+        {"tipo": "texto", "titulo": "Só um pedido para os rapazes", "paragrafos": ["Moderação (2:6). É ter domínio de si. Quem aprende isso cedo evita muita dor."]},
+        {"tipo": "texto", "titulo": "Sobre 2:5", "paragrafos": ["No mundo de Paulo, a casa era o principal lugar de trabalho da mulher. O texto valoriza esse cuidado. Ele não diz que é pecado trabalhar fora, e a mulher elogiada em Provérbios comprava, plantava e vendia (Provérbios 31:16-24).", "Sujeição não é aceitar violência. O marido deve amar a esposa como Cristo amou a igreja (Efésios 5:25)."]},
+        {"tipo": "texto", "titulo": "Sobre os servos (2:9-10)", "paragrafos": ["Eram pessoas escravizadas. Paulo fala de como viver a fé naquela situação, e não diz que a escravidão é boa. Escravizar alguém é pecado e é crime."]},
+        {"tipo": "texto", "titulo": "Enfeitar o Evangelho", "paragrafos": ["A vida deles podia “adornar” a doutrina de Deus (2:10). Adornar é enfeitar. Uma vida honesta deixa a mensagem mais bonita de ver, até na vida de quem não tinha poder nenhum."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Junte duas idades. Se você é mais novo, peça um conselho a um idoso. Se é mais velho, convide um jovem para conversar."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que as mulheres idosas devem ensinar?", "resposta": "O que é bom (2:3-4)."}, {"pergunta": "Como Tito devia ensinar?", "resposta": "Também pelo exemplo (2:7)."}]}
+      ]
+    },
+    {
+      "titulo": "A graça que ensina",
+      "objetivo": "Entender que a graça perdoa e também educa.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 2:11-15"},
+        {"tipo": "cena", "de": "TIT-graca", "legenda": "A graça de Deus chegou para todos.", "ref": "2:11"},
+        {"tipo": "tabela", "titulo": "A graça no tempo", "colunas": ["Quando", "O que acontece"], "linhas": [["Ontem", "Ela se manifestou em Jesus (2:11)"], ["Hoje", "Ela nos ensina a viver (2:12)"], ["Amanhã", "Esperamos a volta de Jesus (2:13)"]]},
+        {"tipo": "texto", "titulo": "A graça é professora", "paragrafos": ["Muita gente pensa que graça é poder fazer qualquer coisa. Paulo diz o contrário: ela nos ensina a dizer não ao mal e sim ao bem (2:12)."]},
+        {"tipo": "passos", "titulo": "Três jeitos de viver", "itens": [{"ref": "2:12", "titulo": "Sóbria", "texto": "Comigo mesmo: domínio próprio."}, {"ref": "2:12", "titulo": "Justa", "texto": "Com os outros: honestidade."}, {"ref": "2:12", "titulo": "Devota", "texto": "Com Deus: amor e respeito."}]},
+        {"tipo": "cena", "de": "TIT-esperanca", "legenda": "Uma família espera com alegria a volta de Jesus.", "ref": "2:13"},
+        {"tipo": "texto", "titulo": "Uma esperança feliz", "paragrafos": ["“Bem-aventurada” quer dizer “feliz” (2:13). A volta de Jesus não é para dar pavor a quem crê."]},
+        {"tipo": "texto", "titulo": "Quem é Jesus?", "paragrafos": ["Paulo escreve “grande Deus e nosso Salvador Jesus Cristo” (2:13). Muitos leem este versículo como uma das afirmações mais claras de que Jesus é Deus."]},
+        {"tipo": "texto", "titulo": "Ele se deu por nós", "paragrafos": ["Para libertar e para purificar (2:14). Jesus tira do mal e forma um povo que gosta de fazer o bem."]},
+        {"tipo": "texto", "titulo": "“A todos os homens”", "paragrafos": ["A graça se manifestou para todo tipo de gente (2:11). O contexto acabou de falar de velhos, moças, rapazes e escravos."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que a graça nos ensina?", "resposta": "A deixar o mal e viver de maneira sóbria, justa e devota (2:12)."}, {"pergunta": "O que nós esperamos?", "resposta": "A volta gloriosa de Jesus (2:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Antes e depois",
+      "objetivo": "Saber o que éramos e o que Deus fez.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 3:1-3"},
+        {"tipo": "cena", "de": "TIT-antes", "legenda": "Antes: “odiando uns aos outros”.", "ref": "3:3"},
+        {"tipo": "texto", "titulo": "Bom cidadão", "paragrafos": ["O cristão respeita as autoridades e está pronto para o bem (3:1). Ele não insulta ninguém (3:2). Isso vale na rua, na fila e na internet."]},
+        {"tipo": "texto", "titulo": "E se a autoridade mandar fazer o mal?", "paragrafos": ["Aí vale o que Pedro disse: é mais necessário obedecer a Deus do que às pessoas (Atos 5:29)."]},
+        {"tipo": "texto", "titulo": "Nós também", "paragrafos": ["Por que ter paciência com os outros? “Porque nós também éramos tolos” (3:3). Quem lembra do próprio passado não despreza ninguém."]},
+        {"tipo": "verso", "ref": "Tito 3:4-8"},
+        {"tipo": "cena", "de": "TIT-banho", "legenda": "O banho do novo nascimento, em um desenho simbólico.", "ref": "3:5"},
+        {"tipo": "tabela", "titulo": "Como Deus nos salvou", "colunas": ["Não foi por", "Foi por"], "linhas": [["Obras de justiça nossas (3:5)", "Misericórdia dele (3:5)"], ["Mérito", "Graça (3:7)"], ["Esforço sozinho", "Renovação do Espírito Santo (3:5)"]]},
+        {"tipo": "texto", "titulo": "O banho do novo nascimento (3:5)", "paragrafos": ["É uma figura de limpeza e vida nova. Muitos cristãos ligam a frase ao batismo. Uns entendem que ele faz parte do novo nascimento. Outros, que ele é um sinal do que o Espírito já fez.", "Siga o ensino da sua igreja e respeite quem entende diferente."]},
+        {"tipo": "texto", "titulo": "Derramado com fartura", "paragrafos": ["Deus não dá o Espírito em gotas. Ele “derramou abundantemente” (3:6)."]},
+        {"tipo": "texto", "titulo": "De perdidos a herdeiros", "paragrafos": ["Quem era escravo de maus desejos (3:3) agora é herdeiro da vida eterna (3:7)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que devemos ter paciência com os outros?", "resposta": "Porque nós também já fomos tolos (3:3)."}, {"pergunta": "Por que Deus nos salvou?", "resposta": "Por sua misericórdia (3:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Últimos recados",
+      "objetivo": "Escolher o que é útil e ajudar quem viaja.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tito 3:9-11"},
+        {"tipo": "cena", "de": "TIT-disputa", "legenda": "Uns discutem. Tito prefere cuidar de quem precisa.", "ref": "3:8-9"},
+        {"tipo": "texto", "titulo": "Duas listas", "paragrafos": ["As boas obras são “boas e proveitosas” (3:8). As discussões tolas não ajudam ninguém (3:9). Antes de entrar em uma discussão, pergunte: isso vai ajudar alguém?"]},
+        {"tipo": "texto", "titulo": "Primeira e segunda repreensão", "paragrafos": ["A pessoa que divide a igreja recebe dois avisos antes de ser afastada (3:10). Jesus também ensinou a conversar primeiro (Mateus 18:15-17). Afastar é o último passo."]},
+        {"tipo": "verso", "ref": "Tito 3:12-15"},
+        {"tipo": "cena", "de": "TIT-viagem", "legenda": "A igreja de Creta ajuda Zenas e Apolo a seguir viagem.", "ref": "3:13"},
+        {"tipo": "tabela", "titulo": "Quem aparece no fim", "colunas": ["Pessoa", "O que sabemos"], "linhas": [["Artemas", "Só aparece aqui (3:12)"], ["Tíquico", "Levou cartas de Paulo (Efésios 6:21)"], ["Zenas", "Especialista na Lei (3:13)"], ["Apolo", "Falava bem e conhecia as Escrituras (Atos 18:24)"]]},
+        {"tipo": "mapa", "titulo": "De Creta a Nicópolis", "area": [17, 33.5, 29.5, 41.5], "rotas": [{"nome": "Caminho possível de Tito", "cor": "#b5482f", "pontos": [[24.95, 35.06], [22.6, 36.1], [20.6, 37.6], [20.73, 39.01]]}], "lugares": [{"nome": "Creta", "em": [24.95, 35.06], "lado": "b"}, {"nome": "Nicópolis", "em": [20.73, 39.01], "lado": "d"}, {"nome": "Corinto", "em": [22.88, 37.91], "lado": "d"}], "nota": "Mapa simplificado. A carta não descreve o caminho. Só diz que Paulo esperava Tito em Nicópolis (3:12)."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Nicópolis, a cidade da vitória", "texto": "O nome quer dizer isso mesmo. O imperador Augusto, quando ainda se chamava Otaviano, fundou a cidade depois de vencer a batalha de Áccio. Ficava na costa oeste da Grécia e tinha um porto movimentado.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Inverno não era tempo de navegar", "paragrafos": ["O mar ficava perigoso, e as pessoas esperavam em um porto (Atos 27:9-12). Por isso Paulo planejou onde passar o inverno (3:12)."]},
+        {"tipo": "texto", "titulo": "Ajuda com nome e endereço", "paragrafos": ["“Para que nada lhes falte” (3:13). Boa obra é coisa concreta: comida, dinheiro da passagem, um lugar para dormir."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Tito devia evitar?", "resposta": "Questões tolas e discussões (3:9)."}, {"pergunta": "Quem ia viajar?", "resposta": "Zenas e Apolo (3:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No Antigo Testamento"], "linhas": [["Deus não pode mentir (1:2)", "Números 23:19"], ["Um povo particular de Deus (2:14)", "Êxodo 19:5"], ["Salvos sem ser por nossa justiça (3:5)", "Deuteronômio 9:5"], ["O Espírito derramado (3:6)", "Joel 2:28"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:2", "titulo": "Deus é verdadeiro", "texto": "Ele não pode mentir."}, {"ref": "1:9", "titulo": "Doutrina", "texto": "Reter firme a palavra."}, {"ref": "2:12", "titulo": "Graça", "texto": "Ela ensina a viver."}, {"ref": "3:5", "titulo": "Misericórdia", "texto": "Ela nos salvou."}, {"ref": "3:14", "titulo": "Boas obras", "texto": "O fruto de quem crê."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que alguém mais velho ensinou a você?”"}, {"ref": "1:5", "titulo": "Situe a história", "texto": "Mostre Creta no mapa e a tarefa de Tito."}, {"ref": "2:1-8", "titulo": "Leia os recados", "texto": "Qual deles é para a sua idade?"}, {"ref": "2:11-14", "titulo": "Leia sobre a graça", "texto": "O que ela nos ensina?"}, {"ref": "3:3-8", "titulo": "Feche com o antes e o depois", "texto": "Cada um escolhe uma boa obra para fazer na semana."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Leve uma bacia com água e um pano sujo. Lave o pano e fale da vida nova que Deus dá. Depois, planejem juntos uma ajuda para alguém."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 1:12 para falar mal de um povo.", "Não use 2:5 para prender ou diminuir mulheres.", "Não ensine as boas obras como preço da salvação.", "Não chame de rebelde (3:10) quem só tem uma dúvida."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem Filemom, a mais curta das cartas de Paulo. Ela fala de perdão entre um senhor e o escravo que virou irmão (Filemom 1:16)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus não pode fazer?", "resposta": "Mentir (1:2)."}, {"pergunta": "Para que Jesus se deu por nós?", "resposta": "Para nos libertar e formar um povo zeloso de boas obras (2:14)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to Titus", "url": "https://en.wikipedia.org/wiki/Epistle_to_Titus"},
+    {"nome": "Wikipédia em inglês, Saint Titus", "url": "https://en.wikipedia.org/wiki/Saint_Titus"},
+    {"nome": "Wikipédia em inglês, Epimenides", "url": "https://en.wikipedia.org/wiki/Epimenides"},
+    {"nome": "Wikipédia em inglês, Epimenides paradox", "url": "https://en.wikipedia.org/wiki/Epimenides_paradox"},
+    {"nome": "Wikipédia em inglês, Crete and Cyrenaica", "url": "https://en.wikipedia.org/wiki/Crete_and_Cyrenaica"},
+    {"nome": "Wikipédia em inglês, Gortyn", "url": "https://en.wikipedia.org/wiki/Gortyn"},
+    {"nome": "Wikipédia em inglês, Nicopolis", "url": "https://en.wikipedia.org/wiki/Nicopolis"}
+  ]
+}
