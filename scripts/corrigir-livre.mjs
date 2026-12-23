@@ -784,11 +784,27 @@ const A_MAO = [
     ["JAM", 5, 4, "chegaram os ouvidos", "chegaram aos ouvidos"],
     ["JAM", 5, 11, "considerarmos", "consideramos"],
     ["JAM", 5, 19, "^Irmãos se", "Irmãos, se"],
+    ["1PE", 1, 8, "não estejais o vendo", "não o estejais vendo"],
+    ["1PE", 2, 12, "um bom comportamento vosso entre os pagãos; para que, naquilo que de vós, como de malfeitores, falam mal,", "bom o vosso comportamento entre os pagãos; para que, naquilo em que falam mal de vós, como de malfeitores,"],
+    ["1PE", 2, 13, "^Portanto sujeitai", "Portanto, sujeitai"],
+    ["1PE", 2, 19, "experimente dores", "experimenta dores"],
+    ["1PE", 2, 20, "isso é a Deus", "isso é agradável a Deus"],
+    ["1PE", 2, 21, "deixando- nos", "deixando-nos"],
+    ["1PE", 3, 8, "tenhais amor", "tende amor"],
+    ["1PE", 3, 16, "naquilo que falam", "naquilo em que falam"],
+    ["1PE", 4, 4, "^Como eles estranham vós não agirdes como eles, que correm em busca da extrema devassidão, por isso", "Eles estranham que vós não ajais como eles, que correm em busca da extrema devassidão, e por isso"],
+    ["1PE", 4, 12, "estivesse vos acontecendo", "vos estivesse acontecendo"],
+    ["1PE", 4, 13, "de sua glória vos", "de sua glória, vos"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "1PE 1:8": [1, 2, 4, 7, "on", 17, 14, 10, 13, 16, 15, 20, 22, 23, 24, 25],
+  "1PE 2:12": [4, 6, 5, 7, 8, 9, 2, 3, 10, 13, 14, 15, 18, 19, 21, 30, 31, 33, 34, 37, 26, "", 28, 22, 23, 25],
+  "1PE 2:20": [1, "for", 2, "if", 10, "and", 7, 5, 11, 12, 14, 19, 18, 20, 21, 23, 24, 25],
+  "1PE 4:4": [16, 17, 1, 4, 9, 3, 10, 12, "same", "", 14, 13, 18],
+  "1PE 4:12": [0, 1, 2, 3, 8, 9, 4, 10, 12, 11, 7, 13, 16, 17, 19],
   "JAM 1:13": [0, 3, 4, "that", 7, "", 8, 6, "", 9, 10, "unable to be tempted", 12, 15, 13, 16, 18, 21],
   "JAM 3:10": [0, "the", 1, 2, 3, 4, 5, 6, 10, 11, 8, 7, 9, 13, 12],
   "JAM 4:5": [0, 1, 5, 4, 6, 7, 8, 16, 17, 15, 9, 10, 11, 12, 13, 14],
