@@ -753,11 +753,22 @@ const A_MAO = [
     ["TIT", 3, 9, "e às genealogias e discussões, e às disputas quanto à Lei, porque elas são inúteis e vás", "as genealogias e discussões, e as disputas quanto à Lei, porque elas são inúteis e vãs"],
     ["TIT", 3, 10, "rejeita\\[-o\\]\\.", "rejeita[-o],"],
     ["TIT", 3, 14, "a se dedicarem", "a se dedicar"],
+    ["PHM", 1, 5, "e a fé que", "e da fé que"],
+    ["PHM", 1, 15, "talvez por isso que ele", "talvez por isso ele"],
+    ["PHM", 1, 16, "muito mais de ti", "muito mais para ti"],
+    ["PHM", 1, 20, "^Assim, irmão", "Sim, irmão"],
+    ["PHM", 1, 21, "confiança de tua", "confiança em tua"],
+    ["PHM", 1, 25, "Cirsto", "Cristo"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "PHM 1:5": [1, 3, 2, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21],
+  "PHM 1:16": [0, 2, 5, 6, 8, 11, 16, 15, 17, 19, 21, 20, 22, 24, 25, 26, 27, 28, 29, 30],
+  "PHM 1:20": [0, 1, 3, 8, 6, 9, 10, 11, 12, "", 13, 14, 15],
+  "PHM 1:21": [1, 2, 4, 3, 7, 6, 8, 9, 12, 13, 15, 17, 11],
+  "PHM 1:25": [0, 1, 2, 4, 3, 5, 6, 8, "", 10, 9, 11, 15, 16, 12, 13, 14, 19, 21, 20],
   "1TH 2:10": [0, 4, 1, "the", 2, 6, 8, "and", 9, 10, 11, 18, 19, 20, 17],
   "1TH 3:4": ["And", 0, 1, "with", 4, 3, 6, 5, 9, 10, 11, 12, "also", 13, 14, 16],
   "1TH 3:5": [0, 1, 7, "no longer", 6, 9, 10, 8, 11, "the", 14, 13, "lest", "perhaps", 22, 20, 18, 19, 23, "in", 29, "may be", 24, 26, 25],
