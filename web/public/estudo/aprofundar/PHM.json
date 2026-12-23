@@ -1,0 +1,122 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu, para quem e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHM-carta", "legenda": "Paulo escreve com a própria mão. É uma ideia de como foi.", "ref": "1:19"},
+        {"tipo": "verso", "ref": "Filemom 1:1-3"},
+        {"tipo": "texto", "titulo": "Uma carta sobre uma pessoa", "paragrafos": ["Paulo está preso (1:1). Ele escreve a Filemom, um amigo que tem uma igreja em casa (1:2). O assunto é Onésimo, que tinha saído da casa de Filemom e agora está voltando (1:10-12)."]},
+        {"tipo": "texto", "titulo": "A mais curta de Paulo", "paragrafos": ["São 25 versículos, em um só capítulo. Dá para ler tudo em três minutos. Leia inteira antes de continuar."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-3", "titulo": "Saudação", "texto": "De um preso para um amigo."}, {"ref": "1:4-7", "titulo": "Gratidão", "texto": "Filemom é conhecido pelo amor."}, {"ref": "1:8-14", "titulo": "O pedido", "texto": "Paulo pede, não manda."}, {"ref": "1:15-17", "titulo": "A novidade", "texto": "De servo a irmão amado."}, {"ref": "1:18-22", "titulo": "A conta", "texto": "Paulo se oferece para pagar."}, {"ref": "1:23-25", "titulo": "Despedida", "texto": "Cinco amigos mandam saudações."}]},
+        {"tipo": "texto", "titulo": "Irmã da carta aos Colossenses", "paragrafos": ["As duas cartas citam quase as mesmas pessoas: Onésimo, Epafras, Marcos, Aristarco, Demas, Lucas e Arquipo (Colossenses 4:9-17). Por isso, muitos pensam que elas viajaram juntas."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Foi Paulo mesmo?", "texto": "Aqui quase todos concordam. Esta é uma das sete cartas que os estudiosos aceitam como escritas por Paulo.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Em que prisão?", "texto": "A carta não diz a cidade. As opções mais citadas são Roma e Cesareia. A data fica entre os anos 57 e 62, mais ou menos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem recebeu a carta?", "resposta": "Filemom, com Ápia, Arquipo e a igreja da casa (1:1-2)."}, {"pergunta": "Sobre quem Paulo escreve?", "resposta": "Onésimo (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "A casa de Filemom",
+      "objetivo": "Conhecer as pessoas da história.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Filemom 1:4-7"},
+        {"tipo": "cena", "de": "PHM-casa", "legenda": "A igreja reunida na casa de Filemom. É uma ideia de como foi.", "ref": "1:2"},
+        {"tipo": "tabela", "titulo": "Quem é quem", "colunas": ["Pessoa", "O que sabemos"], "linhas": [["Filemom", "Amado e cooperador de Paulo (1:1)"], ["Ápia", "Amada, talvez esposa de Filemom (1:2)"], ["Arquipo", "Companheiro de batalha (1:2)"], ["Onésimo", "Chamado de filho por Paulo (1:10)"], ["Timóteo", "Está com Paulo (1:1)"], ["Epafras", "Preso com Paulo (1:23)"]]},
+        {"tipo": "texto", "titulo": "Onde ficava?", "paragrafos": ["A carta não diz a cidade. Mas Onésimo e Arquipo aparecem na carta aos Colossenses, e Paulo diz que Onésimo “é um de vós” (Colossenses 4:9). Por isso, quase todos pensam em Colossos."]},
+        {"tipo": "mapa", "titulo": "De Roma a Colossos", "area": [8.5, 30, 38, 45.5], "rotas": [{"nome": "Caminho possível de Onésimo", "cor": "#b5482f", "pontos": [[12.48, 41.89], [17.5, 38.2], [22.5, 36.2], [27.34, 37.94], [29.26, 37.79]]}], "lugares": [{"nome": "Roma", "em": [12.48, 41.89], "lado": "c"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "c"}, {"nome": "Colossos", "em": [29.26, 37.79], "lado": "d"}, {"nome": "Cesareia", "em": [34.89, 32.5], "lado": "e"}], "nota": "Mapa simplificado. A linha mostra o caminho de volta, se Paulo estava em Roma. Se ele estava em Cesareia, o caminho era outro."},
+        {"tipo": "texto", "titulo": "Igreja em casa", "paragrafos": ["No começo, os cristãos não tinham prédios. Eles se reuniam nas casas (Romanos 16:5). Quem tinha uma casa maior abria a porta."]},
+        {"tipo": "texto", "titulo": "Um homem que alivia", "paragrafos": ["Paulo elogia Filemom porque ele aliviou o coração dos irmãos (1:7). Guarde essa palavra. No fim, Paulo pede: “alivia meus sentimentos no Senhor” (1:20)."]},
+        {"tipo": "texto", "titulo": "Uma carta lida por todos", "paragrafos": ["Paulo escreve a Filemom, mas cumprimenta a igreja toda (1:2). O pedido não ficou escondido. Todos iam ver o que ele faria."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Alguém fica aliviado quando você chega? Pense em uma pessoa que você pode aliviar nesta semana."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde a igreja se reunia?", "resposta": "Na casa de Filemom (1:2)."}, {"pergunta": "Por que Paulo elogia Filemom?", "resposta": "Pelo amor e pela fé dele (1:5-7)."}]}
+      ]
+    },
+    {
+      "titulo": "A fuga e o encontro",
+      "objetivo": "Ver como Onésimo conheceu Jesus.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHM-fuga", "legenda": "Onésimo vai embora de casa. A carta não conta os detalhes.", "ref": "1:15"},
+        {"tipo": "texto", "titulo": "O que a carta diz", "paragrafos": ["Onésimo se separou de Filemom por um tempo (1:15). Antes, ele era “inútil” para Filemom (1:11). Talvez tenha causado um prejuízo (1:18)."]},
+        {"tipo": "texto", "titulo": "O que a carta não diz", "paragrafos": ["Ela não conta por que ele saiu, se roubou alguma coisa, nem como achou Paulo. Quando contar a história, diga “talvez”."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Ele era um escravo fugido?", "texto": "É a explicação mais comum, e muito antiga. Um estudioso moderno propôs outra: que os dois seriam irmãos de sangue brigados. Outros estudiosos responderam que o texto não aponta para isso (1:16).", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O perigo de fugir", "texto": "No Império Romano, havia gente cuja tarefa era caçar escravos fugidos. Escravos tratados como criminosos podiam ser acorrentados e marcados no corpo.", "fontes": [4]},
+        {"tipo": "verso", "ref": "Filemom 1:10-11"},
+        {"tipo": "cena", "de": "PHM-encontro", "legenda": "Na prisão de Paulo, Onésimo encontra Jesus.", "ref": "1:10"},
+        {"tipo": "texto", "titulo": "Filho gerado na prisão", "paragrafos": ["“Meu filho Onésimo, ao qual eu gerei durante minhas prisões” (1:10). Quer dizer que ele creu em Jesus por meio de Paulo. A cadeia virou lugar de vida nova."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um nome que virou brincadeira", "texto": "Onésimo quer dizer “útil”. Paulo brinca com isso: aquele que era inútil agora faz jus ao nome (1:11).", "fontes": [2]},
+        {"tipo": "texto", "titulo": "Ninguém é inútil para Deus", "paragrafos": ["A sociedade via Onésimo como uma ferramenta. Paulo viu um filho."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que quer dizer Onésimo?", "resposta": "Útil."}, {"pergunta": "Onde ele creu em Jesus?", "resposta": "Com Paulo, na prisão (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Um pedido por amor",
+      "objetivo": "Aprender a pedir sem forçar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Filemom 1:8-14"},
+        {"tipo": "cena", "de": "PHM-caminho", "legenda": "Onésimo volta com a carta. Tíquico viaja com ele.", "ref": "1:12"},
+        {"tipo": "texto", "titulo": "Paulo podia mandar", "paragrafos": ["Ele mesmo diz que tinha confiança para dar uma ordem (1:8). Mas escolheu outro caminho: “por amor eu te peço” (1:9)."]},
+        {"tipo": "tabela", "titulo": "Dois jeitos de conseguir algo", "colunas": ["Mandando", "Pedindo por amor"], "linhas": [["Por obrigação (1:14)", "De livre vontade (1:14)"], ["Usa o cargo", "Fala como velho e preso (1:9)"], ["Obedece por fora", "Muda por dentro"]]},
+        {"tipo": "texto", "titulo": "Meu próprio coração", "paragrafos": ["Paulo chama Onésimo de “meus mais íntimos sentimentos” (1:12). Mandar Onésimo embora era como mandar um pedaço dele mesmo."]},
+        {"tipo": "texto", "titulo": "Por que ele voltou?", "paragrafos": ["Paulo gostaria de ficar com ele (1:13). Mas havia uma relação quebrada para consertar. A fé não apaga o passado. Ela dá coragem para enfrentar."]},
+        {"tipo": "texto", "titulo": "Quem levou a carta?", "paragrafos": ["Colossenses conta que Onésimo viajou com Tíquico (Colossenses 4:7-9). Paulo não o deixou enfrentar isso sozinho."]},
+        {"tipo": "texto", "titulo": "Isto não é regra para vítimas", "paragrafos": ["Ninguém deve usar esta carta para mandar uma pessoa maltratada de volta para quem a maltrata. A Lei de Moisés mandava acolher o escravo que fugia, e não o devolver (Deuteronômio 23:15-16). Aqui, Paulo pede uma recepção de irmão e fica de fiador.", "Quem sofre violência deve buscar proteção e ajuda."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Antes de dar uma ordem em casa ou na igreja, tente pedir com amor e explicar o motivo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Paulo preferiu pedir?", "resposta": "Por amor, para que o bem fosse de livre vontade (1:9 e 1:14)."}, {"pergunta": "Quem Paulo mandou de volta?", "resposta": "Onésimo (1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Mais que um servo",
+      "objetivo": "Ver o que o Evangelho faz com as pessoas.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Filemom 1:15-17"},
+        {"tipo": "cena", "de": "PHM-abraco", "legenda": "Filemom recebe Onésimo como irmão. É o que Paulo pediu.", "ref": "1:17"},
+        {"tipo": "texto", "titulo": "A frase mais forte da carta", "paragrafos": ["“Não mais como a um servo, mas sim mais que um servo, [como] a um amado irmão” (1:16). E isso “tanto na carne como no Senhor”. Vale na igreja e na vida de todo dia."]},
+        {"tipo": "texto", "titulo": "Recebe-o como a mim", "paragrafos": ["Como Filemom receberia Paulo? Com festa, abraço e o melhor lugar da mesa. É assim que ele devia receber Onésimo (1:17)."]},
+        {"tipo": "cena", "de": "PHM-irmaos", "legenda": "Os dois na mesma mesa: já não é senhor e servo.", "ref": "1:16"},
+        {"tipo": "texto", "titulo": "Paulo pediu a liberdade dele?", "paragrafos": ["Ele não usa a palavra “liberdade”. Mas diz “não mais como a um servo” (1:16), e que Filemom fará “ainda mais” do que ele pede (1:21). Muitos entendem que era isso."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "E a escravidão?", "texto": "Paulo não faz na carta um julgamento sobre a escravidão em si. Quase ninguém no Império Romano falava em acabar com ela. Mesmo assim, a carta muda por dentro a relação entre senhor e servo.", "fontes": [1, 4]},
+        {"tipo": "texto", "titulo": "O que a Bíblia nos ensina hoje", "paragrafos": ["Todas as pessoas são imagem de Deus (Gênesis 1:27). Em Cristo, “não há servo nem livre” (Gálatas 3:28). Quem rouba a liberdade dos outros está na lista dos pecadores (1 Timóteo 1:10).", "Escravizar alguém é pecado e é crime."]},
+        {"tipo": "texto", "titulo": "Deus no meio da bagunça", "paragrafos": ["“Talvez por isso” (1:15). Paulo não diz que a fuga foi boa. Ele diz, com cuidado, que Deus pode tirar o bem até de uma separação."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Filemom devia receber Onésimo?", "resposta": "Como a um irmão amado, como se fosse o próprio Paulo (1:16-17)."}, {"pergunta": "Paulo teve certeza do motivo da separação?", "resposta": "Não. Ele disse “talvez” (1:15)."}]}
+      ]
+    },
+    {
+      "titulo": "Põe na minha conta",
+      "objetivo": "Entender o perdão que custa.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Filemom 1:18-22"},
+        {"tipo": "cena", "de": "PHM-conta", "legenda": "A dívida riscada e a assinatura de Paulo.", "ref": "1:18-19"},
+        {"tipo": "texto", "titulo": "Alguém paga", "paragrafos": ["Perdoar não é fingir que não houve prejuízo. Paulo reconhece o dano e diz: “eu pagarei” (1:19). Ele assina de próprio punho, como quem assume uma dívida."]},
+        {"tipo": "tabela", "titulo": "Um retrato do Evangelho", "colunas": ["Na carta", "Com Jesus"], "linhas": [["Onésimo devia (1:18)", "Nós devíamos (Colossenses 2:14)"], ["Paulo não devia nada", "Jesus não tinha pecado (2 Coríntios 5:21)"], ["“Põe na minha conta” (1:18)", "Ele levou os nossos pecados (1 Pedro 2:24)"], ["“Recebe-o como a mim” (1:17)", "Somos recebidos por causa dele (Efésios 1:6)"]]},
+        {"tipo": "texto", "titulo": "Cuidado com a comparação", "paragrafos": ["A carta não diz que Paulo representa Jesus. Mas quem foi perdoado aprende a agir como Jesus."]},
+        {"tipo": "texto", "titulo": "Uma lembrança com jeito", "paragrafos": ["“Para eu não te dizer que tu me deves a ti mesmo” (1:19). Filemom também tinha recebido muito por meio de Paulo. Quem foi perdoado pode perdoar."]},
+        {"tipo": "cena", "de": "PHM-quarto", "legenda": "A família prepara um quarto para Paulo.", "ref": "1:22"},
+        {"tipo": "texto", "titulo": "Prepara um lugar", "paragrafos": ["Paulo esperava ser solto e fazer uma visita (1:22). O pedido é carinhoso. E também dizia: eu vou ver como ficou."]},
+        {"tipo": "texto", "titulo": "Como terminou?", "paragrafos": ["A Bíblia não conta. Mas a carta foi guardada e copiada. Muitos acham que isso é sinal de que Filemom disse sim."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O bispo Onésimo", "texto": "Perto do ano 107, Inácio de Antioquia escreveu sobre um bispo de Éfeso chamado Onésimo. Pode ser o mesmo homem, mas não há certeza.", "fontes": [2]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O fim de Filemom", "texto": "Uma tradição antiga conta que Filemom, Ápia, Arquipo e Onésimo morreram por causa da fé em Colossos, no tempo de Nero.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo disse sobre a dívida?", "resposta": "Põe na minha conta (1:18)."}, {"pergunta": "O que Filemom devia preparar?", "resposta": "Um lugar para Paulo ficar (1:22)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o resto da Bíblia", "colunas": ["Na carta", "Em outro livro"], "linhas": [["Um servo vira irmão (1:16)", "José perdoa os irmãos (Gênesis 45:4-15)"], ["Alguém fica de fiador (1:18)", "Judá se oferece por Benjamim (Gênesis 44:32-33)"], ["Uma volta para casa (1:12)", "O filho que voltou (Lucas 15:20)"], ["Perdão entre irmãos (1:17)", "Colossenses 3:13"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:6", "titulo": "Fé que reparte", "texto": "A fé aparece no bem que faz."}, {"ref": "1:9", "titulo": "Pedir por amor", "texto": "Melhor que mandar."}, {"ref": "1:11", "titulo": "Vida nova", "texto": "O inútil agora é útil."}, {"ref": "1:16", "titulo": "Irmãos", "texto": "A igreja é uma família."}, {"ref": "1:18", "titulo": "Perdão", "texto": "Alguém assume a conta."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Leia a carta inteira", "texto": "São só 25 versículos. Leiam em voz alta."}, {"ref": "1:8-11", "titulo": "Fale de Onésimo", "texto": "O que mudou na vida dele?"}, {"ref": "1:15-17", "titulo": "Ponha-se no lugar de Filemom", "texto": "O que você faria? O que é difícil aqui?"}, {"ref": "1:18-19", "titulo": "Fale da conta", "texto": "Quem já pagou por você?"}, {"titulo": "Feche com um passo", "texto": "Com quem você precisa fazer as pazes? O que pode fazer nesta semana?"}]},
+        {"tipo": "texto", "titulo": "Com teatro", "paragrafos": ["Escolha três pessoas: Paulo, Onésimo e Filemom. Leiam a carta na chegada de Onésimo à porta. Parem antes da resposta e perguntem ao grupo: o que Filemom vai dizer?"]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Escreva uma dívida em um papel. Depois, outra pessoa escreve por cima: “Põe na minha conta”. Rasguem o papel juntos e falem de Jesus."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a carta para defender a escravidão.", "Não mande uma vítima de volta ao perigo em nome do perdão.", "Não diga como certo que Onésimo roubou. A carta diz “se” (1:18)."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem Hebreus, uma carta maior, que mostra como Jesus é superior a tudo o que veio antes (Hebreus 1:1-4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é o pedido principal da carta?", "resposta": "“Recebe-o como a mim” (1:17)."}, {"pergunta": "Que palavra resume a mudança de Onésimo?", "resposta": "De servo a irmão (1:16)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to Philemon", "url": "https://en.wikipedia.org/wiki/Epistle_to_Philemon"},
+    {"nome": "Wikipédia em inglês, Onesimus", "url": "https://en.wikipedia.org/wiki/Onesimus"},
+    {"nome": "Wikipédia em inglês, Philemon (biblical figure)", "url": "https://en.wikipedia.org/wiki/Philemon_(biblical_figure)"},
+    {"nome": "Wikipédia em inglês, Slavery in ancient Rome", "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome"}
+  ]
+}
