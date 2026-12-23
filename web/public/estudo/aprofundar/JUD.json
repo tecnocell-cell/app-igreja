@@ -1,0 +1,189 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu e por quê.",
+      "blocos": [
+        {"tipo": "cena", "de": "JUD-carta", "legenda": "Judas escreve uma carta urgente. É uma ideia de como foi.", "ref": "1:3"},
+        {"tipo": "verso", "ref": "Judas 1:1-3"},
+        {"tipo": "texto", "titulo": "Não é Judas Iscariotes", "paragrafos": ["Judas era um nome comum. Este é “irmão de Tiago” (1:1). O traidor já tinha morrido (Mateus 27:5)."]},
+        {"tipo": "texto", "titulo": "Irmão de Jesus?", "paragrafos": ["O Evangelho de Marcos dá os nomes dos irmãos de Jesus: Tiago, José, Judas e Simão (Marcos 6:3). A tradição entende que o autor é este Judas. Antes, os irmãos não criam em Jesus (João 7:5). Depois, estavam orando com os discípulos (Atos 1:14)."]},
+        {"tipo": "texto", "titulo": "Ele se chama de servo", "paragrafos": ["Judas não diz “sou irmão de Jesus”. Diz “servo de Jesus Cristo” (1:1). Ele não usou a família para parecer importante."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi ele mesmo?", "texto": "Muitos cristãos dizem que sim. Alguns estudiosos duvidam, porque o grego da carta é muito bem escrito para um homem simples da Galileia. A data também é discutida: as propostas vão mais ou menos do ano 50 ao 110.", "fontes": [1]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Os netos de Judas", "texto": "Um escritor antigo, Hegésipo, conta que descendentes de Judas foram levados ao imperador Domiciano, por serem da família de Davi. Hoje há quem duvide que o encontro tenha acontecido.", "fontes": [1, 2]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-4", "titulo": "O motivo", "texto": "Homens falsos entraram na igreja."}, {"ref": "1:5-7", "titulo": "Três avisos", "texto": "O povo, os anjos e Sodoma."}, {"ref": "1:8-16", "titulo": "Os falsos", "texto": "Como vivem e como falam."}, {"ref": "1:17-23", "titulo": "Os amados", "texto": "O que a igreja deve fazer."}, {"ref": "1:24-25", "titulo": "O louvor", "texto": "Deus é poderoso para guardar."}]},
+        {"tipo": "texto", "titulo": "Tudo de três em três", "paragrafos": ["Judas gosta de juntar três coisas: “Misericórdia”, “paz” e “amor” (1:2). Procure outros grupos de três enquanto lê."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem Judas era irmão?", "resposta": "De Tiago (1:1)."}, {"pergunta": "Como ele se apresenta?", "resposta": "Como servo de Jesus Cristo (1:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Batalhar pela fé",
+      "objetivo": "Entender o motivo da carta.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:3-4"},
+        {"tipo": "texto", "titulo": "A carta que mudou", "paragrafos": ["Judas queria escrever sobre a salvação. Mas apareceu um perigo, e ele precisou mudar de assunto (1:3)."]},
+        {"tipo": "cena", "de": "JUD-entrou", "legenda": "Eles entraram sem ninguém perceber o perigo.", "ref": "1:4"},
+        {"tipo": "texto", "titulo": "Entraram disfarçados", "paragrafos": ["O perigo não vinha de fora. Estava dentro da igreja, sentado junto com todos (1:4). Jesus já tinha avisado sobre lobos “vestidos de ovelhas” (Mateus 7:15)."]},
+        {"tipo": "tabela", "titulo": "Os dois erros", "colunas": ["O que faziam", "O que isso quer dizer"], "linhas": [["Distorciam a graça (1:4)", "“Deus perdoa, então posso pecar”"], ["Negavam a Jesus (1:4)", "Não obedeciam ao Senhor"]]},
+        {"tipo": "texto", "titulo": "A graça não é licença", "paragrafos": ["A graça perdoa e também ensina a dizer não ao pecado (Tito 2:11-12). Quem usa o perdão como desculpa não entendeu o perdão."]},
+        {"tipo": "texto", "titulo": "A fé entregue uma vez", "paragrafos": ["A mensagem sobre Jesus “de uma vez foi entregue aos santos” (1:3). Não precisa de uma versão nova. Precisa ser guardada e ensinada."]},
+        {"tipo": "texto", "titulo": "Batalhar não é brigar", "paragrafos": ["A luta é pela verdade, não contra pessoas. No fim, a mesma carta manda ter misericórdia (1:22). E o servo do Senhor não deve ser briguento (2 Timóteo 2:24)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Judas e 2 Pedro", "texto": "Judas 1:4-18 é muito parecida com 2 Pedro 2. A maioria dos estudiosos pensa que Judas foi escrita primeiro. Outros pensam o contrário, ou que as duas usaram um mesmo texto.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Sobre o que Judas queria escrever?", "resposta": "Sobre a salvação (1:3)."}, {"pergunta": "Onde estavam os homens falsos?", "resposta": "Dentro da igreja, disfarçados (1:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Três avisos",
+      "objetivo": "Aprender com três histórias antigas.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:5-7"},
+        {"tipo": "cena", "de": "JUD-deserto", "legenda": "O povo saiu do Egito, mas reclamou de Deus no deserto.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "1. O povo no deserto", "paragrafos": ["Deus tirou o povo do Egito. Mesmo assim, muitos não creram e morreram no caminho (Números 14:29). Começar bem não basta. É preciso continuar crendo."]},
+        {"tipo": "cena", "de": "JUD-anjos", "legenda": "Os anjos que deixaram o seu lugar aguardam o julgamento.", "ref": "1:6"},
+        {"tipo": "texto", "titulo": "2. Os anjos", "paragrafos": ["Eles tinham um lugar dado por Deus e o abandonaram (1:6). Ninguém é tão alto que não possa cair."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Que anjos são estes?", "texto": "A Bíblia conta pouco. Muitos ligam este versículo a Gênesis 6:2 e ao Livro de Enoque, que fala de anjos que desceram e pecaram com mulheres. Outros pensam na queda de Satanás e seus anjos. Ensine o que é claro: Deus julga também os anjos.", "fontes": [3]},
+        {"tipo": "cena", "de": "JUD-sodoma", "legenda": "Fogo cai sobre Sodoma e Gomorra.", "ref": "1:7"},
+        {"tipo": "texto", "titulo": "3. Sodoma e Gomorra", "paragrafos": ["As cidades viraram exemplo (1:7). A história está em Gênesis 19. O profeta Ezequiel lembra outros pecados delas: orgulho, fartura e não ajudar o pobre (Ezequiel 16:49)."]},
+        {"tipo": "tabela", "titulo": "Os três juntos", "colunas": ["Quem", "O que perdeu"], "linhas": [["O povo (1:5)", "A terra prometida"], ["Os anjos (1:6)", "A sua habitação"], ["As cidades (1:7)", "Tudo, pelo fogo"]]},
+        {"tipo": "texto", "titulo": "Por que lembrar?", "paragrafos": ["Judas não conta isso para assustar os fiéis. Ele mostra que Deus leva o mal a sério, e que os falsos não vão escapar."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o povo morreu no deserto?", "resposta": "Porque não creu (1:5)."}, {"pergunta": "Para que Sodoma serve?", "resposta": "De exemplo e aviso (1:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Miguel e Moisés",
+      "objetivo": "Aprender a falar com respeito.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:8-10"},
+        {"tipo": "cena", "de": "JUD-miguel", "legenda": "Miguel não xinga. Ele deixa o julgamento com Deus.", "ref": "1:9"},
+        {"tipo": "texto", "titulo": "O que aconteceu", "paragrafos": ["O arcanjo Miguel discutia com o diabo sobre o corpo de Moisés. Miguel é forte. Mesmo assim, só disse: “O Senhor te repreenda” (1:9)."]},
+        {"tipo": "texto", "titulo": "O que a Bíblia conta de Moisés", "paragrafos": ["Deus o enterrou em Moabe, “e ninguém sabe seu sepulcro até hoje” (Deuteronômio 34:6). O Antigo Testamento não fala da discussão."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde veio esta história?", "texto": "Escritores cristãos antigos, como Orígenes, dizem que ela estava em um livro judaico chamado Assunção de Moisés. O único manuscrito que temos está incompleto, e essa parte não aparece nele.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "A mesma frase em Zacarias", "paragrafos": ["O Senhor diz a Satanás: “O SENHOR te repreenda, Satanás” (Zacarias 3:2). A autoridade é de Deus, não nossa."]},
+        {"tipo": "tabela", "titulo": "Dois jeitos de falar", "colunas": ["Miguel", "Os falsos"], "linhas": [["Sabe com quem fala (1:9)", "Insultam o que não conhecem (1:10)"], ["Deixa o juízo com Deus (1:9)", "Rejeitam a autoridade (1:8)"]]},
+        {"tipo": "texto", "titulo": "E nós?", "paragrafos": ["Se um arcanjo teve cuidado com as palavras, nós também devemos ter. Não precisamos gritar nem fazer graça com o diabo. Confiamos em Jesus, que já o venceu (Colossenses 2:15)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Antes de responder com raiva, pare e entregue a Deus a pessoa que feriu você."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Miguel disse ao diabo?", "resposta": "“O Senhor te repreenda” (1:9)."}, {"pergunta": "O que os falsos insultam?", "resposta": "Tudo aquilo que não conhecem (1:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Três caminhos maus",
+      "objetivo": "Conhecer Caim, Balaão e Coré.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:11"},
+        {"tipo": "cena", "de": "JUD-caim", "legenda": "Caim olha com inveja para o irmão Abel.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "Caim: a inveja", "paragrafos": ["Ele matou o irmão no campo (Gênesis 4:8). João explica: “Porque as suas obras eram más, e as do seu irmão justas” (1 João 3:12)."]},
+        {"tipo": "cena", "de": "JUD-balaao", "legenda": "Os enviados de Moabe oferecem dinheiro a Balaão.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "Balaão: o dinheiro", "paragrafos": ["Ofereceram pagamento para ele amaldiçoar Israel (Números 22:7). Ele não conseguiu amaldiçoar. Mas deu um conselho que levou o povo a pecar (Números 31:16)."]},
+        {"tipo": "cena", "de": "JUD-core", "legenda": "A terra se abre debaixo dos rebeldes.", "ref": "1:11"},
+        {"tipo": "texto", "titulo": "Coré: a rebelião", "paragrafos": ["Ele e outros 250 homens se levantaram contra Moisés e Arão (Números 16:2-3). A terra se abriu e os tragou (Números 16:32)."]},
+        {"tipo": "tabela", "titulo": "O que há no coração", "colunas": ["Quem", "O pecado hoje"], "linhas": [["Caim", "Não suportar o bem do outro"], ["Balaão", "Usar Deus para ganhar dinheiro"], ["Coré", "Querer o lugar que Deus deu a outro"]]},
+        {"tipo": "texto", "titulo": "Repare nos passos", "paragrafos": ["Entraram no caminho, se entregaram ao engano e pereceram (1:11). O pecado anda. É mais fácil voltar no começo."]},
+        {"tipo": "texto", "titulo": "Cuidado com esta comparação", "paragrafos": ["Fazer uma pergunta honesta ao líder não é ser Coré. Os irmãos de Bereia conferiam na Bíblia o que Paulo dizia, e foram elogiados (Atos 17:11)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pergunte a Deus qual dos três é o seu maior perigo: inveja, dinheiro ou poder."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Balaão queria?", "resposta": "Lucro (1:11)."}, {"pergunta": "O que Coré fez?", "resposta": "Uma rebelião (1:11)."}]}
+      ]
+    },
+    {
+      "titulo": "Nuvens sem água",
+      "objetivo": "Reconhecer quem promete e não cumpre.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:12-13"},
+        {"tipo": "cena", "de": "JUD-mesa", "legenda": "Um come sozinho. Os outros ficam olhando.", "ref": "1:12"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os banquetes de amor", "texto": "Os primeiros cristãos faziam refeições juntos, chamadas em grego de “ágape”, que quer dizer amor. Judas 1:12 fala delas. No começo, a Ceia do Senhor também acontecia ali.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Pastores de si mesmos", "paragrafos": ["Eles comiam sem temor e cuidavam só de si (1:12). Deus já tinha reclamado disso: “Ai dos pastores de Israel, que se apascentam a si mesmos” (Ezequiel 34:2)."]},
+        {"tipo": "cena", "de": "JUD-nuvem", "legenda": "Nuvem que não chove e árvore que não dá fruto.", "ref": "1:12"},
+        {"tipo": "cena", "de": "JUD-mar", "legenda": "Ondas furiosas e uma estrela que se perde no escuro.", "ref": "1:13"},
+        {"tipo": "tabela", "titulo": "As figuras de Judas", "colunas": ["Figura", "O que ensina"], "linhas": [["Nuvem sem água (1:12)", "Promete e não entrega"], ["Árvore sem fruto (1:12)", "Não tem vida por dentro"], ["Onda furiosa (1:13)", "Faz barulho e mostra sujeira"], ["Estrela errante (1:13)", "Não serve para guiar ninguém"]]},
+        {"tipo": "texto", "titulo": "Por que a nuvem?", "paragrafos": ["Em terra seca, a nuvem dá esperança ao lavrador. Se ela passa sem chover, fica só a tristeza. Provérbios 25:14 usa a mesma figura para quem se gaba do que não dá."]},
+        {"tipo": "texto", "titulo": "Como conferir", "paragrafos": ["Jesus disse: “Pelos seus frutos vós os conhecereis” (Mateus 7:16). Olhe a vida, não só a fala bonita."]},
+        {"tipo": "texto", "titulo": "Olhe para dentro", "paragrafos": ["O que eu prometi e ainda não cumpri?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem eles apascentavam?", "resposta": "A si mesmos (1:12)."}, {"pergunta": "O que falta nas nuvens?", "resposta": "Água (1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Enoque avisou",
+      "objetivo": "Lembrar que o Senhor vem julgar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:14-16"},
+        {"tipo": "cena", "de": "JUD-enoque", "legenda": "Enoque andou com Deus. É uma ideia de como foi.", "ref": "1:14"},
+        {"tipo": "texto", "titulo": "Quem foi Enoque?", "paragrafos": ["Ele viveu antes de Noé. “Caminhou, pois, Enoque com Deus, e desapareceu, porque Deus o levou” (Gênesis 5:24). Contando desde Adão, é o sétimo."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O Livro de Enoque", "texto": "Estas palavras aparecem também em um livro judaico antigo, o Livro de Enoque. Ele foi escrito muito depois do tempo de Enoque. As partes mais antigas são de cerca de 300 a 200 antes de Cristo.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "Então esse livro é Bíblia?", "paragrafos": ["Judas usa uma frase dele. Isso não torna o livro inteiro Palavra de Deus. Paulo também citou poetas gregos (Atos 17:28)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que as igrejas dizem", "texto": "Quase todas as igrejas e quase todos os judeus não têm o Livro de Enoque na Bíblia. A Igreja Ortodoxa da Etiópia e a da Eritreia têm.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "O Senhor vem", "paragrafos": ["Judas repete a palavra “ímpios” para ninguém esquecer (1:15). Deus vai julgar as obras e também as palavras duras."]},
+        {"tipo": "passos", "titulo": "Como eles falavam", "itens": [{"ref": "1:16", "titulo": "Murmuravam", "texto": "Nada estava bom."}, {"ref": "1:16", "titulo": "Eram arrogantes", "texto": "Falavam grande de si."}, {"ref": "1:16", "titulo": "Elogiavam por interesse", "texto": "Agradavam para ganhar algo."}]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Passe um dia sem reclamar. Quando vier a vontade, agradeça por alguma coisa."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quantos vêm com o Senhor?", "resposta": "Dezenas de milhares de santos (1:14)."}, {"pergunta": "Por que elogiavam as pessoas?", "resposta": "Para o próprio proveito (1:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Mas vós, amados",
+      "objetivo": "Saber como ficar firme.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:17-21"},
+        {"tipo": "cena", "de": "JUD-lembrar", "legenda": "A igreja lembra o que os apóstolos ensinaram.", "ref": "1:17"},
+        {"tipo": "texto", "titulo": "Mas vós", "paragrafos": ["Depois de falar dos falsos, Judas olha para a igreja e diz: “Mas vós, amados” (1:17, 1:20). Agora o assunto é o que nós fazemos."]},
+        {"tipo": "texto", "titulo": "Não se assuste", "paragrafos": ["Os apóstolos já tinham avisado que viriam escarnecedores (1:18). Quando alguém zomba da fé, isso não pega Deus de surpresa."]},
+        {"tipo": "cena", "de": "JUD-edificar", "legenda": "Construir a fé é como levantar uma parede: pedra por pedra.", "ref": "1:20"},
+        {"tipo": "passos", "titulo": "Quatro coisas para fazer", "itens": [{"ref": "1:20", "titulo": "Edificar", "texto": "Crescer na fé, juntos."}, {"ref": "1:20", "titulo": "Orar", "texto": "No Espírito Santo."}, {"ref": "1:21", "titulo": "Conservar-se", "texto": "Ficar no amor de Deus."}, {"ref": "1:21", "titulo": "Esperar", "texto": "A misericórdia de Jesus."}]},
+        {"tipo": "texto", "titulo": "Orar no Espírito", "paragrafos": ["É orar com a ajuda dele, do jeito que agrada a Deus. “Não sabemos orar como se deve, mas o próprio Espírito intercede por nós” (Romanos 8:26)."]},
+        {"tipo": "texto", "titulo": "Pai, Filho e Espírito", "paragrafos": ["Em dois versículos aparecem o Espírito Santo, Deus e o nosso Senhor Jesus Cristo (1:20-21). Os três cuidam de nós."]},
+        {"tipo": "texto", "titulo": "Ficar no amor", "paragrafos": ["Não é fazer Deus nos amar. Ele já ama. É não sair de perto, como quem fica ao sol para se aquecer. Jesus disse: “permanecei no meu amor” (João 15:9)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escolha uma pedra para esta semana: um capítulo por dia, uma hora de oração ou uma visita."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que devemos lembrar?", "resposta": "As palavras dos apóstolos (1:17)."}, {"pergunta": "Como devemos orar?", "resposta": "No Espírito Santo (1:20)."}]}
+      ]
+    },
+    {
+      "titulo": "Tirar do fogo",
+      "objetivo": "Ajudar quem está em perigo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:22-23"},
+        {"tipo": "cena", "de": "JUD-fogo", "legenda": "É preciso puxar depressa quem está perto do fogo.", "ref": "1:23"},
+        {"tipo": "texto", "titulo": "Nem todos são iguais", "paragrafos": ["Judas manda usar “discernimento” (1:22). A mesma palavra dura não serve para todos."]},
+        {"tipo": "tabela", "titulo": "Cada um de um jeito", "colunas": ["Como a pessoa está", "O que fazer"], "linhas": [["Tem dúvidas e está confusa", "Ter paciência e misericórdia (1:22)"], ["Está em grande perigo", "Agir depressa (1:23)"], ["Está presa no pecado", "Ajudar com cuidado para não cair (1:23)"]]},
+        {"tipo": "texto", "titulo": "Um tição tirado do fogo", "paragrafos": ["A figura vem dos profetas. Deus chamou Josué, o sacerdote, de “um tição tirado do fogo” (Zacarias 3:2). Depois tirou dele a roupa impura e deu roupa nova (Zacarias 3:4)."]},
+        {"tipo": "texto", "titulo": "A roupa contaminada", "paragrafos": ["Odiar a roupa suja não é odiar a pessoa. É amar a pessoa e não querer o pecado dela (1:23)."]},
+        {"tipo": "texto", "titulo": "Bíblias diferentes", "paragrafos": ["Se a sua Bíblia de papel tiver uma frase um pouco diferente aqui, não estranhe. O ensino é o mesmo: ter misericórdia e salvar."]},
+        {"tipo": "passos", "titulo": "Como ajudar alguém", "itens": [{"titulo": "Ore antes", "texto": "Peça amor e sabedoria."}, {"titulo": "Ouça", "texto": "Descubra o que a pessoa sente."}, {"titulo": "Fale a verdade", "texto": "Com calma e com a Bíblia."}, {"titulo": "Não vá sozinho", "texto": "Se o perigo for grande, leve um irmão maduro."}]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em alguém que se afastou. Mande uma mensagem sem cobrança: “Senti a sua falta”."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem devemos ter misericórdia?", "resposta": "De alguns, com discernimento (1:22)."}, {"pergunta": "De onde outros são arrancados?", "resposta": "Do fogo (1:23)."}]}
+      ]
+    },
+    {
+      "titulo": "Poderoso para guardar",
+      "objetivo": "Terminar com louvor e confiança.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Judas 1:24-25"},
+        {"tipo": "cena", "de": "JUD-gloria", "legenda": "Jesus apresenta os seus com alegria. É uma ideia de como será.", "ref": "1:24"},
+        {"tipo": "texto", "titulo": "Quem segura quem?", "paragrafos": ["A carta tem avisos fortes. Mas não termina com medo. Termina olhando para Deus, que é “poderoso para vos guardar de tropeçar” (1:24)."]},
+        {"tipo": "tabela", "titulo": "Guardados e guardando", "colunas": ["Deus faz", "Nós fazemos"], "linhas": [["Guarda os seus (1:1)", "Conservamo-nos no amor (1:21)"], ["Guarda de tropeçar (1:24)", "Batalhamos pela fé (1:3)"]]},
+        {"tipo": "texto", "titulo": "As duas coisas juntas", "paragrafos": ["A criança segura a mão do pai ao atravessar a rua. Mas o que dá segurança é a mão do pai segurando a dela."]},
+        {"tipo": "texto", "titulo": "Com alegria", "paragrafos": ["Um dia estaremos diante da glória de Deus sem culpa e com alegria (1:24). Não pelo que fizemos, mas pela misericórdia de Jesus (1:21)."]},
+        {"tipo": "passos", "titulo": "Quatro palavras de louvor", "itens": [{"ref": "1:25", "titulo": "Glória", "texto": "Deus é belo e santo."}, {"ref": "1:25", "titulo": "Majestade", "texto": "Deus é o grande Rei."}, {"ref": "1:25", "titulo": "Poder", "texto": "Nada é difícil para ele."}, {"ref": "1:25", "titulo": "Autoridade", "texto": "A última palavra é dele."}]},
+        {"tipo": "texto", "titulo": "Agora e sempre", "paragrafos": ["O louvor vale “agora, e para todo o sempre” (1:25). Muitas igrejas usam estes versículos como bênção no fim do culto."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Decore Judas 1:24 e diga em voz alta quando tiver medo de cair."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Do que Deus pode nos guardar?", "resposta": "De tropeçar (1:24)."}, {"pergunta": "Como seremos apresentados?", "resposta": "Irrepreensíveis e com alegria (1:24)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:3", "titulo": "Fé", "texto": "Entregue uma vez, para ser guardada."}, {"ref": "1:4", "titulo": "Graça", "texto": "Não é licença para pecar."}, {"ref": "1:15", "titulo": "Juízo", "texto": "Deus leva o mal a sério."}, {"ref": "1:22", "titulo": "Misericórdia", "texto": "Salvar quem está em perigo."}, {"ref": "1:24", "titulo": "Segurança", "texto": "Deus é poderoso para guardar."}]},
+        {"tipo": "tabela", "titulo": "A carta e outros textos", "colunas": ["Em Judas", "Em outro livro"], "linhas": [["O deserto (1:5)", "Números 14"], ["Sodoma (1:7)", "Gênesis 19"], ["Moisés (1:9)", "Deuteronômio 34:5-6"], ["Caim (1:11)", "Gênesis 4"], ["Balaão (1:11)", "Números 22 a 24"], ["Coré (1:11)", "Números 16"], ["Enoque (1:14)", "Gênesis 5:21-24"], ["Os falsos (1:4-18)", "2 Pedro 2"]]},
+        {"tipo": "passos", "titulo": "Um estudo em quatro encontros", "itens": [{"ref": "1:1-7", "titulo": "O perigo", "texto": "O que eu preciso guardar?"}, {"ref": "1:8-16", "titulo": "Os falsos", "texto": "Que frutos eu vejo?"}, {"ref": "1:17-23", "titulo": "Os amados", "texto": "A quem posso ajudar?"}, {"ref": "1:24-25", "titulo": "O louvor", "texto": "Quem me segura?"}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Peça que uma criança ande sobre uma linha no chão, de olhos fechados. Depois, dê a mão a ela. Leia 1:24 e diga: Deus segura a nossa mão."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a carta para chamar de falso quem só pensa diferente em coisas pequenas.", "Não faça da história dos anjos o centro da aula. Judas fala dela em um só versículo (1:6).", "Não termine a aula no versículo 16. Vá até o louvor."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem o Apocalipse, o último livro. Ele mostra a vitória final de Jesus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "Guarde a fé, ajude quem está em perigo e confie em Deus, que guarda você (1:3, 1:23-24)."}, {"pergunta": "Que versículo guardar?", "resposta": "“Conservai a vós mesmos no amor de Deus” (1:21)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle of Jude", "url": "https://en.wikipedia.org/wiki/Epistle_of_Jude"},
+    {"nome": "Wikipédia em inglês, Jude, brother of Jesus", "url": "https://en.wikipedia.org/wiki/Jude,_brother_of_Jesus"},
+    {"nome": "Wikipédia em inglês, Book of Enoch", "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"},
+    {"nome": "Wikipédia em inglês, Assumption of Moses", "url": "https://en.wikipedia.org/wiki/Assumption_of_Moses"},
+    {"nome": "Wikipédia em inglês, Agape feast", "url": "https://en.wikipedia.org/wiki/Agape_feast"}
+  ]
+}
