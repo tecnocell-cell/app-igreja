@@ -713,11 +713,23 @@ const A_MAO = [
     ["COL", 3, 21, "aos vossos filhos", "os vossos filhos"],
     ["COL", 4, 3, "preso\\.$", "preso;"],
     ["COL", 4, 4, "^Para que", "para que"],
+    ["1TH", 2, 10, "maneira da qual", "maneira com que"],
+    ["1TH", 2, 13, "palavra da Deus", "palavra de Deus"],
+    ["1TH", 3, 2, "quanto a vossa", "quanto à vossa"],
+    ["1TH", 3, 4, "convosco vós dizíamos", "convosco vos dizíamos"],
+    ["1TH", 3, 5, "houvesse vos tentado", "vos houvesse tentado"],
+    ["1TH", 4, 1, "Deus, que façais", "Deus, façais"],
+    ["1TH", 4, 6, "engane ao seu", "engane o seu"],
+    ["1TH", 4, 17, "^Em seguida", "em seguida"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "1TH 2:10": [0, 4, 1, "the", 2, 6, 8, "and", 9, 10, 11, 18, 19, 20, 17],
+  "1TH 3:4": ["And", 0, 1, "with", 4, 3, 6, 5, 9, 10, 11, 12, "also", 13, 14, 16],
+  "1TH 3:5": [0, 1, 7, "no longer", 6, 9, 10, 8, 11, "the", 14, 13, "lest", "perhaps", 22, 20, 18, 19, 23, "in", 29, "may be", 24, 26, 25],
+  "1TH 4:6": ["", "not", "to go beyond", 2, "to overreach", "in", "the", "matter", 4, 6, 5, "because", "avenging is", 9, 10, "concerning", 14, 15, 17, 18, "we told before", 20, 22, "thoroughly warned"],
   "COL 2:2": [0, 6, 2, 4, 3, "of those knit together", 10, 11, 7, 13, 14, 16, 15, 18, 17, 19, 20, 21, "of the", 23, 22, 25, 26, 28, 29, 30, 31],
   "PHI 2:27": [0, "indeed", 4, "nearly", "unto death", 8, "", 9, 11, 12, 14, 16, "now", 15, 17, 18, 20, 21, 24, 28, "upon", 26, "I may have"],
   "EPH 3:8": [1, 2, 3, 5, 6, 7, 9, 0, 11, 10, 14, 15, 16, 20, 19, 22, 23, 21, 25],
