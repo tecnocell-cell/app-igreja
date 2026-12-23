@@ -695,11 +695,22 @@ const A_MAO = [
     ["EPH", 5, 29, "à Igreja\\.$", "à Igreja;"],
     ["EPH", 6, 7, "aos pessoas", "às pessoas"],
     ["EPH", 6, 13, "no dia mal", "no dia mau"],
+    // Filipenses 2:27: no grego, Deus teve misericórdia de Epafrodito; não é "o Deus dele".
+    ["PHI", 1, 12, "as coisas me aconteceram foram", "as coisas que me aconteceram foram"],
+    ["PHI", 2, 27, "mas o Deus dele teve misericórdia, não somente", "mas Deus teve misericórdia dele, e não somente"],
+    ["PHI", 2, 28, "alegrei-vos e eu", "vos alegreis e eu"],
+    ["PHI", 2, 29, "honrai ao que", "honrai aos que"],
+    ["PHI", 3, 4, "também tenho como", "também tenha como"],
+    ["PHI", 3, 19, "O Deus deles é o ventre", "O deus deles é o ventre"],
+    ["PHI", 4, 3, "que ajude a essas", "que ajudes a essas"],
+    ["PHI", 4, 10, "a vos lembrardes de", "a vos lembrar de"],
+    ["PHI", 4, 19, "todas a vossas", "todas as vossas"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "PHI 2:27": [0, "indeed", 4, "nearly", "unto death", 8, "", 9, 11, 12, 14, 16, "now", 15, 17, 18, 20, 21, 24, 28, "upon", 26, "I may have"],
   "EPH 3:8": [1, 2, 3, 5, 6, 7, 9, 0, 11, 10, 14, 15, 16, 20, 19, 22, 23, 21, 25],
   "GAL 1:19": [4, 0, 7, 6, 1, 2, 9, "except", 10, 11, 12, 13, 14],
   "GAL 5:2": ["Behold", 2, 3, 5, 4, 6, 7, 10, 11, 14, 13, "will profit"],
