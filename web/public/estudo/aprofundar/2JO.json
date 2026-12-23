@@ -1,0 +1,139 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Ver o mapa da carta antes de ler.",
+      "blocos": [
+        {"tipo": "cena", "de": "2JO-carta", "legenda": "O ancião escreve uma carta curta. É uma ideia de como foi.", "ref": "1:1"},
+        {"tipo": "verso", "ref": "2 João 1:1-3"},
+        {"tipo": "texto", "titulo": "Uma folha só", "paragrafos": ["2 João tem 13 versículos. É uma das cartas mais curtas da Bíblia. Dá para ler em dois minutos. Leia tudo de uma vez antes de estudar."]},
+        {"tipo": "texto", "titulo": "Quem escreve?", "paragrafos": ["Ele se apresenta só como “o ancião” (1:1). Não diz o nome. Quem recebeu a carta sabia quem era."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O apóstolo João", "texto": "A tradição antiga diz que o ancião é o apóstolo João, o mesmo de 1 João e do Evangelho.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Outro João?", "texto": "A maior parte dos estudiosos atuais pensa que não foi o apóstolo, mas não há acordo sobre quem foi. O jeito de escrever é muito parecido com o de 3 João. Os temas também aparecem em 1 João.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-3", "titulo": "Saudação", "texto": "Verdade e amor."}, {"ref": "1:4-6", "titulo": "Uma alegria e um pedido", "texto": "Andar na verdade e amar."}, {"ref": "1:7-9", "titulo": "Um aviso", "texto": "Há enganadores."}, {"ref": "1:10-11", "titulo": "Uma regra", "texto": "Quem não receber em casa."}, {"ref": "1:12-13", "titulo": "Despedida", "texto": "Ele quer ir pessoalmente."}]},
+        {"tipo": "texto", "titulo": "O problema", "paragrafos": ["Mestres viajantes ensinavam mentiras sobre Jesus. Eles precisavam de casa para ficar. A carta diz o que fazer quando um deles bate à porta."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como o autor se apresenta?", "resposta": "Como o ancião (1:1)."}, {"pergunta": "Quantos versículos tem a carta?", "resposta": "Treze."}]}
+      ]
+    },
+    {
+      "titulo": "A senhora eleita",
+      "objetivo": "Descobrir para quem é a carta.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:1"},
+        {"tipo": "cena", "de": "2JO-senhora", "legenda": "Um mensageiro entrega a carta. É uma ideia de como foi.", "ref": "1:1"},
+        {"tipo": "texto", "titulo": "Quem é ela?", "paragrafos": ["A carta é para “a senhora eleita” e “seus filhos” (1:1). “Eleita” quer dizer “escolhida”. O texto não explica mais."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Uma mulher ou uma igreja?", "texto": "Muitos entendem que a senhora é uma igreja, e que os filhos são os membros. Outros pensam em uma mulher de verdade. Atanásio, um bispo do século 4, achava que “Kyria”, a palavra grega para senhora, era o nome dela.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Pistas no texto", "colunas": ["Pista", "O que pode mostrar"], "linhas": [["“Todos os que têm conhecido a verdade” a amam (1:1)", "Uma igreja conhecida"], ["“Nos amemos uns aos outros” (1:5)", "Um grupo de irmãos"], ["“Vigiai por vós mesmos” (1:8)", "João fala com várias pessoas"], ["“Os filhos de tua irmã” (1:13)", "Outra igreja, ou os sobrinhos dela"]]},
+        {"tipo": "texto", "titulo": "Um caso parecido", "paragrafos": ["Pedro também termina uma carta com a saudação da “escolhida” que está na Babilônia (1 Pedro 5:13). Muitos entendem que é uma igreja."]},
+        {"tipo": "cena", "de": "2JO-igreja", "legenda": "A igreja se reúne em uma casa para ouvir a carta.", "ref": "1:1"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A igreja na casa", "texto": "Nos primeiros 300 anos, os cristãos se reuniam quase sempre em casas. Em Dura-Europos, na Síria, foi achada uma casa usada para isso por volta do ano 232.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "E para nós?", "paragrafos": ["Nos dois casos, a mensagem é a mesma: uma família de fé, amada, que precisa ficar firme."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem é a carta?", "resposta": "Para a senhora eleita e seus filhos (1:1)."}, {"pergunta": "Quem manda saudações no fim?", "resposta": "Os filhos da irmã dela (1:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Verdade e amor",
+      "objetivo": "Aprender a não separar as duas.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:1-3"},
+        {"tipo": "cena", "de": "2JO-verdade", "legenda": "Falar a verdade, sentado ao lado, com carinho.", "ref": "1:3"},
+        {"tipo": "texto", "titulo": "As duas palavras da carta", "paragrafos": ["A palavra “verdade” aparece cinco vezes nos quatro primeiros versículos. O amor aparece logo ao lado: “em verdade e amor” (1:3)."]},
+        {"tipo": "tabela", "titulo": "Quando falta uma delas", "colunas": ["O que falta", "O que acontece"], "linhas": [["Verdade sem amor", "Vira dureza e machuca"], ["Amor sem verdade", "Vira silêncio e engana"], ["As duas juntas", "Cuidam e fazem crescer"]]},
+        {"tipo": "texto", "titulo": "A verdade mora em nós", "paragrafos": ["A verdade não é só uma lista de ideias. Ela “está em nós, e estará para sempre conosco” (1:2). Jesus disse: “Eu sou o caminho, a verdade, e a vida” (João 14:6)."]},
+        {"tipo": "texto", "titulo": "Três presentes", "paragrafos": ["Graça, misericórdia e paz (1:3). Graça é receber o que não merecemos. Misericórdia é Deus ter pena de nós. Paz é o resultado das duas."]},
+        {"tipo": "texto", "titulo": "Por que o ancião ama?", "paragrafos": ["Ele ama “por causa da verdade” (1:2). O que une a igreja não é o mesmo gosto, a mesma idade ou o mesmo dinheiro. É Jesus."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Você precisa falar uma verdade difícil a alguém? Antes, ore por essa pessoa. Depois, fale em particular e com carinho (Efésios 4:15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde está a verdade?", "resposta": "Em nós, e estará para sempre conosco (1:2)."}, {"pergunta": "Que três coisas vêm de Deus?", "resposta": "Graça, misericórdia e paz (1:3)."}]}
+      ]
+    },
+    {
+      "titulo": "Andar na verdade",
+      "objetivo": "Ver a fé como um caminho de todo dia.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:4-6"},
+        {"tipo": "cena", "de": "2JO-caminho", "legenda": "Andar na verdade é dar um passo por vez, juntos.", "ref": "1:4"},
+        {"tipo": "texto", "titulo": "A alegria do ancião", "paragrafos": ["Ele encontrou alguns dos filhos dela “andando na verdade” (1:4). Nada alegra mais quem ensina do que ver a pessoa viver o que aprendeu. Ele repete isso em 3 João 1:4."]},
+        {"tipo": "texto", "titulo": "Por que “andar”?", "paragrafos": ["Na Bíblia, andar é o jeito de viver. Não é um salto. É um passo hoje e outro amanhã, na mesma direção."]},
+        {"tipo": "texto", "titulo": "O pedido não é novo", "paragrafos": ["“Que nos amemos uns aos outros” (1:5). Eles ouviam isso desde o princípio, porque Jesus já tinha mandado (João 13:34)."]},
+        {"tipo": "passos", "titulo": "Um círculo que se completa", "itens": [{"ref": "1:5", "titulo": "Deus manda", "texto": "Amem uns aos outros."}, {"ref": "1:6", "titulo": "Amar é obedecer", "texto": "Andar segundo os mandamentos."}, {"ref": "1:6", "titulo": "Obedecer é amar", "texto": "O mandamento é andar no amor."}]},
+        {"tipo": "texto", "titulo": "Amor não é só sentimento", "paragrafos": ["O sentimento sobe e desce. A obediência ajuda a amar também no dia difícil. Jesus disse: “Se vós me amais, guardai meus mandamentos” (João 14:15)."]},
+        {"tipo": "texto", "titulo": "Para quem tem filhos", "paragrafos": ["Alguns filhos andavam na verdade. O texto não diz que eram todos. Se um filho seu está longe, não desista. Ore, ame e deixe a porta aberta."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escolha um mandamento de Jesus. Pense em um passo pequeno para hoje."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que alegrou o ancião?", "resposta": "Ver filhos andando na verdade (1:4)."}, {"pergunta": "O que é o amor, segundo 1:6?", "resposta": "Andar segundo os mandamentos de Deus."}]}
+      ]
+    },
+    {
+      "titulo": "Falsos mestres",
+      "objetivo": "Reconhecer um ensino falso sobre Jesus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:7-9"},
+        {"tipo": "cena", "de": "2JO-enganador", "legenda": "Ele fala bem, mas não fala a verdade sobre Jesus.", "ref": "1:7"},
+        {"tipo": "texto", "titulo": "O que eles negavam", "paragrafos": ["Que “Jesus Cristo veio em carne” (1:7). Ou seja, que o Filho de Deus foi homem de verdade."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A ideia do corpo de aparência", "texto": "O docetismo dizia que o corpo de Jesus era só uma aparência. O aviso desta carta mostra que ideias assim já existiam quando ela foi escrita.", "fontes": [1, 3]},
+        {"tipo": "texto", "titulo": "Por que é grave?", "paragrafos": ["Se Jesus não teve corpo, não morreu de verdade. Se não morreu, não pagou o nosso pecado. E também não ressuscitou."]},
+        {"tipo": "texto", "titulo": "Ir longe demais", "paragrafos": ["O versículo 9 fala de quem “transgride e não continua” na doutrina de Cristo. A ideia é passar do limite. Eles achavam que tinham avançado, mas deixaram Jesus para trás."]},
+        {"tipo": "cena", "de": "2JO-colheita", "legenda": "Quem trabalhou não quer perder a colheita.", "ref": "1:8"},
+        {"tipo": "texto", "titulo": "Vigiai por vós mesmos", "paragrafos": ["Antes de vigiar os outros, olhe para você (1:8). O ancião não quer que o trabalho se perca. Ele quer que recebam a recompensa completa."]},
+        {"tipo": "texto", "titulo": "A recompensa é a salvação?", "paragrafos": ["A salvação é presente (Efésios 2:8-9). A recompensa é a alegria que Deus dá a quem serviu com fidelidade (1 Coríntios 3:14)."]},
+        {"tipo": "passos", "titulo": "Três perguntas para testar um ensino", "itens": [{"titulo": "Quem é Jesus aqui?", "texto": "Deus e homem, que morreu e ressuscitou?"}, {"titulo": "Combina com os apóstolos?", "texto": "É o que a igreja ouviu desde o princípio?"}, {"titulo": "Aonde ele leva?", "texto": "Aproxima de Jesus ou de um líder?"}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os enganadores não declaravam?", "resposta": "Que Jesus Cristo veio em carne (1:7)."}, {"pergunta": "Quem tem o Pai e o Filho?", "resposta": "Quem continua na doutrina de Cristo (1:9)."}]}
+      ]
+    },
+    {
+      "titulo": "A porta de casa",
+      "objetivo": "Saber quando abrir e quando não abrir.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:10-11"},
+        {"tipo": "cena", "de": "2JO-porta", "legenda": "A família não hospeda quem vem ensinar a mentira.", "ref": "1:10"},
+        {"tipo": "texto", "titulo": "Que visita é essa?", "paragrafos": ["Não é qualquer pessoa. É alguém que “vem até vós, e não traz esta doutrina” (1:10). Um mestre que chega para ensinar."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Onde o viajante dormia", "texto": "Havia pousadas nas estradas romanas, mas as mais simples tinham má fama e atraíam ladrões. Por isso, a casa de um amigo valia muito.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Hospedar era ajudar", "paragrafos": ["Quem dava cama, comida e um lugar para falar ajudava o mestre a espalhar o ensino. Por isso o texto diz que quem o saúda “compartilha com suas más obras” (1:11)."]},
+        {"tipo": "texto", "titulo": "E a saudação?", "paragrafos": ["Naquele tempo, saudar podia ser mais do que dizer “bom dia”. Muitos entendem que aqui é dar boas-vindas públicas, como quem diz: “este é dos nossos”."]},
+        {"tipo": "cena", "de": "2JO-hospede", "legenda": "O bom mestre é recebido com alegria.", "ref": "1:10"},
+        {"tipo": "tabela", "titulo": "Fechar ou abrir?", "colunas": ["Quem chega", "O que fazer"], "linhas": [["Mestre que nega Jesus", "Não dar casa nem palco (1:10)"], ["Irmão que serve a Deus", "Acolher e ajudar (3 João 1:8)"], ["Vizinho que não crê", "Amar e convidar (Mateus 5:44)"], ["Irmão com dúvidas", "Ouvir e ensinar com paciência"], ["Pessoa em perigo ou com fome", "Socorrer"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um manual antigo", "texto": "A Didaquê, um livrinho cristão do primeiro século ou do segundo, também ensinava a separar o profeta verdadeiro do falso. Um sinal: se ele não faz o que prega, é falso.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Hoje", "paragrafos": ["A “casa” também pode ser o púlpito, o grupo de mensagens ou o vídeo que você passa adiante. Antes de dar espaço a um mestre, confira o ensino."]},
+        {"tipo": "texto", "titulo": "Cuidado com o exagero", "paragrafos": ["Este texto não manda expulsar parente de outra religião, nem deixar de cumprimentar. A Bíblia manda ser hospitaleiro (Romanos 12:13)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem não deve ser recebido?", "resposta": "Quem vem ensinar e não traz a doutrina de Cristo (1:10)."}, {"pergunta": "Por quê?", "resposta": "Porque quem o saúda compartilha com suas más obras (1:11)."}]}
+      ]
+    },
+    {
+      "titulo": "Face a face",
+      "objetivo": "Valorizar o encontro com os irmãos.",
+      "blocos": [
+        {"tipo": "verso", "ref": "2 João 1:12-13"},
+        {"tipo": "cena", "de": "2JO-papel", "legenda": "Papel, tinta e uma pena: assim se fazia uma carta.", "ref": "1:12"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O papel daquele tempo", "texto": "Era o papiro, feito de uma planta que crescia no Egito. Tiras finas eram postas lado a lado, com outra camada cruzada por cima. As folhas podiam ser unidas em um rolo.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "Muito a dizer, pouco papel", "paragrafos": ["O ancião tinha “muitas coisas” para escrever, mas preferiu esperar (1:12). Há assuntos que pedem olhar, voz e tempo."]},
+        {"tipo": "cena", "de": "2JO-encontro", "legenda": "O encontro completa a alegria. É uma ideia de como seria.", "ref": "1:12"},
+        {"tipo": "texto", "titulo": "Alegria completa", "paragrafos": ["Jesus já tinha falado dessa alegria (João 15:11). Ela cresce quando os irmãos estão juntos."]},
+        {"tipo": "tabela", "titulo": "Carta ou encontro?", "colunas": ["Bom por mensagem", "Melhor face a face"], "linhas": [["Avisar um horário", "Pedir perdão"], ["Mandar um versículo", "Consolar quem está de luto"], ["Perguntar “como você está?”", "Corrigir com amor"]]},
+        {"tipo": "texto", "titulo": "E quem não pode sair?", "paragrafos": ["Doentes, idosos e quem mora longe também são igreja. Se eles não podem vir, vá até eles."]},
+        {"tipo": "texto", "titulo": "Uma igreja saúda a outra", "paragrafos": ["A carta termina com um abraço de longe (1:13). Nenhuma igreja está sozinha."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em alguém que você só vê pelo telefone. Marque uma visita."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o ancião não escreveu tudo?", "resposta": "Porque queria falar face a face (1:12)."}, {"pergunta": "Para que ele queria ir?", "resposta": "Para que a alegria fosse completa (1:12)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:3", "titulo": "Verdade e amor", "texto": "Sempre juntos."}, {"ref": "1:4", "titulo": "Caminhar", "texto": "A fé é um passo por dia."}, {"ref": "1:7", "titulo": "Jesus homem", "texto": "Ele veio em carne."}, {"ref": "1:8", "titulo": "Vigiar", "texto": "Começar por si mesmo."}, {"ref": "1:12", "titulo": "Encontro", "texto": "A alegria fica completa."}]},
+        {"tipo": "tabela", "titulo": "As cartas de João", "colunas": ["Tema em 2 João", "Onde mais aparece"], "linhas": [["Amar uns aos outros (1:5)", "1 João 3:11"], ["Jesus veio em carne (1:7)", "1 João 4:2"], ["O anticristo (1:7)", "1 João 2:22"], ["Filhos que andam na verdade (1:4)", "3 João 1:4"], ["Papel e tinta (1:12)", "3 João 1:13"]]},
+        {"tipo": "passos", "titulo": "Um estudo em três encontros", "itens": [{"ref": "1:1-6", "titulo": "Verdade e amor", "texto": "Qual das duas é mais difícil para mim?"}, {"ref": "1:7-9", "titulo": "Os enganadores", "texto": "O que eu creio sobre Jesus?"}, {"ref": "1:10-13", "titulo": "A porta e o encontro", "texto": "A quem eu dou espaço?"}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Desenhe duas asas em um passarinho. Em uma, escreva “verdade”. Na outra, “amor”. Pergunte: ele voa com uma asa só? Depois leia 1:3."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use 1:10 para afastar famílias ou vizinhos.", "Não chame de enganador quem só pensa diferente em assuntos menores. O centro aqui é Jesus.", "Diga que não sabemos com certeza se a senhora é uma mulher ou uma igreja."]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem 3 João. Ela mostra o outro lado: como receber bem os irmãos que servem a Deus (3 João 1:5-8)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "Ame, mas não deixe a verdade sobre Jesus (1:6, 1:9)."}, {"pergunta": "Que versículo guardar?", "resposta": "“Quem continua na doutrina de Cristo tem tanto o Pai quanto o Filho” (1:9)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Second Epistle of John", "url": "https://en.wikipedia.org/wiki/Second_Epistle_of_John"},
+    {"nome": "Wikipédia em inglês, House church", "url": "https://en.wikipedia.org/wiki/House_church"},
+    {"nome": "Wikipédia em inglês, Docetism", "url": "https://en.wikipedia.org/wiki/Docetism"},
+    {"nome": "Wikipédia em inglês, Roman roads", "url": "https://en.wikipedia.org/wiki/Roman_roads"},
+    {"nome": "Wikipédia em inglês, Didache", "url": "https://en.wikipedia.org/wiki/Didache"},
+    {"nome": "Wikipédia em inglês, Papyrus", "url": "https://en.wikipedia.org/wiki/Papyrus"}
+  ]
+}
