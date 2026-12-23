@@ -813,11 +813,14 @@ const A_MAO = [
     ["1JO", 2, 27, "e não mentira", "e não é mentira"],
     ["1JO", 3, 1, "tem nos dado", "nos tem dado"],
     ["1JO", 5, 14, "a confiança que diante dele", "a confiança que temos diante dele"],
+    ["2JO", 1, 10, "não recebais em", "não o recebais em"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "2JO 1:10": [0, 1, 2, 3, 4, 5, 8, "", 9, 6, 7, 10, 12, 11, 13, 15, "and", 18, 17, 16, "do tell"],
+  "2JO 1:13": [8, 7, 0, 1, 2, 4, 3, 5, 6, 9],
   "1JO 2:8": [1, 5, 6, 3, 2, 7, 8, 9, "in", 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, "", 21, 23, 24],
   "1JO 2:26": [0, 3, 2, 4, 5, 9, 8],
   "1JO 2:27": [0, "you yourselves", 1, 2, 3, 4, "from", 5, 6, 7, 8, 9, 10, 12, 11, 14, 15, 17, 16, 18, 19, 20, 21, 22, 24, 23, "concerning", 25, 26, 28, 27, 29, 30, 31, 32, 33, 34, 37, 36, 40, "in", 39],
