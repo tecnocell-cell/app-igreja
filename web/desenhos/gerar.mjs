@@ -26,6 +26,7 @@ import * as timoteo2 from "./timoteo-2.mjs";
 import * as tito from "./tito.mjs";
 import * as filemom from "./filemom.mjs";
 import * as hebreus from "./hebreus.mjs";
+import * as tiago from "./tiago.mjs";
 import * as colossenses from "./colossenses.mjs";
 import * as filipenses from "./filipenses.mjs";
 import * as galatas from "./galatas.mjs";
@@ -38,5 +39,5 @@ import * as cronicasEEsdras from "./cronicas-e-esdras.mjs";
 import * as samuel from "./samuel.mjs";
 import { comSemente } from "./traco.mjs";
 
-for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos, obadiasAHabacuque, sofoniasAMalaquias, mateus, marcos, lucas, joao, atos, romanos, corintios, corintios2, galatas, efesios, filipenses, colossenses, tessalonicenses, tessalonicenses2, timoteo1, timoteo2, tito, filemom, hebreus])
+for (const livro of [genesis, exodo, levitico, numeros, deuteronomio, josueARute, samuel, reis, cronicasEEsdras, neemiasEEster, joAProverbios, eclesiastesECanticos, isaiasALamentacoes, ezequielEDaniel, oseiasAAmos, obadiasAHabacuque, sofoniasAMalaquias, mateus, marcos, lucas, joao, atos, romanos, corintios, corintios2, galatas, efesios, filipenses, colossenses, tessalonicenses, tessalonicenses2, timoteo1, timoteo2, tito, filemom, hebreus, tiago])
   for (const [nome, desenhar] of Object.entries(comSemente(livro.cenas))) writeFileSync(new URL(`../public/estudo/cenas/${nome}.svg`, import.meta.url), desenhar());

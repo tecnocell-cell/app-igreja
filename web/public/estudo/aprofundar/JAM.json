@@ -1,0 +1,220 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber quem escreveu, para quem e como ler.",
+      "blocos": [
+        {"tipo": "cena", "de": "JAM-carta", "legenda": "Tiago escreve às doze tribos na dispersão. É uma ideia de como foi.", "ref": "1:1"},
+        {"tipo": "verso", "ref": "Tiago 1:1"},
+        {"tipo": "texto", "titulo": "Quem é Tiago?", "paragrafos": ["Ele se apresenta só como “servo de Deus e do Senhor Jesus Cristo” (1:1). A tradição diz que é Tiago, o irmão do Senhor (Gálatas 1:19). O apóstolo Tiago, irmão de João, foi morto cedo, por ordem de Herodes (Atos 12:2)."]},
+        {"tipo": "passos", "titulo": "O que a Bíblia conta do irmão de Jesus", "itens": [{"titulo": "Não acreditava", "texto": "Os irmãos de Jesus não criam nele (João 7:5)."}, {"titulo": "Viu Jesus vivo", "texto": "Jesus ressuscitado apareceu a Tiago (1 Coríntios 15:7)."}, {"titulo": "Orou com a igreja", "texto": "Os irmãos de Jesus estavam com os discípulos (Atos 1:14)."}, {"titulo": "Virou líder", "texto": "Ele falou na reunião de Jerusalém (Atos 15:13-21)."}]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi ele mesmo que escreveu?", "texto": "É a visão tradicional. Muitos estudiosos modernos pensam em outro autor, usando o nome de Tiago, porque o grego da carta é muito bom. Outros respondem que ele podia saber bem o grego ou ter um ajudante.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A morte de Tiago", "texto": "O historiador judeu Josefo conta que o sumo sacerdote Anano mandou apedrejar Tiago, no ano 62. Um autor cristão antigo, Hegésipo, conta a morte de outro jeito e em outra data.", "fontes": [2]},
+        {"tipo": "mapa", "titulo": "Judeus espalhados pelo mundo", "area": [8.5, 28.5, 39, 45], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "e"}, {"nome": "Antioquia", "em": [36.16, 36.2], "lado": "e"}, {"nome": "Alexandria", "em": [29.9, 31.2], "lado": "e"}, {"nome": "Cirene", "em": [21.86, 32.82], "lado": "c"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "c"}, {"nome": "Corinto", "em": [22.88, 37.9], "lado": "b"}, {"nome": "Roma", "em": [12.48, 41.89], "lado": "c"}], "nota": "Mapa simplificado. A carta não diz para quais cidades foi. Estas são algumas cidades com judeus naquele tempo."},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que é a dispersão?", "texto": "São os judeus que viviam fora da sua terra. Autores antigos, como Josefo e Fílon, contam que havia judeus em cidades por todo o Mediterrâneo.", "fontes": [3]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:2-27", "titulo": "Fé provada", "texto": "Provações, tentação e prática da palavra."}, {"ref": "2:1-26", "titulo": "Fé que age", "texto": "Sem preferir os ricos. Com obras."}, {"ref": "3:1-18", "titulo": "A língua e a sabedoria", "texto": "Falar bem e viver em paz."}, {"ref": "4:1-17", "titulo": "Humildade", "texto": "Diante de Deus e do amanhã."}, {"ref": "5:1-20", "titulo": "Paciência e oração", "texto": "Esperar, orar e buscar quem se desviou."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Tiago se apresenta?", "resposta": "Como servo de Deus e do Senhor Jesus Cristo (1:1)."}, {"pergunta": "Para quem ele escreve?", "resposta": "Para as doze tribos na dispersão (1:1)."}]}
+      ]
+    },
+    {
+      "titulo": "Na hora da prova",
+      "objetivo": "Aprender a passar pelas dificuldades com fé.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 1:2-8"},
+        {"tipo": "cena", "de": "JAM-onda", "legenda": "Quem duvida é como a onda, levada pelo vento.", "ref": "1:6"},
+        {"tipo": "texto", "titulo": "Alegria na dificuldade?", "paragrafos": ["Tiago não diz que a dor é boa. Ele diz que a prova produz algo bom: a perseverança (1:3). A alegria olha para o resultado."]},
+        {"tipo": "passos", "titulo": "Degrau por degrau", "itens": [{"ref": "1:2", "titulo": "Provação", "texto": "Ela vem de vários tipos."}, {"ref": "1:3", "titulo": "Perseverança", "texto": "A fé fica firme."}, {"ref": "1:4", "titulo": "Maturidade", "texto": "“Completos e íntegros”."}, {"ref": "1:12", "titulo": "Coroa da vida", "texto": "A promessa de Deus aos que o amam."}]},
+        {"tipo": "texto", "titulo": "Falta sabedoria? Peça", "paragrafos": ["Deus dá “generosamente a todos sem repreender” (1:5). Ele não briga com quem pede ajuda."]},
+        {"tipo": "texto", "titulo": "O que é duvidar aqui?", "paragrafos": ["Não é ter uma pergunta ou sentir medo. É ter “dupla mentalidade” (1:8): um dia com Deus, outro dia longe dele. Como a onda, que não fica parada."]},
+        {"tipo": "texto", "titulo": "Cuidado ao usar este texto", "paragrafos": ["Não diga a quem sofre: “fique alegre”. Tiago também manda orar por quem está aflito e doente (5:13-14). E perseverar não é aceitar violência calado. Quem está em perigo deve buscar ajuda."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escreva uma dificuldade desta semana. Embaixo, peça a Deus sabedoria para o próximo passo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que a prova da fé produz?", "resposta": "Perseverança (1:3)."}, {"pergunta": "Como Deus dá sabedoria?", "resposta": "Generosamente, sem repreender (1:5)."}]}
+      ]
+    },
+    {
+      "titulo": "De onde vem o mal",
+      "objetivo": "Saber que Deus não tenta ninguém e só dá o bem.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 1:9-18"},
+        {"tipo": "cena", "de": "JAM-flor", "legenda": "A flor aberta e a flor seca pelo calor do sol.", "ref": "1:10-11"},
+        {"tipo": "texto", "titulo": "A flor da erva", "paragrafos": ["De manhã ela é bonita. O sol esquenta, e ela cai (1:11). Assim passa a riqueza. O profeta Isaías já usava essa figura (Isaías 40:6-8)."]},
+        {"tipo": "texto", "titulo": "Provação e tentação", "paragrafos": ["Deus pode usar a prova para nos fortalecer. Mas ele nunca empurra ninguém para o pecado: “ele mesmo tenta ninguém” (1:13)."]},
+        {"tipo": "passos", "titulo": "Como o pecado cresce", "itens": [{"ref": "1:14", "titulo": "O desejo atrai", "texto": "Como uma isca."}, {"ref": "1:15", "titulo": "O pecado nasce", "texto": "O desejo vira ação."}, {"ref": "1:15", "titulo": "A morte chega", "texto": "É o fim desse caminho."}]},
+        {"tipo": "texto", "titulo": "Onde parar?", "paragrafos": ["No começo. É mais fácil dizer não ao desejo do que consertar o pecado depois."]},
+        {"tipo": "texto", "titulo": "O Pai das luzes", "paragrafos": ["Foi ele que fez o sol, a lua e as estrelas (Gênesis 1:14-18). A luz do céu muda durante o dia. Deus não muda (1:17). Toda coisa boa vem dele."]},
+        {"tipo": "tabela", "titulo": "Dois nascimentos", "colunas": ["Do mau desejo", "De Deus"], "linhas": [["Dá à luz o pecado (1:15)", "Ele nos gerou (1:18)"], ["Nasce da sedução (1:14)", "Nasce da palavra da verdade (1:18)"], ["Termina em morte (1:15)", "Somos os primeiros frutos (1:18)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Deus tenta alguém para o mal?", "resposta": "Não (1:13)."}, {"pergunta": "De onde vem toda boa dádiva?", "resposta": "Do alto, do Pai das luzes (1:17)."}]}
+      ]
+    },
+    {
+      "titulo": "Ouvir e fazer",
+      "objetivo": "Passar da leitura para a prática.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 1:19-27"},
+        {"tipo": "cena", "de": "JAM-espelho", "legenda": "Olhar no espelho, sair e esquecer: assim é quem só ouve.", "ref": "1:23-24"},
+        {"tipo": "texto", "titulo": "Uma ordem para guardar", "paragrafos": ["“Pronta para ouvir, tardia para falar, tardia para se irar” (1:19). A gente costuma fazer o contrário."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Que espelho era esse?", "texto": "Os espelhos mais comuns eram de metal bem polido, como o bronze. A imagem era pior que a de hoje. Espelhos de vidro começaram a ser feitos no Império Romano no primeiro século, mas eram caros.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "A palavra é um espelho", "paragrafos": ["Ela mostra como eu sou. Quem vê o rosto sujo e vai embora não ganhou nada. Quem lê e pratica “será bendito no que fizer” (1:25)."]},
+        {"tipo": "texto", "titulo": "Jesus disse o mesmo", "paragrafos": ["Quem ouve e pratica é como quem constrói a casa sobre a rocha (Mateus 7:24)."]},
+        {"tipo": "cena", "de": "JAM-viuva", "legenda": "Uma visita com pão para a viúva e os filhos.", "ref": "1:27"},
+        {"tipo": "texto", "titulo": "A religião que Deus aceita", "paragrafos": ["Tiago dá três sinais: controlar a língua (1:26), visitar órfãos e viúvas, e guardar-se da corrupção do mundo (1:27)."]},
+        {"tipo": "texto", "titulo": "Por que órfãos e viúvas?", "paragrafos": ["Sem marido ou pai, a família ficava sem sustento e sem defesa. Deus sempre cuidou deles (Deuteronômio 10:18; Salmos 68:5)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escolha uma frase deste capítulo e uma pessoa para visitar ou ligar nesta semana."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com o que Tiago compara a palavra?", "resposta": "Com um espelho (1:23-25)."}, {"pergunta": "Qual é a religião pura?", "resposta": "Visitar órfãos e viúvas e guardar-se do mundo (1:27)."}]}
+      ]
+    },
+    {
+      "titulo": "Ricos e pobres",
+      "objetivo": "Receber todas as pessoas com o mesmo valor.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 2:1-7"},
+        {"tipo": "cena", "de": "JAM-anel", "legenda": "O rico é bem recebido. O pobre fica de lado, em pé.", "ref": "2:2-3"},
+        {"tipo": "texto", "titulo": "Uma cena na reunião", "paragrafos": ["Entram dois homens. Um tem anel de ouro. O outro tem roupa de pouco valor. O primeiro ganha lugar de honra. O segundo ouve: “Fica ali em pé” (2:3). Tiago chama isso de pecado (2:9)."]},
+        {"tipo": "texto", "titulo": "O que é acepção de pessoas?", "paragrafos": ["É tratar melhor ou pior pela aparência, pelo dinheiro ou pela posição. A Lei de Moisés já proibia (Levítico 19:15)."]},
+        {"tipo": "verso", "ref": "Tiago 2:8-13"},
+        {"tipo": "texto", "titulo": "A lei real", "paragrafos": ["“Amarás o teu próximo como a ti mesmo” (2:8). Está em Levítico 19:18, e Jesus a chamou de segundo grande mandamento (Mateus 22:39)."]},
+        {"tipo": "texto", "titulo": "Culpado de todos?", "paragrafos": ["A lei é como uma corrente: se um elo quebra, a corrente quebrou (2:10). Tiago não diz que todo pecado faz o mesmo estrago. Ele diz que ninguém pode escolher só os mandamentos de que gosta."]},
+        {"tipo": "texto", "titulo": "A última palavra", "paragrafos": ["“A misericórdia triunfa sobre o julgamento” (2:13). Quem recebeu misericórdia aprende a dar."]},
+        {"tipo": "texto", "titulo": "Para pensar na igreja", "paragrafos": ["Quem é recebido na porta com festa?", "Quem senta sozinho?", "Quem nunca é convidado para ajudar?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a lei real?", "resposta": "Amar o próximo como a si mesmo (2:8)."}, {"pergunta": "O que triunfa sobre o julgamento?", "resposta": "A misericórdia (2:13)."}]}
+      ]
+    },
+    {
+      "titulo": "Fé que age",
+      "objetivo": "Entender por que a fé sem obras é morta.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 2:14-19"},
+        {"tipo": "cena", "de": "JAM-pao", "legenda": "A família recebe pão e roupa, e não só palavras.", "ref": "2:15-16"},
+        {"tipo": "texto", "titulo": "Ide em paz?", "paragrafos": ["Alguém está com fome e com frio. A resposta é bonita: “aquecei-vos e saciai-vos” (2:16). Mas ninguém dá nada. Fé assim é só conversa."]},
+        {"tipo": "texto", "titulo": "Até os demônios creem", "paragrafos": ["Eles sabem que há um só Deus, e tremem (2:19). Saber não basta. Fé é confiar e obedecer."]},
+        {"tipo": "verso", "ref": "Tiago 2:20-26"},
+        {"tipo": "cena", "de": "JAM-raabe", "legenda": "Raabe ajuda os mensageiros a sair por outro caminho.", "ref": "2:25"},
+        {"tipo": "texto", "titulo": "Dois exemplos bem diferentes", "paragrafos": ["Abraão era o pai do povo. Raabe era estrangeira e prostituta. Os dois creram, e os dois agiram (Gênesis 22:9; Josué 2:15-16)."]},
+        {"tipo": "texto", "titulo": "Tiago briga com Paulo?", "paragrafos": ["Paulo diz que somos justificados pela fé, e não pelas obras da Lei (Romanos 3:28). Tiago diz que não é somente pela fé (2:24). Parece uma briga, mas eles respondem a perguntas diferentes."]},
+        {"tipo": "tabela", "titulo": "Duas perguntas", "colunas": ["Paulo", "Tiago"], "linhas": [["Como sou aceito por Deus?", "Como se vê que a fé é viva?"], ["Fala a quem confia nas próprias obras", "Fala a quem diz que crê e nada faz"], ["Abraão creu (Romanos 4:3)", "Abraão ofereceu Isaque (2:21)"], ["Salvos para as boas obras (Efésios 2:8-10)", "A fé cooperou com as obras (2:22)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que Lutero achou?", "texto": "No século 16, Martinho Lutero chamou esta carta de “epístola de palha”. Ele achava que ela não combinava com o ensino da salvação pela fé. Mesmo assim, ela continuou na Bíblia.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Uma frase para guardar", "paragrafos": ["As obras não compram a salvação. Elas mostram que a fé está viva."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que é a fé sem obras?", "resposta": "É morta (2:17 e 2:26)."}, {"pergunta": "Quem são os dois exemplos?", "resposta": "Abraão e Raabe (2:21 e 2:25)."}]}
+      ]
+    },
+    {
+      "titulo": "O poder da língua",
+      "objetivo": "Cuidar do que a gente fala.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 3:1-5"},
+        {"tipo": "cena", "de": "JAM-navio", "legenda": "Um navio grande, dirigido por um leme pequeno.", "ref": "3:4"},
+        {"tipo": "texto", "titulo": "Primeiro, os mestres", "paragrafos": ["Quem ensina fala muito, e será julgado com mais rigor (3:1). Este aviso vale para pregadores, professores e pais."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O leme do navio", "texto": "Os barcos do Mediterrâneo antigo não tinham o leme preso no meio da popa, como hoje. Usavam uma peça parecida com um remo grande, na lateral, perto da popa.", "fontes": [6]},
+        {"tipo": "cena", "de": "JAM-fogo", "legenda": "Uma pequena chama põe fogo em um grande bosque.", "ref": "3:5"},
+        {"tipo": "verso", "ref": "Tiago 3:6-12"},
+        {"tipo": "tabela", "titulo": "As figuras da língua", "colunas": ["Figura", "O que ensina"], "linhas": [["Freio do cavalo (3:3)", "O pequeno guia o grande"], ["Leme do navio (3:4)", "Quem dirige escolhe o rumo"], ["Fogo no bosque (3:5-6)", "Uma palavra pode destruir muito"], ["Veneno (3:8)", "Mata sem fazer barulho"], ["Fonte (3:11)", "Doce e amargo não combinam"], ["Figueira (3:12)", "O fruto mostra a árvore"]]},
+        {"tipo": "texto", "titulo": "Ninguém consegue domar", "paragrafos": ["Se nenhum ser humano consegue (3:8), precisamos da ajuda de Deus. Faça a oração do salmo: Salmos 141:3."]},
+        {"tipo": "texto", "titulo": "Louvar e amaldiçoar", "paragrafos": ["Com a mesma boca louvamos a Deus e ferimos pessoas feitas à semelhança dele (3:9). “Isso não deve ser assim” (3:10)."]},
+        {"tipo": "texto", "titulo": "Também no celular", "paragrafos": ["Uma mensagem é uma palavra. Antes de enviar, pergunte: é verdade? Ajuda alguém? Precisa ser dita?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que dirige um navio grande?", "resposta": "Um pequeníssimo leme (3:4)."}, {"pergunta": "Por que não amaldiçoar as pessoas?", "resposta": "São feitas à semelhança de Deus (3:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Sabedoria do alto",
+      "objetivo": "Escolher a paz e a humildade.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 3:13-18"},
+        {"tipo": "cena", "de": "JAM-paz", "legenda": "Um homem semeia. Ao lado, dois irmãos fazem as pazes.", "ref": "3:18"},
+        {"tipo": "tabela", "titulo": "Compare", "colunas": ["Sabedoria da terra", "Sabedoria do alto"], "linhas": [["Inveja e rivalidade (3:14)", "Pura e pacífica (3:17)"], ["Traz perturbação (3:16)", "Cheia de misericórdia (3:17)"], ["Toda obra perversa (3:16)", "Bons frutos (3:17)"], ["Mente contra a verdade (3:14)", "Sem hipocrisia (3:17)"]]},
+        {"tipo": "texto", "titulo": "Como saber quem é sábio?", "paragrafos": ["Não é por falar difícil. É pela boa conduta e pela humildade (3:13)."]},
+        {"tipo": "verso", "ref": "Tiago 4:1-10"},
+        {"tipo": "texto", "titulo": "De onde vêm as brigas?", "paragrafos": ["Tiago aponta para dentro: das nossas cobiças (4:1). Eu quero, não tenho, e então brigo. Ele mostra dois erros: não pedir a Deus (4:2) ou pedir só para o próprio prazer (4:3)."]},
+        {"tipo": "texto", "titulo": "Adúlteros?", "paragrafos": ["Os profetas chamavam de adultério trocar Deus por outros deuses (Oseias 3:1). Tiago usa a mesma figura para quem quer ser amigo do mundo e de Deus ao mesmo tempo (4:4)."]},
+        {"tipo": "texto", "titulo": "Uma frase difícil", "paragrafos": ["O versículo 4:5 fala do Espírito que “anseia com ciúmes”. Essas palavras não aparecem assim em nenhum livro do Antigo Testamento. Pode ser um resumo da ideia de que Deus quer o seu povo só para ele (Êxodo 34:14)."]},
+        {"tipo": "passos", "titulo": "O caminho de volta", "itens": [{"ref": "4:7", "titulo": "Sujeite-se a Deus", "texto": "E resista ao diabo."}, {"ref": "4:8", "titulo": "Aproxime-se", "texto": "Deus também se aproxima."}, {"ref": "4:8", "titulo": "Limpe as mãos e o coração", "texto": "O que faço e o que quero."}, {"ref": "4:10", "titulo": "Humilhe-se", "texto": "E Deus levanta."}]},
+        {"tipo": "texto", "titulo": "Um provérbio no centro", "paragrafos": ["“Deus resiste aos soberbos, mas concede graça aos humildes” (4:6). Vem de Provérbios 3:34. Pedro usa o mesmo texto (1 Pedro 5:5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como é a sabedoria do alto?", "resposta": "Primeiro pura, depois pacífica (3:17)."}, {"pergunta": "A quem Deus dá graça?", "resposta": "Aos humildes (4:6)."}]}
+      ]
+    },
+    {
+      "titulo": "Se o Senhor quiser",
+      "objetivo": "Fazer planos com humildade.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 4:11-17"},
+        {"tipo": "cena", "de": "JAM-vapor", "legenda": "Os negociantes fazem planos. O vapor sobe e some.", "ref": "4:13-14"},
+        {"tipo": "texto", "titulo": "Não ocupe o lugar do Juiz", "paragrafos": ["Quem fala mal do irmão se coloca acima da lei (4:11). Há um só Legislador e Juiz (4:12)."]},
+        {"tipo": "texto", "titulo": "O plano dos negociantes", "paragrafos": ["Eles já sabem a cidade, o tempo e o lucro (4:13). Só falta uma coisa: Deus. O erro não é planejar. É planejar como se fôssemos donos do amanhã."]},
+        {"tipo": "texto", "titulo": "A vida é um vapor", "paragrafos": ["Aparece por pouco tempo e some (4:14). Isso não é para dar medo. É para usar bem o dia de hoje. Provérbios 27:1 ensina a mesma coisa."]},
+        {"tipo": "texto", "titulo": "Mais que uma frase", "paragrafos": ["“Se o Senhor quiser” (4:15) não é uma fórmula mágica. É um jeito de viver: eu planejo, e Deus tem a palavra final. Paulo também falava assim (1 Coríntios 4:19)."]},
+        {"tipo": "texto", "titulo": "O bem que deixei de fazer", "paragrafos": ["Pecado não é só fazer o mal. É também saber o bem e não fazer (4:17)."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Pense em um bem que você está adiando: um pedido de perdão, uma visita, uma ajuda. Faça hoje."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com o que Tiago compara a vida?", "resposta": "Com um vapor (4:14)."}, {"pergunta": "O que devemos dizer?", "resposta": "“Se o Senhor quiser, e vivermos, faremos isso ou aquilo” (4:15)."}]}
+      ]
+    },
+    {
+      "titulo": "O salário retido",
+      "objetivo": "Ouvir o aviso de Deus aos ricos injustos.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 5:1-6"},
+        {"tipo": "cena", "de": "JAM-ceifa", "legenda": "Os trabalhadores colhem. O dono segura o dinheiro.", "ref": "5:4"},
+        {"tipo": "texto", "titulo": "Tiago fala como um profeta", "paragrafos": ["Isaías e Amós também avisaram os ricos que oprimiam os pobres (Isaías 5:8; Amós 8:4-6)."]},
+        {"tipo": "passos", "titulo": "Quatro acusações", "itens": [{"ref": "5:3", "titulo": "Juntar sem repartir", "texto": "A riqueza apodrece parada."}, {"ref": "5:4", "titulo": "Segurar o salário", "texto": "O trabalhador ficou sem receber."}, {"ref": "5:5", "titulo": "Viver só no luxo", "texto": "Sem ver quem sofre."}, {"ref": "5:6", "titulo": "Condenar o justo", "texto": "Usar a força contra quem não pode se defender."}]},
+        {"tipo": "texto", "titulo": "Por que o salário era urgente?", "paragrafos": ["O trabalhador do campo vivia do que ganhava no dia. A Lei mandava pagar antes do pôr do sol (Deuteronômio 24:14-15). Não se podia segurar o pagamento até a manhã (Levítico 19:13)."]},
+        {"tipo": "texto", "titulo": "O dinheiro que grita", "paragrafos": ["O salário está “clamando” (5:4). E Deus ouve. Ele também ouviu o clamor dos escravos no Egito (Êxodo 3:7)."]},
+        {"tipo": "texto", "titulo": "Ser rico é pecado?", "paragrafos": ["Tiago não diz isso. Jó era rico e ajudava os pobres (Jó 29:12). O problema é enriquecer com injustiça e fechar o coração."]},
+        {"tipo": "texto", "titulo": "Para pensar", "paragrafos": ["Eu pago em dia quem trabalha para mim?", "Tenho coisas estragando que serviriam para alguém?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que estava clamando?", "resposta": "O salário retido dos trabalhadores (5:4)."}, {"pergunta": "Quem ouviu o clamor?", "resposta": "O Senhor dos exércitos (5:4)."}]}
+      ]
+    },
+    {
+      "titulo": "Esperar a chuva",
+      "objetivo": "Ter paciência até o Senhor voltar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 5:7-12"},
+        {"tipo": "cena", "de": "JAM-chuva", "legenda": "A chuva chega sobre a plantação, e o lavrador agradece.", "ref": "5:7"},
+        {"tipo": "texto", "titulo": "O exemplo do lavrador", "paragrafos": ["Ele planta e trabalha. Mas não consegue fazer chover. Então espera (5:7). Paciência não é ficar parado. É fazer a sua parte e confiar em Deus no resto."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A terra que depende da chuva", "texto": "No norte de Israel, o verão é longo, quente e sem chuva. A chuva vem no inverno, que é mais curto. Por isso a chuva no tempo certo era tão importante.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Primeira chuva e chuva tardia", "paragrafos": ["A primeira amolece a terra para plantar. A tardia enche os grãos antes da colheita. Deus prometeu as duas ao seu povo (Deuteronômio 11:14)."]},
+        {"tipo": "passos", "titulo": "Três exemplos de paciência", "itens": [{"ref": "5:7", "titulo": "O lavrador", "texto": "Espera o fruto da terra."}, {"ref": "5:10", "titulo": "Os profetas", "texto": "Falaram de Deus e sofreram."}, {"ref": "5:11", "titulo": "Jó", "texto": "Perdeu quase tudo, e viu o cuidado de Deus."}]},
+        {"tipo": "texto", "titulo": "Jó não ficou calado", "paragrafos": ["Ele chorou, perguntou e reclamou com Deus (Jó 7:11). Mas não largou Deus. E o fim mostrou que o Senhor é “muito misericordioso” (5:11; Jó 42:12)."]},
+        {"tipo": "texto", "titulo": "Sim ou não", "paragrafos": ["Quem fala a verdade não precisa jurar (5:12). Jesus ensinou o mesmo no Sermão do Monte (Mateus 5:34-37)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o lavrador espera?", "resposta": "O precioso fruto da terra (5:7)."}, {"pergunta": "Como deve ser a nossa palavra?", "resposta": "O sim seja sim, e o não, não (5:12)."}]}
+      ]
+    },
+    {
+      "titulo": "A força da oração",
+      "objetivo": "Orar em todo tempo e cuidar uns dos outros.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Tiago 5:13-20"},
+        {"tipo": "tabela", "titulo": "Uma oração para cada hora", "colunas": ["Como você está?", "O que fazer"], "linhas": [["Aflito", "Ore (5:13)"], ["Contente", "Cante louvores (5:13)"], ["Doente", "Chame os anciãos (5:14)"], ["Com culpa", "Confesse e peça oração (5:16)"]]},
+        {"tipo": "cena", "de": "JAM-doente", "legenda": "Os anciãos oram e ungem o doente com azeite.", "ref": "5:14"},
+        {"tipo": "texto", "titulo": "Por que azeite?", "paragrafos": ["O azeite era usado para cuidar de feridas (Lucas 10:34). Os discípulos de Jesus também ungiam os doentes (Marcos 6:13). Mas quem levanta o doente é o Senhor (5:15)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A unção nas igrejas", "texto": "Da carta de Tiago vem o costume cristão de ungir os doentes. As igrejas fazem isso de maneiras diferentes.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "E quando a cura não vem?", "paragrafos": ["Paulo pediu três vezes para o sofrimento sair. Não saiu, mas ele recebeu graça (2 Coríntios 12:8-9). Nunca diga ao doente que faltou fé. E nunca mande parar o remédio ou o tratamento."]},
+        {"tipo": "cena", "de": "JAM-elias", "legenda": "Elias ora no monte. Uma pequena nuvem sobe do mar.", "ref": "5:18"},
+        {"tipo": "texto", "titulo": "Elias era como nós", "paragrafos": ["Ele teve medo e desânimo (1 Reis 19:3-4). Mas orou, e Deus respondeu (5:17-18). A força não está em quem ora. Está em Deus. Leia a história em 1 Reis 18:42-45."]},
+        {"tipo": "texto", "titulo": "Confessar com sabedoria", "paragrafos": ["Conte a sua culpa a alguém de confiança, que ore e guarde segredo (5:16). Quem ouve não pode espalhar."]},
+        {"tipo": "texto", "titulo": "O último pedido", "paragrafos": ["A carta termina sem despedida. A última palavra é um cuidado: ir atrás de quem se desviou e trazer de volta (5:19-20)."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "Tiago, o Justo", "texto": "Os primeiros cristãos guardaram a memória de Tiago como “o Justo”, por causa da sua vida correta.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que fazer quando alguém está doente?", "resposta": "Chamar os anciãos da igreja para orar (5:14)."}, {"pergunta": "Quem orou para não chover?", "resposta": "Elias (5:17)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "Tiago e o Sermão do Monte", "colunas": ["Tiago", "Jesus"], "linhas": [["Peça a Deus (1:5)", "Mateus 7:7"], ["Pratique a palavra (1:22)", "Mateus 7:24"], ["Pobres, herdeiros do reino (2:5)", "Lucas 6:20"], ["Tenha misericórdia (2:13)", "Mateus 5:7"], ["O fruto mostra a árvore (3:12)", "Mateus 7:16"], ["Traça na riqueza (5:2)", "Mateus 6:19"], ["Não jure (5:12)", "Mateus 5:34-37"]]},
+        {"tipo": "passos", "titulo": "Seis temas para guardar", "itens": [{"ref": "1:3", "titulo": "Perseverança", "texto": "A prova fortalece a fé."}, {"ref": "1:22", "titulo": "Prática", "texto": "Ouvir e fazer."}, {"ref": "2:8", "titulo": "Amor ao próximo", "texto": "Sem preferir os ricos."}, {"ref": "3:5", "titulo": "A língua", "texto": "Pequena e poderosa."}, {"ref": "4:10", "titulo": "Humildade", "texto": "Deus levanta quem se humilha."}, {"ref": "5:16", "titulo": "Oração", "texto": "Uns pelos outros."}]},
+        {"tipo": "passos", "titulo": "Um estudo em cinco encontros", "itens": [{"ref": "1:1-27", "titulo": "A fé provada", "texto": "Leve um espelho."}, {"ref": "2:1-26", "titulo": "A fé que age", "texto": "Combinem uma ajuda de verdade a alguém."}, {"ref": "3:1-18", "titulo": "A língua", "texto": "Uma semana sem falar mal de ninguém."}, {"ref": "4:1-17", "titulo": "Humildade", "texto": "Escrevam planos com “se o Senhor quiser”."}, {"ref": "5:1-20", "titulo": "Oração", "texto": "Orem por cada pessoa, pelo nome."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Aperte um pouco de pasta de dente em um prato. Depois peça para colocarem de volta no tubo. Não dá! Assim são as palavras que saem da boca (3:5-10)."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use o capítulo 2 para dizer que a salvação se compra com obras.", "Não culpe quem está doente ou sofrendo.", "Não use a palavra “perseverança” para calar quem sofre violência."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma carta que demorou a ser aceita", "texto": "No começo, poucos citavam esta carta, e alguns tinham dúvidas sobre ela. No ano 367, Atanásio a colocou na lista dos 27 livros do Novo Testamento.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Depois desta carta", "paragrafos": ["Vem 1 Pedro, escrita também para cristãos espalhados, que passavam por provações (1 Pedro 1:1-6)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "A fé viva aparece no que a gente faz (2:17)."}, {"pergunta": "Que ordem resume a carta?", "resposta": "“Sede praticantes da palavra, e não somente ouvintes” (1:22)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle of James", "url": "https://en.wikipedia.org/wiki/Epistle_of_James"},
+    {"nome": "Wikipédia em inglês, James, brother of Jesus", "url": "https://en.wikipedia.org/wiki/James,_brother_of_Jesus"},
+    {"nome": "Wikipédia em inglês, Jewish diaspora", "url": "https://en.wikipedia.org/wiki/Jewish_diaspora"},
+    {"nome": "Wikipédia em inglês, Bronze mirror", "url": "https://en.wikipedia.org/wiki/Bronze_mirror"},
+    {"nome": "Wikipédia em inglês, Geography of Israel", "url": "https://en.wikipedia.org/wiki/Geography_of_Israel"},
+    {"nome": "Wikipédia em inglês, Rudder", "url": "https://en.wikipedia.org/wiki/Rudder"}
+  ]
+}
