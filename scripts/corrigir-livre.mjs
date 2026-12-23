@@ -721,6 +721,11 @@ const A_MAO = [
     ["1TH", 4, 1, "Deus, que façais", "Deus, façais"],
     ["1TH", 4, 6, "engane ao seu", "engane o seu"],
     ["1TH", 4, 17, "^Em seguida", "em seguida"],
+    ["2TH", 1, 2, "paz de nosso Pai", "paz de Deus nosso Pai"],
+    ["2TH", 1, 4, "perseguições aflições", "perseguições e aflições"],
+    ["2TH", 2, 1, "^Ora irmãos", "Ora, irmãos"],
+    ["2TH", 2, 3, "pecado o filho", "pecado, o filho"],
+    ["2TH", 2, 5, "lembrais, que enquanto", "lembrais que, enquanto"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
@@ -730,6 +735,8 @@ const LIGACOES = {
   "1TH 3:4": ["And", 0, 1, "with", 4, 3, 6, 5, 9, 10, 11, 12, "also", 13, 14, 16],
   "1TH 3:5": [0, 1, 7, "no longer", 6, 9, 10, 8, 11, "the", 14, 13, "lest", "perhaps", 22, 20, 18, 19, 23, "in", 29, "may be", 24, 26, 25],
   "1TH 4:6": ["", "not", "to go beyond", 2, "to overreach", "in", "the", "matter", 4, 6, 5, "because", "avenging is", 9, 10, "concerning", 14, 15, 17, 18, "we told before", 20, 22, "thoroughly warned"],
+  "2TH 1:2": [3, 2, 4, 5, 6, 7, 9, 8, 10, 12, 13, 14],
+  "2TH 1:4": [1, "ourselves", 3, 2, 8, 6, 7, "the", 10, "", 12, 13, "the", 17, 16, 18, 19, 20, 21, "the", 24, "of you", 25, 22, 26, 27, 28],
   "COL 2:2": [0, 6, 2, 4, 3, "of those knit together", 10, 11, 7, 13, 14, 16, 15, 18, 17, 19, 20, 21, "of the", 23, 22, 25, 26, 28, 29, 30, 31],
   "PHI 2:27": [0, "indeed", 4, "nearly", "unto death", 8, "", 9, 11, 12, 14, 16, "now", 15, 17, 18, 20, 21, 24, 28, "upon", 26, "I may have"],
   "EPH 3:8": [1, 2, 3, 5, 6, 7, 9, 0, 11, 10, 14, 15, 16, 20, 19, 22, 23, 21, 25],
