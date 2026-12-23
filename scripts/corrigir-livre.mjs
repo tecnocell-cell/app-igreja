@@ -705,11 +705,20 @@ const A_MAO = [
     ["PHI", 4, 3, "que ajude a essas", "que ajudes a essas"],
     ["PHI", 4, 10, "a vos lembrardes de", "a vos lembrar de"],
     ["PHI", 4, 19, "todas a vossas", "todas as vossas"],
+    // Colossenses 2:2: faltava "Cristo", que está no grego.
+    ["COL", 1, 9, "desde o dia que", "desde o dia em que"],
+    ["COL", 2, 2, "da pleno entendimento(.*), e de$", "do pleno entendimento$1, e de Cristo."],
+    ["COL", 3, 6, "^Por causa delas que", "É por causa delas que"],
+    ["COL", 3, 19, "amai às esposas", "amai as esposas"],
+    ["COL", 3, 21, "aos vossos filhos", "os vossos filhos"],
+    ["COL", 4, 3, "preso\\.$", "preso;"],
+    ["COL", 4, 4, "^Para que", "para que"],
     ["GEN", 17, 17, "nasceráfilho", "nascerá filho"],
 ];
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "COL 2:2": [0, 6, 2, 4, 3, "of those knit together", 10, 11, 7, 13, 14, 16, 15, 18, 17, 19, 20, 21, "of the", 23, 22, 25, 26, 28, 29, 30, 31],
   "PHI 2:27": [0, "indeed", 4, "nearly", "unto death", 8, "", 9, 11, 12, 14, 16, "now", 15, 17, 18, 20, 21, 24, 28, "upon", 26, "I may have"],
   "EPH 3:8": [1, 2, 3, 5, 6, 7, 9, 0, 11, 10, 14, 15, 16, 20, 19, 22, 23, 21, 25],
   "GAL 1:19": [4, 0, 7, 6, 1, 2, 9, "except", 10, 11, 12, 13, 14],
