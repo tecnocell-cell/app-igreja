@@ -1,0 +1,182 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça a carta",
+      "objetivo": "Saber de onde a carta veio e para quem ela foi.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-cadeia", "legenda": "Paulo escreve da prisão, vigiado por um guarda.", "ref": "1:13"},
+        {"tipo": "verso", "ref": "Filipenses 1:1-2"},
+        {"tipo": "texto", "titulo": "Uma carta alegre, escrita na prisão", "paragrafos": ["Paulo está preso (1:7; 1:13). Ele não sabe se vai viver ou morrer (1:20-23). Mesmo assim, fala de alegria do começo ao fim."]},
+        {"tipo": "texto", "titulo": "Por que ele escreveu", "paragrafos": ["A igreja de Filipos mandou ajuda para Paulo pelas mãos de Epafrodito (4:18). Paulo agradece, dá notícias e pede que todos vivam unidos."]},
+        {"tipo": "passos", "titulo": "O caminho da carta", "itens": [{"ref": "1:1-26", "titulo": "Notícias da prisão", "texto": "Paulo ora pelos amigos e conta como está."}, {"ref": "1:27-2:30", "titulo": "Unidos e humildes", "texto": "O maior exemplo é Jesus. Timóteo e Epafrodito também são exemplos."}, {"ref": "3:1-21", "titulo": "O que vale mais", "texto": "Conhecer Cristo vale mais do que tudo."}, {"ref": "4:1-23", "titulo": "Paz e gratidão", "texto": "Conselhos finais e o agradecimento pela ajuda."}]},
+        {"tipo": "tabela", "titulo": "A alegria na carta", "colunas": ["Onde ler", "De que Paulo se alegra"], "linhas": [["(1:4)", "De orar pelos amigos"], ["(1:18)", "De Cristo ser anunciado"], ["(2:2)", "De ver a igreja unida"], ["(2:17)", "De servir, mesmo sofrendo"], ["(4:4)", "Do Senhor, sempre"], ["(4:10)", "Do cuidado que recebeu"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "De que cidade Paulo escreveu?", "texto": "A carta não diz. A resposta mais comum é Roma, perto do ano 62. Outros pensam em Éfeso, entre 52 e 55, ou em Cesareia, entre 57 e 59.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "É uma carta só?", "texto": "Quase todos concordam que o autor é Paulo. Mas o assunto muda de repente no começo do capítulo 3. Por isso, muitos estudiosos pensam que duas ou três cartas dele foram juntadas. A visão antiga é que sempre foi uma carta só.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Supervisores e servidores", "paragrafos": ["Paulo saúda também os “supervisores e servidores” (1:1). Outras Bíblias dizem “bispos e diáconos”. Eram pessoas que cuidavam da igreja e serviam."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde Paulo estava?", "resposta": "Preso (1:13)."}, {"pergunta": "Quem levou a ajuda da igreja até ele?", "resposta": "Epafrodito (4:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Paulo em Filipos",
+      "objetivo": "Lembrar, em Atos, como a igreja começou.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-cidade", "legenda": "Paulo e os amigos chegam a Filipos pela estrada romana. É uma ideia de como era.", "ref": "1:5"},
+        {"tipo": "texto", "titulo": "Tudo começou com uma visão", "paragrafos": ["De noite, Paulo viu um homem da Macedônia, que pedia: “Passa à Macedônia, e ajuda-nos!” (Atos 16:9). Ele atravessou o mar com os companheiros e chegou a Filipos."]},
+        {"tipo": "mapa", "titulo": "De Trôade a Tessalônica", "area": [21.8, 39.3, 27.4, 41.7], "rotas": [{"nome": "Viagem de Paulo", "cor": "#b5482f", "pontos": [[26.16, 39.75], [25.53, 40.45], [24.41, 40.94], [24.28, 41.01], [22.94, 40.64]]}], "lugares": [{"nome": "Trôade", "em": [26.16, 39.75], "lado": "b"}, {"nome": "Samotrácia", "em": [25.53, 40.45], "lado": "d"}, {"nome": "Neápolis", "em": [24.41, 40.94], "lado": "b"}, {"nome": "Filipos", "em": [24.28, 41.01], "lado": "c"}, {"nome": "Tessalônica", "em": [22.94, 40.64], "lado": "b"}], "nota": "Mapa simplificado, conforme Atos 16:11-12 e 17:1. As linhas mostram só a ordem das paradas."},
+        {"tipo": "tabela", "titulo": "O começo da igreja em Atos", "colunas": ["O que aconteceu", "Onde ler"], "linhas": [["Lídia crê, é batizada e abre a sua casa", "Atos 16:14-15"], ["Paulo e Silas são açoitados e presos", "Atos 16:22-24"], ["Eles oram e cantam perto da meia-noite", "Atos 16:25"], ["Um terremoto abre as portas", "Atos 16:26"], ["O carcereiro crê com toda a sua casa", "Atos 16:30-34"], ["Eles saem livres e consolam os irmãos", "Atos 16:39-40"]]},
+        {"tipo": "verso", "ref": "Atos 16:25-26"},
+        {"tipo": "texto", "titulo": "Eles já conheciam essa alegria", "paragrafos": ["Quando a igreja leu “alegrai-vos sempre no Senhor” (4:4), podia se lembrar daquela noite. Paulo já tinha cantado preso na cidade deles. Ele mesmo diz que eles viram essa luta (1:30)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma pequena Roma", "texto": "O rei Filipe 2º da Macedônia tomou a cidade em 356 antes de Cristo e deu a ela o seu nome. Em 42 antes de Cristo houve uma grande batalha ali perto. Depois dela, soldados romanos aposentados receberam terras no lugar. A cidade virou colônia e seguia as leis de Roma.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A estrada", "texto": "A Via Egnácia era uma estrada romana de pedra, com uns 6 metros de largura e cerca de 1.120 quilômetros. Ela passava por Filipos. Paulo a usou para ir até Tessalônica.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que sobrou", "texto": "As ruínas ficam perto de Kavala, na Grécia. Ali existiu uma igreja dedicada a Paulo, de cerca do ano 343. Desde 2016 o lugar é Patrimônio Mundial.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem abriu a casa para Paulo em Filipos?", "resposta": "Lídia, vendedora de púrpura (Atos 16:14-15)."}, {"pergunta": "O que Paulo e Silas faziam na prisão?", "resposta": "Oravam e cantavam hinos a Deus (Atos 16:25)."}]}
+      ]
+    },
+    {
+      "titulo": "Alegria na prisão",
+      "objetivo": "Ver como Paulo olha para o sofrimento.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-obra", "legenda": "Deus começou a boa obra e vai completá-la, como quem cuida de uma planta até dar fruto.", "ref": "1:6"},
+        {"tipo": "verso", "ref": "Filipenses 1:3-6"},
+        {"tipo": "texto", "titulo": "Quem começou vai terminar", "paragrafos": ["A certeza de Paulo não está na força dos filipenses. Está em Deus, que começou a boa obra neles e irá completá-la (1:6)."]},
+        {"tipo": "texto", "titulo": "O que Paulo pede em oração", "paragrafos": ["Ele pede que o amor cresça junto com o conhecimento (1:9). Amar também é saber escolher o que é melhor (1:10)."]},
+        {"tipo": "texto", "titulo": "A prisão não parou o evangelho", "paragrafos": ["Paulo conta que as suas prisões ajudaram o evangelho a avançar (1:12). Os guardas ficaram sabendo por que ele estava preso (1:13). E outros irmãos perderam o medo de falar (1:14)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A guarda pretoriana", "texto": "Era a tropa que protegia o imperador de Roma. O imperador Augusto a organizou em 27 antes de Cristo. Constantino acabou com ela no ano 312.", "fontes": [3]},
+        {"tipo": "texto", "titulo": "E quem pregava por inveja?", "paragrafos": ["Alguns pregavam só para competir com Paulo (1:15-17). Ele não aprova a inveja. Mas fica contente porque Cristo é anunciado (1:18)."]},
+        {"tipo": "verso", "ref": "Filipenses 1:20-24"},
+        {"tipo": "texto", "titulo": "Viver é Cristo", "paragrafos": ["Para Paulo, morrer é lucro porque é estar com Cristo (1:23). E viver é bom porque ele pode servir os irmãos (1:24). Ele pensa mais nos outros do que em si."]},
+        {"tipo": "texto", "titulo": "Cuidado com este texto", "paragrafos": ["Paulo não está desistindo da vida. Ele escolhe ficar e trabalhar (1:25). Este texto nunca deve ser usado para dizer que morrer é uma saída.", "Quem pensa em tirar a própria vida precisa de ajuda logo. No Brasil, o CVV atende de graça pelo telefone 188, a qualquer hora."]},
+        {"tipo": "texto", "titulo": "Lutar lado a lado", "paragrafos": ["Paulo pede que eles vivam de modo digno do evangelho, com um mesmo espírito, combatendo juntos (1:27). Assim não precisam ter medo de quem é contra (1:28)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem vai completar a boa obra?", "resposta": "Deus, que a começou (1:6)."}, {"pergunta": "Por que Paulo ficou contente, mesmo com pregadores invejosos?", "resposta": "Porque Cristo era anunciado (1:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Jesus, o servo",
+      "objetivo": "Conhecer o texto mais famoso da carta.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-servo", "legenda": "Jesus lava os pés dos discípulos (João 13:4-5). Ele tomou a forma de servo.", "ref": "2:7"},
+        {"tipo": "verso", "ref": "Filipenses 2:1-4"},
+        {"tipo": "texto", "titulo": "O problema e o remédio", "paragrafos": ["O perigo era a rivalidade e a vontade de aparecer (2:3). O remédio é a humildade: dar atenção também ao que é dos outros (2:4). Para mostrar como é, Paulo fala de Jesus."]},
+        {"tipo": "verso", "ref": "Filipenses 2:5-11"},
+        {"tipo": "passos", "titulo": "Para baixo e para cima", "itens": [{"ref": "2:6", "titulo": "Em forma de Deus", "texto": "Ele era igual a Deus, mas não se agarrou a isso."}, {"ref": "2:7", "titulo": "Tomou a forma de servo", "texto": "Ele se tornou semelhante aos homens."}, {"ref": "2:8", "titulo": "Obedeceu até a morte", "texto": "E foi a morte mais humilhante, a de cruz."}, {"ref": "2:9", "titulo": "Deus o exaltou", "texto": "E lhe deu o nome que é acima de todo nome."}, {"ref": "2:10-11", "titulo": "Todo joelho se dobra", "texto": "E toda língua confessa que Jesus Cristo é o Senhor."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "“Esvaziou a si mesmo”", "texto": "A palavra grega vem de um verbo que quer dizer “esvaziar”. Por isso os estudiosos chamam este assunto de “quenose”. Desde a igreja antiga os cristãos pensam sobre o que isso quer dizer.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Jesus deixou de ser Deus?", "paragrafos": ["Não. O próprio texto explica como ele se esvaziou: “tomando a forma de servo” (2:7). Ele não perdeu o que era. Ele assumiu a nossa vida humana."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A morte de cruz", "texto": "Era uma morte lenta, dolorosa e pública. Era feita para envergonhar a pessoa e assustar os outros. Em Roma havia até um lugar separado para crucificar escravos.", "fontes": [8]},
+        {"tipo": "cena", "de": "PHI-nome", "legenda": "Todo joelho se dobra diante do nome de Jesus.", "ref": "2:10"},
+        {"tipo": "texto", "titulo": "Palavras que eram só de Deus", "paragrafos": ["Em Isaías, Deus diz que todo joelho se dobrará a ele (Isaías 45:23). Paulo usa essas palavras para falar de Jesus. É um jeito forte de dizer quem Jesus é."]},
+        {"tipo": "texto", "titulo": "Seria um hino?", "paragrafos": ["Muitos pensam que os versículos 6 a 11 eram um hino ou uma poesia dos primeiros cristãos. A carta não conta isso. O que ela mostra é o motivo: ter o mesmo modo de pensar de Cristo (2:5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Jesus se humilhou?", "resposta": "Tomou a forma de servo e obedeceu até a morte de cruz (2:7-8)."}, {"pergunta": "Para que Paulo conta isso?", "resposta": "Para termos o mesmo modo de pensar (2:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Luzes no mundo",
+      "objetivo": "Aprender a viver a fé e conhecer dois bons amigos.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-luzeiros", "legenda": "Os filhos de Deus brilham como luminárias no mundo.", "ref": "2:15"},
+        {"tipo": "verso", "ref": "Filipenses 2:12-16"},
+        {"tipo": "texto", "titulo": "“Operai a vossa salvação”", "paragrafos": ["Paulo não diz para ganhar a salvação com esforço. Logo depois ele explica: “é Deus quem opera em vós” (2:13). Deus trabalha dentro de nós, e nós vivemos isso na prática."]},
+        {"tipo": "texto", "titulo": "Uma luz bem simples", "paragrafos": ["Como brilhar? Paulo começa por algo do dia a dia: fazer tudo sem murmurações nem brigas (2:14). E segurar firme a palavra da vida (2:16). Jesus também chamou os seus de luz do mundo (Mateus 5:14)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Derramado como oferta", "texto": "Paulo diz que pode ser “derramado como oferta” (2:17). Os leitores conheciam bem essa imagem. Os gregos derramavam vinho para os seus deuses, até no dia a dia.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Também no Antigo Testamento", "paragrafos": ["O povo de Israel derramava vinho para o Senhor junto com os sacrifícios (Números 28:7). Paulo quer dizer que entrega a própria vida, e com alegria."]},
+        {"tipo": "cena", "de": "PHI-epafrodito", "legenda": "Epafrodito ficou doente, quase a morrer. A cena é uma ideia de como foi.", "ref": "2:27"},
+        {"tipo": "tabela", "titulo": "Dois amigos que serviam", "colunas": ["Timóteo", "Epafrodito"], "linhas": [["Importa-se de verdade com a igreja (2:20)", "Veio de Filipos trazer ajuda (2:25)"], ["Serviu com Paulo como um filho ao pai (2:22)", "Ficou doente, quase a morrer (2:27)"], ["Paulo quer enviá-lo em breve (2:19)", "Paulo o manda de volta para casa (2:28)"]]},
+        {"tipo": "texto", "titulo": "Homens de Deus também ficam doentes", "paragrafos": ["Epafrodito servia a Deus e adoeceu. Paulo não diz que faltou fé. Diz que Deus teve misericórdia (2:27). E manda honrar pessoas assim (2:29)."]},
+        {"tipo": "texto", "titulo": "Paulo também ficava triste", "paragrafos": ["Ele fala da tristeza que teria se o amigo morresse (2:27). A alegria da carta não é fingir que nada dói."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem opera em nós o querer e o agir?", "resposta": "Deus (2:13)."}, {"pergunta": "Por que Epafrodito merecia honra?", "resposta": "Porque arriscou a vida pela obra de Cristo (2:30)."}]}
+      ]
+    },
+    {
+      "titulo": "O que vale mais",
+      "objetivo": "Entender por que Paulo trocou tudo por Cristo.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-perda", "legenda": "Paulo deixa para trás os motivos de orgulho e segue a Cristo.", "ref": "3:7-8"},
+        {"tipo": "verso", "ref": "Filipenses 3:4-9"},
+        {"tipo": "texto", "titulo": "Quem Paulo está combatendo", "paragrafos": ["Eram pessoas que queriam obrigar os cristãos a se circuncidar. Paulo responde que o povo de Deus é quem serve pelo Espírito e se orgulha em Cristo (3:3). As palavras de 3:2 são duras porque o evangelho estava em jogo."]},
+        {"tipo": "tabela", "titulo": "Os motivos de orgulho de Paulo", "colunas": ["O que ele tinha", "Onde ler"], "linhas": [["Circuncidado ao oitavo dia", "(3:5)"], ["Do povo de Israel, da tribo de Benjamim", "(3:5)"], ["Fariseu, cuidadoso com a lei", "(3:5)"], ["Tão zeloso que perseguia a igreja", "(3:6)"], ["Irrepreensível na justiça da lei", "(3:6)"]]},
+        {"tipo": "texto", "titulo": "A conta mudou", "paragrafos": ["Paulo fala como quem faz contas. O que era ganho virou perda (3:7). Não porque tudo era ruim, mas porque conhecer Cristo vale muito mais (3:8)."]},
+        {"tipo": "texto", "titulo": "Duas justiças", "paragrafos": ["Uma é a que a pessoa tenta fazer sozinha, pela lei. A outra vem de Deus, pela fé em Cristo (3:9). Paulo ficou com a segunda."]},
+        {"tipo": "verso", "ref": "Filipenses 3:10-11"},
+        {"tipo": "texto", "titulo": "Conhecer é viver junto", "paragrafos": ["Paulo não quer só saber coisas sobre Jesus. Quer conhecê-lo, com o poder da ressurreição e também nos sofrimentos (3:10)."]},
+        {"tipo": "texto", "titulo": "Cuidado", "paragrafos": ["Não use este texto contra o povo judeu. Paulo era judeu e não tinha vergonha disso. A questão é em que a gente confia para ser aceito por Deus.", "Também não use para desprezar o estudo e o trabalho. O problema é confiar neles no lugar de Cristo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo achava mais valioso do que tudo?", "resposta": "Conhecer a Cristo Jesus (3:8)."}, {"pergunta": "De onde vem a justiça que ele quer ter?", "resposta": "De Deus, pela fé em Cristo (3:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Correr para o alvo",
+      "objetivo": "Seguir em frente, com os olhos em Cristo.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-corrida", "legenda": "O corredor não olha para trás. Ele corre para o alvo.", "ref": "3:13-14"},
+        {"tipo": "verso", "ref": "Filipenses 3:12-14"},
+        {"tipo": "texto", "titulo": "Paulo ainda não chegou", "paragrafos": ["Ele já servia a Cristo havia muitos anos. Mesmo assim, diz que ainda não é perfeito (3:12). Ninguém precisa fingir que já chegou."]},
+        {"tipo": "texto", "titulo": "Primeiro, Cristo o alcançou", "paragrafos": ["Paulo corre para alcançar, porque antes foi alcançado por Cristo (3:12). A corrida é uma resposta ao amor de Deus. Não é o preço dele."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "As corridas daquele tempo", "texto": "A corrida mais famosa dos gregos era o estádio, de uns 180 metros. Começava com um toque de trombeta. Havia juízes na largada e na chegada, para ninguém trapacear.", "fontes": [6]},
+        {"tipo": "texto", "titulo": "Esquecer o que ficou para trás", "paragrafos": ["Paulo não perdeu a memória. Ele acabou de contar o seu passado (3:5-6). Esquecer aqui é não deixar que o orgulho ou a culpa segurem os nossos passos."]},
+        {"tipo": "texto", "titulo": "Quem seguir", "paragrafos": ["Paulo pede que olhem para bons exemplos (3:17). E chora por quem vive como inimigo da cruz, pensando só nas coisas da terra (3:18-19)."]},
+        {"tipo": "cena", "de": "PHI-ceu", "legenda": "Nós esperamos o Salvador que vem dos céus.", "ref": "3:20"},
+        {"tipo": "verso", "ref": "Filipenses 3:20-21"},
+        {"tipo": "texto", "titulo": "Cidadãos dos céus", "paragrafos": ["Filipos era uma colônia. Ficava na Macedônia, mas vivia pelas leis de Roma. Essa imagem ajuda a entender Paulo: moramos aqui, mas a nossa vida segue o Rei que está nos céus."]},
+        {"tipo": "texto", "titulo": "Um corpo novo", "paragrafos": ["Quando Jesus vier, vai transformar o nosso corpo fraco para ser como o dele (3:21). A esperança cristã não é jogar o corpo fora. É ter o corpo renovado."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Paulo achava que já era perfeito?", "resposta": "Não. Ele seguia para o alvo (3:12-14)."}, {"pergunta": "De onde esperamos o Salvador?", "resposta": "Dos céus (3:20)."}]}
+      ]
+    },
+    {
+      "titulo": "Paz e oração",
+      "objetivo": "Aprender a fazer as pazes e a levar tudo a Deus.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-amigas", "legenda": "Evódia e Síntique fazem as pazes. É uma ideia: a carta só traz o pedido de Paulo.", "ref": "4:2"},
+        {"tipo": "verso", "ref": "Filipenses 4:2-3"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Duas mulheres da igreja", "texto": "Evódia e Síntique eram mulheres da igreja de Filipos e estavam em desacordo. A carta não conta o motivo.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "Como Paulo cuida da briga", "paragrafos": ["Ele não toma partido. Faz o mesmo pedido às duas (4:2). Lembra que elas lutaram pelo evangelho com ele. E pede que um amigo ajude (4:3). Não sabemos o nome desse companheiro."]},
+        {"tipo": "verso", "ref": "Filipenses 4:4-7"},
+        {"tipo": "cena", "de": "PHI-paz", "legenda": "A paz de Deus guarda o coração, como soldados guardam uma casa.", "ref": "4:7"},
+        {"tipo": "passos", "titulo": "Da ansiedade à paz", "itens": [{"ref": "4:5", "titulo": "Lembre quem está perto", "texto": "“Perto está o Senhor.”"}, {"ref": "4:6", "titulo": "Conte tudo a Deus", "texto": "Em oração, com pedidos bem claros."}, {"ref": "4:6", "titulo": "Agradeça", "texto": "A gratidão ajuda a lembrar o que Deus já fez."}, {"ref": "4:7", "titulo": "Receba a paz", "texto": "Ela guarda o coração e a mente."}]},
+        {"tipo": "texto", "titulo": "O que o texto promete", "paragrafos": ["Ele não promete que o problema some na hora. Promete a paz de Deus, que excede todo entendimento (4:7). Paulo escreveu isso ainda preso."]},
+        {"tipo": "texto", "titulo": "Ansiedade não é falta de fé", "paragrafos": ["Não use este texto para brigar com quem sofre de ansiedade. Paulo está consolando, não acusando. Ele mesmo fala de tristeza (2:27).", "A ansiedade forte é uma questão de saúde. A pessoa pode orar e também procurar médico ou psicólogo."]},
+        {"tipo": "verso", "ref": "Filipenses 4:8-9"},
+        {"tipo": "texto", "titulo": "Em que pensar", "paragrafos": ["Paulo dá uma lista de coisas boas para encher a mente (4:8). Ela serve também para escolher o que ver e o que repassar no celular: é verdadeiro? É justo? É puro?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo pede a Evódia e a Síntique?", "resposta": "Que tenham uma mesma mentalidade no Senhor (4:2)."}, {"pergunta": "O que guarda o coração de quem ora?", "resposta": "A paz de Deus (4:7)."}]}
+      ]
+    },
+    {
+      "titulo": "Contente em tudo",
+      "objetivo": "Entender o versículo “posso todas as coisas”.",
+      "blocos": [
+        {"tipo": "cena", "de": "PHI-oferta", "legenda": "Epafrodito entrega a Paulo a ajuda da igreja de Filipos.", "ref": "4:18"},
+        {"tipo": "verso", "ref": "Filipenses 4:10-13"},
+        {"tipo": "texto", "titulo": "“Posso todas as coisas”", "paragrafos": ["O versículo 13 é muito usado para falar de vitória e de sonhos. Mas leia o 12. Paulo fala de ter muito e de passar fome. “Todas as coisas” são essas situações. Em todas elas, Cristo lhe dá força."]},
+        {"tipo": "tabela", "titulo": "O que o versículo diz", "colunas": ["Não quer dizer", "Quer dizer"], "linhas": [["Vou conseguir tudo o que eu quero", "Cristo me dá força em qualquer situação"], ["Quem tem fé nunca passa falta", "Paulo passou fome e necessidade (4:12)"], ["Não preciso de ninguém", "Paulo agradece a ajuda dos amigos (4:14)"]]},
+        {"tipo": "texto", "titulo": "Contentamento se aprende", "paragrafos": ["Paulo diz “aprendi” (4:11). Não veio pronto. E contentar-se não é achar que a injustiça está certa, nem deixar alguém passar fome."]},
+        {"tipo": "verso", "ref": "Filipenses 4:14-18"},
+        {"tipo": "texto", "titulo": "Uma igreja que ajudava", "paragrafos": ["Os filipenses ajudaram Paulo desde o começo, até quando ele estava em Tessalônica (4:15-16). Em outra carta, Paulo conta que as igrejas da Macedônia eram muito pobres e muito generosas (2 Coríntios 8:1-2)."]},
+        {"tipo": "texto", "titulo": "Uma oferta que agrada a Deus", "paragrafos": ["Paulo chama a ajuda de “cheiro suave” e sacrifício agradável a Deus (4:18). São palavras usadas para as ofertas do altar (Êxodo 29:18). Ajudar alguém também é adorar a Deus."]},
+        {"tipo": "texto", "titulo": "Cuidado com 4:19", "paragrafos": ["Deus promete suprir as necessidades, e não todos os desejos. E Paulo diz isso a uma igreja que já repartia o que tinha. Não é uma troca para ficar rico."]},
+        {"tipo": "texto", "titulo": "Os da casa de César", "paragrafos": ["No fim, mandam saudação os cristãos “da casa de César” (4:22). A carta não diz quem eram. Podiam ser servos e funcionários do imperador, e não só os parentes dele."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Paulo aprendeu?", "resposta": "A contentar-se com o que tem (4:11)."}, {"pergunta": "Quem dá a força?", "resposta": "Cristo (4:13)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar a carta ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "tabela", "titulo": "A carta e o Antigo Testamento", "colunas": ["Na carta", "No outro livro", "Ligação"], "linhas": [["(2:10-11)", "Isaías 45:23", "Todo joelho se dobrará"], ["(2:15)", "Deuteronômio 32:5", "Uma geração perversa"], ["(2:17)", "Números 28:7", "A oferta derramada"], ["(3:3)", "Deuteronômio 10:16", "A circuncisão do coração"], ["(3:5)", "Gênesis 17:12", "Circuncidado com oito dias"], ["(4:3)", "Salmo 69:28", "O livro dos vivos"], ["(4:5)", "Salmo 145:18", "O Senhor está perto"], ["(4:18)", "Êxodo 29:18", "Cheiro suave"]]},
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:6", "titulo": "Deus termina o que começa", "texto": "A boa obra é dele."}, {"ref": "2:5", "titulo": "O modo de pensar de Cristo", "texto": "Humildade e serviço."}, {"ref": "3:8", "titulo": "Cristo vale mais", "texto": "Tudo o mais fica em segundo lugar."}, {"ref": "4:7", "titulo": "Paz que guarda", "texto": "Para quem leva tudo a Deus em oração."}, {"ref": "4:11", "titulo": "Contentamento", "texto": "Aprendido com Cristo, no muito e no pouco."}]},
+        {"tipo": "passos", "titulo": "Uma aula em cinco passos", "itens": [{"titulo": "Abra com uma pergunta", "texto": "“O que tira a sua alegria?”"}, {"ref": "1:12-14", "titulo": "Leia sobre a prisão", "texto": "Onde Paulo estava, e como ele via isso?"}, {"ref": "2:5-8", "titulo": "Leia sobre Jesus", "texto": "O que ele deixou, e o que ele fez?"}, {"ref": "4:6-7", "titulo": "Leia sobre a oração", "texto": "O que levar a Deus hoje?"}, {"titulo": "Feche com um passo", "texto": "Cada um pensa em alguém que ajudou a sua vida e manda uma palavra de gratidão."}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Conte a história de Paulo e Silas cantando na prisão (Atos 16:25-34). Depois faça uma lista com motivos para agradecer a Deus."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não use a alegria para calar quem está triste. Paulo também chorou (3:18).", "Não ensine 4:13 sem 4:11 e 4:12.", "Não use a humildade de 2:3 para manter alguém em situação de violência ou abuso. Quem sofre isso precisa de proteção."]},
+        {"tipo": "texto", "titulo": "Uma frase para levar", "paragrafos": ["Paulo tinha poucos motivos para sorrir. Mas a sua alegria estava “no Senhor” (4:4), e não nas coisas que mudam."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Em quem está a alegria da carta?", "resposta": "No Senhor (4:4)."}, {"pergunta": "Qual exemplo Paulo dá de humildade?", "resposta": "O de Jesus (2:5-8)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Epistle to the Philippians", "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Philippians"},
+    {"nome": "Wikipédia em inglês, Philippi", "url": "https://en.wikipedia.org/wiki/Philippi"},
+    {"nome": "Wikipédia em inglês, Praetorian Guard", "url": "https://en.wikipedia.org/wiki/Praetorian_Guard"},
+    {"nome": "Wikipédia em inglês, Via Egnatia", "url": "https://en.wikipedia.org/wiki/Via_Egnatia"},
+    {"nome": "Wikipédia em inglês, Kenosis", "url": "https://en.wikipedia.org/wiki/Kenosis"},
+    {"nome": "Wikipédia em inglês, Stadion (running race)", "url": "https://en.wikipedia.org/wiki/Stadion_(running_race)"},
+    {"nome": "Wikipédia em inglês, Libation", "url": "https://en.wikipedia.org/wiki/Libation"},
+    {"nome": "Wikipédia em inglês, Crucifixion", "url": "https://en.wikipedia.org/wiki/Crucifixion"},
+    {"nome": "Wikipédia em inglês, Euodia and Syntyche", "url": "https://en.wikipedia.org/wiki/Euodia_and_Syntyche"}
+  ]
+}
