@@ -53,7 +53,7 @@ export const DEUTEROCANONICOS: Readonly<Record<string, { nome: string; /** Como 
   "1MA": { nome: "1 Macabeus", doNome: "de 1 Macabeus", capitulos: 16 },
   "2MA": { nome: "2 Macabeus", doNome: "de 2 Macabeus", capitulos: 15 },
 };
-export const DEUTEROCANONICOS_COM_ESTUDO: readonly string[] = ["TOB", "JDT", "WIS"];
+export const DEUTEROCANONICOS_COM_ESTUDO: readonly string[] = ["TOB", "JDT", "WIS", "SIR"];
 export const SO_PARA_ESTUDO = "Apenas para fins de estudo";
 
 export const temEstudo = (id: string) => COM_ESTUDO.includes(id) || DEUTEROCANONICOS_COM_ESTUDO.includes(id);

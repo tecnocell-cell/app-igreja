@@ -1,0 +1,165 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é o livro do Eclesiástico, quem o escreveu e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-mestre", "legenda": "Um mestre de Jerusalém ensina os jovens.", "ref": "51"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["Eclesiástico é um livro de conselhos para a vida. Fala de família, amizade, trabalho, dinheiro, língua e oração. Lembra muito Provérbios.", "São 51 capítulos. É o mais longo dos sete livros deuterocanônicos deste app."]},
+        {"tipo": "texto", "titulo": "Não confunda com Eclesiastes", "paragrafos": ["Eclesiastes faz parte dos 66 livros. Ele começa com “Palavras do Pregador, filho de Davi” (Eclesiastes 1:1). Eclesiástico é outro livro, de outro autor e de outra época."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["Eclesiástico é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O que se sabe do autor", "texto": "Ben Sira era um estudioso da lei e vivia em Jerusalém. O livro conta que ele viajou muito e correu perigo de morte, mas não dá detalhes.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "Quem escreveu", "paragrafos": ["O autor diz o próprio nome no capítulo 50: Jesus, filho de Sirac, de Jerusalém. Não é Jesus Cristo. O nome Jesus, ou Josué, era comum entre os judeus.", "Por isso o livro também é chamado de Sirácida ou Ben Sira."]},
+        {"tipo": "cena", "de": "SIR-neto", "legenda": "No Egito, o neto traduz o livro do avô do hebraico para o grego.", "ref": "1"},
+        {"tipo": "texto", "titulo": "O trabalho do neto", "paragrafos": ["Antes do capítulo 1 há uma introdução escrita pelo neto do autor. Ele conta que foi morar no Egito e traduziu o livro do avô. E pede desculpa se alguma frase não ficou boa, porque é difícil passar do hebraico para outra língua."]},
+        {"tipo": "mapa", "titulo": "De Jerusalém ao Egito", "area": [28, 28.3, 38, 34], "rotas": [{"nome": "Viagem do neto", "cor": "#a3271f", "pontos": [[35.23, 31.78], [34.47, 31.5], [32.55, 31.05], [29.9, 31.2]]}], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "d"}, {"nome": "Alexandria", "em": [29.9, 31.2], "lado": "c"}], "nota": "O livro diz só que o neto foi para o Egito. Alexandria é o lugar mais provável, e o caminho do mapa é imaginado."},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "196 a.C.", "nome": "Morre Simão, o sumo sacerdote elogiado no livro"}, {"quando": "196 a 175 a.C.", "nome": "O livro é escrito em hebraico"}, {"quando": "132 a.C.", "nome": "O neto chega ao Egito"}, {"quando": "Cerca de 117 a.C.", "nome": "O neto termina a tradução para o grego"}, {"quando": "1896", "nome": "Partes do texto em hebraico são achadas no Cairo"}], "nota": "As datas são aproximadas."},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde vem o nome Eclesiástico", "texto": "Quer dizer “livro da igreja”. Os cristãos de língua latina o chamaram assim porque era muito lido nas igrejas.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O hebraico reencontrado", "texto": "Por muitos séculos, quase só se conhecia a tradução. Em 1896, partes em hebraico foram achadas no depósito de uma sinagoga do Cairo. Depois, outras apareceram perto do mar Morto e na fortaleza de Massada.", "fontes": [1, 3, 4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como o livro foi recebido", "texto": "Agostinho o contava com a Bíblia. Jerônimo o punha entre os livros bons para ler na igreja, mas fora da lista principal. O Concílio de Trento o confirmou para a Igreja Católica em 1546.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Eclesiástico faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "É o mesmo que Eclesiastes?", "resposta": "Não. Eclesiastes é um dos 66 livros. Eclesiástico é outro."}, {"pergunta": "Quem traduziu o livro para o grego?", "resposta": "O neto do autor, no Egito."}]}
+      ]
+    },
+    {
+      "titulo": "A busca",
+      "objetivo": "ver de onde vem a sabedoria e como buscá-la, segundo o livro.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A primeira frase", "paragrafos": ["O livro começa dizendo que toda sabedoria vem do Senhor. Ninguém consegue contar a areia do mar nem as gotas da chuva. Assim também ninguém mede a sabedoria de Deus.", "Quem a quer deve começar pelo temor do Senhor, isto é, pelo respeito profundo a Deus."]},
+        {"tipo": "cena", "de": "SIR-semear", "legenda": "Buscar a sabedoria é como arar, semear e esperar.", "ref": "6"},
+        {"tipo": "passos", "titulo": "Como buscar", "itens": [{"ref": "6", "titulo": "Comece cedo", "texto": "Aprenda desde jovem, e terá sabedoria na velhice."}, {"ref": "6", "titulo": "Trabalhe e espere", "texto": "É como a roça: primeiro arar e semear, depois colher."}, {"ref": "6", "titulo": "Ande com os sábios", "texto": "Gaste a porta da casa deles de tanto entrar."}, {"ref": "6", "titulo": "Pense na lei do Senhor", "texto": "Ele firma o coração de quem medita nela."}]},
+        {"tipo": "cena", "de": "SIR-arvore", "legenda": "A sabedoria se compara às árvores e às águas.", "ref": "24"},
+        {"tipo": "texto", "titulo": "A sabedoria fala", "paragrafos": ["No capítulo 24, a sabedoria conta a sua história, como se fosse uma pessoa. Ela saiu da boca de Deus, procurou um lugar para morar e fez a sua tenda em Israel.", "Ela se compara ao cedro, à palmeira, à oliveira e à videira. E convida: venham e comam dos meus frutos."]},
+        {"tipo": "texto", "titulo": "Um canal que virou rio", "paragrafos": ["O autor diz que só queria regar o seu jardim. Mas o canal virou rio, e o rio virou mar. Ele não estudou só para si, mas para todos os que querem aprender."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["O temor do Senhor é o começo da sabedoria (capítulo 1)", "O temor ao Senhor é o princípio da sabedoria (Provérbios 9:10)"], ["Venham a mim, diz a sabedoria (capítulo 24)", "“Vinde a mim”, diz Jesus (Mateus 11:28)"], ["A sabedoria se recebe sem dinheiro (capítulo 51)", "Comprai sem dinheiro e sem preço (Isaías 55:1)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Criada ou eterna?", "texto": "O capítulo 1 diz que a sabedoria foi criada antes de tudo. Na nossa Bíblia, Provérbios 8:22 traz “me adquiriu”. Este ponto pede cuidado, porque o Novo Testamento chama Cristo de sabedoria de Deus (1 Coríntios 1:24), e Cristo não foi criado: todas as coisas foram criadas nele (Colossenses 1:16).", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde vem toda sabedoria?", "resposta": "Do Senhor."}, {"pergunta": "Com que trabalho o livro compara a busca da sabedoria?", "resposta": "Com arar, semear e esperar a colheita."}, {"pergunta": "Para quem o autor estudou?", "resposta": "Para si e para todos os que querem aprender."}]}
+      ]
+    },
+    {
+      "titulo": "A família",
+      "objetivo": "ler os conselhos do livro sobre pais, filhos e casamento.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-pais", "legenda": "O filho cuida do pai e da mãe na velhice.", "ref": "3"},
+        {"tipo": "texto", "titulo": "Honrar os pais", "paragrafos": ["O capítulo 3 é um dos mais conhecidos. Quem honra o pai terá alegria com os próprios filhos. Quem honra a mãe é como quem junta um tesouro."]},
+        {"tipo": "passos", "titulo": "Como honrar", "itens": [{"ref": "3", "titulo": "Com palavras e com atos", "texto": "Não basta falar bem dos pais. É preciso ajudar."}, {"ref": "3", "titulo": "Na velhice", "texto": "Ampare seu pai quando ele envelhecer e não o entristeça."}, {"ref": "3", "titulo": "Quando ele perder a memória", "texto": "Tenha paciência com ele e não o despreze porque você é forte."}, {"ref": "7", "titulo": "Lembre o que custou", "texto": "Não esqueça as dores que sua mãe sentiu por você."}]},
+        {"tipo": "texto", "titulo": "Marido e mulher", "paragrafos": ["No capítulo 25, o autor diz que três coisas são bonitas: irmãos unidos, vizinhos amigos e marido e mulher que se entendem bem. No capítulo 26, compara a boa esposa ao sol que nasce."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["Honre seu pai e sua mãe (capítulo 3)", "“Honra a teu pai e a tua mãe” (Êxodo 20:12)"], ["Não despreze seu pai idoso (capítulo 3)", "Não desprezes a tua mãe quando envelhecer (Provérbios 23:22)"], ["A boa esposa vale mais que o ouro (capítulo 7)", "Vale mais que rubis (Provérbios 31:10)"]]},
+        {"tipo": "texto", "titulo": "Um cuidado", "paragrafos": ["O capítulo 30 manda bater nos filhos e não brincar com eles. Não use esse trecho como regra. Paulo ensina: “não provoqueis à ira os vossos filhos”, mas criai-os na disciplina do Senhor (Efésios 6:4)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que recebe quem honra o pai?", "resposta": "Alegria com os próprios filhos."}, {"pergunta": "Como tratar o pai que perde a memória?", "resposta": "Com paciência e respeito."}, {"pergunta": "Que mandamento dos 66 livros fala disso?", "resposta": "“Honra a teu pai e a tua mãe” (Êxodo 20:12)."}]}
+      ]
+    },
+    {
+      "titulo": "Os amigos",
+      "objetivo": "aprender a reconhecer e a guardar uma amizade.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-amigo", "legenda": "O amigo fiel ajuda no dia difícil. Os outros ficam longe.", "ref": "6"},
+        {"tipo": "texto", "titulo": "Um tesouro", "paragrafos": ["O capítulo 6 diz que o amigo fiel é uma defesa forte. Quem o achou, achou um tesouro. Não há preço que pague."]},
+        {"tipo": "passos", "titulo": "Que amigo é este?", "itens": [{"ref": "6", "titulo": "O amigo de ocasião", "texto": "Some no dia da dificuldade."}, {"ref": "6", "titulo": "O amigo de mesa", "texto": "Está sempre nas festas, mas não na doença nem na pobreza."}, {"ref": "6", "titulo": "O amigo que vira inimigo", "texto": "Conta aos outros as brigas que teve com você."}, {"ref": "6", "titulo": "O amigo fiel", "texto": "Fica. Por isso, conheça a pessoa na hora difícil, antes de confiar tudo."}]},
+        {"tipo": "cena", "de": "SIR-passaro", "legenda": "Contar o segredo do amigo é como soltar um pássaro da mão.", "ref": "27"},
+        {"tipo": "texto", "titulo": "O que quebra a amizade", "paragrafos": ["O capítulo 22 diz que, depois de uma briga, ainda há volta. Mas o insulto, o orgulho e a traição afastam qualquer amigo.", "O capítulo 27 dá um exemplo: quem conta um segredo é como quem solta um pássaro. Ele não volta para a mão."]},
+        {"tipo": "cena", "de": "SIR-panelas", "legenda": "A panela de barro não aguenta a batida da panela de ferro.", "ref": "13"},
+        {"tipo": "texto", "titulo": "Barro e ferro", "paragrafos": ["O capítulo 13 fala da amizade por interesse. Quando a panela de ferro bate na de barro, é a de barro que se quebra. Assim acontece com o pobre que o poderoso só procura para tirar proveito."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["O amigo fiel fica na aflição (capítulo 6)", "“O amigo ama em todo tempo” (Provérbios 17:17)"], ["Procure o amigo antes de acreditar na fofoca (capítulo 19)", "Todos prontos para ouvir, tardios para falar (Tiago 1:19)"], ["Fique com ele na pobreza (capítulo 22)", "Se um cair, o outro levanta (Eclesiastes 4:10)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quando se conhece o amigo fiel?", "resposta": "Na hora difícil."}, {"pergunta": "O que o pássaro solto ensina?", "resposta": "Que o segredo contado não volta mais."}, {"pergunta": "Que provérbio fala do amigo de todo tempo?", "resposta": "Provérbios 17:17."}]}
+      ]
+    },
+    {
+      "titulo": "A língua",
+      "objetivo": "ver o que o livro ensina sobre falar, calar e perdoar.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-faisca", "legenda": "Se você sopra a faísca, ela vira fogo. Se cospe, ela apaga.", "ref": "28"},
+        {"tipo": "texto", "titulo": "A faísca", "paragrafos": ["O capítulo 28 observa: soprar e cuspir saem da mesma boca. Um acende a briga, o outro apaga. Assim são as nossas palavras.", "Diz também que a chicotada deixa marca na pele, mas o golpe da língua quebra ossos."]},
+        {"tipo": "cena", "de": "SIR-balanca", "legenda": "Pese as suas palavras, como se pesam a prata e o ouro.", "ref": "28"},
+        {"tipo": "passos", "titulo": "Regras simples para a boca", "itens": [{"ref": "5", "titulo": "Ouça depressa", "texto": "E responda com calma."}, {"ref": "11", "titulo": "Ouça até o fim", "texto": "Não interrompa quem está falando."}, {"ref": "19", "titulo": "Ouviu uma fofoca?", "texto": "Deixe morrer com você. Coragem, ela não vai fazer você explodir!"}, {"ref": "20", "titulo": "Saiba calar", "texto": "Há silêncio de quem não sabe responder e silêncio de quem espera a hora certa."}, {"ref": "28", "titulo": "Pese as palavras", "texto": "Faça uma porta com tranca para a boca."}]},
+        {"tipo": "cena", "de": "SIR-perdao", "legenda": "Dois homens fazem as pazes.", "ref": "28"},
+        {"tipo": "texto", "titulo": "Perdoar antes de orar", "paragrafos": ["O capítulo 28 pergunta: como alguém guarda raiva do outro e pede cura a Deus? Perdoe o próximo, e os seus pecados serão perdoados quando você orar.", "Jesus ensinou com clareza: “se vós perdoardes às pessoas as ofensas delas, também vosso Pai celestial vos perdoará” (Mateus 6:14)."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["A faísca vira fogo (capítulo 28)", "Um pequeno fogo incendeia um grande bosque (Tiago 3:5)"], ["Bênção e briga saem da mesma boca (capítulo 28)", "Da mesma boca procedem bênção e maldição (Tiago 3:10)"], ["Ouça depressa (capítulo 5)", "Pronta para ouvir, tardia para falar (Tiago 1:19)"], ["Não repita palavras na oração (capítulo 7)", "Não useis repetições inúteis (Mateus 6:7)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que a faísca ensina?", "resposta": "Que a nossa palavra pode acender ou apagar uma briga."}, {"pergunta": "O que fazer com uma fofoca?", "resposta": "Não passar adiante."}, {"pergunta": "O que fazer antes de pedir perdão a Deus?", "resposta": "Perdoar o próximo (Mateus 6:14)."}]}
+      ]
+    },
+    {
+      "titulo": "Os pobres",
+      "objetivo": "ver como o livro manda tratar quem precisa.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-pobre", "legenda": "Uma mulher reparte o pão com quem tem fome.", "ref": "4"},
+        {"tipo": "texto", "titulo": "Não vire o rosto", "paragrafos": ["O capítulo 4 manda não tirar do pobre o seu sustento e não deixar esperando quem está com fome. Manda ouvir o pobre e responder com palavras de paz.", "E manda ser como um pai para os órfãos."]},
+        {"tipo": "passos", "titulo": "Como ajudar, segundo o livro", "itens": [{"ref": "4", "titulo": "Não demore", "texto": "Não adie a ajuda a quem precisa hoje."}, {"ref": "18", "titulo": "Fale com carinho", "texto": "Uma boa palavra pode valer mais que o presente. Não humilhe quem recebe."}, {"ref": "29", "titulo": "Empreste e devolva", "texto": "Empreste ao próximo na hora da necessidade. E pague no dia certo."}, {"ref": "29", "titulo": "Não deixe o dinheiro enferrujar", "texto": "É melhor gastá-lo com o irmão do que escondê-lo debaixo de uma pedra."}]},
+        {"tipo": "cena", "de": "SIR-viuva", "legenda": "A oração do humilde atravessa as nuvens.", "ref": "35"},
+        {"tipo": "texto", "titulo": "A oração que chega ao céu", "paragrafos": ["O capítulo 35 diz que Deus não aceita suborno e não faz diferença entre pessoas. Ele escuta o órfão e vê as lágrimas da viúva. A oração do humilde atravessa as nuvens."]},
+        {"tipo": "texto", "titulo": "Oferta roubada", "paragrafos": ["O capítulo 34 é duro: quem oferece a Deus o que tirou do pobre comete uma maldade terrível. E quem não paga o trabalhador é como quem derrama sangue."]},
+        {"tipo": "texto", "titulo": "O rico que descansou", "paragrafos": ["No capítulo 11, um homem fica rico e diz: agora vou aproveitar os meus bens. Mas não sabe quando vai morrer e deixar tudo para outros. Jesus contou uma história parecida (Lucas 12:19-20)."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["Não feche o ouvido ao pobre (capítulo 4)", "Quem tapa o ouvido ao pobre não será ouvido (Provérbios 21:13)"], ["O dinheiro escondido enferruja (capítulo 29)", "A ferrugem consome os tesouros da terra (Mateus 6:19)"], ["Quem ama o ouro se perde (capítulo 31)", "O amor ao dinheiro é raiz de males (1 Timóteo 6:10)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que ajuda vale mais que o presente?", "resposta": "A boa palavra, dita com carinho."}, {"pergunta": "Que oração atravessa as nuvens?", "resposta": "A oração do humilde."}, {"pergunta": "O que o rico do capítulo 11 esqueceu?", "resposta": "Que não sabia o dia da sua morte."}]}
+      ]
+    },
+    {
+      "titulo": "O trabalho",
+      "objetivo": "ver o valor que o livro dá ao médico e a quem trabalha com as mãos.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-abelha", "legenda": "A abelha é pequena, mas faz o melhor dos doces.", "ref": "11"},
+        {"tipo": "texto", "titulo": "Pequena, mas doce", "paragrafos": ["O capítulo 11 diz para não julgar ninguém pela aparência. A abelha é pequena entre os que voam, mas o que ela faz é o que há de mais doce."]},
+        {"tipo": "cena", "de": "SIR-medico", "legenda": "O médico cuida do doente com remédios da terra.", "ref": "38"},
+        {"tipo": "texto", "titulo": "Honre o médico", "paragrafos": ["O capítulo 38 diz que Deus criou o médico e fez da terra os remédios. Quem tem juízo não os despreza."]},
+        {"tipo": "passos", "titulo": "Na doença", "itens": [{"ref": "38", "titulo": "Ore", "texto": "Peça a Deus, porque é dele que vem a cura."}, {"ref": "38", "titulo": "Deixe o pecado", "texto": "Limpe o coração."}, {"ref": "38", "titulo": "Chame o médico", "texto": "Não o mande embora, porque você precisa dele."}, {"ref": "38", "titulo": "O médico também ora", "texto": "Ele pede a Deus que o ajude a descobrir a doença e a tratar."}]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um elogio raro", "texto": "Em outros livros da Bíblia há doentes tratados com remédio. Mas um elogio assim tão claro ao médico só aparece neste livro.", "fontes": [1]},
+        {"tipo": "cena", "de": "SIR-ferreiro", "legenda": "O ferreiro trabalha no calor da fornalha.", "ref": "38"},
+        {"tipo": "cena", "de": "SIR-lavrador", "legenda": "O lavrador só pensa em fazer bem os seus sulcos.", "ref": "38"},
+        {"tipo": "texto", "titulo": "As mãos que sustentam a cidade", "paragrafos": ["O mesmo capítulo descreve o lavrador, o gravador de selos, o ferreiro e o oleiro. Sem eles, diz o livro, nenhuma cidade ficaria de pé. O trabalho das mãos deles é a sua oração.", "O autor acha, porém, que só quem tem tempo livre pode estudar e ficar sábio. Nos 66 livros, a sabedoria é para todos: quem precisa dela, “peça a Deus” (Tiago 1:5)."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Remédio e oração", "Isaías trata a ferida do rei com figos (2 Reis 20:7)"], ["Oração pelo doente", "Chamar os anciãos da igreja (Tiago 5:14)"], ["Um médico", "Lucas, o médico amado (Colossenses 4:14)"], ["O trabalho", "Fazer de coração, como para o Senhor (Colossenses 3:23)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que a abelha ensina?", "resposta": "A não julgar pela aparência."}, {"pergunta": "O doente deve orar ou chamar o médico?", "resposta": "As duas coisas."}, {"pergunta": "O que seria da cidade sem os trabalhadores?", "resposta": "Não ficaria de pé."}]}
+      ]
+    },
+    {
+      "titulo": "A criação",
+      "objetivo": "olhar o céu, a neve e o arco-íris com os olhos do livro.",
+      "blocos": [
+        {"tipo": "cena", "de": "SIR-criacao", "legenda": "O arco-íris abraça o céu.", "ref": "43"},
+        {"tipo": "texto", "titulo": "Um poema sobre o céu", "paragrafos": ["Os capítulos 42 e 43 são um poema de louvor pelas obras de Deus. O sol anuncia a grandeza de quem o fez. A lua marca os meses e as festas. As estrelas ficam de guarda sem se cansar.", "Olhe o arco-íris, diz o livro, e louve quem o fez."]},
+        {"tipo": "cena", "de": "SIR-neve", "legenda": "A neve desce como pássaros que pousam.", "ref": "43"},
+        {"tipo": "texto", "titulo": "Neve e gelo", "paragrafos": ["A neve cai como pássaros pousando, e os olhos se encantam com o seu branco. A geada é como sal espalhado. O gelo veste a água como uma couraça."]},
+        {"tipo": "texto", "titulo": "Não dá para dizer tudo", "paragrafos": ["O autor desiste de contar tudo. Louvem quanto puderem, diz ele, e Deus ainda será maior. Vimos só um pouco das suas obras."]},
+        {"tipo": "cena", "de": "SIR-escolha", "legenda": "Fogo e água estão à sua frente. Estenda a mão para o que quiser.", "ref": "15"},
+        {"tipo": "texto", "titulo": "Fogo ou água", "paragrafos": ["O capítulo 15 responde a quem põe em Deus a culpa pelo próprio erro. Deus não manda ninguém pecar. Ele pôs à nossa frente fogo e água, vida e morte. Cada um estende a mão para o que escolhe."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No Eclesiástico", "Nos 66 livros"], "linhas": [["O sol mostra a glória de Deus (capítulo 42)", "Os céus declaram a glória de Deus (Salmos 19:1)"], ["O arco-íris é obra de Deus (capítulo 43)", "É sinal da aliança (Gênesis 9:13)"], ["Deus manda a neve e o gelo (capítulo 43)", "Ele dá a neve como lã (Salmos 147:16)"], ["Vida e morte diante de você (capítulo 15)", "“Escolhe, pois, a vida” (Deuteronômio 30:19)"], ["Deus não faz ninguém pecar (capítulo 15)", "Deus não tenta ninguém (Tiago 1:13)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que fazer ao ver o arco-íris?", "resposta": "Louvar a Deus, que o fez."}, {"pergunta": "De quem é a culpa quando pecamos?", "resposta": "Nossa. Deus não tenta ninguém (Tiago 1:13)."}, {"pergunta": "O que Deuteronômio manda escolher?", "resposta": "A vida (Deuteronômio 30:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Os antigos",
+      "objetivo": "rever os homens de fé que o livro elogia e o fim da obra.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O elogio dos antepassados", "paragrafos": ["Dos capítulos 44 a 50, o autor percorre a história de Israel. Alguns deixaram nome famoso. De outros ninguém se lembra mais. Mas o bem que fizeram não foi esquecido."]},
+        {"tipo": "tabela", "titulo": "Quem aparece no elogio", "colunas": ["O que o livro lembra", "Onde ler nos 66 livros"], "linhas": [["Enoque agradou a Deus e foi levado", "Gênesis 5:24"], ["Noé foi achado justo", "Gênesis 6:9"], ["Moisés recebeu a lei", "Êxodo 20:1"], ["O dia de Josué ficou mais longo", "Josué 10:13"], ["Davi venceu o gigante", "1 Samuel 17:50"], ["Elias subiu num carro de fogo", "2 Reis 2:11"], ["Neemias levantou os muros", "Neemias 2:17"]]},
+        {"tipo": "cena", "de": "SIR-elias", "legenda": "Elias sobe num redemoinho, com carro e cavalos de fogo.", "ref": "48"},
+        {"tipo": "texto", "titulo": "Elias, o profeta do fogo", "paragrafos": ["O capítulo 48 diz que a palavra de Elias queimava como tocha. Depois fala de Eliseu, de Ezequias, que levou água para dentro da cidade, e de Isaías."]},
+        {"tipo": "cena", "de": "SIR-simao", "legenda": "O sumo sacerdote Simão abençoa o povo.", "ref": "50"},
+        {"tipo": "texto", "titulo": "Simão, o sumo sacerdote", "paragrafos": ["O último elogiado é Simão, filho de Onias. Ele consertou o templo e cuidou da cidade. O autor conta como ele era bonito de ver quando saía do santuário: como a estrela da manhã, a lua cheia e o arco-íris.", "O povo se ajoelhava, os cantores cantavam, e Simão erguia as mãos para abençoar a todos."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Qual Simão?", "texto": "Houve mais de um sumo sacerdote com esse nome. A maioria dos estudiosos de hoje pensa em Simão II, que morreu em 196 a.C. O autor pode tê-lo visto no templo.", "fontes": [1, 5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A lista dos livros", "texto": "Neste elogio, o autor cita quase todos os livros da Bíblia hebraica. Isso ajuda os estudiosos a saber que livros os judeus já liam naquela época.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "A última página", "paragrafos": ["O autor agradece a Deus, que o salvou de uma acusação falsa e da morte. E chama os que querem aprender: venham para a minha escola."]},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["Hebreus 11 também faz uma lista de homens e mulheres de fé. Vale comparar: o elogio de Eclesiástico só fala de homens. Hebreus cita também Sara (Hebreus 11:11) e Raabe (Hebreus 11:31)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é o último elogiado?", "resposta": "Simão, o sumo sacerdote."}, {"pergunta": "Que capítulo dos 66 livros também lista pessoas de fé?", "resposta": "Hebreus 11."}, {"pergunta": "O que o livro diz de quem fez o bem e foi esquecido?", "resposta": "Que o bem que fez não foi esquecido."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["Eclesiástico leva a fé para o dia a dia: a casa, a mesa, o trabalho, a doença e a conversa. Muitos conselhos combinam com Provérbios e com Tiago."]},
+        {"tipo": "tabela", "titulo": "Onde ler isso nos 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["O temor do Senhor", "Provérbios 1:7"], ["Honrar pai e mãe", "Efésios 6:1-3"], ["Ajudar o pobre", "Provérbios 19:17"], ["Cuidar da língua", "Tiago 3:5"], ["Perdoar", "Efésios 4:32"]]},
+        {"tipo": "texto", "titulo": "Pontos que pedem cuidado", "paragrafos": ["As mulheres: o livro tem frases muito duras contra elas, como nos capítulos 25 e 42. O capítulo 25 põe na mulher a culpa pela morte. Paulo fala do pecado de Adão (Romanos 5:12) e manda o marido amar a esposa como Cristo amou a Igreja (Efésios 5:25).", "Os escravos: o capítulo 33 aceita castigos cruéis, embora também peça justiça. Nos 66 livros, Paulo pede que Filemom receba Onésimo como “um amado irmão” (Filemom 1:16).", "As esmolas: o capítulo 3 diz que elas apagam pecados. A Bíblia ensina que somos salvos pela graça, por meio da fé, e não por obras (Efésios 2:8-9)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O autor e o seu tempo", "texto": "Os estudiosos também notam que o autor mostra pouca compaixão pelas mulheres e pelos escravos.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que Eclesiástico não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Mostre três imagens (10 minutos)", "texto": "A faísca, o pássaro e a abelha. Pergunte o que cada uma ensina."}, {"titulo": "Compare (15 minutos)", "texto": "Divida a turma. Cada grupo procura na Bíblia um dos assuntos da tabela desta página."}, {"titulo": "Converse e ore (10 minutos)", "texto": "Pergunte: que conselho eu preciso praticar em casa nesta semana? Orem pelas famílias."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é o conselho e não o confunda com Eclesiastes. Não use este livro como base de doutrina. Deixe claro que a violência contra filhos, mulheres ou empregados não tem apoio na fé cristã. Se surgir uma dúvida, converse com o pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "Somos salvos por dar esmolas?", "resposta": "Não. Somos salvos pela graça, por meio da fé (Efésios 2:8-9)."}, {"pergunta": "Como o marido deve tratar a esposa?", "resposta": "Com amor, como Cristo amou a Igreja (Efésios 5:25)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Livro do Eclesiástico (Sirácida)", "url": "https://en.wikipedia.org/wiki/Sirach"},
+    {"nome": "Wikipédia em inglês, Ben Sira", "url": "https://en.wikipedia.org/wiki/Ben_Sira"},
+    {"nome": "Wikipédia em inglês, Genizá do Cairo", "url": "https://en.wikipedia.org/wiki/Cairo_Geniza"},
+    {"nome": "Wikipédia em inglês, Massada", "url": "https://en.wikipedia.org/wiki/Masada"},
+    {"nome": "Wikipédia em inglês, Simão, o Justo", "url": "https://en.wikipedia.org/wiki/Simeon_the_Just"}
+  ]
+}
