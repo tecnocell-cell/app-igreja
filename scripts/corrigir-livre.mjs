@@ -53,6 +53,7 @@ const A_MAO = [
   ["1KI", 8, 37, "herra", "terra"],
   ["1KI", 11, 23, "fugído", "fugido"],
   ["1SA", 4, 3, "campamento", "acampamento"],
+  ["1SA", 17, 47, "é la guerra", "é a guerra"],
   ["1TH", 4, 11, "trantando", "tratando"],
   ["2CH", 1, 17, "trziam", "traziam"],
   ["2CH", 6, 16, "antaste", "andaste"],
