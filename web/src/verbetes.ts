@@ -379,6 +379,260 @@ export const fichas: FichaDePalavra[] = [
       { nome: "Wikipédia em inglês, Centurion", url: "https://en.wikipedia.org/wiki/Centurion" },
     ],
   },
+  {
+    nome: "Sinagoga",
+    formas: ["sinagoga", "sinagogas"],
+    resumo:
+      "Lugar de reunião dos judeus para ouvir as Escrituras, aprender e orar. Havia um só Templo, em Jerusalém, mas havia sinagogas em muitas cidades. Jesus e Paulo ensinaram nelas.",
+    secoes: [
+      {
+        titulo: "De onde vem o nome",
+        itens: [
+          { texto: "Do grego “synagoge”, que quer dizer reunião. O nome servia para o grupo e também para o prédio.", marca: "historia", fontes: [1] },
+        ],
+      },
+      {
+        titulo: "Como começou",
+        itens: [
+          { texto: "Muitos ligam o começo das sinagogas ao cativeiro na Babilônia, quando o Templo estava destruído. Outros estudiosos dão outras datas.", marca: "debate", fontes: [1] },
+          { texto: "Os registros mais antigos e seguros são do Egito, do século 3 a.C. Falam de “casas de oração”.", marca: "historia", fontes: [1] },
+        ],
+      },
+      {
+        titulo: "O que acontecia lá",
+        itens: [
+          { texto: "Liam a Lei e os Profetas, e alguém falava ao povo (Atos 13:14-15)." },
+          { texto: "A Lei era lida todo sábado (Atos 15:21)." },
+          { texto: "Cada sinagoga tinha chefes. Jairo era um deles (Marcos 5:22)." },
+          { texto: "Os sacrifícios eram feitos no Templo, e não na sinagoga (Deuteronômio 12:13-14)." },
+        ],
+      },
+      {
+        titulo: "Com Jesus",
+        itens: [
+          { texto: "Era costume dele ir à sinagoga no sábado. Em Nazaré, leu o livro de Isaías e disse que a Escritura se cumpria ali (Lucas 4:16-21)." },
+          { texto: "Pregou nas sinagogas de toda a Galileia (Marcos 1:39)." },
+          { texto: "Curou uma mulher encurvada, e o chefe da sinagoga se indignou porque era sábado (Lucas 13:10-16)." },
+          { texto: "Quem confessasse que Jesus era o Cristo seria expulso da sinagoga (João 9:22)." },
+        ],
+      },
+      {
+        titulo: "Com Paulo",
+        itens: [
+          { texto: "Ao chegar a uma cidade, costumava começar pela sinagoga, como em Tessalônica (Atos 17:1-2) e em Corinto (Atos 18:4)." },
+        ],
+      },
+    ],
+    fontes: [
+      { nome: "Wikipédia em inglês, Synagogue", url: "https://en.wikipedia.org/wiki/Synagogue" },
+    ],
+  },
+  {
+    nome: "Templo",
+    formas: ["templo", "templos"],
+    resumo:
+      "A casa de Deus em Jerusalém, onde os sacerdotes ofereciam os sacrifícios. No Novo Testamento, a palavra também fala do corpo de Jesus e da igreja.",
+    secoes: [
+      {
+        titulo: "Os templos de Jerusalém",
+        itens: [
+          { texto: "O primeiro foi construído por Salomão (1 Reis 6:1). Davi quis construir, mas Deus deixou a obra para o filho dele (2 Samuel 7:12-13)." },
+          { texto: "Os babilônios queimaram esse templo (2 Reis 25:8-9), por volta de 587 a.C. A data vem dos historiadores.", marca: "historia", fontes: [1] },
+          { texto: "O segundo foi levantado pelos que voltaram do cativeiro e ficou pronto no tempo do rei Dario (Esdras 6:14-15)." },
+          { texto: "Herodes, o Grande, começou uma grande reforma do segundo templo por volta de 20 a.C. Era esse o Templo do tempo de Jesus.", marca: "historia", fontes: [1, 2] },
+          { texto: "Os romanos destruíram o Templo no ano 70 d.C.", marca: "historia", fontes: [1] },
+        ],
+      },
+      {
+        titulo: "Como era por dentro",
+        itens: [
+          { texto: "Na parte mais interna ficava a arca do pacto (1 Reis 6:19-20)." },
+          { texto: "Nesse lugar só o sumo sacerdote entrava, uma vez por ano (Hebreus 9:7)." },
+          { texto: "O segundo templo já não tinha a arca.", marca: "historia", fontes: [2] },
+        ],
+      },
+      {
+        titulo: "O que o Templo não era",
+        itens: [
+          { texto: "Salomão reconheceu que nem os céus podem conter Deus, quanto menos aquela casa (1 Reis 8:27)." },
+          { texto: "Estêvão lembrou que o Altíssimo não mora em templos feitos por mãos humanas (Atos 7:48)." },
+        ],
+      },
+      {
+        titulo: "Com Jesus",
+        itens: [
+          { texto: "Foi apresentado no Templo ainda bebê (Lucas 2:22-24) e, aos doze anos, conversou ali com os mestres (Lucas 2:42-46)." },
+          { texto: "Expulsou os que faziam comércio no Templo (Marcos 11:15-17)." },
+          { texto: "Avisou que não ficaria pedra sobre pedra (Marcos 13:1-2)." },
+          { texto: "Chamou o próprio corpo de templo (João 2:19-21)." },
+          { texto: "Quando ele morreu, o véu do Templo se rasgou de cima a baixo (Mateus 27:50-51)." },
+        ],
+      },
+      {
+        titulo: "Na igreja",
+        itens: [
+          { texto: "Os primeiros cristãos continuaram a ir ao Templo (Atos 2:46; Atos 3:1)." },
+          { texto: "Paulo chama a igreja de templo de Deus (1 Coríntios 3:16-17) e diz o mesmo do corpo de cada cristão (1 Coríntios 6:19)." },
+          { texto: "Na nova Jerusalém não há templo: o próprio Deus e o Cordeiro são o templo (Apocalipse 21:22)." },
+        ],
+      },
+    ],
+    fontes: [
+      { nome: "Wikipédia em inglês, Temple in Jerusalem", url: "https://en.wikipedia.org/wiki/Temple_in_Jerusalem" },
+      { nome: "Wikipédia em inglês, Second Temple", url: "https://en.wikipedia.org/wiki/Second_Temple" },
+    ],
+  },
+  {
+    nome: "Sábado",
+    formas: ["sabado", "sabados"],
+    resumo:
+      "O sétimo dia da semana, separado para o descanso e para Deus. Guardar o sábado é um dos dez mandamentos e era um sinal entre Deus e Israel.",
+    secoes: [
+      {
+        titulo: "De onde vem o nome",
+        itens: [
+          { texto: "Do hebraico “shabbat”, que quer dizer parar ou descansar.", marca: "historia", fontes: [1] },
+          { texto: "No calendário judeu, o dia começa ao anoitecer. Por isso, o sábado vai do fim da tarde de sexta até a noite de sábado.", marca: "historia", fontes: [1] },
+        ],
+      },
+      {
+        titulo: "No Antigo Testamento",
+        itens: [
+          { texto: "Deus descansou no sétimo dia e o abençoou (Gênesis 2:2-3)." },
+          { texto: "No deserto, o maná não caía no sábado; o povo recolhia em dobro na véspera (Êxodo 16:22-30)." },
+          { texto: "O mandamento dá dois motivos: a criação (Êxodo 20:8-11) e a saída da escravidão no Egito (Deuteronômio 5:14-15). O descanso valia também para servos, estrangeiros e animais." },
+          { texto: "Era sinal do pacto entre Deus e os filhos de Israel (Êxodo 31:16-17)." },
+          { texto: "A terra também tinha o seu descanso, um ano a cada sete (Levítico 25:2-4)." },
+        ],
+      },
+      {
+        titulo: "Com Jesus",
+        itens: [
+          { texto: "Quando criticaram os discípulos por colherem espigas, Jesus disse que o sábado foi feito para o ser humano, e não o contrário (Marcos 2:23-28)." },
+          { texto: "Curou no sábado e perguntou se era lícito fazer o bem nesse dia (Marcos 3:1-5; Mateus 12:10-13)." },
+          { texto: "Depois do sepultamento, as mulheres descansaram no sábado, conforme o mandamento (Lucas 23:56)." },
+        ],
+      },
+      {
+        titulo: "Na igreja",
+        itens: [
+          { texto: "Jesus ressuscitou no primeiro dia da semana, o domingo (Marcos 16:1-6). Os discípulos se reuniram nesse dia para partir o pão (Atos 20:7)." },
+          { texto: "Paulo escreveu que ninguém fosse julgado por causa dos sábados (Colossenses 2:16-17) e que cada um tivesse certeza em sua própria mente (Romanos 14:5-6)." },
+          { texto: "Hebreus fala de um repouso que ainda resta para o povo de Deus (Hebreus 4:9-10)." },
+          { texto: "A maioria das igrejas se reúne no domingo. Outras, como a Adventista do Sétimo Dia, guardam o sábado. Os cristãos explicam esse ponto de formas diferentes.", marca: "debate", fontes: [2] },
+        ],
+      },
+    ],
+    fontes: [
+      { nome: "Wikipédia em inglês, Shabbat", url: "https://en.wikipedia.org/wiki/Shabbat" },
+      { nome: "Wikipédia em inglês, Sabbath in Christianity", url: "https://en.wikipedia.org/wiki/Sabbath_in_Christianity" },
+    ],
+  },
+  {
+    nome: "Páscoa",
+    formas: ["pascoa", "pascoas", "pascal"],
+    resumo:
+      "Festa em que Israel lembra a saída do Egito. O nome também era dado ao cordeiro sacrificado. Jesus morreu nos dias dessa festa, e Paulo o chama de nossa Páscoa.",
+    secoes: [
+      {
+        titulo: "De onde vem o nome",
+        itens: [
+          { texto: "Do hebraico “pesach”.", marca: "historia", fontes: [1] },
+          { texto: "A Bíblia liga o nome à noite em que o SENHOR passou pelas casas marcadas com sangue e não feriu quem estava nelas (Êxodo 12:13; Êxodo 12:27)." },
+        ],
+      },
+      {
+        titulo: "A primeira Páscoa",
+        itens: [
+          { texto: "Cada família separou um cordeiro sem defeito e passou o sangue na entrada da casa (Êxodo 12:3-7)." },
+          { texto: "Comeram a carne assada, com pães sem fermento e ervas amargas, prontos para viajar (Êxodo 12:8-11)." },
+          { texto: "Deus mandou repetir a festa em todas as gerações (Êxodo 12:14)." },
+        ],
+      },
+      {
+        titulo: "A festa em Israel",
+        itens: [
+          { texto: "Durante sete dias se comia pão sem fermento, para lembrar a saída apressada (Deuteronômio 16:3)." },
+          { texto: "O sacrifício devia ser feito no lugar que Deus escolhesse (Deuteronômio 16:5-6)." },
+          { texto: "O rei Josias fez uma Páscoa como não se via desde os juízes (2 Reis 23:21-23)." },
+          { texto: "Os pais de Jesus iam a Jerusalém todos os anos para a festa (Lucas 2:41)." },
+        ],
+      },
+      {
+        titulo: "Com Jesus",
+        itens: [
+          { texto: "Ele comeu a Páscoa com os apóstolos e, nessa ceia, deu o pão e o cálice em memória dele (Lucas 22:14-20)." },
+          { texto: "João Batista o chamou de Cordeiro de Deus (João 1:29)." },
+          { texto: "Nenhum osso dele foi quebrado (João 19:36), como na regra do cordeiro (Êxodo 12:46)." },
+          { texto: "Paulo ensina que Cristo, nosso cordeiro da Páscoa, foi sacrificado por nós (1 Coríntios 5:7)." },
+        ],
+      },
+      {
+        titulo: "A Páscoa hoje",
+        itens: [
+          { texto: "Os cristãos celebram nela a ressurreição de Jesus. Ovos e outros costumes vieram depois e não estão na Bíblia.", marca: "historia", fontes: [2] },
+          { texto: "Os judeus continuam a lembrar a saída do Egito, com uma refeição especial. O sacrifício do cordeiro parou com a destruição do Templo.", marca: "historia", fontes: [1] },
+        ],
+      },
+    ],
+    fontes: [
+      { nome: "Wikipédia em inglês, Passover", url: "https://en.wikipedia.org/wiki/Passover" },
+      { nome: "Wikipédia em inglês, Easter", url: "https://en.wikipedia.org/wiki/Easter" },
+    ],
+  },
+  {
+    nome: "Circuncisão",
+    formas: ["circuncisao", "circunciso", "circuncisos", "circuncidado", "circuncidados", "circuncidada", "circuncidar", "circuncidou", "circuncida", "circuncidai", "circuncidam", "circuncidara", "circuncidarao", "circuncidaram", "circuncidarem", "circuncidardes", "circuncidareis", "circuncidais", "circuncide", "circuncideis", "circuncidasse", "circuncidando"],
+    resumo:
+      "Corte da pele que cobre a ponta do órgão masculino. Era o sinal do pacto de Deus com Abraão e seus descendentes, feito nos meninos aos oito dias de vida.",
+    secoes: [
+      {
+        titulo: "Como começou",
+        itens: [
+          { texto: "Deus deu esse sinal a Abraão (Gênesis 17:9-14). Ele foi circuncidado aos 99 anos (Gênesis 17:24), e Isaque, aos oito dias (Gênesis 21:4)." },
+          { texto: "Outros povos também faziam. Há desenhos disso em túmulos do Egito, de mais de 4 mil anos atrás.", marca: "historia", fontes: [1] },
+          { texto: "Em Israel, ficou marcada para o oitavo dia do menino (Levítico 12:3)." },
+        ],
+      },
+      {
+        titulo: "No Antigo Testamento",
+        itens: [
+          { texto: "O estrangeiro que quisesse celebrar a Páscoa precisava ser circuncidado com os homens da sua casa (Êxodo 12:48)." },
+          { texto: "Josué circuncidou os que nasceram no deserto, antes das batalhas em Canaã (Josué 5:2-9)." },
+          { texto: "“Incircunciso” era o nome dado a quem não era do pacto. Davi falou assim de Golias (1 Samuel 17:26)." },
+          { texto: "Moisés e Jeremias já pediam a circuncisão do coração, que é mudar por dentro (Deuteronômio 10:16; Jeremias 4:4)." },
+        ],
+      },
+      {
+        titulo: "No Novo Testamento",
+        itens: [
+          { texto: "João Batista (Lucas 1:59) e Jesus (Lucas 2:21) foram circuncidados ao oitavo dia." },
+          { texto: "Alguns ensinavam que, sem ela, os gentios não podiam ser salvos (Atos 15:1). Os apóstolos e anciãos se reuniram, e Pedro disse que a salvação é pela graça do Senhor Jesus (Atos 15:6-11)." },
+          { texto: "A igreja não pôs essa exigência sobre os gentios (Atos 15:28-29)." },
+          { texto: "Paulo circuncidou Timóteo por causa dos judeus daquela região (Atos 16:3), mas Tito não foi obrigado (Gálatas 2:3)." },
+        ],
+      },
+      {
+        titulo: "O que Paulo ensina",
+        itens: [
+          { texto: "Abraão foi aceito pela fé antes de ser circuncidado (Romanos 4:9-12)." },
+          { texto: "Em Cristo, o que tem valor é a fé que age pelo amor (Gálatas 5:6) e a nova criatura (Gálatas 6:15)." },
+          { texto: "A verdadeira circuncisão é a do coração, no espírito (Romanos 2:28-29)." },
+          { texto: "Às vezes, “a circuncisão” é um jeito de dizer “os judeus” (Gálatas 2:7-9)." },
+        ],
+      },
+      {
+        titulo: "Hoje",
+        itens: [
+          { texto: "Os judeus continuam a circuncidar os meninos no oitavo dia.", marca: "historia", fontes: [2] },
+        ],
+      },
+    ],
+    fontes: [
+      { nome: "Wikipédia em inglês, Religious circumcision", url: "https://en.wikipedia.org/wiki/Religious_circumcision" },
+      { nome: "Wikipédia em inglês, Brit milah", url: "https://en.wikipedia.org/wiki/Brit_milah" },
+    ],
+  },
 ];
 
 // "o que é fariseu", "quem eram os fariseus", "significado de fariseu": sobra a palavra.
