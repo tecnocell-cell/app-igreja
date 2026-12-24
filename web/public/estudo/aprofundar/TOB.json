@@ -1,0 +1,132 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é o livro de Tobias, onde ele aparece e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "TOB-livro", "legenda": "No fim da história, o anjo manda pôr tudo por escrito.", "ref": "12"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["O livro de Tobias conta a história de uma família de Israel levada para longe de casa, na Assíria. O pai se chama Tobit. O filho se chama Tobias. Em português, o livro leva o nome do filho.", "São 14 capítulos. Há doença, viagem, casamento, um anjo que ninguém reconhece e uma volta para casa."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["Tobias é um livro deuterocanônico. Essa palavra quer dizer “do segundo cânon”, ou seja, da segunda lista.", "Ele está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "tabela", "titulo": "Quem recebe o livro de Tobias", "colunas": ["Quem", "Como trata o livro"], "linhas": [["Igreja Católica", "Está na Bíblia, no Antigo Testamento"], ["Igrejas ortodoxas", "Está na Bíblia, no Antigo Testamento"], ["Igrejas evangélicas", "Fica fora dos 66 livros; pode ser lido para conhecer a história"], ["Judaísmo", "Fica fora da Bíblia hebraica"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Lutero e o livro de Tobias", "texto": "A Bíblia de Lutero trazia Tobias numa parte separada, a dos Apócrifos. Ali dizia que esses livros não são iguais às Sagradas Escrituras, mas são úteis para ler. Lutero escreveu que, mesmo que a história fosse inventada, seria uma obra bela e proveitosa.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quais são os outros livros", "texto": "Sete livros formam este grupo: Tobias, Judite, Sabedoria, Eclesiástico, Baruque, 1 Macabeus e 2 Macabeus. Há também trechos em grego acrescentados a Ester e a Daniel.", "fontes": [2]},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "Século 8 a.C.", "nome": "Época em que a história se passa", "ref": "1"}, {"quando": "612 a.C.", "nome": "Nínive é tomada e destruída"}, {"quando": "Entre 225 e 175 a.C.", "nome": "Época provável em que o livro foi escrito"}, {"quando": "382 a 419 d.C.", "nome": "Concílios da igreja antiga põem Tobias em suas listas"}, {"quando": "1546 d.C.", "nome": "O Concílio de Trento confirma o livro para a Igreja Católica"}], "nota": "As datas vêm das fontes 1 e 3, no fim da última página."},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que quer dizer “deuterocanônico”?", "resposta": "Quer dizer “do segundo cânon”, a segunda lista de livros."}, {"pergunta": "O livro de Tobias faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Tobit e Tobias são a mesma pessoa?", "resposta": "Não. Tobit é o pai, e Tobias é o filho."}]}
+      ]
+    },
+    {
+      "titulo": "Tobit em Nínive",
+      "objetivo": "conhecer Tobit, sua bondade e como ele ficou cego.",
+      "blocos": [
+        {"tipo": "cena", "de": "TOB-pao", "legenda": "Tobit reparte pão com gente do seu povo, em Nínive.", "ref": "1"},
+        {"tipo": "texto", "titulo": "Longe de casa", "paragrafos": ["Tobit era da tribo de Naftali, na Galileia. O livro diz que ele foi levado preso para Nínive, a grande cidade da Assíria. Com ele estavam a esposa, Ana, e o filho, Tobias.", "Antes disso, na sua terra, ele ia a Jerusalém para as festas e levava os dízimos, mesmo quando sua tribo já não ia."]},
+        {"tipo": "texto", "titulo": "Fiel no meio de estranhos", "paragrafos": ["Em Nínive, Tobit não comia a comida dos outros povos. Dava pão a quem tinha fome e roupa a quem não tinha. Quando achava morto alguém do seu povo, jogado fora, ele o enterrava.", "Isso era perigoso. O rei soube, e Tobit teve de fugir. Perdeu tudo o que tinha. Só voltou quando outro rei subiu ao trono."]},
+        {"tipo": "cena", "de": "TOB-enterro", "legenda": "Depois do pôr do sol, Tobit enterra um homem do seu povo.", "ref": "2"},
+        {"tipo": "passos", "titulo": "O dia em que tudo mudou", "itens": [{"ref": "2", "titulo": "A mesa posta", "texto": "Era a festa de Pentecostes. Tobit mandou o filho buscar um pobre para comer com eles."}, {"ref": "2", "titulo": "A notícia", "texto": "Tobias voltou dizendo que um homem do seu povo estava morto na praça. Tobit largou a comida e foi buscar o corpo."}, {"ref": "2", "titulo": "O enterro", "texto": "À noite, ele cavou a sepultura. Os vizinhos zombaram dele."}, {"ref": "2", "titulo": "A cegueira", "texto": "Tobit dormiu junto ao muro do pátio. Sujeira quente de pardais caiu em seus olhos, e formou-se uma mancha branca. Os médicos não conseguiram curá-lo."}]},
+        {"tipo": "cena", "de": "TOB-cego", "legenda": "Tobit dorme junto ao muro, e os pardais estão logo acima.", "ref": "2"},
+        {"tipo": "texto", "titulo": "O que aparece também nos 66 livros", "paragrafos": ["Os assírios levaram gente de Naftali para a Assíria (2 Reis 15:29). O rei Senaqueribe voltou para Nínive e foi morto por dois de seus filhos (2 Reis 19:36-37).", "Ao ver a festa virar choro, Tobit se lembra das palavras do profeta Amós (Amós 8:10)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Nínive", "texto": "Nínive ficava na margem leste do rio Tigre, onde hoje está Mossul, no Iraque. Foi capital da Assíria. Seu muro tinha cerca de 12 quilômetros de volta.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Tobit fazia pelos pobres?", "resposta": "Dava pão, dava roupa e enterrava os mortos do seu povo."}, {"pergunta": "Como ele ficou cego?", "resposta": "Dormiu junto ao muro, e a sujeira dos pardais caiu em seus olhos."}, {"pergunta": "Que profeta Tobit lembrou?", "resposta": "Amós, que falou da festa que vira luto (Amós 8:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Duas orações",
+      "objetivo": "ver como Tobit e Sara oram no mesmo dia, longe um do outro.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "A tristeza de Tobit", "paragrafos": ["Sem enxergar, Tobit dependia do trabalho de Ana, que tecia para outras pessoas. Um dia ela ganhou um cabrito, além do pagamento. Tobit pensou que fosse roubado e não acreditou nela. Ana ficou magoada e respondeu com dureza.", "Tobit chorou e orou. Estava tão triste que pediu a Deus para morrer."]},
+        {"tipo": "texto", "titulo": "A tristeza de Sara", "paragrafos": ["No mesmo dia, em Ecbátana, na Média, uma moça chamada Sara também chorava. Ela tinha sido dada em casamento sete vezes. Os sete noivos morreram na noite do casamento. O livro diz que um espírito mau, chamado Asmodeu, os matava.", "Uma criada a acusou de ser a culpada. Sara subiu ao quarto, desesperada. Pensou no pai e não quis lhe causar essa dor. Então foi até a janela e orou."]},
+        {"tipo": "cena", "de": "TOB-sara", "legenda": "Sara ora junto à janela, no quarto de cima.", "ref": "3"},
+        {"tipo": "tabela", "titulo": "Duas pessoas, a mesma dor", "colunas": ["Tobit", "Sara"], "linhas": [["Está em Nínive", "Está em Ecbátana"], ["Perdeu a visão", "Perdeu sete noivos"], ["Ouviu palavras duras da esposa", "Ouviu palavras duras de uma criada"], ["Orou com lágrimas", "Orou junto à janela"]]},
+        {"tipo": "texto", "titulo": "A resposta", "paragrafos": ["O livro conta que as duas orações chegaram a Deus na mesma hora. Ele enviou o anjo Rafael para socorrer os dois. Nem Tobit nem Sara sabiam disso ainda."]},
+        {"tipo": "texto", "titulo": "Uma palavra de cuidado", "paragrafos": ["Tobit e Sara chegaram a desejar a morte, e os dois levaram essa dor a Deus. Quem se sente assim hoje não precisa ficar sozinho. Procure alguém de confiança, o pastor e um médico. No Brasil, o CVV atende pelo telefone 188, a qualquer hora."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome Asmodeu", "texto": "O nome Asmodeu não aparece nos 66 livros. Os estudiosos acham provável que ele venha da língua dos antigos persas, de palavras que querem dizer “demônio da ira”.", "fontes": [6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Sara estava triste?", "resposta": "Os sete noivos dela tinham morrido, e a acusavam por isso."}, {"pergunta": "O que Tobit e Sara fizeram com a dor?", "resposta": "Os dois oraram."}, {"pergunta": "Quem foi enviado para ajudá-los?", "resposta": "O anjo Rafael."}]}
+      ]
+    },
+    {
+      "titulo": "A viagem",
+      "objetivo": "acompanhar Tobias, o companheiro de viagem e o cão até a terra da Média.",
+      "blocos": [
+        {"tipo": "cena", "de": "TOB-conselhos", "legenda": "Tobit, já cego, dá conselhos ao filho.", "ref": "4"},
+        {"tipo": "passos", "titulo": "Os conselhos do pai", "itens": [{"ref": "4", "titulo": "Honre sua mãe", "texto": "Cuide dela todos os dias, porque ela sofreu por você."}, {"ref": "4", "titulo": "Ajude os pobres", "texto": "Se tiver muito, dê muito. Se tiver pouco, dê do pouco."}, {"ref": "4", "titulo": "Pague quem trabalha", "texto": "Não deixe para depois o pagamento de quem trabalhou para você."}, {"ref": "4", "titulo": "Não faça aos outros o que você odeia", "texto": "É uma regra curta para a vida toda."}, {"ref": "4", "titulo": "Bendiga a Deus", "texto": "Peça a ele que endireite os seus caminhos."}]},
+        {"tipo": "texto", "titulo": "O motivo da viagem", "paragrafos": ["Anos antes, Tobit tinha deixado dez talentos de prata com um parente chamado Gabael, em Rages, na Média. Agora, pobre e cego, ele manda o filho buscar o dinheiro.", "Tobias precisava de alguém que soubesse o caminho. Encontrou um homem que disse se chamar Azarias. Era o anjo Rafael, mas Tobias não sabia."]},
+        {"tipo": "cena", "de": "TOB-partida", "legenda": "Tobias sai com o companheiro de viagem, e o cão vai junto.", "ref": "5"},
+        {"tipo": "cena", "de": "TOB-peixe", "legenda": "No rio Tigre, Tobias puxa para a terra o grande peixe.", "ref": "6"},
+        {"tipo": "texto", "titulo": "O peixe do rio Tigre", "paragrafos": ["Ao anoitecer, eles pararam junto ao rio. Tobias desceu para se lavar, e um grande peixe saltou para atacá-lo. O companheiro mandou que ele o agarrasse.", "Tobias guardou o coração, o fígado e o fel do peixe. No livro, eles serão usados mais adiante para ajudar Sara e Tobit. É parte da história contada, e não uma receita para imitar."]},
+        {"tipo": "mapa", "titulo": "De Nínive até a Média", "area": [41.5, 33.2, 53.2, 38.2], "rotas": [{"nome": "Tobias e Rafael", "cor": "#a3271f", "pontos": [[43.15, 36.36], [45.2, 35.9], [47, 35.1], [48.51, 34.8]]}, {"nome": "Rafael vai buscar a prata", "cor": "#1d4f91", "pontos": [[48.51, 34.8], [50, 35.35], [51.43, 35.58]]}], "lugares": [{"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}, {"nome": "Ecbátana", "em": [48.51, 34.8], "lado": "b"}, {"nome": "Rages", "em": [51.43, 35.58], "lado": "c"}], "nota": "O traçado é aproximado, porque o livro não descreve a estrada. Em linha reta, são cerca de 500 quilômetros de Nínive a Ecbátana, e mais uns 280 até Rages."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Ecbátana e Rages", "texto": "Ecbátana foi a capital dos medos, nas montanhas Zagros. Rages é a antiga cidade de Rey, hoje dentro da grande Teerã, no Irã.", "fontes": [4, 5]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A geografia do livro", "texto": "Estudiosos apontam que o livro erra na distância e no relevo entre Ecbátana e Rages. Muitos o leem como uma narrativa feita para ensinar, colocada dentro de um cenário histórico.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Tobias viajou?", "resposta": "Para buscar a prata que o pai tinha deixado com Gabael, em Rages."}, {"pergunta": "Quem era o companheiro de viagem?", "resposta": "Era o anjo Rafael, que se apresentou como Azarias."}, {"pergunta": "Que animal foi com eles?", "resposta": "O cão de Tobias."}]}
+      ]
+    },
+    {
+      "titulo": "Tobias e Sara",
+      "objetivo": "ver o encontro de Tobias com Sara e a oração dos dois.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Na casa de Raguel", "paragrafos": ["Em Ecbátana, os viajantes se hospedaram com Raguel, parente de Tobit e pai de Sara. Raguel achou o rapaz parecido com Tobit. Quando soube que era filho dele, abraçou-o e chorou.", "Tobias pediu Sara em casamento. Raguel não escondeu a verdade: contou dos sete noivos que tinham morrido. Mesmo assim, Tobias não desistiu."]},
+        {"tipo": "cena", "de": "TOB-casamento", "legenda": "Raguel entrega Sara a Tobias, e o contrato é escrito.", "ref": "7"},
+        {"tipo": "passos", "titulo": "A noite do casamento", "itens": [{"ref": "8", "titulo": "A fumaça", "texto": "Tobias fez o que o companheiro tinha dito: pôs o coração e o fígado do peixe sobre as brasas do incenso."}, {"ref": "8", "titulo": "O mal vai embora", "texto": "O livro conta que o espírito mau fugiu para longe, e o anjo o prendeu."}, {"ref": "8", "titulo": "A oração", "texto": "Tobias chamou Sara para orar com ele. Os dois pediram a misericórdia de Deus."}, {"ref": "8", "titulo": "A cova vazia", "texto": "Com medo do pior, Raguel tinha aberto uma cova durante a noite. Uma criada foi olhar e achou os dois dormindo em paz. Raguel louvou a Deus e mandou tapar a cova."}]},
+        {"tipo": "cena", "de": "TOB-oracao", "legenda": "Antes de tudo, Tobias e Sara oram juntos.", "ref": "8"},
+        {"tipo": "texto", "titulo": "O que eles pediram", "paragrafos": ["Na oração, Tobias lembra Adão e Eva e a palavra de Deus sobre o homem não ficar só (Gênesis 2:18). Diz que se casa com sinceridade e pede para envelhecer ao lado de Sara. Ela responde “amém”."]},
+        {"tipo": "texto", "titulo": "A festa", "paragrafos": ["Raguel fez uma festa de 14 dias. Enquanto isso, o companheiro foi com camelos até Rages, buscou a prata e trouxe Gabael para a festa."]},
+        {"tipo": "cena", "de": "TOB-camelos", "legenda": "Rafael vai buscar a prata em Rages, com um criado e dois camelos.", "ref": "9"},
+        {"tipo": "nota", "marca": "historia", "titulo": "Lido em casamentos", "texto": "Trechos de Tobias são lidos em casamentos em várias tradições cristãs. Os amish, um grupo protestante, usam o livro como base do sermão de casamento.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Raguel contou a verdade a Tobias?", "resposta": "Sim. Contou que sete noivos já tinham morrido."}, {"pergunta": "O que Tobias e Sara fizeram juntos naquela noite?", "resposta": "Oraram e pediram a misericórdia de Deus."}, {"pergunta": "Que passagem dos 66 livros a oração lembra?", "resposta": "A criação de Adão e Eva (Gênesis 2:18)."}]}
+      ]
+    },
+    {
+      "titulo": "A volta",
+      "objetivo": "ver a volta para casa, a cura de Tobit e quem era o companheiro.",
+      "blocos": [
+        {"tipo": "cena", "de": "TOB-mae", "legenda": "Ana olha o caminho todos os dias, à espera do filho.", "ref": "10"},
+        {"tipo": "texto", "titulo": "A espera", "paragrafos": ["A viagem demorou mais do que o combinado. Tobit contava os dias. Ana achava que o filho tinha morrido. Todos os dias ela ia olhar o caminho e, à noite, chorava.", "Tobias sabia disso. Terminada a festa, pediu para voltar. Raguel o abençoou, entregou-lhe Sara e metade dos seus bens."]},
+        {"tipo": "passos", "titulo": "A chegada", "itens": [{"ref": "11", "titulo": "Ana vê o filho", "texto": "Ela estava sentada, olhando a estrada, e correu para abraçá-lo."}, {"ref": "11", "titulo": "Tobit tropeça", "texto": "Cego, ele foi até a porta para receber o filho. Tobias correu e o segurou."}, {"ref": "11", "titulo": "A cura", "texto": "Tobias pôs o fel do peixe nos olhos do pai. As manchas brancas se soltaram."}, {"ref": "11", "titulo": "A primeira coisa que ele viu", "texto": "Tobit viu o filho, abraçou-o e bendisse a Deus."}]},
+        {"tipo": "cena", "de": "TOB-cura", "legenda": "Tobias põe o remédio nos olhos do pai.", "ref": "11"},
+        {"tipo": "texto", "titulo": "Quem era Azarias", "paragrafos": ["Pai e filho quiseram dar ao companheiro metade de tudo o que tinham trazido. Ele os chamou à parte e disse quem era: Rafael, um dos sete anjos que estão diante de Deus.", "Os dois caíram com o rosto em terra, com medo. O anjo disse que não temessem. Explicou que veio porque Deus quis, e que era a Deus que deviam louvar. Mandou escrever tudo, e não o viram mais."]},
+        {"tipo": "cena", "de": "TOB-rafael", "legenda": "O companheiro de viagem se revela: é o anjo Rafael.", "ref": "12"},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome Rafael", "texto": "Rafael quer dizer “Deus curou”. Ele não é citado pelo nome no Novo Testamento. Fora deste livro, aparece em outro escrito judaico antigo, 1 Enoque.", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["Dois anjos bem conhecidos têm nome nos 66 livros: Gabriel (Daniel 8:16) e Miguel (Daniel 10:13). Ali também se fala de anjos recebidos em casa sem que ninguém soubesse (Hebreus 13:2)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Na pintura", "texto": "A viagem de Tobias com o anjo, o cão e o peixe virou tema de muitos quadros. O costume é chamá-los de “Tobias e o Anjo”.", "fontes": [9]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Ana fazia enquanto esperava?", "resposta": "Ia todos os dias olhar o caminho."}, {"pergunta": "Quem Tobit viu primeiro quando voltou a enxergar?", "resposta": "O filho, Tobias."}, {"pergunta": "A quem o anjo mandou louvar?", "resposta": "A Deus, e não a ele."}]}
+      ]
+    },
+    {
+      "titulo": "O fim do livro",
+      "objetivo": "ler o cântico de Tobit e os últimos conselhos da família.",
+      "blocos": [
+        {"tipo": "cena", "de": "TOB-louvor", "legenda": "Tobit louva a Deus e fala de uma Jerusalém cheia de luz.", "ref": "13"},
+        {"tipo": "texto", "titulo": "O cântico de Tobit", "paragrafos": ["Curado, Tobit faz uma oração de alegria. Ele diz que Deus corrige e também tem misericórdia. Chama o povo espalhado pelas nações a voltar para Deus de todo o coração.", "Depois fala com Jerusalém. Imagina a cidade reconstruída, com ruas e muros de pedras preciosas, e gente de muitas nações chegando para adorar."]},
+        {"tipo": "texto", "titulo": "Uma imagem parecida", "paragrafos": ["Jerusalém enfeitada com pedras preciosas aparece também em Isaías 54:11-12 e em Apocalipse 21:18-21. As nações que vêm a ela aparecem em Isaías 60:3."]},
+        {"tipo": "passos", "titulo": "Os últimos conselhos", "itens": [{"ref": "14", "titulo": "Saia de Nínive", "texto": "Já velho, Tobit chama o filho e os netos. Diz que Nínive vai cair e que eles devem ir para a Média."}, {"ref": "14", "titulo": "O povo vai voltar", "texto": "Ele fala da destruição de Jerusalém e do templo, e da volta do povo para reconstruí-los."}, {"ref": "14", "titulo": "Continue fazendo o bem", "texto": "Pede que a família seja justa e ajude quem precisa."}, {"ref": "14", "titulo": "A família parte", "texto": "Depois de enterrar o pai e a mãe, Tobias vai morar com Sara e os filhos em Ecbátana."}]},
+        {"tipo": "texto", "titulo": "Nínive nos 66 livros", "paragrafos": ["Jonas pregou em Nínive, e a cidade se arrependeu (Jonas 3:5). Mais tarde, Naum anunciou a queda dela (Naum 1:1)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A queda de Nínive", "texto": "Nínive foi tomada em 612 a.C. por uma aliança de povos, com babilônios e medos. A cidade nunca mais voltou a ser capital.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Em que língua foi escrito", "texto": "Entre os manuscritos do mar Morto, foram achados cinco pedaços de cópias de Tobias: quatro em aramaico e um em hebraico. Em grego há mais de uma versão, uma mais longa e outra mais curta. Por isso alguns detalhes e números mudam de uma Bíblia para outra.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Tobit fez depois de curado?", "resposta": "Louvou a Deus com um cântico."}, {"pergunta": "Por que Tobias saiu de Nínive?", "resposta": "Porque o pai avisou que a cidade ia cair."}, {"pergunta": "Que profeta dos 66 livros anunciou a queda de Nínive?", "resposta": "Naum (Naum 1:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["Tobias mostra como uma família de Israel guardou a fé longe da sua terra. Fala de oração na hora da dor, de respeito aos pais, de ajuda aos pobres e de gratidão."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro de Tobias", "Nos 66 livros"], "linhas": [["Honrar a mãe todos os dias (capítulo 4)", "Honrar pai e mãe (Êxodo 20:12)"], ["Pagar logo quem trabalhou (capítulo 4)", "Não segurar o pagamento até a manhã (Levítico 19:13)"], ["Dar pão a quem tem fome e roupa a quem não tem (capítulo 4)", "Repartir o pão e vestir o nu (Isaías 58:7)"], ["Não fazer ao outro o que você odeia (capítulo 4)", "Fazer aos outros o que você quer para si (Mateus 7:12)"], ["Orar junto com a esposa (capítulo 8)", "Marido e mulher, herdeiros da mesma graça (1 Pedro 3:7)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma regra conhecida", "texto": "O mestre judeu Hilel, que viveu pouco antes de Jesus, também ensinava a não fazer ao outro o que é odioso para você. Jesus disse a regra pelo lado positivo: fazer o bem que se quer receber.", "fontes": [8]},
+        {"tipo": "texto", "titulo": "Um ponto que pede cuidado", "paragrafos": ["O livro diz que a esmola livra da morte e limpa os pecados (capítulos 4 e 12). As igrejas leem esse ponto de modos diferentes. Nos 66 livros, a salvação é pela graça, por meio da fé, e não vem das obras (Efésios 2:8-9). As boas obras vêm depois, como fruto (Efésios 2:10).", "Se o assunto surgir na aula, leia Efésios com a turma e converse com o pastor."]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que Tobias não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Conte a história (15 minutos)", "texto": "Use os desenhos, na ordem: Tobit, Sara, a viagem, o casamento e a volta."}, {"titulo": "Compare (10 minutos)", "texto": "Leia na Bíblia os versículos da tabela desta página."}, {"titulo": "Converse (10 minutos)", "texto": "Pergunte: como nossa família ora quando está sofrendo? A quem podemos ajudar nesta semana?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é a história. Não use Tobias como base de doutrina. Não trate quem usa outra Bíblia com desprezo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "O que Efésios ensina sobre a salvação?", "resposta": "Que ela é pela graça, por meio da fé, e não vem das obras (Efésios 2:8-9)."}, {"pergunta": "Que bons exemplos a história traz?", "resposta": "Oração, respeito aos pais, ajuda aos pobres e gratidão a Deus."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Livro de Tobias", "url": "https://en.wikipedia.org/wiki/Book_of_Tobit"},
+    {"nome": "Wikipédia em inglês, Livros deuterocanônicos", "url": "https://en.wikipedia.org/wiki/Deuterocanonical_books"},
+    {"nome": "Wikipédia em inglês, Nínive", "url": "https://en.wikipedia.org/wiki/Nineveh"},
+    {"nome": "Wikipédia em inglês, Ecbátana", "url": "https://en.wikipedia.org/wiki/Ecbatana"},
+    {"nome": "Wikipédia em inglês, Rey, a antiga Rages", "url": "https://en.wikipedia.org/wiki/Ray,_Iran"},
+    {"nome": "Wikipédia em inglês, Asmodeu", "url": "https://en.wikipedia.org/wiki/Asmodeus"},
+    {"nome": "Wikipédia em inglês, Rafael", "url": "https://en.wikipedia.org/wiki/Raphael_(archangel)"},
+    {"nome": "Wikipédia em inglês, Regra de Ouro", "url": "https://en.wikipedia.org/wiki/Golden_Rule"},
+    {"nome": "Wikipédia em inglês, Tobias e o Anjo", "url": "https://en.wikipedia.org/wiki/Tobias_and_the_Angel"}
+  ]
+}

@@ -1837,6 +1837,8 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .aprofundar-folha .gravura img { max-height: 24rem; }
 .aprofundar-cena img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .aprofundar-cena figcaption { margin-top: 0.5rem; color: var(--tinta-2); text-align: center; }
+.aprofundar-a-parte { padding: 0.6rem 0.9rem; border: 2px solid #7a5a14; border-radius: 10px; background: #fbf3dc; color: #3d2d08; }
+.aprofundar-ref-fechada { font-weight: 700; white-space: nowrap; }
 .aprofundar-aviso { padding: 0.8rem 1rem; border-radius: 12px; background: var(--relevo); }
 .aprofundar-passos { display: grid; gap: 1.1rem; padding: 0; list-style: none; counter-reset: passo; }
 .aprofundar-passos > li { position: relative; display: grid; gap: 0.3rem; padding-left: 3rem; counter-increment: passo; }

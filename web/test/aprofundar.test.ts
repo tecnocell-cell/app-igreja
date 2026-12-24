@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { COM_ESTUDO, emDuplas, type EstudoAprofundado } from "../src/aprofundar";
-import { nomeDoLivro, type Capitulos, type Local } from "../src/biblia";
+import { COM_ESTUDO, DEUTEROCANONICOS, DEUTEROCANONICOS_COM_ESTUDO, emDuplas, type EstudoAprofundado } from "../src/aprofundar";
+import { livroExato, livros, nomeDoLivro, type Capitulos, type Local } from "../src/biblia";
 import { gravuras } from "../src/gravuras";
 import { localDoTrecho, localNoLivro } from "../src/panorama";
 import { separarTrechos } from "../src/referenciasDoPanorama";
@@ -19,11 +19,11 @@ function existe(local: Local | undefined, rotulo: string) {
 }
 
 test("a lista de livros com estudo é a mesma dos arquivos", () => {
-  assert.deepEqual(readdirSync(new URL("estudo/aprofundar/", publico)).map((n) => n.replace(".json", "")).sort(), [...COM_ESTUDO].sort());
+  assert.deepEqual(readdirSync(new URL("estudo/aprofundar/", publico)).map((n) => n.replace(".json", "")).sort(), [...COM_ESTUDO, ...DEUTEROCANONICOS_COM_ESTUDO].sort());
 });
 
 test("os blocos de leitura vizinhos vão de dois em dois, sem mudar a ordem nem perder nenhum", () => {
-  for (const id of COM_ESTUDO)
+  for (const id of [...COM_ESTUDO, ...DEUTEROCANONICOS_COM_ESTUDO])
     for (const { blocos } of ler<EstudoAprofundado>(`estudo/aprofundar/${id}.json`).paginas) {
       const grupos = emDuplas(blocos);
       assert.deepEqual(grupos.flat(), blocos);
@@ -34,8 +34,24 @@ test("os blocos de leitura vizinhos vão de dois em dois, sem mudar a ordem nem 
     }
 });
 
-for (const id of COM_ESTUDO) {
-  test(`${nomeDoLivro(id)}: cinco páginas, referências que existem e fontes em tudo que vem de fora da Bíblia`, () => {
+test("os deuterocanônicos ficam à parte dos 66", () => {
+  assert.equal(COM_ESTUDO.length, 66);
+  assert.equal(Object.keys(DEUTEROCANONICOS).length, 7);
+  for (const [id, { nome }] of Object.entries(DEUTEROCANONICOS)) {
+    assert.ok(!COM_ESTUDO.includes(id) && !livros.some((l) => l.id === id), id);
+    assert.equal(livroExato(nome), undefined, `${nome} abriria outro livro`);
+  }
+});
+
+for (const id of [...COM_ESTUDO, ...DEUTEROCANONICOS_COM_ESTUDO]) {
+  const aParte = DEUTEROCANONICOS[id];
+  // O livro à parte não está na Bíblia do app: só dá para conferir o capítulo, e a referência é sempre só dele.
+  const existeNoLivro = (ref: string, rotulo: string) => {
+    if (!aParte) return existe(localNoLivro(id, ref), rotulo);
+    const [de, ate = de] = ref.split("-").map(Number);
+    assert.ok(/^\d+(-\d+)?$/.test(ref) && de! >= 1 && de! <= ate! && ate! <= aParte.capitulos, rotulo);
+  };
+  test(`${aParte?.nome ?? nomeDoLivro(id)}: cinco páginas, referências que existem e fontes em tudo que vem de fora da Bíblia`, () => {
     const estudo = ler<EstudoAprofundado>(`estudo/aprofundar/${id}.json`);
     assert.ok(estudo.paginas.length >= 5);
     const usadas = new Set<number>();
@@ -43,7 +59,7 @@ for (const id of COM_ESTUDO) {
       const onde = `${id} página ${n + 1}`;
       assert.ok(pagina.objetivo && pagina.blocos.some((b) => b.tipo === "perguntas"), onde);
       const conferir = (texto: string) => {
-        for (const t of separarTrechos(texto, id)) if (t.referencia) existe(localDoTrecho(t.referencia), `${onde}: ${t.referencia}`);
+        for (const t of separarTrechos(texto, aParte ? undefined : id)) if (t.referencia) existe(localDoTrecho(t.referencia), `${onde}: ${t.referencia}`);
       };
       for (const b of pagina.blocos) {
         if (b.tipo === "texto") b.paragrafos.forEach(conferir);
@@ -51,7 +67,7 @@ for (const id of COM_ESTUDO) {
         if (b.tipo === "gravura") assert.ok(gravuras[b.de], `${onde}: gravura ${b.de}`);
         if (b.tipo === "cena") {
           assert.ok(existsSync(new URL(`estudo/cenas/${b.de}.svg`, publico)), `${onde}: cena ${b.de}`);
-          existe(localNoLivro(id, b.ref), `${onde}: ${b.ref}`);
+          existeNoLivro(b.ref, `${onde}: ${b.ref}`);
         }
         if (b.tipo === "tabela") {
           for (const l of b.linhas) assert.equal(l.length, b.colunas.length, `${onde}: ${b.titulo}`);
@@ -59,11 +75,11 @@ for (const id of COM_ESTUDO) {
         }
         if (b.tipo === "passos") {
           for (const i of b.itens) {
-            if (i.ref) existe(localNoLivro(id, i.ref), `${onde}: ${i.ref}`);
+            if (i.ref) existeNoLivro(i.ref, `${onde}: ${i.ref}`);
             conferir(i.texto);
           }
         }
-        if (b.tipo === "linha") for (const i of b.itens) if (i.ref) existe(localNoLivro(id, i.ref), `${onde}: ${i.ref}`);
+        if (b.tipo === "linha") for (const i of b.itens) if (i.ref) existeNoLivro(i.ref, `${onde}: ${i.ref}`);
         if (b.tipo === "mapa") {
           const [oeste, sul, leste, norte] = b.area;
           for (const [lon, lat] of [...b.lugares.map((l) => l.em), ...b.rotas.flatMap((r) => r.pontos)]) assert.ok(lon > oeste && lon < leste && lat > sul && lat < norte, `${onde}: ${lon}, ${lat}`);

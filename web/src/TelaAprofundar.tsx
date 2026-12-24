@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { COM_ESTUDO, NOME_DA_MARCA, emDuplas, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
-import { carregarLivro, livros, nomeDoLivro } from "./biblia";
+import { DEUTEROCANONICOS, NOME_DA_MARCA, SO_PARA_ESTUDO, emDuplas, temEstudo, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
+import { carregarLivro, nomeDoLivro } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import { ComReferencias } from "./EtapaGuiada";
@@ -10,6 +10,16 @@ import { MapaAntigo } from "./MapaDoEstudo";
 import { comecoDoTrecho, localDoTrecho } from "./panorama";
 
 type Abrir = (referencia: string) => void;
+
+const nomeDoEstudo = (id: string) => DEUTEROCANONICOS[id]?.nome ?? nomeDoLivro(id);
+
+/** Referência do livro estudado. A de um deuterocanônico não abre: a Bíblia do app não tem o texto. */
+function RefDoLivro({ livro, numeros, abrir }: { livro: string; numeros: string; abrir: Abrir }) {
+  const nome = nomeDoEstudo(livro);
+  const escrita = `${nome} ${numeros.replace(/-/g, "–")}`;
+  if (DEUTEROCANONICOS[livro]) return <span className="aprofundar-ref-fechada">{escrita}</span>;
+  return <button type="button" className="referencia-texto" onClick={() => abrir(`${nome} ${numeros}`)}>{escrita}</button>;
+}
 
 /** O versículo sai da Bíblia do app: aqui só se guarda a referência. */
 function Verso({ referencia, abrir }: { referencia: string; abrir: Abrir }) {
@@ -32,16 +42,15 @@ function Verso({ referencia, abrir }: { referencia: string; abrir: Abrir }) {
 }
 
 function Passos({ itens, livro, abrir }: { itens: PassoDoEstudo[]; livro: string; abrir: Abrir }) {
-  const nome = nomeDoLivro(livro);
   return (
     <ol className="aprofundar-passos">
       {itens.map((p) => (
         <li key={p.titulo}>
           <div>
             <h4>{p.titulo}</h4>
-            {p.ref && <button type="button" className="referencia-texto" onClick={() => abrir(`${nome} ${p.ref}`)}>{nome} {p.ref.replace(/-/g, "–")}</button>}
+            {p.ref && <RefDoLivro livro={livro} numeros={p.ref} abrir={abrir} />}
           </div>
-          <p><ComReferencias texto={p.texto} livro={livro} abrir={abrir} /></p>
+          <p><ComReferencias texto={p.texto} livro={DEUTEROCANONICOS[livro] ? undefined : livro} abrir={abrir} /></p>
         </li>
       ))}
     </ol>
@@ -76,7 +85,7 @@ function Barras({ b }: { b: Extract<Bloco, { tipo: "barras" }> }) {
 }
 
 function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: Abrir }) {
-  const refs = (texto: string) => <ComReferencias texto={texto} livro={livro} abrir={abrir} />;
+  const refs = (texto: string) => <ComReferencias texto={texto} livro={DEUTEROCANONICOS[livro] ? undefined : livro} abrir={abrir} />;
   switch (b.tipo) {
     case "texto":
       return <section><h3>{b.titulo}</h3>{b.paragrafos.map((p) => <p key={p}>{refs(p)}</p>)}</section>;
@@ -88,7 +97,7 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
       return (
         <figure className="aprofundar-cena">
           <img src={`/estudo/cenas/${b.de}.svg`} alt="" width="960" height="540" />
-          <figcaption>{b.legenda} <button type="button" className="referencia-texto" onClick={() => abrir(`${nomeDoLivro(livro)} ${b.ref}`)}>{nomeDoLivro(livro)} {b.ref.replace(/-/g, "–")}</button></figcaption>
+          <figcaption>{b.legenda} <RefDoLivro livro={livro} numeros={b.ref} abrir={abrir} /></figcaption>
         </figure>
       );
     case "passos":
@@ -111,7 +120,7 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
           <h3>{b.titulo}</h3>
           <ol className="aprofundar-linha">
             {b.itens.map((i) => (
-              <li key={i.nome}><strong>{i.quando}</strong><span>{i.nome} {i.ref && refs(`(${i.ref})`)}</span></li>
+              <li key={i.nome}><strong>{i.quando}</strong><span>{i.nome} {i.ref && (DEUTEROCANONICOS[livro] ? <RefDoLivro livro={livro} numeros={i.ref} abrir={abrir} /> : refs(`(${i.ref})`))}</span></li>
             ))}
           </ol>
           {b.nota && <p className="discreto miudo">{refs(b.nota)}</p>}
@@ -124,7 +133,7 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
     case "nota":
       return (
         <aside className={`aprofundar-nota ${b.marca}`}>
-          <p className="aprofundar-marcador">{NOME_DA_MARCA[b.marca]}</p>
+          <p className="aprofundar-marcador">{DEUTEROCANONICOS[livro] && b.marca === "historia" ? "Fora do livro" : NOME_DA_MARCA[b.marca]}</p>
           <h3>{b.titulo}</h3>
           <p>{refs(b.texto)}</p>
           {b.fontes && <p className="discreto miudo">{b.fontes.length > 1 ? "Fontes" : "Fonte"} {b.fontes.join(" e ")}, no fim da última página.</p>}
@@ -146,7 +155,8 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
 export function TelaAprofundar({ id }: { id: string }) {
   const navegar = useNavigate();
   const [parametros] = useSearchParams();
-  const existe = COM_ESTUDO.includes(id) && livros.some((l) => l.id === id);
+  const existe = temEstudo(id);
+  const aParte = !!DEUTEROCANONICOS[id];
   const estudo = useEstudo(id);
   const total = estudo?.paginas.length ?? 0;
   const atual = Math.min(Math.max(1, Math.trunc(Number(parametros.get("p"))) || 1), total || 1);
@@ -160,7 +170,7 @@ export function TelaAprofundar({ id }: { id: string }) {
 
   if (!existe) return <main className="pagina"><Topo titulo="Estudo aprofundado" voltar={{ para: "/panorama", nome: "Panorama" }} /><p className="discreto">Este livro ainda não tem o estudo aprofundado.</p></main>;
 
-  const nome = nomeDoLivro(id);
+  const nome = nomeDoEstudo(id);
   const endereco = (p: number) => `/panorama/aprofundar/${id}?p=${p}`;
   const abrir = (referencia: string) => void navegar(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(referencia))}`, { state: { voltar: "ao estudo" } });
   // As respostas ficam fechadas na tela, e no papel ninguém consegue abrir.
@@ -190,11 +200,17 @@ export function TelaAprofundar({ id }: { id: string }) {
           {estudo.paginas.map((p, i) => (
             <article key={p.titulo} className={i + 1 === atual ? "aprofundar-folha" : "aprofundar-folha fora-da-tela"}>
               <header>
-                <p>{nome} · Página {i + 1} de {total}</p>
+                <p>{aParte && "Livro de "}{nome} · Página {i + 1} de {total}</p>
+                {aParte && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro de {nome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
                 <h2>{p.titulo}</h2>
                 <p><strong>Nesta página:</strong> {p.objetivo}</p>
               </header>
-              {i === 0 && (
+              {i === 0 && aParte && (
+                <p className="aprofundar-aviso">
+                  Estas páginas contam o livro de {nome} com palavras do app, para conhecer a história e a época. Elas não servem como base de doutrina. O livro está nas Bíblias católicas e ortodoxas, e as igrejas evangélicas não o recebem como Escritura. As referências indicam só o capítulo, porque os versículos mudam de número entre as edições, e não abrem no app. As dos 66 livros abrem. O que vem de fora do livro tem uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora do livro</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
+                </p>
+              )}
+              {i === 0 && !aParte && (
                 <p className="aprofundar-aviso">
                   Os números entre parênteses abrem o texto na Bíblia. O que não está escrito nela vem separado, com uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora da Bíblia</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
                 </p>

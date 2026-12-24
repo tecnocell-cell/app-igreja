@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import { livros, nomeDoLivro } from "./biblia";
-import { COM_ESTUDO } from "./aprofundar";
+import { COM_ESTUDO, DEUTEROCANONICOS, DEUTEROCANONICOS_COM_ESTUDO, SO_PARA_ESTUDO } from "./aprofundar";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import { ConteudoDoMapa } from "./MapaDoLivro";
@@ -82,6 +82,9 @@ export function TelaMapas() {
               <p className="miudo">{mapas.bonus.nota}</p>
             </div>
           </header>
+          <p className="aprofundar-a-parte">
+            <strong>{SO_PARA_ESTUDO}.</strong> Estes livros não fazem parte dos 66 livros da Bíblia deste app. {DEUTEROCANONICOS_COM_ESTUDO.length < 7 ? `Já com páginas ilustradas: ${DEUTEROCANONICOS_COM_ESTUDO.map((id) => DEUTEROCANONICOS[id]!.nome).join(", ")}.` : "Todos têm páginas ilustradas."}
+          </p>
           <Secao mapas={mapas} nome="Bônus deuterocanônico" cor={mapas.bonus.cor} ids={mapas.bonus.livros} />
 
           <section className="mapas-fim">

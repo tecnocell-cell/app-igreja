@@ -40,6 +40,24 @@ export const NOME_DA_MARCA: Record<Marca, string> = { tradicao: "Tradição", de
 /** Os livros que já têm as cinco páginas. */
 export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SOL", "ISA", "JER", "LAM", "EZE", "DAN", "HOS", "JOE", "AMO", "OBA", "JON", "MIC", "NAH", "HAB", "ZEP", "HAG", "ZEC", "MAL", "MAT", "MAR", "LUK", "JOH", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHI", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAM", "1PE", "2PE", "1JO", "2JO", "3JO", "JUD", "REV"];
 
+/**
+ * Os sete deuterocanônicos ficam à parte dos 66: a Bíblia do app não os tem, então as referências deles não abrem,
+ * e toda página diz de que livro é e que serve apenas para fins de estudo.
+ */
+export const DEUTEROCANONICOS: Readonly<Record<string, { nome: string; capitulos: number }>> = {
+  TOB: { nome: "Tobias", capitulos: 14 },
+  JDT: { nome: "Judite", capitulos: 16 },
+  WIS: { nome: "Sabedoria", capitulos: 19 },
+  SIR: { nome: "Eclesiástico", capitulos: 51 },
+  BAR: { nome: "Baruque", capitulos: 6 },
+  "1MA": { nome: "1 Macabeus", capitulos: 16 },
+  "2MA": { nome: "2 Macabeus", capitulos: 15 },
+};
+export const DEUTEROCANONICOS_COM_ESTUDO: readonly string[] = ["TOB"];
+export const SO_PARA_ESTUDO = "Apenas para fins de estudo";
+
+export const temEstudo = (id: string) => COM_ESTUDO.includes(id) || DEUTEROCANONICOS_COM_ESTUDO.includes(id);
+
 const DE_COLUNA: ReadonlySet<Bloco["tipo"]> = new Set(["texto", "nota", "passos", "linha"]);
 
 /** Junta de dois em dois os blocos de leitura vizinhos, para ficarem lado a lado na tela larga. A ordem não muda. */

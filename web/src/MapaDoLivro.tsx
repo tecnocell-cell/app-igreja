@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { COM_ESTUDO } from "./aprofundar";
+import { DEUTEROCANONICOS, SO_PARA_ESTUDO, temEstudo } from "./aprofundar";
 import { Icone } from "./componentes";
 import { imprimirMapa } from "./imprimirMapa";
 import { corDoMapa, imagemDoMapa, passagemDaParte, type Mapas } from "./mapas";
@@ -41,6 +41,7 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
           <p className="mapa-frase">{m.frase}</p>
         </div>
       </div>
+      {DEUTEROCANONICOS[livro] && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro de {nome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
       <div className="mapa-blocos">
         <section><h3>Panorama</h3><p>{m.panorama}</p></section>
         <section><h3>Autor e época</h3><p>{m.autor}</p></section>
@@ -75,9 +76,9 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
         <section><h3>Na aula, na célula e na pregação</h3><p>{m.aula}</p></section>
         <section><h3>3 perguntas para o grupo</h3><ol className="mapa-perguntas">{m.perguntas.map((p) => <li key={p}>{p}</li>)}</ol></section>
       </div>
-      {COM_ESTUDO.includes(livro) && (
+      {temEstudo(livro) && (
         <Link className="aprofundar-convite" to={`/panorama/aprofundar/${livro}`}>
-          <span><strong>Continue o estudo com páginas ilustradas</strong><span>{nome} passo a passo, com mapa, linha do tempo e perguntas com resposta.</span></span>
+          <span><strong>Continue o estudo com páginas ilustradas</strong><span>{nome} passo a passo, com mapa, linha do tempo e perguntas com resposta.{DEUTEROCANONICOS[livro] && <> {SO_PARA_ESTUDO}.</>}</span></span>
           <Icone nome="avancar" />
         </Link>
       )}
