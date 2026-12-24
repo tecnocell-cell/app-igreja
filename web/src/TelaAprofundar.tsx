@@ -156,7 +156,7 @@ export function TelaAprofundar({ id }: { id: string }) {
   const navegar = useNavigate();
   const [parametros] = useSearchParams();
   const existe = temEstudo(id);
-  const aParte = !!DEUTEROCANONICOS[id];
+  const aParte = DEUTEROCANONICOS[id];
   const estudo = useEstudo(id);
   const total = estudo?.paginas.length ?? 0;
   const atual = Math.min(Math.max(1, Math.trunc(Number(parametros.get("p"))) || 1), total || 1);
@@ -200,14 +200,14 @@ export function TelaAprofundar({ id }: { id: string }) {
           {estudo.paginas.map((p, i) => (
             <article key={p.titulo} className={i + 1 === atual ? "aprofundar-folha" : "aprofundar-folha fora-da-tela"}>
               <header>
-                <p>{aParte && "Livro de "}{nome} · Página {i + 1} de {total}</p>
-                {aParte && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro de {nome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
+                <p>{aParte ? `Livro ${aParte.doNome}` : nome} · Página {i + 1} de {total}</p>
+                {aParte && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro {aParte.doNome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
                 <h2>{p.titulo}</h2>
                 <p><strong>Nesta página:</strong> {p.objetivo}</p>
               </header>
               {i === 0 && aParte && (
                 <p className="aprofundar-aviso">
-                  Estas páginas contam o livro de {nome} com palavras do app, para conhecer a história e a época. Elas não servem como base de doutrina. O livro está nas Bíblias católicas e ortodoxas, e as igrejas evangélicas não o recebem como Escritura. As referências indicam só o capítulo, porque os versículos mudam de número entre as edições, e não abrem no app. As dos 66 livros abrem. O que vem de fora do livro tem uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora do livro</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
+                  Estas páginas apresentam o livro {aParte.doNome} com palavras do app, para conhecer o livro e a sua época. Elas não servem como base de doutrina. O livro está nas Bíblias católicas e ortodoxas, e as igrejas evangélicas não o recebem como Escritura. As referências indicam só o capítulo, porque os versículos mudam de número entre as edições, e não abrem no app. As dos 66 livros abrem. O que vem de fora do livro tem uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora do livro</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
                 </p>
               )}
               {i === 0 && !aParte && (

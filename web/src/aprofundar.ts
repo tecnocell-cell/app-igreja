@@ -44,16 +44,16 @@ export const COM_ESTUDO: readonly string[] = ["GEN", "EXO", "LEV", "NUM", "DEU",
  * Os sete deuterocanônicos ficam à parte dos 66: a Bíblia do app não os tem, então as referências deles não abrem,
  * e toda página diz de que livro é e que serve apenas para fins de estudo.
  */
-export const DEUTEROCANONICOS: Readonly<Record<string, { nome: string; capitulos: number }>> = {
-  TOB: { nome: "Tobias", capitulos: 14 },
-  JDT: { nome: "Judite", capitulos: 16 },
-  WIS: { nome: "Sabedoria", capitulos: 19 },
-  SIR: { nome: "Eclesiástico", capitulos: 51 },
-  BAR: { nome: "Baruque", capitulos: 6 },
-  "1MA": { nome: "1 Macabeus", capitulos: 16 },
-  "2MA": { nome: "2 Macabeus", capitulos: 15 },
+export const DEUTEROCANONICOS: Readonly<Record<string, { nome: string; /** Como o nome entra na frase: "livro da Sabedoria". */ doNome: string; capitulos: number }>> = {
+  TOB: { nome: "Tobias", doNome: "de Tobias", capitulos: 14 },
+  JDT: { nome: "Judite", doNome: "de Judite", capitulos: 16 },
+  WIS: { nome: "Sabedoria", doNome: "da Sabedoria", capitulos: 19 },
+  SIR: { nome: "Eclesiástico", doNome: "do Eclesiástico", capitulos: 51 },
+  BAR: { nome: "Baruque", doNome: "de Baruque", capitulos: 6 },
+  "1MA": { nome: "1 Macabeus", doNome: "de 1 Macabeus", capitulos: 16 },
+  "2MA": { nome: "2 Macabeus", doNome: "de 2 Macabeus", capitulos: 15 },
 };
-export const DEUTEROCANONICOS_COM_ESTUDO: readonly string[] = ["TOB", "JDT"];
+export const DEUTEROCANONICOS_COM_ESTUDO: readonly string[] = ["TOB", "JDT", "WIS"];
 export const SO_PARA_ESTUDO = "Apenas para fins de estudo";
 
 export const temEstudo = (id: string) => COM_ESTUDO.includes(id) || DEUTEROCANONICOS_COM_ESTUDO.includes(id);

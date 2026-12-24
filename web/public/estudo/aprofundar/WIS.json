@@ -1,0 +1,144 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é o livro da Sabedoria, de onde veio e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "WIS-alexandria", "legenda": "Um escritor judeu em Alexandria, no Egito, cidade do grande farol.", "ref": "1"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["O livro da Sabedoria quase não conta histórias. Ele ensina, compara e ora. Convida o leitor a buscar a sabedoria que vem de Deus.", "São 19 capítulos, em três partes: o justo e o injusto (1 a 5), a busca da sabedoria (6 a 9) e a mão de Deus na história de Israel (10 a 19)."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["Sabedoria é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "mapa", "titulo": "Onde o livro nasceu, segundo os estudiosos", "area": [9, 28.5, 39, 44], "rotas": [], "lugares": [{"nome": "Alexandria", "em": [29.9, 31.2], "lado": "e"}, {"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "c"}, {"nome": "Atenas", "em": [23.73, 37.98], "lado": "e"}, {"nome": "Roma", "em": [12.5, 41.9], "lado": "d"}], "nota": "Alexandria fica no Egito, mas a sua cultura era grega. Jerusalém, Atenas e Roma aparecem só para mostrar as distâncias."},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "331 a.C.", "nome": "Alexandre, o Grande, funda Alexandria"}, {"quando": "30 a.C.", "nome": "Roma conquista o Egito"}, {"quando": "Cerca de 30 a.C. a 30 d.C.", "nome": "Época provável em que o livro foi escrito"}, {"quando": "Cerca de 170 a 200 d.C.", "nome": "Uma lista cristã antiga cita o livro"}, {"quando": "1546", "nome": "O Concílio de Trento o confirma para a Igreja Católica"}], "nota": "A data do livro é aproximada."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Salomão quem escreveu?", "texto": "O livro fala como se fosse o rei Salomão, mas não diz o nome dele. Os estudiosos quase todos concordam que foi escrito em grego, em Alexandria, muitos séculos depois de Salomão. Uma lista cristã antiga já dizia que foi feito por amigos de Salomão, em sua honra.", "fontes": [1, 4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade de Alexandria", "texto": "Era uma das maiores cidades do mundo antigo, famosa pelo farol e pela grande biblioteca.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os judeus de Alexandria", "texto": "Muitos judeus moravam na cidade e falavam grego. Lá começou a tradução da Bíblia hebraica para o grego, chamada Septuaginta. O livro da Sabedoria usa essa tradução.", "fontes": [1, 3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como o livro foi recebido", "texto": "Agostinho o contava com o Antigo Testamento. Atanásio o deixava fora da lista principal, mas dizia que era bom para leitura.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O livro da Sabedoria faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Em que cidade ele deve ter sido escrito?", "resposta": "Em Alexandria, no Egito."}, {"pergunta": "É o mesmo livro que Provérbios?", "resposta": "Não. Provérbios é um dos 66 livros. Sabedoria é outro livro, escrito em grego."}]}
+      ]
+    },
+    {
+      "titulo": "Justo e injusto",
+      "objetivo": "comparar o modo de pensar do injusto com o convite à justiça.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O convite", "paragrafos": ["O livro começa falando com quem governa: amem a justiça e busquem a Deus com coração sincero. Ele se deixa achar por quem confia nele.", "A sabedoria não mora em quem planeja o mal. E Deus ouve até o que se fala em segredo."]},
+        {"tipo": "texto", "titulo": "Deus não fez a morte", "paragrafos": ["O capítulo 1 diz que Deus não fez a morte e não se alegra quando alguém se perde. Ele criou tudo para existir."]},
+        {"tipo": "cena", "de": "WIS-coroas", "legenda": "Os injustos fazem festa, com coroas de rosas, e zombam do justo.", "ref": "2"},
+        {"tipo": "passos", "titulo": "Como pensa o injusto", "itens": [{"ref": "2", "titulo": "A vida é curta", "texto": "Nascemos por acaso, dizem eles, e depois tudo acaba."}, {"ref": "2", "titulo": "Vamos aproveitar", "texto": "Querem vinho caro, perfume e coroas de rosas antes que murchem."}, {"ref": "2", "titulo": "O fraco não importa", "texto": "Resolvem oprimir o pobre, a viúva e o idoso. A força passa a ser a lei."}, {"ref": "2", "titulo": "O justo incomoda", "texto": "A vida dele mostra o erro dos outros. Então planejam maltratá-lo, para ver se Deus o livra."}]},
+        {"tipo": "texto", "titulo": "A resposta do livro", "paragrafos": ["Eles erraram a conta, porque não conheciam os planos de Deus. O ser humano foi criado à imagem dele, e há recompensa para quem vive sem culpa."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro da Sabedoria", "Nos 66 livros"], "linhas": [["Deus não se alegra com a morte (capítulo 1)", "Deus não tem prazer na morte do perverso (Ezequiel 33:11)"], ["A vida passa como a névoa (capítulo 2)", "A vida é um vapor (Tiago 4:14)"], ["O ser humano é imagem de Deus (capítulo 2)", "Deus criou o ser humano à sua imagem (Gênesis 1:27)"], ["“Vejamos se Deus o livra”, dizem do justo (capítulo 2)", "Zombam assim de Jesus na cruz (Mateus 27:43)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem o livro fala no começo?", "resposta": "Com quem governa."}, {"pergunta": "Por que os injustos não gostam do justo?", "resposta": "Porque a vida dele mostra o erro deles."}, {"pergunta": "O que o injusto esqueceu?", "resposta": "Que Deus vê, que ele tem planos e que há recompensa para o justo."}]}
+      ]
+    },
+    {
+      "titulo": "O justo",
+      "objetivo": "ver o que o livro diz sobre o sofrimento e a esperança do justo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Nas mãos de Deus", "paragrafos": ["Para quem olha de fora, a morte do justo parece um desastre. O capítulo 3 responde: ele está nas mãos de Deus e está em paz."]},
+        {"tipo": "cena", "de": "WIS-ouro", "legenda": "O ouro é provado no fogo. Assim o livro fala da provação do justo.", "ref": "3"},
+        {"tipo": "texto", "titulo": "Como ouro na fornalha", "paragrafos": ["O fogo não estraga o ouro. Ele mostra que o ouro é verdadeiro. O livro usa essa imagem para falar do sofrimento de quem confia em Deus.", "Nos 66 livros, Pedro usa a mesma imagem para falar da prova da fé (1 Pedro 1:7)."]},
+        {"tipo": "texto", "titulo": "Quando o justo morre cedo", "paragrafos": ["O capítulo 4 diz que uma vida boa não se mede pelo número de anos. A verdadeira velhice honrada é a vida sem mancha.", "Ele lembra alguém que agradou a Deus e foi levado. A descrição combina com Enoque (Gênesis 5:24)."]},
+        {"tipo": "cena", "de": "WIS-rastro", "legenda": "O navio, a ave e a flecha passam e não deixam rastro.", "ref": "5"},
+        {"tipo": "passos", "titulo": "O que passa sem deixar rastro", "itens": [{"ref": "5", "titulo": "O navio", "texto": "Corta as ondas, e logo a água se fecha."}, {"ref": "5", "titulo": "A ave", "texto": "Bate as asas, e o ar não guarda o caminho."}, {"ref": "5", "titulo": "A flecha", "texto": "Voa até o alvo, e ninguém vê por onde passou."}]},
+        {"tipo": "texto", "titulo": "O arrependimento tardio", "paragrafos": ["No capítulo 5, os injustos veem o justo de pé, com coragem. Percebem que erraram o caminho e que a riqueza e o orgulho passaram como sombra."]},
+        {"tipo": "cena", "de": "WIS-justos", "legenda": "Os justos brilham e vivem para sempre diante de Deus.", "ref": "3"},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro da Sabedoria", "Nos 66 livros"], "linhas": [["Os justos vão brilhar (capítulo 3)", "Os justos brilharão como o sol (Mateus 13:43)"], ["Os maus são palha ao vento (capítulo 5)", "São como a palha que o vento dispersa (Salmos 1:4)"], ["Deus veste a justiça como couraça (capítulo 5)", "Deus se vestiu de justiça (Isaías 59:17)"]]},
+        {"tipo": "texto", "titulo": "A nossa esperança", "paragrafos": ["Nos 66 livros, a esperança do cristão tem um motivo claro: “Cristo ressuscitou dos mortos” (1 Coríntios 15:20)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que imagem o livro usa para a provação?", "resposta": "O ouro na fornalha."}, {"pergunta": "O que o navio, a ave e a flecha ensinam?", "resposta": "Que uma vida sem justiça passa e não deixa nada de bom."}, {"pergunta": "Em que se apoia a esperança do cristão?", "resposta": "Na ressurreição de Cristo (1 Coríntios 15:20)."}]}
+      ]
+    },
+    {
+      "titulo": "A busca",
+      "objetivo": "conhecer a sabedoria, que o livro descreve como uma senhora.",
+      "blocos": [
+        {"tipo": "cena", "de": "WIS-porta", "legenda": "Quem madruga para buscar a sabedoria já a encontra sentada à porta.", "ref": "6"},
+        {"tipo": "texto", "titulo": "Fácil de achar", "paragrafos": ["O capítulo 6 fala aos reis: o poder de vocês veio de Deus, e ele vai pedir contas. Por isso, aprendam a sabedoria.", "Ela não se esconde. Quem madruga para procurá-la já a encontra sentada à porta. Ela mesma sai em busca de quem a merece."]},
+        {"tipo": "texto", "titulo": "O rei era igual a todos", "paragrafos": ["No capítulo 7, o rei conta que nasceu como qualquer pessoa, chorando, e foi enrolado em panos. Nenhum rei começa a vida de outro jeito. Por isso ele pediu sabedoria a Deus."]},
+        {"tipo": "cena", "de": "WIS-saber", "legenda": "O rei aprende sobre as estrelas, as plantas e os animais.", "ref": "7"},
+        {"tipo": "passos", "titulo": "O que a sabedoria vale", "itens": [{"ref": "7", "titulo": "Mais que o trono", "texto": "Perto dela, a riqueza não é nada."}, {"ref": "7", "titulo": "Mais que o ouro", "texto": "Ao lado dela, o ouro é um pouco de areia, e a prata é como barro."}, {"ref": "7", "titulo": "Mais que a saúde e a beleza", "texto": "A luz dela nunca se apaga."}, {"ref": "7", "titulo": "Ela ensina o mundo", "texto": "Estações, estrelas, animais, ventos, plantas e raízes."}, {"ref": "8", "titulo": "Ela forma o caráter", "texto": "Ensina domínio próprio, prudência, justiça e coragem."}]},
+        {"tipo": "texto", "titulo": "De onde ela vem", "paragrafos": ["O livro diz que a sabedoria é reflexo da luz eterna, espelho da obra de Deus e imagem da sua bondade. Ela torna as pessoas amigas de Deus."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro da Sabedoria", "Nos 66 livros"], "linhas": [["A sabedoria vale mais que o ouro (capítulo 7)", "Seu valor é maior que o do ouro fino (Provérbios 3:14)"], ["Ela estava com Deus na criação (capítulo 9)", "Existia antes do surgimento da terra (Provérbios 8:22-23)"], ["Ela é reflexo da luz eterna (capítulo 7)", "O Filho é o resplendor da glória de Deus (Hebreus 1:3)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O Novo Testamento usou este livro?", "texto": "Muitos estudiosos acham que alguns autores do Novo Testamento conheciam o livro, principalmente Paulo e o autor de Hebreus. O Novo Testamento não cita o livro pelo nome.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["Paulo diz que Cristo é “poder de Deus e sabedoria de Deus” (1 Coríntios 1:24)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Onde a sabedoria espera quem a procura?", "resposta": "Sentada à porta."}, {"pergunta": "Como o rei nasceu?", "resposta": "Como todos: chorando e enrolado em panos."}, {"pergunta": "Quem é a sabedoria de Deus, segundo Paulo?", "resposta": "Cristo (1 Coríntios 1:24)."}]}
+      ]
+    },
+    {
+      "titulo": "A oração",
+      "objetivo": "ler a oração do rei e comparar com a oração de Salomão.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Só Deus pode dar", "paragrafos": ["O rei procurou a sabedoria desde jovem. No fim do capítulo 8, ele entende que não a teria se Deus não a desse. Então ora de todo o coração."]},
+        {"tipo": "cena", "de": "WIS-oracao", "legenda": "O rei deixa a coroa no chão e pede sabedoria a Deus.", "ref": "9"},
+        {"tipo": "passos", "titulo": "A oração, parte por parte", "itens": [{"ref": "9", "titulo": "Quem Deus é", "texto": "O Senhor de misericórdia, que fez tudo pela sua palavra."}, {"ref": "9", "titulo": "Quem eu sou", "texto": "Um homem fraco, de vida curta, que entende pouco."}, {"ref": "9", "titulo": "O que eu peço", "texto": "A sabedoria que está junto do teu trono."}, {"ref": "9", "titulo": "Para que eu peço", "texto": "Para saber o que te agrada e julgar o povo com justiça."}, {"ref": "9", "titulo": "Por que eu preciso", "texto": "Mal entendemos as coisas da terra. Quem entenderia as do céu, sem a ajuda de Deus?"}]},
+        {"tipo": "texto", "titulo": "A história nos 66 livros", "paragrafos": ["Deus apareceu a Salomão em sonho e disse para ele pedir o que quisesse (1 Reis 3:5). Salomão pediu “um coração com entendimento para julgar” o povo (1 Reis 3:9). Não pediu vida longa nem riquezas.", "Deus gostou do pedido e o atendeu (1 Reis 3:12)."]},
+        {"tipo": "tabela", "titulo": "As duas orações", "colunas": ["Em 1 Reis 3", "Em Sabedoria 9"], "linhas": [["Conta o que aconteceu num sonho", "É uma oração longa, em forma de poesia"], ["Salomão diz que é jovem e não sabe governar", "O rei diz que é fraco e de vida curta"], ["Pede entendimento para julgar o povo", "Pede a sabedoria para julgar com justiça"]]},
+        {"tipo": "texto", "titulo": "E nós?", "paragrafos": ["Tiago diz: quem tem falta de sabedoria, “peça a Deus” (Tiago 1:5). Essa promessa está nos 66 livros e vale para todos."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o rei orou?", "resposta": "Porque entendeu que só Deus podia lhe dar sabedoria."}, {"pergunta": "O que Salomão pediu em 1 Reis?", "resposta": "Um coração com entendimento para julgar o povo (1 Reis 3:9)."}, {"pergunta": "O que Tiago manda fazer quando falta sabedoria?", "resposta": "Pedir a Deus (Tiago 1:5)."}]}
+      ]
+    },
+    {
+      "titulo": "A história",
+      "objetivo": "reconhecer os personagens que o capítulo 10 descreve sem dizer o nome.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um capítulo sem nomes", "paragrafos": ["O capítulo 10 passa pela história de Gênesis e Êxodo e mostra a sabedoria guardando os justos. Mas não diz o nome de ninguém. O leitor precisa conhecer a Bíblia para descobrir."]},
+        {"tipo": "cena", "de": "WIS-arca", "legenda": "A sabedoria guia o justo sobre as águas, num simples pedaço de madeira.", "ref": "10"},
+        {"tipo": "tabela", "titulo": "Quem é?", "colunas": ["O que o capítulo 10 diz", "Quem é, nos 66 livros"], "linhas": [["O primeiro homem, pai do mundo", "Adão (Gênesis 1:27)"], ["O que matou o irmão com raiva", "Caim (Gênesis 4:8)"], ["O justo salvo do dilúvio", "Noé (Gênesis 6:14)"], ["O que amava o filho e ficou firme", "Abraão (Gênesis 22:12)"], ["O que fugiu do fogo", "Ló (Gênesis 19:22)"], ["O que fugiu da raiva do irmão", "Jacó (Gênesis 28:12)"], ["O justo que foi vendido", "José (Gênesis 39:20)"], ["O servo que enfrentou reis", "Moisés (Êxodo 7:20)"]]},
+        {"tipo": "cena", "de": "WIS-jose", "legenda": "José na prisão. A sabedoria não o abandonou.", "ref": "10"},
+        {"tipo": "texto", "titulo": "José", "paragrafos": ["O livro diz que a sabedoria desceu com ele à prisão e não o deixou, até lhe dar autoridade. Em Gênesis está escrito: “o SENHOR foi com José” (Gênesis 39:21). Depois, Faraó o pôs sobre toda a terra do Egito (Gênesis 41:41)."]},
+        {"tipo": "cena", "de": "WIS-mar", "legenda": "O povo passa pelo meio do mar.", "ref": "10"},
+        {"tipo": "texto", "titulo": "O povo inteiro", "paragrafos": ["No fim do capítulo, a sabedoria já não guarda uma pessoa só, mas um povo. Ela o conduz pelo mar, e o povo canta. Em Êxodo, o cântico está no capítulo 15 (Êxodo 15:1)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que falta no capítulo 10?", "resposta": "Os nomes dos personagens."}, {"pergunta": "Quem é o justo que foi vendido?", "resposta": "José."}, {"pergunta": "O que o povo fez depois de passar pelo mar?", "resposta": "Cantou a Deus (Êxodo 15:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O deserto",
+      "objetivo": "ver como o livro compara o Egito e Israel no tempo de Moisés.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Lado a lado", "paragrafos": ["Dos capítulos 11 a 19, o livro volta várias vezes à saída do Egito. Ele põe lado a lado o que aconteceu aos egípcios e o que Deus deu a Israel."]},
+        {"tipo": "cena", "de": "WIS-rocha", "legenda": "Deus dá água da rocha ao povo com sede.", "ref": "11"},
+        {"tipo": "tabela", "titulo": "O Egito e Israel", "colunas": ["O que veio sobre o Egito", "O que Deus deu a Israel"], "linhas": [["A água do rio virou sangue (Êxodo 7:20)", "Água da rocha (Êxodo 17:6)"], ["O granizo caiu do céu (Êxodo 9:23)", "O maná caiu do céu (Êxodo 16:14-15)"], ["Trevas por três dias (Êxodo 10:22)", "Luz nas casas (Êxodo 10:23) e coluna de fogo (Êxodo 13:21)"]]},
+        {"tipo": "cena", "de": "WIS-mana", "legenda": "O povo recolhe o maná de manhã.", "ref": "16"},
+        {"tipo": "texto", "titulo": "O maná", "paragrafos": ["O capítulo 16 chama o maná de comida de anjos. O Salmo 78 fala do “pão dos anjos” (Salmos 78:25). O livro ensina que o que sustenta a pessoa não é a colheita, mas a palavra de Deus. Compare com Deuteronômio 8:3.", "Diz também que o maná tinha o gosto que cada um queria. Isso não está em Êxodo, que fala de gosto de bolo com mel (Êxodo 16:31)."]},
+        {"tipo": "texto", "titulo": "A serpente de bronze", "paragrafos": ["Quem olhava para a serpente não era curado pelo objeto, diz o capítulo 16. Era curado por Deus. Jesus usou essa história para falar da cruz (João 3:14-15)."]},
+        {"tipo": "cena", "de": "WIS-trevas", "legenda": "Trevas no Egito e luz nas casas de Israel.", "ref": "17-18"},
+        {"tipo": "texto", "titulo": "O medo no escuro", "paragrafos": ["O capítulo 17 descreve o medo de quem ficou nas trevas. Qualquer barulho assustava: o vento, um pássaro, a água. O livro diz que a consciência culpada torna a pessoa medrosa.", "Esses detalhes são do livro. Êxodo conta só que ninguém se via nem saía do lugar (Êxodo 10:23)."]},
+        {"tipo": "texto", "titulo": "Deus tem paciência", "paragrafos": ["No meio das comparações há um trecho bonito. Os capítulos 11 e 12 dizem que Deus ama tudo o que fez e dá tempo para a pessoa se arrepender. Pedro diz algo parecido (2 Pedro 3:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o livro compara nesses capítulos?", "resposta": "O que aconteceu ao Egito e o que Deus deu a Israel."}, {"pergunta": "Quem curava o povo picado pelas serpentes?", "resposta": "Deus, e não o objeto de bronze."}, {"pergunta": "Por que Deus é paciente?", "resposta": "Para dar tempo ao arrependimento (2 Pedro 3:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Os ídolos",
+      "objetivo": "entender o que o livro diz sobre a criação e sobre os ídolos.",
+      "blocos": [
+        {"tipo": "cena", "de": "WIS-criacao", "legenda": "A beleza da criação aponta para quem a fez.", "ref": "13"},
+        {"tipo": "texto", "titulo": "Quem fez tudo isto?", "paragrafos": ["O capítulo 13 fala de quem olha o fogo, o vento e as estrelas e pensa que são deuses. Se as coisas criadas são tão belas, diz o livro, quem as criou é muito maior."]},
+        {"tipo": "cena", "de": "WIS-escultor", "legenda": "O homem queima parte da madeira e, da sobra, faz um ídolo.", "ref": "13"},
+        {"tipo": "passos", "titulo": "O ídolo de madeira", "itens": [{"ref": "13", "titulo": "Corta a árvore", "texto": "O lenhador faz com ela um objeto útil para a casa."}, {"ref": "13", "titulo": "Queima as sobras", "texto": "Com elas, cozinha a comida."}, {"ref": "13", "titulo": "Pega o pedaço que não serve", "texto": "É torto e cheio de nós. Ele esculpe uma imagem e a pinta de vermelho."}, {"ref": "13", "titulo": "Prende na parede", "texto": "Põe um ferro para a imagem não cair, porque ela não se segura sozinha."}, {"ref": "13", "titulo": "Ora a ela", "texto": "Pede vida a quem está morto e boa viagem a quem não anda."}]},
+        {"tipo": "cena", "de": "WIS-oleiro", "legenda": "Do mesmo barro, o oleiro faz vasos e ídolos.", "ref": "15"},
+        {"tipo": "texto", "titulo": "O ídolo de barro", "paragrafos": ["No capítulo 15, um oleiro faz vasos úteis e, do mesmo barro, faz um falso deus. Ele sabe que está errado, mas só pensa no lucro. E esquece que ele mesmo veio do pó e vai voltar para lá."]},
+        {"tipo": "texto", "titulo": "Como os ídolos começaram, segundo o livro", "paragrafos": ["O capítulo 14 dá dois exemplos. Um pai triste fez uma imagem do filho que morreu e passou a honrá-la. E povos distantes fizeram a imagem do rei para agradá-lo. Com o tempo, as pessoas passaram a adorar essas imagens."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Animais como deuses", "texto": "O livro critica quem adorava animais. No Egito, onde ele deve ter sido escrito, esse culto era comum.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A imagem do rei", "texto": "Alguns estudiosos acham que o capítulo 14 fala do culto aos imperadores de Roma, que começou com Augusto. Isso ajudaria a dar a data do livro.", "fontes": [1]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro da Sabedoria", "Nos 66 livros"], "linhas": [["A criação mostra o Criador (capítulo 13)", "O poder de Deus se vê nas coisas criadas (Romanos 1:20)"], ["Metade da madeira vai para o fogo (capítulo 13)", "Com o resto ele faz um deus (Isaías 44:16-17)"], ["Os ídolos têm olhos e não veem (capítulo 15)", "Têm olhos, mas não veem (Salmos 115:5)"], ["O homem vem do pó e volta ao pó (capítulo 15)", "“Pó és, e ao pó voltarás” (Gênesis 3:19)"]]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para que a beleza da criação aponta?", "resposta": "Para Deus, que fez tudo."}, {"pergunta": "Por que o homem precisa prender o ídolo na parede?", "resposta": "Porque a imagem não se segura sozinha."}, {"pergunta": "Que profeta conta uma história parecida?", "resposta": "Isaías (Isaías 44:16-17)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["Sabedoria fala de um Deus justo e paciente. Diz que a vida do justo não termina na morte. Mostra que a sabedoria é presente de Deus e que os ídolos são vazios."]},
+        {"tipo": "tabela", "titulo": "Onde ler isso nos 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Pedir sabedoria", "Tiago 1:5"], ["Como é a sabedoria do alto", "Tiago 3:17"], ["A criação revela Deus", "Romanos 1:20"], ["Os ídolos não têm vida", "Salmos 115:4-8"], ["A esperança depois da morte", "1 Coríntios 15:20"]]},
+        {"tipo": "texto", "titulo": "Pontos que pedem cuidado", "paragrafos": ["A morte: o capítulo 2 diz que ela entrou no mundo pela inveja do diabo. Paulo explica que ela veio pelo pecado (Romanos 5:12).", "Os filhos: os capítulos 3 e 4 falam mal dos filhos de uniões erradas. Nos 66 livros, “o filho não será punido pela maldade do pai” (Ezequiel 18:20).", "O corpo: o capítulo 9 fala do corpo como um peso para a alma. A Bíblia ensina também que o corpo vai ressuscitar (1 Coríntios 15:42).", "Os povos: o capítulo 12 usa palavras muito duras sobre os antigos moradores de Canaã. Não use esse trecho contra nenhum povo de hoje."]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que Sabedoria não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Mostre as imagens (10 minutos)", "texto": "Use o ouro no fogo, o navio, a ave e a flecha. Pergunte o que cada uma quer dizer."}, {"titulo": "Descubra quem é (10 minutos)", "texto": "Leia as pistas da tabela da página “A história” e deixe a turma achar cada nome na Bíblia."}, {"titulo": "Converse e ore (15 minutos)", "texto": "Leia 1 Reis 3:5-9 e Tiago 1:5. Pergunte: em que precisamos de sabedoria nesta semana? Orem juntos por isso."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é o ensino. Não confunda Sabedoria com Provérbios nem diga que Salomão o escreveu. Não use este livro como base de doutrina. Se surgir uma dúvida, converse com o pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "Onde ler, nos 66 livros, sobre pedir sabedoria?", "resposta": "Em Tiago 1:5 e em 1 Reis 3:5-9."}, {"pergunta": "Um filho paga pelo erro dos pais?", "resposta": "Não. Cada um responde pelo que faz (Ezequiel 18:20)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Livro da Sabedoria", "url": "https://en.wikipedia.org/wiki/Book_of_Wisdom"},
+    {"nome": "Wikipédia em inglês, Alexandria", "url": "https://en.wikipedia.org/wiki/Alexandria"},
+    {"nome": "Wikipédia em inglês, História dos judeus em Alexandria", "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Alexandria"},
+    {"nome": "Wikipédia em inglês, Fragmento Muratoriano", "url": "https://en.wikipedia.org/wiki/Muratorian_fragment"}
+  ]
+}
