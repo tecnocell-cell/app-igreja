@@ -1,0 +1,403 @@
+{
+  "paginas": [
+    {
+      "titulo": "Conheça o livro",
+      "objetivo": "Saber quem escreveu, de onde e para quem.",
+      "blocos": [
+        {"tipo": "cena", "de": "REV-patmos", "legenda": "João escreve na ilha de Patmos. É uma ideia de como foi.", "ref": "1:9"},
+        {"tipo": "verso", "ref": "Apocalipse 1:1-3"},
+        {"tipo": "texto", "titulo": "O nome do livro", "paragrafos": ["“Apocalipse” é uma palavra grega. Quer dizer “revelação”: tirar o véu e mostrar o que estava escondido. O livro não foi dado para esconder, e sim para mostrar Jesus (1:1)."]},
+        {"tipo": "texto", "titulo": "Onde João estava", "paragrafos": ["Na ilha de Patmos, “por causa da palavra de Deus” (1:9). Ele não estava de férias. Sofria por ser fiel."]},
+        {"tipo": "mapa", "titulo": "As sete igrejas e Patmos", "area": [25.9, 36.8, 29.8, 39.6], "rotas": [{"nome": "Ordem das cartas (aproximado)", "cor": "#b3402f", "pontos": [[27.34, 37.94], [27.14, 38.42], [27.18, 39.13], [27.84, 38.92], [28.04, 38.49], [28.52, 38.35], [29.11, 37.84]]}], "lugares": [{"nome": "Patmos", "em": [26.55, 37.31], "lado": "b"}, {"nome": "Éfeso", "em": [27.34, 37.94], "lado": "d"}, {"nome": "Esmirna", "em": [27.14, 38.42], "lado": "e"}, {"nome": "Pérgamo", "em": [27.18, 39.13], "lado": "c"}, {"nome": "Tiatira", "em": [27.84, 38.92], "lado": "d"}, {"nome": "Sardes", "em": [28.04, 38.49], "lado": "e"}, {"nome": "Filadélfia", "em": [28.52, 38.35], "lado": "d"}, {"nome": "Laodiceia", "em": [29.11, 37.84], "lado": "b"}], "nota": "As sete cidades ficavam onde hoje é a Turquia. A ordem das cartas forma quase um círculo no mapa."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Qual João?", "texto": "A tradição antiga diz que é o apóstolo João. Muitos estudiosos pensam em outro João, um profeta conhecido das igrejas. O livro diz só “João”, sem contar qual (1:9).", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quando foi escrito?", "texto": "A data mais aceita é perto do ano 95, no tempo do imperador Domiciano. Outros pensam em uma data mais antiga, perto do tempo de Nero.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "O caminho do livro", "itens": [{"ref": "1:1-20", "titulo": "A visão de Jesus", "texto": "João vê o Senhor vivo."}, {"ref": "2:1-3:22", "titulo": "Sete cartas", "texto": "Jesus fala às igrejas."}, {"ref": "4:1-5:14", "titulo": "O trono", "texto": "Quem governa tudo."}, {"ref": "6:1-16:21", "titulo": "Selos, trombetas e taças", "texto": "Deus julga o mal."}, {"ref": "17:1-20:15", "titulo": "A vitória", "texto": "Babilônia cai e o diabo é vencido."}, {"ref": "21:1-22:21", "titulo": "Tudo novo", "texto": "Deus mora com o seu povo."}]},
+        {"tipo": "texto", "titulo": "Uma promessa para quem lê", "paragrafos": ["É “bem-aventurado” quem lê, ouve e guarda este livro (1:3). Há sete frases assim no livro. Procure as outras."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que quer dizer Apocalipse?", "resposta": "Revelação (1:1)."}, {"pergunta": "Em que ilha João estava?", "resposta": "Patmos (1:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Como ler as visões",
+      "objetivo": "Aprender a ler sem medo e sem inventar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 1:4-8"},
+        {"tipo": "cena", "de": "REV-selos", "legenda": "O livro com sete selos. O Apocalipse fala por figuras.", "ref": "5:1"},
+        {"tipo": "texto", "titulo": "Fala por figuras", "paragrafos": ["O próprio livro avisa. Os castiçais são igrejas, e as estrelas são anjos das igrejas (1:20). O dragão é o diabo (12:9). As águas são povos (17:15). Comece sempre pelo que o texto explica."]},
+        {"tipo": "tabela", "titulo": "Números que se repetem", "colunas": ["Número", "A ideia que costuma ter"], "linhas": [["4", "O mundo todo: os quatro cantos (7:1)"], ["7", "O que está completo (1:4)"], ["12", "O povo de Deus: tribos e apóstolos (21:12-14)"], ["1.000", "Uma quantidade muito grande (20:2)"]]},
+        {"tipo": "texto", "titulo": "A chave está no Antigo Testamento", "paragrafos": ["João quase não diz “está escrito”, mas lembra os profetas o tempo todo. Quem conhece Daniel, Ezequiel, Isaías e Zacarias entende muito mais."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quatro jeitos de entender", "texto": "Passado: fala principalmente do tempo de João. História: mostra as épocas da igreja. Futuro: a maior parte ainda vai acontecer. Símbolo: mostra a luta entre o bem e o mal em todo tempo. Há cristãos sérios em cada grupo.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "No que todos concordam", "paragrafos": ["Jesus morreu e ressuscitou. Ele reina. Ele vai voltar. O mal vai acabar. Deus vai morar com o seu povo. Isto é o centro do livro."]},
+        {"tipo": "texto", "titulo": "O que não fazer", "paragrafos": ["Não marque data. Jesus disse que ninguém sabe o dia nem a hora (Mateus 24:36). Não procure um nome do jornal em cada figura."]},
+        {"tipo": "passos", "titulo": "Três perguntas boas", "itens": [{"titulo": "O que João viu?", "texto": "Conte a cena com calma."}, {"titulo": "O que isso dizia às sete igrejas?", "texto": "Elas foram as primeiras a ler."}, {"titulo": "O que mostra de Jesus?", "texto": "Ele é o centro do livro."}]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que são os sete castiçais?", "resposta": "As sete igrejas (1:20)."}, {"pergunta": "Quem é o dragão?", "resposta": "O diabo, Satanás (12:9)."}]}
+      ]
+    },
+    {
+      "titulo": "Jesus glorioso",
+      "objetivo": "Ver Jesus como João viu.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 1:12-18"},
+        {"tipo": "cena", "de": "REV-gloria", "legenda": "João se ajoelha diante de Jesus, entre os sete castiçais.", "ref": "1:13"},
+        {"tipo": "texto", "titulo": "João já conhecia Jesus?", "paragrafos": ["Se este João é o apóstolo, ele andou com Jesus na Galileia. Agora o vê em glória e cai “como que morto” (1:17)."]},
+        {"tipo": "tabela", "titulo": "O que João viu", "colunas": ["A figura", "O que mostra"], "linhas": [["Cabelos brancos (1:14)", "Sabedoria e eternidade, como em Daniel 7:9"], ["Olhos como fogo (1:14)", "Nada fica escondido dele"], ["Voz de muitas águas (1:15)", "Uma voz que ninguém cala"], ["Espada na boca (1:16)", "A sua palavra julga"], ["Sete estrelas na mão (1:16)", "As igrejas estão seguras com ele"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Os anjos das igrejas", "texto": "As estrelas são “os anjos” das sete igrejas (1:20). A palavra grega também quer dizer mensageiro. Uns pensam em anjos da guarda. Outros pensam nos líderes das igrejas.", "fontes": [2]},
+        {"tipo": "texto", "titulo": "“Não temas”", "paragrafos": ["A primeira coisa que Jesus faz é pôr a mão sobre João e dizer: “Não temas” (1:17). O livro não foi dado para deixar o cristão com medo."]},
+        {"tipo": "texto", "titulo": "As chaves da morte", "paragrafos": ["“Fui morto; e eis que eu vivo para todo o sempre” (1:18). Quem tem a chave é quem manda. A morte não é mais a dona da porta."]},
+        {"tipo": "texto", "titulo": "No meio das igrejas", "paragrafos": ["Jesus não está longe. Está “no meio dos sete castiçais” (1:13). Ele conhece cada igreja, também a sua."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Escreva um medo em um papel. Embaixo, escreva Apocalipse 1:18 e ore."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Jesus disse a João?", "resposta": "“Não temas” (1:17)."}, {"pergunta": "Que chaves ele tem?", "resposta": "As do Xeol e da morte (1:18)."}]}
+      ]
+    },
+    {
+      "titulo": "Éfeso e Esmirna",
+      "objetivo": "Ouvir as duas primeiras cartas.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 2:1-7"},
+        {"tipo": "cena", "de": "REV-efeso", "legenda": "Uma igreja que trabalhava muito, mas esfriou no amor.", "ref": "2:4"},
+        {"tipo": "texto", "titulo": "Éfeso: o primeiro amor", "paragrafos": ["Era trabalhadora, paciente e não aceitava mentira. Mas Jesus diz: “deixaste o teu primeiro amor” (2:4). Dá para fazer tudo certo com o coração frio."]},
+        {"tipo": "passos", "titulo": "O caminho de volta", "itens": [{"ref": "2:5", "titulo": "Lembre", "texto": "De onde você caiu."}, {"ref": "2:5", "titulo": "Arrependa-se", "texto": "Peça perdão e mude."}, {"ref": "2:5", "titulo": "Volte a fazer", "texto": "As primeiras obras."}]},
+        {"tipo": "verso", "ref": "Apocalipse 2:8-11"},
+        {"tipo": "cena", "de": "REV-esmirna", "legenda": "Presos por causa da fé, eles oram juntos.", "ref": "2:10"},
+        {"tipo": "texto", "titulo": "Esmirna: pobre e rica", "paragrafos": ["Eles eram pobres, e Jesus diz: “tu és rico” (2:9). Não há nenhuma bronca nesta carta. Só consolo: “Sê fiel até a morte, e eu te darei a coroa da vida” (2:10)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Policarpo de Esmirna", "texto": "Anos depois, o bispo de Esmirna foi Policarpo. Escritores antigos dizem que ele foi aluno de João. Já idoso, foi morto por não negar a Jesus.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade", "texto": "Esmirna ficava à beira do mar e tinha dois portos. A parte alta da cidade era chamada de “coroa de Esmirna”. Jesus promete uma coroa melhor.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "Sinagoga de Satanás?", "paragrafos": ["Esta frase dura (2:9) fala de um grupo daquela cidade que acusava os cristãos. Ela não é contra o povo judeu. Jesus, João e os apóstolos eram judeus."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Éfeso deixou?", "resposta": "O primeiro amor (2:4)."}, {"pergunta": "O que Jesus promete a quem é fiel?", "resposta": "A coroa da vida (2:10)."}]}
+      ]
+    },
+    {
+      "titulo": "Pérgamo e Tiatira",
+      "objetivo": "Aprender a não misturar a fé com o erro.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 2:12-17"},
+        {"tipo": "cena", "de": "REV-pergamo", "legenda": "A igreja vivia perto de um grande altar pagão.", "ref": "2:13"},
+        {"tipo": "texto", "titulo": "Pérgamo: firme em lugar difícil", "paragrafos": ["Antipas foi morto ali, e a igreja não negou a fé (2:13). Mas alguns ensinavam que não fazia mal comer dos sacrifícios aos ídolos e pecar com o corpo (2:14)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O trono de Satanás", "texto": "O livro não explica. Muitos pensam no grande altar de Pérgamo, que hoje está em um museu em Berlim. Outros pensam no culto ao imperador, que começou naquela região por Pérgamo.", "fontes": [5, 6]},
+        {"tipo": "texto", "titulo": "A pedrinha branca", "paragrafos": ["Jesus promete uma pedrinha com um nome novo (2:17). Não sabemos com certeza o que ela lembrava para eles. O sentido é bonito: Jesus conhece cada um de forma pessoal."]},
+        {"tipo": "verso", "ref": "Apocalipse 2:18-29"},
+        {"tipo": "cena", "de": "REV-tiatira", "legenda": "Em Tiatira, muita gente trabalhava com tecido e tinta.", "ref": "2:18"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade dos trabalhadores", "texto": "Tiatira era conhecida pela tinta e pelo tecido de púrpura. Tinha muitas associações de trabalhadores. Lídia, que Paulo encontrou em Filipos, era de lá (Atos 16:14).", "fontes": [7]},
+        {"tipo": "texto", "titulo": "Tiatira: amor sem cuidado", "paragrafos": ["Ela crescia em amor, fé e serviço (2:19). Mas deixava uma mulher ensinar o erro. Jesus a chama de Jezabel, o nome da rainha má (1 Reis 16:31)."]},
+        {"tipo": "texto", "titulo": "Deus dá tempo", "paragrafos": ["“Eu dei a ela tempo para que se arrependesse” (2:21). Antes do juízo, vem a paciência."]},
+        {"tipo": "texto", "titulo": "Para pensar", "paragrafos": ["No trabalho ou na escola, o que me pedem que Jesus não aceita?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem foi morto em Pérgamo?", "resposta": "Antipas (2:13)."}, {"pergunta": "O que crescia em Tiatira?", "resposta": "As obras: as últimas eram mais que as primeiras (2:19)."}]}
+      ]
+    },
+    {
+      "titulo": "Sardes e Filadélfia",
+      "objetivo": "Acordar e perseverar.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 3:1-6"},
+        {"tipo": "cena", "de": "REV-sardes", "legenda": "O guarda dorme, e o inimigo sobe. A igreja precisava vigiar.", "ref": "3:3"},
+        {"tipo": "texto", "titulo": "Sardes: só a fama", "paragrafos": ["“Tu tens nome de que vives, e estás morto” (3:1). Por fora, tudo bem. Por dentro, sem vida. Jesus manda vigiar (3:2-3)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma cidade que caiu", "texto": "Sardes foi capital de um reino rico, o de Creso. Tinha muros muito grossos. Mesmo assim, foi tomada pelo rei Ciro, cerca de 547 anos antes de Cristo.", "fontes": [8]},
+        {"tipo": "texto", "titulo": "Ainda havia alguns", "paragrafos": ["Poucos não sujaram as suas roupas (3:4). Deus vê os poucos fiéis dentro de uma igreja que dorme."]},
+        {"tipo": "verso", "ref": "Apocalipse 3:7-13"},
+        {"tipo": "cena", "de": "REV-filadelfia", "legenda": "Jesus abre uma porta que ninguém pode fechar.", "ref": "3:8"},
+        {"tipo": "texto", "titulo": "Filadélfia: pouca força", "paragrafos": ["Era uma igreja fraca, mas guardou a palavra (3:8). Esta também não recebe bronca. Jesus não pede que ela seja grande. Pede que ela seja fiel."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Terra que tremia", "texto": "Filadélfia era conhecida pelos terremotos. No ano 17, um deles causou muito estrago na cidade.", "fontes": [9]},
+        {"tipo": "texto", "titulo": "Coluna que não sai", "paragrafos": ["Jesus promete fazer do vencedor uma coluna no templo de Deus, “e dele nunca mais sairá” (3:12). Para quem vivia com medo de a casa cair, que promessa!"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como estava Sardes?", "resposta": "Com fama de viva, mas morta (3:1)."}, {"pergunta": "O que Jesus pôs diante de Filadélfia?", "resposta": "Uma porta aberta (3:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Laodiceia",
+      "objetivo": "Abrir a porta para Jesus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 3:14-22"},
+        {"tipo": "cena", "de": "REV-laodiceia", "legenda": "Jesus bate e espera que alguém abra.", "ref": "3:20"},
+        {"tipo": "nota", "marca": "historia", "titulo": "A cidade rica", "texto": "Laodiceia era um grande centro de comércio, com muito dinheiro e lã preta. Tinha também uma escola de medicina. Depois de um terremoto, o povo recusou a ajuda do imperador e reconstruiu a cidade sozinho.", "fontes": [10]},
+        {"tipo": "tabela", "titulo": "O que tinham e o que faltava", "colunas": ["A cidade tinha", "Jesus oferece (3:18)"], "linhas": [["Dinheiro", "Ouro provado no fogo"], ["Lã preta", "Roupas brancas"], ["Escola de medicina", "Colírio para ver"]]},
+        {"tipo": "texto", "titulo": "Nem frio nem quente", "paragrafos": ["Muitos entendem assim: a água fria refresca, a quente alivia, e a morna não serve para nada (3:15-16). Jesus fala de uma igreja que já não faz diferença."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A água da cidade", "texto": "A água chegava por canos de pedra, vinda de longe. Tinha tanto cálcio que deixava uma crosta dentro dos canos.", "fontes": [10]},
+        {"tipo": "texto", "titulo": "A bronca é amor", "paragrafos": ["“Eu repreendo e castigo a todos quantos eu amo” (3:19). Jesus não desistiu da pior das sete igrejas."]},
+        {"tipo": "texto", "titulo": "À porta", "paragrafos": ["Este versículo foi escrito para uma igreja (3:20). Jesus estava do lado de fora! Ele também chama cada pessoa: “se alguém ouvir a minha voz”."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Leia as sete cartas e escolha a que mais parece com você. Que conselho Jesus dá ali?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Laodiceia dizia de si?", "resposta": "Que era rica e não precisava de nada (3:17)."}, {"pergunta": "O que Jesus faz à porta?", "resposta": "Bate, e entra se alguém abrir (3:20)."}]}
+      ]
+    },
+    {
+      "titulo": "O trono no céu",
+      "objetivo": "Ver quem governa o mundo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 4:1-11"},
+        {"tipo": "cena", "de": "REV-trono", "legenda": "O trono, o arco cor de esmeralda e os anciãos com coroas.", "ref": "4:4"},
+        {"tipo": "texto", "titulo": "Antes dos problemas, o trono", "paragrafos": ["João vai ver coisas duras. Primeiro, Deus mostra quem está no comando. O trono não está vazio."]},
+        {"tipo": "texto", "titulo": "João não descreve o rosto", "paragrafos": ["Ele fala só de luz e pedras brilhantes (4:3). Por isso o desenho mostra apenas a luz."]},
+        {"tipo": "cena", "de": "REV-animais", "legenda": "Os quatro seres: leão, bezerro, homem e águia. No texto, têm seis asas e muitos olhos.", "ref": "4:7"},
+        {"tipo": "tabela", "titulo": "João e os profetas", "colunas": ["O que João viu", "Quem já tinha visto"], "linhas": [["Quatro seres (4:7)", "Ezequiel 1:10"], ["Seis asas (4:8)", "Isaías 6:2"], ["“Santo, Santo, Santo” (4:8)", "Isaías 6:3"]]},
+        {"tipo": "texto", "titulo": "Quem são os 24 anciãos?", "paragrafos": ["O texto não diz. Muitos pensam em 12 tribos mais 12 apóstolos, isto é, todo o povo de Deus. Outros pensam em um grupo de anjos. O que fazem está claro: adoram."]},
+        {"tipo": "texto", "titulo": "As coroas no chão", "paragrafos": ["Eles tiram as coroas e as lançam diante do trono (4:10). Tudo o que temos de bom veio de Deus e volta para ele."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Antes de pedir qualquer coisa, passe cinco minutos só louvando a Deus. Use 4:11."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os quatro seres dizem?", "resposta": "“Santo, Santo, Santo” (4:8)."}, {"pergunta": "Por que Deus é digno?", "resposta": "Porque criou todas as coisas (4:11)."}]}
+      ]
+    },
+    {
+      "titulo": "O Cordeiro é digno",
+      "objetivo": "Conhecer quem abre o livro.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 5:1-10"},
+        {"tipo": "texto", "titulo": "João chorou", "paragrafos": ["Havia um livro com sete selos, e ninguém podia abrir (5:3-4). Sem ele, a história ficaria sem resposta."]},
+        {"tipo": "cena", "de": "REV-cordeiro", "legenda": "O Cordeiro recebe louvor. As marcas mostram que ele foi morto.", "ref": "5:6"},
+        {"tipo": "texto", "titulo": "O Leão que é Cordeiro", "paragrafos": ["O ancião diz: “o Leão da tribo de Judá” venceu (5:5). João olha e vê um Cordeiro (5:6). Jesus venceu dando a vida."]},
+        {"tipo": "tabela", "titulo": "De onde vêm as figuras", "colunas": ["Figura", "Onde começa"], "linhas": [["Leão de Judá (5:5)", "Gênesis 49:9"], ["Raiz de Davi (5:5)", "Isaías 11:10"], ["Cordeiro (5:6)", "Êxodo 12 e João 1:29"]]},
+        {"tipo": "texto", "titulo": "Sete chifres e sete olhos", "paragrafos": ["Não é para desenhar ao pé da letra. O chifre mostra força, e o olho mostra que ele vê tudo (5:6)."]},
+        {"tipo": "texto", "titulo": "As orações guardadas", "paragrafos": ["As orações dos santos estão em taças de ouro (5:8). Nenhuma se perdeu. Nem aquela que você acha que Deus esqueceu."]},
+        {"tipo": "texto", "titulo": "De todo povo", "paragrafos": ["O sangue de Jesus comprou gente “de toda tribo, língua, povo, e nação” (5:9). No céu não há povo de segunda classe."]},
+        {"tipo": "texto", "titulo": "Para cantar", "paragrafos": ["O louvor cresce: primeiro os que estão perto do trono, depois milhões de anjos, depois toda criatura (5:8-13). Entre você também."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem pode abrir o livro?", "resposta": "O Cordeiro, Jesus (5:5-7)."}, {"pergunta": "O que há nas taças de ouro?", "resposta": "As orações dos santos (5:8)."}]}
+      ]
+    },
+    {
+      "titulo": "Os sete selos",
+      "objetivo": "Entender os quatro cavaleiros e o clamor dos fiéis.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 6:1-8"},
+        {"tipo": "cena", "de": "REV-cavaleiros", "legenda": "Os quatro cavalos: branco, vermelho, preto e amarelo.", "ref": "6:2"},
+        {"tipo": "tabela", "titulo": "Os quatro cavalos", "colunas": ["Cor", "O que traz"], "linhas": [["Branco (6:2)", "Conquista"], ["Vermelho (6:4)", "Guerra"], ["Preto (6:5-6)", "Fome e comida cara"], ["Amarelo (6:8)", "Morte"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Quem é o do cavalo branco?", "texto": "Alguns pensam em Jesus ou no Evangelho, por causa da cor. Outros pensam em um conquistador ou em um falso cristo, porque ele vem junto com males.", "fontes": [11]},
+        {"tipo": "texto", "titulo": "Comida cara", "paragrafos": ["O “dinheiro” deste texto é o denário, o pagamento de um dia de trabalho (Mateus 20:2). Com ele se comprava só uma medida de trigo (6:6). O pobre trabalhava o dia inteiro e mal conseguia comer."]},
+        {"tipo": "passos", "titulo": "Os outros selos", "itens": [{"ref": "6:9-11", "titulo": "Quinto", "texto": "Os mortos por causa da fé clamam."}, {"ref": "6:12-17", "titulo": "Sexto", "texto": "A terra treme, e o céu escurece."}, {"ref": "8:1", "titulo": "Sétimo", "texto": "Silêncio no céu."}]},
+        {"tipo": "texto", "titulo": "“Até quando?”", "paragrafos": ["É a pergunta de quem sofre injustiça (6:10). Deus não os repreende. Dá roupas brancas e pede que esperem um pouco (6:11)."]},
+        {"tipo": "texto", "titulo": "Quem abre os selos?", "paragrafos": ["É o Cordeiro (6:1). As coisas ruins não estão soltas sem controle. Quem tem o livro na mão morreu por nós."]},
+        {"tipo": "texto", "titulo": "Cuidado ao ensinar", "paragrafos": ["Não diga a quem perdeu alguém em guerra ou doença que aquilo foi “o cavalo tal”. Chore junto e aponte para 7:17."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que traz o cavalo vermelho?", "resposta": "Guerra (6:4)."}, {"pergunta": "O que clamam os fiéis?", "resposta": "“Até quando?” (6:10)."}]}
+      ]
+    },
+    {
+      "titulo": "A grande multidão",
+      "objetivo": "Ver o povo salvo diante do trono.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 7:9-17"},
+        {"tipo": "texto", "titulo": "Uma pausa", "paragrafos": ["O capítulo 6 termina com uma pergunta: “quem poderá ficar de pé?” (6:17). O capítulo 7 responde: os que são do Cordeiro."]},
+        {"tipo": "cena", "de": "REV-multidao", "legenda": "Gente de todas as nações, com palmas nas mãos.", "ref": "7:9"},
+        {"tipo": "texto", "titulo": "Marcados por Deus", "paragrafos": ["Antes do pior, Deus põe um selo na testa dos seus servos (7:3). É sinal de que eles têm dono."]},
+        {"tipo": "texto", "titulo": "Quem são os 144 mil?", "paragrafos": ["São 12 vezes 12 vezes mil (7:4). Alguns pensam em judeus que creem em Jesus. Outros pensam em todo o povo de Deus, em linguagem de números. De um jeito ou de outro, não é um limite: logo depois vem uma multidão “a qual ninguém podia contar” (7:9)."]},
+        {"tipo": "texto", "titulo": "Roupas lavadas no sangue", "paragrafos": ["Sangue não deixa roupa branca. É figura (7:14). O sangue de Jesus tira a culpa que nós não conseguimos lavar."]},
+        {"tipo": "tabela", "titulo": "O que não haverá mais", "colunas": ["Aqui", "Lá"], "linhas": [["Fome e sede", "Nunca mais (7:16)"], ["Sol que queima", "Sombra de Deus (7:15-16)"], ["Lágrimas", "Deus limpará todas (7:17)"]]},
+        {"tipo": "texto", "titulo": "O Cordeiro é o pastor", "paragrafos": ["Aquele que deu a vida é quem guia o povo “até fontes vivas de águas” (7:17). É o Salmo 23 cumprido."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Ore por um país que você não conhece. Um dia você vai encontrar irmãos de lá."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde eram as pessoas?", "resposta": "De todas as nações, tribos, povos e línguas (7:9)."}, {"pergunta": "O que Deus fará com as lágrimas?", "resposta": "Limpará todas (7:17)."}]}
+      ]
+    },
+    {
+      "titulo": "As sete trombetas",
+      "objetivo": "Ouvir os avisos de Deus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 8:1-6"},
+        {"tipo": "cena", "de": "REV-oracoes", "legenda": "A fumaça do incenso sobe com as orações dos santos.", "ref": "8:4"},
+        {"tipo": "texto", "titulo": "O céu faz silêncio", "paragrafos": ["Por meia hora, tudo para (8:1). Então as orações sobem (8:4). Deus ouve, e depois age."]},
+        {"tipo": "cena", "de": "REV-trombetas", "legenda": "Sete anjos com sete trombetas.", "ref": "8:6"},
+        {"tipo": "tabela", "titulo": "Lembram as pragas do Egito", "colunas": ["Trombeta", "No Êxodo"], "linhas": [["Saraiva e fogo (8:7)", "Êxodo 9:23-24"], ["Água vira sangue (8:8)", "Êxodo 7:20"], ["Escuridão (8:12)", "Êxodo 10:22"], ["Gafanhotos (9:3)", "Êxodo 10:13-14"]]},
+        {"tipo": "texto", "titulo": "Só uma parte", "paragrafos": ["Cai a terça parte, não tudo (8:7-12). A trombeta é aviso. Ainda há tempo de voltar para Deus."]},
+        {"tipo": "texto", "titulo": "Os gafanhotos", "paragrafos": ["João usa “como” e “semelhante” muitas vezes (9:7-10). Ele descreve algo terrível com as palavras que tem. O profeta Joel também viu gafanhotos como um exército (Joel 2:4-5)."]},
+        {"tipo": "texto", "titulo": "O poder deles tem limite", "paragrafos": ["Só podem ferir por cinco meses e não podem tocar em quem tem o sinal de Deus (9:4-5). O mal nunca faz tudo o que quer."]},
+        {"tipo": "texto", "titulo": "E não se arrependeram", "paragrafos": ["É a parte mais triste (9:20-21). O sofrimento, sozinho, não muda o coração."]},
+        {"tipo": "texto", "titulo": "Para pensar", "paragrafos": ["Que aviso de Deus eu já ouvi e deixei para depois?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que subia com a fumaça?", "resposta": "As orações dos santos (8:4)."}, {"pergunta": "O que o povo não fez?", "resposta": "Não se arrependeu (9:20-21)."}]}
+      ]
+    },
+    {
+      "titulo": "Doce e amargo",
+      "objetivo": "Falar de Deus mesmo quando é difícil.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 10:8-11"},
+        {"tipo": "cena", "de": "REV-livrinho", "legenda": "O anjo entrega o livrinho aberto a João.", "ref": "10:9"},
+        {"tipo": "texto", "titulo": "Doce e amargo", "paragrafos": ["Na boca é doce como mel. Na barriga é amargo (10:10). A Palavra é doce para quem crê, mas anunciar juízo dói. Ezequiel também comeu um rolo assim (Ezequiel 3:3)."]},
+        {"tipo": "verso", "ref": "Apocalipse 11:3-12"},
+        {"tipo": "cena", "de": "REV-testemunhas", "legenda": "As duas testemunhas falam vestidas de saco.", "ref": "11:3"},
+        {"tipo": "texto", "titulo": "Lembram Elias e Moisés", "paragrafos": ["Fecham o céu para não chover, como Elias (1 Reis 17:1). Transformam água em sangue, como Moisés (Êxodo 7:20)."]},
+        {"tipo": "texto", "titulo": "Quem são elas?", "paragrafos": ["Alguns esperam dois profetas no futuro. Outros veem ali a igreja inteira dando testemunho, porque o texto as chama de castiçais (11:4), e castiçal é igreja (1:20). Também há quem pense em pessoas do primeiro século."]},
+        {"tipo": "passos", "titulo": "A história delas", "itens": [{"ref": "11:3", "titulo": "Falam", "texto": "Pelo tempo que Deus marcou."}, {"ref": "11:7", "titulo": "Morrem", "texto": "Só depois de terminar o testemunho."}, {"ref": "11:11", "titulo": "Vivem", "texto": "Deus lhes dá vida outra vez."}, {"ref": "11:12", "titulo": "Sobem", "texto": "Os inimigos veem."}]},
+        {"tipo": "texto", "titulo": "Parecem com Jesus", "paragrafos": ["Falaram a verdade, foram mortas, voltaram a viver e subiram. É o caminho de quem segue o Cordeiro."]},
+        {"tipo": "texto", "titulo": "A sétima trombeta", "paragrafos": ["“Os reinos do mundo se tornaram do nosso Senhor, e do seu Cristo” (11:15). É assim que a história termina."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que gosto tinha o livrinho?", "resposta": "Doce na boca e amargo no ventre (10:10)."}, {"pergunta": "Quando a besta as mata?", "resposta": "Quando terminam o testemunho (11:7)."}]}
+      ]
+    },
+    {
+      "titulo": "A mulher e o dragão",
+      "objetivo": "Saber de onde vem a luta e quem já venceu.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 12:1-6"},
+        {"tipo": "cena", "de": "REV-mulher", "legenda": "A mulher vestida do sol, e o dragão de sete cabeças.", "ref": "12:1"},
+        {"tipo": "tabela", "titulo": "Quem é quem", "colunas": ["Figura", "Quem é"], "linhas": [["O filho (12:5)", "Jesus, que vai governar as nações"], ["O dragão (12:9)", "O diabo, a serpente antiga"], ["Os outros filhos (12:17)", "Os que guardam o testemunho de Jesus"]]},
+        {"tipo": "texto", "titulo": "E a mulher?", "paragrafos": ["Muitos pensam no povo de Deus, de onde veio o Messias, por causa das doze estrelas (12:1). Lembram o sonho de José, com sol, lua e estrelas (Gênesis 37:9). A tradição católica vê nela também Maria."]},
+        {"tipo": "texto", "titulo": "A briga é antiga", "paragrafos": ["No jardim, Deus disse que o filho da mulher feriria a cabeça da serpente (Gênesis 3:15). O dragão tentou impedir e não conseguiu."]},
+        {"tipo": "verso", "ref": "Apocalipse 12:7-12"},
+        {"tipo": "cena", "de": "REV-miguel", "legenda": "Miguel e seus anjos lançam o dragão para fora do céu.", "ref": "12:7"},
+        {"tipo": "passos", "titulo": "Como os irmãos venceram", "itens": [{"ref": "12:11", "titulo": "Pelo sangue do Cordeiro", "texto": "Jesus já pagou."}, {"ref": "12:11", "titulo": "Pela palavra do testemunho", "texto": "Eles não se calaram."}, {"ref": "12:11", "titulo": "Com coragem", "texto": "Não amaram a vida mais que a Jesus."}]},
+        {"tipo": "texto", "titulo": "O acusador perdeu o lugar", "paragrafos": ["O diabo acusava os irmãos “dia e noite” (12:10). Quando a culpa já perdoada voltar à mente, lembre: ele foi lançado abaixo."]},
+        {"tipo": "texto", "titulo": "Por que tanta raiva?", "paragrafos": ["Ele sabe “que ele tem pouco tempo” (12:12). A fúria dele não é sinal de força. É de quem já perdeu."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é o dragão?", "resposta": "O diabo e Satanás (12:9)."}, {"pergunta": "Como os irmãos o venceram?", "resposta": "Pelo sangue do Cordeiro e pela palavra do testemunho (12:11)."}]}
+      ]
+    },
+    {
+      "titulo": "As duas bestas",
+      "objetivo": "Entender a marca sem medo.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 13:1-8"},
+        {"tipo": "cena", "de": "REV-besta", "legenda": "A besta sobe do mar.", "ref": "13:1"},
+        {"tipo": "texto", "titulo": "Os animais de Daniel", "paragrafos": ["Daniel viu quatro animais saindo do mar: leão, urso, leopardo e outro terrível (Daniel 7:3-7). A besta de João junta todos (13:2). Em Daniel, eles são reinos."]},
+        {"tipo": "tabela", "titulo": "Uma imitação", "colunas": ["O Cordeiro", "A besta"], "linhas": [["Foi morto e vive (5:6)", "Foi ferida e curada (13:3)"], ["Sela os seus servos (7:3)", "Marca os seus (13:16)"], ["Comprou povos (5:9)", "Domina povos (13:7)"]]},
+        {"tipo": "verso", "ref": "Apocalipse 13:11-18"},
+        {"tipo": "texto", "titulo": "A segunda besta", "paragrafos": ["Parece cordeiro e fala como dragão (13:11). Faz sinais e leva o povo a adorar a primeira. É a religião falsa a serviço do poder."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O número 666", "texto": "Naquele tempo, as letras também valiam números. Muitos estudiosos pensam que o número forma o nome do imperador Nero, que perseguiu cristãos. Outros esperam uma pessoa no futuro. Alguns manuscritos muito antigos trazem 616.", "fontes": [1, 12]},
+        {"tipo": "texto", "titulo": "E a marca?", "paragrafos": ["Uns esperam um sinal visível no futuro. Outros veem uma figura: a testa e a mão mostram o que se pensa e o que se faz, como em Deuteronômio 6:8. No texto, a marca está sempre ligada a adorar a besta (14:9)."]},
+        {"tipo": "texto", "titulo": "O que ela não é", "paragrafos": ["Ninguém recebe a marca por engano. Vacina, cartão, documento e código de barras não são adoração. Não assuste as pessoas com isso."]},
+        {"tipo": "texto", "titulo": "A pergunta certa", "paragrafos": ["Não é “qual será o chip?”. É “a quem eu adoro quando isso me custa caro?”."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde sobe a primeira besta?", "resposta": "Do mar (13:1)."}, {"pergunta": "O que o texto pede aos santos?", "resposta": "Paciência e fé (13:10)."}]}
+      ]
+    },
+    {
+      "titulo": "O Cordeiro no monte",
+      "objetivo": "Ver os fiéis e ouvir os três anjos.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 14:1-7"},
+        {"tipo": "cena", "de": "REV-siao", "legenda": "O Cordeiro está de pé no monte Sião, com os seus.", "ref": "14:1"},
+        {"tipo": "texto", "titulo": "O outro nome na testa", "paragrafos": ["Uns têm a marca da besta. Estes têm o nome do Pai (14:1). Todo mundo pertence a alguém."]},
+        {"tipo": "texto", "titulo": "Seguem o Cordeiro", "paragrafos": ["“Onde quer que ele vá” (14:4). Esta é uma das melhores descrições de um discípulo."]},
+        {"tipo": "texto", "titulo": "Virgens?", "paragrafos": ["Os profetas chamavam a idolatria de infidelidade no casamento. Muitos entendem 14:4 assim: gente que não se vendeu a outros deuses. O casamento é bom e honrado (Hebreus 13:4)."]},
+        {"tipo": "passos", "titulo": "Os três anjos", "itens": [{"ref": "14:6-7", "titulo": "Primeiro", "texto": "Temam a Deus e adorem o Criador."}, {"ref": "14:8", "titulo": "Segundo", "texto": "Babilônia caiu."}, {"ref": "14:9-11", "titulo": "Terceiro", "texto": "Não adorem a besta."}]},
+        {"tipo": "texto", "titulo": "Felizes os que morrem no Senhor", "paragrafos": ["Eles descansam, “e suas obras os seguem” (14:13). Nada do que foi feito por Jesus se perde. É um bom texto para o dia de um enterro."]},
+        {"tipo": "verso", "ref": "Apocalipse 14:14-16"},
+        {"tipo": "cena", "de": "REV-ceifa", "legenda": "A colheita da terra está madura.", "ref": "14:15"},
+        {"tipo": "texto", "titulo": "Duas colheitas", "paragrafos": ["Há a colheita do trigo (14:15-16) e a das uvas pisadas (14:18-20). Jesus contou algo parecido com o trigo e o joio (Mateus 13:30). A justiça virá na hora certa."]},
+        {"tipo": "texto", "titulo": "O sangue até os freios", "paragrafos": ["É linguagem forte de juízo, tirada dos profetas (Isaías 63:3). Mostra que o mal não ficará sem resposta."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os fiéis têm na testa?", "resposta": "O nome do Pai (14:1)."}, {"pergunta": "O que segue os que morrem no Senhor?", "resposta": "As suas obras (14:13)."}]}
+      ]
+    },
+    {
+      "titulo": "As sete taças",
+      "objetivo": "Ver o fim da paciência com o mal.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 15:1-4"},
+        {"tipo": "texto", "titulo": "Primeiro, um cântico", "paragrafos": ["Antes das taças, os vencedores cantam à beira do mar, como Israel depois de sair do Egito (Êxodo 15:1). É “o cântico de Moisés” e “o cântico do Cordeiro” (15:3)."]},
+        {"tipo": "cena", "de": "REV-tacas", "legenda": "Os anjos derramam as taças. O desenho mostra três das sete.", "ref": "16:1"},
+        {"tipo": "passos", "titulo": "As sete taças", "itens": [{"ref": "16:2", "titulo": "1ª", "texto": "Chagas."}, {"ref": "16:3", "titulo": "2ª", "texto": "O mar vira sangue."}, {"ref": "16:4", "titulo": "3ª", "texto": "Os rios viram sangue."}, {"ref": "16:8", "titulo": "4ª", "texto": "O sol queima."}, {"ref": "16:10", "titulo": "5ª", "texto": "Trevas no reino da besta."}, {"ref": "16:12", "titulo": "6ª", "texto": "O Eufrates seca."}, {"ref": "16:17", "titulo": "7ª", "texto": "“Está feito.”"}]},
+        {"tipo": "tabela", "titulo": "Trombetas e taças", "colunas": ["Trombetas", "Taças"], "linhas": [["Um terço é ferido (8:7-12)", "Tudo é ferido (16:3)"], ["Aviso", "Fim"]]},
+        {"tipo": "texto", "titulo": "Deus é justo?", "paragrafos": ["O anjo responde: “Justo és tu, Senhor” (16:5). Eles tinham derramado o sangue dos santos (16:6). Deus não perde a calma. Ele faz justiça."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Armagedom", "texto": "O nome lembra Megido, uma cidade antiga em um cruzamento de estradas, em Israel. Houve muitas batalhas naquela região. A Bíblia conta algumas, como em Juízes 5:19 e 2 Reis 23:29.", "fontes": [13]},
+        {"tipo": "texto", "titulo": "Um lugar ou uma figura?", "paragrafos": ["Alguns esperam uma batalha ali mesmo. Outros veem o nome como figura da última luta contra Deus. O texto conta a reunião (16:16), e a vitória é de Jesus (19:19-20)."]},
+        {"tipo": "texto", "titulo": "Fique acordado", "paragrafos": ["No meio da cena, Jesus fala: “Bendito é aquele que vigia” (16:15)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem é justo ao julgar?", "resposta": "O Senhor (16:5)."}, {"pergunta": "O que diz a voz na sétima taça?", "resposta": "“Está feito” (16:17)."}]}
+      ]
+    },
+    {
+      "titulo": "A queda de Babilônia",
+      "objetivo": "Não vender o coração por riqueza.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 17:1-6"},
+        {"tipo": "texto", "titulo": "A mulher e a cidade", "paragrafos": ["João vê uma mulher rica, bêbada do sangue dos santos (17:6). O anjo explica: ela é “a grande cidade” que manda nos reis (17:18)."]},
+        {"tipo": "texto", "titulo": "Que cidade é essa?", "paragrafos": ["Os primeiros leitores deviam pensar em Roma, a cidade dos sete montes (17:9). Outros pensam em Jerusalém, ou em um poder do futuro. Muitos veem também todo sistema que troca Deus por luxo e violência."]},
+        {"tipo": "texto", "titulo": "Por que Babilônia?", "paragrafos": ["Foi ela que destruiu Jerusalém e levou o povo para longe (2 Reis 25:8-11). O nome virou figura de quem luta contra Deus."]},
+        {"tipo": "verso", "ref": "Apocalipse 18:9-19"},
+        {"tipo": "cena", "de": "REV-babilonia", "legenda": "De longe, os comerciantes choram pela cidade.", "ref": "18:15"},
+        {"tipo": "texto", "titulo": "A lista de compras", "paragrafos": ["São muitas mercadorias (18:12-13). Começa com ouro e termina com “corpos e almas humanas”. Quando o lucro manda, até gente vira mercadoria."]},
+        {"tipo": "texto", "titulo": "Eles choram pelo quê?", "paragrafos": ["Não choram pelas pessoas. Choram porque “ninguém mais compra as mercadorias deles” (18:11)."]},
+        {"tipo": "texto", "titulo": "“Saí dela, povo meu!”", "paragrafos": ["Deus chama os seus para fora (18:4). Não é fugir do mundo. É não viver como Babilônia vive."]},
+        {"tipo": "texto", "titulo": "Para pensar", "paragrafos": ["Se eu perdesse tudo o que comprei, o que ainda me daria alegria?"]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus diz ao seu povo?", "resposta": "“Saí dela, povo meu!” (18:4)."}, {"pergunta": "Em quanto tempo a cidade caiu?", "resposta": "Em uma hora (18:10)."}]}
+      ]
+    },
+    {
+      "titulo": "As bodas e o Rei",
+      "objetivo": "Celebrar a vitória de Jesus.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 19:6-9"},
+        {"tipo": "cena", "de": "REV-bodas", "legenda": "A ceia da festa de casamento do Cordeiro. É uma ideia de como será.", "ref": "19:9"},
+        {"tipo": "texto", "titulo": "Aleluia", "paragrafos": ["Quer dizer “louvem ao Senhor”. No Novo Testamento, a palavra só aparece aqui, quatro vezes (19:1, 19:3, 19:4, 19:6)."]},
+        {"tipo": "texto", "titulo": "A noiva", "paragrafos": ["É o povo de Jesus (Efésios 5:25-27). O linho fino são “as justiças dos santos” (19:8). E ele foi dado a ela: é presente."]},
+        {"tipo": "texto", "titulo": "Só Deus", "paragrafos": ["João se ajoelha diante do anjo, e o anjo não deixa: “adora a Deus” (19:10). Nem anjo, nem santo, nem pastor. Só Deus."]},
+        {"tipo": "verso", "ref": "Apocalipse 19:11-16"},
+        {"tipo": "cena", "de": "REV-rei", "legenda": "Jesus vem como Rei, no cavalo branco.", "ref": "19:11"},
+        {"tipo": "tabela", "titulo": "Os nomes dele", "colunas": ["Nome", "O que diz"], "linhas": [["Fiel e Verdadeiro (19:11)", "Cumpre o que promete"], ["Palavra de Deus (19:13)", "Mostra quem Deus é"], ["Rei dos Reis (19:16)", "Está acima de todos"]]},
+        {"tipo": "texto", "titulo": "Com que arma?", "paragrafos": ["A espada sai da boca (19:15). Ele vence com a palavra. O exército dele nem luta: só o segue, vestido de branco (19:14)."]},
+        {"tipo": "texto", "titulo": "Duas vindas", "paragrafos": ["Na primeira, Jesus entrou em Jerusalém em um jumento, manso (Mateus 21:5). Aqui ele vem para julgar com justiça. É o mesmo Jesus."]},
+        {"tipo": "texto", "titulo": "Não é licença para violência", "paragrafos": ["Ninguém pode usar este texto para atacar pessoas. O juízo é de Jesus, não nosso (Romanos 12:19)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem são benditos?", "resposta": "Os chamados para a ceia do Cordeiro (19:9)."}, {"pergunta": "Que nome está escrito nele?", "resposta": "Rei dos Reis, e Senhor dos Senhores (19:16)."}]}
+      ]
+    },
+    {
+      "titulo": "Mil anos e o juízo",
+      "objetivo": "Conhecer as explicações e guardar o principal.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 20:1-6"},
+        {"tipo": "cena", "de": "REV-abismo", "legenda": "O anjo prende o dragão com uma corrente.", "ref": "20:2"},
+        {"tipo": "nota", "marca": "debate", "titulo": "Três explicações dos mil anos", "texto": "Pré-milenismo: Jesus volta antes, e depois reina mil anos na terra. Amilenismo: os mil anos são figura do tempo de agora, em que Jesus já reina. Pós-milenismo: o Evangelho traz um longo tempo de bênção, e depois Jesus volta. Quem ensina deve explicar com respeito, conforme a sua igreja crê.", "fontes": [1, 14]},
+        {"tipo": "texto", "titulo": "No que os três concordam", "paragrafos": ["Jesus volta em pessoa. Os mortos ressuscitam. O diabo perde para sempre. Deus julga com justiça."]},
+        {"tipo": "texto", "titulo": "O fim do diabo", "paragrafos": ["Ele é solto, engana de novo e é lançado no lago de fogo (20:7-10). Nem depois de preso ele muda. Mas a batalha nem chega a acontecer: desce fogo do céu (20:9)."]},
+        {"tipo": "verso", "ref": "Apocalipse 20:11-15"},
+        {"tipo": "cena", "de": "REV-juizo", "legenda": "Grandes e pequenos diante do trono branco.", "ref": "20:12"},
+        {"tipo": "tabela", "titulo": "Os livros abertos", "colunas": ["Livro", "O que há nele"], "linhas": [["Os livros das obras (20:12)", "Tudo o que cada um fez"], ["O livro da vida (20:12)", "Os nomes dos que são do Cordeiro (21:27)"]]},
+        {"tipo": "texto", "titulo": "Ninguém escapa, ninguém é esquecido", "paragrafos": ["Até o mar entrega os seus mortos (20:13). Quem sofreu injustiça em segredo será ouvido."]},
+        {"tipo": "texto", "titulo": "A morte morre", "paragrafos": ["“A morte e o Xeol foram lançados no lago de fogo” (20:14). O último inimigo acaba (1 Coríntios 15:26)."]},
+        {"tipo": "texto", "titulo": "Como ensinar isto", "paragrafos": ["Com seriedade e com lágrimas, nunca com ameaça ou prazer. E sempre com o convite de 22:17."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Que outro livro foi aberto?", "resposta": "O livro da vida (20:12)."}, {"pergunta": "O que acontece com a morte?", "resposta": "É lançada no lago de fogo (20:14)."}]}
+      ]
+    },
+    {
+      "titulo": "Tudo novo",
+      "objetivo": "Conhecer a nossa esperança.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 21:1-7"},
+        {"tipo": "cena", "de": "REV-lagrima", "legenda": "Deus limpará toda lágrima. Não haverá mais dor.", "ref": "21:4"},
+        {"tipo": "texto", "titulo": "Ele desce", "paragrafos": ["Nós não subimos até a cidade. Ela desce (21:2). “Eis que o tabernáculo de Deus está com os seres humanos” (21:3). Deus vem morar conosco."]},
+        {"tipo": "texto", "titulo": "O que acaba", "paragrafos": ["Morte, pranto, clamor e dor (21:4). E é Deus mesmo quem limpa as lágrimas, uma por uma."]},
+        {"tipo": "texto", "titulo": "E o mar?", "paragrafos": ["João diz que não havia mais mar (21:1). No livro, a besta sobe do mar (13:1). Muitos entendem assim: não haverá mais ameaça."]},
+        {"tipo": "verso", "ref": "Apocalipse 21:10-14"},
+        {"tipo": "cena", "de": "REV-jerusalem", "legenda": "A Nova Jerusalém desce do céu. É uma ideia do que João viu.", "ref": "21:10"},
+        {"tipo": "tabela", "titulo": "A cidade", "colunas": ["O que João viu", "O que ensina"], "linhas": [["12 portas com as tribos (21:12)", "O povo do Antigo Testamento está lá"], ["12 fundamentos com os apóstolos (21:14)", "O povo do Novo também"], ["Portas sempre abertas (21:25)", "Não há mais perigo"], ["Sem templo (21:22)", "Deus está em todo lugar"]]},
+        {"tipo": "texto", "titulo": "Um cubo", "paragrafos": ["Comprimento, largura e altura são iguais (21:16). O Santo dos Santos também era assim (1 Reis 6:20). A cidade inteira é o lugar da presença de Deus."]},
+        {"tipo": "texto", "titulo": "Quem entra?", "paragrafos": ["Os que estão no livro da vida do Cordeiro (21:27). Não é pelo nosso merecimento. É por ele."]},
+        {"tipo": "texto", "titulo": "Para fazer hoje", "paragrafos": ["Leia 21:4 para alguém que está de luto. Leia devagar e fique junto."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que Deus fará com as lágrimas?", "resposta": "Limpará toda lágrima (21:4)."}, {"pergunta": "Por que a cidade não tem templo?", "resposta": "Porque o templo dela é o Senhor e o Cordeiro (21:22)."}]}
+      ]
+    },
+    {
+      "titulo": "Vem, Senhor Jesus",
+      "objetivo": "Terminar a Bíblia com esperança.",
+      "blocos": [
+        {"tipo": "verso", "ref": "Apocalipse 22:1-5"},
+        {"tipo": "cena", "de": "REV-rio", "legenda": "O rio da água da vida e a árvore da vida.", "ref": "22:1"},
+        {"tipo": "tabela", "titulo": "O começo e o fim da Bíblia", "colunas": ["No começo", "No fim"], "linhas": [["O caminho da árvore é fechado (Gênesis 3:24)", "A árvore está aberta a todos (22:2)"], ["Entra a maldição (Gênesis 3:17)", "Não há mais maldição (22:3)"], ["O homem se esconde de Deus (Gênesis 3:8)", "Eles verão o rosto dele (22:4)"], ["Entra a morte (Gênesis 3:19)", "Não há mais morte (21:4)"]]},
+        {"tipo": "texto", "titulo": "Verão o rosto dele", "paragrafos": ["É a maior promessa (22:4). Não é a rua de ouro. É Deus."]},
+        {"tipo": "verso", "ref": "Apocalipse 22:16-21"},
+        {"tipo": "cena", "de": "REV-vem", "legenda": "A igreja espera a brilhante estrela da manhã.", "ref": "22:16"},
+        {"tipo": "texto", "titulo": "O último convite", "paragrafos": ["Quem tem sede pode vir e tomar “de graça da água da vida” (22:17). Depois de tantas visões, a Bíblia termina com a porta aberta."]},
+        {"tipo": "texto", "titulo": "Não acrescentar nem tirar", "paragrafos": ["É um aviso sério (22:18-19). Vale para quem inventa revelações e também para quem esconde o que não gosta."]},
+        {"tipo": "texto", "titulo": "Logo venho", "paragrafos": ["Jesus diz isso três vezes no fim (22:7, 22:12, 22:20). “Logo” não é uma data. É um jeito de viver: pronto a qualquer hora."]},
+        {"tipo": "texto", "titulo": "A resposta da igreja", "paragrafos": ["“Sim, vem, Senhor Jesus!” (22:20). Foi a última oração da Bíblia. Pode ser a sua oração hoje."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os servos de Deus verão?", "resposta": "O rosto dele (22:4)."}, {"pergunta": "Quanto custa a água da vida?", "resposta": "É de graça (22:17)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "Ligar o livro ao resto da Bíblia e preparar a aula.",
+      "blocos": [
+        {"tipo": "passos", "titulo": "Cinco temas para guardar", "itens": [{"ref": "1:18", "titulo": "Jesus vive", "texto": "Ele tem as chaves da morte."}, {"ref": "4:11", "titulo": "Deus reina", "texto": "O trono não está vazio."}, {"ref": "5:9", "titulo": "O Cordeiro salva", "texto": "Gente de toda nação."}, {"ref": "12:11", "titulo": "Perseverar", "texto": "Vencer sem negar a Jesus."}, {"ref": "21:5", "titulo": "Tudo novo", "texto": "Deus vai refazer o mundo."}]},
+        {"tipo": "tabela", "titulo": "O livro e outros textos", "colunas": ["Em Apocalipse", "Em outro livro"], "linhas": [["Filho do homem (1:13)", "Daniel 7:13"], ["O trono (4:2)", "Ezequiel 1:26"], ["As trombetas (8:7)", "Êxodo 7 a 10"], ["A besta (13:1)", "Daniel 7:3-7"], ["Novo céu (21:1)", "Isaías 65:17"], ["O rio (22:1)", "Ezequiel 47:12"]]},
+        {"tipo": "passos", "titulo": "Um estudo em oito encontros", "itens": [{"ref": "1:1-20", "titulo": "Jesus vivo", "texto": "Do que eu tenho medo?"}, {"ref": "2:1-3:22", "titulo": "Sete cartas", "texto": "Qual delas fala comigo?"}, {"ref": "4:1-5:14", "titulo": "O trono", "texto": "Quem manda na minha vida?"}, {"ref": "6:1-7:17", "titulo": "Selos e multidão", "texto": "O que eu clamo a Deus?"}, {"ref": "8:1-11:19", "titulo": "Trombetas", "texto": "Que aviso eu ouvi?"}, {"ref": "12:1-14:20", "titulo": "O dragão", "texto": "A quem eu adoro?"}, {"ref": "15:1-19:21", "titulo": "Babilônia e o Rei", "texto": "O que eu amo demais?"}, {"ref": "20:1-22:21", "titulo": "Tudo novo", "texto": "O que eu espero?"}]},
+        {"tipo": "texto", "titulo": "Com crianças", "paragrafos": ["Não use as cenas de medo. Fique com quatro: Jesus com as estrelas na mão (1:16), a multidão de todas as cores (7:9), Deus limpando as lágrimas (21:4) e o rio com a árvore (22:1-2). Cada criança desenha uma."]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Não marque datas nem dê nome de gente de hoje à besta.", "Não ensine uma explicação como se fosse a única. Diga: “há irmãos que entendem de outro jeito”.", "Não use o livro para dominar pelo medo. Ele foi escrito para consolar.", "Termine sempre em Jesus."]},
+        {"tipo": "texto", "titulo": "Chegamos ao fim", "paragrafos": ["Você passou pelos 66 livros. A Bíblia começa em um jardim e termina em uma cidade com uma árvore no meio. Do começo ao fim, Deus quer morar com o seu povo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Qual é a mensagem principal?", "resposta": "Jesus vive, reina e vai voltar para fazer tudo novo (1:18, 11:15, 21:5)."}, {"pergunta": "Que versículo guardar?", "resposta": "“Eis que eu faço novas todas as coisas” (21:5)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Book of Revelation", "url": "https://en.wikipedia.org/wiki/Book_of_Revelation"},
+    {"nome": "Wikipédia em inglês, Seven churches of Asia", "url": "https://en.wikipedia.org/wiki/Seven_churches_of_Asia"},
+    {"nome": "Wikipédia em inglês, Polycarp", "url": "https://en.wikipedia.org/wiki/Polycarp"},
+    {"nome": "Wikipédia em inglês, Smyrna", "url": "https://en.wikipedia.org/wiki/Smyrna"},
+    {"nome": "Wikipédia em inglês, Pergamon Altar", "url": "https://en.wikipedia.org/wiki/Pergamon_Altar"},
+    {"nome": "Wikipédia em inglês, Pergamon", "url": "https://en.wikipedia.org/wiki/Pergamon"},
+    {"nome": "Wikipédia em inglês, Thyatira", "url": "https://en.wikipedia.org/wiki/Thyatira"},
+    {"nome": "Wikipédia em inglês, Sardis", "url": "https://en.wikipedia.org/wiki/Sardis"},
+    {"nome": "Wikipédia em inglês, Alaşehir (Philadelphia)", "url": "https://en.wikipedia.org/wiki/Alaşehir"},
+    {"nome": "Wikipédia em inglês, Laodicea on the Lycus", "url": "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus"},
+    {"nome": "Wikipédia em inglês, Four Horsemen of the Apocalypse", "url": "https://en.wikipedia.org/wiki/Four_Horsemen_of_the_Apocalypse"},
+    {"nome": "Wikipédia em inglês, Number of the beast", "url": "https://en.wikipedia.org/wiki/Number_of_the_beast"},
+    {"nome": "Wikipédia em inglês, Tel Megiddo", "url": "https://en.wikipedia.org/wiki/Tel_Megiddo"},
+    {"nome": "Wikipédia em inglês, Millennialism", "url": "https://en.wikipedia.org/wiki/Millennialism"}
+  ]
+}
