@@ -1,0 +1,119 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é o livro de Baruque, quem foi Baruque e por que o livro está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-escriba", "legenda": "Jeremias fala, e Baruque escreve.", "ref": "1"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["Baruque é um livro curto, de 6 capítulos. Fala do povo de Judá levado para a Babilônia. Tem uma confissão de pecados, um poema sobre a sabedoria, palavras de consolo e uma carta contra os ídolos."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["Baruque é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "texto", "titulo": "Quem foi Baruque", "paragrafos": ["Baruque aparece nos 66 livros, no livro de Jeremias. Era o escriba e amigo do profeta. Jeremias ditava, e ele escrevia num rolo (Jeremias 36:4).", "O rei Jeoaquim cortou e queimou o rolo (Jeremias 36:23). Então os dois escreveram tudo outra vez (Jeremias 36:32)."]},
+        {"tipo": "passos", "titulo": "Como o livro está montado", "itens": [{"ref": "1", "titulo": "A leitura", "texto": "O livro é lido na Babilônia e enviado a Jerusalém."}, {"ref": "1-3", "titulo": "A confissão", "texto": "O povo reconhece o pecado e pede misericórdia."}, {"ref": "3-4", "titulo": "A fonte da sabedoria", "texto": "Um poema: só Deus conhece o caminho dela."}, {"ref": "4-5", "titulo": "A volta", "texto": "Jerusalém chora como mãe e depois se alegra."}, {"ref": "6", "titulo": "A carta", "texto": "Um aviso contra os ídolos, em nome de Jeremias."}]},
+        {"tipo": "mapa", "titulo": "De Jerusalém à Babilônia", "area": [32.5, 29.5, 47, 38], "rotas": [{"nome": "Caminho provável dos cativos", "cor": "#a3271f", "pontos": [[35.23, 31.78], [36.3, 33.5], [36.75, 35.13], [37.2, 36.2], [38.4, 35.9], [40.2, 35.2], [42, 34.3], [43.4, 33.3], [44.42, 32.54]]}], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "d"}, {"nome": "Babilônia", "em": [44.42, 32.54], "lado": "b"}], "nota": "O livro não descreve o caminho. O mapa mostra a rota mais usada na época, que contornava o deserto."},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "597 a.C.", "nome": "Primeira grande leva de cativos vai para a Babilônia (2 Reis 24:14-15)"}, {"quando": "587 a.C.", "nome": "Jerusalém e o templo são queimados (2 Reis 25:8-9)"}, {"quando": "539 a.C.", "nome": "A Babilônia cai, e os persas deixam os judeus voltar (Esdras 1:2-3)"}, {"quando": "200 a 100 a.C.", "nome": "Época em que muitos estudiosos acham que o livro foi escrito"}, {"quando": "177", "nome": "Primeira vez que um escritor cristão cita o livro"}], "nota": "As datas são aproximadas."},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Baruque quem escreveu?", "texto": "O livro leva o nome dele, e assim se acreditou por muito tempo. Os estudiosos de hoje pensam que foi outro autor, séculos depois, porque o texto se parece com Daniel e com Eclesiástico.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro ligado a Jeremias", "texto": "Antigos escritores cristãos citavam trechos de Baruque como se fossem de Jeremias. O Concílio de Trento confirmou o livro para a Igreja Católica em 1546.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Baruque faz parte dos 66 livros?", "resposta": "O homem Baruque aparece em Jeremias. O livro com o nome dele não faz parte dos 66. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Que trabalho Baruque fazia?", "resposta": "Escrevia o que Jeremias ditava (Jeremias 36:4)."}, {"pergunta": "Onde estava o povo neste livro?", "resposta": "No cativeiro da Babilônia."}]}
+      ]
+    },
+    {
+      "titulo": "A leitura",
+      "objetivo": "acompanhar o dia em que o livro é lido para os cativos.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-leitura", "legenda": "Baruque lê o livro para o povo, perto do rio, na Babilônia.", "ref": "1"},
+        {"tipo": "texto", "titulo": "Todos vieram ouvir", "paragrafos": ["O capítulo 1 conta que Baruque leu o livro na Babilônia. Estavam lá o rei Jeconias, que era prisioneiro, os príncipes, os anciãos e todo o povo, do menor ao maior.", "Eles moravam perto de um rio que o livro chama de Sud. Quando ouviram, choraram, jejuaram e oraram."]},
+        {"tipo": "cena", "de": "BAR-coleta", "legenda": "Cada um dá o que pode para ajudar Jerusalém.", "ref": "1"},
+        {"tipo": "texto", "titulo": "Uma coleta para Jerusalém", "paragrafos": ["Cada um deu conforme podia. O dinheiro foi mandado a Jerusalém para comprar ofertas para o altar do Senhor. O livro foi junto, para ser lido nos dias de festa."]},
+        {"tipo": "texto", "titulo": "Orem pelo rei", "paragrafos": ["Os cativos pedem também uma oração pela vida de Nabucodonosor, o rei que os prendeu. Querem viver em paz naquela terra.", "Isso combina com a carta de Jeremias aos cativos: “buscai a paz da cidade para onde eu vos levei, e orai por ela” (Jeremias 29:7)."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em Baruque", "Nos 66 livros"], "linhas": [["Baruque lê o livro para o povo (capítulo 1)", "Baruque lê o rolo na casa do Senhor (Jeremias 36:10)"], ["O povo chora perto do rio (capítulo 1)", "“Junto aos rios da Babilônia” (Salmos 137:1)"], ["Orar pelo rei (capítulo 1)", "Orar pelos reis e autoridades (1 Timóteo 2:1-2)"], ["Os utensílios de prata voltam (capítulo 1)", "Ciro devolve os utensílios, anos depois (Esdras 1:7)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Baruque esteve na Babilônia?", "texto": "O livro de Jeremias diz que ele foi levado para o Egito (Jeremias 43:6-7). Uma tradição antiga diz que morreu lá. Outras dizem que depois foi para a Babilônia.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o povo fez ao ouvir o livro?", "resposta": "Chorou, jejuou e orou."}, {"pergunta": "Quanto cada um deu?", "resposta": "O que podia."}, {"pergunta": "Por quem os cativos pediram oração?", "resposta": "Pelo rei da Babilônia e pelo filho dele, e também por si mesmos."}]}
+      ]
+    },
+    {
+      "titulo": "A confissão",
+      "objetivo": "aprender com um povo que reconhece o próprio pecado.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-ruinas", "legenda": "A cidade destruída, e o povo de luto.", "ref": "2"},
+        {"tipo": "texto", "titulo": "Sem desculpas", "paragrafos": ["A oração vai do capítulo 1 ao 3. O povo não culpa os outros. Diz que Deus é justo e que a vergonha é deles: dos reis, dos sacerdotes, dos profetas e dos pais.", "Eles dizem que Deus avisou pelos profetas, mas ninguém quis ouvir."]},
+        {"tipo": "cena", "de": "BAR-oracao", "legenda": "De joelhos, o povo pede misericórdia.", "ref": "2"},
+        {"tipo": "passos", "titulo": "Os passos da oração", "itens": [{"ref": "1", "titulo": "Reconhecer", "texto": "Nós pecamos e não ouvimos a voz do Senhor."}, {"ref": "2", "titulo": "Lembrar", "texto": "Foi Deus quem tirou o povo do Egito com mão forte."}, {"ref": "2", "titulo": "Pedir", "texto": "Livra-nos por amor de ti, não porque somos bons."}, {"ref": "2", "titulo": "Confiar", "texto": "Deus prometeu trazer o povo de volta e fazer uma aliança que não acaba."}, {"ref": "3", "titulo": "Louvar", "texto": "Mesmo no cativeiro, queremos louvar o teu nome."}]},
+        {"tipo": "texto", "titulo": "Um coração que ouve", "paragrafos": ["No capítulo 2, Deus promete dar ao povo um coração e ouvidos que escutam. Nos 66 livros, há uma promessa parecida em Jeremias: Deus escreverá a sua lei no coração deles (Jeremias 31:33)."]},
+        {"tipo": "tabela", "titulo": "Compare com a oração de Daniel", "colunas": ["Em Baruque", "Nos 66 livros"], "linhas": [["A justiça é de Deus, e a vergonha é nossa (capítulos 1 e 2)", "“A ti, Senhor, pertence a justiça” (Daniel 9:7)"], ["Nós pecamos (capítulo 2)", "“Nós pecamos, cometemos maldade” (Daniel 9:5)"], ["Abre os olhos e vê (capítulo 2)", "“Abre teus olhos, e olha” (Daniel 9:18)"], ["Não pedimos porque somos justos (capítulo 2)", "Pedimos por tuas muitas misericórdias (Daniel 9:18)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um mosaico da Bíblia", "texto": "Um estudioso chamou esta parte de mosaico de passagens da Bíblia. O autor junta frases já conhecidas para formar uma nova oração.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "A oração dos mortos de Israel", "texto": "No capítulo 3, o texto grego pede que Deus ouça a oração “dos mortos de Israel”. Muitos estudiosos acham que foi erro de tradução. Em hebraico, “mortos” e “homens” se escrevem com as mesmas letras neste caso. O sentido seria “a oração dos homens de Israel”.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Para nós", "paragrafos": ["A Bíblia promete: “Se confessarmos nossos pecados, ele é fiel e justo para nos perdoar” (1 João 1:9)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A quem o povo culpa?", "resposta": "A si mesmo."}, {"pergunta": "Que oração dos 66 livros é muito parecida?", "resposta": "A de Daniel 9."}, {"pergunta": "O que Deus promete a quem confessa?", "resposta": "Perdoar e purificar (1 João 1:9)."}]}
+      ]
+    },
+    {
+      "titulo": "A fonte",
+      "objetivo": "seguir o poema que pergunta onde está a sabedoria.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-fonte", "legenda": "O povo deixou a fonte da sabedoria.", "ref": "3"},
+        {"tipo": "texto", "titulo": "Por que estamos aqui?", "paragrafos": ["No meio do capítulo 3, o tom muda. Agora é um poema. Ele pergunta: Israel, por que você envelhece em terra estranha? E responde: porque deixou a fonte da sabedoria."]},
+        {"tipo": "cena", "de": "BAR-tesouro", "legenda": "Os poderosos juntaram prata e ouro, mas passaram.", "ref": "3"},
+        {"tipo": "passos", "titulo": "Quem não a encontrou", "itens": [{"ref": "3", "titulo": "Os príncipes", "texto": "Tinham poder e muito ouro. Desapareceram, e outros ficaram no lugar."}, {"ref": "3", "titulo": "Os comerciantes", "texto": "Viajaram por muitas terras, mas não acharam o caminho."}, {"ref": "3", "titulo": "Os gigantes antigos", "texto": "Eram altos e bons de guerra. Morreram por falta de juízo."}, {"ref": "3", "titulo": "Os viajantes", "texto": "Ninguém subiu ao céu nem atravessou o mar para trazê-la."}]},
+        {"tipo": "cena", "de": "BAR-estrelas", "legenda": "Deus chama as estrelas, e elas respondem: aqui estamos.", "ref": "3"},
+        {"tipo": "texto", "titulo": "Só Deus conhece o caminho", "paragrafos": ["Quem conhece a sabedoria é aquele que fez a terra e manda a luz. As estrelas ficam nos seus postos. Quando ele chama, elas respondem “aqui estamos” e brilham com alegria.", "Foi ele quem deu a sabedoria a Israel. O capítulo 4 explica que ela está no livro dos mandamentos de Deus. Quem a guarda vive."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em Baruque", "Nos 66 livros"], "linhas": [["Quem achou o lugar da sabedoria? (capítulo 3)", "“Onde se achará a sabedoria?” (Jó 28:12)"], ["Só Deus conhece o caminho (capítulo 3)", "“Deus entende o caminho dela” (Jó 28:23)"], ["Quem subiu ao céu ou passou o mar? (capítulo 3)", "A palavra não está no céu nem além do mar (Deuteronômio 30:12-13)"], ["Deus chama as estrelas (capítulo 3)", "Chama todas pelo nome (Isaías 40:26)"]]},
+        {"tipo": "texto", "titulo": "Um cuidado", "paragrafos": ["O capítulo 3 termina dizendo que a sabedoria apareceu na terra e viveu com as pessoas. A frase seguinte diz que ela é o livro dos mandamentos. Não confunda com João 1:14, que fala de Jesus: a Palavra se fez carne e habitou entre nós."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o povo estava em terra estranha?", "resposta": "Porque deixou a fonte da sabedoria."}, {"pergunta": "O que as estrelas respondem?", "resposta": "“Aqui estamos.”"}, {"pergunta": "Que livro dos 66 faz a mesma pergunta?", "resposta": "Jó, no capítulo 28."}]}
+      ]
+    },
+    {
+      "titulo": "A volta",
+      "objetivo": "ver Jerusalém passar do choro à alegria.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-mae", "legenda": "Jerusalém, como uma mãe, vê os filhos serem levados.", "ref": "4"},
+        {"tipo": "texto", "titulo": "A cidade fala como mãe", "paragrafos": ["No capítulo 4, Jerusalém fala como uma viúva. Ela criou os filhos com alegria e os viu partir com choro. Tirou a roupa de festa e vestiu pano de luto.", "Mas não perde a esperança. Quatro vezes o poema diz ao povo ou à cidade: coragem!"]},
+        {"tipo": "cena", "de": "BAR-veste", "legenda": "Jerusalém tira a roupa de luto e recebe roupa nova e coroa.", "ref": "5"},
+        {"tipo": "texto", "titulo": "Troque de roupa", "paragrafos": ["No capítulo 5, a ordem muda. Jerusalém deve tirar o luto e vestir a justiça de Deus. Ele lhe dá um nome novo: Paz da Justiça e Glória da Piedade."]},
+        {"tipo": "cena", "de": "BAR-volta", "legenda": "Os filhos voltam por um caminho plano e com sombra.", "ref": "5"},
+        {"tipo": "texto", "titulo": "O caminho aplainado", "paragrafos": ["Jerusalém olha para o leste e vê os filhos chegando. Eles saíram a pé, levados por inimigos. Voltam com honra. Deus abaixa os montes, enche os vales e manda as árvores darem sombra."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em Baruque", "Nos 66 livros"], "linhas": [["A mãe chora pelos filhos (capítulo 4)", "Deus não se esquece, ainda que a mãe se esqueça (Isaías 49:15)"], ["Olhe e veja seus filhos (capítulos 4 e 5)", "“Levanta teus olhos em redor, e vê” (Isaías 60:4)"], ["Vista a justiça de Deus (capítulo 5)", "“Me cobriu com a capa da justiça” (Isaías 61:10)"], ["Montes abaixados e vales cheios (capítulo 5)", "Todo vale será levantado (Isaías 40:4)"], ["Partiram com choro e voltam com alegria (capítulo 4)", "Semeiam com lágrimas e colhem com júbilo (Salmos 126:5)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Voltaram todos?", "texto": "Não. Depois que os persas venceram a Babilônia, uma parte voltou para Judá. Outra parte continuou vivendo na Mesopotâmia, e ali houve comunidades judaicas até tempos recentes.", "fontes": [4]},
+        {"tipo": "texto", "titulo": "O mesmo caminho no Evangelho", "paragrafos": ["Isaías fala de um caminho preparado para o Senhor. Lucas usa essas palavras para falar de João Batista, que preparou o caminho de Jesus (Lucas 3:4-5)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem Jerusalém se compara?", "resposta": "Com uma mãe viúva."}, {"pergunta": "O que ela troca?", "resposta": "A roupa de luto pela roupa da justiça de Deus."}, {"pergunta": "Que profeta dos 66 livros fala do caminho aplainado?", "resposta": "Isaías (Isaías 40:4)."}]}
+      ]
+    },
+    {
+      "titulo": "A carta",
+      "objetivo": "entender o aviso do capítulo 6 contra os ídolos.",
+      "blocos": [
+        {"tipo": "cena", "de": "BAR-carta", "legenda": "Antes da viagem, os cativos recebem uma carta.", "ref": "6"},
+        {"tipo": "texto", "titulo": "Uma carta em nome de Jeremias", "paragrafos": ["O capítulo 6 se apresenta como cópia de uma carta de Jeremias para os que iam ser levados à Babilônia. Em muitas Bíblias ortodoxas, ela é um livro separado.", "O assunto é um só: vocês verão imagens de prata, ouro e madeira. Não tenham medo delas."]},
+        {"tipo": "cena", "de": "BAR-andor", "legenda": "Os ídolos são carregados nos ombros, porque não andam.", "ref": "6"},
+        {"tipo": "cena", "de": "BAR-poeira", "legenda": "Poeira, morcegos e aves pousam na imagem, e ela não sente.", "ref": "6"},
+        {"tipo": "passos", "titulo": "Por que não são deuses, segundo a carta", "itens": [{"ref": "6", "titulo": "Não andam", "texto": "Precisam ser carregados. Se caem, não se levantam."}, {"ref": "6", "titulo": "Não se limpam", "texto": "Alguém tem de tirar a poeira e a ferrugem."}, {"ref": "6", "titulo": "Não se defendem", "texto": "Os sacerdotes trancam as portas por medo de ladrão."}, {"ref": "6", "titulo": "Não ajudam", "texto": "Não curam o cego nem têm pena da viúva e do órfão."}]},
+        {"tipo": "cena", "de": "BAR-espantalho", "legenda": "O ídolo é como um espantalho na plantação de pepinos.", "ref": "6"},
+        {"tipo": "texto", "titulo": "O espantalho", "paragrafos": ["A carta usa comparações simples e até engraçadas. O ídolo é como um espantalho que não guarda nada. Uma porta é mais útil, porque ao menos protege a casa."]},
+        {"tipo": "cena", "de": "BAR-relampago", "legenda": "O relâmpago, o vento e as nuvens obedecem a Deus.", "ref": "6"},
+        {"tipo": "texto", "titulo": "A criação obedece", "paragrafos": ["O sol, a lua, o relâmpago, o vento e as nuvens cumprem o que Deus manda. Os ídolos não fazem nada disso. Por isso a carta repete várias vezes: não tenham medo deles."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em Baruque", "Nos 66 livros"], "linhas": [["Como um espantalho (capítulo 6)", "“São como espantalhos numa plantação” (Jeremias 10:5)"], ["Carregados nos ombros (capítulo 6)", "Sobre os ombros o carregam (Isaías 46:7)"], ["Não falam nem veem (capítulo 6)", "“Têm boca, mas não falam” (Salmos 115:5)"], ["Sete gerações de cativeiro (capítulo 6)", "Setenta anos (Jeremias 29:10)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Foi Jeremias quem escreveu?", "texto": "Quase todos os estudiosos de hoje acham que não. Jeremias mandou mesmo uma carta aos cativos (Jeremias 29:1). Esta outra parece ter sido escrita bem depois, em nome dele. As “sete gerações”, no lugar dos setenta anos, são uma das razões.", "fontes": [3]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um pedaço muito antigo", "texto": "Um fragmento desta carta, em grego, foi achado em Qumran, perto do mar Morto. É do século 1 antes de Cristo.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que os ídolos são carregados?", "resposta": "Porque não andam."}, {"pergunta": "Com que a carta compara o ídolo?", "resposta": "Com um espantalho."}, {"pergunta": "O que Paulo diz do ídolo?", "resposta": "Que ele nada é, e que só há um Deus (1 Coríntios 8:4)."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["Baruque mostra um povo que perdeu tudo e volta para Deus. Primeiro confessa. Depois procura a sabedoria. Então recebe consolo. Esses temas também estão nos 66 livros."]},
+        {"tipo": "tabela", "titulo": "Onde ler isso nos 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Confessar o pecado", "Daniel 9:5 e 1 João 1:9"], ["Buscar a sabedoria", "Tiago 1:5"], ["Esperar em Deus na dor", "Lamentações 3:22-23"], ["A volta do cativeiro", "Esdras 1:2-3"], ["Fugir dos ídolos", "1 João 5:21"]]},
+        {"tipo": "texto", "titulo": "Pontos que pedem cuidado", "paragrafos": ["O autor: não diga que é certo que Baruque escreveu este livro, nem que Jeremias escreveu a carta. A maioria dos estudiosos pensa que não.", "O tempo do cativeiro: a carta fala em sete gerações. Na nossa Bíblia, Jeremias fala em setenta anos (Jeremias 29:10). Fique com o que está em Jeremias.", "Os mortos: a frase sobre a oração dos mortos, no capítulo 3, não serve de base para ensinar que os mortos oram por nós. O próprio texto é discutido."]},
+        {"tipo": "texto", "titulo": "Respeito ao falar de ídolos", "paragrafos": ["A carta zomba das imagens da Babilônia. Ao ensinar, fale da mensagem sem zombar de pessoas de outra religião. O ídolo também pode ser o dinheiro ou outra coisa que toma o lugar de Deus (Colossenses 3:5)."]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que Baruque não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Apresente o homem (10 minutos)", "texto": "Leiam Jeremias 36:4 e contem a história do rolo queimado."}, {"titulo": "Compare (15 minutos)", "texto": "Leiam Daniel 9:5 e Isaías 40:4. Depois mostre no app a confissão e a volta. O que é parecido?"}, {"titulo": "Converse e ore (10 minutos)", "texto": "Pergunte: o que eu preciso confessar hoje? Terminem com 1 João 1:9."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é o trecho. Não use este livro como base de doutrina. Fale com respeito de quem o recebe como parte da Bíblia. Se surgir uma dúvida, converse com o pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "Quantos anos de cativeiro Jeremias anunciou?", "resposta": "Setenta (Jeremias 29:10)."}, {"pergunta": "Que versículo encerra bem a aula?", "resposta": "1 João 1:9, sobre confessar e ser perdoado."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Livro de Baruque", "url": "https://en.wikipedia.org/wiki/Book_of_Baruch"},
+    {"nome": "Wikipédia em inglês, Baruque, filho de Nerias", "url": "https://en.wikipedia.org/wiki/Baruch_ben_Neriah"},
+    {"nome": "Wikipédia em inglês, Carta de Jeremias", "url": "https://en.wikipedia.org/wiki/Letter_of_Jeremiah"},
+    {"nome": "Wikipédia em inglês, Cativeiro da Babilônia", "url": "https://en.wikipedia.org/wiki/Babylonian_captivity"}
+  ]
+}
