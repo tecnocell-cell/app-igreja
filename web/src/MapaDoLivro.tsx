@@ -41,7 +41,7 @@ export function ConteudoDoMapa({ mapas, livro, nome, abrir }: { mapas: Mapas; li
           <p className="mapa-frase">{m.frase}</p>
         </div>
       </div>
-      {DEUTEROCANONICOS[livro] && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro {DEUTEROCANONICOS[livro].doNome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
+      {DEUTEROCANONICOS[livro] && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro {DEUTEROCANONICOS[livro].doNome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.{livro === "SIR" && <> <strong>Não confunda com Eclesiastes</strong>, que é outro livro e está entre os 66.</>}</p>}
       <div className="mapa-blocos">
         <section><h3>Panorama</h3><p>{m.panorama}</p></section>
         <section><h3>Autor e época</h3><p>{m.autor}</p></section>
