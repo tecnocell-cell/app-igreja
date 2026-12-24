@@ -16,7 +16,7 @@ const elos = (x, y, n, passo) => repetir(n, (i) => `<ellipse cx="${x + i * passo
 const ABRAAO = { tunica: "#cdbb95", manto: "#7c4a3a", pano: "#eadfc6", barba: "#d9d4c8" };
 const SARA = { tunica: "#ecd6c6", manto: "#8a5a78", pano: "#d8c6dc", barba: "" };
 /** Candelabro de sete lâmpadas, de ouro. */
-const candelabro = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-20 0H20L12 -10H-12z" fill="#d99a1e"/><path d="M0 -6V-120M-20 -120Q-20 -76 0 -76Q20 -76 20 -120M-40 -120Q-40 -56 0 -56Q40 -56 40 -120M-60 -120Q-60 -36 0 -36Q60 -36 60 -120" stroke="#e0a92e" stroke-width="7" fill="none"/>${repetir(7, (i) => `<path d="M${-69 + i * 20} -120h18l-4 8h-10z" fill="#f3cf6a"/><path d="M${-60 + i * 20} -140q9 12 0 20q-9 -8 0 -20z" fill="#ffd257"/>`)}</g>`;
+export const candelabro = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-20 0H20L12 -10H-12z" fill="#d99a1e"/><path d="M0 -6V-120M-20 -120Q-20 -76 0 -76Q20 -76 20 -120M-40 -120Q-40 -56 0 -56Q40 -56 40 -120M-60 -120Q-60 -36 0 -36Q60 -36 60 -120" stroke="#e0a92e" stroke-width="7" fill="none"/>${repetir(7, (i) => `<path d="M${-69 + i * 20} -120h18l-4 8h-10z" fill="#f3cf6a"/><path d="M${-60 + i * 20} -140q9 12 0 20q-9 -8 0 -20z" fill="#ffd257"/>`)}</g>`;
 /** Cortina azul, roxa e vermelha, com franjas de ouro. */
 const veu = (x, y, larg, alt) => `<path d="M${x} ${y}h${larg}v${alt}h-${larg}z" fill="#2f5c96"/>${repetir(Math.floor(larg / 36), (i) => `<path d="M${x + i * 36} ${y}h12v${alt}h-12z" fill="#7a3f8c"/><path d="M${x + 12 + i * 36} ${y}h9v${alt}h-9z" fill="#a8322a"/>`)}<path d="M${x - 8} ${y - 8}h${larg + 16}v12h-${larg + 16}z" fill="#e0a92e"/>`;
 /** Tábuas cobertas de ouro. */

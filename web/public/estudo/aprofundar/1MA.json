@@ -1,0 +1,159 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é 1 Macabeus, de que época ele fala e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-alexandre", "legenda": "Alexandre, o rei da Macedônia, com o seu exército.", "ref": "1"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["1 Macabeus é um livro de história, com 16 capítulos. Conta como um rei proibiu a fé dos judeus e como a família de um sacerdote lutou contra ele.", "A história se passa entre o Antigo e o Novo Testamento, mais de 130 anos antes de Jesus nascer."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["1 Macabeus é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "texto", "titulo": "Como tudo começou", "paragrafos": ["O capítulo 1 lembra Alexandre, que venceu os persas e conquistou muitas terras. Quando ele morreu, os seus generais dividiram o reino. De um desses reinos veio Antíoco Epifânio, o rei que perseguiu os judeus."]},
+        {"tipo": "passos", "titulo": "Quem conduz a história", "itens": [{"ref": "1-2", "titulo": "Matatias", "texto": "O velho sacerdote que disse não ao rei."}, {"ref": "3-9", "titulo": "Judas Macabeu", "texto": "O filho que comandou a luta e recuperou o templo."}, {"ref": "9-12", "titulo": "Jônatas", "texto": "O irmão que usou a luta e os acordos."}, {"ref": "13-16", "titulo": "Simão", "texto": "O irmão que conseguiu a liberdade do país."}]},
+        {"tipo": "mapa", "titulo": "Os lugares do livro", "area": [33.5, 31.15, 36.7, 33.15], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "b"}, {"nome": "Modin", "em": [34.99, 31.93], "lado": "c"}, {"nome": "Jope", "em": [34.75, 32.05], "lado": "e"}, {"nome": "Bete-Zur", "em": [35.09, 31.59], "lado": "e"}, {"nome": "Jericó", "em": [35.44, 31.87], "lado": "d"}, {"nome": "Ptolemaida", "em": [35.07, 32.92], "lado": "d"}], "nota": "Modin era a cidade da família de Matatias. Ptolemaida é a cidade que em Atos 21:7 também aparece com esse nome."},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "175 a.C.", "nome": "Antíoco Epifânio começa a reinar", "ref": "1"}, {"quando": "167 a.C.", "nome": "O culto dos judeus é proibido, e a revolta começa", "ref": "1-2"}, {"quando": "164 a.C.", "nome": "O templo é purificado e dedicado de novo", "ref": "4"}, {"quando": "160 a.C.", "nome": "Judas morre em batalha", "ref": "9"}, {"quando": "142 a.C.", "nome": "Simão consegue a liberdade do país", "ref": "13"}, {"quando": "134 a.C.", "nome": "Simão é morto por traição", "ref": "16"}], "nota": "As datas são aproximadas."},
+        {"tipo": "nota", "marca": "historia", "titulo": "De onde vem o nome Macabeu", "texto": "No livro, só Judas tem esse apelido. Ele costuma ser explicado como “martelo”, mas ninguém sabe com certeza. Séculos depois, o nome passou para todo o grupo.", "fontes": [1, 5]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem escreveu", "texto": "O autor não diz o nome. Deve ter escrito na Judeia, antes de 63 a.C., provavelmente em hebraico. O texto hebraico se perdeu, e ficou a tradução grega.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "1 Macabeus faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Em que época a história acontece?", "resposta": "Entre o Antigo e o Novo Testamento."}, {"pergunta": "Quem é chamado de Macabeu no livro?", "resposta": "Judas, filho de Matatias."}]}
+      ]
+    },
+    {
+      "titulo": "A proibição",
+      "objetivo": "entender o que o rei Antíoco fez em Jerusalém.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-saque", "legenda": "O rei leva o candelabro e os tesouros do templo.", "ref": "1"},
+        {"tipo": "texto", "titulo": "O templo é saqueado", "paragrafos": ["Na volta de uma guerra no Egito, Antíoco entrou no templo de Jerusalém. Levou o altar de ouro, o candelabro, a mesa dos pães, o véu e a prata.", "Dois anos depois, mandou um oficial que falou de paz e atacou a cidade de surpresa. Os inimigos fizeram uma fortaleza ao lado do templo."]},
+        {"tipo": "texto", "titulo": "Todos iguais", "paragrafos": ["O rei mandou que todos os povos deixassem os seus costumes e fossem um só. Alguns judeus aceitaram. Outros já queriam viver como os gregos e tinham construído um ginásio em Jerusalém."]},
+        {"tipo": "cena", "de": "1MA-livros", "legenda": "Os livros da Lei são rasgados e queimados.", "ref": "1"},
+        {"tipo": "passos", "titulo": "O que foi proibido", "itens": [{"ref": "1", "titulo": "Os sacrifícios", "texto": "No altar do Senhor puseram um altar a outro deus."}, {"ref": "1", "titulo": "O sábado e as festas", "texto": "Quem guardasse o dia de descanso era castigado."}, {"ref": "1", "titulo": "A circuncisão", "texto": "Mães e filhos morreram por causa disso."}, {"ref": "1", "titulo": "Os livros da Lei", "texto": "Eram rasgados e queimados. Quem tivesse um podia morrer."}]},
+        {"tipo": "texto", "titulo": "Os que não cederam", "paragrafos": ["O capítulo termina com respeito por muitos que preferiram morrer a abandonar a aliança com Deus."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["Alexandre e a divisão do reino (capítulo 1)", "O reino repartido aos quatro ventos (Daniel 11:4)"], ["Uma abominação posta sobre o altar (capítulo 1)", "“Porão uma abominação assoladora” (Daniel 11:31)"], ["O santuário profanado (capítulo 1)", "“Profanaram teu santo Templo” (Salmos 79:1)"], ["Preferem morrer a adorar outros deuses (capítulo 1)", "“Não serviremos a teus deuses” (Daniel 3:18)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Por que o rei fez isso?", "texto": "Não se sabe ao certo. Os reis gregos costumavam deixar os judeus em paz. Alguns historiadores pensam que Antíoco tomou uma briga entre sacerdotes por uma revolta contra ele.", "fontes": [2]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O rei de dois apelidos", "texto": "Epifânio era o seu título, e quer dizer que nele um deus se mostrava. Alguns trocavam uma letra e o chamavam de Epimanes, “o louco”.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o rei levou do templo?", "resposta": "O altar de ouro, o candelabro, a mesa e os tesouros."}, {"pergunta": "O que acontecia com os livros da Lei?", "resposta": "Eram rasgados e queimados."}, {"pergunta": "Que livro dos 66 fala da abominação assoladora?", "resposta": "Daniel. Jesus também a cita em Mateus 24:15."}]}
+      ]
+    },
+    {
+      "titulo": "A recusa",
+      "objetivo": "ver como Matatias responde à ordem do rei.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-matatias", "legenda": "Matatias se recusa a obedecer à ordem do rei.", "ref": "2"},
+        {"tipo": "texto", "titulo": "Eu e meus filhos", "paragrafos": ["Matatias era sacerdote e morava em Modin. Tinha cinco filhos: João, Simão, Judas, Eleazar e Jônatas. Os oficiais do rei prometeram prata, ouro e honra se ele fizesse o sacrifício.", "Ele respondeu em voz alta: ainda que todos obedeçam ao rei, eu e meus filhos ficaremos na aliança dos nossos pais."]},
+        {"tipo": "texto", "titulo": "A revolta", "paragrafos": ["Um homem foi sacrificar no altar do rei. Matatias, cheio de ira, matou esse homem e o oficial. Depois derrubou o altar e fugiu com os filhos para as montanhas."]},
+        {"tipo": "cena", "de": "1MA-caverna", "legenda": "Famílias inteiras se escondem no deserto.", "ref": "2"},
+        {"tipo": "texto", "titulo": "O dia de sábado", "paragrafos": ["Muitos se esconderam no deserto. Foram atacados num sábado e não quiseram lutar nesse dia. Morreram cerca de mil pessoas.", "Matatias e os amigos choraram por eles. Então decidiram: se nos atacarem no sábado, vamos nos defender."]},
+        {"tipo": "cena", "de": "1MA-conselho", "legenda": "Matatias, perto da morte, aconselha os filhos.", "ref": "2"},
+        {"tipo": "texto", "titulo": "As últimas palavras", "paragrafos": ["Antes de morrer, Matatias lembrou os homens de fé: Abraão, José, Fineias, Josué, Calebe, Davi, Elias, os três amigos na fornalha e Daniel. Quem confia em Deus não fica sem força, disse ele."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["Não obedecer à ordem do rei (capítulo 2)", "“É mais necessário obedecer a Deus” (Atos 5:29)"], ["A lista dos antigos (capítulo 2)", "A lista da fé (Hebreus 11)"], ["Defender-se no sábado (capítulo 2)", "“O sábado foi feito por causa do ser humano” (Marcos 2:27)"], ["Escondidos em cavernas (capítulo 2)", "Em desertos, montanhas e cavernas (Hebreus 11:38)"]]},
+        {"tipo": "texto", "titulo": "Um cuidado", "paragrafos": ["O livro elogia Matatias por matar. Os apóstolos também disseram não às autoridades, mas não feriram ninguém. Jesus mandou guardar a espada (Mateus 26:52). A recusa de Matatias pode ser exemplo. A violência dele, não."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que os oficiais ofereceram a Matatias?", "resposta": "Prata, ouro e a amizade do rei."}, {"pergunta": "O que ele respondeu?", "resposta": "Que ficaria na aliança dos pais, com os filhos."}, {"pergunta": "O que os apóstolos disseram às autoridades?", "resposta": "Que é mais necessário obedecer a Deus (Atos 5:29)."}]}
+      ]
+    },
+    {
+      "titulo": "A luta",
+      "objetivo": "acompanhar as primeiras vitórias de Judas Macabeu.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-poucos", "legenda": "Judas anima um grupo pequeno diante de um grande exército.", "ref": "3"},
+        {"tipo": "texto", "titulo": "Poucos contra muitos", "paragrafos": ["Em Bete-Horom, os homens de Judas estavam com fome e com medo. Eram poucos. Ele disse: para o céu, tanto faz salvar com muitos ou com poucos. A força vem do céu.", "O livro costuma dizer “o céu” no lugar de “Deus”, por respeito."]},
+        {"tipo": "cena", "de": "1MA-mispa", "legenda": "Em Mispá, o povo jejua, ora e abre o livro da Lei.", "ref": "3"},
+        {"tipo": "passos", "titulo": "Antes da batalha de Emaús", "itens": [{"ref": "3", "titulo": "Jejum e oração", "texto": "O povo vestiu pano de luto e clamou a Deus."}, {"ref": "3", "titulo": "A Lei aberta", "texto": "Abriram o livro para buscar direção."}, {"ref": "3", "titulo": "Quem podia voltar", "texto": "Judas mandou para casa os noivos, os que construíam casa e os medrosos."}, {"ref": "4", "titulo": "Sem cobiça", "texto": "Ele avisou: não corram atrás das coisas do inimigo, porque ainda há luta."}]},
+        {"tipo": "texto", "titulo": "O acampamento vazio", "paragrafos": ["O general Górgias saiu de noite para atacar Judas de surpresa. Achou o acampamento vazio. Enquanto isso, Judas atacou o acampamento dele. Na volta, o povo cantou que Deus é bom e que a sua misericórdia dura para sempre."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["Salvar com muitos ou com poucos (capítulo 3)", "Não é difícil ao Senhor salvar assim (1 Samuel 14:6)"], ["Os medrosos podem voltar (capítulo 3)", "A mesma ordem está na Lei (Deuteronômio 20:5-8)"], ["Um exército pequeno (capítulos 3 e 4)", "Os trezentos de Gideão (Juízes 7:7)"], ["A força não está no número (capítulo 3)", "O rei não se salva pelo tamanho do exército (Salmos 33:16)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como Judas lutava", "texto": "No começo, ele evitava o exército principal. Fazia ataques rápidos nas montanhas, que o seu povo conhecia bem.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De onde vem a força, segundo Judas?", "resposta": "Do céu, isto é, de Deus."}, {"pergunta": "O que o povo fez em Mispá?", "resposta": "Jejuou, orou e abriu o livro da Lei."}, {"pergunta": "Que juiz também venceu com poucos?", "resposta": "Gideão (Juízes 7:7)."}]}
+      ]
+    },
+    {
+      "titulo": "O templo",
+      "objetivo": "ver a purificação do templo e a origem da festa da Dedicação.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-abandonado", "legenda": "O templo está vazio, e o mato cresceu nos pátios.", "ref": "4"},
+        {"tipo": "texto", "titulo": "O que eles encontraram", "paragrafos": ["Depois das vitórias, Judas subiu a Jerusalém. O santuário estava vazio, os portões queimados, e o mato crescia como num bosque. Eles rasgaram as roupas e choraram."]},
+        {"tipo": "cena", "de": "1MA-altar", "legenda": "Com pedras inteiras, eles fazem um altar novo.", "ref": "4"},
+        {"tipo": "passos", "titulo": "A purificação", "itens": [{"ref": "4", "titulo": "Tirar o que estava sujo", "texto": "Sacerdotes fiéis limparam o lugar santo."}, {"ref": "4", "titulo": "Desmontar o altar", "texto": "Guardaram as pedras até que viesse um profeta para dizer o que fazer."}, {"ref": "4", "titulo": "Construir de novo", "texto": "Fizeram outro altar com pedras inteiras, como manda a Lei."}, {"ref": "4", "titulo": "Acender as luzes", "texto": "Puseram no lugar o candelabro, a mesa, os pães e o véu."}]},
+        {"tipo": "cena", "de": "1MA-luzes", "legenda": "As lâmpadas voltam a iluminar o templo.", "ref": "4"},
+        {"tipo": "cena", "de": "1MA-festa", "legenda": "Oito dias de festa, com música e alegria.", "ref": "4"},
+        {"tipo": "texto", "titulo": "Oito dias de alegria", "paragrafos": ["No mesmo dia do mês em que o altar tinha sido profanado, ele foi dedicado de novo. A festa durou oito dias. Ficou decidido que seria repetida todos os anos."]},
+        {"tipo": "texto", "titulo": "Jesus nessa festa", "paragrafos": ["João 10:22 diz: “em Jerusalém era a festa da dedicação, e era inverno”. É esta festa. Jesus andava no templo, no pórtico de Salomão (João 10:23)."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["O altar de pedras inteiras (capítulo 4)", "Pedras sem corte de ferramenta (Êxodo 20:25)"], ["A limpeza do templo (capítulo 4)", "Os sacerdotes limpam o templo com Ezequias (2 Crônicas 29:16)"], ["A dedicação (capítulo 4)", "Salomão dedica o templo (1 Reis 8:63)"], ["A festa todos os anos (capítulo 4)", "“A festa da dedicação” (João 10:22)"]]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O azeite que durou oito dias", "texto": "Muita gente conhece a história do azeite de um dia que queimou por oito. Ela não está em 1 Macabeus. Vem do Talmude, escrito séculos depois.", "fontes": [4]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A festa hoje", "texto": "Os judeus ainda celebram esta festa. Ela se chama Hanucá, que quer dizer “dedicação”. Acendem uma luz a mais a cada noite, até completar oito.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que crescia nos pátios do templo?", "resposta": "Mato."}, {"pergunta": "Quantos dias durou a festa?", "resposta": "Oito."}, {"pergunta": "Onde o Novo Testamento fala dessa festa?", "resposta": "Em João 10:22."}]}
+      ]
+    },
+    {
+      "titulo": "As batalhas",
+      "objetivo": "seguir Judas até a sua última luta.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-resgate", "legenda": "Judas traz famílias em perigo para a Judeia.", "ref": "5"},
+        {"tipo": "texto", "titulo": "O resgate das famílias", "paragrafos": ["Os povos vizinhos atacaram os judeus que moravam na Galileia e em Gileade. Simão foi a um lado, Judas e Jônatas ao outro. Trouxeram as famílias em segurança. Judas ia atrás, animando os que ficavam para trás."]},
+        {"tipo": "cena", "de": "1MA-elefante", "legenda": "Eleazar avança contra o maior dos elefantes.", "ref": "6"},
+        {"tipo": "texto", "titulo": "Os elefantes", "paragrafos": ["O exército do rei trouxe 32 elefantes de guerra, com torres de madeira nas costas. Eleazar, irmão de Judas, pensou que o rei estava no maior deles. Entrou debaixo do animal e o feriu. O elefante caiu, e Eleazar morreu."]},
+        {"tipo": "texto", "titulo": "A liberdade de culto", "paragrafos": ["Com problemas no próprio reino, o rei fez as pazes. Deixou os judeus viverem pela sua Lei outra vez. Mas quebrou a promessa e derrubou os muros."]},
+        {"tipo": "cena", "de": "1MA-roma", "legenda": "Os enviados de Judas chegam ao senado de Roma.", "ref": "8"},
+        {"tipo": "texto", "titulo": "A amizade com Roma", "paragrafos": ["Judas ouviu falar da força dos romanos e fez uma aliança com eles. O acordo foi escrito em placas de bronze."]},
+        {"tipo": "texto", "titulo": "A última batalha", "paragrafos": ["No capítulo 9, um exército muito maior veio contra ele. Quase todos os seus homens fugiram, e sobraram 800. Judas não quis recuar e morreu. Israel chorou por ele muitos dias."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["O choro por Judas (capítulo 9)", "“Como caíram os valentes!” (2 Samuel 1:19)"], ["Confiar em aliados fortes (capítulo 8)", "“Não ponhais vossa confiança em príncipes” (Salmos 146:3)"], ["Um dia de festa pela vitória (capítulo 7)", "A festa de Purim (Ester 9:21-22)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Roma, de amiga a dona", "texto": "O autor admira muito os romanos. Ele ainda não sabia o que viria. Em 63 a.C., o general Pompeu tomou Jerusalém. No tempo de Jesus, Roma mandava no país.", "fontes": [1]},
+        {"tipo": "texto", "titulo": "Um cuidado", "paragrafos": ["O capítulo 5 conta que cidades inteiras foram destruídas. O livro narra isso como vitória. Não é modelo para nós. Jesus disse: “amai vossos inimigos” (Mateus 5:44)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem morreu debaixo do elefante?", "resposta": "Eleazar, irmão de Judas."}, {"pergunta": "Com que povo Judas fez aliança?", "resposta": "Com os romanos."}, {"pergunta": "Quantos homens ficaram com Judas no fim?", "resposta": "Oitocentos."}]}
+      ]
+    },
+    {
+      "titulo": "Jônatas",
+      "objetivo": "ver como o irmão de Judas guia o povo e é traído.",
+      "blocos": [
+        {"tipo": "cena", "de": "1MA-jordao", "legenda": "Cercados, Jônatas e os seus atravessam o Jordão a nado.", "ref": "9"},
+        {"tipo": "texto", "titulo": "Cercados pelo rio", "paragrafos": ["Os amigos de Judas escolheram Jônatas para guiar o povo. Logo ele ficou preso entre o exército inimigo e o rio Jordão. Pediu que todos clamassem ao céu. Lutaram, pularam na água e escaparam a nado."]},
+        {"tipo": "cena", "de": "1MA-veste", "legenda": "Na festa das Cabanas, Jônatas veste a roupa de sumo sacerdote.", "ref": "10"},
+        {"tipo": "texto", "titulo": "Dois reis querem a sua amizade", "paragrafos": ["Dois homens disputavam o trono da Síria. Os dois mandaram cartas e presentes a Jônatas. Um deles, Alexandre, o nomeou sumo sacerdote e lhe deu roupa roxa e coroa de ouro."]},
+        {"tipo": "texto", "titulo": "Cartas para longe", "paragrafos": ["Jônatas renovou a amizade com Roma e escreveu aos espartanos, na Grécia. Na carta, diz que os judeus têm a ajuda do céu e se consolam com os livros santos."]},
+        {"tipo": "cena", "de": "1MA-portas", "legenda": "As portas de Ptolemaida se fecham atrás de Jônatas.", "ref": "12"},
+        {"tipo": "texto", "titulo": "A traição", "paragrafos": ["O general Trifão tinha medo do exército de Jônatas. Então o recebeu com honra e o convenceu a mandar os soldados embora. Jônatas entrou em Ptolemaida com mil homens. Fecharam as portas e o prenderam. Mais tarde, Trifão o matou."]},
+        {"tipo": "passos", "titulo": "O que aprender", "itens": [{"ref": "9", "titulo": "Orar no aperto", "texto": "Ele chamou o povo a clamar antes de lutar."}, {"ref": "10", "titulo": "Desconfiar do elogio", "texto": "O rei que mais prometia era o que mais tinha feito mal."}, {"ref": "12", "titulo": "Cuidado com a confiança", "texto": "Palavras bonitas podem esconder um plano ruim."}]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["Jônatas confia no traidor (capítulo 12)", "Abner é morto por quem fala com brandura (2 Samuel 3:27)"], ["Consolo nos livros santos (capítulo 12)", "A consolação das Escrituras (Romanos 15:4)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Podia ser sumo sacerdote?", "texto": "Pela Lei, essa função seguia a linha de Arão. Jônatas era de família de sacerdotes, mas foi um rei estrangeiro quem o nomeou. O livro apoia a família dele de forma aberta. Mestres judeus de épocas posteriores não aprovaram esse governo.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Jônatas escapou do exército?", "resposta": "Atravessou o Jordão a nado com os seus homens."}, {"pergunta": "Quem o nomeou sumo sacerdote?", "resposta": "Alexandre, que disputava o trono da Síria."}, {"pergunta": "Como Trifão o enganou?", "resposta": "Com honras e promessas, para que mandasse o exército embora."}]}
+      ]
+    },
+    {
+      "titulo": "Simão",
+      "objetivo": "conhecer os anos de paz e o fim triste do último irmão.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O último irmão", "paragrafos": ["O povo tremia de medo. Simão, o último dos cinco irmãos, disse que a sua vida não valia mais que a deles. O povo respondeu: você é o nosso chefe."]},
+        {"tipo": "cena", "de": "1MA-tumulo", "legenda": "Simão faz um monumento para a família, em Modin.", "ref": "13"},
+        {"tipo": "texto", "titulo": "O monumento de Modin", "paragrafos": ["Simão enterrou Jônatas em Modin. Sobre o túmulo da família ergueu sete pirâmides e colunas com navios esculpidos, que os marinheiros podiam ver do mar."]},
+        {"tipo": "cena", "de": "1MA-palmas", "legenda": "Com ramos de palmeira e música, o povo entra na fortaleza.", "ref": "13"},
+        {"tipo": "texto", "titulo": "A fortaleza se rende", "paragrafos": ["A fortaleza inimiga ao lado do templo durou mais de vinte anos. No tempo de Simão, ela se rendeu. O povo entrou com ramos de palmeira, harpas e hinos."]},
+        {"tipo": "cena", "de": "1MA-paz", "legenda": "Cada um se senta debaixo da sua videira e da sua figueira.", "ref": "14"},
+        {"tipo": "texto", "titulo": "Anos de paz", "paragrafos": ["O capítulo 14 é o mais bonito do livro. A terra deu fruto. Os velhos conversavam nas praças. Cada um se sentava debaixo da sua videira, sem medo."]},
+        {"tipo": "texto", "titulo": "Até que venha um profeta", "paragrafos": ["O povo fez de Simão chefe e sumo sacerdote “até que surja um profeta fiel”. Eles sabiam que, naquele tempo, não havia profeta entre eles."]},
+        {"tipo": "texto", "titulo": "O banquete", "paragrafos": ["Já velho, Simão foi visitar cidades perto de Jericó. O genro dele, Ptolemeu, preparou um banquete e o matou à traição, com dois filhos. João, o outro filho, foi avisado a tempo e escapou. Ele ficou no lugar do pai."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 1 Macabeus", "Nos 66 livros"], "linhas": [["Cada um sob a sua videira (capítulo 14)", "“Não haverá quem lhes cause medo” (Miqueias 4:4)"], ["A paz no tempo de Simão (capítulo 14)", "A paz no tempo de Salomão (1 Reis 4:25)"], ["À espera de um profeta (capítulos 4 e 14)", "“Já não há profeta” (Salmos 74:9)"], ["Ramos de palmeira (capítulo 13)", "O povo recebe Jesus com ramos nas mãos (João 12:13)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um país livre", "texto": "Com Simão, a Judeia ficou de fato independente. A família dele governou por muitos anos e é chamada de dinastia dos asmoneus.", "fontes": [2, 6]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o povo levava ao entrar na fortaleza?", "resposta": "Ramos de palmeira e instrumentos de música."}, {"pergunta": "Até quando Simão seria o chefe?", "resposta": "Até que surgisse um profeta fiel."}, {"pergunta": "Quem escapou da traição?", "resposta": "João, filho de Simão."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["1 Macabeus ajuda a entender o mundo em que Jesus nasceu. Explica a festa da Dedicação e por que tantos judeus esperavam um libertador com espada."]},
+        {"tipo": "tabela", "titulo": "Onde ler isso nos 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Obedecer a Deus primeiro", "Daniel 3:18 e Atos 5:29"], ["A força vem de Deus", "Zacarias 4:6"], ["A festa da Dedicação", "João 10:22-23"], ["O templo de Deus hoje", "1 Coríntios 6:19"], ["A nossa luta", "Efésios 6:12"]]},
+        {"tipo": "texto", "titulo": "Outro tipo de reino", "paragrafos": ["Os Macabeus conseguiram a liberdade com a espada, e ela durou pouco. Jesus disse a Pilatos: “Meu Reino não é deste mundo” (João 18:36). Ele não matou os inimigos. Morreu por nós quando ainda éramos pecadores (Romanos 5:8)."]},
+        {"tipo": "texto", "titulo": "Pontos que pedem cuidado", "paragrafos": ["A guerra santa: o livro louva a morte dos inimigos. Paulo ensina a não se vingar e a ter paz com todos, no que depender de nós (Romanos 12:18-19).", "Os outros povos: o livro quase sempre os mostra como inimigos. Pedro aprendeu que Deus não faz diferença entre pessoas (Atos 10:34).", "Os números: os tamanhos dos exércitos são os que o livro dá. Não os apresente como contas exatas."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro com um lado", "texto": "O autor é a favor da família de Simão e escreve para honrá-la. Vale lembrar isso ao ler. Mesmo assim, o livro é uma das principais fontes sobre essa época.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que 1 Macabeus não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Faça a ponte (10 minutos)", "texto": "Leiam João 10:22-23. Pergunte: que festa é essa? Conte a história do templo purificado."}, {"titulo": "Compare (15 minutos)", "texto": "Leiam Daniel 3:18, Atos 5:29 e João 18:36. Como cada um resistiu? Alguém usou a espada?"}, {"titulo": "Converse e ore (10 minutos)", "texto": "Pergunte: o que precisa ser limpo no meu coração, que é templo de Deus (1 Coríntios 6:19)?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é o trecho. Não use este livro como base de doutrina nem para justificar violência em nome da fé. Fale com respeito dos judeus e de quem recebe este livro como parte da Bíblia. Se surgir uma dúvida, converse com o pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "O que ele ajuda a entender em João 10?", "resposta": "A festa da Dedicação."}, {"pergunta": "Contra quem é a nossa luta?", "resposta": "Não contra pessoas, mas contra o mal espiritual (Efésios 6:12)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, 1 Macabeus", "url": "https://en.wikipedia.org/wiki/1_Maccabees"},
+    {"nome": "Wikipédia em inglês, Revolta dos Macabeus", "url": "https://en.wikipedia.org/wiki/Maccabean_Revolt"},
+    {"nome": "Wikipédia em inglês, Antíoco IV Epifânio", "url": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes"},
+    {"nome": "Wikipédia em inglês, Hanucá", "url": "https://en.wikipedia.org/wiki/Hanukkah"},
+    {"nome": "Wikipédia em inglês, Judas Macabeu", "url": "https://en.wikipedia.org/wiki/Judas_Maccabeus"},
+    {"nome": "Wikipédia em inglês, Simão Tassi", "url": "https://en.wikipedia.org/wiki/Simon_Thassi"}
+  ]
+}

@@ -8,7 +8,7 @@ import { PAULO_SENTADO, TIMOTEO, bolsa } from "./corintios-2.mjs";
 import { anjo } from "./sofonias-a-malaquias.mjs";
 
 const SILAS = { tunica: "#cfd9e9", manto: "#7a5a3a", cabelo: "#6a5a4a", barba: "#6a5a4a" };
-const trombeta = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M0 -3L62 -9Q74 -20 84 -26V22Q74 14 62 9L0 3z" fill="#e8b83e" stroke="#8a5f12" stroke-width="1.500"/><path d="M20 -5v10M44 -7v14" stroke="#8a5f12" stroke-width="2"/></g>`;
+export const trombeta = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M0 -3L62 -9Q74 -20 84 -26V22Q74 14 62 9L0 3z" fill="#e8b83e" stroke="#8a5f12" stroke-width="1.500"/><path d="M20 -5v10M44 -7v14" stroke="#8a5f12" stroke-width="2"/></g>`;
 const CASAS = ["#e3c594", "#dcbf8c", "#e9d0a4"];
 /** Pano de tenda sobre a bancada, com a costura à vista. */
 const lona = (x, y) => `<path d="M${x} ${y}Q${x + 120} ${y - 34} ${x + 250} ${y - 4}L${x + 270} ${y + 92}Q${x + 210} ${y + 76} ${x + 160} ${y + 96}T${x + 20} ${y + 92}z" fill="#a57a4d"/><path d="M${x + 118} ${y - 20}Q${x + 108} ${y + 40} ${x + 124} ${y + 90}" stroke="#f3e0b8" stroke-width="4" stroke-dasharray="9 7" fill="none"/><path d="M${x + 40} ${y - 10}L${x + 50} ${y + 88}M${x + 196} ${y - 12}L${x + 206} ${y + 82}" stroke="#7b5536" stroke-width="4" opacity=".6"/>`;
