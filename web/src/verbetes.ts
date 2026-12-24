@@ -2200,7 +2200,7 @@ export const fichas: FichaDePalavra[] = [
       {
         titulo: "Antes da Lei",
         itens: [
-          { texto: "Abraão deu a Melquisedeque o dízimo de tudo (Hebreus 7:1-2)." },
+          { texto: "Abraão deu a Melquisedeque o dízimo de tudo (Gênesis 14:18-20; Hebreus 7:1-2)." },
           { texto: "Jacó prometeu dar a Deus o dízimo do que recebesse (Gênesis 28:22)." },
         ],
       },

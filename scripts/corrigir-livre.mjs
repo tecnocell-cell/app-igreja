@@ -86,6 +86,8 @@ const A_MAO = [
   ["EZE", 48, 17, "o arrebaldes", "os arrabaldes"],
   ["EZR", 6, 2, "Memórial", "Memorial"],
   ["GEN", 49, 8, "esterá", "estará"],
+  // Falta o fim também no original da Bíblia Livre; foi traduzido do hebraico (vaiyiten lo ma'aser mikol).
+  ["GEN", 14, 20, "em tua mão\\.$", "em tua mão. E [Abrão] deu-lhe o dízimo de tudo."],
   ["HEB", 11, 34, "tonaram", "tornaram"],
   ["HEB", 12, 5, "reprendido", "repreendido"],
   ["HEB", 13, 3, "prisoneiros", "prisioneiros"],
@@ -867,6 +869,7 @@ const A_MAO = [
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "GEN 14:20": [1, 4, 5, 6, 7, 9, 12, 15, 16, 18, 20],
   "2CH 28:9": [2, "he was", 4, 6, 10, 9, 13, 14, 16, 18, 20, 22, 23, 24, 34, 27, 29, 32, 35, 36, 38, 41, 45, 44, 48, 51, 53, 50],
   "REV 2:13": [1, "the", 3, 2, 4, 5, 6, 9, "the", 12, 11, 14, 15, 17, "the", 19, 18, 20, 21, 22, "the", 24, 23, 26, 27, "the", 28, 29, 30, "of Antipas", "the", 36, 34, 37, 35, 38, 40, 41, 42, 43, "", 44, 45],
   "REV 2:19": [1, 2, "", 3, 4, "", 5, 8, "", 9, 6, "", 7, 10, "the", 12, 11, 13, "", 15, 14, 16, 18, 19, 21, "", 24],

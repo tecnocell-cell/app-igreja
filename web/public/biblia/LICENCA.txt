@@ -9,4 +9,5 @@ Texto obtido em https://ebible.org/porbr2018/ e convertido para JSON.
 Mudanças, feitas para o Pregador (scripts/corrigir-livre.mjs): erros de digitação, como espaços, palavras repetidas e frases
 coladas; Marcos 5:19, que vinha junto do 18, foi separado; Lucas 21:1, que vinha cortado, foi completado com o texto da
 própria Bíblia Livre publicada em https://www.bibliaonline.com.br/blivre/lc/21; Atos 28:29, em branco nesta edição, traz o texto da Almeida
-atualizada (JFAAL, © Marcos Cristiano Alves Ferreira, 2024, CC BY 3.0 BR). A tradução não mudou.
+atualizada (JFAAL, © Marcos Cristiano Alves Ferreira, 2024, CC BY 3.0 BR); o fim de Gênesis 14:20 e o de 2 Crônicas 28:9, que
+faltavam também nos originais, foram traduzidos do hebraico para o Pregador. No mais, a tradução não mudou.
