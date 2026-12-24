@@ -86,8 +86,9 @@ export interface Achado extends Passagem {
 /**
  * Versículos com todas as palavras digitadas, em qualquer ordem e sem ligar para acentos.
  * Entre aspas, vale a frase exata. Sem nenhum resultado, aceita começos de palavra: "perdo" acha "perdoar".
+ * Com `formas`, basta uma delas: a ficha de "fariseu" acha também "fariseus".
  */
-export function procurar(biblia: { livro: string; capitulos: Capitulos }[], busca: string): { achados: Achado[]; termos: string[] } {
+export function procurar(biblia: { livro: string; capitulos: Capitulos }[], busca: string, formas?: string[]): { achados: Achado[]; termos: string[] } {
   const frase = /^["“]/.test(busca.trim());
   const termos = simplificar(busca).match(LETRAS) ?? [];
   if (!termos.length) return { achados: [], termos };
@@ -106,16 +107,17 @@ export function procurar(biblia: { livro: string; capitulos: Capitulos }[], busc
     }
     return achados;
   };
+  if (formas) return { achados: varrer((p) => formas.some((f) => p.includes(f))), termos: formas };
   if (frase) return { achados: varrer((p) => ` ${p.join(" ")} `.includes(alvo)), termos };
   const exatos = varrer((p) => termos.every((t) => p.includes(t)));
   return { achados: exatos.length ? exatos : varrer((p) => termos.every((t) => p.some((x) => x.startsWith(t)))), termos };
 }
 
-export async function procurarNaBiblia(busca: string, versao: Versao) {
+export async function procurarNaBiblia(busca: string, versao: Versao, formas?: string[]) {
   const biblia = await Promise.all(
     livros.map(async ({ id }) => ({ livro: id, capitulos: await carregarVersao(versao, id) })),
   );
-  return procurar(biblia, busca);
+  return procurar(biblia, busca, formas);
 }
 
 /** Separa o texto em pedaços, marcando as palavras procuradas. */

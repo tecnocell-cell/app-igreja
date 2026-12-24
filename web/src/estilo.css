@@ -1085,6 +1085,16 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 .achados h2 { margin: 0; overflow-wrap: anywhere; }
 .achados b { background: var(--marca); color: var(--sobre-marca); }
 .achados > .botao { justify-self: start; }
+.ficha-palavra { display: grid; gap: 0.75rem; margin-bottom: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--linha); border-left: 5px solid var(--mata); border-radius: 0 12px 12px 0; background: var(--relevo); }
+.ficha-palavra :is(p, h2, h3) { margin: 0; }
+.ficha-palavra .ficha-palavra-selo { color: var(--tinta-2); font-size: 0.9375rem; font-weight: 700; }
+.ficha-palavra h2 { margin-top: -0.6rem; font-size: 1.5rem; }
+.ficha-palavra h3 { font-size: 1.125rem; }
+.ficha-palavra :is(ul, ol) { display: grid; gap: 0.6rem; margin: 0.4rem 0 0; padding-left: 1.25rem; overflow-wrap: anywhere; }
+.ficha-palavra ul { list-style: disc; }
+.ficha-palavra ol { list-style: decimal; }
+.ficha-palavra small { display: block; color: var(--tinta-2); font-size: 0.875rem; }
+.ficha-palavra > .botao { justify-self: start; }
 .gaveta-estudo[open] { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
 .gaveta-estudo .estudo > h2 { padding-right: 3.5rem; }
 .estudo-fechar { position: sticky; top: 0; z-index: 1; margin: 0 0 -3rem auto; background: var(--papel); }

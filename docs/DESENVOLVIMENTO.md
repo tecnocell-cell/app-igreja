@@ -353,6 +353,10 @@ Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
   Recebido, a base da King James e da Bíblia Livre.
 - **Passagens ligadas**: OpenBible.info, CC BY, as 12 mais votadas de cada versículo.
 
+As **fichas de palavras** (`web/src/verbetes.ts`) mostram o significado acima dos versículos da busca. São textos próprios do
+app: o que vem de fora da Bíblia leva marca e fonte, e o resto traz a referência. Para criar outra, acrescente um item em
+`fichas`; `web/test/verbetes.test.ts` confere as referências e as fontes.
+
 A King James em português (BKJ Fiel 1611) é uma tradução moderna da BV Books, com direitos reservados: só entra com
 autorização por escrito. Com ela, o texto vira mais uma pasta de JSON e uma opção em `leituras`, em `PainelBiblia.tsx`.
 

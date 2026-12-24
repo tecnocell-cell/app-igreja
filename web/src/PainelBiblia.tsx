@@ -12,7 +12,9 @@ import {
   type Achado, type PalavraOriginal,
 } from "./estudo";
 import { Estudo, Interlinear } from "./EstudoVersiculo";
+import { FichaDaPalavra } from "./FichaDaPalavra";
 import { PainelPanorama } from "./PainelPanorama";
+import type { FichaDePalavra } from "./verbetes";
 import {
   carregarVersao, escreverLeitura, lerLeitura, trocarPrincipal, versoes,
   type Ao, type Leitura, type Versao,
@@ -43,6 +45,16 @@ interface Textos {
 }
 
 const RESULTADOS_POR_VEZ = 60;
+
+interface Resultado {
+  busca: string;
+  termos: string[];
+  achados: Achado[];
+  visiveis: number;
+  versao: Versao;
+  ficha?: FichaDePalavra;
+  fichaAberta?: boolean;
+}
 
 // Ao reabrir sem referência, volta para onde a pessoa estava lendo.
 let ultimoLocal: Local | undefined;
@@ -75,7 +87,9 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
   const [estudando, setEstudando] = useState(false);
   const [panorama, setPanorama] = useState(false);
   const [apresentando, setApresentando] = useState(false);
-  const [resultado, setResultado] = useState<{ busca: string; termos: string[]; achados: Achado[]; visiveis: number; versao: Versao }>();
+  const [resultado, setResultado] = useState<Resultado>();
+  /** A busca de onde a pessoa abriu a passagem que está lendo. */
+  const [buscaAnterior, setBuscaAnterior] = useState<Resultado>();
   const [procurando, setProcurando] = useState(false);
   /** De onde a pessoa saiu ao seguir uma passagem do estudo. */
   const [origem, setOrigem] = useState<Local>();
@@ -111,6 +125,7 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
     setSelecionado(undefined);
     setEstudando(false);
     setResultado(undefined);
+    setBuscaAnterior(undefined);
     setOrigem(undefined);
     setLeitura({ local, capitulos });
   }, []);
@@ -136,6 +151,12 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
   useEffect(() => {
     if (local?.de) document.getElementById(`versiculo-${local.de}`)?.scrollIntoView({ block: "start" });
   }, [textos, local]);
+
+  // Cada busca começa pelo alto, na ficha da palavra ou no primeiro versículo.
+  const buscado = resultado?.busca;
+  useEffect(() => {
+    if (buscado) texto.current?.scrollTo(0, 0);
+  }, [buscado]);
 
   const livro = local?.livro;
   const capitulo = local?.capitulo;
@@ -193,14 +214,24 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
     void ir(destino).then(() => setOrigem(partida));
   }
 
+  /** Abre uma passagem da busca, com a volta para a lista. */
+  function abrirDaBusca(destino: Local) {
+    const deOnde = resultado;
+    setBusca("");
+    void ir(destino).then(() => setBuscaAnterior(deOnde));
+  }
+
   async function procurarPalavras(texto: string) {
     const este = ++pedido.current;
     setAviso("");
     setProcurando(true);
     const versao = leituraEm.principal;
     try {
-      const { achados, termos } = await procurarNaBiblia(texto, versao);
-      if (este === pedido.current) setResultado({ busca: texto.replace(/["“”]/g, "").trim(), termos, achados, visiveis: RESULTADOS_POR_VEZ, versao });
+      // Sem a ficha, a busca ainda serve.
+      const ficha = await import("./verbetes").then((v) => v.fichaDe(texto), () => undefined);
+      const { achados, termos } = await procurarNaBiblia(texto, versao, ficha?.formas);
+      const nome = ficha ? ficha.nome.toLowerCase() : texto.replace(/["“”]/g, "").trim();
+      if (este === pedido.current) setResultado({ busca: nome, termos, achados, visiveis: RESULTADOS_POR_VEZ, versao, ficha });
     } catch {
       if (este === pedido.current) setAviso("A busca não funcionou. Sem internet, ela precisa dos textos já baixados.");
     } finally {
@@ -356,6 +387,11 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
             <Icone nome="voltar" /> Voltar a {escreverReferencia(origem)}
           </button>
         )}
+        {buscaAnterior && !resultado && (
+          <button type="button" className="botao-texto" onClick={() => { setResultado(buscaAnterior); setBuscaAnterior(undefined); }}>
+            <Icone nome="voltar" /> Voltar à busca por “{buscaAnterior.busca}”
+          </button>
+        )}
         {resultado && (
           <button type="button" className="botao-texto" onClick={() => setResultado(undefined)}>
             <Icone nome="voltar" /> Voltar à leitura
@@ -383,6 +419,18 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
         {!leitura && !falhou && <p className="discreto">Carregando…</p>}
         {resultado && (
           <div className="achados">
+            {resultado.ficha && (
+              <FichaDaPalavra
+                ficha={resultado.ficha}
+                aberta={!!resultado.fichaAberta}
+                aoAbrir={(fichaAberta) => {
+                  setResultado({ ...resultado, fichaAberta });
+                  // Fechado no fim do estudo, a tela pararia no meio dos versículos.
+                  if (!fichaAberta) texto.current?.scrollTo(0, 0);
+                }}
+                abrir={(referencia) => { const destino = lerReferencia(referencia); if (destino) abrirDaBusca(destino); }}
+              />
+            )}
             <h2 role="status">
               {resultado.achados.length === 0 && `Nada encontrado para “${resultado.busca}”`}
               {resultado.achados.length === 1 && `1 versículo com “${resultado.busca}”`}
@@ -396,7 +444,7 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
             <ul className="ligadas">
               {resultado.achados.slice(0, resultado.visiveis).map((a) => (
                 <li key={`${a.livro} ${a.capitulo}:${a.de}`}>
-                  <button type="button" onClick={() => { setBusca(""); void ir(a); }}>
+                  <button type="button" onClick={() => abrirDaBusca(a)}>
                     <strong>{escreverReferencia(a)}</strong>{" "}
                     <span>
                       {destacarTermos(a.texto, resultado.termos).map((p, i) => (p.achado ? <b key={i}>{p.texto}</b> : p.texto))}
