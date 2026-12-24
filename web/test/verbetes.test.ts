@@ -11,6 +11,7 @@ const capitulos = (livro: string): Capitulos => JSON.parse(readFileSync(new URL(
 
 test("a busca reconhece a palavra, o plural e a pergunta, e as aspas pedem só os versículos", () => {
   for (const b of ["fariseu", "Fariseus", "o que é fariseu?", "quem eram os fariseus", "significado de fariseu"]) assert.equal(fichaDe(b)?.nome, "Fariseu", b);
+  assert.equal(fichaDe("O que é um centurião?")?.nome, "Centurião");
   for (const b of ['"fariseu"', "fariseu hipócrita", "o que é", "graça"]) assert.equal(fichaDe(b), undefined, b);
 });
 
