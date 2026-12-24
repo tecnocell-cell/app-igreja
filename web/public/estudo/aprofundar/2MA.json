@@ -1,0 +1,158 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é 2 Macabeus, no que ele difere de 1 Macabeus e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-autor", "legenda": "O autor resume, à noite, uma história de cinco livros.", "ref": "2"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["2 Macabeus tem 15 capítulos. Conta a perseguição do rei Antíoco contra os judeus e as lutas de Judas Macabeu.", "Ele não é a continuação de 1 Macabeus. É outro relato da mesma época. Começa um pouco antes e termina antes, com Judas ainda vivo."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["2 Macabeus é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "tabela", "titulo": "Os dois livros, lado a lado", "colunas": ["1 Macabeus", "2 Macabeus"], "linhas": [["Conta a história da família toda", "Conta só a história de Judas"], ["Diz “o céu” no lugar de “Deus”", "Fala de Deus o tempo todo"], ["Mostra a coragem dos guerreiros", "Mostra também a coragem de quem morreu pela fé"], ["Quase não fala da vida após a morte", "Fala da ressurreição com clareza"]]},
+        {"tipo": "passos", "titulo": "O caminho do livro", "itens": [{"ref": "1-2", "titulo": "Cartas e prefácio", "texto": "Os judeus de Jerusalém escrevem aos do Egito."}, {"ref": "3-5", "titulo": "O templo em perigo", "texto": "Homens gananciosos querem o dinheiro e o cargo."}, {"ref": "6-7", "titulo": "Fiéis até o fim", "texto": "Um velho mestre, uma mãe e sete filhos."}, {"ref": "8-15", "titulo": "Judas e as batalhas", "texto": "O templo é purificado e defendido."}]},
+        {"tipo": "mapa", "titulo": "Os lugares do livro", "area": [33.5, 31.15, 36.7, 33.15], "rotas": [], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "d"}, {"nome": "Modin", "em": [34.99, 31.93], "lado": "c"}, {"nome": "Jope", "em": [34.75, 32.05], "lado": "e"}, {"nome": "Adulão", "em": [35.0, 31.65], "lado": "b"}, {"nome": "Citópolis", "em": [35.5, 32.5], "lado": "d"}, {"nome": "Ptolemaida", "em": [35.07, 32.92], "lado": "d"}], "nota": "Citópolis é o nome grego de Bete-Seã. Em Adulão, Judas e os seus guardaram o sábado, no capítulo 12."},
+        {"tipo": "linha", "titulo": "O livro no tempo", "itens": [{"quando": "178 a.C.", "nome": "Heliodoro vai buscar o dinheiro do templo", "ref": "3"}, {"quando": "175 a.C.", "nome": "Jasão compra o cargo de sumo sacerdote", "ref": "4"}, {"quando": "168 a.C.", "nome": "Antíoco saqueia o templo", "ref": "5"}, {"quando": "167 a.C.", "nome": "A fé dos judeus é proibida", "ref": "6-7"}, {"quando": "164 a.C.", "nome": "O templo é purificado", "ref": "10"}, {"quando": "161 a.C.", "nome": "Nicanor é derrotado", "ref": "15"}], "nota": "As datas são aproximadas."},
+        {"tipo": "nota", "marca": "historia", "titulo": "Quem escreveu", "texto": "Não se sabe o nome. Era um judeu que escrevia bem em grego e talvez morasse no Egito. O livro deve ser de 150 a 100 a.C.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "2 Macabeus faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Ele continua a história de 1 Macabeus?", "resposta": "Não. É outro relato da mesma época."}, {"pergunta": "Quantos capítulos tem?", "resposta": "Quinze."}]}
+      ]
+    },
+    {
+      "titulo": "As cartas",
+      "objetivo": "ver como o livro começa e o que o autor diz do seu trabalho.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-cartas", "legenda": "Uma carta de Jerusalém chega aos judeus do Egito.", "ref": "1"},
+        {"tipo": "texto", "titulo": "De Jerusalém para o Egito", "paragrafos": ["O livro abre com duas cartas. Os judeus de Jerusalém convidam os irmãos que moram no Egito a celebrar a purificação do templo. Eles desejam que Deus lhes dê um coração pronto para o adorar."]},
+        {"tipo": "mapa", "titulo": "Quem escreve e quem recebe", "area": [19, 27, 40, 38.5], "rotas": [{"nome": "A carta", "cor": "#a83a2c", "pontos": [[35.23, 31.78], [33.2, 31.6], [29.9, 31.2]]}], "lugares": [{"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "d"}, {"nome": "Alexandria", "em": [29.9, 31.2], "lado": "b"}, {"nome": "Cirene", "em": [21.86, 32.82], "lado": "b"}, {"nome": "Antioquia", "em": [36.16, 36.2], "lado": "e"}], "nota": "O caminho é aproximado. Alexandria era a maior cidade do Egito. De Cirene era Jasão, o primeiro a contar esta história."},
+        {"tipo": "cena", "de": "2MA-arca", "legenda": "A carta conta que Jeremias escondeu a arca numa caverna.", "ref": "2"},
+        {"tipo": "texto", "titulo": "O fogo e a arca", "paragrafos": ["A segunda carta traz duas histórias. Numa, sacerdotes escondem o fogo do altar antes do exílio, e ele volta a arder no tempo de Neemias. Na outra, Jeremias esconde a arca numa caverna e diz que o lugar ficará desconhecido."]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "A arca na caverna", "texto": "Os 66 livros não contam essa história. Eles não dizem onde a arca foi parar. Em Jeremias 3:16, o profeta diz que chegaria o tempo em que ninguém mais falaria dela."},
+        {"tipo": "texto", "titulo": "Um resumo feito com suor", "paragrafos": ["O autor explica que Jasão de Cirene tinha escrito cinco livros. Ele resumiu tudo num só, para ser fácil de ler e de lembrar. Diz que isso custou suor e noites sem dormir.", "No fim, no capítulo 15, ele é humilde: se ficou bom, era o que eu queria; se ficou fraco, foi o melhor que pude fazer."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["O fogo desce para Salomão (capítulo 2)", "“Fogo desceu dos céus” (2 Crônicas 7:1)"], ["O autor explica como trabalhou (capítulo 2)", "Lucas também explica (Lucas 1:3)"], ["O autor pede desculpas pelas falhas (capítulo 15)", "“Toda a Escritura é divinamente inspirada” (2 Timóteo 3:16)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Os cinco livros perdidos", "texto": "A obra de Jasão de Cirene desapareceu. O que sabemos dela vem deste resumo.", "fontes": [2]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Para quem eram as cartas?", "resposta": "Para os judeus que moravam no Egito."}, {"pergunta": "Quem tinha escrito a história em cinco livros?", "resposta": "Jasão de Cirene."}, {"pergunta": "Os 66 livros dizem onde está a arca?", "resposta": "Não."}]}
+      ]
+    },
+    {
+      "titulo": "O cofre",
+      "objetivo": "conhecer a tentativa de tirar o dinheiro do templo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Um homem de paz", "paragrafos": ["No tempo do sumo sacerdote Onias, Jerusalém vivia em paz. Mas Simão, um administrador do templo, brigou com ele. Para se vingar, espalhou que o templo guardava uma riqueza enorme.", "O rei Seleuco mandou o ministro Heliodoro buscar o dinheiro."]},
+        {"tipo": "texto", "titulo": "De quem era o dinheiro", "paragrafos": ["Onias explicou: boa parte era de viúvas e órfãos, que tinham deixado ali as suas economias. Heliodoro respondeu que ordem do rei era ordem."]},
+        {"tipo": "cena", "de": "2MA-suplica", "legenda": "O povo todo pede a Deus que guarde o que é das viúvas e dos órfãos.", "ref": "3"},
+        {"tipo": "texto", "titulo": "A cidade em oração", "paragrafos": ["Os sacerdotes se ajoelharam diante do altar. As mulheres encheram as ruas, vestidas de luto. Todos estendiam as mãos para o céu."]},
+        {"tipo": "cena", "de": "2MA-heliodoro", "legenda": "Diante do tesouro, Heliodoro cai por terra.", "ref": "3"},
+        {"tipo": "texto", "titulo": "O cavaleiro", "paragrafos": ["O livro conta que apareceu um cavaleiro com armadura de ouro, e com ele dois jovens de grande beleza. Heliodoro caiu sem fala e foi levado numa maca.", "Onias orou por ele, e ele viveu. Voltou ao rei e disse: se tiver um inimigo, mande-o para lá."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["Deus defende viúvas e órfãos (capítulo 3)", "“Sustenta o órfão e a viúva” (Salmos 146:9)"], ["Um cavaleiro do céu (capítulo 3)", "O monte cheio de cavaleiros (2 Reis 6:17)"], ["Caído no chão, ele reconhece a Deus (capítulo 3)", "Saulo cai no caminho de Damasco (Atos 9:4)"], ["Onias ora por quem fez o mal (capítulo 3)", "“Orai pelos que vos maltratam” (Mateus 5:44)"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Uma pedra com o nome dele", "texto": "Heliodoro existiu. Uma pedra gravada em grego traz uma carta do rei Seleuco para ele. A carta trata de um homem encarregado dos templos da região. Um pedaço dela foi achado em 2005, em Maressa.", "fontes": [3]},
+        {"tipo": "nota", "marca": "debate", "titulo": "O que aconteceu no templo?", "texto": "Os historiadores acham provável que Heliodoro tenha mesmo voltado sem o dinheiro. O cavaleiro só é contado neste livro. Daniel 11:20 pode falar dessa cobrança.", "fontes": [3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "De quem era parte do dinheiro?", "resposta": "De viúvas e órfãos."}, {"pergunta": "O que Onias fez por Heliodoro?", "resposta": "Orou para que ele vivesse."}, {"pergunta": "O que Heliodoro contou ao rei?", "resposta": "Que o poder de Deus guardava aquele lugar."}]}
+      ]
+    },
+    {
+      "titulo": "A ganância",
+      "objetivo": "ver como a ganância abriu a porta para o sofrimento.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-cargo", "legenda": "Menelau oferece mais dinheiro ao rei e fica com o cargo.", "ref": "4"},
+        {"tipo": "texto", "titulo": "Quem paga mais", "paragrafos": ["Jasão, irmão de Onias, prometeu muito dinheiro ao novo rei, Antíoco. Em troca, virou sumo sacerdote no lugar do irmão. Três anos depois, Menelau ofereceu ainda mais e tirou o cargo de Jasão."]},
+        {"tipo": "cena", "de": "2MA-ginasio", "legenda": "No ginásio, os jovens treinam, e o templo fica vazio.", "ref": "4"},
+        {"tipo": "texto", "titulo": "O altar esquecido", "paragrafos": ["Jasão construiu um ginásio perto do templo. O livro diz que até sacerdotes largavam o altar para ir ver os jogos."]},
+        {"tipo": "texto", "titulo": "A morte de Onias", "paragrafos": ["Menelau roubou vasos de ouro do templo. Onias o repreendeu e, por isso, foi morto à traição. Até gente de outros povos ficou indignada."]},
+        {"tipo": "texto", "titulo": "O saque", "paragrafos": ["Jasão atacou a própria cidade para voltar ao cargo. O rei pensou que era uma revolta e veio com fúria. Muitos morreram. Menelau em pessoa guiou o rei para dentro do templo.", "Judas fugiu para as montanhas com uns nove companheiros."]},
+        {"tipo": "passos", "titulo": "O fim de cada um", "itens": [{"ref": "5", "titulo": "Jasão", "texto": "Morreu fugindo, longe da sua terra, sem ninguém para chorar por ele."}, {"ref": "9", "titulo": "Antíoco", "texto": "Morreu doente, num lugar estranho."}, {"ref": "13", "titulo": "Menelau", "texto": "Foi morto por ordem do próprio rei que ele servia."}]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["O cargo sagrado é comprado (capítulo 4)", "Simão quer comprar o dom de Deus (Atos 8:18-20)"], ["O amor ao dinheiro traz a ruína (capítulo 4)", "“Raiz de todos os tipos de males” (1 Timóteo 6:10)"], ["Os sacerdotes desprezam o altar (capítulo 4)", "Deus repreende os sacerdotes (Malaquias 1:10)"]]},
+        {"tipo": "texto", "titulo": "Uma frase para pensar", "paragrafos": ["O capítulo 5 diz que Deus não escolheu o povo por causa do templo, mas o templo por causa do povo. As pessoas valem mais que o prédio."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "A mesma época em 1 Macabeus", "texto": "1 Macabeus quase não fala dessa disputa pelo cargo. Por isso, 2 Macabeus é uma fonte importante para entender como a crise começou.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Jasão e Menelau conseguiram o cargo?", "resposta": "Prometeram dinheiro ao rei."}, {"pergunta": "Por que Onias foi morto?", "resposta": "Porque denunciou o roubo dos vasos do templo."}, {"pergunta": "Para onde foi Judas?", "resposta": "Para as montanhas."}]}
+      ]
+    },
+    {
+      "titulo": "Fiéis até o fim",
+      "objetivo": "conhecer os que preferiram morrer a negar a sua fé.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Antes de ler", "paragrafos": ["Os capítulos 6 e 7 contam mortes cruéis. Aqui elas são contadas sem detalhes. Com crianças, escolha bem as palavras."]},
+        {"tipo": "cena", "de": "2MA-eleazar", "legenda": "Eleazar recusa até mesmo fingir.", "ref": "6"},
+        {"tipo": "texto", "titulo": "O velho mestre", "paragrafos": ["Eleazar tinha noventa anos e ensinava a Lei. Queriam obrigá-lo a comer carne de porco, proibida pela Lei. Amigos deram uma ideia: traga outra carne e finja.", "Ele não quis. Disse que os jovens pensariam que ele tinha mudado de fé. Preferiu deixar um bom exemplo e morreu."]},
+        {"tipo": "cena", "de": "2MA-mae", "legenda": "A mãe anima o filho mais novo a confiar em Deus.", "ref": "7"},
+        {"tipo": "texto", "titulo": "A mãe e os sete filhos", "paragrafos": ["Sete irmãos e a mãe foram presos. Um a um, os filhos recusaram a ordem do rei e morreram.", "O rei pediu à mãe que convencesse o mais novo. Ela disse ao filho: olhe para o céu e a terra; Deus fez tudo isso do que não existia. Não tenha medo. Ele também ficou firme. Por fim, a mãe morreu."]},
+        {"tipo": "passos", "titulo": "O que eles esperavam", "itens": [{"ref": "7", "titulo": "O segundo irmão", "texto": "O Rei do mundo nos levantará para uma vida sem fim."}, {"ref": "7", "titulo": "O terceiro irmão", "texto": "Recebi do céu as minhas mãos e espero recebê-las de volta."}, {"ref": "7", "titulo": "A mãe", "texto": "O Criador vos dará de novo o fôlego e a vida."}]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["A esperança de ressuscitar (capítulo 7)", "“Ressuscitarão, uns para a vida eterna” (Daniel 12:2)"], ["Morrem sem aceitar a soltura (capítulos 6 e 7)", "“Não aceitando a soltura” (Hebreus 11:35)"], ["Não temer quem mata o corpo (capítulo 7)", "“Não temais os que matam o corpo” (Mateus 10:28)"], ["Deus fez tudo do que não existia (capítulo 7)", "O que se vê não foi feito de algo visível (Hebreus 11:3)"]]},
+        {"tipo": "texto", "titulo": "O que Jesus acrescenta", "paragrafos": ["Os irmãos esperavam a ressurreição. Jesus disse: “Eu sou a ressurreição e a vida” (João 11:25). A nossa esperança se apoia nele, que já ressuscitou (1 Coríntios 15:20)."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Hebreus fala desta família?", "texto": "Hebreus 11:35 lembra pessoas torturadas que não aceitaram a soltura. Alguns estudiosos acham que é uma lembrança desta história. Não há certeza, porque a carta não cita nomes.", "fontes": [1]},
+        {"tipo": "nota", "marca": "tradicao", "titulo": "O nome da mãe", "texto": "O livro não diz como ela se chamava. Tradições de épocas posteriores a chamam de Ana, Miriam ou Solomônia.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Eleazar não quis fingir?", "resposta": "Para não dar mau exemplo aos jovens."}, {"pergunta": "Quantos filhos tinha a mãe?", "resposta": "Sete."}, {"pergunta": "Em que eles confiavam?", "resposta": "Que Deus os faria viver de novo."}]}
+      ]
+    },
+    {
+      "titulo": "A virada",
+      "objetivo": "ver Judas em ação, o fim de Antíoco e o templo purificado.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-partilha", "legenda": "Depois da vitória, viúvas, órfãos e feridos recebem a sua parte.", "ref": "8"},
+        {"tipo": "texto", "titulo": "Repartir com quem sofreu", "paragrafos": ["Nicanor vinha com tanta certeza que já tinha convidado mercadores para comprar os judeus como escravos. Foi derrotado e fugiu sozinho.", "Judas parou a perseguição para guardar o sábado. Depois, separou parte dos bens para os feridos, as viúvas e os órfãos."]},
+        {"tipo": "cena", "de": "2MA-carro", "legenda": "O rei cai do carro que corria para Jerusalém.", "ref": "9"},
+        {"tipo": "texto", "titulo": "A queda do orgulhoso", "paragrafos": ["Antíoco jurou fazer de Jerusalém um cemitério. No caminho, ficou doente e caiu do carro. O livro diz que ele, que pensava mandar nas ondas do mar, precisou ser carregado.", "Doente, reconheceu que um homem mortal não deve se achar igual a Deus. Fez muitas promessas, mas morreu longe de casa."]},
+        {"tipo": "cena", "de": "2MA-ramos", "legenda": "Com ramos nas mãos, o povo celebra o templo purificado.", "ref": "10"},
+        {"tipo": "texto", "titulo": "A festa", "paragrafos": ["Judas e os seus limparam o templo e fizeram outro altar. A alegria durou oito dias, como a festa das Cabanas. Pouco antes, eles tinham passado essa festa nas montanhas, escondidos em cavernas."]},
+        {"tipo": "cena", "de": "2MA-cavaleiro", "legenda": "Um cavaleiro vestido de branco vai à frente deles.", "ref": "11"},
+        {"tipo": "texto", "titulo": "O cavaleiro de branco", "paragrafos": ["Contra o exército de Lísias, o povo pediu a Deus um bom anjo. O livro conta que um cavaleiro de branco apareceu à frente deles, e todos criaram coragem. Lísias, vencido, preferiu fazer a paz."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["O rei orgulhoso cai (capítulo 9)", "“Antes da queda vem a soberba” (Provérbios 16:18)"], ["Um rei doente por castigo (capítulo 9)", "Herodes não deu glória a Deus (Atos 12:23)"], ["A festa com ramos (capítulo 10)", "A ordem para a festa das Cabanas (Levítico 23:40)"], ["Um anjo que protege (capítulo 11)", "O anjo do Senhor livra os que o temem (Salmos 34:7)"]]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Como Antíoco morreu?", "texto": "Os relatos não são iguais. Em 1 Macabeus, no capítulo 6, ele morre de tristeza. Este livro traz dois relatos: um nas cartas do começo e outro no capítulo 9. A ordem dos fatos também muda de um livro para o outro.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Com quem Judas repartiu os bens?", "resposta": "Com feridos, viúvas e órfãos."}, {"pergunta": "O que Antíoco reconheceu?", "resposta": "Que um mortal não é igual a Deus."}, {"pergunta": "Quanto durou a festa do templo?", "resposta": "Oito dias."}]}
+      ]
+    },
+    {
+      "titulo": "Os mortos",
+      "objetivo": "entender um trecho em que as igrejas pensam diferente.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-jope", "legenda": "Em Jope, famílias são chamadas para um passeio de barco.", "ref": "12"},
+        {"tipo": "texto", "titulo": "A maldade de Jope", "paragrafos": ["Moradores de Jope convidaram vizinhos judeus para um passeio de barco. No mar, afogaram mais de duzentos. Judas atacou o porto de noite e queimou os barcos."]},
+        {"tipo": "texto", "titulo": "Os bons vizinhos", "paragrafos": ["Já em Citópolis, os judeus contaram que tinham sido bem tratados nos tempos difíceis. Judas agradeceu ao povo da cidade e seguiu em paz."]},
+        {"tipo": "cena", "de": "2MA-oferta", "legenda": "Judas recolhe uma oferta pelos soldados que morreram.", "ref": "12"},
+        {"tipo": "texto", "titulo": "O que Judas encontrou", "paragrafos": ["Depois de uma batalha, foram enterrar os mortos. Debaixo das roupas deles havia pequenos objetos de ídolos, proibidos pela Lei. Todos oraram e pediram que aquele pecado fosse perdoado.", "Judas juntou uma oferta em prata e mandou a Jerusalém, para um sacrifício pelo pecado. O autor elogia: ele fez isso porque esperava a ressurreição."]},
+        {"tipo": "tabela", "titulo": "Como as igrejas leem", "colunas": ["Igrejas católicas e ortodoxas", "Igrejas evangélicas"], "linhas": [["Têm este livro na Bíblia", "Não têm este livro entre os 66"], ["Veem aqui um exemplo de oração pelos mortos", "Não fazem dele uma base de doutrina"], ["A Igreja Católica o usa ao falar do purgatório", "Ensinam que o perdão se recebe em vida, pela fé em Cristo"]]},
+        {"tipo": "tabela", "titulo": "O que dizem os 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Depois da morte, o juízo", "Hebreus 9:27"], ["Quem purifica do pecado", "1 João 1:7"], ["Um só Mediador", "1 Timóteo 2:5"], ["A esperança dos que creem", "1 Coríntios 15:20"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um texto muito discutido", "texto": "No século 16, este trecho foi usado na discussão sobre o purgatório e as indulgências. Lutero não aceitou o livro como base de doutrina. O Concílio de Trento, em 1546, confirmou o livro na Bíblia católica.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Era um costume antigo?", "texto": "Este é um dos primeiros textos judaicos que falam de orar pelos mortos. Há quem pense que o costume era novo naquela época. Outros não veem prova disso.", "fontes": [5]},
+        {"tipo": "texto", "titulo": "Com respeito", "paragrafos": ["Quem perdeu alguém querido pode ter dúvidas sobre este assunto. Escute primeiro. Depois, mostre com carinho a esperança que há em Cristo."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que havia debaixo das roupas dos mortos?", "resposta": "Objetos de ídolos."}, {"pergunta": "Por que Judas mandou a oferta?", "resposta": "Porque esperava a ressurreição dos mortos."}, {"pergunta": "Quem é o único Mediador?", "resposta": "Cristo Jesus (1 Timóteo 2:5)."}]}
+      ]
+    },
+    {
+      "titulo": "Nicanor",
+      "objetivo": "acompanhar a última história do livro.",
+      "blocos": [
+        {"tipo": "cena", "de": "2MA-acordo", "legenda": "Judas e Nicanor sentam-se para fazer a paz.", "ref": "14"},
+        {"tipo": "texto", "titulo": "Quase amigos", "paragrafos": ["O novo rei, Demétrio, mandou Nicanor matar Judas. Mas Nicanor conheceu Judas e gostou dele. Fizeram a paz. Nicanor até aconselhou Judas a se casar, e ele se casou.", "Alcimo, que queria ser sumo sacerdote, foi reclamar ao rei. O rei mandou quebrar o acordo."]},
+        {"tipo": "cena", "de": "2MA-ameaca", "legenda": "Nicanor levanta a mão contra o templo.", "ref": "14"},
+        {"tipo": "texto", "titulo": "A ameaça", "paragrafos": ["Judas percebeu a mudança e se escondeu. Irritado, Nicanor estendeu a mão para o templo e jurou destruí-lo. Os sacerdotes oraram."]},
+        {"tipo": "cena", "de": "2MA-sonho", "legenda": "No sonho, Jeremias entrega a Judas uma espada de ouro.", "ref": "15"},
+        {"tipo": "texto", "titulo": "O sonho", "paragrafos": ["Judas animou os seus com um sonho. Nele, Onias orava pelo povo. O profeta Jeremias aparecia e lhe dava uma espada de ouro."]},
+        {"tipo": "cena", "de": "2MA-oracao", "legenda": "Antes da batalha, Judas ora com as mãos levantadas.", "ref": "15"},
+        {"tipo": "texto", "titulo": "Lutar e orar", "paragrafos": ["Judas sabia que a vitória não vem das armas. Lembrou a Deus o que ele fez no tempo do rei Ezequias. O exército de Nicanor foi vencido, e Nicanor morreu. O dia virou festa, na véspera da festa de Purim."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["Em 2 Macabeus", "Nos 66 livros"], "linhas": [["Deus livrou Ezequias (capítulo 15)", "O anjo do Senhor e os assírios (Isaías 37:36)"], ["Homens de Deus oram pelo povo (capítulo 15)", "Jesus “vive para sempre para interceder” (Hebreus 7:25)"], ["A véspera de Purim (capítulo 15)", "A festa de Purim (Ester 9:21)"]]},
+        {"tipo": "texto", "titulo": "Um cuidado", "paragrafos": ["No fim, Judas manda mostrar em Jerusalém partes do corpo de Nicanor. Era costume de guerra daquele tempo. Não é exemplo para nós. Jesus mandou amar os inimigos (Mateus 5:44)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O Dia de Nicanor", "texto": "O livro pede que os judeus guardem essa data, em 13 do mês de adar. A batalha foi em Adasa, perto de Jerusalém, por volta de 161 a.C.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Quem estragou a paz?", "resposta": "Alcimo, que foi reclamar ao rei."}, {"pergunta": "O que Judas recebeu no sonho?", "resposta": "Uma espada de ouro, das mãos de Jeremias."}, {"pergunta": "De onde vem a vitória, segundo Judas?", "resposta": "De Deus, e não das armas."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["2 Macabeus fala de fidelidade, de oração e da esperança na ressurreição. Mostra que muitos judeus já esperavam viver de novo, antes de Jesus nascer."]},
+        {"tipo": "tabela", "titulo": "Onde ler isso nos 66 livros", "colunas": ["Assunto", "Leia na Bíblia"], "linhas": [["Firmes diante do rei", "Daniel 3:17-18"], ["A ressurreição", "Daniel 12:2 e João 11:25"], ["Fiel até o fim", "2 Timóteo 4:7"], ["Cuidar das viúvas", "Atos 6:1"], ["Viver e morrer para o Senhor", "Romanos 14:8"]]},
+        {"tipo": "texto", "titulo": "Dois modos de morrer", "paragrafos": ["Os sete irmãos morrem avisando o rei do castigo. Estêvão morre pedindo: “Senhor, não os culpes por este pecado” (Atos 7:60). Ele aprendeu isso com Jesus."]},
+        {"tipo": "texto", "titulo": "Pontos que pedem cuidado", "paragrafos": ["A oração pelos mortos (capítulo 12) e os santos que oram pelo povo (capítulo 15): as igrejas pensam diferente. Explique sem zombar. Mostre o que os 66 livros dizem.", "A morte de Razis (capítulo 14): cercado por soldados, ele tira a própria vida, e o livro o elogia. Não ensine isso como exemplo. A vida é de Deus. Se alguém na classe pensa em morrer, não o deixe sozinho. Procure o pastor e ajuda médica. No Brasil, o CVV atende de graça pelo telefone 188.", "O sofrimento: o livro diz que o povo sofria por causa dos seus pecados. Isso não vale para toda dor. Jó era fiel e sofreu (Jó 1:8)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Um livro para emocionar", "texto": "O autor quer ensinar e tocar o coração. Os números dos exércitos podem estar aumentados, e a ordem dos fatos às vezes serve à lição. Mesmo assim, o livro é uma das principais fontes sobre essa época.", "fontes": [1]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que 2 Macabeus não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Conte (10 minutos)", "texto": "Conte a história de Eleazar, sem detalhes cruéis. Pergunte: por que ele não quis nem fingir?"}, {"titulo": "Compare (15 minutos)", "texto": "Leiam Daniel 3:17-18, Hebreus 11:35 e João 11:25. Em que cada um confiava?"}, {"titulo": "Converse e ore (10 minutos)", "texto": "Pergunte: que exemplo eu deixo para os mais novos? Orem pelos cristãos que hoje sofrem por causa da fé."}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é o trecho. Não use este livro como base de doutrina. Fale com respeito dos judeus e de quem recebe este livro como parte da Bíblia. Se surgir uma dúvida, converse com o pastor."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "Onde os 66 livros falam da ressurreição?", "resposta": "Em Daniel 12:2 e João 11:25, entre outros."}, {"pergunta": "O que Estêvão pediu ao morrer?", "resposta": "Que Deus perdoasse quem o matava (Atos 7:60)."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, 2 Macabeus", "url": "https://en.wikipedia.org/wiki/2_Maccabees"},
+    {"nome": "Wikipédia em inglês, Jasão de Cirene", "url": "https://en.wikipedia.org/wiki/Jason_of_Cyrene"},
+    {"nome": "Wikipédia em inglês, Heliodoro, ministro de Seleuco", "url": "https://en.wikipedia.org/wiki/Heliodorus_(minister)"},
+    {"nome": "Wikipédia em inglês, A mulher com sete filhos", "url": "https://en.wikipedia.org/wiki/Woman_with_seven_sons"},
+    {"nome": "Wikipédia em inglês, Oração pelos mortos", "url": "https://en.wikipedia.org/wiki/Prayer_for_the_dead"}
+  ]
+}
