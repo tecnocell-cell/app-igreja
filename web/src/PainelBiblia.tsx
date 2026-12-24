@@ -228,9 +228,12 @@ export function PainelBiblia({ referencia, voltar, aoFechar, noTelao, aoProjetar
     const versao = leituraEm.principal;
     try {
       // Sem a ficha, a busca ainda serve.
-      const ficha = await import("./verbetes").then((v) => v.fichaDe(texto), () => undefined);
-      const { achados, termos } = await procurarNaBiblia(texto, versao, ficha?.formas);
-      const nome = ficha ? ficha.nome.toLowerCase() : texto.replace(/["“”]/g, "").trim();
+      const { ficha, formas } = await import("./verbetes").then((v) => {
+        const ficha = v.fichaDe(texto);
+        return { ficha, formas: v.formasDa(ficha, texto) };
+      }, () => ({ ficha: undefined, formas: undefined }));
+      const { achados, termos } = await procurarNaBiblia(texto, versao, formas);
+      const nome = ficha && formas ? ficha.nome.toLowerCase() : texto.replace(/["“”]/g, "").trim();
       if (este === pedido.current) setResultado({ busca: nome, termos, achados, visiveis: RESULTADOS_POR_VEZ, versao, ficha });
     } catch {
       if (este === pedido.current) setAviso("A busca não funcionou. Sem internet, ela precisa dos textos já baixados.");

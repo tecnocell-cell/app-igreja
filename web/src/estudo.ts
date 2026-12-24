@@ -107,7 +107,12 @@ export function procurar(biblia: { livro: string; capitulos: Capitulos }[], busc
     }
     return achados;
   };
-  if (formas) return { achados: varrer((p) => formas.some((f) => p.includes(f))), termos: formas };
+  if (formas) {
+    // Numa expressão, "reino de deus", só a primeira palavra fica em destaque.
+    const [palavras, expressoes] = [formas.filter((f) => !f.includes(" ")), formas.filter((f) => f.includes(" "))];
+    const serve = (p: string[]) => palavras.some((f) => p.includes(f)) || expressoes.some((f) => ` ${p.join(" ")} `.includes(` ${f} `));
+    return { achados: varrer(serve), termos: [...new Set(formas.map((f) => f.split(" ")[0]!))] };
+  }
   if (frase) return { achados: varrer((p) => ` ${p.join(" ")} `.includes(alvo)), termos };
   const exatos = varrer((p) => termos.every((t) => p.includes(t)));
   return { achados: exatos.length ? exatos : varrer((p) => termos.every((t) => p.some((x) => x.startsWith(t)))), termos };

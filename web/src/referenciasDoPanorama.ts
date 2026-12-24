@@ -5,7 +5,7 @@ export type Trecho = { texto: string; referencia?: string };
 
 const NUMEROS = String.raw`\d{1,3}(?:\s?[:.]\s?\d{1,3})?(?:\s?[-–—]\s?\d{1,3}(?:\s?[:.]\s?\d{1,3})?)?`;
 // "Lv 19:2", "Levítico 1-7", "1 Samuel 17", "2Co 5:21".
-const COM_LIVRO = new RegExp(String.raw`((?:[1-3]\s?)?\p{Lu}[\p{Ll}\p{Lu}]{0,13})\.?\s(${NUMEROS})(?![\d:])`, "gu");
+const COM_LIVRO = new RegExp(String.raw`((?:[1-3]\s?)?\p{Lu}[\p{Ll}\p{Lu}]{0,14})\.?\s(${NUMEROS})(?![\d:])`, "gu");
 // "(cap. 1–2)", "(caps. 5–7)", "(1:1–17)", "(v. 13–15)": do livro que se está estudando.
 const SO_NUMEROS = new RegExp(String.raw`(?<=\()(?:caps?\.|cap[ií]tulos?|vv?\.)?\s?(${NUMEROS})(?=\))`, "gu");
 

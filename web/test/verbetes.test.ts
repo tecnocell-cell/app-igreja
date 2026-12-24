@@ -5,14 +5,14 @@ import { livros, lerReferencia, type Capitulos } from "../src/biblia";
 import { procurar } from "../src/estudo";
 import { localDoTrecho } from "../src/panorama";
 import { separarTrechos } from "../src/referenciasDoPanorama";
-import { fichaDe, fichas } from "../src/verbetes";
+import { fichaDe, fichas, formasDa } from "../src/verbetes";
 
 const capitulos = (livro: string): Capitulos => JSON.parse(readFileSync(new URL(`../public/biblia/${livro}.json`, import.meta.url), "utf8"));
 
 test("a busca reconhece a palavra, o plural e a pergunta, e as aspas pedem só os versículos", () => {
   for (const b of ["fariseu", "Fariseus", "o que é fariseu?", "quem eram os fariseus", "significado de fariseu"]) assert.equal(fichaDe(b)?.nome, "Fariseu", b);
   assert.equal(fichaDe("O que é um centurião?")?.nome, "Centurião");
-  for (const b of ['"fariseu"', "fariseu hipócrita", "o que é", "graça"]) assert.equal(fichaDe(b), undefined, b);
+  for (const b of ['"fariseu"', "fariseu hipócrita", "o que é", "caminho"]) assert.equal(fichaDe(b), undefined, b);
 });
 
 test("a busca com ficha acha todas as formas da palavra", () => {
@@ -22,11 +22,20 @@ test("a busca com ficha acha todas as formas da palavra", () => {
   assert.ok(achados.every((a) => /fariseu/i.test(a.texto)));
 });
 
+test("a expressão junta todas as suas formas, e a palavra vizinha mantém a busca comum", () => {
+  const reino = fichaDe("o que é o Reino de Deus?");
+  if (!reino) return;
+  assert.equal(formasDa(reino, "reino de Deus"), reino.formas);
+  assert.equal(formasDa(fichaDe("reino"), "reino"), undefined);
+  const { achados } = procurar([{ livro: "MAT", capitulos: capitulos("MAT") }], "reino de deus", reino.formas);
+  assert.ok(achados.some((a) => /Reino dos céus/i.test(a.texto)) && achados.some((a) => /Reino de Deus/i.test(a.texto)));
+});
+
 test("nenhuma forma aparece em duas fichas nem abre um livro da Bíblia", () => {
-  const formas = fichas.flatMap((f) => f.formas);
+  const formas = fichas.flatMap((f) => [...f.formas, ...(f.tambem ?? [])]);
   assert.equal(new Set(formas).size, formas.length);
   for (const f of formas) {
-    assert.match(f, /^[a-z]+$/);
+    assert.match(f, /^[a-z]+( [a-z]+)*$/);
     assert.equal(lerReferencia(f), undefined, f);
   }
 });

@@ -355,7 +355,8 @@ Também estão no app, com os créditos em `web/public/estudo/LICENCA.txt`:
 
 As **fichas de palavras** (`web/src/verbetes.ts`) mostram o significado acima dos versículos da busca. São textos próprios do
 app: o que vem de fora da Bíblia leva marca e fonte, e o resto traz a referência. Para criar outra, acrescente um item em
-`fichas`; `web/test/verbetes.test.ts` confere as referências e as fontes.
+`fichas`; `web/test/verbetes.test.ts` confere as referências e as fontes. `formas` junta os versículos
+da palavra e do plural dela, ou de uma expressão ("reino de deus"); `tambem` só abre a ficha, sem juntar versículos.
 
 A King James em português (BKJ Fiel 1611) é uma tradução moderna da BV Books, com direitos reservados: só entra com
 autorização por escrito. Com ela, o texto vira mais uma pasta de JSON e uma opção em `leituras`, em `PainelBiblia.tsx`.
