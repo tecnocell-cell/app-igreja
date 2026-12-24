@@ -1,0 +1,132 @@
+{
+  "paginas": [
+    {
+      "titulo": "Um livro à parte",
+      "objetivo": "saber o que é o livro de Judite, onde ele aparece e por que está separado dos 66.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDT-judite", "legenda": "Judite e sua criada. Atrás delas, no alto do monte, a cidade de Betúlia.", "ref": "8"},
+        {"tipo": "texto", "titulo": "O que é este livro", "paragrafos": ["O livro de Judite conta a história de uma viúva corajosa. Sua cidade, Betúlia, está cercada por um exército enorme e sem água. Os chefes já pensam em se entregar.", "São 16 capítulos. Judite só aparece no capítulo 8. Antes, o livro mostra o tamanho do perigo."]},
+        {"tipo": "texto", "titulo": "Por que ele fica separado", "paragrafos": ["Judite é um livro deuterocanônico, isto é, “do segundo cânon”, da segunda lista.", "Está nas Bíblias católicas e ortodoxas. Não está na Bíblia hebraica dos judeus nem entre os 66 livros usados pelas igrejas evangélicas. Por isso, neste app, ele serve apenas para fins de estudo."]},
+        {"tipo": "tabela", "titulo": "Quem é quem", "colunas": ["Pessoa", "Quem é na história"], "linhas": [["Judite", "Viúva de Betúlia, temente a Deus"], ["Holofernes", "General do exército que ataca Israel"], ["Nabucodonosor", "O rei que mandou o exército"], ["Uzias", "Chefe da cidade de Betúlia"], ["Aquior", "Chefe amonita que fala a verdade sobre Israel"], ["Joaquim", "Sumo sacerdote em Jerusalém"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "O nome Judite", "texto": "Judite vem do hebraico e quer dizer “louvada” ou “judia”. É a forma feminina de Judá.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Como o livro foi recebido", "texto": "Alguns cristãos antigos liam Judite como Escritura. Outros, como Jerônimo e Atanásio, deixavam o livro fora da lista principal. O Concílio de Trento o confirmou para a Igreja Católica em 1546. A Bíblia de Lutero o pôs na parte dos Apócrifos.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O livro de Judite faz parte dos 66 livros?", "resposta": "Não. Ele está nas Bíblias católicas e ortodoxas. Aqui, serve apenas para fins de estudo."}, {"pergunta": "Em que capítulo Judite aparece?", "resposta": "No capítulo 8. Antes, o livro conta como o perigo chegou."}, {"pergunta": "Em que cidade ela mora?", "resposta": "Em Betúlia, uma cidade no alto de um monte."}]}
+      ]
+    },
+    {
+      "titulo": "O exército",
+      "objetivo": "ver como o general Holofernes chega perto de Israel.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O rei ofendido", "paragrafos": ["O livro começa com uma guerra. O rei Nabucodonosor chama os povos do oeste para lutar ao seu lado, e eles não vão. Ele vence a guerra sem eles e decide castigá-los."]},
+        {"tipo": "cena", "de": "JDT-exercito", "legenda": "O exército de Holofernes parte para o oeste.", "ref": "2"},
+        {"tipo": "passos", "titulo": "O caminho de Holofernes", "itens": [{"ref": "2", "titulo": "A ordem", "texto": "O rei manda seu general Holofernes atacar todas as terras que não obedeceram."}, {"ref": "2", "titulo": "O tamanho do exército", "texto": "São 120 mil soldados a pé e 12 mil a cavalo, segundo o livro."}, {"ref": "2", "titulo": "O medo se espalha", "texto": "Ele destrói cidades, queima os campos de trigo de Damasco e assusta os povos do litoral."}, {"ref": "3", "titulo": "Os povos se entregam", "texto": "Muitos o recebem com coroas de flores e danças. Mesmo assim, ele derruba seus lugares de culto."}, {"ref": "3", "titulo": "O que ele queria", "texto": "Que todas as nações adorassem só Nabucodonosor, como se fosse um deus."}]},
+        {"tipo": "mapa", "titulo": "De Nínive até perto de Israel", "area": [33.2, 31, 44.8, 38.2], "rotas": [{"nome": "Exército de Holofernes", "cor": "#a3271f", "pontos": [[43.15, 36.36], [40, 36.9], [37, 37.1], [35.7, 36.7], [36.9, 34.8], [36.3, 33.51], [35.45, 32.75]]}], "lugares": [{"nome": "Nínive", "em": [43.15, 36.36], "lado": "c"}, {"nome": "Cilícia", "em": [35.2, 37.1], "lado": "c"}, {"nome": "Damasco", "em": [36.3, 33.51], "lado": "d"}, {"nome": "Jerusalém", "em": [35.23, 31.78], "lado": "d"}], "nota": "O traçado é aproximado e resume o caminho dos capítulos 2 e 3. Betúlia não está no mapa, porque ninguém sabe ao certo onde ficava."},
+        {"tipo": "nota", "marca": "debate", "titulo": "História ou parábola?", "texto": "Nos 66 livros, Nabucodonosor é rei da Babilônia (2 Reis 24:1). Em Judite, ele é rei dos assírios e mora em Nínive. Por causa disso e de outros pontos, a maioria dos estudiosos de hoje, também entre os católicos, lê o livro como uma narrativa para ensinar. Alguns ainda defendem que houve um fato real, com nomes trocados.", "fontes": [1]},
+        {"tipo": "nota", "marca": "historia", "titulo": "As datas não combinam", "texto": "Nínive foi destruída em 612 a.C. Nabucodonosor só se tornou rei da Babilônia em 605 a.C.", "fontes": [2, 3]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que o rei mandou atacar os povos do oeste?", "resposta": "Porque eles não quiseram ajudá-lo na guerra."}, {"pergunta": "O que Holofernes exigia das nações?", "resposta": "Que adorassem só o rei Nabucodonosor."}, {"pergunta": "De onde era o rei Nabucodonosor nos 66 livros?", "resposta": "Da Babilônia (2 Reis 24:1)."}]}
+      ]
+    },
+    {
+      "titulo": "O povo ora",
+      "objetivo": "ver o que Israel faz diante do perigo e conhecer Aquior.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Medo por Jerusalém", "paragrafos": ["A notícia chega à Judeia, e o povo teme pela cidade e pelo templo. O sumo sacerdote Joaquim escreve aos moradores de Betúlia. Pede que fechem as passagens dos montes, tão estreitas que só cabiam dois homens lado a lado."]},
+        {"tipo": "cena", "de": "JDT-povo-ora", "legenda": "O povo jejua e ora diante do templo, vestido de pano de saco.", "ref": "4"},
+        {"tipo": "texto", "titulo": "Jejum e oração", "paragrafos": ["Homens, mulheres e crianças se vestem de pano de saco e põem cinza na cabeça. Todos clamam a Deus. O livro diz que o Senhor ouviu a voz deles e viu a sua aflição."]},
+        {"tipo": "texto", "titulo": "Aquior conta a história de Israel", "paragrafos": ["Holofernes quer saber que povo é aquele que não se entrega. Aquior, chefe dos amonitas, responde. Ele fala da saída da terra dos caldeus, da ida ao Egito, da passagem pelo mar Vermelho e da volta do cativeiro.", "Depois avisa: se esse povo não estiver em pecado, o Deus deles vai defendê-los."]},
+        {"tipo": "cena", "de": "JDT-aquior", "legenda": "Aquior diz a verdade diante de Holofernes.", "ref": "5"},
+        {"tipo": "passos", "titulo": "O preço da verdade", "itens": [{"ref": "6", "titulo": "A zombaria", "texto": "Holofernes pergunta quem é deus, senão Nabucodonosor."}, {"ref": "6", "titulo": "O castigo", "texto": "Manda amarrar Aquior e deixá-lo ao pé do monte de Betúlia, para morrer junto com os israelitas."}, {"ref": "6", "titulo": "O acolhimento", "texto": "Os homens da cidade descem, soltam Aquior e o levam para dentro. Uzias o recebe em casa."}]},
+        {"tipo": "cena", "de": "JDT-amarrado", "legenda": "Homens de Betúlia encontram Aquior amarrado.", "ref": "6"},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["A história que Aquior conta está em Gênesis, Êxodo e Josué. Outra estrangeira também disse a verdade sobre o Deus de Israel: Raabe, em Jericó (Josué 2:11)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o povo fez quando soube do exército?", "resposta": "Jejuou e orou a Deus."}, {"pergunta": "Quem avisou Holofernes sobre o Deus de Israel?", "resposta": "Aquior, chefe dos amonitas."}, {"pergunta": "O que fizeram com Aquior em Betúlia?", "resposta": "Soltaram-no e o receberam."}]}
+      ]
+    },
+    {
+      "titulo": "A sede",
+      "objetivo": "entender o cerco de Betúlia e o prazo de cinco dias.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDT-sede", "legenda": "A água acaba em Betúlia.", "ref": "7"},
+        {"tipo": "texto", "titulo": "Uma guerra sem luta", "paragrafos": ["O exército acampa no vale. É tão grande que o povo se assusta. Os aliados dão um conselho a Holofernes: não atacar o monte. Basta tomar a fonte de água.", "Assim, a sede faria o trabalho da espada."]},
+        {"tipo": "passos", "titulo": "Trinta e quatro dias", "itens": [{"ref": "7", "titulo": "As cisternas secam", "texto": "A água passa a ser dada por medida."}, {"ref": "7", "titulo": "O povo cai de fraqueza", "texto": "Crianças, mulheres e jovens desmaiam nas ruas."}, {"ref": "7", "titulo": "O povo reclama", "texto": "Todos pedem a Uzias que entregue a cidade. Preferem ser escravos a ver os filhos morrer."}, {"ref": "7", "titulo": "O prazo", "texto": "Uzias pede coragem por mais cinco dias. Se Deus não ajudar até lá, ele entregará a cidade."}]},
+        {"tipo": "texto", "titulo": "O erro que Judite vai apontar", "paragrafos": ["Uzias queria acalmar o povo. Mas, sem perceber, marcou uma data para Deus agir. Judite vai dizer que ninguém pode fazer isso."]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Onde ficava Betúlia?", "texto": "O lugar não foi encontrado com certeza. O livro a descreve num monte acima da planície de Esdrelom, perto de Dotã. Alguns pensam em Siquém. Outros, em algum ponto a oeste de Jenim. Outros acham que o nome é só um símbolo.", "fontes": [4]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Como Holofernes quis vencer a cidade?", "resposta": "Tomando a fonte de água."}, {"pergunta": "Quantos dias durou o cerco até o povo reclamar?", "resposta": "Trinta e quatro dias."}, {"pergunta": "Que prazo Uzias deu?", "resposta": "Cinco dias."}]}
+      ]
+    },
+    {
+      "titulo": "Judite",
+      "objetivo": "conhecer Judite, o que ela diz aos chefes e como ora.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "Quem era ela", "paragrafos": ["Judite era viúva de Manassés. O marido tinha morrido no tempo da colheita da cevada, por causa do calor. Ele lhe deixou bens, terras e criados.", "Ela vivia numa tenda no terraço de casa, com roupas de luto, e jejuava muito. O livro diz que ninguém falava mal dela, porque temia a Deus."]},
+        {"tipo": "cena", "de": "JDT-conselho", "legenda": "Judite fala aos chefes da cidade.", "ref": "8"},
+        {"tipo": "passos", "titulo": "O que Judite diz aos chefes", "itens": [{"ref": "8", "titulo": "Não ponham Deus à prova", "texto": "Vocês não podem dar prazo a Deus."}, {"ref": "8", "titulo": "Deus não é como um homem", "texto": "Ele não se dobra por ameaça."}, {"ref": "8", "titulo": "Vamos esperar e orar", "texto": "Ele ouvirá a nossa voz, se for da sua vontade."}, {"ref": "8", "titulo": "Outros dependem de nós", "texto": "Se Betúlia cair, toda a Judeia cai também."}, {"ref": "8", "titulo": "Deus nos corrige", "texto": "Lembrem como ele provou Abraão, Isaque e Jacó."}]},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["“Não tentareis ao SENHOR vosso Deus” (Deuteronômio 6:16). Jesus repetiu essa palavra no deserto (Mateus 4:7)."]},
+        {"tipo": "cena", "de": "JDT-oracao", "legenda": "Judite ora na hora do incenso da tarde.", "ref": "9"},
+        {"tipo": "texto", "titulo": "A oração de Judite", "paragrafos": ["Judite põe cinza na cabeça e ora na mesma hora em que se queimava o incenso em Jerusalém. Diz que a força de Deus não está no número de soldados. Chama Deus de socorro dos oprimidos, apoio dos fracos e salvador de quem não tem esperança.", "Ela também pede que Deus use suas palavras para enganar o inimigo. Este ponto pede cuidado, e vamos falar dele na última página."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que Judite repreendeu os chefes?", "resposta": "Porque eles deram um prazo para Deus agir."}, {"pergunta": "Que palavra dos 66 livros combina com o que ela disse?", "resposta": "“Não tentareis ao SENHOR vosso Deus” (Deuteronômio 6:16)."}, {"pergunta": "Como ela chama Deus na oração?", "resposta": "Socorro dos oprimidos, apoio dos fracos e salvador de quem não tem esperança."}]}
+      ]
+    },
+    {
+      "titulo": "Na tenda",
+      "objetivo": "acompanhar Judite até a tenda de Holofernes e de volta.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDT-saida", "legenda": "Judite e a criada saem pela porta da cidade.", "ref": "10"},
+        {"tipo": "texto", "titulo": "Ela sai da cidade", "paragrafos": ["Judite tira a roupa de luto, põe roupas de festa e joias e leva a própria comida numa bolsa. Só diz aos chefes que Deus vai agir por meio dela. Não conta o plano.", "Os guardas inimigos a encontram e a levam ao general."]},
+        {"tipo": "cena", "de": "JDT-tenda", "legenda": "Judite diante de Holofernes.", "ref": "10"},
+        {"tipo": "passos", "titulo": "Quatro dias no acampamento", "itens": [{"ref": "11", "titulo": "A conversa", "texto": "Judite diz que fugiu e que vai mostrar o caminho até Jerusalém. Holofernes acredita."}, {"ref": "12", "titulo": "A comida", "texto": "Ela não come da mesa do general. Come só o que trouxe."}, {"ref": "12", "titulo": "As noites", "texto": "Toda noite ela sai para se lavar na fonte e orar. Os guardas se acostumam."}, {"ref": "12", "titulo": "O banquete", "texto": "No quarto dia, Holofernes a convida para uma festa. Bebe vinho demais e cai no sono."}]},
+        {"tipo": "texto", "titulo": "A noite do quarto dia", "paragrafos": ["Todos vão dormir, e Judite fica sozinha na tenda com o general. Ela ora pedindo força, pega a espada dele e lhe corta a cabeça.", "Depois sai com a criada, como fazia toda noite para orar. Ninguém as para. As duas atravessam o vale e sobem o monte."]},
+        {"tipo": "cena", "de": "JDT-noite", "legenda": "De noite, as duas voltam para Betúlia.", "ref": "13"},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["Há uma história parecida em Juízes. Jael matou Sísera, general inimigo, enquanto ele dormia na tenda dela (Juízes 4:21). Davi cortou a cabeça de Golias com a espada do próprio gigante (1 Samuel 17:51)."]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Na arte", "texto": "Judite foi tema de muitos artistas. Donatello fez uma estátua famosa em bronze. Botticelli pintou a volta dela para Betúlia. Na cidade de Florença, a estátua lembrava a coragem contra os tiranos.", "fontes": [5]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Por que os guardas deixavam Judite sair à noite?", "resposta": "Porque ela saía toda noite para orar, e eles já estavam acostumados."}, {"pergunta": "O que Judite fez antes de agir?", "resposta": "Orou e pediu força a Deus."}, {"pergunta": "Que mulher dos 66 livros também venceu um general?", "resposta": "Jael (Juízes 4:21)."}]}
+      ]
+    },
+    {
+      "titulo": "A vitória",
+      "objetivo": "ver a chegada de Judite e a fuga do exército.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDT-porta", "legenda": "A cidade corre para receber Judite.", "ref": "13"},
+        {"tipo": "texto", "titulo": "Abram a porta!", "paragrafos": ["De longe, Judite grita para os guardas. Todos correm, acendem uma fogueira e se juntam em volta dela. Ela manda louvar a Deus, que não tirou de Israel a sua misericórdia.", "O povo se inclina e adora. Uzias a abençoa pela coragem."]},
+        {"tipo": "texto", "titulo": "Aquior crê", "paragrafos": ["Judite manda chamar Aquior. Quando ele vê que o general está morto, desmaia. Depois ouve toda a história, crê em Deus e passa a fazer parte do povo de Israel."]},
+        {"tipo": "passos", "titulo": "A manhã seguinte", "itens": [{"ref": "14", "titulo": "O plano", "texto": "Os homens de Betúlia saem armados, como se fossem atacar."}, {"ref": "14", "titulo": "A descoberta", "texto": "Os inimigos vão acordar Holofernes. O criado Bagoas entra na tenda e o encontra morto."}, {"ref": "15", "titulo": "O pavor", "texto": "Sem chefe, os soldados fogem para todos os lados."}, {"ref": "15", "titulo": "A perseguição", "texto": "Israel os persegue até depois de Damasco."}]},
+        {"tipo": "cena", "de": "JDT-fuga", "legenda": "O exército foge e deixa tudo para trás.", "ref": "15"},
+        {"tipo": "cena", "de": "JDT-danca", "legenda": "Judite e as mulheres dançam com ramos nas mãos.", "ref": "15"},
+        {"tipo": "texto", "titulo": "A festa", "paragrafos": ["O sumo sacerdote vem de Jerusalém para ver Judite e a abençoa. As mulheres fazem uma dança. Judite distribui ramos e vai à frente, com coroas de oliveira. Os homens vêm atrás, cantando."]},
+        {"tipo": "texto", "titulo": "Nos 66 livros", "paragrafos": ["Miriã também saiu com as mulheres, com pandeiros e danças, depois da passagem do mar (Êxodo 15:20-21)."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "A quem Judite mandou louvar?", "resposta": "A Deus."}, {"pergunta": "O que aconteceu com Aquior?", "resposta": "Ele creu em Deus e passou a fazer parte do povo."}, {"pergunta": "Que outra mulher saiu dançando com pandeiros depois de uma vitória?", "resposta": "Miriã (Êxodo 15:20-21)."}]}
+      ]
+    },
+    {
+      "titulo": "Judite canta",
+      "objetivo": "ler o cântico de Judite e o fim da sua vida.",
+      "blocos": [
+        {"tipo": "cena", "de": "JDT-cantico", "legenda": "Em Jerusalém, Judite e o povo louvam a Deus.", "ref": "16"},
+        {"tipo": "texto", "titulo": "O cântico de Judite", "paragrafos": ["Judite canta que o Senhor põe fim às guerras. O inimigo veio do norte com milhares de soldados, e Deus o venceu pela mão de uma mulher.", "Ela diz também que toda a criação deve servir a Deus. Ele falou, e tudo foi feito. Os sacrifícios são pouca coisa para ele. Grande é quem teme o Senhor."]},
+        {"tipo": "passos", "titulo": "O fim da história", "itens": [{"ref": "16", "titulo": "Tudo é entregue a Deus", "texto": "Em Jerusalém, Judite oferece ao templo as coisas de Holofernes que o povo lhe deu."}, {"ref": "16", "titulo": "Três meses de festa", "texto": "O povo celebra diante do templo, e Judite fica com eles."}, {"ref": "16", "titulo": "A volta para casa", "texto": "Ela volta a Betúlia. Muitos querem casar com ela, mas ela continua viúva."}, {"ref": "16", "titulo": "Os últimos dias", "texto": "Judite dá liberdade à criada e reparte seus bens com os parentes. Morre com 105 anos, e o povo chora por sete dias."}]},
+        {"tipo": "tabela", "titulo": "Cânticos de mulheres nos 66 livros", "colunas": ["Quem canta", "Onde está"], "linhas": [["Miriã, depois do mar", "Êxodo 15:21"], ["Débora, depois da batalha", "Juízes 5:1"], ["Ana, depois de ter um filho", "1 Samuel 2:1"], ["Maria, antes do nascimento de Jesus", "Lucas 1:46-47"]]},
+        {"tipo": "nota", "marca": "historia", "titulo": "Judite e a festa de Hanucá", "texto": "O livro não fala dessa festa. Mesmo assim, na Idade Média, alguns judeus passaram a ler uma versão da história de Judite no sábado de Hanucá.", "fontes": [1]},
+        {"tipo": "nota", "marca": "debate", "titulo": "Em que língua foi escrito", "texto": "A versão mais antiga que temos está em grego. Muitos estudiosos acham que o original era hebraico ou aramaico. O livro não foi achado entre os manuscritos do mar Morto.", "fontes": [1]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "O que o cântico diz sobre a vitória?", "resposta": "Que Deus venceu pela mão de uma mulher."}, {"pergunta": "O que Judite fez com as coisas de Holofernes?", "resposta": "Ofereceu ao templo, em Jerusalém."}, {"pergunta": "O que ela fez pela criada antes de morrer?", "resposta": "Deu-lhe a liberdade."}]}
+      ]
+    },
+    {
+      "titulo": "O que ensina e como ensinar",
+      "objetivo": "reunir o que o livro mostra e usá-lo com cuidado, apenas como estudo.",
+      "blocos": [
+        {"tipo": "texto", "titulo": "O que o livro mostra", "paragrafos": ["Judite mostra um povo pequeno e com medo diante de um poder que queria ser adorado. Fala de oração, de coragem e de não marcar prazo para Deus."]},
+        {"tipo": "tabela", "titulo": "Compare com os 66 livros", "colunas": ["No livro de Judite", "Nos 66 livros"], "linhas": [["Não pôr Deus à prova (capítulo 8)", "Não tentar o Senhor (Deuteronômio 6:16)"], ["A força de Deus não está no número (capítulo 9)", "Deus diminui o exército de Gideão (Juízes 7:2)"], ["Israel não confia só em lanças (capítulo 7)", "O Senhor não salva com espada e lança (1 Samuel 17:47)"], ["O povo jejua e clama (capítulo 4)", "Josafá e o povo jejuam e oram (2 Crônicas 20:3-4)"], ["A provação corrige e ensina (capítulo 8)", "A prova da fé produz perseverança (Tiago 1:2-3)"]]},
+        {"tipo": "texto", "titulo": "Um ponto que pede cuidado", "paragrafos": ["Judite engana Holofernes e o mata. O livro conta isso como um ato de guerra, para salvar a cidade. Não é um exemplo para imitar no dia a dia. A Bíblia manda deixar a mentira e falar a verdade (Efésios 4:25), e diz: “Não cometerás homicídio” (Êxodo 20:13).", "Se o assunto surgir na aula, converse com o pastor."]},
+        {"tipo": "passos", "titulo": "Uma aula de 40 minutos", "itens": [{"titulo": "Comece com o aviso (5 minutos)", "texto": "Diga que Judite não faz parte dos 66 livros e que a aula é apenas para fins de estudo."}, {"titulo": "Conte a história (15 minutos)", "texto": "Use os desenhos, na ordem. Diga que muitos estudiosos a leem como uma narrativa para ensinar."}, {"titulo": "Compare (10 minutos)", "texto": "Leia na Bíblia os versículos da tabela desta página."}, {"titulo": "Converse (10 minutos)", "texto": "Pergunte: em que situação já quisemos marcar prazo para Deus? Como esperar sem desistir de orar?"}]},
+        {"tipo": "texto", "titulo": "Cuidados ao ensinar", "paragrafos": ["Diga sempre de que livro é a história. Não use Judite como base de doutrina. A morte de Holofernes é uma cena forte: com crianças, conte só que o general foi vencido e que o exército fugiu."]},
+        {"tipo": "perguntas", "itens": [{"pergunta": "Este livro serve de base para doutrina na nossa Bíblia de 66 livros?", "resposta": "Não. Ele é usado aqui apenas para fins de estudo."}, {"pergunta": "O engano de Judite é exemplo para nós?", "resposta": "Não. A Bíblia manda falar a verdade (Efésios 4:25)."}, {"pergunta": "Que bom conselho Judite dá aos chefes?", "resposta": "Não marcar prazo para Deus, mas esperar e orar."}]}
+      ]
+    }
+  ],
+  "fontes": [
+    {"nome": "Wikipédia em inglês, Livro de Judite", "url": "https://en.wikipedia.org/wiki/Book_of_Judith"},
+    {"nome": "Wikipédia em inglês, Nínive", "url": "https://en.wikipedia.org/wiki/Nineveh"},
+    {"nome": "Wikipédia em inglês, Nabucodonosor II", "url": "https://en.wikipedia.org/wiki/Nebuchadnezzar_II"},
+    {"nome": "Wikipédia em inglês, Betúlia", "url": "https://en.wikipedia.org/wiki/Bethulia"},
+    {"nome": "Wikipédia em inglês, Judite e Holofernes na arte", "url": "https://en.wikipedia.org/wiki/Judith_beheading_Holofernes"}
+  ]
+}
