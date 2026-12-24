@@ -59,6 +59,8 @@ const A_MAO = [
   ["2CH", 18, 7, "preguntar", "perguntar"],
   ["2CH", 22, 7, "destruíção", "destruição"],
   ["2CH", 36, 10, "utensílos", "utensílios"],
+  // O original da Bíblia Livre também termina em "e vós os"; o final foi traduzido do hebraico.
+  ["2CH", 28, 9, "e vós os$", "e vós os matastes com uma ira que chegou até os céus."],
   ["2KI", 9, 27, "siguiu", "seguiu"],
   ["2KI", 23, 26, "encendido", "acendido"],
   ["2SA", 7, 12, "establecerei", "estabelecerei"],
@@ -864,6 +866,7 @@ const A_MAO = [
 
 /** Ligações com o grego refeitas palavra a palavra nos versículos que ganharam texto ou mudaram de ordem. */
 const LIGACOES = {
+  "2CH 28:9": [2, "he was", 4, 6, 10, 9, 13, 14, 16, 18, 20, 22, 23, 24, 34, 27, 29, 32, 35, 36, 38, 41, 45, 44, 48, 51, 53, 50],
   "REV 2:13": [1, "the", 3, 2, 4, 5, 6, 9, "the", 12, 11, 14, 15, 17, "the", 19, 18, 20, 21, 22, "the", 24, 23, 26, 27, "the", 28, 29, 30, "of Antipas", "the", 36, 34, 37, 35, 38, 40, 41, 42, 43, "", 44, 45],
   "REV 2:19": [1, 2, "", 3, 4, "", 5, 8, "", 9, 6, "", 7, 10, "the", 12, 11, 13, "", 15, 14, 16, 18, 19, 21, "", 24],
   "REV 3:15": [1, 3, 2, 4, 5, 7, 9, 8, 10, 11, "I wish", 17, "you would be", 18, 19],
