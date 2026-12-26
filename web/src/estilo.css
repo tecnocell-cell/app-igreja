@@ -1335,6 +1335,10 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 .cartoes .cartao-foco { grid-column: 1 / -1; border-color: var(--sol, #ffc72c); background: var(--sol); color: var(--sobre-sol); }
 .cartoes .cartao-foco strong { margin-bottom: 0; background: none; color: inherit; }
 .cartoes .cartao-foco .quadro-ref { color: inherit; }
+/* Num quadro, a última linha também fica cheia. */
+.quadro .cartoes:not(.em-linha) { display: flex; flex-wrap: wrap; }
+.quadro .cartoes:not(.em-linha) > li { flex: 1 1 min(100%, 15rem); min-width: 0; }
+.quadro .cartoes:not(.em-linha) > .cartao-foco { flex-basis: 100%; }
 .coloridos li:nth-child(6n + 1) { --cor-cartao: #c4212a; }
 .coloridos li:nth-child(6n + 2) { --cor-cartao: #17705a; }
 .coloridos li:nth-child(6n + 3) { --cor-cartao: #4a1294; }
@@ -1881,7 +1885,9 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .livro-periodos { display: grid; gap: 1.8rem; padding: 0; list-style: none; }
 .livro-periodos h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; margin-bottom: 0.6rem; }
 .livro-periodos h2 span { font-family: inherit; font-size: 1rem; font-weight: 400; }
-.livro-capitulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0.6rem; padding: 0; list-style: none; }
+/* Em fila que cresce: quando sobra um capítulo na última linha, ele ocupa a linha toda. */
+.livro-capitulos { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; list-style: none; }
+.livro-capitulos li { flex: 1 1 min(100%, 26rem); min-width: 0; }
 .livro-capitulos a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; height: 100%; min-height: 4rem; padding: 0.7rem 1rem; border: 2px solid #c79a3b; border-radius: 14px; background: var(--papel); color: inherit; text-decoration: none; }
 .livro-capitulos b { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #17324f; color: #f0cf7a; font-size: 1.125rem; }
 .livro-capitulos strong { display: block; font: 700 1.1875rem/1.3 var(--titulo); }
