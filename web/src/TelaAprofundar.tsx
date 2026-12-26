@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
-import { DEUTEROCANONICOS, NOME_DA_MARCA, SO_PARA_ESTUDO, emDuplas, temEstudo, useEstudo, type Bloco, type PassoDoEstudo } from "./aprofundar";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { DEUTEROCANONICOS, NOME_DA_MARCA, SO_PARA_ESTUDO, emDuplas, temEstudo, useEstudo, type Bloco, type EstudoAprofundado, type PassoDoEstudo } from "./aprofundar";
 import { carregarLivro, nomeDoLivro } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
@@ -84,7 +84,7 @@ function Barras({ b }: { b: Extract<Bloco, { tipo: "barras" }> }) {
   );
 }
 
-function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: Abrir }) {
+export function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: Abrir }) {
   const refs = (texto: string) => <ComReferencias texto={texto} livro={DEUTEROCANONICOS[livro] ? undefined : livro} abrir={abrir} />;
   switch (b.tipo) {
     case "texto":
@@ -151,88 +151,127 @@ function ConteudoDoBloco({ b, livro, abrir }: { b: Bloco; livro: string; abrir: 
   }
 }
 
-/** O estudo aprofundado de um livro, uma página por vez. Ao imprimir, saem todas. */
-export function TelaAprofundar({ id }: { id: string }) {
-  const navegar = useNavigate();
+/** Vale para todo estudo escrito a partir da Bíblia do app. */
+export const AVISO_DAS_REFERENCIAS = (
+  <>
+    Os números entre parênteses abrem o texto na Bíblia. O que não está escrito nela vem separado, com uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora da Bíblia</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
+  </>
+);
+
+// As respostas ficam fechadas na tela, e no papel ninguém consegue abrir.
+function imprimir() {
+  const fechadas = [...document.querySelectorAll<HTMLDetailsElement>(".aprofundar details:not([open])")];
+  fechadas.forEach((d) => (d.open = true));
+  window.addEventListener("afterprint", () => fechadas.forEach((d) => (d.open = false)), { once: true });
+  window.print();
+}
+export const BotaoImprimirTudo = () => <button type="button" className="botao" onClick={imprimir}><Icone nome="exportar" /> Imprimir tudo</button>;
+
+/** As páginas de um estudo, uma por vez (`?p=2`; `#id` rola até o item). Ao imprimir, saem todas. */
+export function FolhasDoEstudo({ nome, endereco, paginas, fontes, aviso, faixa, conteudo }: {
+  nome: string;
+  endereco: string;
+  paginas: { titulo: string; objetivo: string }[];
+  fontes: EstudoAprofundado["fontes"];
+  /** No alto da primeira página. */
+  aviso: ReactNode;
+  /** No cabeçalho de todas. */
+  faixa?: ReactNode;
+  conteudo: (pagina: number) => ReactNode;
+}) {
   const [parametros] = useSearchParams();
-  const existe = temEstudo(id);
-  const aParte = DEUTEROCANONICOS[id];
-  const estudo = useEstudo(id);
-  const total = estudo?.paginas.length ?? 0;
-  const atual = Math.min(Math.max(1, Math.trunc(Number(parametros.get("p"))) || 1), total || 1);
-  useEffect(() => void window.scrollTo(0, 0), [atual]);
+  const { hash } = useLocation();
+  const total = paginas.length;
+  const atual = Math.min(Math.max(1, Math.trunc(Number(parametros.get("p"))) || 1), total);
+  useEffect(() => {
+    const alvo = hash && document.getElementById(hash.slice(1));
+    if (alvo) alvo.scrollIntoView({ block: "center" });
+    else window.scrollTo(0, 0);
+  }, [atual, hash]);
   // No celular, os botões das páginas ficam numa fila que rola: a página aberta tem de aparecer.
   const fila = useRef<HTMLElement>(null);
   useEffect(() => {
     const aberta = fila.current?.querySelector<HTMLElement>("[aria-current]");
     if (fila.current && aberta) fila.current.scrollLeft += aberta.getBoundingClientRect().left - fila.current.getBoundingClientRect().left - 40;
-  }, [atual, total]);
+  }, [atual]);
+  const para = (p: number) => `${endereco}?p=${p}`;
+  return (
+    <>
+      <nav ref={fila} className="aprofundar-paginas" aria-label="Páginas do estudo">
+        {paginas.map((p, i) => (
+          <Link key={p.titulo} to={para(i + 1)} aria-current={i + 1 === atual ? "page" : undefined}><strong>{i + 1}</strong><span>{p.titulo}</span></Link>
+        ))}
+      </nav>
+      {paginas.map((p, i) => (
+        <article key={p.titulo} className={i + 1 === atual ? "aprofundar-folha" : "aprofundar-folha fora-da-tela"}>
+          <header>
+            <p>{nome} · Página {i + 1} de {total}</p>
+            {faixa}
+            <h2>{p.titulo}</h2>
+            <p><strong>Nesta página:</strong> {p.objetivo}</p>
+          </header>
+          {i === 0 && <p className="aprofundar-aviso">{aviso}</p>}
+          {conteudo(i)}
+          {i + 1 === total && (
+            <section className="aprofundar-fontes">
+              <h3>Fontes</h3>
+              <ol>{fontes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.nome}</a></li>)}</ol>
+              <p className="discreto miudo">Texto escrito para este app com ajuda de inteligência artificial. Peça a um pastor ou professor da igreja que revise antes de usar em aula.</p>
+            </section>
+          )}
+        </article>
+      ))}
+      <nav className="etapa-vizinhas" aria-label="Página anterior e seguinte">
+        {atual > 1 && <Link className="botao" to={para(atual - 1)}><Icone nome="voltar" /> {paginas[atual - 2]!.titulo}</Link>}
+        {atual < total && <Link className="botao principal seguinte" to={para(atual + 1)}>{paginas[atual]!.titulo} <Icone nome="avancar" /></Link>}
+      </nav>
+    </>
+  );
+}
+
+/** Os blocos de uma página, com os de leitura lado a lado na tela larga. */
+export function BlocosDoEstudo({ blocos, livro, abrir }: { blocos: Bloco[]; livro: string; abrir: Abrir }) {
+  return emDuplas(blocos).map((grupo, k) => {
+    const conteudo = grupo.map((b, n) => <ConteudoDoBloco key={n} b={b} livro={livro} abrir={abrir} />);
+    return grupo.length > 1 ? <div key={k} className="aprofundar-dupla">{conteudo}</div> : <Fragment key={k}>{conteudo}</Fragment>;
+  });
+}
+
+/** O estudo aprofundado de um livro. */
+export function TelaAprofundar({ id }: { id: string }) {
+  const navegar = useNavigate();
+  const existe = temEstudo(id);
+  const aParte = DEUTEROCANONICOS[id];
+  const estudo = useEstudo(id);
 
   if (!existe) return <main className="pagina"><Topo titulo="Estudo aprofundado" voltar={{ para: "/panorama", nome: "Panorama" }} /><p className="discreto">Este livro ainda não tem o estudo aprofundado.</p></main>;
 
   const nome = nomeDoEstudo(id);
-  const endereco = (p: number) => `/panorama/aprofundar/${id}?p=${p}`;
   const abrir = (referencia: string) => void navegar(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(referencia))}`, { state: { voltar: "ao estudo" } });
-  // As respostas ficam fechadas na tela, e no papel ninguém consegue abrir.
-  const imprimir = () => {
-    const fechadas = [...document.querySelectorAll<HTMLDetailsElement>(".aprofundar details:not([open])")];
-    fechadas.forEach((d) => (d.open = true));
-    window.addEventListener("afterprint", () => fechadas.forEach((d) => (d.open = false)), { once: true });
-    window.print();
-  };
 
   return (
     <main className="pagina pagina-larga aprofundar">
       <Topo
         titulo={`${nome}, estudo aprofundado`}
         voltar={{ para: `/panorama/mapas/${id}`, nome: `Mapa de ${nome}` }}
-        acoes={estudo && <button type="button" className="botao" onClick={imprimir}><Icone nome="exportar" /> Imprimir tudo</button>}
+        acoes={estudo && <BotaoImprimirTudo />}
       />
       {estudo === undefined && <p className="discreto">Carregando…</p>}
       {estudo === null && <p className="aviso" role="alert">O estudo não abriu. Confira a conexão e tente de novo.</p>}
       {estudo && (
-        <>
-          <nav ref={fila} className="aprofundar-paginas" aria-label="Páginas do estudo">
-            {estudo.paginas.map((p, i) => (
-              <Link key={p.titulo} to={endereco(i + 1)} aria-current={i + 1 === atual ? "page" : undefined}><strong>{i + 1}</strong><span>{p.titulo}</span></Link>
-            ))}
-          </nav>
-          {estudo.paginas.map((p, i) => (
-            <article key={p.titulo} className={i + 1 === atual ? "aprofundar-folha" : "aprofundar-folha fora-da-tela"}>
-              <header>
-                <p>{aParte ? `Livro ${aParte.doNome}` : nome} · Página {i + 1} de {total}</p>
-                {aParte && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro {aParte.doNome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
-                <h2>{p.titulo}</h2>
-                <p><strong>Nesta página:</strong> {p.objetivo}</p>
-              </header>
-              {i === 0 && aParte && (
-                <p className="aprofundar-aviso">
-                  Estas páginas apresentam o livro {aParte.doNome} com palavras do app, para conhecer o livro e a sua época. Elas não servem como base de doutrina. O livro está nas Bíblias católicas e ortodoxas, e as igrejas evangélicas não o recebem como Escritura. As referências indicam só o capítulo, porque os versículos mudam de número entre as edições, e não abrem no app. As dos 66 livros abrem. O que vem de fora do livro tem uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora do livro</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
-                </p>
-              )}
-              {i === 0 && !aParte && (
-                <p className="aprofundar-aviso">
-                  Os números entre parênteses abrem o texto na Bíblia. O que não está escrito nela vem separado, com uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora da Bíblia</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
-                </p>
-              )}
-              {emDuplas(p.blocos).map((grupo, k) => {
-                const conteudo = grupo.map((b, n) => <ConteudoDoBloco key={n} b={b} livro={id} abrir={abrir} />);
-                return grupo.length > 1 ? <div key={k} className="aprofundar-dupla">{conteudo}</div> : <Fragment key={k}>{conteudo}</Fragment>;
-              })}
-              {i + 1 === total && (
-                <section className="aprofundar-fontes">
-                  <h3>Fontes</h3>
-                  <ol>{estudo.fontes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.nome}</a></li>)}</ol>
-                  <p className="discreto miudo">Texto escrito para este app com ajuda de inteligência artificial. Peça a um pastor ou professor da igreja que revise antes de usar em aula.</p>
-                </section>
-              )}
-            </article>
-          ))}
-          <nav className="etapa-vizinhas" aria-label="Página anterior e seguinte">
-            {atual > 1 && <Link className="botao" to={endereco(atual - 1)}><Icone nome="voltar" /> {estudo.paginas[atual - 2]!.titulo}</Link>}
-            {atual < total && <Link className="botao principal seguinte" to={endereco(atual + 1)}>{estudo.paginas[atual]!.titulo} <Icone nome="avancar" /></Link>}
-          </nav>
-        </>
+        <FolhasDoEstudo
+          nome={aParte ? `Livro ${aParte.doNome}` : nome}
+          endereco={`/panorama/aprofundar/${id}`}
+          paginas={estudo.paginas}
+          fontes={estudo.fontes}
+          faixa={aParte && <p className="aprofundar-a-parte"><strong>{SO_PARA_ESTUDO}.</strong> O livro {aParte.doNome} é deuterocanônico e não faz parte dos 66 livros da Bíblia deste app.</p>}
+          aviso={aParte ? (
+            <>
+              Estas páginas apresentam o livro {aParte.doNome} com palavras do app, para conhecer o livro e a sua época. Elas não servem como base de doutrina. O livro está nas Bíblias católicas e ortodoxas, e as igrejas evangélicas não o recebem como Escritura. As referências indicam só o capítulo, porque os versículos mudam de número entre as edições, e não abrem no app. As dos 66 livros abrem. O que vem de fora do livro tem uma etiqueta: <strong>Tradição</strong>, <strong>Em debate</strong> ou <strong>Fora do livro</strong>. As ilustrações são desenhos do app: rostos, roupas e cenários são imaginados.
+            </>
+          ) : AVISO_DAS_REFERENCIAS}
+          conteudo={(i) => <BlocosDoEstudo blocos={estudo.paginas[i]!.blocos} livro={id} abrir={abrir} />}
+        />
       )}
     </main>
   );

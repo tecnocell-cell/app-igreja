@@ -1825,6 +1825,67 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .apresentacao .telao-controles { left: 1rem; flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 40rem) { .apresentacao-posicao { top: 1rem; bottom: auto; } }
 
+/* Árvore genealógica de Jesus */
+.arvore { --cor-ramo: #17324f; --fundo-ramo: #e6edf5; }
+.de-jose { --cor-ramo: #1f4f86; --fundo-ramo: #e3ecf7; }
+.de-maria { --cor-ramo: #8a2f55; --fundo-ramo: #f8e7ee; }
+.arvore-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.arvore-legenda .na-luz { padding: 0.15rem 0.6rem; border-radius: 8px; background: #f0cf7a; color: #17324f; font-weight: 700; }
+.arvore-legenda .so-em-uma { padding: 0.15rem 0.6rem; border: 2px dashed currentcolor; border-radius: 8px; }
+.arvore-tronco, .arvore-ramos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.arvore-tronco > section, .arvore-ramos > section { gap: 0.75rem; padding: 1rem; border: 2px solid var(--cor-ramo); border-radius: 14px; }
+.arvore h3 { margin: -1rem -1rem 0 !important; padding: 0.7rem 1rem; border-radius: 11px 11px 0 0; background: var(--cor-ramo); color: #ffffff; }
+.arvore h3 span { display: block; font: 400 0.9375rem/1.4 var(--texto, inherit); }
+.arvore h4 { font: 700 1.0625rem/1.3 var(--titulo); }
+.arvore-nomes { columns: 2 8.3rem; column-gap: 0.6rem; padding: 0 !important; list-style: none; }
+.arvore-nomes li { break-inside: avoid; padding-bottom: 0.4rem; }
+.arvore-nomes a { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: center; gap: 0.3rem; min-height: 2.75rem; padding: 0.25rem; border: 2px solid transparent; border-radius: 9px; background: var(--fundo-ramo); color: #17223a; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; text-decoration: none; }
+.arvore-nomes small { font-size: 0.9375rem; font-weight: 400; }
+.arvore-nomes .na-luz { background: #f0cf7a; }
+.arvore-nomes .so-em-uma { border: 2px dashed var(--cor-ramo); }
+.arvore-numero { color: #4a5468; font-size: 0.875rem; font-weight: 400; font-variant-numeric: tabular-nums; text-align: center; }
+.arvore-nomes .na-luz .arvore-numero { color: #17324f; }
+.arvore-divisa { justify-self: center; padding: 0.6rem 1.4rem; border-radius: 999px; background: #f0cf7a; color: #17324f; font-weight: 700; text-align: center; }
+.arvore-jesus { display: grid; justify-self: center; width: min(100%, 30rem); padding: 1.1rem 1.4rem; border: 3px solid #f0cf7a; border-radius: 16px; background: #17324f; color: #ffffff; text-align: center; text-decoration: none; }
+.arvore-jesus strong { color: #f0cf7a; font: 800 1.9rem/1.2 var(--titulo); }
+.pessoas-arvore, .pessoas-nomes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 0 !important; list-style: none; }
+.pessoa-arvore { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.8rem; padding: 0.9rem 1rem; border: 1px solid var(--linha); border-radius: 12px; }
+.pessoa-arvore.na-luz { border: 2px solid #c79a3b; }
+.pessoa-arvore > .arvore-numero { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #17324f; color: #ffffff; font-size: 1rem; font-weight: 700; }
+.de-maria .pessoa-arvore > .arvore-numero { background: #8a2f55; }
+.pessoa-arvore > div { display: grid; gap: 0.4rem; }
+.pessoa-arvore h4 { font: 700 1.1875rem/1.3 var(--titulo); }
+.pessoa-arvore-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; color: var(--tinta-2); }
+.pessoa-arvore-linha .so-em-uma { padding-inline: 0.5rem; border: 1px dashed currentcolor; border-radius: 6px; }
+.pessoa-arvore dl { display: grid; gap: 0.15rem; margin: 0; }
+.pessoa-arvore dt { display: inline; font-weight: 700; }
+.pessoa-arvore dd { display: inline; margin: 0; }
+.pessoas-nomes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.4rem; }
+.pessoas-nomes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding: 0.5rem 0.8rem; border-radius: 9px; background: var(--relevo); }
+.pessoas-nomes .arvore-numero { min-width: 1.4rem; color: var(--tinta-2); }
+:is(.pessoa-arvore, .pessoas-nomes li)[aria-current] { outline: 3px solid #c79a3b; outline-offset: 2px; }
+.jesus-arvore { padding: 1.25rem; border: 3px solid #f0cf7a; border-radius: 16px; background: #17324f; color: #ffffff; }
+.jesus-arvore > h3 { color: #f0cf7a; font-size: 2rem; text-align: center; }
+.jesus-arvore .aprofundar-cena { width: min(100%, 44rem); margin-inline: auto; }
+.jesus-arvore .aprofundar-cena figcaption, .jesus-arvore .referencia-texto { color: #ffffff; }
+.jesus-arvore ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.jesus-arvore h4 { color: #f0cf7a; font: 700 1.125rem/1.4 var(--titulo); }
+.arvore-ebook { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1rem; }
+@media (max-width: 40rem) { .arvore-tronco > section, .arvore-ramos > section { padding: 1rem 0.6rem; } .arvore h3 { margin-inline: -0.6rem !important; } }
+@media (min-width: 60rem) {
+  .arvore-tronco { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .arvore-ramos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arvore-ramos .arvore-nomes { columns: 3 8.9rem; }
+  .pessoas-ramo > .pessoas-arvore { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pessoas-dupla .pessoas-arvore { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .arvore-tronco { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .arvore-ramos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+  .arvore-nomes a { min-height: 0; font-size: 9pt; }
+  .pessoa-arvore, .pessoas-nomes li, .jesus-arvore { break-inside: avoid; }
+}
+
 /* Estudo aprofundado: cinco páginas por livro */
 .aprofundar-convite { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; border-radius: 14px; background: #17324f; color: #ffffff; text-decoration: none; }
 .aprofundar-convite strong { display: block; color: #f0cf7a; font: 700 1.1875rem/1.25 var(--titulo); }

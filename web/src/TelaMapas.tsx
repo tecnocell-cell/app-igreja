@@ -4,6 +4,7 @@ import { livros, nomeDoLivro } from "./biblia";
 import { COM_ESTUDO, DEUTEROCANONICOS, DEUTEROCANONICOS_COM_ESTUDO, SO_PARA_ESTUDO } from "./aprofundar";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
+import { ConviteDaArvore } from "./TelaGenealogia";
 import { ConteudoDoMapa } from "./MapaDoLivro";
 import { imagemDoMapa, ordemDosMapas, pdfDosMapas, useMapas, type Mapas } from "./mapas";
 import { comecoDoTrecho } from "./panorama";
@@ -68,6 +69,7 @@ export function TelaMapas() {
             <p>{mapas.uso.nota}</p>
           </details>
 
+          <ConviteDaArvore />
           <p className="discreto">{INDICE}</p>
           {mapas.secoes.map((s) => <Secao key={s.nome} mapas={mapas} nome={s.nome} cor={s.cor} icone={s.icone} ids={s.livros} />)}
           <p className="discreto">{mapas.indice.nota}</p>
@@ -127,6 +129,7 @@ export function TelaMapa({ id }: { id: string }) {
       {mapas && mapa && (
         <>
           <ConteudoDoMapa mapas={mapas} livro={id} nome={naBiblia ? nomeDoLivro(id) : mapa.nome} abrir={naBiblia ? abrir : undefined} />
+          <ConviteDaArvore livro={id} />
           <nav className="etapa-vizinhas" aria-label="Outros mapas">
             {antes && <Link className="botao" to={`/panorama/mapas/${antes}`}><Icone nome="voltar" /> {mapas.livros[antes]!.nome}</Link>}
             {depois && <Link className="botao seguinte" to={`/panorama/mapas/${depois}`}>{mapas.livros[depois]!.nome} <Icone nome="avancar" /></Link>}

@@ -424,6 +424,14 @@ Bíblia), com fonte aberta e lida. Nada de diálogo, cena ou detalhe que o texto
 feitos por código em `web/desenhos` (`node web/desenhos/gerar.mjs`), sempre a partir da passagem. `web/test/aprofundar.test.ts` confere
 as referências, as fontes e os mapas.
 
+### Árvore genealógica de Jesus
+
+`/panorama/genealogia` (`TelaGenealogia.tsx`, `genealogia.ts`) vai de Adão a Jesus e, a partir de Davi, em dois ramos: o de José
+(Mateus 1, por Salomão) e o de Maria (Lucas 3, por Natã). O conteúdo está em `web/public/estudo/genealogia.json`, com as mesmas
+regras do estudo aprofundado, e usa a mesma moldura de páginas (`FolhasDoEstudo`). Que Lucas 3 seja a família de Maria é uma
+interpretação: a página 8 diz isso, e a frase não pode sair. `web/test/genealogia.test.ts` tira os nomes de Lucas 3, Mateus 1 e
+1 Crônicas 3 da Bíblia do app e compara com a árvore. As páginas do e-book aparecem no fim quando o material está no servidor.
+
 ## Histórico e séries
 
 A série é um nome na mensagem (`mensagens.serie`); a ordem vem das datas na agenda. O histórico é a própria agenda: o que

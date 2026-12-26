@@ -7,6 +7,7 @@ import { EtapaGuiada, TelaoSepuder } from "./EtapaGuiada";
 import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
+import { ConviteDaArvore } from "./TelaGenealogia";
 import { CartaoDosMapas } from "./TelaMapas";
 import { carregarPanorama, comecoDoTrecho, corDaEtapa, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
 
@@ -97,6 +98,7 @@ export function Panorama() {
       </header>
       <Avisos {...avisos} />
       <CartaoDosMapas />
+      <ConviteDaArvore />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
       {dados && (
         <>
@@ -345,6 +347,7 @@ export function TelaEtapa({ id }: { id: string }) {
               </>
             )}
           </div>
+          <ConviteDaArvore livro={etapa.livro ?? id} />
           {plano && (
             <section className="concluir-etapa">
               {feita ? (

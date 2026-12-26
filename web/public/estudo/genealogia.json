@@ -1,0 +1,1941 @@
+{
+ "ramos": {
+  "adao": [
+   {
+    "nome": "Adão",
+    "ref": "Gênesis 5:1-5",
+    "com": "Eva",
+    "dados": [
+     {
+      "nome": "Quando nasceu Sete",
+      "valor": "tinha 130 anos (Gênesis 5:3)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "930 anos (Gênesis 5:5)"
+     }
+    ],
+    "texto": "O primeiro homem, formado do pó da terra por Deus, que lhe deu o sopro da vida (Gênesis 2:7). Lucas encerra a lista nele e o chama de filho de Deus (Lucas 3:38). Paulo compara os dois: por Adão veio o pecado, e pela obediência de Jesus muitos serão justificados (Romanos 5:19).",
+    "chave": true,
+    "n": 1,
+    "id": "adao-adao"
+   },
+   {
+    "nome": "Sete",
+    "ref": "Gênesis 5:6-8",
+    "dados": [
+     {
+      "nome": "Quando nasceu Enos",
+      "valor": "tinha 105 anos (Gênesis 5:6)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "912 anos (Gênesis 5:8)"
+     }
+    ],
+    "texto": "Nasceu depois que Caim matou Abel. Eva disse que Deus lhe deu outro descendente no lugar de Abel (Gênesis 4:25). A família que leva a Jesus segue por ele.",
+    "n": 2,
+    "id": "sete-adao"
+   },
+   {
+    "nome": "Enos",
+    "ref": "Gênesis 5:9-11",
+    "dados": [
+     {
+      "nome": "Quando nasceu Cainã",
+      "valor": "tinha 90 anos (Gênesis 5:9)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "905 anos (Gênesis 5:11)"
+     }
+    ],
+    "texto": "No tempo dele, os homens começaram a invocar o nome do SENHOR (Gênesis 4:26).",
+    "n": 3,
+    "id": "enos-adao"
+   },
+   {
+    "nome": "Cainã",
+    "ref": "Gênesis 5:12-14",
+    "dados": [
+     {
+      "nome": "Quando nasceu Maalalel",
+      "valor": "tinha 70 anos (Gênesis 5:12)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "910 anos (Gênesis 5:14)"
+     }
+    ],
+    "texto": "A Bíblia conta apenas as idades dele e que teve filhos e filhas (Gênesis 5:13).",
+    "n": 4,
+    "id": "caina-adao"
+   },
+   {
+    "nome": "Maalalel",
+    "ref": "Gênesis 5:15-17",
+    "tambem": "Maleleel",
+    "dados": [
+     {
+      "nome": "Quando nasceu Jarede",
+      "valor": "tinha 65 anos (Gênesis 5:15)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "895 anos (Gênesis 5:17)"
+     }
+    ],
+    "texto": "Em Lucas, o nome dele está escrito Maleleel (Lucas 3:37).",
+    "n": 5,
+    "id": "maalalel-adao"
+   },
+   {
+    "nome": "Jarede",
+    "ref": "Gênesis 5:18-20",
+    "dados": [
+     {
+      "nome": "Quando nasceu Enoque",
+      "valor": "tinha 162 anos (Gênesis 5:18)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "962 anos (Gênesis 5:20)"
+     }
+    ],
+    "texto": "O pai de Enoque. Viveu só sete anos a menos que Matusalém.",
+    "n": 6,
+    "id": "jarede-adao"
+   },
+   {
+    "nome": "Enoque",
+    "ref": "Gênesis 5:21-24",
+    "dados": [
+     {
+      "nome": "Quando nasceu Matusalém",
+      "valor": "tinha 65 anos (Gênesis 5:21)"
+     },
+     {
+      "nome": "Ficou na terra",
+      "valor": "365 anos (Gênesis 5:23)"
+     }
+    ],
+    "texto": "Andou com Deus e desapareceu, porque Deus o levou (Gênesis 5:24). A carta aos Hebreus diz que ele não passou pela morte (Hebreus 11:5). Judas o chama de “o sétimo depois de Adão” (Judas 1:14), e é essa mesma a conta desta árvore.",
+    "chave": true,
+    "n": 7,
+    "id": "enoque-adao"
+   },
+   {
+    "nome": "Matusalém",
+    "ref": "Gênesis 5:25-27",
+    "dados": [
+     {
+      "nome": "Quando nasceu Lameque",
+      "valor": "tinha 187 anos (Gênesis 5:25)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "969 anos (Gênesis 5:27)"
+     }
+    ],
+    "texto": "A pessoa que mais viveu entre as que têm a idade registrada na Bíblia.",
+    "n": 8,
+    "id": "matusalem-adao"
+   },
+   {
+    "nome": "Lameque",
+    "ref": "Gênesis 5:28-31",
+    "dados": [
+     {
+      "nome": "Quando nasceu Noé",
+      "valor": "tinha 182 anos (Gênesis 5:28)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "777 anos (Gênesis 5:31)"
+     }
+    ],
+    "texto": "Pai de Noé. Ele esperava que o filho trouxesse alívio do trabalho na terra que Deus amaldiçoou (Gênesis 5:29). Não é o Lameque da família de Caim (Gênesis 4:18-19).",
+    "n": 9,
+    "id": "lameque-adao"
+   },
+   {
+    "nome": "Noé",
+    "ref": "Gênesis 5:32",
+    "dados": [
+     {
+      "nome": "No dilúvio",
+      "valor": "tinha 600 anos (Gênesis 7:6)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "950 anos (Gênesis 9:29)"
+     }
+    ],
+    "texto": "Homem justo, que andava com Deus (Gênesis 6:9). Construiu a arca pela fé e salvou a família do dilúvio (Hebreus 11:7). Os filhos dele, Sem, Cam e Jafé, encheram a terra de novo (Gênesis 9:18-19).",
+    "chave": true,
+    "n": 10,
+    "id": "noe-adao"
+   }
+  ],
+  "sem": [
+   {
+    "nome": "Sem",
+    "ref": "Gênesis 11:10-11",
+    "dados": [
+     {
+      "nome": "Quando nasceu Arfaxade",
+      "valor": "tinha 100 anos (Gênesis 11:10)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "600 anos (Gênesis 11:10-11)"
+     }
+    ],
+    "texto": "Noé bendisse o SENHOR, “o Deus de Sem” (Gênesis 9:26). É dele que vem a família de Abraão.",
+    "n": 11,
+    "id": "sem-sem"
+   },
+   {
+    "nome": "Arfaxade",
+    "ref": "Gênesis 11:12-13",
+    "dados": [
+     {
+      "nome": "Quando nasceu Salá",
+      "valor": "tinha 35 anos (Gênesis 11:12)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "438 anos (Gênesis 11:12-13)"
+     }
+    ],
+    "texto": "Nasceu dois anos depois do dilúvio (Gênesis 11:10).",
+    "n": 12,
+    "id": "arfaxade-sem"
+   },
+   {
+    "nome": "Cainã",
+    "etiqueta": "Só em Lucas",
+    "ref": "Lucas 3:36",
+    "texto": "Este nome está em Lucas, entre Arfaxade e Salá. Em Gênesis 11 ele não aparece: ali Arfaxade gera Salá. Veja a explicação na página 8. Não é o Cainã filho de Enos.",
+    "n": 13,
+    "id": "caina-sem"
+   },
+   {
+    "nome": "Salá",
+    "ref": "Gênesis 11:14-15",
+    "tambem": "Selá",
+    "dados": [
+     {
+      "nome": "Quando nasceu Héber",
+      "valor": "tinha 30 anos (Gênesis 11:14)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "433 anos (Gênesis 11:14-15)"
+     }
+    ],
+    "texto": "Pai de Héber. As idades dele estão em Gênesis 11.",
+    "n": 14,
+    "id": "sala-sem"
+   },
+   {
+    "nome": "Héber",
+    "ref": "Gênesis 11:16-17",
+    "tambem": "Éber",
+    "dados": [
+     {
+      "nome": "Quando nasceu Pelegue",
+      "valor": "tinha 34 anos (Gênesis 11:16)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "464 anos (Gênesis 11:16-17)"
+     }
+    ],
+    "texto": "Gênesis apresenta Sem como “pai de todos os filhos de Héber” (Gênesis 10:21).",
+    "n": 15,
+    "id": "heber-sem"
+   },
+   {
+    "nome": "Pelegue",
+    "ref": "Gênesis 11:18-19",
+    "tambem": "Faleque",
+    "dados": [
+     {
+      "nome": "Quando nasceu Reú",
+      "valor": "tinha 30 anos (Gênesis 11:18)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "239 anos (Gênesis 11:18-19)"
+     }
+    ],
+    "texto": "Recebeu esse nome porque nos dias dele a terra foi repartida (Gênesis 10:25). O irmão dele se chamava Joctã.",
+    "n": 16,
+    "id": "pelegue-sem"
+   },
+   {
+    "nome": "Reú",
+    "ref": "Gênesis 11:20-21",
+    "tambem": "Ragaú",
+    "dados": [
+     {
+      "nome": "Quando nasceu Serugue",
+      "valor": "tinha 32 anos (Gênesis 11:20)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "239 anos (Gênesis 11:20-21)"
+     }
+    ],
+    "texto": "Em Lucas, o nome dele está escrito Ragaú (Lucas 3:35).",
+    "n": 17,
+    "id": "reu-sem"
+   },
+   {
+    "nome": "Serugue",
+    "ref": "Gênesis 11:22-23",
+    "dados": [
+     {
+      "nome": "Quando nasceu Naor",
+      "valor": "tinha 30 anos (Gênesis 11:22)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "230 anos (Gênesis 11:22-23)"
+     }
+    ],
+    "texto": "Bisavô de Abraão.",
+    "n": 18,
+    "id": "serugue-sem"
+   },
+   {
+    "nome": "Naor",
+    "ref": "Gênesis 11:24-25",
+    "dados": [
+     {
+      "nome": "Quando nasceu Terá",
+      "valor": "tinha 29 anos (Gênesis 11:24)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "148 anos (Gênesis 11:24-25)"
+     }
+    ],
+    "texto": "Avô de Abraão. Um dos irmãos de Abraão recebeu o mesmo nome (Gênesis 11:26).",
+    "n": 19,
+    "id": "naor-sem"
+   },
+   {
+    "nome": "Terá",
+    "ref": "Gênesis 11:26-32",
+    "dados": [
+     {
+      "nome": "Viveu",
+      "valor": "205 anos (Gênesis 11:32)"
+     }
+    ],
+    "texto": "Saiu de Ur dos caldeus com a família para ir a Canaã, mas parou em Harã e morreu ali (Gênesis 11:31-32). Josué lembra que ele servia a outros deuses (Josué 24:2). Deus chamou Abraão de dentro dessa família.",
+    "n": 20,
+    "id": "tera-sem"
+   },
+   {
+    "nome": "Abraão",
+    "ref": "Gênesis 17:5",
+    "tambem": "Abrão",
+    "com": "Sara",
+    "dados": [
+     {
+      "nome": "Saiu de Harã",
+      "valor": "com 75 anos (Gênesis 12:4)"
+     },
+     {
+      "nome": "Quando nasceu Isaque",
+      "valor": "tinha 100 anos (Gênesis 21:5)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "175 anos (Gênesis 25:7)"
+     }
+    ],
+    "texto": "Chamava-se Abrão. Deus o chamou, fez dele uma grande nação e prometeu: em ti todas as famílias da terra serão benditas (Gênesis 12:1-3). Paulo ensina que o descendente dessa promessa é Cristo (Gálatas 3:16). Mateus começa a lista por ele (Mateus 1:1-2).",
+    "chave": true,
+    "n": 21,
+    "id": "abraao-sem"
+   }
+  ],
+  "isaque": [
+   {
+    "nome": "Isaque",
+    "ref": "Gênesis 25:19-20",
+    "com": "Rebeca",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Sara (Gênesis 21:3)"
+     },
+     {
+      "nome": "Quando nasceu Jacó",
+      "valor": "tinha 60 anos (Gênesis 25:26)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "180 anos (Gênesis 35:28)"
+     }
+    ],
+    "texto": "O filho que Deus prometeu a Abraão e Sara na velhice deles (Gênesis 21:2-3). Ismael nasceu antes, mas Deus disse que a descendência da promessa viria por Isaque (Gênesis 21:12).",
+    "chave": true,
+    "n": 22,
+    "id": "isaque-isaque"
+   },
+   {
+    "nome": "Jacó",
+    "ref": "Gênesis 25:26",
+    "tambem": "Israel",
+    "com": "Lia",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Rebeca (Gênesis 25:20-26)"
+     },
+     {
+      "nome": "Viveu",
+      "valor": "147 anos (Gênesis 47:28)"
+     }
+    ],
+    "texto": "Gêmeo de Esaú, nasceu depois dele. Antes do nascimento, Deus disse a Rebeca que o mais velho serviria ao mais novo (Gênesis 25:23). Recebeu de Deus o nome de Israel (Gênesis 32:28). Teve doze filhos (Gênesis 35:22-26).",
+    "chave": true,
+    "n": 23,
+    "id": "jaco-isaque"
+   },
+   {
+    "nome": "Judá",
+    "ref": "Mateus 1:2-3",
+    "com": "Tamar",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Lia (Gênesis 29:35)"
+     }
+    ],
+    "texto": "O quarto filho de Lia (Gênesis 29:35). Foi dele a ideia de vender José (Gênesis 37:26-27). Anos depois, ofereceu-se para ficar escravo no lugar de Benjamim (Gênesis 44:33). Ao abençoá-lo, Jacó disse que o cetro não sairia de Judá (Gênesis 49:10).",
+    "chave": true,
+    "n": 24,
+    "id": "juda-isaque"
+   },
+   {
+    "nome": "Perez",
+    "ref": "Rute 4:18",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Tamar (Gênesis 38:27-29)"
+     }
+    ],
+    "texto": "Nasceu junto com o irmão gêmeo Zerá, e o nome dele lembra o rompimento na hora do parto (Gênesis 38:27-30). Em Belém, o povo abençoou Boaz falando da casa de Perez (Rute 4:12).",
+    "n": 25,
+    "id": "perez-isaque"
+   },
+   {
+    "nome": "Hezrom",
+    "ref": "Rute 4:18-19",
+    "tambem": "Esrom",
+    "texto": "Está entre os da família de Jacó ligados à ida para o Egito (Gênesis 46:12). Dele veio a família dos hezronitas (Números 26:21).",
+    "n": 26,
+    "id": "hezrom-isaque"
+   },
+   {
+    "nome": "Rão",
+    "ref": "Rute 4:19",
+    "tambem": "Arão",
+    "texto": "Mateus e Lucas o chamam de Arão (Mateus 1:3-4), mas ele não é o Arão irmão de Moisés, que era da tribo de Levi (Êxodo 4:14).",
+    "n": 27,
+    "id": "rao-isaque"
+   },
+   {
+    "nome": "Aminadabe",
+    "ref": "Rute 4:19-20",
+    "texto": "A filha dele, Eliseba, casou-se com Arão, o sacerdote, irmão de Moisés (Êxodo 6:23).",
+    "n": 28,
+    "id": "aminadabe-isaque"
+   },
+   {
+    "nome": "Naassom",
+    "ref": "Rute 4:20",
+    "texto": "Chefe da tribo de Judá na saída do Egito (Números 2:3). Foi o primeiro a levar a oferta quando o altar foi consagrado (Números 7:12).",
+    "n": 29,
+    "id": "naassom-isaque"
+   },
+   {
+    "nome": "Salmom",
+    "ref": "Rute 4:20-21",
+    "com": "Raabe",
+    "texto": "Mateus diz que ele foi pai de Boaz com Raabe (Mateus 1:5).",
+    "n": 30,
+    "id": "salmom-isaque"
+   },
+   {
+    "nome": "Boaz",
+    "ref": "Rute 4:21",
+    "com": "Rute",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Raabe (Mateus 1:5)"
+     }
+    ],
+    "texto": "Homem rico de Belém, parente do marido de Noemi (Rute 2:1). Casou-se com Rute, a moabita, e garantiu o nome da família que ela havia perdido (Rute 4:10).",
+    "chave": true,
+    "n": 31,
+    "id": "boaz-isaque"
+   },
+   {
+    "nome": "Obede",
+    "ref": "Rute 4:21-22",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Rute (Mateus 1:5)"
+     }
+    ],
+    "texto": "Quando nasceu, as mulheres louvaram a Deus com Noemi, que cuidou do menino (Rute 4:14-17).",
+    "n": 32,
+    "id": "obede-isaque"
+   },
+   {
+    "nome": "Jessé",
+    "ref": "Rute 4:22",
+    "texto": "Morava em Belém e teve oito filhos (1 Samuel 17:12). Isaías anunciou que um ramo brotaria do tronco cortado de Jessé (Isaías 11:1).",
+    "chave": true,
+    "n": 33,
+    "id": "jesse-isaque"
+   },
+   {
+    "nome": "Davi",
+    "ref": "1 Samuel 16:13",
+    "com": "Bate-Seba",
+    "dados": [
+     {
+      "nome": "Começou a reinar",
+      "valor": "com 30 anos (2 Samuel 5:4)"
+     },
+     {
+      "nome": "Reinou",
+      "valor": "40 anos (2 Samuel 5:4)"
+     }
+    ],
+    "texto": "O filho mais novo, que cuidava das ovelhas, foi o escolhido por Deus para ser rei (1 Samuel 16:11-13). Deus lhe prometeu que o trono dele seria firme para sempre (2 Samuel 7:16). Por isso o Messias é chamado de Filho de Davi (Mateus 1:1). Daqui para a frente, Mateus e Lucas seguem filhos diferentes dele.",
+    "chave": true,
+    "rei": true,
+    "n": 34,
+    "id": "davi-isaque"
+   }
+  ],
+  "jose-reis": [
+   {
+    "nome": "Salomão",
+    "ref": "Mateus 1:6",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "40 anos (1 Reis 11:42)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Bate-Seba (2 Samuel 12:24)"
+     }
+    ],
+    "texto": "Filho de Davi e Bate-Seba (2 Samuel 12:24). Pediu a Deus sabedoria em vez de riqueza (1 Reis 3:9-12) e construiu o templo em sete anos (1 Reis 6:38).",
+    "chave": true,
+    "rei": true,
+    "n": 35,
+    "id": "salomao-jose-reis"
+   },
+   {
+    "nome": "Roboão",
+    "ref": "Mateus 1:7",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "17 anos (1 Reis 14:21)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Naamá, amonita (1 Reis 14:21)"
+     }
+    ],
+    "texto": "Não ouviu o povo, e o reino se dividiu. Ele ficou com Judá (1 Reis 12:16-17).",
+    "rei": true,
+    "n": 36,
+    "id": "roboao-jose-reis"
+   },
+   {
+    "nome": "Abias",
+    "ref": "Mateus 1:7",
+    "tambem": "Abião",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "3 anos (1 Reis 15:2)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Maaca (1 Reis 15:2)"
+     }
+    ],
+    "texto": "Andou nos pecados do pai. Mesmo assim, Deus conservou a família dele no trono por amor de Davi (1 Reis 15:3-4).",
+    "rei": true,
+    "n": 37,
+    "id": "abias-jose-reis"
+   },
+   {
+    "nome": "Asa",
+    "ref": "Mateus 1:7-8",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "41 anos (1 Reis 15:10)"
+     }
+    ],
+    "texto": "Fez o que era certo diante de Deus, como Davi (1 Reis 15:11).",
+    "rei": true,
+    "n": 38,
+    "id": "asa-jose-reis"
+   },
+   {
+    "nome": "Josafá",
+    "ref": "Mateus 1:8",
+    "tambem": "Jeosafá",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "25 anos (1 Reis 22:42)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Azuba (1 Reis 22:42)"
+     }
+    ],
+    "texto": "Buscou a Deus e mandou ensinar a Lei nas cidades de Judá (2 Crônicas 17:3-9).",
+    "rei": true,
+    "n": 39,
+    "id": "josafa-jose-reis"
+   },
+   {
+    "nome": "Jorão",
+    "ref": "Mateus 1:8",
+    "tambem": "Jeorão",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "8 anos (2 Reis 8:17)"
+     }
+    ],
+    "texto": "Casou-se com uma filha do rei Acabe, de Israel, e seguiu os maus caminhos daquela família (2 Reis 8:18).",
+    "rei": true,
+    "n": 40,
+    "id": "jorao-jose-reis"
+   },
+   {
+    "nome": "Acazias",
+    "etiqueta": "Fora da lista de Mateus",
+    "ref": "1 Crônicas 3:11",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "1 ano (2 Reis 8:26)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Atalia (2 Reis 8:26)"
+     }
+    ],
+    "texto": "Ele foi morto por ordem de Jeú, quando visitava o rei de Israel (2 Reis 9:27).",
+    "rei": true,
+    "n": 41,
+    "id": "acazias-jose-reis"
+   },
+   {
+    "nome": "Joás",
+    "etiqueta": "Fora da lista de Mateus",
+    "ref": "1 Crônicas 3:11",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "40 anos (2 Reis 12:1)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Zíbia, de Berseba (2 Reis 12:1)"
+     }
+    ],
+    "texto": "Atalia mandou matar toda a família real, mas uma tia escondeu Joás ainda bebê, e ele ficou seis anos escondido no templo (2 Reis 11:1-3). Por ele a linha de Davi continuou. Começou a reinar com sete anos (2 Reis 11:21).",
+    "rei": true,
+    "n": 42,
+    "id": "joas-jose-reis"
+   },
+   {
+    "nome": "Amazias",
+    "etiqueta": "Fora da lista de Mateus",
+    "ref": "1 Crônicas 3:12",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "29 anos (2 Reis 14:2)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Jeoadã, de Jerusalém (2 Reis 14:2)"
+     }
+    ],
+    "texto": "Fez o que era certo, mas não como Davi (2 Reis 14:3). Foi morto numa conspiração (2 Reis 14:19).",
+    "rei": true,
+    "n": 43,
+    "id": "amazias-jose-reis"
+   },
+   {
+    "nome": "Uzias",
+    "ref": "Mateus 1:8-9",
+    "tambem": "Azarias",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "52 anos (2 Reis 15:2)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Jecolias, de Jerusalém (2 Reis 15:2)"
+     }
+    ],
+    "texto": "Prosperou enquanto buscou a Deus (2 Crônicas 26:5). Depois se encheu de orgulho e entrou no templo para queimar incenso (2 Crônicas 26:16). Ficou leproso até morrer (2 Reis 15:5).",
+    "rei": true,
+    "n": 44,
+    "id": "uzias-jose-reis"
+   },
+   {
+    "nome": "Jotão",
+    "ref": "Mateus 1:9",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "16 anos (2 Reis 15:33)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Jerusa (2 Reis 15:33)"
+     }
+    ],
+    "texto": "Governou o povo durante a doença do pai (2 Reis 15:5). Fez o que era certo diante de Deus (2 Reis 15:34).",
+    "rei": true,
+    "n": 45,
+    "id": "jotao-jose-reis"
+   },
+   {
+    "nome": "Acaz",
+    "ref": "Mateus 1:9",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "16 anos (2 Reis 16:2)"
+     }
+    ],
+    "texto": "Chegou a passar um filho pelo fogo, como faziam outras nações (2 Reis 16:3). Foi no tempo dele que Isaías anunciou o sinal da virgem e do filho chamado Emanuel (Isaías 7:10-14).",
+    "rei": true,
+    "n": 46,
+    "id": "acaz-jose-reis"
+   },
+   {
+    "nome": "Ezequias",
+    "ref": "Mateus 1:9-10",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "29 anos (2 Reis 18:2)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Abi (2 Reis 18:2)"
+     }
+    ],
+    "texto": "Confiou em Deus como nenhum outro rei de Judá (2 Reis 18:5). Doente, orou, e Deus lhe deu mais quinze anos (2 Reis 20:5-6).",
+    "chave": true,
+    "rei": true,
+    "n": 47,
+    "id": "ezequias-jose-reis"
+   },
+   {
+    "nome": "Manassés",
+    "ref": "Mateus 1:10",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "55 anos (2 Reis 21:1)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Hefzibá (2 Reis 21:1)"
+     }
+    ],
+    "texto": "Fez o que era mau (2 Reis 21:2). Levado preso à Babilônia, humilhou-se e orou, e Deus o ouviu (2 Crônicas 33:11-13).",
+    "rei": true,
+    "n": 48,
+    "id": "manasses-jose-reis"
+   },
+   {
+    "nome": "Amom",
+    "ref": "Mateus 1:10",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "2 anos (2 Reis 21:19)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Mesulemete (2 Reis 21:19)"
+     }
+    ],
+    "texto": "Serviu aos ídolos do pai e foi morto pelos próprios servos (2 Reis 21:19-23).",
+    "rei": true,
+    "n": 49,
+    "id": "amom-jose-reis"
+   },
+   {
+    "nome": "Josias",
+    "ref": "Mateus 1:10-11",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "31 anos (2 Reis 22:1)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Jedida (2 Reis 22:1)"
+     }
+    ],
+    "texto": "Começou a reinar com oito anos (2 Reis 22:1). Voltou-se para Deus de todo o coração, como nenhum rei antes ou depois dele (2 Reis 23:25).",
+    "chave": true,
+    "rei": true,
+    "n": 50,
+    "id": "josias-jose-reis"
+   },
+   {
+    "nome": "Jeoaquim",
+    "etiqueta": "Fora da lista de Mateus",
+    "ref": "1 Crônicas 3:15-16",
+    "tambem": "Eliaquim",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "11 anos (2 Reis 23:36)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Zebida (2 Reis 23:36)"
+     }
+    ],
+    "texto": "O Faraó o pôs no trono e trocou o nome dele, que era Eliaquim (2 Reis 23:34). Queimou o rolo com as palavras de Jeremias (Jeremias 36:32).",
+    "rei": true,
+    "n": 51,
+    "id": "jeoaquim-jose-reis"
+   },
+   {
+    "nome": "Jeconias",
+    "ref": "Mateus 1:11-12",
+    "tambem": "Joaquim ou Conias",
+    "dados": [
+     {
+      "nome": "Reinou",
+      "valor": "3 meses (2 Reis 24:8)"
+     },
+     {
+      "nome": "Mãe",
+      "valor": "Neusta (2 Reis 24:8)"
+     }
+    ],
+    "texto": "Rendeu-se ao rei Nabucodonosor e foi levado para a Babilônia com a mãe, as mulheres e os oficiais (2 Reis 24:12-15). Trinta e sete anos depois, saiu da prisão e passou a comer à mesa do rei (2 Reis 25:27-30). É dele, e não do pai, que fala Jeremias 22:24-30. Veja a página 8.",
+    "chave": true,
+    "rei": true,
+    "n": 52,
+    "id": "jeconias-jose-reis"
+   }
+  ],
+  "maria-reis": [
+   {
+    "nome": "Natã",
+    "ref": "Lucas 3:31",
+    "dados": [
+     {
+      "nome": "Mãe",
+      "valor": "Bate-Seba (1 Crônicas 3:5)"
+     }
+    ],
+    "texto": "Filho de Davi, nascido em Jerusalém (2 Samuel 5:14). Crônicas diz que ele e Salomão eram filhos da mesma mãe, Bate-Sua, que é Bate-Seba (1 Crônicas 3:5). Zacarias cita a “casa de Natã” (Zacarias 12:12). Não é o profeta Natã, que falou com Davi (2 Samuel 12:7).",
+    "chave": true,
+    "n": 35,
+    "id": "nata-maria-reis"
+   },
+   {
+    "nome": "Matatá",
+    "ref": "Lucas 3:31",
+    "n": 36,
+    "id": "matata-maria-reis"
+   },
+   {
+    "nome": "Mainã",
+    "ref": "Lucas 3:31",
+    "n": 37,
+    "id": "maina-maria-reis"
+   },
+   {
+    "nome": "Meleá",
+    "ref": "Lucas 3:31",
+    "n": 38,
+    "id": "melea-maria-reis"
+   },
+   {
+    "nome": "Eliaquim",
+    "ref": "Lucas 3:30",
+    "n": 39,
+    "id": "eliaquim-maria-reis"
+   },
+   {
+    "nome": "Jonã",
+    "ref": "Lucas 3:30",
+    "n": 40,
+    "id": "jona-maria-reis"
+   },
+   {
+    "nome": "José",
+    "ref": "Lucas 3:30",
+    "n": 41,
+    "id": "jose-maria-reis"
+   },
+   {
+    "nome": "Judá",
+    "ref": "Lucas 3:30",
+    "n": 42,
+    "id": "juda-maria-reis"
+   },
+   {
+    "nome": "Simeão",
+    "ref": "Lucas 3:30",
+    "n": 43,
+    "id": "simeao-maria-reis"
+   },
+   {
+    "nome": "Levi",
+    "ref": "Lucas 3:29",
+    "n": 44,
+    "id": "levi-maria-reis"
+   },
+   {
+    "nome": "Matate",
+    "ref": "Lucas 3:29",
+    "n": 45,
+    "id": "matate-maria-reis"
+   },
+   {
+    "nome": "Jorim",
+    "ref": "Lucas 3:29",
+    "n": 46,
+    "id": "jorim-maria-reis"
+   },
+   {
+    "nome": "Eliézer",
+    "ref": "Lucas 3:29",
+    "n": 47,
+    "id": "eliezer-maria-reis"
+   },
+   {
+    "nome": "José",
+    "ref": "Lucas 3:29",
+    "n": 48,
+    "id": "jose-maria-reis-2"
+   },
+   {
+    "nome": "Er",
+    "ref": "Lucas 3:28",
+    "n": 49,
+    "id": "er-maria-reis"
+   },
+   {
+    "nome": "Elmadã",
+    "ref": "Lucas 3:28",
+    "n": 50,
+    "id": "elmada-maria-reis"
+   },
+   {
+    "nome": "Cosã",
+    "ref": "Lucas 3:28",
+    "n": 51,
+    "id": "cosa-maria-reis"
+   },
+   {
+    "nome": "Adi",
+    "ref": "Lucas 3:28",
+    "n": 52,
+    "id": "adi-maria-reis"
+   },
+   {
+    "nome": "Melqui",
+    "ref": "Lucas 3:28",
+    "n": 53,
+    "id": "melqui-maria-reis"
+   },
+   {
+    "nome": "Neri",
+    "ref": "Lucas 3:27",
+    "n": 54,
+    "id": "neri-maria-reis"
+   }
+  ],
+  "jose-exilio": [
+   {
+    "nome": "Salatiel",
+    "ref": "Mateus 1:12",
+    "tambem": "Sealtiel",
+    "texto": "Filho de Jeconias, nasceu na família levada para a Babilônia (1 Crônicas 3:17).",
+    "n": 53,
+    "id": "salatiel-jose-exilio"
+   },
+   {
+    "nome": "Zorobabel",
+    "ref": "Mateus 1:12-13",
+    "texto": "Voltou da Babilônia com o povo (Esdras 2:2), refez o altar (Esdras 3:2) e começou a reconstruir o templo (Esdras 3:8). Era governador de Judá, não rei (Ageu 1:1). Deus prometeu fazer dele um anel de selar (Ageu 2:23).",
+    "chave": true,
+    "n": 54,
+    "id": "zorobabel-jose-exilio"
+   },
+   {
+    "nome": "Abiúde",
+    "ref": "Mateus 1:13",
+    "n": 55,
+    "id": "abiude-jose-exilio"
+   },
+   {
+    "nome": "Eliaquim",
+    "ref": "Mateus 1:13",
+    "n": 56,
+    "id": "eliaquim-jose-exilio"
+   },
+   {
+    "nome": "Azor",
+    "ref": "Mateus 1:13-14",
+    "n": 57,
+    "id": "azor-jose-exilio"
+   },
+   {
+    "nome": "Sadoque",
+    "ref": "Mateus 1:14",
+    "n": 58,
+    "id": "sadoque-jose-exilio"
+   },
+   {
+    "nome": "Aquim",
+    "ref": "Mateus 1:14",
+    "n": 59,
+    "id": "aquim-jose-exilio"
+   },
+   {
+    "nome": "Eliúde",
+    "ref": "Mateus 1:14-15",
+    "n": 60,
+    "id": "eliude-jose-exilio"
+   },
+   {
+    "nome": "Eleazar",
+    "ref": "Mateus 1:15",
+    "n": 61,
+    "id": "eleazar-jose-exilio"
+   },
+   {
+    "nome": "Matã",
+    "ref": "Mateus 1:15",
+    "n": 62,
+    "id": "mata-jose-exilio"
+   },
+   {
+    "nome": "Jacó",
+    "ref": "Mateus 1:15-16",
+    "n": 63,
+    "id": "jaco-jose-exilio"
+   },
+   {
+    "nome": "José",
+    "ref": "Mateus 1:16",
+    "texto": "Homem justo (Mateus 1:19), carpinteiro (Mateus 13:55), da casa e família de Davi (Lucas 2:4). O anjo o chamou de “filho de Davi” (Mateus 1:20). Mateus não diz que José gerou Jesus: diz que ele era o marido de Maria, da qual nasceu Jesus (Mateus 1:16). Foi José quem lhe deu o nome (Mateus 1:25).",
+    "chave": true,
+    "n": 64,
+    "id": "jose-jose-exilio"
+   }
+  ],
+  "maria-exilio": [
+   {
+    "nome": "Salatiel",
+    "ref": "Lucas 3:27",
+    "texto": "Lucas o chama de filho de Neri (Lucas 3:27), e Mateus, de filho de Jeconias (Mateus 1:12). Veja a página 8.",
+    "n": 55,
+    "id": "salatiel-maria-exilio"
+   },
+   {
+    "nome": "Zorobabel",
+    "ref": "Lucas 3:27",
+    "texto": "O nome aparece nas duas listas. Se for a mesma pessoa, é o governador que voltou da Babilônia (Ageu 1:1). Depois dele, as listas se separam outra vez.",
+    "chave": true,
+    "n": 56,
+    "id": "zorobabel-maria-exilio"
+   },
+   {
+    "nome": "Ressa",
+    "ref": "Lucas 3:27",
+    "n": 57,
+    "id": "ressa-maria-exilio"
+   },
+   {
+    "nome": "Joaná",
+    "ref": "Lucas 3:27",
+    "n": 58,
+    "id": "joana-maria-exilio"
+   },
+   {
+    "nome": "Judá",
+    "ref": "Lucas 3:26",
+    "n": 59,
+    "id": "juda-maria-exilio"
+   },
+   {
+    "nome": "José",
+    "ref": "Lucas 3:26",
+    "n": 60,
+    "id": "jose-maria-exilio"
+   },
+   {
+    "nome": "Semei",
+    "ref": "Lucas 3:26",
+    "n": 61,
+    "id": "semei-maria-exilio"
+   },
+   {
+    "nome": "Matatias",
+    "ref": "Lucas 3:26",
+    "n": 62,
+    "id": "matatias-maria-exilio"
+   },
+   {
+    "nome": "Maate",
+    "ref": "Lucas 3:26",
+    "n": 63,
+    "id": "maate-maria-exilio"
+   },
+   {
+    "nome": "Nagai",
+    "ref": "Lucas 3:25",
+    "n": 64,
+    "id": "nagai-maria-exilio"
+   },
+   {
+    "nome": "Esli",
+    "ref": "Lucas 3:25",
+    "n": 65,
+    "id": "esli-maria-exilio"
+   },
+   {
+    "nome": "Naum",
+    "ref": "Lucas 3:25",
+    "n": 66,
+    "id": "naum-maria-exilio"
+   },
+   {
+    "nome": "Amós",
+    "ref": "Lucas 3:25",
+    "n": 67,
+    "id": "amos-maria-exilio"
+   },
+   {
+    "nome": "Matatias",
+    "ref": "Lucas 3:25",
+    "n": 68,
+    "id": "matatias-maria-exilio-2"
+   },
+   {
+    "nome": "José",
+    "ref": "Lucas 3:24",
+    "n": 69,
+    "id": "jose-maria-exilio-2"
+   },
+   {
+    "nome": "Janai",
+    "ref": "Lucas 3:24",
+    "n": 70,
+    "id": "janai-maria-exilio"
+   },
+   {
+    "nome": "Melqui",
+    "ref": "Lucas 3:24",
+    "n": 71,
+    "id": "melqui-maria-exilio"
+   },
+   {
+    "nome": "Levi",
+    "ref": "Lucas 3:24",
+    "n": 72,
+    "id": "levi-maria-exilio"
+   },
+   {
+    "nome": "Matate",
+    "ref": "Lucas 3:24",
+    "n": 73,
+    "id": "matate-maria-exilio"
+   },
+   {
+    "nome": "Eli",
+    "ref": "Lucas 3:23",
+    "texto": "Na leitura que segue Maria, Eli é o pai dela e o sogro de José. O texto de Lucas diz apenas “José, filho de Eli” (Lucas 3:23).",
+    "n": 74,
+    "id": "eli-maria-exilio"
+   },
+   {
+    "nome": "Maria",
+    "ref": "Mateus 1:16",
+    "texto": "Morava em Nazaré e estava prometida em casamento a José (Lucas 1:26-27). O anjo anunciou que ela conceberia pelo Espírito Santo (Lucas 1:35), e ela respondeu: cumpra-se em mim conforme a tua palavra (Lucas 1:38). Esteve junto à cruz (João 19:25) e com os discípulos em oração (Atos 1:14).",
+    "chave": true,
+    "n": 75,
+    "id": "maria-maria-exilio"
+   }
+  ]
+ },
+ "paginas": [
+  {
+   "titulo": "A árvore inteira",
+   "objetivo": "ver, de uma só vez, a família de Jesus desde Adão. Toque num nome para conhecer a pessoa.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GENEALOGIA-tronco",
+     "ref": "ISA 11:1",
+     "legenda": "“Uma vara brotará do tronco cortado de Jessé”: um ramo novo na família de Davi."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como ler a árvore",
+     "paragrafos": [
+      "De Adão até Davi, a família é uma só. Depois de Davi, ela se divide em dois ramos. Mateus segue Salomão e chega a José. Lucas segue Natã, outro filho de Davi. O ramo de Natã está aqui como a família de Maria, que é uma leitura conhecida. A página 8 explica por quê.",
+      "O número ao lado de cada nome conta as gerações a partir de Adão, como estão escritas na Bíblia. Os nomes em destaque são os que têm mais história."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De onde vieram os nomes",
+     "paragrafos": [
+      "De Gênesis 5:1-32, Gênesis 11:10-26, Rute 4:18-22, 1 Crônicas 3:10-19, Mateus 1:1-17 e Lucas 3:23-38. Cada nome foi conferido nessas listas, na Bíblia do app. Quando um nome muda de um livro para outro, a outra forma aparece junto."
+     ]
+    },
+    {
+     "tipo": "arvore"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem Mateus põe no começo da lista, e quem Lucas põe no fim?",
+       "resposta": "Mateus começa por Abraão (Mateus 1:2). Lucas vai até Adão (Lucas 3:38)."
+      },
+      {
+       "pergunta": "Em que rei os dois ramos se separam?",
+       "resposta": "Em Davi. Mateus segue o filho Salomão (Mateus 1:6), e Lucas segue o filho Natã (Lucas 3:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "De Adão a Noé",
+   "objetivo": "conhecer as dez primeiras gerações, da criação ao dilúvio.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GEN-jardim",
+     "ref": "GEN 2:8-10",
+     "legenda": "O jardim, com o rio que o regava."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Onde a história começa",
+     "paragrafos": [
+      "Deus criou o ser humano à sua imagem, homem e mulher (Gênesis 1:27). Adão chamou a mulher de Eva, porque ela era a mãe de todos os viventes (Gênesis 3:20). Depois do pecado, Deus prometeu que um descendente da mulher feriria a cabeça da serpente (Gênesis 3:15). A árvore começa aqui."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma frase que se repete",
+     "paragrafos": [
+      "Em Gênesis 5, quase todos os nomes terminam com “e morreu”. Só Enoque é diferente: Deus o levou (Gênesis 5:24)."
+     ]
+    },
+    {
+     "tipo": "pessoas",
+     "ramo": "adao"
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-arca",
+     "ref": "GEN 9:12-17",
+     "legenda": "Depois do dilúvio, o arco nas nuvens."
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que a família segue por Sete, e não por Abel?",
+       "resposta": "Porque Caim matou Abel. Sete nasceu depois, e Eva o recebeu como outro descendente no lugar dele (Gênesis 4:25)."
+      },
+      {
+       "pergunta": "O que a Bíblia diz de Enoque?",
+       "resposta": "Que ele andou com Deus e que Deus o levou (Gênesis 5:24)."
+      },
+      {
+       "pergunta": "Quem são os três filhos de Noé?",
+       "resposta": "Sem, Cam e Jafé (Gênesis 9:18). A família de Jesus vem de Sem (Lucas 3:36)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "De Sem a Abraão",
+   "objetivo": "seguir a família depois do dilúvio, até Deus chamar Abraão.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GEN-babel",
+     "ref": "GEN 11:3-4",
+     "legenda": "A cidade e a torre feitas de tijolos."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Entre o dilúvio e a promessa",
+     "paragrafos": [
+      "Em Gênesis 11, o relato da torre de Babel vem logo antes da lista de Sem (Gênesis 11:9-10). As pessoas quiseram fazer um nome para si (Gênesis 11:4). Logo depois, Deus promete engrandecer o nome de Abrão (Gênesis 12:2)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As vidas ficam mais curtas",
+     "paragrafos": [
+      "Sem viveu 600 anos. Terá, 205 (Gênesis 11:32). O gráfico abaixo só soma os números de Gênesis 11."
+     ]
+    },
+    {
+     "tipo": "pessoas",
+     "ramo": "sem"
+    },
+    {
+     "tipo": "barras",
+     "titulo": "De Sem a Terá, contando os anos de Gênesis 11",
+     "unidade": "anos desde o nascimento de Sem",
+     "marca": {
+      "em": 98,
+      "nome": "Dilúvio"
+     },
+     "itens": [
+      {
+       "nome": "Sem",
+       "de": 0,
+       "ate": 600
+      },
+      {
+       "nome": "Arfaxade",
+       "de": 100,
+       "ate": 538
+      },
+      {
+       "nome": "Salá",
+       "de": 135,
+       "ate": 568
+      },
+      {
+       "nome": "Héber",
+       "de": 165,
+       "ate": 629
+      },
+      {
+       "nome": "Pelegue",
+       "de": 199,
+       "ate": 438
+      },
+      {
+       "nome": "Reú",
+       "de": 229,
+       "ate": 468
+      },
+      {
+       "nome": "Serugue",
+       "de": 261,
+       "ate": 491
+      },
+      {
+       "nome": "Naor",
+       "de": 291,
+       "ate": 439
+      },
+      {
+       "nome": "Terá",
+       "de": 320,
+       "ate": 525
+      }
+     ],
+     "nota": "A conta usa Gênesis 11:10-32. Manuscritos antigos, como a tradução grega, trazem outros números e mais um nome. Listas assim também podem pular gerações. Não use a soma para datar o dilúvio."
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-estrelas",
+     "ref": "GEN 15:5",
+     "legenda": "Abrão olha as estrelas que não consegue contar."
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus prometeu a Abraão para todos os povos?",
+       "resposta": "Que nele todas as famílias da terra seriam benditas (Gênesis 12:3)."
+      },
+      {
+       "pergunta": "Quem é o descendente dessa promessa, segundo Paulo?",
+       "resposta": "Cristo (Gálatas 3:16)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "De Isaque a Davi",
+   "objetivo": "ver como a promessa passou de pai para filho até chegar ao rei Davi.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GEN-escada",
+     "ref": "GEN 28:11-13",
+     "legenda": "Jacó sonha com a escada e os anjos."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nem sempre o mais velho",
+     "paragrafos": [
+      "A família não segue o costume de dar o primeiro lugar ao filho mais velho. Isaque nasceu depois de Ismael, Jacó depois de Esaú, e Judá foi o quarto filho de Lia. Davi era o mais novo dos irmãos (1 Samuel 16:11). A escolha foi de Deus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mulheres que Mateus fez questão de citar",
+     "paragrafos": [
+      "Nesta parte da lista, Mateus cita Tamar, Raabe e Rute (Mateus 1:3-5) e a mulher de Urias (Mateus 1:6). A página 7 conta a história de cada uma."
+     ]
+    },
+    {
+     "tipo": "pessoas",
+     "ramo": "isaque"
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-obede",
+     "ref": "RUT 4:14-17",
+     "legenda": "Noemi com o menino Obede no colo."
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-uncao",
+     "ref": "1SA 16:11-13",
+     "legenda": "Samuel unge Davi no meio dos irmãos."
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De qual filho de Jacó vem a família de Jesus?",
+       "resposta": "De Judá (Mateus 1:2). A carta aos Hebreus também diz que Jesus é da tribo de Judá (Hebreus 7:14)."
+      },
+      {
+       "pergunta": "Rute era israelita?",
+       "resposta": "Não. Era de Moabe (Rute 1:4). Ela escolheu o povo e o Deus de Noemi (Rute 1:16) e foi bisavó de Davi (Rute 4:21-22)."
+      },
+      {
+       "pergunta": "O que Deus prometeu a Davi?",
+       "resposta": "Que a dinastia e o trono dele seriam firmes para sempre (2 Samuel 7:16)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "De Davi ao exílio",
+   "objetivo": "acompanhar os dois ramos que saem de Davi: os reis, por Salomão, e a família de Natã.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "1KI-templo",
+     "ref": "1KI 8:10-11",
+     "legenda": "A glória do SENHOR enche o templo que Salomão construiu."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois filhos, dois caminhos",
+     "paragrafos": [
+      "Salomão e Natã eram filhos de Davi e da mesma mãe (1 Crônicas 3:5). O ramo de Salomão tem os reis de Judá, e os livros de Reis e Crônicas contam a vida deles. Do ramo de Natã, a Bíblia guarda quase só os nomes."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Reis bons e reis maus",
+     "paragrafos": [
+      "Há reis que buscaram a Deus e reis que se afastaram dele. A família não chegou até Jesus porque todos foram fiéis. Chegou porque Deus cumpriu o que prometeu a Davi (2 Reis 8:19)."
+     ]
+    },
+    {
+     "tipo": "pessoas",
+     "ramo": "jose-reis",
+     "ao_lado": "maria-reis"
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-exilio",
+     "ref": "2KI 25:8-11",
+     "legenda": "O povo é levado de Jerusalém para a Babilônia."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quando foi isso?",
+     "texto": "Pelas datas mais usadas, o reino se dividiu por volta de 930 a.C., e Jerusalém foi destruída em 587 ou 586 a.C. As datas de cada rei variam entre os estudiosos, por isso a árvore traz só os anos de reinado que estão na Bíblia.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "“Casa de Davi” numa pedra",
+     "texto": "Em Tel Dan, no norte de Israel, foi achada uma pedra escrita em aramaico, geralmente datada do século 9 a.C. A maioria dos estudiosos lê nela “casa de Davi”. Uma minoria não concorda com essa leitura.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Ezequias nos registros da Assíria",
+     "texto": "O rei assírio Senaqueribe mandou escrever que cercou Ezequias em Jerusalém “como um pássaro na gaiola”. O texto dele não diz que tomou a cidade. A Bíblia também conta essa invasão (2 Reis 18:13).",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A comida de Jeconias",
+     "texto": "Tabuinhas de barro achadas na Babilônia registram o óleo entregue a prisioneiros do rei. Uma delas cita Jeconias, rei de Judá, e cinco filhos dele. A Bíblia conta que ele viveu lá e recebia sustento do rei (2 Reis 25:27-30).",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem salvou a linha de Davi quando Atalia mandou matar a família real?",
+       "resposta": "Jeoseba, que escondeu o menino Joás (2 Reis 11:2)."
+      },
+      {
+       "pergunta": "Por que Deus não destruiu Judá no tempo de Jorão?",
+       "resposta": "Por amor de Davi e por causa da promessa que lhe tinha feito (2 Reis 8:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Do exílio a Jesus",
+   "objetivo": "chegar a José e Maria e entender como a Bíblia apresenta Jesus.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "EZR-altar",
+     "ref": "EZR 3:2-3",
+     "legenda": "O altar é refeito no meio das ruínas."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sem trono, mas com promessa",
+     "paragrafos": [
+      "Depois do exílio, nenhum descendente de Davi aparece na Bíblia como rei em Jerusalém. Zorobabel foi governador (Ageu 1:1). Mesmo assim, o povo ainda esperava o Messias da família de Davi (João 7:42)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Gente que quase ninguém conhece",
+     "paragrafos": [
+      "De Abiúde a Jacó, em Mateus, e de Ressa a Matate, em Lucas, a Bíblia traz só os nomes. Não sabemos o que fizeram. Deus continuou a sua obra por meio de pessoas comuns."
+     ]
+    },
+    {
+     "tipo": "pessoas",
+     "ramo": "jose-exilio",
+     "ao_lado": "maria-exilio"
+    },
+    {
+     "tipo": "jesus",
+     "cena": {
+      "de": "LUK-manjedoura",
+      "ref": "LUK 2:7",
+      "legenda": "O menino envolto em panos, deitado numa manjedoura."
+     },
+     "nome": "Jesus",
+     "paragrafos": [
+      "Nasceu em Belém, a cidade de Davi (Lucas 2:4-7).",
+      "Mateus muda a frase quando chega nele. Vinha dizendo que um gerou o outro. No fim, escreve: “José, o marido de Maria, da qual nasceu Jesus” (Mateus 1:16). Lucas também toma cuidado: diz que Jesus era filho de José “como se pensava” (Lucas 3:23)."
+     ],
+     "titulos": [
+      {
+       "nome": "Filho de Deus",
+       "texto": "Concebido pelo Espírito Santo (Lucas 1:35). No batismo, a voz do céu disse: Tu és o meu Filho amado (Lucas 3:22)."
+      },
+      {
+       "nome": "Filho de Davi",
+       "texto": "Herdeiro do trono de Davi, num reino que não terá fim (Lucas 1:32-33)."
+      },
+      {
+       "nome": "Filho de Abraão",
+       "texto": "Nele a bênção prometida a Abraão alcança todos os povos (Gálatas 3:14-16)."
+      },
+      {
+       "nome": "O último Adão",
+       "texto": "O primeiro Adão recebeu a vida. O último Adão dá vida (1 Coríntios 15:45)."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 4:4-5"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Mateus diz que José gerou Jesus?",
+       "resposta": "Não. Ele diz que José era o marido de Maria, da qual nasceu Jesus (Mateus 1:16), e que a gravidez veio do Espírito Santo (Mateus 1:18)."
+      },
+      {
+       "pergunta": "Se José não gerou Jesus, por que a família dele importa?",
+       "resposta": "José recebeu Maria e deu o nome ao menino (Mateus 1:24-25). Assim, Jesus foi recebido na família de Davi. O anjo chamou José de “filho de Davi” (Mateus 1:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "As promessas e as mulheres",
+   "objetivo": "ver o fio que liga a árvore: a promessa de Deus e as pessoas que ele acolheu.",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "MAT-batismo",
+     "ref": "MAT 3:16",
+     "legenda": "O Espírito de Deus desce como uma pomba sobre Jesus."
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A promessa passo a passo",
+     "itens": [
+      {
+       "titulo": "A Adão e Eva",
+       "texto": "O descendente da mulher feriria a cabeça da serpente (Gênesis 3:15)."
+      },
+      {
+       "titulo": "A Abraão",
+       "texto": "Todas as famílias da terra seriam benditas nele (Gênesis 12:3)."
+      },
+      {
+       "titulo": "A Isaque",
+       "texto": "Deus repetiu a promessa feita ao pai (Gênesis 26:3-4)."
+      },
+      {
+       "titulo": "A Jacó",
+       "texto": "A mesma bênção, dita no sonho da escada (Gênesis 28:13-14)."
+      },
+      {
+       "titulo": "A Judá",
+       "texto": "O cetro não sairia dele (Gênesis 49:10)."
+      },
+      {
+       "titulo": "A Davi",
+       "texto": "Um descendente dele teria o trono para sempre (2 Samuel 7:12-16)."
+      },
+      {
+       "titulo": "Pelos profetas",
+       "texto": "O menino chamado Emanuel (Isaías 7:14), o ramo do tronco de Jessé (Isaías 11:1), o Renovo justo de Davi (Jeremias 23:5) e o governante que viria de Belém (Miqueias 5:2)."
+      },
+      {
+       "titulo": "A Maria",
+       "texto": "O filho dela receberia o trono de Davi (Lucas 1:31-33)."
+      },
+      {
+       "titulo": "Cumprida em Jesus",
+       "texto": "Deus cumpriu a promessa e deu a Israel o Salvador (Atos 13:22-23)."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As cinco mulheres que Mateus cita",
+     "colunas": [
+      "Quem",
+      "O que a Bíblia conta",
+      "Onde"
+     ],
+     "linhas": [
+      [
+       "Tamar",
+       "Nora de Judá, ficou viúva e foi deixada sem o casamento que lhe era devido. Disfarçou-se e teve gêmeos de Judá. Ele reconheceu: “Mais justa é que eu”.",
+       "Gênesis 38:6-30"
+      ],
+      [
+       "Raabe",
+       "Prostituta em Jericó. Acolheu os espias e confessou que o SENHOR é Deus nos céus e na terra. Foi salva com a família.",
+       "Josué 2:1-21 e Josué 6:25"
+      ],
+      [
+       "Rute",
+       "Viúva, de Moabe. Não abandonou Noemi e escolheu o Deus de Israel.",
+       "Rute 1:16-17 e Rute 4:13-17"
+      ],
+      [
+       "A mulher de Urias",
+       "É Bate-Seba. Davi a tomou e mandou o marido dela para a morte. Mateus cita Urias, e o pecado do rei não fica escondido.",
+       "2 Samuel 11:2-27"
+      ],
+      [
+       "Maria",
+       "A virgem que aceitou a palavra de Deus e deu à luz Jesus.",
+       "Lucas 1:26-38"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-raabe",
+     "ref": "JOS 2:15",
+     "legenda": "Raabe desce os espias pela janela da casa no muro."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Outras mães que a Bíblia nomeia",
+     "paragrafos": [
+      "Eva, Sara, Rebeca e Lia estão nas primeiras gerações. Os livros de Reis dão também o nome da mãe de quase todos os reis de Judá. Eles aparecem na página 5."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que cada um escolha uma pessoa da árvore e leia a passagem dela. Depois pergunte: o que essa pessoa recebeu de Deus sem merecer? A família de Jesus tem reis e desconhecidos, israelitas e estrangeiras, gente fiel e gente que caiu. Ele veio salvar o seu povo dos pecados (Mateus 1:21)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quais mulheres citadas por Mateus vieram de fora de Israel?",
+       "resposta": "Raabe era de Jericó (Josué 2:1), e Rute era de Moabe (Rute 1:4). A Bíblia não diz de que povo era Tamar. Bate-Seba era casada com um heteu (2 Samuel 11:3)."
+      },
+      {
+       "pergunta": "Qual promessa liga Davi a Jesus?",
+       "resposta": "A de um trono para sempre (2 Samuel 7:16), que o anjo repete a Maria (Lucas 1:32-33)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Perguntas difíceis",
+   "objetivo": "entender com honestidade o que as duas listas têm de diferente e o que ninguém sabe ao certo.",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "Mateus e Lucas lado a lado",
+     "colunas": [
+      "",
+      "Mateus 1",
+      "Lucas 3"
+     ],
+     "linhas": [
+      [
+       "Direção",
+       "De Abraão para Jesus (Mateus 1:2)",
+       "De Jesus para Adão (Lucas 3:23)"
+      ],
+      [
+       "Depois de Davi",
+       "Salomão (Mateus 1:6)",
+       "Natã (Lucas 3:31)"
+      ],
+      [
+       "Pai de Salatiel",
+       "Jeconias (Mateus 1:12)",
+       "Neri (Lucas 3:27)"
+      ],
+      [
+       "Depois de Zorobabel",
+       "Abiúde (Mateus 1:13)",
+       "Ressa (Lucas 3:27)"
+      ],
+      [
+       "Pai de José",
+       "Jacó (Mateus 1:16)",
+       "Eli (Lucas 3:23)"
+      ],
+      [
+       "Lugar no livro",
+       "Abre o Evangelho (Mateus 1:1)",
+       "Vem depois do batismo (Lucas 3:21-23)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Lucas dá a família de Maria?",
+     "texto": "Muitos cristãos entendem que sim: Eli seria o pai de Maria, e José entraria na lista como genro. A ideia já era citada no século 5, mas quem a citou não concordava com ela, e ela se espalhou a partir de 1498. O ponto fraco é que Lucas não escreve o nome de Maria nessa lista: diz “José, filho de Eli” (Lucas 3:23). Muitos estudiosos de hoje não aceitam essa leitura. A árvore a mostra, com este aviso.",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A explicação mais antiga",
+     "texto": "No século 3, Júlio Africano contou uma tradição recebida dos parentes de Jesus. Jacó e Eli seriam irmãos por parte de mãe. Eli morreu sem filhos, e Jacó se casou com a viúva, como mandava a Lei (Deuteronômio 25:5-6). José seria filho de Jacó pelo sangue e de Eli pela Lei. Nessa explicação, as duas listas são de José.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Maria também era da família de Davi?",
+     "texto": "A Bíblia não diz isso com todas as letras. Diz que Jesus é da descendência de Davi quanto à carne (Romanos 1:3). No século 8, João Damasceno escreveu que os Evangelhos se calam sobre a origem de Maria, mas que ela era da tribo de Davi, como José. Ela também era parente de Isabel (Lucas 1:36), que descendia de Arão (Lucas 1:5).",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Por que Mateus pulou nomes?",
+     "texto": "Ele divide a lista em três partes de catorze gerações (Mateus 1:17). Para isso, deixou de fora Acazias, Joás e Amazias, que estão em Crônicas (1 Crônicas 3:11-12), e também Jeoaquim (1 Crônicas 3:15-16). Alguns lembram que as letras do nome Davi, em hebraico, somam catorze. Mateus não explica o motivo. Dizer que alguém “gerou” um neto ou bisneto era um jeito de resumir a família.",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A palavra de Jeremias contra Jeconias",
+     "texto": "Deus disse que nenhum descendente de Jeconias, também chamado Conias, se sentaria no trono de Davi (Jeremias 22:24-30). Então como Jesus pode ser o Rei? Alguns respondem que Jesus não descende dele pelo sangue, porque José não o gerou. Outros lembram que Deus mudou a imagem no tempo de Zorobabel, da mesma família: ao avô disse que o arrancaria do dedo como um anel (Jeremias 22:24), e ao neto prometeu fazer dele um anel de selar (Ageu 2:23).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem era o pai de Zorobabel?",
+     "texto": "Quase sempre ele é chamado de filho de Salatiel (Esdras 3:2). Uma lista de Crônicas diz que o pai era Pedaías, irmão de Salatiel (1 Crônicas 3:17-19). Alguns pensam num casamento com a viúva do irmão. Outros acham que o texto grego, que traz Salatiel, guarda a forma original. Também se discute se Salatiel e Zorobabel de Lucas são os mesmos de Mateus.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O segundo Cainã",
+     "texto": "Lucas põe um Cainã entre Arfaxade e Salá (Lucas 3:36). O texto hebraico de Gênesis não o traz (Gênesis 11:12). A antiga tradução grega do Antigo Testamento traz, e a lista de Lucas concorda com ela.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Dá para contar os anos desde Adão?",
+     "texto": "A soma das idades não serve como data certa. Os manuscritos antigos trazem números diferentes, e as listas podem pular nomes. De Salmom a Davi, por exemplo, há só três nomes no meio para um tempo longo. Por isso esta árvore não põe uma data na criação.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As páginas do Panorama Bíblico sobre o assunto",
+     "texto": "São as páginas do material da igreja, como vieram. Três nomes faltam na página 167: Josafá (Mateus 1:8), Meleá (Lucas 3:31) e Melqui (Lucas 3:28). Nela, a palavra de Jeremias 22:24-30 está ligada a Jeoaquim, mas o texto fala de Jeconias, filho dele. O ano de Jacó é o mesmo de Isaque, que na verdade tinha 60 anos quando ele nasceu (Gênesis 25:26). Na página 27, Jeremias está na tribo de Benjamim, mas a Bíblia diz que ele era de uma família de sacerdotes que morava nessa terra (Jeremias 1:1).",
+     "paginas": [
+      "p167",
+      "p168",
+      "p169",
+      "p27"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "As diferenças entre Mateus e Lucas mudam quem Jesus é?",
+       "resposta": "Não. Os dois mostram que ele é da família de Davi e de Abraão e que nasceu da virgem Maria (Mateus 1:18 e Lucas 1:34-35)."
+      },
+      {
+       "pergunta": "O que dizer quando alguém perguntar se a lista de Lucas é de Maria?",
+       "resposta": "Que essa é uma leitura conhecida entre os cristãos, mas que o texto traz o nome de José (Lucas 3:23)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Genealogy of Jesus",
+   "url": "https://en.wikipedia.org/wiki/Genealogy_of_Jesus"
+  },
+  {
+   "nome": "Catholic Encyclopedia, Genealogy of Christ",
+   "url": "https://www.newadvent.org/cathen/06410a.htm"
+  },
+  {
+   "nome": "Eusébio de Cesareia, História Eclesiástica, livro 1, capítulo 7",
+   "url": "https://www.newadvent.org/fathers/250101.htm"
+  },
+  {
+   "nome": "Wikipédia em inglês, Cainan",
+   "url": "https://en.wikipedia.org/wiki/Cainan"
+  },
+  {
+   "nome": "Wikipédia em inglês, Kings of Judah",
+   "url": "https://en.wikipedia.org/wiki/Kings_of_Judah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jehoiachin’s Rations Tablets",
+   "url": "https://en.wikipedia.org/wiki/Jehoiachin%27s_Rations_Tablets"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tel Dan stele",
+   "url": "https://en.wikipedia.org/wiki/Tel_Dan_stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sennacherib’s Annals",
+   "url": "https://en.wikipedia.org/wiki/Sennacherib%27s_Annals"
+  },
+  {
+   "nome": "João Damasceno, Exposição da Fé, livro 4",
+   "url": "https://www.newadvent.org/fathers/33044.htm"
+  }
+ ]
+}
