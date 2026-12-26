@@ -8,7 +8,7 @@ import { Icone } from "./componentes";
 import { ComReferencias } from "./ComReferencias";
 import { CAPITULOS, useCapitulo, type BlocoDoLivro } from "./livroDeEstudos";
 import { carregarPanorama, comecoDoTrecho, type Panorama } from "./panorama";
-import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotaoImprimirTudo, FolhasDoEstudo } from "./TelaAprofundar";
+import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotoesDeImprimir, FolhasDoEstudo } from "./TelaAprofundar";
 
 const ENDERECO = "/panorama/livro";
 type Abrir = (referencia: string) => void;
@@ -143,7 +143,7 @@ export function TelaDoCapitulo() {
   if (!dados) return <main className="pagina"><Topo titulo="Livro de estudos" voltar={voltar} /><p className="discreto">Este capítulo ainda não existe.</p></main>;
   return (
     <main className="pagina pagina-larga aprofundar">
-      <Topo titulo={dados.titulo} voltar={voltar} acoes={capitulo && <BotaoImprimirTudo />} />
+      <Topo titulo={dados.titulo} voltar={voltar} acoes={capitulo && <BotoesDeImprimir />} />
       {capitulo === undefined && <p className="discreto">Carregando…</p>}
       {capitulo === null && <p className="aviso" role="alert">O capítulo não abriu. Confira a conexão e tente de novo.</p>}
       {capitulo && (

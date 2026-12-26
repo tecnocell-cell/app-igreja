@@ -158,16 +158,35 @@ export const AVISO_DAS_REFERENCIAS = (
   </>
 );
 
+let desfazerImpressao: (() => void) | undefined;
+
 // As respostas ficam fechadas na tela, e no papel ninguém consegue abrir.
-function imprimir() {
+function imprimir(soEstaPagina: boolean) {
+  desfazerImpressao?.();
   const fechadas = [...document.querySelectorAll<HTMLDetailsElement>(".aprofundar details:not([open])")];
   fechadas.forEach((d) => (d.open = true));
-  window.addEventListener("afterprint", () => fechadas.forEach((d) => (d.open = false)), { once: true });
+  document.body.classList.toggle("imprimindo-pagina", soEstaPagina);
+  const desfazer = () => {
+    desfazerImpressao = undefined;
+    document.removeEventListener("pointerdown", desfazer, true);
+    document.removeEventListener("keydown", desfazer, true);
+    document.body.classList.remove("imprimindo-pagina");
+    fechadas.forEach((d) => (d.open = false));
+  };
+  desfazerImpressao = desfazer;
   window.print();
+  // No celular, print() volta antes de a folha ficar pronta: só desfaz quando a pessoa voltar a mexer no app.
+  document.addEventListener("pointerdown", desfazer, true);
+  document.addEventListener("keydown", desfazer, true);
 }
-export const BotaoImprimirTudo = () => <button type="button" className="botao" onClick={imprimir}><Icone nome="exportar" /> Imprimir tudo</button>;
+export const BotoesDeImprimir = () => (
+  <>
+    <button type="button" className="botao" onClick={() => imprimir(false)}><Icone nome="exportar" /> Imprimir tudo</button>
+    <button type="button" className="botao" onClick={() => imprimir(true)}><Icone nome="exportar" /> Imprimir esta página</button>
+  </>
+);
 
-/** As páginas de um estudo, uma por vez (`?p=2`; `#id` rola até o item). Ao imprimir, saem todas. */
+/** As páginas de um estudo, uma por vez (`?p=2`; `#id` rola até o item). Ao imprimir, saem todas ou só a aberta. */
 export function FolhasDoEstudo({ nome, endereco, paginas, fontes, aviso, faixa, conteudo }: {
   nome: string;
   endereco: string;
@@ -254,7 +273,7 @@ export function TelaAprofundar({ id }: { id: string }) {
       <Topo
         titulo={`${nome}, estudo aprofundado`}
         voltar={{ para: `/panorama/mapas/${id}`, nome: `Mapa de ${nome}` }}
-        acoes={estudo && <BotaoImprimirTudo />}
+        acoes={estudo && <BotoesDeImprimir />}
       />
       {estudo === undefined && <p className="discreto">Carregando…</p>}
       {estudo === null && <p className="aviso" role="alert">O estudo não abriu. Confira a conexão e tente de novo.</p>}

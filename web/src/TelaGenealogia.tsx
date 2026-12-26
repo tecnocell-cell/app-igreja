@@ -6,7 +6,7 @@ import { Icone } from "./componentes";
 import { ComReferencias } from "./ComReferencias";
 import { emGrupos, LIVROS_DA_ARVORE, RAMOS, useGenealogia, type BlocoDaArvore, type Genealogia, type PessoaDaArvore, type Ramo } from "./genealogia";
 import { comecoDoTrecho } from "./panorama";
-import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotaoImprimirTudo, ConteudoDoBloco, FolhasDoEstudo } from "./TelaAprofundar";
+import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotoesDeImprimir, ConteudoDoBloco, FolhasDoEstudo } from "./TelaAprofundar";
 
 const ENDERECO = "/panorama/genealogia";
 type Abrir = (referencia: string) => void;
@@ -164,7 +164,7 @@ export function TelaGenealogia() {
   const abrir = (referencia: string) => void navegar(`/biblia?ref=${encodeURIComponent(comecoDoTrecho(referencia))}`, { state: { voltar: "à árvore" } });
   return (
     <main className="pagina pagina-larga aprofundar">
-      <Topo titulo="Árvore genealógica de Jesus" voltar={{ para: "/panorama/mapas", nome: "Mapas da Bíblia" }} acoes={arvore && <BotaoImprimirTudo />} />
+      <Topo titulo="Árvore genealógica de Jesus" voltar={{ para: "/panorama/mapas", nome: "Mapas da Bíblia" }} acoes={arvore && <BotoesDeImprimir />} />
       {arvore === undefined && <p className="discreto">Carregando…</p>}
       {arvore === null && <p className="aviso" role="alert">A árvore não abriu. Confira a conexão e tente de novo.</p>}
       {arvore && (
