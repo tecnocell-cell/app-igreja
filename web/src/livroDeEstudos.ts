@@ -12,6 +12,7 @@ export const CAPITULOS: readonly { id: string; /** Nome do período em `ordens.f
   { id: "patriarcas", parte: "Patriarcas", titulo: "De Abraão a José", resumo: "Gênesis 12 a 50 e o livro de Jó: a família que recebeu a promessa.", livros: ["GEN", "JOB"] },
   { id: "egito", parte: "Egito, êxodo e deserto", titulo: "Do Egito à beira do Jordão", resumo: "Êxodo, Levítico, Números e Deuteronômio: a libertação, a Lei, o tabernáculo e os quarenta anos no deserto.", livros: ["EXO", "LEV", "NUM", "DEU"] },
   { id: "conquista", parte: "Conquista da terra", titulo: "A entrada na terra prometida", resumo: "O livro de Josué: o Jordão, Jericó, a terra repartida entre as tribos e a escolha em Siquém.", livros: ["JOS"] },
+  { id: "juizes", parte: "Juízes", titulo: "Os juízes e Rute", resumo: "Os livros de Juízes e Rute: Débora, Gideão, Jefté, Sansão, os tempos sem rei e a família de Belém.", livros: ["JDG", "RUT"] },
 ];
 
 export type BlocoDoLivro =

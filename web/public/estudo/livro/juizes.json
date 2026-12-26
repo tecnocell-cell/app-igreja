@@ -1,0 +1,3830 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "saber o que era um juiz e como este livro está montado.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "JDG-debora",
+     "legenda": "Débora atende o povo debaixo da palmeira, no monte de Efraim.",
+     "ref": "4:4-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O tempo entre Josué e o rei",
+     "paragrafos": [
+      "Josué morreu, e ninguém ficou no lugar dele. As tribos estão na terra, cada uma no seu pedaço. Não há rei. Este período vai até o tempo de Samuel, quando o povo pede um rei (1 Samuel 8:5).",
+      "Dois livros contam esses anos. Juízes mostra o povo que esquece de Deus. Rute mostra uma família simples de Belém, nos mesmos dias (Rute 1:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não eram juízes de tribunal",
+     "paragrafos": [
+      "No livro, juiz é principalmente quem Deus levanta para livrar o povo dos inimigos e governar por um tempo (2:16). Alguns também resolviam causas, como Débora (4:5).",
+      "Josué morreu. Os que viram as obras de Deus também morreram. Veio uma geração que não conhecia o SENHOR (2:10). É daí que nasce o problema do livro."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Começo",
+       "(1:1-3:6)",
+       "A conquista incompleta e o resumo da história"
+      ],
+      [
+       "Os juízes",
+       "(3:7-16:31)",
+       "Doze libertadores, de Otniel a Sansão"
+      ],
+      [
+       "Fim",
+       "(17:1-21:25)",
+       "Idolatria e violência dentro de Israel"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "juizes"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Um por um",
+     "colunas": [
+      "Juiz",
+      "O que o texto conta",
+      "Tempo"
+     ],
+     "linhas": [
+      [
+       "Otniel",
+       "Parente de Calebe, venceu o rei da Síria (3:9-10)",
+       "40 anos de paz (3:11)"
+      ],
+      [
+       "Eúde",
+       "Canhoto, livrou o povo de Moabe (3:15)",
+       "80 anos de paz (3:30)"
+      ],
+      [
+       "Sangar",
+       "Venceu filisteus com uma aguilhada de bois (3:31)",
+       "Não diz"
+      ],
+      [
+       "Débora",
+       "Profetisa, com Baraque venceu Sísera (4:4-7)",
+       "40 anos de paz (5:31)"
+      ],
+      [
+       "Gideão",
+       "Venceu Midiã com 300 homens (7:7)",
+       "40 anos de paz (8:28)"
+      ],
+      [
+       "Tolá",
+       "Morava em Samir (10:1)",
+       "Julgou 23 anos (10:2)"
+      ],
+      [
+       "Jair",
+       "Era de Gileade (10:3)",
+       "Julgou 22 anos (10:3)"
+      ],
+      [
+       "Jefté",
+       "Venceu os amonitas (11:32)",
+       "Julgou 6 anos (12:7)"
+      ],
+      [
+       "Ibsã",
+       "Era de Belém (12:8)",
+       "Julgou 7 anos (12:9)"
+      ],
+      [
+       "Elom",
+       "Era da tribo de Zebulom (12:11)",
+       "Julgou 10 anos (12:11)"
+      ],
+      [
+       "Abdom",
+       "Filho de Hilel (12:13)",
+       "Julgou 8 anos (12:14)"
+      ],
+      [
+       "Sansão",
+       "Lutou contra os filisteus (13:5)",
+       "Julgou 20 anos (16:31)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O ciclo e a lista dos juízes",
+     "texto": "Esta página do e-book traz o ciclo do livro, os doze juízes e uma frase sobre cada um. Leia junto com a tabela que vem a seguir.",
+     "paginas": [
+      "p59"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler a página do e-book, confira na Bíblia",
+     "colunas": [
+      "O que a página diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Anos de comando de Otniel, Eúde, Débora e Gideão",
+       "São os anos em que a terra repousou (3:11,30; 5:31; 8:28)"
+      ],
+      [
+       "Débora era de Efraim",
+       "Ela morava no monte de Efraim. A tribo dela não é dita (4:5)"
+      ],
+      [
+       "Jair e Jefté eram de Manassés",
+       "O texto diz que eram gileaditas (10:3; 11:1). Um Jair mais antigo era filho de Manassés (Números 32:41)"
+      ],
+      [
+       "Ibsã era de Judá",
+       "Ele era de Belém (12:8). Havia uma Belém em Judá e outra em Zebulom (Josué 19:15)"
+      ],
+      [
+       "Tolá trouxe estabilidade, Elom teve liderança fiel e Abdom trouxe paz",
+       "O livro não conta isso. Dá só a origem, os anos e a sepultura (10:1-2; 12:11-15)"
+      ],
+      [
+       "Samuel foi o primeiro profeta",
+       "Abraão e Moisés já são chamados de profetas (Gênesis 20:7; Deuteronômio 34:10), e Débora, de profetisa (4:4)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E Samuel e Eli?",
+     "paragrafos": [
+      "Eles não estão neste livro, mas a Bíblia diz que os dois julgaram Israel (1 Samuel 4:18; 7:15). Você vai encontrá-los no próximo período."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Onde os juízes agiram",
+     "area": [
+      33.9,
+      31,
+      36.6,
+      33.5
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Débora: monte de Efraim",
+       "em": [
+        35.25,
+        31.95
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Monte Tabor",
+       "em": [
+        35.39,
+        32.687
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gideão: vale de Jezreel",
+       "em": [
+        35.35,
+        32.55
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Jefté: Gileade",
+       "em": [
+        35.85,
+        32.2
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Sansão: Zorá",
+       "em": [
+        34.985,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Gaza",
+       "em": [
+        34.466,
+        31.5
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Dã (Laís)",
+       "em": [
+        35.652,
+        33.249
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. Gileade e o monte de Efraim são regiões, e o ponto marca só a posição aproximada."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Atenção às datas",
+     "paragrafos": [
+      "Se você somar todos os anos, a conta fica longa. Muitos leitores pensam que alguns juízes viveram ao mesmo tempo, em regiões diferentes. O livro não diz isso com clareza."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A conta dos anos",
+     "colunas": [
+      "O que a Bíblia diz",
+      "Quantos anos",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Do começo de Israel em Hesbom até Jefté",
+       "300",
+       "(11:26)"
+      ],
+      [
+       "Da saída do Egito até o quarto ano de Salomão",
+       "480",
+       "(1 Reis 6:1)"
+      ],
+      [
+       "Paulo fala deste tempo, até Samuel",
+       "Cerca de 450",
+       "(Atos 13:20)"
+      ],
+      [
+       "Soma de todos os anos citados em Juízes",
+       "410",
+       "Conta nossa: opressões, paz e governos"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como juntar esses números?",
+     "paragrafos": [
+      "Os 480 anos de (1 Reis 6:1) incluem o deserto, Josué, os juízes, Saul e Davi. Os 410 anos de Juízes, um depois do outro, quase não cabem ali. Por isso muita gente entende que alguns juízes viveram ao mesmo tempo, cada um na sua região. É uma conclusão, e não uma frase da Bíblia.",
+      "O e-book põe o período entre 1380 e 1050 a.C. A Bíblia não dá essas datas."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu e quando?",
+     "texto": "O livro não diz quem o escreveu. Muitos estudiosos pensam que ele juntou histórias antigas e recebeu a forma final séculos depois, perto do exílio. O cântico de Débora (cap. 5) costuma ser visto como um dos textos mais antigos.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "E Samuel, foi ele?",
+     "texto": "O e-book lembra que a tradição judaica dá o livro a Samuel. O próprio livro não traz nome de autor."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Povos novos no litoral",
+     "texto": "Por volta de 1175 a.C., os filisteus se firmaram na costa de Canaã. Tinham vindo da região do mar Egeu. A Bíblia também diz que eles vieram de fora, de Caftor (Amós 9:7), que muitos ligam à ilha de Creta. Eles aparecem em Juízes desde Sangar (3:31) e são os inimigos de Sansão.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Juízes no Panorama Bíblico",
+     "livro": "JDG",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler o texto do e-book",
+     "paragrafos": [
+      "Otoniel e Otniel são a mesma pessoa. O e-book fala em cerca de 300 anos, número que lembra a fala de Jefté (11:26)."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/JDG",
+       "nome": "Juízes, estudo aprofundado",
+       "texto": "Cinco páginas só sobre este livro."
+      },
+      {
+       "para": "/panorama/aprofundar/RUT",
+       "nome": "Rute, estudo aprofundado",
+       "texto": "Cinco páginas só sobre Rute."
+      },
+      {
+       "para": "/panorama/mapas/JDG",
+       "nome": "Mapa de Juízes",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem levantava os juízes?",
+       "resposta": "O SENHOR (2:16)."
+      },
+      {
+       "pergunta": "Quantos juízes aparecem neste livro?",
+       "resposta": "Doze, de Otniel a Sansão."
+      },
+      {
+       "pergunta": "Em que tempo viveu Rute?",
+       "resposta": "Nos dias em que os juízes governavam (Rute 1:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A geração que esqueceu",
+   "objetivo": "entender de onde vem o problema do livro inteiro.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 1",
+      "Juízes 2"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: uma conquista pela metade",
+     "paragrafos": [
+      "O povo começa bem e pergunta ao SENHOR quem deve subir primeiro (1:1). Judá sobe, e Deus está com ele (1:19). Mas o capítulo vai juntando uma lista de tribos que não expulsaram os moradores da terra."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que faltou fazer",
+     "colunas": [
+      "Tribo",
+      "Onde os cananeus ficaram",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Judá",
+       "Nas planícies, por causa dos carros de ferro",
+       "(1:19)"
+      ],
+      [
+       "Benjamim",
+       "Em Jerusalém",
+       "(1:21)"
+      ],
+      [
+       "Manassés",
+       "Em Bete-Seã, Megido e outras",
+       "(1:27)"
+      ],
+      [
+       "Efraim",
+       "Em Gezer",
+       "(1:29)"
+      ],
+      [
+       "Zebulom",
+       "Em Quitrom e Naalol",
+       "(1:30)"
+      ],
+      [
+       "Aser",
+       "Em Aco, Sidom e outras",
+       "(1:31-32)"
+      ],
+      [
+       "Naftali",
+       "Em Bete-Semes e Bete-Anate",
+       "(1:33)"
+      ],
+      [
+       "Dã",
+       "Foi empurrado para as montanhas",
+       "(1:34)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: não foi falta de força",
+     "paragrafos": [
+      "Quando Israel ficou forte, cobrou tributo dos cananeus e os deixou ficar (1:28). O anjo do SENHOR dá o nome certo: “vós não atendestes à minha voz” (2:2)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Boquim, o lugar do choro",
+     "itens": [
+      {
+       "ref": "2:1",
+       "titulo": "Deus lembra o que fez",
+       "texto": "Ele tirou o povo do Egito e o trouxe à terra. Não quebrou o pacto."
+      },
+      {
+       "ref": "2:2",
+       "titulo": "Deus mostra a falta",
+       "texto": "O povo devia derrubar os altares e não derrubou."
+      },
+      {
+       "ref": "2:3",
+       "titulo": "O resultado",
+       "texto": "Os deuses daqueles povos vão ser uma armadilha."
+      },
+      {
+       "ref": "2:4-5",
+       "titulo": "O povo chora",
+       "texto": "O lugar passa a se chamar Boquim, e ali eles sacrificam ao SENHOR."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-geracao",
+     "legenda": "Uma geração nova se curva a outro deus, e um velho mostra ao menino o que os outros esqueceram.",
+     "ref": "2:10-13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 2:10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o que quer dizer não conhecer?",
+     "paragrafos": [
+      "Os pais viram as grandes obras de Deus (2:7). Os filhos não viram. O texto não diz de quem foi a culpa: se os pais não contaram ou se os filhos não quiseram ouvir. Deus tinha mandado ensinar em casa, todos os dias (Deuteronômio 6:6-7), e tinha deixado pedras para os filhos perguntarem (Josué 4:6-7)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 78:6-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-ciclo",
+     "legenda": "O círculo que se repete no livro.",
+     "ref": "2:11-19"
+    },
+    {
+     "tipo": "quadro",
+     "id": "ciclo"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O resumo que o próprio livro dá",
+     "itens": [
+      {
+       "ref": "2:11-13",
+       "titulo": "O povo abandona o SENHOR",
+       "texto": "Serve a Baal e a Astarote."
+      },
+      {
+       "ref": "2:14-15",
+       "titulo": "O inimigo oprime",
+       "texto": "O SENHOR os entrega nas mãos de saqueadores."
+      },
+      {
+       "ref": "2:16",
+       "titulo": "Deus levanta juízes",
+       "texto": "É ele quem começa o socorro."
+      },
+      {
+       "ref": "2:18",
+       "titulo": "Deus se compadece",
+       "texto": "Ele ouve o gemido do povo."
+      },
+      {
+       "ref": "2:19",
+       "titulo": "O juiz morre",
+       "texto": "E o povo volta, pior do que os pais."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um detalhe que passa despercebido",
+     "paragrafos": [
+      "No resumo do capítulo 2, o texto fala do gemido do povo, e não de arrependimento. Em alguns casos, eles só clamam por causa da dor (3:9,15). Quando o povo se arrepende e tira os ídolos, o livro diz (10:15-16). Deus socorre até quem ainda não entendeu tudo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem era Baal?",
+     "texto": "Baal era adorado em Canaã como o deus da tempestade e da chuva. Num lugar em que a colheita depende da chuva, a tentação era grande. Astarote era o nome de uma deusa.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Desenhe o círculo no quadro: esquecer, sofrer, clamar, ser socorrido, descansar. Pergunte: em que ponto dava para quebrar o círculo? Depois, cada um conta quem lhe falou de Deus pela primeira vez."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que a nova geração não conhecia?",
+       "resposta": "Nem o SENHOR, nem a obra que ele tinha feito (2:10)."
+      },
+      {
+       "pergunta": "Por que o lugar se chamou Boquim?",
+       "resposta": "Porque o povo chorou ali (2:4-5)."
+      },
+      {
+       "pergunta": "O que acontecia quando o juiz morria?",
+       "resposta": "O povo voltava aos outros deuses (2:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os primeiros juízes",
+   "objetivo": "conhecer Otniel, Eúde e Sangar.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: por que as nações ficaram",
+     "paragrafos": [
+      "Deus deixou aqueles povos para provar Israel, para saber se o povo guardaria os mandamentos (3:1-4). O resultado aparece logo: casamentos com eles e culto aos deuses deles (3:5-6)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três libertadores",
+     "colunas": [
+      "Quem",
+      "O inimigo",
+      "O que fez",
+      "Depois"
+     ],
+     "linhas": [
+      [
+       "Otniel, parente de Calebe",
+       "Cusã-Risataim, 8 anos (3:8)",
+       "Saiu à batalha com o espírito do SENHOR (3:10)",
+       "40 anos de repouso (3:11)"
+      ],
+      [
+       "Eúde, da tribo de Benjamim",
+       "Eglom, rei de Moabe, 18 anos (3:14)",
+       "Matou o rei e chamou o povo à luta (3:21,27)",
+       "80 anos de repouso (3:30)"
+      ],
+      [
+       "Sangar, filho de Anate",
+       "Os filisteus",
+       "Feriu seiscentos com uma aguilhada de bois (3:31)",
+       "O texto não diz"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Otniel: o ciclo em cinco versículos",
+     "paragrafos": [
+      "Repare como tudo cabe em (3:7-11): o povo esquece, sofre, clama, Deus manda o libertador, e a terra repousa. Otniel já era conhecido. Foi ele que tomou Quiriate-Sefer e casou com Acsa, filha de Calebe (1:12-13)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-eude",
+     "legenda": "Eúde leva o tributo a Eglom, rei de Moabe.",
+     "ref": "3:15-20"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: Eúde e o rei",
+     "itens": [
+      {
+       "ref": "3:15",
+       "titulo": "O canhoto",
+       "texto": "Israel manda por ele o tributo a Eglom."
+      },
+      {
+       "ref": "3:16",
+       "titulo": "O punhal",
+       "texto": "Ele o prende do lado direito, debaixo da roupa."
+      },
+      {
+       "ref": "3:19-20",
+       "titulo": "A palavra secreta",
+       "texto": "O rei manda todos saírem e fica sozinho com ele."
+      },
+      {
+       "ref": "3:21-26",
+       "titulo": "A morte do rei",
+       "texto": "Eúde o mata, fecha as portas e escapa enquanto os servos esperam."
+      },
+      {
+       "ref": "3:27-29",
+       "titulo": "A trombeta",
+       "texto": "Ele chama o povo, e os vaus do Jordão são tomados."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a mão esquerda",
+     "paragrafos": [
+      "O livro diz que Eúde era canhoto porque isso explica a história: a arma estava do lado em que ninguém esperava. Benjamim tinha outros guerreiros canhotos (20:16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus aprovou o jeito de Eúde?",
+     "paragrafos": [
+      "O texto diz que o SENHOR suscitou Eúde para salvar o povo (3:15). Ele conta a morte do rei e não comenta o modo. Não é um exemplo para resolver problemas com violência ou engano."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sangar: um versículo só",
+     "paragrafos": [
+      "Sangar aparece em (3:31) e no cântico de Débora, que lembra como as estradas estavam vazias naqueles dias (5:6). A ferramenta dele era de lavrador: uma vara com ponta, para tocar bois."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "“Filho de Anate”",
+     "texto": "Anate era o nome de uma deusa de Canaã. Alguns estudiosos pensam que “filho de Anate” era um título de guerreiro, porque a expressão aparece em pontas de flecha antigas. Também pode ser só o nome do pai. O livro não explica.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o ciclo e Otniel",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que a turma ache as cinco partes do ciclo em (3:7-11). Pergunte: o que cada um dos três tinha nas mãos? Uma pessoa pouco notada pode ser a que Deus vai usar."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem foi o primeiro juiz?",
+       "resposta": "Otniel (3:9)."
+      },
+      {
+       "pergunta": "Por que ninguém percebeu a arma de Eúde?",
+       "resposta": "Porque estava do lado direito, e ele era canhoto (3:15-16)."
+      },
+      {
+       "pergunta": "Com que Sangar lutou?",
+       "resposta": "Com uma aguilhada de bois (3:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Débora e Baraque",
+   "objetivo": "ver como Deus venceu os carros de ferro.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 4",
+      "Juízes 5"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: uma mulher que governa",
+     "paragrafos": [
+      "Jabim reinava em Hazor, e Sísera comandava o exército dele, com novecentos carros de ferro. Foram vinte anos de aflição (4:2-3). Naquele tempo, quem governava Israel era Débora, profetisa. O povo subia até ela para resolver as causas (4:4-5)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Débora, Baraque e Jael (caps. 4-5)",
+     "itens": [
+      {
+       "ref": "4:1-3",
+       "titulo": "A opressão",
+       "texto": "Jabim, rei de Canaã, oprime Israel por vinte anos. Ele tem novecentos carros de ferro."
+      },
+      {
+       "ref": "4:6-9",
+       "titulo": "O chamado",
+       "texto": "Débora manda Baraque reunir o povo no monte Tabor. Ele só vai se ela for."
+      },
+      {
+       "ref": "4:14-16",
+       "titulo": "A batalha",
+       "texto": "O SENHOR derrota Sísera, que foge a pé."
+      },
+      {
+       "ref": "4:17-22",
+       "titulo": "O fim de Sísera",
+       "texto": "Ele se esconde na tenda de Jael, e ela o mata enquanto dorme."
+      },
+      {
+       "ref": "5:1-31",
+       "titulo": "O cântico",
+       "texto": "Débora e Baraque cantam a vitória e louvam os que se ofereceram para lutar."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A batalha contra Sísera",
+     "area": [
+      34.9,
+      32.4,
+      35.8,
+      33.15
+     ],
+     "rotas": [
+      {
+       "nome": "De Quedes ao monte Tabor (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.53,
+         33.11
+        ],
+        [
+         35.45,
+         32.9
+        ],
+        [
+         35.39,
+         32.687
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Quedes de Naftali",
+       "em": [
+        35.53,
+        33.11
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Hazor",
+       "em": [
+        35.568,
+        33.017
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Monte Tabor",
+       "em": [
+        35.39,
+        32.687
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Megido",
+       "em": [
+        35.184,
+        32.585
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Ribeiro de Quisom",
+       "em": [
+        35.15,
+        32.66
+       ],
+       "lado": "c"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar exato da batalha e o de Harosete não são conhecidos com certeza. O cântico fala das águas de Megido e do ribeiro de Quisom (5:19-21)."
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-quisom",
+     "legenda": "O ribeiro de Quisom arrasta os carros, e Sísera foge a pé.",
+     "ref": "5:20-21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: quem venceu?",
+     "paragrafos": [
+      "O capítulo 4 diz que o SENHOR derrotou Sísera (4:15). O capítulo 5, que é um cântico, mostra como foi visto: “os céus destilaram” (5:4) e o ribeiro varreu o inimigo (5:21)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: carro na lama",
+     "paragrafos": [
+      "O capítulo 4 não fala de chuva. O cântico fala de água do céu e do ribeiro que arrasta. Juntando os dois, muitos entendem que uma chuva forte encheu o ribeiro e prendeu os carros. O que era a força de Sísera virou peso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Baraque foi covarde?",
+     "paragrafos": [
+      "Ele só aceitou ir se Débora fosse (4:8). Ela foi e avisou que a honra ficaria com uma mulher (4:9). O texto não o chama de covarde. O Novo Testamento o põe na lista dos que creram (Hebreus 11:32)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E Jael?",
+     "paragrafos": [
+      "A mulher que recebeu a honra foi Jael, e não Débora (4:9,17-22). Ela matou Sísera enquanto ele dormia na sua tenda. O cântico a chama de bendita (5:24). Mostra a queda de um opressor, e não uma regra de hospitalidade."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem veio e quem ficou",
+     "colunas": [
+      "Tribo",
+      "O que fez",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Efraim, Benjamim, Maquir, Zebulom, Issacar e Naftali",
+       "Vieram ajudar",
+       "(5:14-15,18)"
+      ],
+      [
+       "Rúben",
+       "Ficou entre os currais, pensando",
+       "(5:15-16)"
+      ],
+      [
+       "Gileade",
+       "Ficou do outro lado do Jordão",
+       "(5:17)"
+      ],
+      [
+       "Dã",
+       "Ficou junto aos navios",
+       "(5:17)"
+      ],
+      [
+       "Aser",
+       "Ficou à beira do mar",
+       "(5:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 5:31"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um dos poemas mais antigos da Bíblia",
+     "texto": "O cântico de Débora costuma ser contado entre os textos mais antigos da Bíblia. Muitos o datam do século 12 a.C., perto dos fatos. Outros propõem datas bem mais novas.",
+     "fontes": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "“Mulher de Lapidote”",
+     "texto": "Quase todas as Bíblias entendem que Lapidote era o marido dela (4:4). Como a palavra hebraica lembra “tochas”, alguns leem “mulher de fogo”.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Eúde e Débora",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Divida a turma em tribos e leia (5:14-18). Cada grupo diz se veio ou ficou. Pergunte: que desculpa a minha tribo deu? E eu, quando a igreja chama?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde Débora atendia o povo?",
+       "resposta": "Debaixo de uma palmeira, entre Ramá e Betel (4:5)."
+      },
+      {
+       "pergunta": "Quantos carros Sísera tinha?",
+       "resposta": "Novecentos carros de ferro (4:3)."
+      },
+      {
+       "pergunta": "Com quem ficou a honra da vitória?",
+       "resposta": "Com uma mulher, Jael (4:9,21-22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O chamado de Gideão",
+   "objetivo": "acompanhar um homem com medo que Deus chama de esforçado.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 6"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: sete anos de fome",
+     "paragrafos": [
+      "Os midianitas subiam na hora da colheita e levavam tudo. O povo morava em covas e cavernas (6:2-5). Quando clamou, Deus mandou primeiro um profeta, para dizer por que aquilo acontecia (6:7-10). Só depois mandou o anjo chamar Gideão."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-prensa",
+     "legenda": "Gideão malha o trigo escondido, e o anjo do SENHOR fala com ele debaixo do carvalho.",
+     "ref": "6:11-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: trigo no lugar da uva",
+     "paragrafos": [
+      "O trigo se malhava em lugar aberto, para o vento levar a palha. Gideão estava num buraco de pisar uvas, para ninguém ver. É a esse homem escondido que o anjo diz: “O SENHOR é contigo, homem esforçado” (6:12)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As desculpas e as respostas",
+     "colunas": [
+      "O que Gideão disse",
+      "O que ouviu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Se Deus está conosco, por que tudo isto?",
+       "“Vai com esta tua força”",
+       "(6:13-14)"
+      ],
+      [
+       "Minha família é pobre, e eu sou o menor",
+       "“Porque eu serei contigo”",
+       "(6:15-16)"
+      ],
+      [
+       "Dá-me um sinal",
+       "O fogo consome a oferta sobre a rocha",
+       "(6:17-21)"
+      ],
+      [
+       "Vi o anjo do SENHOR face a face",
+       "“Paz seja contigo; não tenhas medo”",
+       "(6:22-23)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 6:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O altar da paz",
+     "paragrafos": [
+      "Gideão levanta um altar e lhe dá o nome “O SENHOR é paz” (6:24). A guerra ainda não tinha começado. A paz veio da palavra de Deus, e não do fim do problema."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-altar",
+     "legenda": "De noite, Gideão e dez servos derrubam o altar de Baal.",
+     "ref": "6:25-27"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: primeiro, a casa",
+     "itens": [
+      {
+       "ref": "6:25-26",
+       "titulo": "A ordem",
+       "texto": "Derrubar o altar de Baal que era do próprio pai."
+      },
+      {
+       "ref": "6:27",
+       "titulo": "A obediência com medo",
+       "texto": "Ele faz, mas de noite."
+      },
+      {
+       "ref": "6:28-30",
+       "titulo": "A cidade reage",
+       "texto": "Querem matar Gideão por causa de Baal."
+      },
+      {
+       "ref": "6:31",
+       "titulo": "O pai o defende",
+       "texto": "“Se é Deus, contenda por si mesmo com o que derrubou seu altar.”"
+      },
+      {
+       "ref": "6:32",
+       "titulo": "O nome novo",
+       "texto": "Ele passa a ser chamado de Jerubaal."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome Jerubaal num jarro",
+     "texto": "Em 2021, arqueólogos anunciaram um pedaço de jarro achado em Khirbet er-Ra’i, em Israel, do século 12 a.C. O nome escrito nele foi lido como Jerubaal. A leitura não é certa, porque falta um pedaço, e pode ser outra pessoa.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-velo",
+     "legenda": "O velo molhado e o chão seco.",
+     "ref": "6:36-40"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O velo de lã é modelo para nós?",
+     "paragrafos": [
+      "Deus já tinha prometido a vitória. Gideão sabe disso: “como disseste” (6:36). Ele pede o sinal porque ainda tem medo, e pede desculpa pelo segundo pedido (6:39). O texto mostra a paciência de Deus. Não manda ninguém tomar decisões assim."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era o anjo do SENHOR?",
+     "paragrafos": [
+      "Em (6:11-12), quem fala é o anjo do SENHOR. Em (6:14,16), o texto diz que o próprio SENHOR falou. A Bíblia deixa as duas coisas juntas. Muitos cristãos veem ali o Filho de Deus antes de Belém. É uma conclusão de quem lê, porque o texto não diz."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (6:11-16) com duas vozes. Pergunte: como Gideão se via? Como Deus o chamou? Depois pergunte: que altar eu precisaria derrubar primeiro na minha própria casa?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde Gideão malhava o trigo?",
+       "resposta": "Na prensa de uvas, escondido dos midianitas (6:11)."
+      },
+      {
+       "pergunta": "De quem era o altar de Baal?",
+       "resposta": "Do pai dele, Joás (6:25)."
+      },
+      {
+       "pergunta": "Que nome Gideão deu ao altar que fez?",
+       "resposta": "“O SENHOR é paz” (6:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os trezentos",
+   "objetivo": "ver por que Deus quis menos gente e o que veio depois da vitória.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 7",
+      "Juízes 8"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: gente demais",
+     "paragrafos": [
+      "Deus diz a Gideão que o povo é muito. O motivo está na mesma frase: para que Israel não diga “Minha mão me salvou” (7:2)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "De 32 mil a 300",
+     "colunas": [
+      "O que aconteceu",
+      "Quantos ficaram",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Quem tinha medo voltou: 22 mil",
+       "10 mil",
+       "(7:3)"
+      ],
+      [
+       "A prova junto às águas",
+       "300",
+       "(7:4-7)"
+      ],
+      [
+       "O inimigo",
+       "Eram ao todo 135 mil: 120 mil caíram e 15 mil restaram",
+       "(8:10)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-beber",
+     "legenda": "Trezentos levam a água à boca com a mão. Os outros se ajoelham para beber.",
+     "ref": "7:5-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: por que esses trezentos?",
+     "paragrafos": [
+      "Há quem diga que eram os mais atentos, porque não abaixaram a cabeça. O texto não explica. Diz só o que Deus queria: pouca gente, para ficar claro quem salvou."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O sonho do pão de cevada",
+     "paragrafos": [
+      "Deus conhece o medo de Gideão e o manda descer ao acampamento (7:10). Ali ele ouve um inimigo contar um sonho: um pão de cevada rola e derruba as tendas (7:13-14). Gideão adora a Deus e volta com coragem (7:15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-tochas",
+     "legenda": "Trombetas, cântaros quebrados e tochas ao redor do acampamento.",
+     "ref": "7:19-21"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Gideão persegue os midianitas",
+     "area": [
+      34.85,
+      31.9,
+      36.1,
+      32.8
+     ],
+     "rotas": [
+      {
+       "nome": "Caminho aproximado",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.357,
+         32.55
+        ],
+        [
+         35.53,
+         32.4
+        ],
+        [
+         35.62,
+         32.196
+        ],
+        [
+         35.69,
+         32.185
+        ],
+        [
+         35.87,
+         32.03
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Fonte de Harode",
+       "em": [
+        35.357,
+        32.55
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Morro de Moré",
+       "em": [
+        35.355,
+        32.62
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Sucote",
+       "em": [
+        35.62,
+        32.196
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Peniel",
+       "em": [
+        35.69,
+        32.185
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jogbeá",
+       "em": [
+        35.87,
+        32.03
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar de Ofra, a cidade de Gideão, não é conhecido. Os outros são as identificações mais usadas."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Gideão sabe acalmar os irmãos",
+     "paragrafos": [
+      "Efraim reclama por não ter sido chamado. Gideão responde com humildade: o que eles fizeram foi maior do que o que ele fez (8:1-3). Compare com Jefté, no capítulo 12: a mesma queixa acaba em guerra."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E não sabe parar",
+     "paragrafos": [
+      "As cidades de Sucote e Peniel negam pão aos soldados cansados (8:5-8). Na volta, Gideão castiga os anciãos de uma e mata os homens da outra (8:16-17). O texto não diz que Deus mandou."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 8:23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O bom não e o ouro",
+     "paragrafos": [
+      "Gideão recusa ser rei. Logo depois, pede os brincos de ouro do despojo e faz um éfode, uma peça de roupa de sacerdote (8:24-27). O povo passa a adorar aquilo. Foi tropeço para ele e para a sua casa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fim da história",
+     "paragrafos": [
+      "Gideão teve muitas mulheres e setenta filhos (8:30). A lei pedia que nem o rei multiplicasse mulheres (Deuteronômio 17:17). Outro filho, de uma concubina de Siquém, se chamou Abimeleque (8:31). Guarde esse nome."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Gideão, capítulos 6 a 8",
+     "itens": [
+      {
+       "ref": "6:11-16",
+       "titulo": "O chamado",
+       "texto": "Ele malha trigo escondido no lugar de pisar uvas. O anjo o chama de homem esforçado, e ele responde que é o menor da casa."
+      },
+      {
+       "ref": "6:25-32",
+       "titulo": "O altar de Baal",
+       "texto": "Gideão derruba o altar do próprio pai e ganha o nome de Jerubaal."
+      },
+      {
+       "ref": "6:36-40",
+       "titulo": "O velo de lã",
+       "texto": "Ele pede dois sinais, e Deus responde com paciência."
+      },
+      {
+       "ref": "7:1-8",
+       "titulo": "De 32 mil para 300",
+       "texto": "Deus diminui o exército para que Israel não diga que venceu sozinho (7:2)."
+      },
+      {
+       "ref": "7:16-22",
+       "titulo": "Trombetas, cântaros e tochas",
+       "texto": "O acampamento inimigo entra em confusão."
+      },
+      {
+       "ref": "8:22-27",
+       "titulo": "O bom não e o tropeço",
+       "texto": "Gideão recusa ser rei. Mas faz um éfode de ouro, e o povo passa a adorá-lo."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Gideão",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Comece com 32 grãos de feijão num prato. Tire 22. Depois deixe só um pedacinho de grão: 300 é menos de um em cada cem. Pergunte: se você fosse Gideão, o que diria a Deus? Por que Deus fez assim?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Deus diminuiu o exército?",
+       "resposta": "Para Israel não dizer que se salvou sozinho (7:2)."
+      },
+      {
+       "pergunta": "O que havia dentro dos cântaros?",
+       "resposta": "Tochas acesas (7:16)."
+      },
+      {
+       "pergunta": "O que Gideão respondeu quando o quiseram como rei?",
+       "resposta": "Que o SENHOR seria o Senhor deles (8:23)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um rei à força",
+   "objetivo": "ver o que acontece quando alguém toma o poder para si.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 9"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um rei que Deus não chamou",
+     "paragrafos": [
+      "Abimeleque não é um dos doze juízes. Deus não o levantou. Ele convence os parentes de Siquém: “eu sou osso vosso, e carne vossa” (9:2). Recebe setenta siclos de prata do templo de Baal-Berite, contrata homens vadios e mata os irmãos (9:4-5). Só escapa Jotão, o mais novo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-arvores",
+     "legenda": "As árvores procuram um rei. As boas recusam, e o espinheiro aceita.",
+     "ref": "9:8-15"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A parábola de Jotão",
+     "colunas": [
+      "Árvore",
+      "O que respondeu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Oliveira",
+       "Não deixo o meu azeite",
+       "(9:8-9)"
+      ],
+      [
+       "Figueira",
+       "Não deixo a minha doçura",
+       "(9:10-11)"
+      ],
+      [
+       "Videira",
+       "Não deixo o meu mosto",
+       "(9:12-13)"
+      ],
+      [
+       "Espinheiro",
+       "Vinde para debaixo da minha sombra. Se não, sai fogo",
+       "(9:14-15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a sombra do espinheiro",
+     "paragrafos": [
+      "O próprio Jotão explica. O espinheiro é Abimeleque. O fogo é o mal que ele e os homens de Siquém vão fazer uns aos outros (9:16-20). Espinheiro quase não dá sombra, mas queima bem."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como terminou",
+     "itens": [
+      {
+       "ref": "9:22-24",
+       "titulo": "Três anos",
+       "texto": "Deus faz voltar sobre eles o sangue dos setenta irmãos."
+      },
+      {
+       "ref": "9:26-41",
+       "titulo": "A revolta",
+       "texto": "Gaal zomba de Abimeleque e é expulso da cidade."
+      },
+      {
+       "ref": "9:45",
+       "titulo": "Siquém destruída",
+       "texto": "Abimeleque mata o povo e semeia sal."
+      },
+      {
+       "ref": "9:46-49",
+       "titulo": "A torre",
+       "texto": "Ele põe fogo na fortaleza onde o povo tinha entrado."
+      },
+      {
+       "ref": "9:53-54",
+       "titulo": "Tebes",
+       "texto": "Uma mulher deixa cair do alto da torre uma pedra de moinho, e ele morre."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 9:56"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um nome que ficou na memória",
+     "paragrafos": [
+      "No tempo de Davi, Joabe ainda lembrava a mulher e a pedra de moinho em Tebes (2 Samuel 11:21)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade de Siquém",
+     "texto": "As escavações em Siquém acharam um templo muito grande, com paredes de uns cinco metros de largura, do tipo fortaleza, com torre. Ele foi construído muito antes de Abimeleque. O capítulo 9 fala de uma torre e da fortaleza de um templo naquela cidade (9:46).",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Abimeleque",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado ao ensinar",
+     "paragrafos": [
+      "A parábola não diz que todo governo é espinheiro, nem que gente boa não deve servir. Ela fala de quem quer mandar a qualquer preço, e de quem o apoia porque é parente."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Cinco alunos fazem o teatro das árvores (9:8-15). Pergunte: por que as três primeiras recusaram? O que se perde quando o espinheiro manda?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De quem Abimeleque era filho?",
+       "resposta": "De Gideão, também chamado Jerubaal (8:31; 9:1)."
+      },
+      {
+       "pergunta": "Quem contou a parábola das árvores?",
+       "resposta": "Jotão, o irmão que escapou (9:5,7)."
+      },
+      {
+       "pergunta": "Quem Jotão comparou ao espinheiro?",
+       "resposta": "Abimeleque (9:15-16)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jefté e o voto",
+   "objetivo": "ler com cuidado a história de um homem rejeitado e de um voto que Deus não pediu.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 10",
+      "Juízes 11",
+      "Juízes 12"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: dois juízes em cinco versículos",
+     "paragrafos": [
+      "Tolá julgou Israel por 23 anos, e Jair, por 22 (10:1-5). O livro não conta batalhas deles. Nem todo serviço vira história comprida."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O povo se arrepende",
+     "itens": [
+      {
+       "ref": "10:6",
+       "titulo": "Sete grupos de deuses",
+       "texto": "A lista dos deuses que eles seguiam ficou mais longa."
+      },
+      {
+       "ref": "10:10",
+       "titulo": "A confissão",
+       "texto": "“Nós pecamos contra ti.”"
+      },
+      {
+       "ref": "10:13-14",
+       "titulo": "Uma resposta dura",
+       "texto": "Deus manda pedir socorro aos deuses que escolheram."
+      },
+      {
+       "ref": "10:15-16",
+       "titulo": "Da palavra ao ato",
+       "texto": "Eles tiram os deuses do meio deles. E Deus se angustia com o sofrimento de Israel."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o filho mandado embora",
+     "paragrafos": [
+      "Jefté era filho de uma prostituta. Os irmãos o expulsaram para ele não herdar (11:1-3). Quando veio a guerra, os anciãos foram buscá-lo. Ele aceitou, e falou tudo diante do SENHOR em Mispá (11:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Primeiro, a conversa",
+     "paragrafos": [
+      "Antes de lutar, Jefté manda mensageiros ao rei de Amom e conta a história com exatidão (11:12-27). Israel não tomou a terra de Moabe, nem a de Amom. É a mesma história de (Números 21:21-26) e (Deuteronômio 2:19). O rei não quis ouvir (11:28)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 11:29"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o que veio primeiro",
+     "paragrafos": [
+      "O espírito do SENHOR veio sobre Jefté (11:29) antes do voto (11:30-31). Deus já estava com ele. O voto não comprou a vitória."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jefté e o voto",
+     "paragrafos": [
+      "Jefté foi expulso de casa pelos irmãos (11:2) e depois chamado de volta para comandar. Antes da batalha, fez um voto que Deus não pediu (11:30-31). Quem saiu para recebê-lo foi a única filha dele (11:34)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-jefte",
+     "legenda": "A filha única sai para receber Jefté, e ele rasga a roupa.",
+     "ref": "11:34-35"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que aconteceu com a filha de Jefté?",
+     "paragrafos": [
+      "O texto diz que ele fez conforme o voto (11:39). Muitos entendem que ela morreu. Outros pensam que ela ficou sem casar, dedicada a Deus, porque ela chora a sua virgindade (11:37). O livro não aprova o que ele fez, e a lei proibia sacrificar filhos (Deuteronômio 12:31)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As duas leituras, lado a lado",
+     "colunas": [
+      "Ela morreu",
+      "Ela ficou sem casar, dedicada a Deus"
+     ],
+     "linhas": [
+      [
+       "O voto falava de holocausto (11:31)",
+       "O voto também dizia “será do SENHOR” (11:31)"
+      ],
+      [
+       "O texto diz que ele cumpriu o voto (11:39)",
+       "Logo depois diz que ela nunca conheceu homem (11:39)"
+      ],
+      [
+       "As moças de Israel a lamentavam todo ano (11:40)",
+       "Ela chora a virgindade, e não a morte (11:37-38)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Desde quando se discute isso?",
+     "texto": "Escritores judeus dos séculos 12 a 14, como David Kimhi, defenderam que ela foi separada para Deus e não morreu. Alguns cristãos seguiram a mesma ideia. Muitos outros leem o texto como morte. Diga à turma que existem as duas leituras.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que a lei dizia",
+     "paragrafos": [
+      "Queimar filhos era coisa que Deus aborrecia (Deuteronômio 12:31; 18:10). E para o voto sobre pessoas havia um valor em prata, para resgatar (Levítico 27:1-8). O texto não diz que Jefté perguntou a alguém."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Chibolete",
+     "paragrafos": [
+      "Efraim reclama, como tinha feito com Gideão, e ameaça queimar a casa de Jefté (12:1). Vem a guerra entre irmãos. Nos vaus do Jordão, os de Gileade pedem uma palavra, Chibolete. O povo de Efraim dizia Sibolete, e era descoberto pelo sotaque (12:5-6). Morreram 42 mil."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mais três juízes",
+     "paragrafos": [
+      "Ibsã julgou 7 anos, Elom, 10, e Abdom, 8 (12:8-15). O livro fala dos filhos, dos jumentos e da sepultura."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Jefté",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (Eclesiastes 5:4-5) e (Mateus 5:37). Pergunte: que promessa feita com pressa já me trouxe problema? Não use a filha de Jefté com crianças pequenas."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Jefté saiu de casa?",
+       "resposta": "Os irmãos o expulsaram para não dividir a herança (11:2)."
+      },
+      {
+       "pergunta": "Deus pediu o voto de Jefté?",
+       "resposta": "O texto não fala de pedido nenhum. O voto foi ideia dele (11:30)."
+      },
+      {
+       "pergunta": "Qual palavra denunciava os de Efraim?",
+       "resposta": "Chibolete, que eles diziam Sibolete (12:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Sansão nasce e luta",
+   "objetivo": "ver um homem com um chamado grande e pouco domínio de si.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 13",
+      "Juízes 14",
+      "Juízes 15"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um filho prometido",
+     "paragrafos": [
+      "O povo voltou a errar, e o SENHOR o entregou aos filisteus por quarenta anos (13:1). O anjo do SENHOR aparece à mulher de Manoá, que não podia ter filhos. O menino “começará a salvar a Israel da mão dos filisteus” (13:5). Repare no verbo: começará."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-manoa",
+     "legenda": "O anjo do SENHOR sobe na chama do altar, diante de Manoá e da mulher.",
+     "ref": "13:19-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mulher que entendeu melhor",
+     "paragrafos": [
+      "Manoá tem medo de morrer porque viu a Deus. A mulher responde com calma: se Deus quisesse matá-los, não teria aceitado a oferta (13:22-23). A Bíblia não dá o nome dela."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O nazireu e Sansão",
+     "colunas": [
+      "A regra em Números 6",
+      "O que Sansão fez"
+     ],
+     "linhas": [
+      [
+       "Não beber vinho nem comer uva (Números 6:3-4)",
+       "Passa pelas vinhas e dá um banquete (14:5,10). O texto não diz se ele bebeu"
+      ],
+      [
+       "Não chegar perto de pessoa morta (Números 6:6)",
+       "Matou homens e tomou as roupas deles (14:19). Pegou mel no corpo de um leão (14:8-9)"
+      ],
+      [
+       "Não passar navalha na cabeça (Números 6:5)",
+       "Deixou o segredo escapar, e rasparam a cabeça dele (16:17-19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: um voto para a vida toda",
+     "paragrafos": [
+      "Em Números 6, a pessoa escolhia ser nazireu por um tempo. No caso de Sansão, foi Deus quem escolheu, e desde o ventre (13:5,7). Do mesmo jeito, Deus separou João Batista antes de nascer (Lucas 1:15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-mel",
+     "legenda": "Sansão acha um favo de mel no corpo do leão.",
+     "ref": "14:8-9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: uma briga puxa a outra",
+     "itens": [
+      {
+       "ref": "14:1-4",
+       "titulo": "O casamento",
+       "texto": "Ele escolhe uma filisteia de Timna. Os pais não gostam."
+      },
+      {
+       "ref": "14:12-18",
+       "titulo": "O enigma",
+       "texto": "“Do comedor saiu comida, E do forte saiu doçura.” Ameaçam a mulher, e ela conta a resposta."
+      },
+      {
+       "ref": "14:19-20",
+       "titulo": "A aposta",
+       "texto": "Ele paga com roupas de trinta homens mortos em Asquelom. A mulher é dada a outro."
+      },
+      {
+       "ref": "15:4-5",
+       "titulo": "As raposas",
+       "texto": "Trezentas raposas com tochas queimam as plantações."
+      },
+      {
+       "ref": "15:6-8",
+       "titulo": "A vingança",
+       "texto": "Os filisteus matam a mulher e o pai dela. Sansão ataca de novo."
+      },
+      {
+       "ref": "15:11-13",
+       "titulo": "Judá o entrega",
+       "texto": "Três mil homens da própria terra o amarram."
+      },
+      {
+       "ref": "15:14-15",
+       "titulo": "A queixada",
+       "texto": "Ele se solta e fere mil homens."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que quer dizer “isto vinha do SENHOR”?",
+     "paragrafos": [
+      "Os pais não sabiam que Deus ia usar aquele casamento contra os filisteus (14:4). O texto não diz que Deus aprovou cada escolha de Sansão. Deus fez a sua obra até com as escolhas ruins dele."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 15:18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A primeira oração",
+     "paragrafos": [
+      "Com sede, Sansão ora, e Deus abre uma fonte (15:18-19). O livro só registra duas orações dele: esta e a última (16:28)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os caminhos de Sansão",
+     "area": [
+      34.3,
+      31.3,
+      35.4,
+      32.0
+     ],
+     "rotas": [
+      {
+       "nome": "De Zorá a Timna e a Asquelom",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         34.985,
+         31.775
+        ],
+        [
+         34.911,
+         31.784
+        ],
+        [
+         34.545,
+         31.665
+        ]
+       ]
+      },
+      {
+       "nome": "De Gaza ao monte diante de Hebrom",
+       "cor": "#2f5f8f",
+       "pontos": [
+        [
+         34.466,
+         31.5
+        ],
+        [
+         34.8,
+         31.47
+        ],
+        [
+         35.06,
+         31.53
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Zorá",
+       "em": [
+        34.985,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Timna",
+       "em": [
+        34.911,
+        31.784
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Asquelom",
+       "em": [
+        34.545,
+        31.665
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Gaza",
+       "em": [
+        34.466,
+        31.5
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar de Leí e o da penha de Etã não são conhecidos com certeza."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um homem e um leão numa pedra pequena",
+     "texto": "Em Bete-Semes, perto de Zorá, acharam um selo de pedra com menos de dois centímetros, dos séculos 12 a 11 a.C. Ele parece mostrar um homem ao lado de um animal grande, talvez um leão. Os próprios arqueólogos avisam: não dizem que seja Sansão.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (13:2-5) e pergunte o que Deus queria de Sansão. Depois faça duas colunas: o que ele fez pelo povo e o que fez por raiva. Qual ficou maior?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Sansão devia ser desde o ventre?",
+       "resposta": "Nazireu, separado para Deus (13:5)."
+      },
+      {
+       "pergunta": "Qual era a resposta do enigma?",
+       "resposta": "O mel e o leão (14:18)."
+      },
+      {
+       "pergunta": "Quem amarrou Sansão para entregá-lo?",
+       "resposta": "Os homens de Judá (15:11-13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Dalila e as colunas",
+   "objetivo": "ver como Sansão caiu e o que Deus fez no fim.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 16"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-portas",
+     "legenda": "À meia-noite, Sansão leva as portas de Gaza para o alto do monte.",
+     "ref": "16:3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Força sem cuidado",
+     "paragrafos": [
+      "A história começa com Sansão na casa de uma prostituta em Gaza (16:1). Ele escapa e leva as portas da cidade. O texto conta a força dele e também a fraqueza, sem esconder nenhuma das duas."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As quatro respostas a Dalila",
+     "colunas": [
+      "O que ele disse",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Sete vimes verdes",
+       "Ele os rompeu",
+       "(16:7-9)"
+      ],
+      [
+       "Cordas novas",
+       "Rompeu como um fio",
+       "(16:11-12)"
+      ],
+      [
+       "As tranças no tear",
+       "Arrancou a estaca",
+       "(16:13-14)"
+      ],
+      [
+       "A navalha na cabeça",
+       "A verdade, e a força se foi",
+       "(16:17-19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era Dalila?",
+     "paragrafos": [
+      "Ela morava no vale de Soreque, e Sansão se apaixonou por ela (16:4). Os príncipes dos filisteus lhe ofereceram, cada um, mil e cem siclos de prata (16:5). O texto não diz de que povo ela era, nem que fosse prostituta ou esposa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase mais triste",
+     "paragrafos": [
+      "Sansão acorda e pensa que vai se livrar outra vez, “não sabendo que o SENHOR já se havia dele apartado” (16:20). Ele perdeu mais que o cabelo. Perdeu sem perceber."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-moinho",
+     "legenda": "Cego e preso, Sansão mói no cárcere. O cabelo volta a crescer.",
+     "ref": "16:21-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um detalhe cheio de esperança",
+     "paragrafos": [
+      "Depois da queda, o texto diz que o cabelo de Sansão começou a crescer (16:22). A força, porém, não estava no cabelo como num amuleto. Ela vinha do Espírito do SENHOR (14:6), e o cabelo era o sinal da consagração."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-colunas",
+     "legenda": "Sansão entre as duas colunas do templo de Dagom.",
+     "ref": "16:29-30"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 16:28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a última oração",
+     "paragrafos": [
+      "Ele pede que Deus se lembre dele. Pede também vingança pelos olhos. A oração não é perfeita, e Deus responde. Na morte, ele feriu mais filisteus do que na vida (16:30)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Isto foi suicídio?",
+     "paragrafos": [
+      "Sansão disse: “Morra eu com os filisteus” (16:30). O texto não usa essa palavra e não discute o assunto. Não use esta passagem para falar de quem tirou a própria vida. Quem sofre com isso precisa de cuidado e de companhia, e não de julgamento."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Templos com duas colunas",
+     "texto": "Em Tell Qasile, na atual Tel Aviv, acharam templos filisteus do tempo dos juízes. O último tinha o teto apoiado em duas colunas de madeira, sobre bases de pedra, no meio do salão. Não é o templo de Gaza. Mostra que um prédio assim existia.",
+     "fontes": [
+      11,
+      12
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Dagom era um deus peixe?",
+     "texto": "Essa ideia é antiga, porque o nome lembra a palavra hebraica para peixe. Hoje os estudiosos a consideram um engano. O nome também se parece com a palavra para cereal.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Sansão, capítulos 13 a 16",
+     "itens": [
+      {
+       "ref": "13",
+       "titulo": "O nascimento",
+       "texto": "Um anjo anuncia o filho. Ele será nazireu desde o ventre e começará a salvar Israel (13:5)."
+      },
+      {
+       "ref": "14-15",
+       "titulo": "Festas, enigma e vingança",
+       "texto": "Quase tudo o que ele faz contra os filisteus nasce de brigas pessoais."
+      },
+      {
+       "ref": "16:1-3",
+       "titulo": "As portas de Gaza",
+       "texto": "Ele arranca as portas da cidade e as leva para o alto do monte."
+      },
+      {
+       "ref": "16:4-22",
+       "titulo": "Dalila",
+       "texto": "Ele conta o segredo. Não sabia que o SENHOR já se tinha retirado dele (16:20)."
+      },
+      {
+       "ref": "16:23-31",
+       "titulo": "A última oração",
+       "texto": "Cego, no templo de Dagom, ele pede força só mais uma vez."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Sansão",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (16:20) e (16:22) juntos. Pergunte: como alguém se afasta de Deus sem notar? O que o cabelo crescendo diz a quem já caiu?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quanto cada príncipe ofereceu a Dalila?",
+       "resposta": "Mil e cem siclos de prata (16:5)."
+      },
+      {
+       "pergunta": "De onde vinha a força de Sansão?",
+       "resposta": "Do espírito do SENHOR. O cabelo era o sinal (14:6; 16:17)."
+      },
+      {
+       "pergunta": "Qual foi a última oração dele?",
+       "resposta": "“Lembra-te agora de mim” (16:28)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os deuses de Mica",
+   "objetivo": "ver o que vira a fé quando cada um inventa a sua.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 17",
+      "Juízes 18"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma mudança no livro",
+     "paragrafos": [
+      "Os capítulos 17 a 21 não têm juiz, nem inimigo de fora. O problema agora está dentro de Israel. Eles ficam no fim do livro, mas parecem contar fatos do começo: Fineias, neto de Arão, ainda servia diante da arca (20:28)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JDG-mica",
+     "legenda": "Mica mostra a sua casa de deuses ao levita.",
+     "ref": "17:4-5"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: uma religião caseira",
+     "itens": [
+      {
+       "ref": "17:1-2",
+       "titulo": "O roubo",
+       "texto": "Mica devolve à mãe mil e cem siclos de prata que tinha furtado dela."
+      },
+      {
+       "ref": "17:3-4",
+       "titulo": "A imagem",
+       "texto": "Ela dedica o dinheiro ao SENHOR e manda fazer um ídolo com uma parte."
+      },
+      {
+       "ref": "17:5",
+       "titulo": "A casa de deuses",
+       "texto": "Mica faz um éfode e põe o próprio filho como sacerdote."
+      },
+      {
+       "ref": "17:7-12",
+       "titulo": "O levita contratado",
+       "texto": "Um jovem de Belém aceita casa, roupa e dez siclos por ano."
+      },
+      {
+       "ref": "17:13",
+       "titulo": "A certeza errada",
+       "texto": "Mica acha que agora Deus lhe fará bem."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 17:6"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Mica fez e o que Deus tinha dito",
+     "colunas": [
+      "O que ele fez",
+      "O mandamento"
+     ],
+     "linhas": [
+      [
+       "Furtou da mãe",
+       "“Não furtarás” (Êxodo 20:15)"
+      ],
+      [
+       "Teve imagens em casa",
+       "Não fazer imagens para adorar (Êxodo 20:4-5)"
+      ],
+      [
+       "Escolheu o lugar do culto",
+       "O lugar era o que o SENHOR escolhesse (Deuteronômio 12:5)"
+      ],
+      [
+       "Escolheu o sacerdote",
+       "Os sacerdotes eram os filhos de Arão (Êxodo 28:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: usar o nome de Deus não basta",
+     "paragrafos": [
+      "A mãe de Mica fala do SENHOR. Mica também. Eles não achavam que tinham largado a Deus. Fizeram um culto do jeito deles e puseram o nome de Deus em cima."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: Dã muda de lugar",
+     "itens": [
+      {
+       "ref": "18:1-2",
+       "titulo": "Procurando terra",
+       "texto": "A tribo manda cinco homens explorar."
+      },
+      {
+       "ref": "18:7",
+       "titulo": "Laís",
+       "texto": "Acham um povo sossegado, longe de todos."
+      },
+      {
+       "ref": "18:14-20",
+       "titulo": "O roubo dos deuses",
+       "texto": "Seiscentos homens levam os ídolos de Mica, e o levita vai contente com eles."
+      },
+      {
+       "ref": "18:24",
+       "titulo": "A pergunta de Mica",
+       "texto": "“Meus deuses que eu fiz, que levais juntamente com o sacerdote, e vos vades: que mais me resta?”"
+      },
+      {
+       "ref": "18:27-31",
+       "titulo": "A cidade nova",
+       "texto": "Queimam Laís, reconstroem com o nome de Dã e põem ali a imagem."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um deus que pode ser roubado",
+     "paragrafos": [
+      "A frase de Mica diz tudo: deuses que ele fez, e que outros carregam embora. O SENHOR não é feito por ninguém e carrega o seu povo (Isaías 46:3-7)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A tribo de Dã vai para o norte",
+     "area": [
+      34.7,
+      31.55,
+      35.95,
+      33.4
+     ],
+     "rotas": [
+      {
+       "nome": "Caminho aproximado",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         34.985,
+         31.775
+        ],
+        [
+         35.1,
+         31.81
+        ],
+        [
+         35.22,
+         32.05
+        ],
+        [
+         35.45,
+         32.65
+        ],
+        [
+         35.652,
+         33.249
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Zorá e Estaol",
+       "em": [
+        34.985,
+        31.775
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Quiriate-Jearim",
+       "em": [
+        35.1,
+        31.81
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Monte de Efraim",
+       "em": [
+        35.22,
+        32.05
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Dã (Laís)",
+       "em": [
+        35.652,
+        33.249
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar da casa de Mica não é conhecido. O texto diz só que era no monte de Efraim (17:1)."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O neto de quem?",
+     "texto": "O sacerdote de Dã se chamava Jônatas, filho de Gérson (18:30). A nossa Bíblia diz “filho de Manassés”. Muitos estudiosos leem “filho de Moisés”, porque Gérson era filho de Moisés (Êxodo 2:22). Em hebraico, os dois nomes se parecem muito. Se for assim, um neto de Moisés servia diante de um ídolo.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade de Dã",
+     "texto": "O lugar da antiga Laís é conhecido hoje como Tel Dan, no norte de Israel. As escavações acharam uma porta da cidade israelita, do século 9 a.C., e uma área de culto com um grande altar.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: que parte da nossa fé está na Bíblia e que parte inventamos porque nos agrada? Leia (17:13) e (18:24): em que Mica confiava?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De onde veio a prata da imagem?",
+       "resposta": "Da mãe de Mica, que recebeu de volta o dinheiro furtado (17:2-4)."
+      },
+      {
+       "pergunta": "Quem Mica contratou como sacerdote?",
+       "resposta": "Um jovem levita de Belém (17:7-12)."
+      },
+      {
+       "pergunta": "Como Laís passou a se chamar?",
+       "resposta": "Dã (18:29)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gibeá e Benjamim",
+   "objetivo": "ler com respeito os capítulos mais duros do livro.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "Antes de ler, um aviso",
+     "paragrafos": [
+      "Estes capítulos têm violência contra uma mulher e uma guerra que quase acabou com uma tribo. Não leia com crianças. Com jovens e adultos, avise antes e deixe quem quiser sair. Pode haver alguém na sala que já sofreu algo parecido."
+     ]
+    },
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Juízes 19",
+      "Juízes 20",
+      "Juízes 21"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: o crime",
+     "itens": [
+      {
+       "ref": "19:1-10",
+       "titulo": "A viagem",
+       "texto": "Um levita busca a concubina na casa do pai dela, em Belém, e sai tarde."
+      },
+      {
+       "ref": "19:11-15",
+       "titulo": "A escolha da cidade",
+       "texto": "Ele não quer dormir entre estrangeiros. Vai a Gibeá, cidade de Israel, e ninguém o recebe."
+      },
+      {
+       "ref": "19:16-21",
+       "titulo": "O velho",
+       "texto": "Só um homem de fora abre a casa."
+      },
+      {
+       "ref": "19:22-28",
+       "titulo": "A noite",
+       "texto": "Homens da cidade cercam a casa. A mulher é entregue a eles, sofre violência até de manhã e morre."
+      },
+      {
+       "ref": "19:29-30",
+       "titulo": "O aviso",
+       "texto": "O levita manda a notícia terrível a todas as tribos."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto mostra e não elogia",
+     "paragrafos": [
+      "O dono da casa e o levita protegeram a si mesmos e entregaram uma mulher (19:24-25). Ela não tem nome nem fala na história. O livro não elogia nenhum deles. Diz que nunca se tinha visto coisa assim (19:30).",
+      "A Bíblia conta este crime porque ele aconteceu e porque foi mau. Séculos depois, o profeta ainda usa “os dias de Gibeá” como exemplo de corrupção (Oseias 9:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é culpa da vítima",
+     "paragrafos": [
+      "Nada no texto põe a culpa nela pelo que aqueles homens fizeram. Se alguém contar que passou por isso, ouça, acredite e ajude a procurar proteção. No Brasil, o telefone 180 atende mulheres em situação de violência. Em perigo na hora, ligue 190."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: a guerra",
+     "itens": [
+      {
+       "ref": "20:1-11",
+       "titulo": "A assembleia em Mispá",
+       "texto": "As tribos se juntam como um só homem."
+      },
+      {
+       "ref": "20:12-14",
+       "titulo": "Benjamim se recusa",
+       "texto": "Pedem que entregue os culpados. A tribo prefere defender os seus."
+      },
+      {
+       "ref": "20:18-25",
+       "titulo": "Duas derrotas",
+       "texto": "Israel pergunta a Deus, vai à luta e perde quarenta mil homens em dois dias."
+      },
+      {
+       "ref": "20:26-28",
+       "titulo": "Choro e jejum",
+       "texto": "O povo jejua e oferece sacrifícios. Deus promete a vitória."
+      },
+      {
+       "ref": "20:47-48",
+       "titulo": "O que restou",
+       "texto": "Seiscentos homens de Benjamim na rocha de Rimom."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Consertar um erro com outro",
+     "paragrafos": [
+      "O povo chora porque uma tribo quase sumiu (21:2-3). Mas tinha jurado não dar as filhas a Benjamim (21:1). Para não quebrar o juramento, mata os moradores de Jabes-Gileade, dá quatrocentas moças aos homens de Benjamim e deixa que tomem outras na festa em Siló (21:10-14,19-23).",
+      "O texto não diz que Deus mandou nada disso. Ele fecha com a frase que explica tudo."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Juízes 21:25"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase que fecha o livro",
+     "paragrafos": [
+      "Naqueles dias não havia rei em Israel, e cada um fazia o que parecia certo aos seus próprios olhos (21:25). O livro não elogia essa liberdade. Ele mostra aonde ela levou."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: cuidado com o que parece certo",
+     "paragrafos": [
+      "A frase não diz que cada um fazia o que sabia ser errado. Cada um fazia o que lhe parecia certo. Moisés já tinha avisado sobre isso (Deuteronômio 12:8)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Siló, o lugar da arca",
+     "texto": "A casa de Deus estava em Siló naquele tempo (18:31). O lugar foi escavado. Os estudos indicam que a cidade foi destruída na segunda metade do século 11 a.C., perto do fim dos juízes.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que veio depois",
+     "paragrafos": [
+      "A história não termina aqui para essas cidades. Saul, o primeiro rei, era de Gibeá, em Benjamim, e a primeira batalha dele foi para salvar Jabes de Gileade (1 Samuel 10:26; 11:1-11). E Paulo, o apóstolo, também era de Benjamim (Filipenses 3:5)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os capítulos finais",
+     "itens": [
+      {
+       "ref": "17-18",
+       "titulo": "A imagem de Mica",
+       "texto": "Um homem faz o próprio santuário e contrata um sacerdote. A tribo de Dã leva tudo e toma a cidade de Laís."
+      },
+      {
+       "ref": "19",
+       "titulo": "O crime de Gibeá",
+       "texto": "Uma mulher é violentada e morre. É um dos textos mais duros da Bíblia."
+      },
+      {
+       "ref": "20-21",
+       "titulo": "A guerra entre irmãos",
+       "texto": "Israel luta contra Benjamim, e a tribo quase desaparece."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
+     "livro": "JDG",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que as tribos se juntaram em Mispá?",
+       "resposta": "Para julgar o crime de Gibeá (20:1-7)."
+      },
+      {
+       "pergunta": "Quantos homens de Benjamim restaram?",
+       "resposta": "Seiscentos (20:47)."
+      },
+      {
+       "pergunta": "Com que frase o livro termina?",
+       "resposta": "“Cada um fazia o que parecia certo aos seus próprios olhos” (21:25)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que fica de Juízes",
+   "objetivo": "juntar as lições e ver Jesus neste livro.",
+   "livro": "JDG",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 Coríntios 10:11"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "2:10",
+       "titulo": "Uma geração pode esquecer",
+       "texto": "A fé dos pais não passa sozinha para os filhos."
+      },
+      {
+       "ref": "2:18",
+       "titulo": "Deus ouve o gemido",
+       "texto": "O povo volta a errar, e ele volta a socorrer."
+      },
+      {
+       "ref": "6:15-16",
+       "titulo": "Deus usa gente pequena",
+       "texto": "O que conta é quem vai junto."
+      },
+      {
+       "ref": "8:23",
+       "titulo": "O rei que faltava",
+       "texto": "Gideão diz que o SENHOR é quem deve governar."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O espírito do SENHOR no livro",
+     "colunas": [
+      "Sobre quem",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Otniel",
+       "Julgou Israel e saiu à batalha",
+       "(3:10)"
+      ],
+      [
+       "Gideão",
+       "Tocou a trombeta e juntou o povo",
+       "(6:34)"
+      ],
+      [
+       "Jefté",
+       "Marchou contra Amom",
+       "(11:29)"
+      ],
+      [
+       "Sansão",
+       "Teve força contra o leão e contra os filisteus",
+       "(14:6,19; 15:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: poder não é o mesmo que caráter",
+     "paragrafos": [
+      "O espírito do SENHOR deu força para uma tarefa. Isso não fez de Sansão um homem maduro. No Novo Testamento, o fruto do Espírito aparece no jeito de viver: amor, paz, paciência, domínio próprio (Gálatas 5:22-23)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Juízes lido pelo Novo Testamento",
+     "colunas": [
+      "Em Juízes",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(2:16)",
+       "Atos 13:20",
+       "Deus deu juízes até o profeta Samuel"
+      ],
+      [
+       "(4:6)",
+       "Hebreus 11:32",
+       "Baraque está na lista dos que creram"
+      ],
+      [
+       "(6:12)",
+       "Hebreus 11:32",
+       "Gideão também"
+      ],
+      [
+       "(11:29)",
+       "Hebreus 11:32",
+       "E Jefté"
+      ],
+      [
+       "(16:28)",
+       "Hebreus 11:32-34",
+       "E Sansão: da fraqueza tiraram forças"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Heróis com defeitos",
+     "paragrafos": [
+      "Hebreus elogia a fé desses homens, e não tudo o que fizeram. Isso ajuda a ler o livro: Deus salvou por meio deles, apesar deles."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os juízes e Jesus",
+     "colunas": [
+      "Os juízes",
+      "Jesus",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Livravam por um tempo, até morrer",
+       "Vive para sempre e salva por completo",
+       "(Hebreus 7:24-25)"
+      ],
+      [
+       "Salvavam de inimigos ao redor",
+       "Salva o povo dos seus pecados",
+       "(Mateus 1:21)"
+      ],
+      [
+       "Precisavam de perdão também",
+       "Não teve pecado",
+       "(Hebreus 4:15)"
+      ],
+      [
+       "Não mudavam o coração do povo",
+       "Dá um coração novo",
+       "(Hebreus 8:10)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 9:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Do dia de Midiã ao menino que nasceu",
+     "paragrafos": [
+      "Isaías lembra a vitória de Gideão, “como no dia dos midianitas” (Isaías 9:4). Dois versículos depois, fala do menino que nos nasceu, o Príncipe da Paz (Isaías 9:6). É a própria Bíblia que põe os dois juntos."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Juízes, no Panorama Bíblico",
+     "livro": "JDG",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que erro você já repetiu, mesmo sabendo que era erro?”"
+      },
+      {
+       "ref": "2:11-19",
+       "titulo": "Leia o resumo da história",
+       "texto": "Peça que a turma desenhe o círculo: erro, sofrimento, clamor, socorro, paz."
+      },
+      {
+       "ref": "6:11-16",
+       "titulo": "Leia o chamado de Gideão",
+       "texto": "Como ele se via? Como Deus o chamou?"
+      },
+      {
+       "ref": "7:2-7",
+       "titulo": "Leia a escolha dos trezentos",
+       "texto": "Por que menos gente?"
+      },
+      {
+       "titulo": "Feche com a oração",
+       "texto": "Ore pelos que vão receber a fé depois de nós: filhos, netos e alunos."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Os capítulos 19 a 21 têm violência sexual e matança. Não leia em turma de crianças. Com adultos, avise antes. O livro conta o que aconteceu, e não o que deve ser feito.",
+      "Não use o velo de lã como modelo para tomar decisões. Deus já tinha falado com Gideão, e o próprio Gideão teme irritá-lo com o segundo pedido (6:39).",
+      "O texto não chama Dalila de prostituta nem de esposa. Diz só que Sansão a amou (16:4)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "A fé precisa ser contada à próxima geração. Deus ouve o gemido de quem sofre. Deus usa gente fraca, e a vitória é dele. Fazer o que me parece certo não é o mesmo que fazer o certo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E ao mesmo tempo…",
+     "paragrafos": [
+      "Seria fácil fechar o livro pensando que todo mundo era assim. Não era. Nos mesmos dias, em Belém, uma viúva voltava para casa com a nora estrangeira. É a próxima página."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quais juízes estão na lista de Hebreus 11?",
+       "resposta": "Gideão, Baraque, Sansão e Jefté (Hebreus 11:32). Baraque lutou ao lado de Débora."
+      },
+      {
+       "pergunta": "Que vitória Isaías lembra antes de falar do menino que nasceu?",
+       "resposta": "A vitória contra Midiã (Isaías 9:4,6)."
+      },
+      {
+       "pergunta": "Por quanto tempo Jesus livra?",
+       "resposta": "Para sempre (Hebreus 7:24-25)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Rute e Noemi",
+   "objetivo": "acompanhar as duas viúvas de Moabe até o campo de Boaz.",
+   "livro": "RUT",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "Uma luz no tempo dos juízes",
+     "paragrafos": [
+      "A história acontece nos dias dos juízes (1:1). Juízes termina com violência. Rute mostra, no mesmo tempo, gente simples que age com bondade. Não há guerra nem milagre grande: há uma família, uma colheita e um casamento.",
+      "São só quatro capítulos. Começam com três mortes (1:3-5) e terminam com um nascimento (4:13)."
+     ]
+    },
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Rute 1",
+      "Rute 2"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As pessoas",
+     "colunas": [
+      "Nome",
+      "Quem é",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Noemi",
+       "Viúva de Belém, perdeu o marido e os dois filhos",
+       "(1:3-5)"
+      ],
+      [
+       "Rute",
+       "Moabita, viúva de Malom, um dos filhos",
+       "(4:10)"
+      ],
+      [
+       "Orfa",
+       "A outra nora, que volta para o seu povo",
+       "(1:14-15)"
+      ],
+      [
+       "Boaz",
+       "Parente do marido de Noemi, homem de posses",
+       "(2:1)"
+      ],
+      [
+       "O parente mais próximo",
+       "Tinha o primeiro direito, e o texto não dá o nome",
+       "(4:1)"
+      ],
+      [
+       "Obede",
+       "O filho de Rute e Boaz, avô de Davi",
+       "(4:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "De Belém a Moabe",
+     "area": [
+      34.7,
+      30.9,
+      36.3,
+      32.2
+     ],
+     "rotas": [
+      {
+       "nome": "O caminho (suposto)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.8,
+         31.4
+        ],
+        [
+         35.77,
+         31.7
+        ],
+        [
+         35.53,
+         31.84
+        ],
+        [
+         35.25,
+         31.78
+        ],
+        [
+         35.2,
+         31.705
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Belém",
+       "em": [
+        35.2,
+        31.705
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Campos de Moabe",
+       "em": [
+        35.8,
+        31.4
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O livro não diz em que parte de Moabe a família morou nem por onde as duas voltaram."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: três sepulturas",
+     "paragrafos": [
+      "Há fome em Belém, e uma família vai morar em Moabe (1:1-2). Morre o pai, Elimeleque. Os filhos casam com moabitas e, depois de uns dez anos, morrem também (1:3-5). Ficam três viúvas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto não diz",
+     "paragrafos": [
+      "Ele não diz que a família pecou ao sair de Belém, nem que as mortes foram castigo. Noemi sente que a mão do SENHOR está contra ela (1:13). É a dor dela falando."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-caminho",
+     "legenda": "Orfa se despede. Rute fica com Noemi.",
+     "ref": "1:14-18"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Rute 1:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o que Rute deixou",
+     "paragrafos": [
+      "Ela deixou o povo, a terra e os deuses de Moabe. Noemi não tinha nada a oferecer: nem marido, nem filho, nem dinheiro. Rute escolheu a sogra e o Deus dela."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma estrangeira",
+     "paragrafos": [
+      "Rute era de Moabe. A lei tinha uma regra dura sobre os moabitas (Deuteronômio 23:3). O livro repete várias vezes que ela é “a moabita” (1:22) e mostra Deus a acolhendo debaixo das suas asas (2:12)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E a lei sobre Moabe?",
+     "paragrafos": [
+      "(Deuteronômio 23:3-6) fecha a congregação aos moabitas, porque não deram pão a Israel e chamaram Balaão para amaldiçoar. Rute faz o contrário: traz pão para uma israelita. O livro não discute a lei. Ele mostra uma moabita que se abrigou no SENHOR e foi recebida."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O povo de Moabe",
+     "texto": "A Estela de Mesa, uma pedra de cerca de 840 a.C. achada em 1868 na Jordânia, foi escrita por um rei de Moabe. É a principal fonte para conhecer a língua dos moabitas.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-chegada",
+     "legenda": "As duas chegam a Belém no começo da colheita da cevada.",
+     "ref": "1:19-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Noemi pede outro nome",
+     "paragrafos": [
+      "A cidade inteira se comove. Noemi diz que saiu cheia e voltou vazia, e quer ser chamada de Mara (1:20-21). Mas Rute está ao lado dela, e a colheita está começando (1:22). O leitor já vê a esperança que ela ainda não vê."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-campo",
+     "legenda": "Rute apanha espigas no campo de Boaz.",
+     "ref": "2:3-16"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 e 2",
+     "itens": [
+      {
+       "ref": "1:1-5",
+       "titulo": "A fome e as perdas",
+       "texto": "A família sai de Belém para Moabe. Em cerca de dez anos, os três homens morrem."
+      },
+      {
+       "ref": "1:6-14",
+       "titulo": "Na estrada",
+       "texto": "Noemi manda as noras voltarem. Orfa se despede. Rute fica."
+      },
+      {
+       "ref": "1:19-22",
+       "titulo": "A volta",
+       "texto": "Noemi pede para ser chamada de Mara, “amarga”. Chegam no começo da colheita da cevada."
+      },
+      {
+       "ref": "2:1-7",
+       "titulo": "Rute vai ao campo",
+       "texto": "Ela pede para apanhar as espigas que sobram. Cai, sem saber, no campo de Boaz."
+      },
+      {
+       "ref": "2:8-16",
+       "titulo": "Boaz cuida dela",
+       "texto": "Ele oferece água, comida e proteção, e manda deixar espigas de propósito."
+      },
+      {
+       "ref": "2:17-23",
+       "titulo": "A boa notícia",
+       "texto": "Rute volta com quase um efa de cevada. Noemi reconhece: Boaz é parente e pode resgatar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma lei que virou comida",
+     "paragrafos": [
+      "A lei mandava não colher tudo, para o pobre e o estrangeiro poderem apanhar (Levítico 19:9-10). Rute era as duas coisas. Boaz faz mais do que a lei pede: manda tirar espigas dos feixes e deixar para ela (2:16)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Boaz fez além da lei",
+     "colunas": [
+      "Gesto",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Mandou os moços não tocarem nela",
+       "(2:9)"
+      ],
+      [
+       "Deu água dos vasos dos trabalhadores",
+       "(2:9)"
+      ],
+      [
+       "Chamou-a para comer com eles",
+       "(2:14)"
+      ],
+      [
+       "Mandou deixar cair espigas de propósito",
+       "(2:16)"
+      ],
+      [
+       "Orou por ela",
+       "(2:12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Rute 2:12"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quanto é um efa?",
+     "texto": "Rute voltou com quase um efa de cevada (2:17). As contas variam, mas o efa costuma ser calculado em pouco mais de vinte litros. Era muita comida para um dia de catar sobras.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A palavra que atravessa o livro",
+     "paragrafos": [
+      "Noemi pede que o SENHOR trate as noras com misericórdia, como elas trataram a família (1:8). A mesma palavra hebraica, que quer dizer bondade fiel, volta quando ela fala de Boaz (2:20) e quando Boaz fala de Rute (3:10)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Rute no Panorama Bíblico",
+     "livro": "RUT",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre os capítulos 1 e 2",
+     "livro": "RUT",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Três pessoas leem as falas de Noemi, Orfa e Rute (1:8-18). Pergunte: quem hoje está como Noemi, achando que voltou vazio? Quem pode ser Rute para essa pessoa?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De onde Rute era?",
+       "resposta": "De Moabe (1:4)."
+      },
+      {
+       "pergunta": "O que Rute respondeu a Noemi?",
+       "resposta": "“Teu povo será meu povo, e teu Deus meu Deus” (1:16)."
+      },
+      {
+       "pergunta": "De quem era o campo onde Rute foi trabalhar?",
+       "resposta": "De Boaz, parente de Elimeleque (2:3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A eira e a porta",
+   "objetivo": "entender o pedido de Rute, o resgate e o nascimento de Obede.",
+   "livro": "RUT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Rute 3",
+      "Rute 4"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que era o parente que resgata",
+     "paragrafos": [
+      "Quando alguém empobrecia e vendia a terra, o parente próximo podia comprá-la de volta para a família (Levítico 25:25). Outra lei mandava o irmão casar com a viúva para o nome do morto não se perder (Deuteronômio 25:5-6). No livro de Rute, as duas ideias aparecem juntas (4:5)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "resgate"
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-eira",
+     "legenda": "Boaz põe seis medidas de cevada no lenço de Rute.",
+     "ref": "3:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a noite na eira",
+     "paragrafos": [
+      "Noemi quer um lar para Rute e pensa em Boaz (3:1-2). Rute vai à eira depois que ele dorme e se deita aos pés dele. À meia-noite, ele acorda assustado (3:8). Ela diz quem é e pede: “estende a borda de tua capa sobre tua serva, porquanto és parente próximo” (3:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a capa e as asas",
+     "paragrafos": [
+      "Boaz tinha dito que Rute veio se abrigar debaixo das asas de Deus (2:12). Agora ela pede a proteção dele. Boaz passa a ser parte da resposta da oração que ele mesmo fez."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O encontro à noite",
+     "paragrafos": [
+      "O texto é discreto. Rute pede proteção, e Boaz a chama de mulher virtuosa (3:11). Ele cuida do nome dela (3:14) e diz a verdade: há um parente com direito antes dele (3:12)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 3 e 4",
+     "itens": [
+      {
+       "ref": "3:1-6",
+       "titulo": "O plano de Noemi",
+       "texto": "Rute vai à eira, onde Boaz dorme junto do monte de cevada."
+      },
+      {
+       "ref": "3:7-13",
+       "titulo": "O pedido",
+       "texto": "Ela pede que ele estenda a capa sobre ela, porque é parente próximo. É um pedido de casamento."
+      },
+      {
+       "ref": "3:14-18",
+       "titulo": "Seis medidas de cevada",
+       "texto": "Boaz não a manda embora de mãos vazias."
+      },
+      {
+       "ref": "4:1-6",
+       "titulo": "Na porta da cidade",
+       "texto": "Um parente mais próximo quer a terra, mas desiste ao saber que Rute vem junto."
+      },
+      {
+       "ref": "4:7-12",
+       "titulo": "A sandália",
+       "texto": "O negócio é fechado diante de dez anciãos."
+      },
+      {
+       "ref": "4:13-17",
+       "titulo": "Obede",
+       "texto": "Nasce o menino que será avô de Davi."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-sandalia",
+     "legenda": "Na porta da cidade, o parente tira o sapato diante dos anciãos.",
+     "ref": "4:1-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: por que na porta?",
+     "paragrafos": [
+      "Na porta da cidade, os anciãos se sentavam e o povo passava. Boaz chama dez anciãos como testemunhas (4:2). Nada é feito às escondidas."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O outro parente e Boaz",
+     "colunas": [
+      "",
+      "O outro parente",
+      "Boaz"
+     ],
+     "linhas": [
+      [
+       "Sobre a terra",
+       "Diz que vai redimir (4:4)",
+       "Compra tudo diante de testemunhas (4:9)"
+      ],
+      [
+       "Sobre Rute",
+       "Teme perder a sua propriedade (4:6)",
+       "Toma Rute por mulher (4:10)"
+      ],
+      [
+       "O nome",
+       "Ninguém sabe (4:1)",
+       "Está na lista dos reis (4:21)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Era a lei do levirato?",
+     "texto": "O e-book usa esse nome. A lei de (Deuteronômio 25:5-10) falava do irmão do morto, que morava junto. Boaz era parente, e não irmão. E ali era a viúva quem tirava o sapato do cunhado. Aqui, o próprio parente tira o seu, para fechar o negócio (4:7-8). As duas ideias se parecem, e os estudiosos discutem como se ligam. O livro mostra Boaz juntando a terra e o casamento (4:5,10).",
+     "fontes": [
+      18,
+      19
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A bênção do povo",
+     "paragrafos": [
+      "Todos desejam que Rute seja como Raquel e Lia, e que a casa seja como a de Perez, filho de Tamar e Judá (4:11-12). Eles falam de uma estrangeira como mãe de Israel."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "RUT-obede",
+     "legenda": "Noemi com o menino Obede no colo.",
+     "ref": "4:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem estava vazia",
+     "paragrafos": [
+      "Noemi disse que saiu cheia e voltou vazia (1:21). No fim, ela tem um menino no colo (4:16). As vizinhas dizem que Rute vale mais do que sete filhos (4:15)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Rute 4:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é o resgatador em 4:14?",
+     "paragrafos": [
+      "As mulheres falam do parente que não faltou a Noemi. Pela frase seguinte, elas apontam para o menino, que vai cuidar dela na velhice (4:15). A família toda foi resgatada, e não só Rute."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Dez gerações",
+     "itens": [
+      {
+       "quando": "1",
+       "nome": "Perez, filho de Judá",
+       "ref": "4:18"
+      },
+      {
+       "quando": "2",
+       "nome": "Hezrom",
+       "ref": "4:18"
+      },
+      {
+       "quando": "3",
+       "nome": "Rão",
+       "ref": "4:19"
+      },
+      {
+       "quando": "4",
+       "nome": "Aminadabe",
+       "ref": "4:19"
+      },
+      {
+       "quando": "5",
+       "nome": "Naassom",
+       "ref": "4:20"
+      },
+      {
+       "quando": "6",
+       "nome": "Salmom",
+       "ref": "4:20"
+      },
+      {
+       "quando": "7",
+       "nome": "Boaz",
+       "ref": "4:21"
+      },
+      {
+       "quando": "8",
+       "nome": "Obede",
+       "ref": "4:21"
+      },
+      {
+       "quando": "9",
+       "nome": "Jessé",
+       "ref": "4:22"
+      },
+      {
+       "quando": "10",
+       "nome": "Davi",
+       "ref": "4:22"
+      }
+     ],
+     "nota": "A lista que fecha o livro. Mateus 1:3-6 traz a mesma lista."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A lista está completa?",
+     "paragrafos": [
+      "São só dez nomes para um tempo muito longo. Era comum, em listas antigas, pular gerações. Por isso muitos leitores pensam que alguns nomes ficaram de fora. O livro não comenta isso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Boaz, filho de Raabe",
+     "paragrafos": [
+      "Mateus diz que Salmom gerou de Raabe a Boaz (Mateus 1:5). A mãe de Boaz foi a estrangeira de Jericó. Talvez por isso ele soubesse receber bem outra estrangeira. O livro não diz, mas dá para pensar nisso."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre os capítulos 3 e 4",
+     "livro": "RUT",
+     "parte": "temas",
+     "itens": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler o texto do e-book",
+     "paragrafos": [
+      "Ele diz que Boaz é um tipo de Cristo. É uma comparação que muitos cristãos fazem. O Novo Testamento fala de Cristo como quem nos resgatou (Tito 2:14), mas não cita Boaz para isso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Monte a porta da cidade com cadeiras. Um aluno é Boaz, outro é o parente, e dez são anciãos. Leiam (4:1-10). Pergunte: por que o outro parente desistiu? O que Boaz aceitou perder?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Rute pediu a Boaz?",
+       "resposta": "Que estendesse a capa sobre ela, como parente próximo (3:9)."
+      },
+      {
+       "pergunta": "Quantos anciãos foram testemunhas?",
+       "resposta": "Dez (4:2)."
+      },
+      {
+       "pergunta": "Quem foi o neto de Obede?",
+       "resposta": "Davi (4:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que fica de Rute",
+   "objetivo": "juntar as lições e ver como a história chega a Jesus.",
+   "livro": "RUT",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:16-17",
+       "titulo": "Lealdade",
+       "texto": "Rute fica quando não tinha nada a ganhar."
+      },
+      {
+       "ref": "2:3",
+       "titulo": "Deus nos dias comuns",
+       "texto": "Ela foi parar por acaso no campo certo. O livro mostra Deus agindo sem alarde."
+      },
+      {
+       "ref": "2:12",
+       "titulo": "Lugar para o estrangeiro",
+       "texto": "Quem se abriga em Deus é da família."
+      },
+      {
+       "ref": "4:14",
+       "titulo": "Um resgatador",
+       "texto": "Alguém que pode, que quer e que paga o preço."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Juízes e Rute, nos mesmos dias",
+     "colunas": [
+      "Em Juízes",
+      "Em Rute"
+     ],
+     "linhas": [
+      [
+       "Cada um faz o que lhe parece certo (Juízes 21:25)",
+       "Boaz faz tudo diante de testemunhas (4:9)"
+      ],
+      [
+       "Uma mulher de Belém é abandonada (Juízes 19:25)",
+       "Uma mulher de fora é protegida em Belém (2:9)"
+      ],
+      [
+       "Ninguém acolhe o viajante (Juízes 19:15)",
+       "Boaz acolhe a estrangeira (2:14)"
+      ],
+      [
+       "Uma tribo quase desaparece (Juízes 21:3)",
+       "O nome de uma família é salvo (4:10)"
+      ],
+      [
+       "Não havia rei (Juízes 21:25)",
+       "A última palavra do livro é Davi, o rei que viria (4:22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De Rute a Jesus",
+     "paragrafos": [
+      "Rute é bisavó de Davi (4:17). Mateus a põe na lista dos antepassados de Jesus (Mateus 1:5). Belém, onde Noemi voltou vazia, é a cidade onde Jesus nasceu (Mateus 2:1)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Miqueias 5:2"
+    },
+    {
+     "tipo": "quadro",
+     "id": "mulheres"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mulheres na lista de Jesus",
+     "paragrafos": [
+      "Mateus cita Tamar, Raabe, Rute e a que foi mulher de Urias (Mateus 1:3-6), além de Maria. Raabe era de Jericó, e Rute, de Moabe. Deus colocou gente de fora na família do Messias."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Rute e o resto da Bíblia",
+     "colunas": [
+      "Em Rute",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(2:2)",
+       "Levítico 19:9-10",
+       "A sobra da colheita é do pobre e do estrangeiro"
+      ],
+      [
+       "(4:5)",
+       "Deuteronômio 25:5-6",
+       "O nome do morto não se perde"
+      ],
+      [
+       "(4:11)",
+       "Gênesis 35:23-26",
+       "Raquel e Lia, mães de Israel"
+      ],
+      [
+       "(4:13)",
+       "Mateus 1:5",
+       "Rute na lista dos antepassados de Jesus"
+      ],
+      [
+       "(2:12)",
+       "Efésios 2:12-13",
+       "Quem estava longe chegou perto"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O resgatador e Jesus",
+     "colunas": [
+      "No livro de Rute",
+      "Em Jesus",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Boaz era parente",
+       "Jesus se fez gente como nós",
+       "(Hebreus 2:14)"
+      ],
+      [
+       "Podia pagar e quis pagar",
+       "Deu a si mesmo",
+       "(Tito 2:14)"
+      ],
+      [
+       "Pagou o preço da terra",
+       "Resgatou-nos com o seu sangue",
+       "(1 Pedro 1:18-19)"
+      ],
+      [
+       "Recebeu uma moabita",
+       "Trouxe para perto quem estava longe",
+       "(Efésios 2:12-13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lembre à turma",
+     "paragrafos": [
+      "Esta tabela é uma comparação nossa. O que está escrito é que Jesus nos resgatou. A Bíblia não diz que Boaz foi posto ali como desenho de Jesus."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Rute, no Panorama Bíblico",
+     "livro": "RUT",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz quem o escreveu. A tradição judaica o atribui ao profeta Samuel. Ele é lido nas sinagogas na festa das Semanas, que cai no tempo da colheita.",
+     "fontes": [
+      19
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrito?",
+     "texto": "A história é do tempo dos juízes, mas o livro já conhece Davi (4:22). Muitos estudiosos pensam que ele foi escrito bem depois, no tempo dos persas. A data é discutida.",
+     "fontes": [
+      19
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As datas do e-book",
+     "paragrafos": [
+      "O e-book põe a história entre 1150 e 1100 a.C. O livro diz só “nos dias que governavam os juízes” (1:1)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Quem ficou ao seu lado num dia ruim?”"
+      },
+      {
+       "ref": "1:1-18",
+       "titulo": "Leia a despedida",
+       "texto": "Peça que três pessoas leiam as falas de Noemi, Orfa e Rute."
+      },
+      {
+       "ref": "2:4-16",
+       "titulo": "Leia o encontro no campo",
+       "texto": "Liste cada gesto de bondade de Boaz."
+      },
+      {
+       "ref": "4:13-17",
+       "titulo": "Leia o final",
+       "texto": "Compare Noemi aqui com Noemi em 1:20-21."
+      },
+      {
+       "titulo": "Feche com uma decisão",
+       "texto": "Quem está sozinho e precisa da nossa companhia? Escolham uma pessoa para visitar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "As palavras de Rute em 1:16-17 são lidas em casamentos. Tudo bem, mas lembre à turma que elas foram ditas por uma nora à sogra.",
+      "Muitos cristãos veem em Boaz uma figura de Cristo, que nos resgata. O Novo Testamento não faz essa ligação diretamente. Apresente como comparação.",
+      "Orfa não é a vilã. Ela obedeceu à sogra e chorou ao partir (1:14).",
+      "O livro não diz a idade de Rute nem a de Boaz. Só sabemos que ele a chama de filha e elogia que ela não foi atrás dos jovens (3:10)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "Deus trabalha também em dias comuns. Bondade é fazer mais do que a lei pede. Quem vem de fora tem lugar na casa de Deus. O fim da história não é o dia em que voltei vazio."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia",
+       "nome": "A árvore de Jesus",
+       "texto": "Veja Boaz, Rute e Obede no caminho até Jesus."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E agora?",
+     "paragrafos": [
+      "O livro termina com o nome de Davi (4:22). Mas, antes dele, ainda vêm Ana, que orou por um filho, e Samuel, o menino que serviu em Siló (1 Samuel 1:1-28). Depois o povo pede um rei. É o próximo período."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Rute era de Davi?",
+       "resposta": "Bisavó (4:17)."
+      },
+      {
+       "pergunta": "Em que cidade Noemi voltou vazia e Jesus nasceu?",
+       "resposta": "Belém (1:19; Mateus 2:1)."
+      },
+      {
+       "pergunta": "A Bíblia chama Jesus de Boaz?",
+       "resposta": "Não. É uma comparação. Ela diz que ele nos resgatou (Tito 2:14)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Book of Judges",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Judges"
+  },
+  {
+   "nome": "Wikipédia em inglês, Philistines",
+   "url": "https://en.wikipedia.org/wiki/Philistines"
+  },
+  {
+   "nome": "Wikipédia em inglês, Baal",
+   "url": "https://en.wikipedia.org/wiki/Baal"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shamgar",
+   "url": "https://en.wikipedia.org/wiki/Shamgar"
+  },
+  {
+   "nome": "Wikipédia em inglês, Deborah",
+   "url": "https://en.wikipedia.org/wiki/Deborah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Song of Deborah",
+   "url": "https://en.wikipedia.org/wiki/Song_of_Deborah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Khirbet er-Ra’i",
+   "url": "https://en.wikipedia.org/wiki/Khirbet_er-Ra%27i"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shechem",
+   "url": "https://en.wikipedia.org/wiki/Shechem"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jephthah",
+   "url": "https://en.wikipedia.org/wiki/Jephthah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Samson",
+   "url": "https://en.wikipedia.org/wiki/Samson"
+  },
+  {
+   "nome": "Biblical Archaeology Society, em inglês, templo filisteu em Tel Aviv",
+   "url": "https://library.biblicalarchaeology.org/article/philistine-temple-discovered-within-tel-aviv-city-limits/"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tell Qasile",
+   "url": "https://en.wikipedia.org/wiki/Tell_Qasile"
+  },
+  {
+   "nome": "Wikipédia em inglês, Dagon",
+   "url": "https://en.wikipedia.org/wiki/Dagon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Dan (ancient city)",
+   "url": "https://en.wikipedia.org/wiki/Dan_(ancient_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shiloh",
+   "url": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mesha Stele",
+   "url": "https://en.wikipedia.org/wiki/Mesha_Stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, Biblical and Talmudic units of measurement",
+   "url": "https://en.wikipedia.org/wiki/Biblical_and_Talmudic_units_of_measurement"
+  },
+  {
+   "nome": "Wikipédia em inglês, Levirate marriage",
+   "url": "https://en.wikipedia.org/wiki/Levirate_marriage"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Ruth",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Ruth"
+  }
+ ]
+}

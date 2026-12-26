@@ -42,6 +42,12 @@ const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; text
     textos: ["JOS abertura", "JOS jesus", ...Array.from({ length: 8 }, (_, i) => `JOS temas ${i}`)],
     cenas: ["jordao", "raabe", "pedras", "jerico", "calebe", "carvalho"].map((c) => `JOS-${c}`),
   },
+  juizes: {
+    quadros: ["ciclo", "juizes", "resgate", "mulheres"],
+    paginas: ["p59"],
+    textos: ["JDG abertura", "JDG jesus", "RUT abertura", "RUT jesus", ...Array.from({ length: 8 }, (_, i) => `JDG temas ${i}`), ...Array.from({ length: 7 }, (_, i) => `RUT temas ${i}`)],
+    cenas: [...["ciclo", "colunas", "debora", "portas", "tochas", "velo"].map((c) => `JDG-${c}`), ...["caminho", "campo", "eira", "obede", "sandalia"].map((c) => `RUT-${c}`)],
+  },
 };
 
 function conferir(referencia: string) {
@@ -102,6 +108,8 @@ for (const { id, titulo } of CAPITULOS) {
         }
       };
       percorrer(p.blocos);
+      // Todo atalho abre uma tela que existe.
+      for (const b of p.blocos) if (b.tipo === "atalhos") for (const i of b.itens) assert.match(i.para, /^\/panorama\/(genealogia(\?p=\d+)?|(aprofundar|mapas)\/[A-Z0-9]{3}(\?p=\d+)?)$/);
       for (const b of p.blocos) if (b.tipo === "leitura") [...b.refs, ...(b.resto ?? [])].forEach(conferir);
     }
     assert.ok(total > 100, String(total));
@@ -114,7 +122,7 @@ test("as leituras cobrem Gênesis inteiro, sem repetir capítulo entre os perío
   assert.deepEqual(lidos, Array.from({ length: 50 }, (_, i) => i + 1));
 });
 
-for (const [id, doPeriodo] of [["egito", ["EXO", "LEV", "NUM", "DEU"]], ["conquista", ["JOS"]]] as const) test(`${id}: as leituras cobrem os livros inteiros, uma vez cada capítulo`, () => {
+for (const [id, doPeriodo] of [["egito", ["EXO", "LEV", "NUM", "DEU"]], ["conquista", ["JOS"]], ["juizes", ["JDG", "RUT"]]] as const) test(`${id}: as leituras cobrem os livros inteiros, uma vez cada capítulo`, () => {
   const refs = ler<CapituloDoLivro>(`estudo/livro/${id}.json`).paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? [...b.refs, ...(b.resto ?? [])].map((r) => localDoTrecho(r)!) : [])));
   for (const l of doPeriodo) {
     assert.deepEqual(refs.filter((r) => r.livro === l).map((r) => r.capitulo).sort((a, b) => a - b), ler<Capitulos>(`biblia/${l}.json`).map((_, i) => i + 1), l);
