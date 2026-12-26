@@ -9989,7 +9989,7 @@
   {
    "id": "parabolas",
    "titulo": "Parábolas de Jesus",
-   "nota": "As mais conhecidas. Várias aparecem em mais de um Evangelho.",
+   "nota": "Quarenta, contando também as comparações curtas. Várias aparecem em mais de um Evangelho.",
    "itens": [
     {
      "nome": "Casa na rocha",
@@ -10012,9 +10012,24 @@
      "ref": "Mateus 13:31-32"
     },
     {
-     "nome": "Tesouro e pérola",
+     "nome": "Fermento",
+     "texto": "Pouco, mas chega a tudo",
+     "ref": "Mateus 13:33"
+    },
+    {
+     "nome": "Tesouro escondido",
      "texto": "O reino vale tudo",
-     "ref": "Mateus 13:44-46"
+     "ref": "Mateus 13:44"
+    },
+    {
+     "nome": "Pérola",
+     "texto": "Achou a melhor e vendeu o resto",
+     "ref": "Mateus 13:45-46"
+    },
+    {
+     "nome": "Rede",
+     "texto": "Os bons e os maus separados no fim",
+     "ref": "Mateus 13:47-50"
     },
     {
      "nome": "Servo sem compaixão",
@@ -10052,9 +10067,34 @@
      "ref": "Mateus 25:14-30"
     },
     {
+     "nome": "Ovelhas e bodes",
+     "texto": "O que se fez aos menores foi feito a Jesus",
+     "ref": "Mateus 25:31-46"
+    },
+    {
      "nome": "Semente que cresce sozinha",
      "texto": "Deus faz crescer",
      "ref": "Marcos 4:26-29"
+    },
+    {
+     "nome": "Remendo novo",
+     "texto": "O novo não combina com a roupa velha",
+     "ref": "Lucas 5:36"
+    },
+    {
+     "nome": "Vinho novo",
+     "texto": "Vinho novo pede odres novos",
+     "ref": "Lucas 5:37-38"
+    },
+    {
+     "nome": "Dois devedores",
+     "texto": "Mais perdoado, mais ama",
+     "ref": "Lucas 7:41-43"
+    },
+    {
+     "nome": "Lâmpada",
+     "texto": "A luz é para ser vista",
+     "ref": "Lucas 8:16-18"
     },
     {
      "nome": "Bom samaritano",
@@ -10072,9 +10112,34 @@
      "ref": "Lucas 12:13-21"
     },
     {
+     "nome": "Servos vigiando",
+     "texto": "Prontos para quando o senhor chegar",
+     "ref": "Lucas 12:35-40"
+    },
+    {
+     "nome": "Mordomo fiel",
+     "texto": "Cuidar bem na ausência do senhor",
+     "ref": "Lucas 12:42-48"
+    },
+    {
      "nome": "Figueira sem fruto",
      "texto": "Mais um ano de prazo",
      "ref": "Lucas 13:6-9"
+    },
+    {
+     "nome": "Os primeiros lugares",
+     "texto": "Quem se humilha será exaltado",
+     "ref": "Lucas 14:7-14"
+    },
+    {
+     "nome": "Grande jantar",
+     "texto": "Desculpas, e a mesa aberta aos pobres",
+     "ref": "Lucas 14:15-24"
+    },
+    {
+     "nome": "Torre e guerra",
+     "texto": "Fazer as contas antes de seguir",
+     "ref": "Lucas 14:28-33"
     },
     {
      "nome": "Ovelha perdida",
@@ -10102,6 +10167,11 @@
      "ref": "Lucas 16:19-31"
     },
     {
+     "nome": "Servo e senhor",
+     "texto": "Fizemos só o que devíamos",
+     "ref": "Lucas 17:7-10"
+    },
+    {
      "nome": "Viúva e juiz",
      "texto": "Orar sem desanimar",
      "ref": "Lucas 18:1-8"
@@ -10110,13 +10180,23 @@
      "nome": "Fariseu e cobrador de impostos",
      "texto": "Quem volta justificado",
      "ref": "Lucas 18:9-14"
+    },
+    {
+     "nome": "Dez minas",
+     "texto": "Trabalhar até ele voltar",
+     "ref": "Lucas 19:12-27"
+    },
+    {
+     "nome": "Figueira que brota",
+     "texto": "Os sinais mostram que está perto",
+     "ref": "Lucas 21:29-31"
     }
    ]
   },
   {
    "id": "milagres",
    "titulo": "Milagres de Jesus",
-   "nota": "Os principais, com um dos lugares em que aparecem.",
+   "nota": "Trinta e cinco, com um dos lugares em que aparecem. João diz que Jesus fez muitos outros sinais.",
    "itens": [
     {
      "nome": "Água em vinho",
@@ -10127,6 +10207,16 @@
      "nome": "Filho do oficial",
      "texto": "Cura à distância",
      "ref": "João 4:46-54"
+    },
+    {
+     "nome": "Primeira grande pesca",
+     "texto": "Pedro obedece e cai aos pés de Jesus",
+     "ref": "Lucas 5:1-11"
+    },
+    {
+     "nome": "Homem na sinagoga",
+     "texto": "O espírito imundo obedece",
+     "ref": "Marcos 1:21-28"
     },
     {
      "nome": "Leproso",
@@ -10164,6 +10254,11 @@
      "ref": "Lucas 7:11-17"
     },
     {
+     "nome": "Cego e mudo",
+     "texto": "Passa a falar e a ver",
+     "ref": "Mateus 12:22"
+    },
+    {
      "nome": "Tempestade acalmada",
      "texto": "Até o vento obedece",
      "ref": "Marcos 4:35-41"
@@ -10174,9 +10269,24 @@
      "ref": "Marcos 5:1-20"
     },
     {
-     "nome": "Mulher com hemorragia e filha de Jairo",
-     "texto": "Doze anos e doze anos",
-     "ref": "Marcos 5:21-43"
+     "nome": "Mulher com hemorragia",
+     "texto": "Doze anos doente, curada pela fé",
+     "ref": "Marcos 5:25-34"
+    },
+    {
+     "nome": "Filha de Jairo",
+     "texto": "A menina se levanta",
+     "ref": "Marcos 5:35-43"
+    },
+    {
+     "nome": "Dois cegos",
+     "texto": "“Seja feito convosco segundo a vossa fé”",
+     "ref": "Mateus 9:27-31"
+    },
+    {
+     "nome": "Homem mudo",
+     "texto": "Livre do demônio, ele fala",
+     "ref": "Mateus 9:32-33"
     },
     {
      "nome": "Cinco mil alimentados",
@@ -10214,6 +10324,11 @@
      "ref": "Marcos 9:14-29"
     },
     {
+     "nome": "Moeda na boca do peixe",
+     "texto": "Jesus paga por ele e por Pedro",
+     "ref": "Mateus 17:24-27"
+    },
+    {
      "nome": "Cego de nascença",
      "texto": "Eu era cego e agora vejo",
      "ref": "João 9:1-12"
@@ -10222,6 +10337,11 @@
      "nome": "Mulher encurvada",
      "texto": "Dezoito anos presa",
      "ref": "Lucas 13:10-17"
+    },
+    {
+     "nome": "Homem inchado",
+     "texto": "Outra cura no sábado",
+     "ref": "Lucas 14:1-6"
     },
     {
      "nome": "Dez leprosos",
@@ -10239,9 +10359,19 @@
      "ref": "Marcos 10:46-52"
     },
     {
+     "nome": "Figueira que secou",
+     "texto": "Só tinha folhas",
+     "ref": "Mateus 21:18-19"
+    },
+    {
      "nome": "Orelha de Malco",
      "texto": "Cura o inimigo na prisão",
      "ref": "Lucas 22:49-51"
+    },
+    {
+     "nome": "Segunda grande pesca",
+     "texto": "Jesus já ressuscitado",
+     "ref": "João 21:1-14"
     }
    ]
   },
