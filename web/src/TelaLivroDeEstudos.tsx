@@ -24,7 +24,7 @@ function useDadosDoPanorama() {
   return dados;
 }
 
-/** O índice: todos os períodos na ordem dos fatos, com os que ainda não têm capítulo à mostra. */
+/** O índice: os períodos na ordem dos fatos, cada um com os seus capítulos. */
 export function TelaDoLivro() {
   const dados = useDadosDoPanorama();
   return (
@@ -34,21 +34,19 @@ export function TelaDoLivro() {
       {dados === undefined && <p className="discreto">Carregando…</p>}
       {dados === null && <p className="aviso" role="alert">O livro não abriu. Confira a conexão e tente de novo.</p>}
       {dados && (
-        <ol className="livro-capitulos">
-          {dados.ordens.fatos.map((parte, i) => {
-            const pronto = CAPITULOS.find((c) => c.parte === parte.titulo);
-            const conteudo = (
-              <>
-                <b>{i + 1}</b>
-                <span>
-                  <strong>{pronto?.titulo ?? parte.titulo}</strong>
-                  {pronto && <span>{pronto.resumo}</span>}
-                  <span className="discreto">{parte.quando}{!pronto && `${parte.quando ? " · " : ""}Em preparação`}</span>
-                </span>
-              </>
-            );
-            return <li key={parte.titulo}>{pronto ? <Link to={`${ENDERECO}/${pronto.id}`}>{conteudo}<Icone nome="avancar" /></Link> : <div>{conteudo}</div>}</li>;
-          })}
+        <ol className="livro-periodos">
+          {dados.ordens.fatos.map((parte) => (
+            <li key={parte.titulo}>
+              <h2>{parte.titulo}{parte.quando && <span className="discreto">{parte.quando}</span>}</h2>
+              <ul className="livro-capitulos">
+                {CAPITULOS.map((c, i) => c.parte === parte.titulo && (
+                  <li key={c.id}>
+                    <Link to={`${ENDERECO}/${c.id}`}><b>{i + 1}</b><span><strong>{c.titulo}</strong>{c.resumo}</span><Icone nome="avancar" /></Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
         </ol>
       )}
     </main>
@@ -80,9 +78,10 @@ function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivr
   // Os blocos comuns vão juntos, para que os de leitura fiquem lado a lado.
   const botao = (r: string) => <button key={r} type="button" className="botao" onClick={() => abrir(r)}><Icone nome="biblia" /> {r}</button>;
   const grupos: BlocoDoLivro[][] = [];
+  const livroDe = (b: BlocoDoLivro) => ("livro" in b && b.livro) || livro;
   for (const b of blocos) {
     const ultimo = grupos.at(-1);
-    if (ultimo && !DO_LIVRO.has(b.tipo) && !DO_LIVRO.has(ultimo[0]!.tipo)) ultimo.push(b);
+    if (ultimo && !DO_LIVRO.has(b.tipo) && !DO_LIVRO.has(ultimo[0]!.tipo) && livroDe(b) === livroDe(ultimo[0]!)) ultimo.push(b);
     else grupos.push([b]);
   }
   return grupos.map((grupo, k) => {
@@ -125,7 +124,7 @@ function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivr
       case "ebook-texto":
         return <TextoDoEbook key={k} b={b} abrir={abrir} />;
       default:
-        return <Fragment key={k}><BlocosDoEstudo blocos={grupo as Bloco[]} livro={livro} abrir={abrir} /></Fragment>;
+        return <Fragment key={k}><BlocosDoEstudo blocos={grupo as Bloco[]} livro={livroDe(b)} abrir={abrir} /></Fragment>;
     }
   });
 }

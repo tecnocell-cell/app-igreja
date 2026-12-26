@@ -1,0 +1,4172 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "saber quem são as pessoas desta parte e em que livros ela está.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "1SA-uncao",
+     "legenda": "Samuel unge Davi no meio dos irmãos.",
+     "ref": "16:11-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Do último juiz ao grande rei",
+     "paragrafos": [
+      "Rute terminou com o nome de Davi (Rute 4:22). Agora você vai ver como esse menino de Belém chegou ao trono. Antes dele vêm Samuel, o último juiz, e Saul, o primeiro rei.",
+      "São três livros. 1 Samuel vai do nascimento de Samuel à morte de Saul. 2 Samuel conta o reinado de Davi. 1 Crônicas conta de novo o reinado de Davi, para quem já tinha voltado do exílio."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem é quem",
+     "colunas": [
+      "Pessoa",
+      "Quem foi",
+      "Onde aparece primeiro"
+     ],
+     "linhas": [
+      [
+       "Ana",
+       "A mãe que pediu um filho e o entregou a Deus",
+       "(1:2)"
+      ],
+      [
+       "Eli",
+       "Sacerdote em Siló, julgou Israel quarenta anos",
+       "(1:3; 4:18)"
+      ],
+      [
+       "Samuel",
+       "Profeta e juiz. Ungiu os dois primeiros reis",
+       "(1:20)"
+      ],
+      [
+       "Saul",
+       "O primeiro rei, da tribo de Benjamim",
+       "(9:1-2)"
+      ],
+      [
+       "Jônatas",
+       "Filho de Saul e amigo fiel de Davi",
+       "(13:2; 18:1)"
+      ],
+      [
+       "Davi",
+       "Pastor de Belém, da tribo de Judá, o segundo rei",
+       "(16:11-13)"
+      ],
+      [
+       "Abner",
+       "Chefe do exército de Saul",
+       "(14:50)"
+      ],
+      [
+       "Joabe",
+       "Chefe do exército de Davi e sobrinho dele",
+       "(2 Samuel 2:13; 1 Crônicas 2:15-16)"
+      ],
+      [
+       "Natã e Gade",
+       "Os profetas que falavam a Davi",
+       "(22:5; 2 Samuel 7:2)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-ana",
+     "legenda": "Ana ora em Siló, e Eli a observa.",
+     "ref": "1:9-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dos juízes aos reis",
+     "paragrafos": [
+      "O livro começa com uma mulher chorando e termina com um rei morto. No meio, Israel deixa de ser um grupo de tribos e passa a ter rei. Três vidas se cruzam: a de Samuel, a de Saul e a de Davi.",
+      "Em hebraico, 1 e 2 Samuel eram um livro só. A divisão veio com a tradução grega."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 16:7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Samuel",
+       "(1:1-7:17)",
+       "O menino, a arca e a volta a Deus"
+      ],
+      [
+       "Saul",
+       "(8:1-15:35)",
+       "O povo pede um rei, e o rei desobedece"
+      ],
+      [
+       "Davi e Saul",
+       "(16:1-31:13)",
+       "Davi ungido, amado e perseguido"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz. A tradição judaica o atribui a Samuel, com a continuação feita pelos profetas Gade e Natã. Samuel morre em 25:1, antes do fim da história.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Como o livro foi formado?",
+     "texto": "Muitos estudiosos pensam que ele juntou relatos mais antigos, sobre a arca, Saul e Davi, e ganhou a forma final entre os séculos 7 e 6 a.C.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Cópias antigas",
+     "texto": "Entre os Manuscritos do Mar Morto há pedaços de quatro cópias de Samuel, dos séculos 2 e 1 a.C.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "reino-unido"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O reino unido no e-book",
+     "texto": "Esta página traz os três reis juntos e a história de Saul. Leia com a tabela que vem a seguir ao lado.",
+     "paginas": [
+      "p70"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Saul foi escolhido pelo povo, e não por Deus",
+       "O povo pediu um rei (8:5). Mas quem escolheu Saul foi o SENHOR (9:15-17; 10:24)"
+      ],
+      [
+       "Saul reinou 40 anos",
+       "O número está em (Atos 13:21). Em (13:1), o hebraico é difícil"
+      ],
+      [
+       "Saul não se arrependeu",
+       "Ele disse “Pequei” (15:24), e voltou a dizer (26:21). Mas continuou no mesmo caminho"
+      ],
+      [
+       "Saul começou a perseguir Davi quando Samuel o ungiu",
+       "O texto liga a inveja ao cântico das mulheres (18:7-9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Atenção às datas",
+     "paragrafos": [
+      "A Bíblia não usa a.C.. Ela dá a duração dos reinados: Davi reinou quarenta anos (2 Samuel 5:4) e Salomão também (1 Reis 11:42). As datas do quadro e do e-book são contas feitas a partir de outros povos. São aproximadas."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "1 Samuel no Panorama Bíblico",
+     "livro": "1SA",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/1SA",
+       "nome": "1 Samuel, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/2SA",
+       "nome": "2 Samuel, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/1CH",
+       "nome": "1 Crônicas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/1SA",
+       "nome": "Mapa de 1 Samuel",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/2SA",
+       "nome": "Mapa de 2 Samuel",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/1CH",
+       "nome": "Mapa de 1 Crônicas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem foi o primeiro rei de Israel?",
+       "resposta": "Saul, da tribo de Benjamim (9:1-2; 10:24)."
+      },
+      {
+       "pergunta": "Quem escolheu Saul?",
+       "resposta": "O SENHOR (9:17; 10:24)."
+      },
+      {
+       "pergunta": "Quem ungiu Saul e Davi?",
+       "resposta": "Samuel (10:1; 16:13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ana e Samuel",
+   "objetivo": "ver como Deus começou uma mudança com a oração de uma mulher.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 1",
+      "1 Samuel 2",
+      "1 Samuel 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: uma casa com dor",
+     "paragrafos": [
+      "Elcana tinha duas mulheres. Penina tinha filhos, e Ana não. Penina a provocava, e isso se repetia todo ano, quando subiam à casa do SENHOR (1:2-7). A Bíblia conta essa dor. Não esconde que um lar com duas esposas sofria."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-ana",
+     "legenda": "Ana ora em Siló, e Eli a observa.",
+     "ref": "1:9-13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A oração de Ana",
+     "itens": [
+      {
+       "ref": "1:10",
+       "titulo": "Ela chora",
+       "texto": "Está com a alma amargurada, e leva isso a Deus."
+      },
+      {
+       "ref": "1:11",
+       "titulo": "Ela faz um voto",
+       "texto": "Se tiver um filho, ele será do SENHOR todos os dias da vida."
+      },
+      {
+       "ref": "1:12-14",
+       "titulo": "Ela é mal entendida",
+       "texto": "Os lábios se movem sem voz, e Eli pensa que está bêbada."
+      },
+      {
+       "ref": "1:15-16",
+       "titulo": "Ela explica",
+       "texto": "Estava derramando a alma diante do SENHOR."
+      },
+      {
+       "ref": "1:17-18",
+       "titulo": "Ela vai em paz",
+       "texto": "O rosto muda antes de a resposta chegar."
+      },
+      {
+       "ref": "1:27-28",
+       "titulo": "Ela cumpre",
+       "texto": "Recebe Samuel e o entrega a Deus."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O cântico de Ana",
+     "paragrafos": [
+      "Ana não tinha filhos e pediu um. Quando Samuel nasceu, ela o entregou a Deus (1:28) e cantou. O cântico diz que Deus abate e levanta (2:7). É um bom resumo do livro: Eli e Saul descem, Samuel e Davi sobem. Compare com o cântico de Maria, em Lucas 1:46-53."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 2:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os filhos de Eli",
+     "paragrafos": [
+      "Hofni e Fineias eram sacerdotes, mas não conheciam o SENHOR (2:12). Tomavam a carne da oferta à força (2:16) e se deitavam com as mulheres que serviam à porta (2:22). Eli falou com eles, mas não os impediu (2:23-25; 3:13). Enquanto isso, o texto repete: Samuel crescia (2:21,26; 3:19)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-samuel",
+     "legenda": "“Fala, que o teu servo está ouvindo.”",
+     "ref": "3:10"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O chamado na noite",
+     "itens": [
+      {
+       "ref": "3:1",
+       "titulo": "A palavra era rara",
+       "texto": "Naqueles dias, poucos ouviam a voz de Deus."
+      },
+      {
+       "ref": "3:4-8",
+       "titulo": "Três vezes",
+       "texto": "O menino corre para Eli, porque pensa que é ele."
+      },
+      {
+       "ref": "3:9-10",
+       "titulo": "A resposta certa",
+       "texto": "Eli entende e ensina o que dizer."
+      },
+      {
+       "ref": "3:11-14",
+       "titulo": "Um recado duro",
+       "texto": "Deus vai julgar a casa de Eli."
+      },
+      {
+       "ref": "3:17-18",
+       "titulo": "A verdade inteira",
+       "texto": "Samuel conta tudo, e Eli aceita."
+      },
+      {
+       "ref": "3:19-20",
+       "titulo": "Um profeta",
+       "texto": "Todo o Israel fica sabendo que Deus fala por ele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A palavra era rara",
+     "paragrafos": [
+      "Naqueles dias, quase ninguém ouvia a Deus (3:1). A resposta dele começou com uma criança que dormia no templo. A primeira mensagem de Samuel foi difícil: o juízo sobre a casa de Eli (3:11-14). Ele contou tudo (3:18)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade de Siló",
+     "texto": "Siló é identificada com Khirbet Seilun, 31 km ao norte de Jerusalém. As escavações mostram que ela foi destruída ou abandonada perto de 1050 a.C. Jeremias 7:12 lembra essa ruína.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Apague a luz e peça silêncio. Alguém chama “Samuel, Samuel” três vezes. Depois pergunte: como o menino sabia que era Deus? Quem o ajudou? A quem eu posso pedir ajuda para entender a Palavra?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Ana prometeu a Deus?",
+       "resposta": "Que o filho seria do SENHOR por toda a vida (1:11)."
+      },
+      {
+       "pergunta": "Quantas vezes Samuel foi até Eli?",
+       "resposta": "Três (3:8)."
+      },
+      {
+       "pergunta": "Por que a casa de Eli foi julgada?",
+       "resposta": "Porque os filhos pecavam, e ele não os impediu (3:13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A arca levada",
+   "objetivo": "entender que Deus não é um amuleto.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 4",
+      "1 Samuel 5",
+      "1 Samuel 6",
+      "1 Samuel 7"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: “tragamos a arca”",
+     "paragrafos": [
+      "Israel perde uma batalha. Os anciãos fazem a pergunta certa: por que o SENHOR nos feriu? Mas não esperam a resposta. Mandam buscar a arca, para que ela os salve (4:3). Perdem outra vez. A arca é tomada, e os dois filhos de Eli morrem (4:10-11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a arca não é sorte",
+     "paragrafos": [
+      "A arca era o sinal da presença de Deus, e não um objeto que obrigava Deus a ajudar. O povo quis a caixa sem voltar para o Dono dela. A mudança só vem no capítulo 7, com arrependimento."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Foi-se a glória”",
+     "paragrafos": [
+      "Eli tinha noventa e oito anos. Quando ouve que a arca foi tomada, cai da cadeira e morre (4:15-18). A nora dele dá à luz e chama o menino de Icabode, porque a glória foi levada de Israel (4:21)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-dagom",
+     "legenda": "Dagom caído diante da arca, na casa dele, em Asdode.",
+     "ref": "5:2-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Dagom no chão",
+     "paragrafos": [
+      "Os filisteus põem a arca ao lado do deus deles. De manhã, Dagom está caído com o rosto em terra. No dia seguinte, está caído de novo, sem cabeça e sem mãos (5:3-4). Ninguém lutou por Deus. Ele não precisou."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem era Dagom?",
+     "texto": "Dagom, ou Dagan, era um deus muito antigo, adorado na Síria e ligado às colheitas de grão. A imagem dele como homem-peixe nasceu na Idade Média, de uma confusão com a palavra hebraica para peixe.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-vacas",
+     "legenda": "As vacas levam a arca para Bete-Semes.",
+     "ref": "6:10-13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Sete meses fora de casa",
+     "itens": [
+      {
+       "ref": "5:6-12",
+       "titulo": "De cidade em cidade",
+       "texto": "Asdode, Gate e Ecrom sofrem com tumores."
+      },
+      {
+       "ref": "6:7-9",
+       "titulo": "A prova",
+       "texto": "Duas vacas com bezerros presos em casa puxam um carro novo."
+      },
+      {
+       "ref": "6:12",
+       "titulo": "O caminho reto",
+       "texto": "Elas vão direto para Bete-Semes, sem se desviar."
+      },
+      {
+       "ref": "6:19-20",
+       "titulo": "A pergunta",
+       "texto": "“Quem poderá estar diante do SENHOR o Deus santo?”"
+      },
+      {
+       "ref": "7:1-2",
+       "titulo": "Quiriate-Jearim",
+       "texto": "A arca fica ali por muitos anos."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quantos morreram em Bete-Semes?",
+     "texto": "A nossa Bíblia traz cinquenta mil e setenta homens (6:19). A frase em hebraico é estranha: põe setenta homens e, logo depois, cinquenta mil homens. Bete-Semes era uma cidade pequena, e por isso várias traduções põem só setenta. O ensino é o mesmo nos dois casos: Deus é santo.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-ebenezer",
+     "legenda": "Samuel levanta a pedra: “Até aqui nos ajudou o SENHOR.”",
+     "ref": "7:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o povo volta",
+     "paragrafos": [
+      "Samuel diz o que fazer: tirar os deuses estranhos e servir só ao SENHOR (7:3). O povo tira os ídolos, jejua e confessa: “Contra o SENHOR temos pecado” (7:6). Os filisteus atacam, Samuel ora, e Deus troveja contra eles (7:9-10)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 7:12"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 7",
+     "itens": [
+      {
+       "ref": "1",
+       "titulo": "A oração de Ana",
+       "texto": "Ela ora em silêncio, e Eli pensa que está bêbada (1:13-14)."
+      },
+      {
+       "ref": "2",
+       "titulo": "Os filhos de Eli",
+       "texto": "Eles roubam as ofertas e desprezam a Deus. O pai fala, mas não os detém."
+      },
+      {
+       "ref": "3",
+       "titulo": "A voz na noite",
+       "texto": "Deus chama Samuel pelo nome. Eli ensina o menino a responder."
+      },
+      {
+       "ref": "4",
+       "titulo": "A arca capturada",
+       "texto": "Israel leva a arca para a guerra como um amuleto e perde. Morrem Hofni, Fineias e Eli."
+      },
+      {
+       "ref": "5",
+       "titulo": "Dagom cai",
+       "texto": "Na terra dos filisteus, a imagem do deus deles cai diante da arca (5:3-4)."
+      },
+      {
+       "ref": "6",
+       "titulo": "A volta",
+       "texto": "Depois de sete meses, duas vacas levam a arca de volta (6:12)."
+      },
+      {
+       "ref": "7",
+       "titulo": "Ebenézer",
+       "texto": "O povo se arrepende. Samuel levanta uma pedra: “Até aqui nos ajudou o SENHOR” (7:12)."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-samuel",
+     "legenda": "“Fala, que o teu servo está ouvindo.”",
+     "ref": "3:10"
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-vacas",
+     "legenda": "As vacas levam a arca para Bete-Semes.",
+     "ref": "6:10-13"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem eram os filisteus",
+     "texto": "Eles viviam em cinco cidades: Gaza, Asdode, Ascalom, Ecrom e Gate. Muitos estudiosos pensam que vieram da região do mar Egeu, por volta de 1175 a.C. Um estudo de DNA de 2019, em Ascalom, achou sinais de gente vinda do sul da Europa.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a arca",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dê uma pedra pequena a cada pessoa. Peça que escreva nela uma ajuda de Deus. Pergunte: que diferença há entre trazer a arca (4:3) e voltar para Deus (7:3)?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o povo queria que a arca fizesse?",
+       "resposta": "Que os salvasse dos inimigos (4:3)."
+      },
+      {
+       "pergunta": "O que aconteceu com Dagom?",
+       "resposta": "Caiu duas vezes diante da arca (5:3-4)."
+      },
+      {
+       "pergunta": "O que quer dizer a pedra de Samuel?",
+       "resposta": "Que o SENHOR tinha ajudado até ali (7:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um rei como os outros",
+   "objetivo": "ver por que o povo pediu um rei e como Deus respondeu.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 8",
+      "1 Samuel 9",
+      "1 Samuel 10",
+      "1 Samuel 11",
+      "1 Samuel 12"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o pedido",
+     "paragrafos": [
+      "Samuel está velho, e os filhos dele aceitam suborno (8:1-3). O problema é real. O povo, porém, pede um rei “como todas as nações” (8:5). Deus diz a Samuel que o povo não rejeitou a ele, e sim ao próprio Deus (8:7)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O aviso de Samuel: o rei vai tomar",
+     "colunas": [
+      "O quê",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Os filhos, para os carros e a guerra",
+       "(8:11-12)"
+      ],
+      [
+       "As filhas, para a cozinha e os perfumes",
+       "(8:13)"
+      ],
+      [
+       "As melhores terras e vinhas",
+       "(8:14)"
+      ],
+      [
+       "A décima parte dos grãos e do gado",
+       "(8:15,17)"
+      ],
+      [
+       "Os servos e os animais",
+       "(8:16)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 8:19-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Querer um rei era errado?",
+     "paragrafos": [
+      "A lei já previa um rei (Deuteronômio 17:14-15). O problema foi o motivo: ser como as outras nações e ter alguém que lutasse por eles (8:20). Samuel avisa o preço: o rei vai tomar filhos, campos e rebanhos (8:11-17)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como Saul foi escolhido",
+     "itens": [
+      {
+       "ref": "9:3-6",
+       "titulo": "Jumentas perdidas",
+       "texto": "Ele sai à procura dos animais do pai e chega à cidade de Samuel."
+      },
+      {
+       "ref": "9:15-17",
+       "titulo": "Deus já tinha falado",
+       "texto": "O SENHOR tinha avisado Samuel um dia antes. Quando Saul chega, ele diz: “este é o homem do qual te falei”."
+      },
+      {
+       "ref": "10:1",
+       "titulo": "O óleo",
+       "texto": "Samuel o unge em particular."
+      },
+      {
+       "ref": "10:9-10",
+       "titulo": "Outro coração",
+       "texto": "Deus muda o coração dele, e o espírito de Deus vem sobre ele."
+      },
+      {
+       "ref": "10:20-24",
+       "titulo": "Diante do povo",
+       "texto": "A escolha cai nele, e ele está escondido no meio da bagagem."
+      },
+      {
+       "ref": "11:6-15",
+       "titulo": "A primeira vitória",
+       "texto": "Salva Jabes de Gileade, e o povo o confirma como rei."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-bagagem",
+     "legenda": "Tirado do meio da bagagem, Saul é mais alto do que todo o povo.",
+     "ref": "10:22-24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jabes de Gileade não esqueceu",
+     "paragrafos": [
+      "Naás, o amonita, queria furar o olho direito dos homens de Jabes (11:2). Saul os salvou. Guarde esse nome: no fim do livro, eles arriscam a vida para enterrar Saul (31:11-13)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A despedida de Samuel, capítulo 12",
+     "itens": [
+      {
+       "ref": "12:3-5",
+       "titulo": "Mãos limpas",
+       "texto": "Ele pergunta de quem tomou alguma coisa. Ninguém tem queixa."
+      },
+      {
+       "ref": "12:12",
+       "titulo": "A falta",
+       "texto": "O povo quis um rei quando o SENHOR já era o Rei."
+      },
+      {
+       "ref": "12:14-15",
+       "titulo": "A condição",
+       "texto": "O rei e o povo precisam ouvir a voz do SENHOR."
+      },
+      {
+       "ref": "12:20-22",
+       "titulo": "A graça",
+       "texto": "“Não temais”: Deus não vai desamparar o povo."
+      },
+      {
+       "ref": "12:23",
+       "titulo": "A promessa",
+       "texto": "Samuel não vai deixar de orar por eles."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o pedido de um rei e a escolha de Saul",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça duas listas no quadro: o que o povo achava que ia ganhar (8:20) e o que Samuel disse que ia perder (8:11-17). Pergunte: o que eu já quis só porque todo mundo tinha?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que o povo quis um rei?",
+       "resposta": "Para ser como as outras nações e ter quem lutasse por ele (8:20)."
+      },
+      {
+       "pergunta": "Quem o povo rejeitou, segundo Deus?",
+       "resposta": "O próprio SENHOR (8:7)."
+      },
+      {
+       "pergunta": "Onde Saul estava quando foi escolhido?",
+       "resposta": "Escondido no meio da bagagem (10:22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A queda de Saul",
+   "objetivo": "ver como um rei que começou bem se perdeu.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 13",
+      "1 Samuel 14",
+      "1 Samuel 15"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Três decisões ruins",
+     "itens": [
+      {
+       "ref": "13:8-14",
+       "titulo": "Não esperou",
+       "texto": "Samuel demora, o povo se espalha, e Saul oferece o sacrifício."
+      },
+      {
+       "ref": "14:24-45",
+       "titulo": "Um juramento sem pensar",
+       "texto": "Proíbe o povo de comer. Jônatas não sabia, prova mel e quase morre."
+      },
+      {
+       "ref": "15:9-23",
+       "titulo": "Obedeceu pela metade",
+       "texto": "Poupa o rei Agague e o melhor do gado."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jônatas, o filho corajoso",
+     "paragrafos": [
+      "Enquanto o pai espera, Jônatas sobe a rocha só com o escudeiro. Ele confia que o SENHOR pode salvar “com multidão ou com pouco número” (14:6). Deus dá a vitória naquele dia (14:23)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: qual foi o erro do sacrifício?",
+     "paragrafos": [
+      "Samuel tinha marcado o prazo de sete dias (10:8; 13:8). Saul não esperou a palavra de Deus até o fim, por medo (13:11-12). Samuel chama isso de não guardar o mandamento do SENHOR (13:13)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 15:22"
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-manto",
+     "legenda": "O manto rasgado: o reino é rasgado das mãos de Saul.",
+     "ref": "15:27-28"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Saul disse e o que era",
+     "colunas": [
+      "Saul disse",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Cumpri a palavra do SENHOR",
+       "Ouviam-se as ovelhas e os bois",
+       "(15:13-14)"
+      ],
+      [
+       "O povo poupou o melhor para sacrificar",
+       "Saul e o povo pouparam",
+       "(15:9,15)"
+      ],
+      [
+       "Pequei, porque tive medo do povo",
+       "Depois pede honra diante dos anciãos",
+       "(15:24,30)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A ordem contra Amaleque",
+     "paragrafos": [
+      "É um dos textos mais duros da Bíblia (15:3). O próprio livro dá o motivo: o que Amaleque fez a Israel quando saiu do Egito (15:2; Êxodo 17:8-14; Deuteronômio 25:17-19). Era um juízo de Deus dado a um rei, num momento da história. Não é ordem para ninguém hoje. Jesus manda amar os inimigos (Mateus 5:44)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus se arrependeu?",
+     "paragrafos": [
+      "O capítulo diz que Deus se arrependeu de ter feito Saul rei (15:11,35). E diz também que ele não é homem para se arrepender (15:29). As duas frases estão juntas de propósito. Deus sente a perda de Saul, mas não muda de caráter nem mente."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 8 a 15",
+     "itens": [
+      {
+       "ref": "8",
+       "titulo": "“Dá-nos rei”",
+       "texto": "O povo quer ser como as outras nações (8:5). Deus diz que rejeitaram a ele (8:7), mas atende."
+      },
+      {
+       "ref": "9-10",
+       "titulo": "A escolha de Saul",
+       "texto": "Ele procura jumentas perdidas e encontra Samuel, que o unge. No dia da escolha, está escondido entre a bagagem (10:22)."
+      },
+      {
+       "ref": "11",
+       "titulo": "A primeira vitória",
+       "texto": "Saul salva a cidade de Jabes de Gileade e não se vinga de quem o desprezou (11:13)."
+      },
+      {
+       "ref": "12",
+       "titulo": "O discurso de Samuel",
+       "texto": "Povo e rei devem temer ao SENHOR."
+      },
+      {
+       "ref": "13",
+       "titulo": "A pressa",
+       "texto": "Com medo de perder o povo, Saul oferece o sacrifício sem esperar Samuel (13:8-10)."
+      },
+      {
+       "ref": "14",
+       "titulo": "A coragem de Jônatas",
+       "texto": "Ele ataca com um só companheiro: para Deus não é difícil salvar com muitos ou com poucos (14:6)."
+      },
+      {
+       "ref": "15",
+       "titulo": "A desobediência",
+       "texto": "Saul guarda o melhor do despojo e põe a culpa no povo (15:21)."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 15:22"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Saul e Davi, lado a lado",
+     "colunas": [
+      "",
+      "Saul",
+      "Davi"
+     ],
+     "linhas": [
+      [
+       "Como é escolhido",
+       "O mais alto do povo (9:2)",
+       "O mais novo, que estava com as ovelhas (16:11)"
+      ],
+      [
+       "Diante do gigante",
+       "Fica com medo (17:11)",
+       "Vai em nome do SENHOR (17:45)"
+      ],
+      [
+       "Com o inimigo na mão",
+       "Persegue Davi (24:2)",
+       "Poupa Saul duas vezes (24:6) e (26:9)"
+      ],
+      [
+       "Quando erra",
+       "Se explica (15:20-21)",
+       "Confessa (2 Samuel 12:13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quanto tempo Saul reinou?",
+     "paragrafos": [
+      "O versículo 13:1 é difícil em hebraico, e parece faltar um número. Atos 13:21 fala em quarenta anos."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (15:13-15) como teatro, com alguém fazendo o som das ovelhas. Pergunte: que barulho mostra que eu obedeci só em parte?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Saul ofereceu o sacrifício?",
+       "resposta": "Porque o povo se espalhava, e Samuel não chegava (13:11)."
+      },
+      {
+       "pergunta": "O que é melhor que sacrifício?",
+       "resposta": "Obedecer (15:22)."
+      },
+      {
+       "pergunta": "O que aconteceu com o manto?",
+       "resposta": "Rasgou, e Samuel disse que o reino tinha sido rasgado de Saul (15:27-28)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Davi e o gigante",
+   "objetivo": "ver quem Deus escolhe e por que Davi lutou.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 16",
+      "1 Samuel 17"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 16:7"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O filho que ninguém chamou",
+     "itens": [
+      {
+       "ref": "16:1-5",
+       "titulo": "Em Belém",
+       "texto": "Samuel vai à casa de Jessé."
+      },
+      {
+       "ref": "16:6-10",
+       "titulo": "Sete filhos passam",
+       "texto": "O SENHOR não escolheu nenhum deles."
+      },
+      {
+       "ref": "16:11",
+       "titulo": "Falta um",
+       "texto": "O menor está cuidando das ovelhas."
+      },
+      {
+       "ref": "16:12-13",
+       "titulo": "O óleo",
+       "texto": "Davi é ungido, e o espírito do SENHOR vem sobre ele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quantos filhos tinha Jessé?",
+     "paragrafos": [
+      "Aqui são oito: sete passam, e falta Davi (16:10-11; 17:12). Em (1 Crônicas 2:13-15), a lista traz sete, com Davi por último. A Bíblia não explica a diferença. Uma explicação antiga é que um dos irmãos morreu sem filhos e ficou fora da lista."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-harpa",
+     "legenda": "Davi toca harpa, e Saul encontra alívio.",
+     "ref": "16:23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O espírito mau que vinha do SENHOR",
+     "paragrafos": [
+      "O texto diz que o espírito do SENHOR se afastou de Saul, e um espírito mau o atormentava, da parte do SENHOR (16:14). A Bíblia não ensina que Deus é mau. Ela ensina que nada foge do governo dele. Aqui, o tormento faz parte do juízo sobre Saul, e é por causa dele que Davi entra no palácio."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-golias",
+     "legenda": "Davi corre com a funda ao encontro de Golias.",
+     "ref": "17:45-49"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois no vale de Elá",
+     "colunas": [
+      "",
+      "Golias",
+      "Davi"
+     ],
+     "linhas": [
+      [
+       "O que levava",
+       "Capacete, couraça, lança, dardo e espada (17:5-7,45)",
+       "Cajado, funda e cinco pedras lisas (17:40)"
+      ],
+      [
+       "Em quem confiava",
+       "Nos seus deuses (17:43)",
+       "No nome do SENHOR dos exércitos (17:45)"
+      ],
+      [
+       "O que queria",
+       "Que Israel servisse aos filisteus (17:9)",
+       "Que toda a terra soubesse que há Deus em Israel (17:46)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 17:47"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Qual era a altura de Golias?",
+     "texto": "O texto hebraico tradicional diz seis côvados e um palmo, quase 3 metros (17:4). A tradução grega e um manuscrito do Mar Morto dizem quatro côvados e um palmo, cerca de 2 metros.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um caco de Gate",
+     "texto": "Gate é identificada com Tell es-Safi. Em 2005, foi achado ali um caco com dois nomes parecidos com o de Golias. Ele não prova que Golias existiu. Mostra que nomes assim eram usados na região, perto daquela época.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma funda não era brinquedo",
+     "texto": "A funda era a arma dos pastores contra os animais e também era usada por soldados. Em mãos treinadas, atirava pedras com força e de longe. Davi já tinha enfrentado leão e urso (17:34-36).",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma fortaleza no vale de Elá",
+     "texto": "Em Khirbet Qeiyafa, acima do vale de Elá, foi achada uma cidade cercada por um muro de setecentos metros. Muitos a datam por volta do tempo de Davi. Quem a construiu e a data exata ainda são discutidos.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Saul não conhecia Davi?",
+     "paragrafos": [
+      "No capítulo 16, Davi já tocava para Saul (16:21-23). Depois da luta, Saul pergunta de quem ele é filho (17:55-58). O texto não explica. Repare que a pergunta é sobre a família: Saul tinha prometido vantagens à casa do pai de quem vencesse (17:25)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem matou Golias?",
+     "paragrafos": [
+      "Este capítulo diz que foi Davi (17:50-51). Em (2 Samuel 21:19), lemos que Elanã feriu Golias. O livro de Crônicas esclarece: Elanã matou Lami, irmão de Golias (1 Crônicas 20:5)."
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Davi, Golias e Jesus no e-book",
+     "texto": "Esta página compara a vitória de Davi com a de Jesus.",
+     "paginas": [
+      "p64"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Os irmãos desprezaram Davi",
+       "O texto fala da ira de Eliabe, o mais velho (17:28)"
+      ],
+      [
+       "Golias tinha cerca de 2,70 m, e a armadura pesava 57 kg",
+       "A Bíblia diz seis côvados e um palmo, e cinco mil siclos (17:4-5). Em metros e quilos é uma conta aproximada"
+      ],
+      [
+       "Davi é figura de Cristo nesta luta",
+       "É uma comparação feita pela igreja. O Novo Testamento chama Jesus de Filho de Davi (Mateus 1:1), mas não comenta esta luta"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "davi"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que cada um conte as vezes em que Davi fala do SENHOR em (17:45-47). Depois conte as vezes em que fala da funda. Pergunte: de quem era a batalha?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o SENHOR olha?",
+       "resposta": "O coração (16:7)."
+      },
+      {
+       "pergunta": "Quantas pedras Davi pegou?",
+       "resposta": "Cinco (17:40)."
+      },
+      {
+       "pergunta": "Para que Davi lutou?",
+       "resposta": "Para que toda a terra soubesse que há Deus em Israel (17:46)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Inveja e amizade",
+   "objetivo": "comparar o que a inveja fez com Saul e o que o amor fez com Jônatas.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 18",
+      "1 Samuel 19",
+      "1 Samuel 20"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um cântico e um olhar",
+     "paragrafos": [
+      "As mulheres cantam que Saul feriu seus milhares, e Davi seus dez milhares (18:7). Daquele dia em diante, Saul olhou Davi com maus olhos (18:9)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Saul tenta matar Davi",
+     "itens": [
+      {
+       "ref": "18:10-11",
+       "titulo": "Com a lança",
+       "texto": "Duas vezes, enquanto Davi toca."
+      },
+      {
+       "ref": "18:17-27",
+       "titulo": "Com uma armadilha",
+       "texto": "Pede um dote perigoso, para que os filisteus o matem."
+      },
+      {
+       "ref": "19:9-10",
+       "titulo": "Com a lança outra vez",
+       "texto": "A lança fica na parede, e Davi foge."
+      },
+      {
+       "ref": "19:11-17",
+       "titulo": "Em casa",
+       "texto": "Mical, mulher de Davi e filha de Saul, o desce por uma janela."
+      },
+      {
+       "ref": "19:18-24",
+       "titulo": "Junto a Samuel",
+       "texto": "Os mensageiros e o próprio Saul acabam profetizando."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Pai e filho diante de Davi",
+     "colunas": [
+      "",
+      "Saul",
+      "Jônatas"
+     ],
+     "linhas": [
+      [
+       "O que sentiu",
+       "Medo e raiva (18:8-9,12)",
+       "Amou Davi como a si mesmo (18:1)"
+      ],
+      [
+       "O que fez",
+       "Atirou a lança (18:11)",
+       "Deu a ele o manto, a espada e o arco (18:4)"
+      ],
+      [
+       "Diante do trono",
+       "Queria o trono para o filho (20:31)",
+       "Aceitou que o rei seria Davi (23:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 18:3"
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-flechas",
+     "legenda": "As flechas eram o sinal: Davi precisava fugir.",
+     "ref": "20:35-42"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O sinal das flechas",
+     "paragrafos": [
+      "Os dois combinam um código, para ninguém saber (20:20-22). A flecha passa além do rapaz: é perigo. Eles choram juntos e se despedem com a aliança: o SENHOR estaria entre os dois e entre os descendentes deles, para sempre (20:41-42). Davi vai cumprir isso com Mefibosete (2 Samuel 9:7)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Davi e Saul",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: Jônatas tinha mais motivo do que Saul para ter inveja, porque perdia o trono. Por que não teve? Cada um escreve o nome de alguém cujo sucesso custa aceitar, e ora por essa pessoa."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que despertou a inveja de Saul?",
+       "resposta": "O cântico das mulheres (18:7-9)."
+      },
+      {
+       "pergunta": "Quem ajudou Davi a fugir de casa?",
+       "resposta": "Mical, a mulher dele (19:12)."
+      },
+      {
+       "pergunta": "Qual era o sinal de Jônatas?",
+       "resposta": "O lugar onde caíam as flechas (20:21-22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os anos de fuga",
+   "objetivo": "ver Davi esperar a hora de Deus sem se vingar.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 21",
+      "1 Samuel 22",
+      "1 Samuel 23",
+      "1 Samuel 24",
+      "1 Samuel 25",
+      "1 Samuel 26",
+      "1 Samuel 27"
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os lugares de Davi e de Saul",
+     "area": [
+      34.2,
+      31,
+      36.2,
+      32.8
+     ],
+     "rotas": [
+      {
+       "nome": "A fuga de Davi (alguns lugares, caminho aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.23,
+         31.82
+        ],
+        [
+         34.847,
+         31.7
+        ],
+        [
+         34.99,
+         31.62
+        ],
+        [
+         35.13,
+         31.48
+        ],
+        [
+         35.388,
+         31.46
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Siló",
+       "em": [
+        35.29,
+        32.055
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gibeá",
+       "em": [
+        35.23,
+        31.82
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Belém",
+       "em": [
+        35.2,
+        31.705
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gate",
+       "em": [
+        34.847,
+        31.7
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Adulão",
+       "em": [
+        34.99,
+        31.62
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Zife",
+       "em": [
+        35.13,
+        31.48
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "En-Gedi",
+       "em": [
+        35.388,
+        31.46
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gilboa",
+       "em": [
+        35.41,
+        32.44
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Bete-Seã",
+       "em": [
+        35.5,
+        32.497
+       ],
+       "lado": "c"
+      }
+     ],
+     "nota": "Mapa simplificado. A ordem exata das andanças tem mais paradas do que as marcadas aqui."
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho do fugitivo",
+     "itens": [
+      {
+       "ref": "21:1-9",
+       "titulo": "Nobe",
+       "texto": "O sacerdote lhe dá o pão consagrado e a espada de Golias. Jesus lembra este dia (Mateus 12:3-4)."
+      },
+      {
+       "ref": "21:10-15",
+       "titulo": "Gate",
+       "texto": "Finge-se de louco diante do rei Aquis."
+      },
+      {
+       "ref": "22:1-2",
+       "titulo": "Adulão",
+       "texto": "Uns quatrocentos homens com problemas se juntam a ele."
+      },
+      {
+       "ref": "22:18-19",
+       "titulo": "O crime de Saul",
+       "texto": "Doegue mata oitenta e cinco sacerdotes por ordem do rei."
+      },
+      {
+       "ref": "23:1-5",
+       "titulo": "Queila",
+       "texto": "Davi consulta a Deus e salva a cidade."
+      },
+      {
+       "ref": "23:16-18",
+       "titulo": "Jônatas vem",
+       "texto": "Ele fortalece a mão de Davi em Deus."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-caverna",
+     "legenda": "Davi corta a ponta do manto de Saul e o deixa ir.",
+     "ref": "24:3-7"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Samuel 24:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: por que não matar Saul?",
+     "paragrafos": [
+      "Davi já tinha sido ungido, e os homens dele dizem que é a hora (24:4). Ele responde que Saul é o ungido do SENHOR (24:6). O trono ia chegar, mas pela mão de Deus, e não pela dele (26:9-11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que isto não ensina",
+     "paragrafos": [
+      "O texto não ensina que ninguém pode denunciar um líder que faz o mal. Davi não se vinga, mas também não volta para perto da lança. Ele foge, se protege e diz a Saul, em voz alta, o que está errado (24:9-15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-abigail",
+     "legenda": "Abigail desce ao encontro de Davi com pão, vinho e uma palavra sábia.",
+     "ref": "25:18-24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Abigail, uma mulher que evita a morte",
+     "paragrafos": [
+      "Nabal paga o bem com insulto, e Davi sai com quatrocentos homens para matar (25:10-13,21-22). Abigail chega antes. Ela lembra Davi de quem ele é e do que Deus prometeu (25:28-31). Davi agradece a Deus por ela, porque o impediu de derramar sangue (25:32-33). O herói também precisa ser parado."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-lanca",
+     "legenda": "A lança e a botija de água ao lado da cabeça de Saul.",
+     "ref": "26:7-12"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas vezes na mão de Davi",
+     "colunas": [
+      "",
+      "Na caverna, cap. 24",
+      "No acampamento, cap. 26"
+     ],
+     "linhas": [
+      [
+       "O que tirou",
+       "A ponta do manto (24:4)",
+       "A lança e a botija de água (26:12)"
+      ],
+      [
+       "O que disseram a ele",
+       "É o dia que Deus prometeu (24:4)",
+       "Deixa que eu o fira de um só golpe (26:8)"
+      ],
+      [
+       "O que Saul disse",
+       "Mais justo és tu que eu (24:17)",
+       "Pequei; volta, meu filho Davi (26:21)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E o tempo com os filisteus?",
+     "paragrafos": [
+      "No capítulo 27, Davi pensa que vai morrer pela mão de Saul e vai morar com o inimigo (27:1). Ele ataca povos do sul e mente para Aquis (27:8-12). O texto conta e não elogia."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Onde ficava Ziclague?",
+     "texto": "Aquis deu a Davi a cidade de Ziclague (27:6). Os estudiosos já propuseram pelo menos catorze lugares, e não há certeza.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Salmos que nasceram na fuga",
+     "paragrafos": [
+      "Vários salmos trazem no título momentos destes capítulos: na casa vigiada (Salmos 59:1), em Gate (Salmos 56:1), fingindo-se de louco (Salmos 34:1), por causa de Doegue (Salmos 52:1), na caverna (Salmos 57:1) e no deserto (Salmos 63:1)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 57:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (24:1-7) e pare antes da resposta de Davi. Pergunte: o que você faria? Depois leia o resto. Qual é a diferença entre esperar em Deus e não fazer nada?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Davi cortou na caverna?",
+       "resposta": "A ponta do manto de Saul (24:4)."
+      },
+      {
+       "pergunta": "Quem impediu Davi de se vingar de Nabal?",
+       "resposta": "Abigail (25:32-33)."
+      },
+      {
+       "pergunta": "O que Davi levou do acampamento de Saul?",
+       "resposta": "A lança e a botija de água (26:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O fim de Saul",
+   "objetivo": "ver como termina o primeiro rei e como Davi o chora.",
+   "livro": "1SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Samuel 28",
+      "1 Samuel 29",
+      "1 Samuel 30",
+      "1 Samuel 31",
+      "2 Samuel 1"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a noite em En-Dor",
+     "paragrafos": [
+      "Samuel já morreu (28:3). Saul consulta o SENHOR, e não há resposta (28:6). Então procura uma mulher que consultava os mortos, coisa que a lei proibia e que ele mesmo tinha tirado da terra (28:3,7; Deuteronômio 18:10-12). Ouve que no dia seguinte estará morto (28:19)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Era mesmo Samuel?",
+     "texto": "O texto diz que a mulher viu Samuel e que Samuel falou com Saul (28:12,15). Por isso, muitos entendem que foi ele, porque Deus permitiu. Outros, entre eles Lutero e Calvino, entenderam que foi um engano ou um espírito que se passou por ele. Num ponto todos concordam: a Bíblia proíbe consultar os mortos.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Crônicas 10:13-14"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Enquanto isso, Davi",
+     "itens": [
+      {
+       "ref": "29:6-11",
+       "titulo": "Dispensado da guerra",
+       "texto": "Os chefes filisteus não confiam nele, e ele não luta contra Israel."
+      },
+      {
+       "ref": "30:1-6",
+       "titulo": "Ziclague queimada",
+       "texto": "Levaram as famílias. Ele se esforça no SENHOR."
+      },
+      {
+       "ref": "30:7-8",
+       "titulo": "Ele pergunta",
+       "texto": "Consulta a Deus antes de perseguir."
+      },
+      {
+       "ref": "30:18-19",
+       "titulo": "Tudo de volta",
+       "texto": "Não falta ninguém."
+      },
+      {
+       "ref": "30:21-25",
+       "titulo": "Partes iguais",
+       "texto": "Quem guardou a bagagem recebe o mesmo que quem lutou."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-uncao",
+     "legenda": "Samuel unge Davi no meio dos irmãos.",
+     "ref": "16:11-13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 16 a 31",
+     "itens": [
+      {
+       "ref": "16",
+       "titulo": "O ungido e a harpa",
+       "texto": "Davi é ungido em Belém. Depois toca para acalmar Saul (16:23)."
+      },
+      {
+       "ref": "17",
+       "titulo": "Golias",
+       "texto": "Um pastor com uma funda enfrenta o guerreiro de Gate."
+      },
+      {
+       "ref": "18-20",
+       "titulo": "A amizade e a inveja",
+       "texto": "Jônatas faz aliança com Davi. Saul tenta matá-lo."
+      },
+      {
+       "ref": "21-23",
+       "titulo": "Fugitivo",
+       "texto": "Davi come o pão sagrado em Nobe e junta quatrocentos homens na caverna de Adulão (22:1-2)."
+      },
+      {
+       "ref": "24-26",
+       "titulo": "Duas chances de vingança",
+       "texto": "Davi poupa Saul em En-Gedi e em Zife. No meio, Abigail o impede de derramar sangue (25:33)."
+      },
+      {
+       "ref": "27-30",
+       "titulo": "Entre os filisteus",
+       "texto": "Cansado, Davi vai morar em Ziclague."
+      },
+      {
+       "ref": "28-31",
+       "titulo": "O fim de Saul",
+       "texto": "Ele procura uma mulher que consulta mortos. No dia seguinte, morre no monte Gilboa."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-golias",
+     "legenda": "Davi corre com a funda ao encontro de Golias.",
+     "ref": "17:45-49"
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-caverna",
+     "legenda": "Davi corta a ponta do manto de Saul e o deixa ir.",
+     "ref": "24:3-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fim de Saul",
+     "paragrafos": [
+      "Os filisteus prenderam o corpo dele no muro de Bete-Seã (31:10). Os homens de Jabes de Gileade andaram a noite toda para buscá-lo (31:11-13). Eram da cidade que Saul tinha salvado no começo (11:1-11)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os muros de Bete-Seã",
+     "texto": "Bete-Seã ficava na ponta do vale de Jezreel, perto do Jordão, e tinha sido um centro importante do governo do Egito. As escavações não acharam prova de que os filisteus moraram ali. Eles podem ter só passado pela cidade.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como Saul morreu?",
+     "paragrafos": [
+      "Em (31:4), ele cai sobre a própria espada. No livro seguinte, um amalequita diz a Davi que ele mesmo o matou e entrega a coroa (2 Samuel 1:6-10). Quem narra o capítulo 31 é o próprio livro. A outra versão é a fala de um homem que queria agradar o novo rei."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado ao ensinar",
+     "paragrafos": [
+      "Este capítulo fala de um homem ferido que tira a própria vida. A Bíblia conta com tristeza e respeito. Se alguém na turma sofre com isso, não o deixe sozinho. No Brasil, o CVV atende de graça, dia e noite, pelo telefone 188."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 1:19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O cântico do arco",
+     "paragrafos": [
+      "Davi não festeja. Ele rasga as roupas, jejua (2 Samuel 1:11-12) e canta por Saul e por Jônatas. De Saul, só diz coisas boas (2 Samuel 1:23-24)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim de Saul",
+     "livro": "1SA",
+     "parte": "temas",
+     "itens": [
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 1 Samuel, no Panorama Bíblico",
+     "livro": "1SA",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "cena",
+     "de": "1SA-harpa",
+     "legenda": "Davi toca harpa, e Saul encontra alívio.",
+     "ref": "16:23"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:10-20",
+       "titulo": "Deus ouve quem chora",
+       "texto": "A história de um povo muda com a oração de uma mulher."
+      },
+      {
+       "ref": "3:10",
+       "titulo": "Ouvir antes de falar",
+       "texto": "Samuel serve a Deus primeiro com os ouvidos."
+      },
+      {
+       "ref": "15:22",
+       "titulo": "Obedecer",
+       "texto": "O culto não substitui a obediência."
+      },
+      {
+       "ref": "16:7",
+       "titulo": "O coração",
+       "texto": "As pessoas olham a aparência. Deus olha o coração."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "1 Samuel lido pelo Novo Testamento",
+     "colunas": [
+      "Em 1 Samuel",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(2:1-10)",
+       "Lucas 1:46-53",
+       "O cântico de Maria lembra o de Ana"
+      ],
+      [
+       "(2:26)",
+       "Lucas 2:52",
+       "Jesus também crescia diante de Deus e das pessoas"
+      ],
+      [
+       "(3:20)",
+       "Atos 13:20",
+       "Samuel, o profeta depois dos juízes"
+      ],
+      [
+       "(13:14)",
+       "Atos 13:22",
+       "Davi, homem conforme o coração de Deus"
+      ],
+      [
+       "(16:1)",
+       "Mateus 2:5-6",
+       "O rei que nasce em Belém"
+      ],
+      [
+       "(21:6)",
+       "Mateus 12:3-4",
+       "Jesus lembra o pão que Davi comeu"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Alguém já julgou você pela aparência?”"
+      },
+      {
+       "ref": "16:1-7",
+       "titulo": "Leia a visita a Jessé",
+       "texto": "Por que Samuel pensou que era o primeiro?"
+      },
+      {
+       "ref": "16:11-13",
+       "titulo": "Leia sobre o filho esquecido",
+       "texto": "Onde Davi estava? O que fazia?"
+      },
+      {
+       "ref": "17:32-37",
+       "titulo": "Leia a conversa com Saul",
+       "texto": "De onde vinha a confiança de Davi?"
+      },
+      {
+       "ref": "17:45-47",
+       "titulo": "Feche com as palavras de Davi",
+       "texto": "A luta é de quem? Ore pelas lutas da turma."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "A história de Golias não ensina que todo problema cai com fé e coragem. Davi luta para que saibam que há Deus em Israel (17:46). O centro é Deus, e não o tamanho do nosso problema.",
+      "Uma vez o texto diz que um espírito mau “da parte de Deus” atormentava Saul (16:14). É um assunto difícil. Diga que o livro mostra Deus no controle, e não tente explicar tudo.",
+      "A visita à mulher de En-Dor (cap. 28) é contada como erro de Saul. A lei proibia consultar mortos (Deuteronômio 18:10-12), e 1 Crônicas 10:13 confirma a culpa."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Saul foi a En-Dor?",
+       "resposta": "Porque o SENHOR não lhe respondia (28:6-7)."
+      },
+      {
+       "pergunta": "Quem buscou o corpo de Saul?",
+       "resposta": "Os homens de Jabes de Gileade (31:11-12)."
+      },
+      {
+       "pergunta": "Como Davi recebeu a notícia?",
+       "resposta": "Rasgou as roupas, chorou e jejuou (2 Samuel 1:11-12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Davi se torna rei",
+   "objetivo": "acompanhar os anos entre a unção e o trono de todo o Israel.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 2",
+      "2 Samuel 3",
+      "2 Samuel 4",
+      "2 Samuel 5",
+      "1 Crônicas 10",
+      "1 Crônicas 11",
+      "1 Crônicas 12",
+      "1 Crônicas 14"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-arca",
+     "legenda": "Davi dança enquanto a arca entra em Jerusalém.",
+     "ref": "6:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O reinado de Davi",
+     "paragrafos": [
+      "Saul morreu. O livro conta os quarenta anos em que Davi reinou (5:4). A primeira metade sobe: ele se torna rei, toma Jerusalém e recebe uma promessa de Deus. No capítulo 11, tudo muda, e a segunda metade mostra as consequências."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 7:16"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Rei de Judá",
+       "(1:1-4:12)",
+       "O luto por Saul e a guerra entre as duas casas"
+      ],
+      [
+       "Rei de todo Israel",
+       "(5:1-10:19)",
+       "Jerusalém, a arca, a promessa e as vitórias"
+      ],
+      [
+       "O pecado e as consequências",
+       "(11:1-20:26)",
+       "Bate-Seba, Urias, Amnom e Absalão"
+      ],
+      [
+       "Final",
+       "(21:1-24:25)",
+       "Cânticos, valentes e o altar na eira"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Davi em números",
+     "itens": [
+      {
+       "quando": "30 anos",
+       "nome": "Idade ao começar a reinar",
+       "ref": "5:4"
+      },
+      {
+       "quando": "7 anos e meio",
+       "nome": "Rei em Hebrom, sobre Judá",
+       "ref": "5:5"
+      },
+      {
+       "quando": "33 anos",
+       "nome": "Rei em Jerusalém, sobre todos",
+       "ref": "5:5"
+      },
+      {
+       "quando": "40 anos",
+       "nome": "Tempo total do reinado",
+       "ref": "5:4"
+      }
+     ],
+     "nota": "O texto dá estes dados sobre o reinado."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um luto sincero",
+     "paragrafos": [
+      "Davi não festeja a morte de Saul. Ele chora e escreve um cântico para Saul e Jônatas (1:17-27)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "Em hebraico, 1 e 2 Samuel eram um livro só. A tradição judaica atribui esta parte aos profetas Gade e Natã, que aparecem na história.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "“Casa de Davi” numa pedra",
+     "texto": "Em 1993, em Tel Dan, no norte de Israel, foi achado um pedaço de uma pedra escrita por um rei inimigo, em geral datada do século 9 a.C. A maioria dos estudiosos lê nela “casa de Davi”. Alguns discordam da leitura.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "2 Samuel no Panorama Bíblico",
+     "livro": "2SA",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: dois reis ao mesmo tempo",
+     "paragrafos": [
+      "Davi pergunta a Deus para onde ir, e a resposta é Hebrom. Ali Judá o unge rei (2:1-4). Abner põe Is-Bosete, filho de Saul, como rei das outras tribos (2:8-9). A guerra foi longa. A casa de Davi se fortalecia, e a de Saul enfraquecia (3:1)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Mortes que Davi não mandou",
+     "itens": [
+      {
+       "ref": "3:27",
+       "titulo": "Abner",
+       "texto": "Joabe o mata por vingança, quando ele já tinha feito acordo com Davi."
+      },
+      {
+       "ref": "3:31-37",
+       "titulo": "O luto",
+       "texto": "Davi chora por ele, e o povo entende que não foi ordem do rei."
+      },
+      {
+       "ref": "4:5-8",
+       "titulo": "Is-Bosete",
+       "texto": "Dois homens o matam na cama e levam a cabeça a Davi."
+      },
+      {
+       "ref": "4:9-12",
+       "titulo": "A resposta",
+       "texto": "Davi manda matar os assassinos. Ele não quer o trono assim."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-ungido",
+     "legenda": "Em Hebrom, os anciãos ungem Davi rei sobre todo o Israel.",
+     "ref": "5:3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 5:2"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As três vezes em que Davi foi ungido",
+     "colunas": [
+      "Onde",
+      "Por quem",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Em Belém, entre os irmãos",
+       "Samuel",
+       "(1 Samuel 16:13)"
+      ],
+      [
+       "Em Hebrom, rei de Judá",
+       "Os homens de Judá",
+       "(2:4)"
+      ],
+      [
+       "Em Hebrom, rei de todo o Israel",
+       "Os anciãos de Israel",
+       "(5:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-cidade",
+     "legenda": "A fortaleza de Sião, que passou a se chamar Cidade de Davi.",
+     "ref": "5:6-9"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A Cidade de Davi hoje",
+     "texto": "A parte mais antiga de Jerusalém fica numa encosta ao sul do monte do templo. Os arqueólogos escavam ali há muito tempo. Eles discutem se uma grande construção de pedra achada no lugar era o palácio de Davi.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Por onde entraram?",
+     "texto": "Davi fala em subir pela passagem de água (5:8). Alguns pensaram num poço na rocha achado por Charles Warren em 1867. Isso é só uma suposição, e o sentido da palavra hebraica é discutido.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O tanque de Gibeão",
+     "texto": "O capítulo 2 conta uma luta junto ao tanque de Gibeão (2:13). Em el-Jib há um tanque enorme cavado na rocha, com uma escada em volta. Pode ser o mesmo, mas não há como provar.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os valentes",
+     "paragrafos": [
+      "Crônicas guarda a lista dos homens que vieram para ficar com Davi (1 Crônicas 11:10-47; 12:1-22). Vieram também de Issacar homens que entendiam os tempos e sabiam o que Israel devia fazer (1 Crônicas 12:32)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-poco",
+     "legenda": "Três valentes trazem a Davi água do poço de Belém.",
+     "ref": "23:15-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Água cara demais",
+     "paragrafos": [
+      "Davi só suspirou de saudade do poço de Belém. Três homens arriscaram a vida para trazer a água. Ele não bebeu: derramou-a diante do SENHOR (11:18). Era o sangue daqueles homens (11:19)."
+     ],
+     "livro": "1CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como venceu os filisteus",
+     "paragrafos": [
+      "Duas vezes Davi pergunta a Deus, e as respostas são diferentes: “Sobe” e, depois, “Não subas” de frente (1 Crônicas 14:10,14). A vitória de ontem não substituiu a pergunta de hoje."
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O reinado de Davi no e-book",
+     "texto": "Esta página resume a vida de Davi. Leia com a tabela ao lado.",
+     "paginas": [
+      "p71"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Davi foi o primeiro a unir as doze tribos",
+       "Saul já tinha reinado sobre todo o Israel (1 Samuel 11:15; 14:47). Davi as reuniu de novo, depois da divisão (5:1-5)"
+      ],
+      [
+       "Datas do reinado",
+       "A Bíblia dá a duração: sete anos e meio em Hebrom e trinta e três em Jerusalém (5:5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a subida de Davi e Jerusalém",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Marque no quadro: Davi foi ungido ainda jovem e só começou a reinar com trinta anos (5:4). Pergunte: o que Deus ensinou a ele enquanto esperava? O que você está esperando agora?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde Davi reinou primeiro?",
+       "resposta": "Em Hebrom, sobre Judá (2:4,11)."
+      },
+      {
+       "pergunta": "De quem Davi tomou Jerusalém?",
+       "resposta": "Dos jebuseus (5:6-7)."
+      },
+      {
+       "pergunta": "Quantos anos Davi reinou?",
+       "resposta": "Quarenta (5:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A arca e a promessa",
+   "objetivo": "ver a alegria da arca e a promessa que chega até Jesus.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 6",
+      "2 Samuel 7",
+      "1 Crônicas 13",
+      "1 Crônicas 15",
+      "1 Crônicas 16",
+      "1 Crônicas 17"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A primeira viagem",
+     "itens": [
+      {
+       "ref": "6:1-3",
+       "titulo": "Um carro novo",
+       "texto": "A arca sai da casa de Abinadabe num carro, como os filisteus tinham feito (1 Samuel 6:7)."
+      },
+      {
+       "ref": "6:6-7",
+       "titulo": "Uzá",
+       "texto": "Os bois tropeçam, ele segura a arca e morre."
+      },
+      {
+       "ref": "6:8-9",
+       "titulo": "Desgosto e medo",
+       "texto": "Davi não sabe o que fazer."
+      },
+      {
+       "ref": "6:10-11",
+       "titulo": "Três meses",
+       "texto": "A arca fica com Obede-Edom, e Deus abençoa a casa dele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Uzá morreu?",
+     "paragrafos": [
+      "Davi mesmo explica depois: “não o buscamos conforme o mandamento” (1 Crônicas 15:13). A lei dizia que a arca devia ser levada nos ombros dos levitas e que ninguém podia tocar nela (Números 4:15; 7:9). A intenção era boa. A santidade de Deus continuava a mesma."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-arca",
+     "legenda": "Os levitas carregam a arca nos ombros até Jerusalém.",
+     "ref": "6:13"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas viagens da arca",
+     "colunas": [
+      "",
+      "Primeira",
+      "Segunda"
+     ],
+     "linhas": [
+      [
+       "Como foi levada",
+       "Num carro novo (13:7)",
+       "Nos ombros dos levitas (15:15)"
+      ],
+      [
+       "Preparação",
+       "Conselho com os chefes (13:1)",
+       "Consulta à lei (15:13)"
+      ],
+      [
+       "Resultado",
+       "Uzá morre, e a festa para (13:10-11)",
+       "Alegria e música (15:28)"
+      ]
+     ],
+     "livro": "1CH"
+    },
+    {
+     "tipo": "quadro",
+     "id": "arca-jerusalem"
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-arca",
+     "legenda": "Davi dança enquanto a arca entra em Jerusalém.",
+     "ref": "6:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mical na janela",
+     "paragrafos": [
+      "Mical olha da janela e despreza Davi no coração (6:16). Ela pensa na honra do rei. Ele responde que dançou diante do SENHOR (6:20-22). O texto acaba dizendo que Mical não teve filhos (6:23) e não explica o motivo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-musicos",
+     "legenda": "Os levitas louvam com harpas, címbalos e trombetas.",
+     "ref": "6:5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Crônicas 16:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um salmo feito de salmos",
+     "paragrafos": [
+      "O cântico do capítulo 16 junta trechos que estão no livro de Salmos. Compare o começo (16:8) com Salmos 105:1. Compare também (16:23) com Salmos 96:1."
+     ],
+     "livro": "1CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: quem faz casa para quem?",
+     "paragrafos": [
+      "Davi mora numa casa de cedro e quer fazer uma casa para Deus (7:2). Natã diz que sim. Naquela noite, Deus manda dizer outra coisa: é ele quem vai fazer uma casa para Davi (7:4-11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas casas",
+     "paragrafos": [
+      "No capítulo 7, a palavra “casa” tem dois sentidos. Davi pensa num prédio. Deus fala de uma família de reis (7:11). O filho de Davi fará o templo (7:13), e o trono será firmado para sempre (7:16). Essa promessa sustenta a esperança do Messias."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 7:16"
+    },
+    {
+     "tipo": "quadro",
+     "id": "alianca-davi"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A promessa cresce pela Bíblia",
+     "colunas": [
+      "O que diz",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Teu trono será firme para sempre",
+       "(7:16)"
+      ],
+      [
+       "Um rebento sai do tronco de Jessé",
+       "(Isaías 11:1)"
+      ],
+      [
+       "Deus levanta a Davi um renovo justo, que reinará",
+       "(Jeremias 23:5)"
+      ],
+      [
+       "Deus dará a Jesus o trono de Davi, seu pai",
+       "(Lucas 1:32-33)"
+      ],
+      [
+       "Jesus nasceu da semente de Davi segundo a carne",
+       "(Romanos 1:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A promessa falava de Salomão ou de Jesus?",
+     "paragrafos": [
+      "Dos dois. O filho que faria o templo e que podia pecar e ser corrigido era Salomão (7:13-14; 1 Crônicas 22:9-10). Mas Salomão morreu, e o trono prometido era para sempre. O Novo Testamento aplica a promessa a Jesus (Hebreus 1:5; Atos 2:30)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a arca e a aliança",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 2 Samuel, no Panorama Bíblico",
+     "livro": "2SA",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia",
+       "nome": "A árvore de Jesus",
+       "texto": "Veja o caminho de Davi até Jesus em Mateus e em Lucas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva “casa” no quadro. De um lado, ponha o desenho de um prédio. Do outro, o de uma família. Leia (7:5) e (7:11) e pergunte de qual casa cada versículo fala."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como a arca devia ser levada?",
+       "resposta": "Nos ombros dos levitas, com varas (1 Crônicas 15:15)."
+      },
+      {
+       "pergunta": "Quem fez casa para quem?",
+       "resposta": "Deus fez uma casa, uma família de reis, para Davi (7:11)."
+      },
+      {
+       "pergunta": "Em quem a promessa do trono eterno se cumpre?",
+       "resposta": "Em Jesus (Lucas 1:32-33)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Vitórias e bondade",
+   "objetivo": "ver como Davi usou o poder para cumprir uma palavra dada.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 8",
+      "2 Samuel 9",
+      "2 Samuel 10",
+      "1 Crônicas 18",
+      "1 Crônicas 19",
+      "1 Crônicas 20"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 10",
+     "itens": [
+      {
+       "ref": "1",
+       "titulo": "O luto",
+       "texto": "Davi chora por Saul e por Jônatas."
+      },
+      {
+       "ref": "2-4",
+       "titulo": "Duas casas em guerra",
+       "texto": "Judá segue Davi, e o resto segue Is-Bosete, filho de Saul. Abner e Is-Bosete são assassinados, e Davi não aprova."
+      },
+      {
+       "ref": "5",
+       "titulo": "Jerusalém",
+       "texto": "Todas as tribos ungem Davi. Ele toma a fortaleza dos jebuseus (5:7)."
+      },
+      {
+       "ref": "6",
+       "titulo": "A arca",
+       "texto": "Uzá morre ao segurar a arca. Três meses depois, ela entra na cidade com festa."
+      },
+      {
+       "ref": "7",
+       "titulo": "A promessa",
+       "texto": "Davi quer fazer uma casa para Deus. Deus promete fazer uma casa para Davi."
+      },
+      {
+       "ref": "8",
+       "titulo": "As vitórias",
+       "texto": "Davi governa com direito e justiça (8:15)."
+      },
+      {
+       "ref": "9-10",
+       "titulo": "A bondade e a guerra",
+       "texto": "Mefibosete recebe um lugar à mesa. Começa a guerra com os amonitas."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-cidade",
+     "legenda": "A fortaleza de Sião, que passou a se chamar Cidade de Davi.",
+     "ref": "5:6-9"
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-mesa",
+     "legenda": "Mefibosete come à mesa do rei.",
+     "ref": "9:7-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Bondade por causa de Jônatas",
+     "paragrafos": [
+      "Mefibosete era neto de Saul e coxo dos dois pés (9:13). Outro rei talvez o matasse. Davi o traz para a sua mesa, por causa da aliança que tinha feito com Jônatas (9:7)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os povos em volta",
+     "colunas": [
+      "Povo",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Filisteus",
+       "Foram vencidos",
+       "(8:1)"
+      ],
+      [
+       "Moabe",
+       "Passou a pagar tributo",
+       "(8:2)"
+      ],
+      [
+       "Zobá e Damasco",
+       "Foram vencidos e pagaram tributo",
+       "(8:3-6)"
+      ],
+      [
+       "Edom",
+       "Recebeu guarnições de Davi",
+       "(8:14)"
+      ],
+      [
+       "Amom",
+       "Humilhou os mensageiros de paz, e começou a guerra",
+       "(10:2-6)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 8:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sobre as guerras",
+     "paragrafos": [
+      "Moabe foi tratado com muita dureza (8:2), embora os pais de Davi tivessem se abrigado ali (1 Samuel 22:3-4). O livro conta e não explica. Mais tarde, Deus diz que Davi não faria o templo porque derramou muito sangue (1 Crônicas 22:8)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-mesa",
+     "legenda": "Mefibosete come à mesa do rei.",
+     "ref": "9:7-13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A mesa do rei",
+     "itens": [
+      {
+       "ref": "9:1",
+       "titulo": "A pergunta",
+       "texto": "Davi procura alguém da casa de Saul para fazer o bem, por amor a Jônatas."
+      },
+      {
+       "ref": "9:3-5",
+       "titulo": "Lo-Debar",
+       "texto": "O filho de Jônatas vive longe. Ele era coxo dos dois pés desde os cinco anos (4:4)."
+      },
+      {
+       "ref": "9:6-8",
+       "titulo": "O medo",
+       "texto": "Ele se chama de cão morto."
+      },
+      {
+       "ref": "9:7",
+       "titulo": "A palavra",
+       "texto": "“Não tenhas temor”. Recebe de volta as terras."
+      },
+      {
+       "ref": "9:11-13",
+       "titulo": "O lugar",
+       "texto": "Come sempre à mesa, como um dos filhos do rei."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Mefibosete",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler o texto do e-book",
+     "paragrafos": [
+      "Ele usa a palavra “aleijado”. A nossa Bíblia diz “coxo”. Hoje dizemos “pessoa com deficiência”. Numa aula, prefira essa forma."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Ponha uma cadeira vazia na frente da turma. Pergunte: quem hoje mora em Lo-Debar, longe e com medo de ser chamado? Como a igreja pode abrir lugar à mesa?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Davi foi bondoso com Mefibosete?",
+       "resposta": "Por causa de Jônatas, pai dele (9:1,7)."
+      },
+      {
+       "pergunta": "Onde Mefibosete passou a comer?",
+       "resposta": "À mesa do rei (9:11,13)."
+      },
+      {
+       "pergunta": "Como Davi governava o povo?",
+       "resposta": "Com juízo e justiça (8:15)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O pecado de Davi",
+   "objetivo": "ver o pecado como a Bíblia o conta: sem desculpa e com perdão.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 11",
+      "2 Samuel 12"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um passo leva a outro",
+     "paragrafos": [
+      "Repare nos verbos do capítulo 11. O rei ficou, viu, mandou perguntar, mandou buscar, deitou-se com ela. Depois tentou esconder. No fim, mandou matar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era Urias?",
+     "paragrafos": [
+      "Era heteu, um estrangeiro, e estava na lista dos valentes de Davi (23:39). Ele se nega a dormir em casa enquanto a arca e os soldados estão em tendas (11:11). O estrangeiro é fiel, e o rei não é. Ele mesmo leva a carta que manda matá-lo (11:14-15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-cordeira",
+     "legenda": "A cordeira que o homem pobre criou como filha.",
+     "ref": "12:3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 12:7"
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-nata",
+     "legenda": "Natã diz a Davi: “Tu és aquele homem”.",
+     "ref": "12:7"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 11 e 12",
+     "itens": [
+      {
+       "ref": "11:1-5",
+       "titulo": "O rei fica em casa",
+       "texto": "Davi vê Bate-Seba, manda buscá-la e dorme com ela. Ela era casada com Urias."
+      },
+      {
+       "ref": "11:6-13",
+       "titulo": "A tentativa de esconder",
+       "texto": "Davi chama Urias de volta. Ele não vai para casa enquanto os companheiros estão na guerra."
+      },
+      {
+       "ref": "11:14-27",
+       "titulo": "A carta",
+       "texto": "Urias leva a própria sentença de morte na mão. O que Davi fez desagradou ao SENHOR."
+      },
+      {
+       "ref": "12:1-6",
+       "titulo": "A história da cordeira",
+       "texto": "Natã conta sobre um rico que tomou a única cordeira de um pobre. Davi se revolta."
+      },
+      {
+       "ref": "12:7-12",
+       "titulo": "“Tu és aquele homem”",
+       "texto": "O profeta mostra que a história é sobre o rei."
+      },
+      {
+       "ref": "12:13-14",
+       "titulo": "A confissão",
+       "texto": "Davi não se explica. Diz: “Pequei contra o SENHOR”."
+      },
+      {
+       "ref": "12:15-25",
+       "titulo": "A dor e um novo filho",
+       "texto": "A criança morre. Depois nasce Salomão, e o SENHOR o amou."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-nata",
+     "legenda": "Natã diz a Davi: “Tu és aquele homem”.",
+     "ref": "12:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto não esconde",
+     "paragrafos": [
+      "A Bíblia não protege a imagem do rei. A história mostra um homem com poder que manda buscar uma mulher e manda matar o marido dela. Natã acusa Davi, e não Bate-Seba."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Perdão e consequência",
+     "colunas": [
+      "O perdão",
+      "A consequência"
+     ],
+     "linhas": [
+      [
+       "O SENHOR removeu o pecado, e Davi não morre (12:13)",
+       "A espada não se aparta da casa dele (12:10)"
+      ],
+      [
+       "Nasce Salomão, amado por Deus (12:24)",
+       "O filho morre (12:18)"
+      ],
+      [
+       "A promessa do capítulo 7 continua (23:5)",
+       "O que ele fez em segredo volta contra ele em público (12:12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leia junto com o Salmo 51",
+     "paragrafos": [
+      "O título do Salmo 51 liga a oração a este momento. Davi pede misericórdia e um coração puro (Salmos 51:10)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 51:10"
+    },
+    {
+     "tipo": "quadro",
+     "id": "queda-davi"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E a criança que morreu?",
+     "paragrafos": [
+      "Davi ora e jejua sete dias pelo filho. Quando a criança morre, ele se levanta, adora e diz: “Eu vou a ele, mas ele não voltará a mim” (12:23). O texto diz que foi consequência do pecado de Davi (12:14). Não ensina que toda criança que adoece paga pelo pecado dos pais. Jesus nega essa conta em outro caso (João 9:2-3)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E em 1 Crônicas?",
+     "paragrafos": [
+      "O livro de Crônicas não conta este pecado. Diz só que Davi ficou em Jerusalém (1 Crônicas 20:1). Quem lia já conhecia Samuel. O autor escolheu mostrar Davi e o templo. A Bíblia tem os dois livros, e assim não esconde nada."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre este pecado",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Com adultos, leia (12:1-7) e pare antes de “Tu és aquele homem”. Deixe a turma julgar o rico, como Davi fez. Pergunte: por que Natã contou uma história em vez de acusar logo?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem era o marido de Bate-Seba?",
+       "resposta": "Urias, o heteu (11:3)."
+      },
+      {
+       "pergunta": "O que Davi respondeu a Natã?",
+       "resposta": "Que tinha pecado contra o SENHOR (12:13)."
+      },
+      {
+       "pergunta": "O perdão tirou as consequências?",
+       "resposta": "Não. Ele foi perdoado, mas a espada não saiu da casa dele (12:10,13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A casa ferida",
+   "objetivo": "ver o que acontece numa família quando o mal não é tratado.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 13",
+      "2 Samuel 14",
+      "2 Samuel 15",
+      "2 Samuel 16",
+      "2 Samuel 17",
+      "2 Samuel 18",
+      "2 Samuel 19",
+      "2 Samuel 20"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Antes de ler",
+     "paragrafos": [
+      "O capítulo 13 conta um estupro dentro da família. Leia antes da turma e escolha bem com quem usar. A Bíblia fica do lado de Tamar: ela diz não, fala com sabedoria e é ouvida pelo leitor (13:12-13). Quem sofre violência não tem culpa. No Brasil, o Disque 100 recebe denúncias, e a Central de Atendimento à Mulher é o 180."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como a casa se partiu",
+     "itens": [
+      {
+       "ref": "13:14-19",
+       "titulo": "Tamar",
+       "texto": "Amnom, meio-irmão dela, a violenta e a manda embora."
+      },
+      {
+       "ref": "13:21",
+       "titulo": "O pai",
+       "texto": "Davi fica muito irado, e o texto não conta que tenha feito algo."
+      },
+      {
+       "ref": "13:28-29",
+       "titulo": "A vingança",
+       "texto": "Dois anos depois, Absalão manda matar Amnom."
+      },
+      {
+       "ref": "14:28",
+       "titulo": "O silêncio",
+       "texto": "Absalão volta a Jerusalém e fica dois anos sem ver o rosto do pai."
+      },
+      {
+       "ref": "15:2-6",
+       "titulo": "O coração do povo",
+       "texto": "Ele fica à porta e conquista as pessoas."
+      },
+      {
+       "ref": "15:10-14",
+       "titulo": "A revolta",
+       "texto": "Absalão se faz rei em Hebrom, e Davi foge."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quarenta anos ou quatro?",
+     "paragrafos": [
+      "Em (15:7), a nossa Bíblia diz que passaram quarenta anos. Não cabem no reinado de Davi, a não ser que se conte de outro ponto. Traduções antigas, como a siríaca, trazem quatro anos."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-oliveiras",
+     "legenda": "Davi sobe o monte das Oliveiras chorando.",
+     "ref": "15:30"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A fuga de Davi",
+     "area": [
+      34.5,
+      31.1,
+      36.5,
+      32.8
+     ],
+     "rotas": [
+      {
+       "nome": "De Jerusalém a Maanaim (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.235,
+         31.775
+        ],
+        [
+         35.5,
+         31.85
+        ],
+        [
+         35.56,
+         32.05
+        ],
+        [
+         35.69,
+         32.19
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Gibeão",
+       "em": [
+        35.185,
+        31.85
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Maanaim",
+       "em": [
+        35.69,
+        32.19
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Rabá dos amonitas",
+       "em": [
+        35.93,
+        31.95
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar exato de Maanaim é discutido."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem ficou e quem traiu",
+     "colunas": [
+      "Pessoa",
+      "O que fez",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Itai, o geteu",
+       "Estrangeiro, foi com Davi na vida e na morte",
+       "(15:19-22)"
+      ],
+      [
+       "Husai",
+       "Voltou para confundir o conselho",
+       "(15:32-37; 17:14)"
+      ],
+      [
+       "Aitofel",
+       "Conselheiro de Davi, passou para Absalão",
+       "(15:12,31)"
+      ],
+      [
+       "Simei",
+       "Amaldiçoou e jogou pedras",
+       "(16:5-8)"
+      ],
+      [
+       "Barzilai",
+       "Velho, levou camas e comida",
+       "(17:27-29; 19:32)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 3:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um salmo para esta noite",
+     "paragrafos": [
+      "O título do Salmo 3 diz que Davi o fez quando fugia de Absalão (Salmos 3:1). No meio da fuga, ele se deitou e dormiu."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-porta",
+     "legenda": "Davi chora por Absalão no quarto que ficava sobre a porta.",
+     "ref": "18:33"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 18:33"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o rei e o pai",
+     "paragrafos": [
+      "Davi tinha pedido: tratai com cuidado o jovem Absalão (18:5). Joabe não obedeceu (18:14). O pai chora por quem queria matá-lo. Joabe diz que o choro envergonha os que lutaram por ele, e o rei volta à porta (19:5-8)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 13 a 24",
+     "itens": [
+      {
+       "ref": "13",
+       "titulo": "Tamar, Amnom e Absalão",
+       "texto": "Amnom violenta a irmã. Davi se irrita, mas não age. Absalão mata Amnom."
+      },
+      {
+       "ref": "14-15",
+       "titulo": "A revolta",
+       "texto": "Absalão ganha o coração do povo (15:6) e se faz rei em Hebrom."
+      },
+      {
+       "ref": "15-17",
+       "titulo": "A fuga",
+       "texto": "Davi sai de Jerusalém chorando e sobe o monte das Oliveiras descalço."
+      },
+      {
+       "ref": "18",
+       "titulo": "A morte de Absalão",
+       "texto": "Davi pediu que o poupassem (18:5). Joabe o mata. O rei chora: “Filho meu Absalão”."
+      },
+      {
+       "ref": "19-20",
+       "titulo": "A volta",
+       "texto": "Davi volta a Jerusalém e enfrenta outra revolta, a de Seba."
+      },
+      {
+       "ref": "21-23",
+       "titulo": "Cânticos e valentes",
+       "texto": "O cântico do capítulo 22 é quase igual ao Salmo 18."
+      },
+      {
+       "ref": "24",
+       "titulo": "O censo e a eira",
+       "texto": "Davi conta o povo e se arrepende. A praga para, e ele faz um altar na eira de Araúna."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-oliveiras",
+     "legenda": "Davi sobe o monte das Oliveiras chorando.",
+     "ref": "15:30"
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-eira",
+     "legenda": "Davi levanta um altar na eira de Araúna.",
+     "ref": "24:18-25"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um altar que custou",
+     "paragrafos": [
+      "Araúna quer dar tudo de graça. Davi paga, porque não quer oferecer a Deus o que não lhe custou nada (24:24). Segundo 2 Crônicas 3:1, foi nesse lugar que Salomão construiu o templo."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Absalão",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: em que momentos Davi podia ter falado e se calou? Leia (13:21) e (14:28). Depois: que conversa difícil a minha família está adiando?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem era Tamar?",
+       "resposta": "Irmã de Absalão e filha de Davi (13:1)."
+      },
+      {
+       "pergunta": "Por onde Davi fugiu?",
+       "resposta": "Pelo monte das Oliveiras, descalço e chorando (15:30)."
+      },
+      {
+       "pergunta": "O que Davi disse ao saber da morte do filho?",
+       "resposta": "Que queria ter morrido no lugar dele (18:33)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os últimos anos",
+   "objetivo": "ler os capítulos finais e os textos que parecem não combinar.",
+   "livro": "2SA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Samuel 21",
+      "2 Samuel 22",
+      "2 Samuel 23",
+      "2 Samuel 24",
+      "1 Crônicas 21"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Rispa",
+     "paragrafos": [
+      "Houve três anos de fome por causa do que Saul fez aos gibeonitas (21:1). Sete descendentes de Saul foram mortos (21:6-9). Rispa, mãe de dois deles, ficou ao lado dos corpos dia e noite, espantando aves e feras (21:10). Davi soube, e deu sepultura a todos, com os ossos de Saul e Jônatas (21:11-14). A coragem de uma mãe moveu o rei."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mical ou Merabe?",
+     "paragrafos": [
+      "Em (21:8), a nossa Bíblia diz que cinco dos mortos eram filhos de Mical e de Adriel. Mas quem casou com Adriel foi Merabe, a irmã dela (1 Samuel 18:19), e Mical não teve filhos (6:23). Alguns manuscritos antigos trazem Merabe aqui. Parece ser um erro de quem copiou o nome."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 22:2-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um cântico em dois livros",
+     "paragrafos": [
+      "O capítulo 22 é quase igual ao Salmo 18. É o agradecimento de Davi quando Deus o livrou dos inimigos e de Saul (22:1; Salmos 18:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a contagem do povo",
+     "paragrafos": [
+      "Davi manda contar os homens de guerra. Joabe acha errado e tenta impedir (24:3). Depois, o coração de Davi o acusa: “agi muito loucamente” (24:10). O texto não diz qual foi o motivo dele. Muitos pensam em orgulho ou em confiança no tamanho do exército."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois relatos da contagem",
+     "colunas": [
+      "Ponto",
+      "2 Samuel 24",
+      "1 Crônicas 21",
+      "Como entender"
+     ],
+     "linhas": [
+      [
+       "Quem incitou Davi",
+       "A ira do SENHOR contra Israel (24:1)",
+       "Satanás (1 Crônicas 21:1)",
+       "Deus permitiu, e o inimigo tentou. Compare com (Jó 1:12)"
+      ],
+      [
+       "Homens de Israel",
+       "800 mil (24:9)",
+       "1 milhão e 100 mil (1 Crônicas 21:5)",
+       "Os livros não explicam. Podem ter contado grupos diferentes"
+      ],
+      [
+       "Homens de Judá",
+       "500 mil (24:9)",
+       "470 mil (1 Crônicas 21:5)",
+       "Crônicas avisa que faltaram Levi e Benjamim (1 Crônicas 21:6)"
+      ],
+      [
+       "Anos de fome",
+       "7 (24:13)",
+       "3 (1 Crônicas 21:12)",
+       "A tradução grega antiga de Samuel também traz 3"
+      ],
+      [
+       "O que Davi pagou",
+       "50 siclos de prata pela eira e pelos bois (24:24)",
+       "600 siclos de ouro pelo lugar (1 Crônicas 21:25)",
+       "Pode ser a eira num caso e o terreno todo no outro"
+      ],
+      [
+       "Nome do dono",
+       "Araúna",
+       "Ornã",
+       "Duas formas do mesmo nome"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2SA-eira",
+     "legenda": "Davi levanta um altar na eira de Araúna.",
+     "ref": "24:18-25"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 24:24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O lugar do templo",
+     "paragrafos": [
+      "A eira ficava no monte Moriá. Ali Salomão vai construir o templo (2 Crônicas 3:1). O lugar em que a praga parou virou o lugar do perdão."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o censo",
+     "livro": "2SA",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Samuel 22:2-3"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "7:11-16",
+       "titulo": "A promessa é maior que Davi",
+       "texto": "Ela não depende de um rei perfeito."
+      },
+      {
+       "ref": "9:7",
+       "titulo": "Bondade que cumpre a palavra",
+       "texto": "Davi procura a quem fazer o bem."
+      },
+      {
+       "ref": "11:27",
+       "titulo": "Ninguém está acima de Deus",
+       "texto": "Nem o rei."
+      },
+      {
+       "ref": "12:13",
+       "titulo": "Confessar",
+       "texto": "Davi não é modelo por não cair, e sim por não fugir da verdade."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "2 Samuel lido pelo Novo Testamento",
+     "colunas": [
+      "Em 2 Samuel",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(7:12-13)",
+       "Atos 2:30",
+       "Deus prometeu a Davi um descendente no trono"
+      ],
+      [
+       "(7:14)",
+       "Hebreus 1:5",
+       "“Eu lhe serei por Pai”"
+      ],
+      [
+       "(7:16)",
+       "Lucas 1:32-33",
+       "Jesus recebe o trono de Davi, e o reino não tem fim"
+      ],
+      [
+       "(12:24)",
+       "Mateus 1:6",
+       "Davi, Salomão e a que fora mulher de Urias"
+      ],
+      [
+       "(12:13)",
+       "Romanos 4:7-8",
+       "Benditos os que são perdoados, palavras de Davi"
+      ],
+      [
+       "(22:50)",
+       "Romanos 15:9",
+       "Louvor a Deus entre as nações"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Conte uma história",
+       "texto": "Conte a da cordeira com as suas palavras, sem dizer de onde vem. Pergunte o que a turma sente."
+      },
+      {
+       "ref": "12:1-7",
+       "titulo": "Leia o texto",
+       "texto": "Por que Natã não acusou Davi logo de início?"
+      },
+      {
+       "ref": "12:13",
+       "titulo": "Leia a resposta de Davi",
+       "texto": "O que ele poderia ter dito para se desculpar?"
+      },
+      {
+       "titulo": "Leia o Salmo 51:1-12",
+       "texto": "Marque os pedidos de Davi."
+      },
+      {
+       "titulo": "Feche em silêncio",
+       "texto": "Dê tempo para cada um falar com Deus. Leia 1 João 1:9."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não ponha a culpa em Bate-Seba. O texto não diz que ela quis seduzir o rei. Ele culpa Davi (12:9).",
+      "O capítulo 13 fala de violência dentro da família. Pode haver na turma alguém que passou por isso. Fale com cuidado e ofereça ajuda.",
+      "No censo, 24:1 diz que Deus incitou Davi, e 1 Crônicas 21:1 diz que foi Satanás. Os números também diferem (24:9) e (1 Crônicas 21:5). Se alguém perguntar, mostre os dois textos e diga que há mais de uma explicação.",
+      "Em 21:19, Elanã mata Golias. Em 1 Crônicas 20:5, ele mata o irmão de Golias. Muitos cristãos seguem Crônicas. Muitos estudiosos pensam que Crônicas quis resolver a diferença."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem ficou ao lado dos corpos dos filhos?",
+       "resposta": "Rispa (21:10)."
+      },
+      {
+       "pergunta": "Por que Davi pagou pela eira?",
+       "resposta": "Porque não queria oferecer a Deus o que não lhe custasse nada (24:24)."
+      },
+      {
+       "pergunta": "O que foi construído naquele lugar?",
+       "resposta": "O templo de Salomão (2 Crônicas 3:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A história recontada",
+   "objetivo": "ler 1 Crônicas sem se perder nos nomes.",
+   "livro": "1CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Crônicas 1",
+      "1 Crônicas 2",
+      "1 Crônicas 3",
+      "1 Crônicas 4",
+      "1 Crônicas 5",
+      "1 Crônicas 6",
+      "1 Crônicas 7",
+      "1 Crônicas 8",
+      "1 Crônicas 9"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-arvore",
+     "legenda": "Os nomes que ligam Adão a Davi e à volta do exílio.",
+     "ref": "1:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mesma história, outro momento",
+     "paragrafos": [
+      "Quem leu Samuel vai reconhecer muita coisa. Mas este livro foi escrito para quem já tinha perdido o reino e voltado do exílio (9:1-2). A pergunta dessa gente era: ainda somos o povo de Deus?",
+      "A resposta começa com uma lista de nomes que vai de Adão até os que voltaram. Deus não perdeu ninguém de vista."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Crônicas 16:11"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "As famílias",
+       "(1:1-9:44)",
+       "De Adão aos que voltaram da Babilônia"
+      ],
+      [
+       "Davi vira rei",
+       "(10:1-12:40)",
+       "O fim de Saul e os homens que apoiaram Davi"
+      ],
+      [
+       "A arca e a promessa",
+       "(13:1-17:27)",
+       "A arca em Jerusalém e a aliança com Davi"
+      ],
+      [
+       "Guerras e o altar",
+       "(18:1-21:30)",
+       "Vitórias, o censo e a eira de Ornã"
+      ],
+      [
+       "Preparar o templo",
+       "(22:1-29:30)",
+       "Materiais, levitas, músicos e ofertas"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Samuel e Crônicas",
+     "colunas": [
+      "Assunto",
+      "2 Samuel",
+      "1 Crônicas"
+     ],
+     "linhas": [
+      [
+       "Bate-Seba e Urias",
+       "Contado em detalhe (2 Samuel 11:1-27)",
+       "Não aparece"
+      ],
+      [
+       "A revolta de Absalão",
+       "Contada em detalhe (2 Samuel 15:1-14)",
+       "Não aparece"
+      ],
+      [
+       "Os músicos do templo",
+       "Quase nada",
+       "Muito espaço (25:1-31)"
+      ],
+      [
+       "Preparativos do templo",
+       "Não conta",
+       "Oito capítulos (22:1-29:30)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz. A tradição judaica e cristã o atribui a Esdras. Em hebraico, 1 e 2 Crônicas eram um livro só.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrito?",
+     "texto": "Muitos estudiosos põem o livro entre 400 e 250 a.C. e chamam o autor de “o cronista”. A maioria pensa que ele usou Samuel e Reis.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O último livro da Bíblia hebraica",
+     "texto": "Nas Bíblias judaicas, Crônicas fecha a coleção. Em grego, o livro ganhou um nome que quer dizer “coisas deixadas de fora”.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "1 Crônicas no Panorama Bíblico",
+     "livro": "1CH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 9",
+     "itens": [
+      {
+       "ref": "1",
+       "titulo": "De Adão a Israel",
+       "texto": "Toda a humanidade vem primeiro. Depois a lista se estreita até Abraão, Isaque e Israel."
+      },
+      {
+       "ref": "2-4",
+       "titulo": "Judá",
+       "texto": "A tribo de Davi vem na frente e ocupa mais espaço."
+      },
+      {
+       "ref": "3",
+       "titulo": "A casa de Davi",
+       "texto": "Os reis e os descendentes depois do exílio, com Zorobabel (3:19)."
+      },
+      {
+       "ref": "5",
+       "titulo": "As tribos do outro lado do Jordão",
+       "texto": "Foram levadas pela Assíria (5:26)."
+      },
+      {
+       "ref": "6",
+       "titulo": "Levi",
+       "texto": "Sacerdotes e músicos."
+      },
+      {
+       "ref": "7-8",
+       "titulo": "As outras tribos",
+       "texto": "Entre elas, Benjamim, a tribo de Saul."
+      },
+      {
+       "ref": "9",
+       "titulo": "Os que voltaram",
+       "texto": "Sacerdotes, levitas e porteiros que moraram de novo em Jerusalém."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como ler uma lista",
+     "paragrafos": [
+      "Não leia correndo. Procure três coisas: quem abre a lista, quem recebe mais espaço e onde o autor para e conta uma história. Essas paradas são importantes."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Paradas no meio dos nomes",
+     "colunas": [
+      "Pessoa ou grupo",
+      "O que o texto conta",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Jabez",
+       "Orou, e Deus lhe deu o que pediu",
+       "(4:9-10)"
+      ],
+      [
+       "Os oleiros",
+       "Trabalhavam para o rei",
+       "(4:23)"
+      ],
+      [
+       "As tribos do leste",
+       "Clamaram a Deus na batalha",
+       "(5:20)"
+      ],
+      [
+       "Os cantores",
+       "Serviam com música",
+       "(6:31-32)"
+      ],
+      [
+       "Os porteiros",
+       "Eram 212 homens de confiança",
+       "(9:22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Do começo à volta",
+     "itens": [
+      {
+       "quando": "Começo",
+       "nome": "Adão",
+       "ref": "1:1"
+      },
+      {
+       "quando": "Dilúvio",
+       "nome": "Noé",
+       "ref": "1:4"
+      },
+      {
+       "quando": "A promessa",
+       "nome": "Abraão",
+       "ref": "1:27"
+      },
+      {
+       "quando": "As doze tribos",
+       "nome": "Israel",
+       "ref": "2:1"
+      },
+      {
+       "quando": "A tribo real",
+       "nome": "Judá",
+       "ref": "2:3"
+      },
+      {
+       "quando": "O rei",
+       "nome": "Davi",
+       "ref": "2:15"
+      },
+      {
+       "quando": "A volta",
+       "nome": "Zorobabel",
+       "ref": "3:19"
+      }
+     ],
+     "nota": "Alguns nomes da lista, em ordem."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nomes iguais em lugares diferentes",
+     "paragrafos": [
+      "Pequenas diferenças entre as listas da Bíblia são comuns. Alguns nomes têm mais de uma forma de escrever, e algumas listas pulam gerações."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Crônicas 4:10"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as listas",
+     "livro": "1CH",
+     "parte": "temas",
+     "itens": [
+      0,
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Entregue folhas para cada aluno escrever três gerações da própria família. Depois leia (4:9-10) e pergunte: que oração eu quero deixar na minha família?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com quem começa a lista de nomes?",
+       "resposta": "Com Adão (1:1)."
+      },
+      {
+       "pergunta": "Quem orou no meio da lista?",
+       "resposta": "Jabez (4:9-10)."
+      },
+      {
+       "pergunta": "Para quem o livro foi escrito?",
+       "resposta": "Para o povo que já tinha voltado do exílio (9:1-2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Preparar para outro",
+   "objetivo": "ver Davi preparar com alegria o que ele não ia ver pronto.",
+   "livro": "1CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Crônicas 22",
+      "1 Crônicas 23",
+      "1 Crônicas 24",
+      "1 Crônicas 25",
+      "1 Crônicas 26",
+      "1 Crônicas 27",
+      "1 Crônicas 28",
+      "1 Crônicas 29"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 10 a 17",
+     "itens": [
+      {
+       "ref": "10",
+       "titulo": "O fim de Saul",
+       "texto": "O livro diz por que ele morreu: não buscou ao SENHOR (10:13-14)."
+      },
+      {
+       "ref": "11:1-9",
+       "titulo": "Davi rei",
+       "texto": "Todo Israel o unge em Hebrom, e ele toma Jerusalém."
+      },
+      {
+       "ref": "11:10-12:40",
+       "titulo": "Os valentes",
+       "texto": "Gente de todas as tribos se junta a Davi de coração inteiro (12:38)."
+      },
+      {
+       "ref": "13",
+       "titulo": "A primeira tentativa",
+       "texto": "A arca vai num carro de bois. Uzá a segura e morre."
+      },
+      {
+       "ref": "15",
+       "titulo": "A segunda tentativa",
+       "texto": "Desta vez os levitas a levam nos ombros, como a lei mandava (15:2) e (15:15)."
+      },
+      {
+       "ref": "16",
+       "titulo": "O cântico",
+       "texto": "Davi entrega um salmo a Asafe e aos cantores."
+      },
+      {
+       "ref": "17",
+       "titulo": "A promessa",
+       "texto": "Deus fará uma casa para Davi, um trono firme para sempre (17:12-14)."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-poco",
+     "legenda": "Três valentes trazem a Davi água do poço de Belém.",
+     "ref": "11:17-19"
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-arca",
+     "legenda": "Os levitas carregam a arca nos ombros até Jerusalém.",
+     "ref": "15:15"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 18 a 29",
+     "itens": [
+      {
+       "ref": "18-20",
+       "titulo": "As vitórias",
+       "texto": "Davi faz juízo e justiça a todo o povo (18:14)."
+      },
+      {
+       "ref": "21",
+       "titulo": "O censo",
+       "texto": "Davi conta o povo, erra e se arrepende."
+      },
+      {
+       "ref": "21:18-22:1",
+       "titulo": "A eira de Ornã",
+       "texto": "Deus responde com fogo, e Davi escolhe ali o lugar do templo."
+      },
+      {
+       "ref": "22",
+       "titulo": "Os materiais",
+       "texto": "Davi junta ferro, bronze, cedro, ouro e prata para o filho usar."
+      },
+      {
+       "ref": "23-26",
+       "titulo": "Os levitas",
+       "texto": "Turnos de sacerdotes, músicos, porteiros e tesoureiros."
+      },
+      {
+       "ref": "28",
+       "titulo": "A planta",
+       "texto": "Davi entrega o desenho do templo a Salomão (28:11)."
+      },
+      {
+       "ref": "29",
+       "titulo": "As ofertas e a oração",
+       "texto": "O povo dá com alegria, e Davi agradece."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-musicos",
+     "legenda": "Os levitas louvam com harpas, címbalos e trombetas.",
+     "ref": "25:1-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-planta",
+     "legenda": "Davi entrega a Salomão a planta do templo.",
+     "ref": "28:11-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Davi não construiu",
+     "paragrafos": [
+      "Deus disse que ele tinha derramado muito sangue nas guerras (22:8). O filho seria homem de paz (22:9). Davi não ficou amargo. Ele passou os últimos anos preparando tudo para outro terminar."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem servia no templo",
+     "colunas": [
+      "Grupo",
+      "Quantos",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Os que cuidavam da obra",
+       "24 mil",
+       "(23:4)"
+      ],
+      [
+       "Oficiais e juízes",
+       "6 mil",
+       "(23:4)"
+      ],
+      [
+       "Porteiros",
+       "4 mil",
+       "(23:5)"
+      ],
+      [
+       "Os que louvavam com instrumentos",
+       "4 mil",
+       "(23:5)"
+      ],
+      [
+       "Mestres de canto",
+       "288",
+       "(25:7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Crônicas 29:14"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma bênção mais antiga que o livro",
+     "texto": "Os levitas serviam, e os sacerdotes abençoavam o povo. Em 1979, em Ketef Hinom, em Jerusalém, foram achados dois rolinhos de prata com palavras parecidas com as de Números 6:24-26. A maioria os data de cerca de 600 a.C.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "templo-planejado"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Davi, o culto e o templo",
+     "livro": "1CH",
+     "parte": "temas",
+     "itens": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 1 Crônicas, no Panorama Bíblico",
+     "livro": "1CH",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "cena",
+     "de": "1CH-ofertas",
+     "legenda": "O povo traz ofertas com alegria para a casa de Deus.",
+     "ref": "29:6-9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "9:1-2",
+       "titulo": "Deus guarda os nomes",
+       "texto": "Gente esquecida pelo mundo está na lista."
+      },
+      {
+       "ref": "16:11",
+       "titulo": "Buscar ao SENHOR",
+       "texto": "É o verbo mais importante do livro."
+      },
+      {
+       "ref": "25:1",
+       "titulo": "O louvor é serviço",
+       "texto": "Cantar e tocar também era trabalho separado para Deus."
+      },
+      {
+       "ref": "29:14",
+       "titulo": "Dar do que se recebeu",
+       "texto": "A oferta começa com gratidão."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "1 Crônicas e o Novo Testamento",
+     "colunas": [
+      "Em 1 Crônicas",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(3:17-19)",
+       "Mateus 1:12",
+       "Zorobabel está na família de Jesus"
+      ],
+      [
+       "(17:13)",
+       "Hebreus 1:5",
+       "“Eu lhe serei por Pai”"
+      ],
+      [
+       "(17:14)",
+       "Lucas 1:32-33",
+       "Um reino que não tem fim"
+      ],
+      [
+       "(24:10)",
+       "Lucas 1:5",
+       "Zacarias, pai de João Batista, era do turno de Abias"
+      ],
+      [
+       "(29:9)",
+       "2 Coríntios 9:7",
+       "Deus ama quem dá com alegria"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com nomes",
+       "texto": "Cada um diz o nome de alguém que lhe ensinou a fé."
+      },
+      {
+       "ref": "13:7-10",
+       "titulo": "Leia a primeira viagem",
+       "texto": "A intenção era boa. O que faltou?"
+      },
+      {
+       "ref": "15:13-15",
+       "titulo": "Leia a segunda",
+       "texto": "O que Davi aprendeu?"
+      },
+      {
+       "ref": "29:10-14",
+       "titulo": "Leia a oração",
+       "texto": "Marque tudo o que Davi diz que é de Deus."
+      },
+      {
+       "titulo": "Feche com um plano",
+       "texto": "O que podemos preparar hoje para quem vem depois de nós?"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não pule as listas nem as leia inteiras em aula. Escolha uma parada, como a de Jabez, e explique por que os nomes importam.",
+      "A oração de Jabez não é fórmula para ficar rico. O texto diz que Deus atendeu aquele homem (4:10). Não promete o mesmo a quem repetir as palavras.",
+      "Crônicas deixa de fora o pecado de Davi com Bate-Seba. O livro não nega o que aconteceu. Quem leu primeiro já conhecia a história. Leia os dois livros juntos.",
+      "No censo, 21:1 fala de Satanás, e 2 Samuel 24:1 fala da ira de Deus. Mostre os dois textos com honestidade."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Davi não construiu o templo?",
+       "resposta": "Porque tinha derramado muito sangue nas guerras (22:8)."
+      },
+      {
+       "pergunta": "O que Davi entregou a Salomão?",
+       "resposta": "A planta do templo (28:11-12)."
+      },
+      {
+       "pergunta": "De quem Davi disse que vinha tudo?",
+       "resposta": "De Deus: “de tua mão te damos” (29:14)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Books of Samuel",
+   "url": "https://en.wikipedia.org/wiki/Books_of_Samuel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shiloh (biblical city)",
+   "url": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Dagon",
+   "url": "https://en.wikipedia.org/wiki/Dagon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Philistines",
+   "url": "https://en.wikipedia.org/wiki/Philistines"
+  },
+  {
+   "nome": "Wikipédia em inglês, Goliath",
+   "url": "https://en.wikipedia.org/wiki/Goliath"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gath (city)",
+   "url": "https://en.wikipedia.org/wiki/Gath_(city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sling (weapon)",
+   "url": "https://en.wikipedia.org/wiki/Sling_(weapon)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Khirbet Qeiyafa",
+   "url": "https://en.wikipedia.org/wiki/Khirbet_Qeiyafa"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ziklag",
+   "url": "https://en.wikipedia.org/wiki/Ziklag"
+  },
+  {
+   "nome": "Wikipédia em inglês, Witch of Endor",
+   "url": "https://en.wikipedia.org/wiki/Witch_of_Endor"
+  },
+  {
+   "nome": "Wikipédia em inglês, Beit She’an",
+   "url": "https://en.wikipedia.org/wiki/Beit_She%27an"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tel Dan stele",
+   "url": "https://en.wikipedia.org/wiki/Tel_Dan_stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, City of David (archaeological site)",
+   "url": "https://en.wikipedia.org/wiki/City_of_David_(archaeological_site)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Warren’s Shaft",
+   "url": "https://en.wikipedia.org/wiki/Warren%27s_Shaft"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gibeon (ancient city)",
+   "url": "https://en.wikipedia.org/wiki/Gibeon_(ancient_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Books of Chronicles",
+   "url": "https://en.wikipedia.org/wiki/Books_of_Chronicles"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ketef Hinnom scrolls",
+   "url": "https://en.wikipedia.org/wiki/Ketef_Hinnom_scrolls"
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "paginas": [
+  {
+   "titulo": "Cristo no Antigo Testamento",
+   "objetivo": "ver para onde os 39 livros apontam.",
+   "livro": "MAL",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Lucas 24:27"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Jesus abriu as Escrituras",
+     "paragrafos": [
+      "Depois de ressuscitar, Jesus caminhou com dois discípulos tristes. Começou por Moisés, passou pelos profetas e explicou o que falava dele (Lucas 24:25-27). Mais tarde, disse aos onze que a Lei, os profetas e os salmos falavam dele (Lucas 24:44)."
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Cristo em cada livro no e-book",
+     "texto": "Duas páginas mostram uma ligação para cada livro do Antigo Testamento.",
+     "paginas": [
+      "p150",
+      "p151"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: dois tipos de ligação",
+     "paragrafos": [
+      "Algumas ligações a própria Bíblia faz. Exemplos: o cordeiro da páscoa (1 Coríntios 5:7), a serpente de bronze (João 3:14-15), Jonas (Mateus 12:40), o rei no jumentinho (Mateus 21:4-5). Essas são firmes.",
+      "Outras são comparações que os cristãos fizeram depois. Exemplos: Neemias que reconstrói, Ester que arrisca a vida. Elas ajudam a lembrar, mas não têm o mesmo peso. Ao ensinar, diga de qual tipo é."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Cantares fala de Cristo como noivo da igreja",
+       "É uma leitura antiga. O livro canta o amor de um homem e uma mulher. Quem fala de Cristo e da igreja como noivos é Efésios 5:25-32"
+      ],
+      [
+       "As palavras de Lamentações 1:12 ecoam na crucificação",
+       "Quem fala ali é a cidade de Jerusalém (Lamentações 1:8,12). O Novo Testamento não aplica esse versículo à cruz"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Divida a turma em grupos. Cada grupo recebe um texto antigo e o texto do Novo Testamento que fala dele: Isaías 53:7 e Atos 8:32-35; Salmos 110:1 e Mateus 22:43-45; Zacarias 9:9 e Mateus 21:4-5. O grupo conta o que descobriu."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por onde Jesus começou a explicação?",
+       "resposta": "Por Moisés (Lucas 24:27)."
+      },
+      {
+       "pergunta": "De quem as Escrituras testemunham?",
+       "resposta": "De Jesus (João 5:39)."
+      },
+      {
+       "pergunta": "Toda comparação tem o mesmo peso?",
+       "resposta": "Não. Vale mais a que a própria Bíblia faz."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Quatrocentos anos",
+   "objetivo": "conhecer o tempo entre Malaquias e João Batista.",
+   "livro": "MAL",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a última promessa",
+     "paragrafos": [
+      "Malaquias termina com uma espera: Elias viria antes do dia do SENHOR (4:5-6). A página seguinte da nossa Bíblia já é Mateus. Entre as duas passaram perto de quatrocentos anos."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 1:17"
+    },
+    {
+     "tipo": "quadro",
+     "id": "intertestamentario"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O período entre os Testamentos no e-book",
+     "texto": "O grego, a tradução, Roma e a revolta dos macabeus.",
+     "paginas": [
+      "p152"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Foram anos sem nenhum profeta",
+       "A Bíblia não conta esses anos nem usa a palavra silêncio. Quando Jesus nasce, a profetisa Ana já servia no templo havia muito tempo (Lucas 2:36-37)"
+      ],
+      [
+       "Setenta sábios traduziram o Antigo Testamento",
+       "A história antiga fala em setenta e dois e trata só da Lei de Moisés. Os outros livros foram traduzidos depois. Os estudiosos duvidam de parte dessa história"
+      ],
+      [
+       "Roma domina a partir de 146",
+       "Roma tomou Jerusalém em 63 antes de Cristo"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A carta de Aristeias",
+     "texto": "Um escrito antigo, a Carta de Aristeias, conta que um rei do Egito chamou setenta e dois judeus para passar a Lei para o grego. Daí vem o nome Septuaginta, que quer dizer setenta.",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1MA-alexandre",
+     "legenda": "Alexandre espalha a língua grega. Desenho do estudo de 1 Macabeus.",
+     "ref": "1:1-9",
+     "livro": "1MA"
+    },
+    {
+     "tipo": "cena",
+     "de": "1MA-altar",
+     "legenda": "O templo é limpo e ganha um altar novo. Desenho do estudo de 1 Macabeus.",
+     "ref": "4:44-51",
+     "livro": "1MA"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus na festa da Dedicação",
+     "paragrafos": [
+      "A festa que nasceu ali aparece no Evangelho. Jesus andava no templo, no inverno, na festa da Dedicação (João 10:22-23)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 4:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: tempo completo",
+     "paragrafos": [
+      "Paulo diz que Deus enviou o Filho quando o tempo se completou (Gálatas 4:4). Ele não explica o porquê daquele tempo. A língua comum, as estradas e as sinagogas ajudaram o evangelho a correr. Isso é o que vemos na história, e não uma lista que a Bíblia dá."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com que promessa Malaquias termina?",
+       "resposta": "A vinda de Elias (4:5)."
+      },
+      {
+       "pergunta": "Quem cumpriu essa promessa?",
+       "resposta": "João Batista, no espírito e poder de Elias (Lucas 1:17)."
+      },
+      {
+       "pergunta": "Que festa Jesus viu no inverno?",
+       "resposta": "A da Dedicação (João 10:22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os grupos do tempo de Jesus",
+   "objetivo": "saber quem é quem nos Evangelhos.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o que eles criam",
+     "paragrafos": [
+      "Os saduceus diziam que não há ressurreição, nem anjo, nem espírito. Os fariseus criam em tudo isso (Atos 23:8). Os escribas ensinavam a Lei, e Jesus mandou guardar o que eles liam, mas não fazer o que eles faziam (23:2-3)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "grupos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os grupos judaicos no e-book",
+     "texto": "Nove grupos, com o que cada um queria.",
+     "paginas": [
+      "p153"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Simão era revolucionário antes de seguir Jesus",
+       "Está escrito só que ele era chamado “o Zelote” (Lucas 6:15). A palavra quer dizer zeloso. A Bíblia não conta o passado dele"
+      ],
+      [
+       "Os essênios estão nos Evangelhos",
+       "A Bíblia não fala deles. São conhecidos por outros livros antigos"
+      ],
+      [
+       "Todos os fariseus eram contra Jesus",
+       "Nicodemos era fariseu, foi ouvir Jesus e ajudou no enterro (João 3:1-2; 19:39)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Samaritanos",
+     "paragrafos": [
+      "Depois da queda de Samaria, o rei da Assíria pôs outros povos na terra (2 Reis 17:24). No tempo de Jesus, judeus e samaritanos não se davam (João 4:9). Mesmo assim, Jesus conversou com uma samaritana e pôs um samaritano como exemplo de amor (Lucas 10:33-37)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Publicanos e povo comum",
+     "paragrafos": [
+      "Os publicanos cobravam impostos para Roma. Mateus era um deles (9:9). E o povo simples ouvia Jesus com prazer (Marcos 12:37)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Atos 23:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça cartões com o nome de cada grupo. Leia uma frase: “não creio na ressurreição”, “cobro impostos para Roma”, “copio e ensino a Lei”. A turma levanta o cartão certo."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem negava a ressurreição?",
+       "resposta": "Os saduceus (22:23)."
+      },
+      {
+       "pergunta": "Quem se juntou aos fariseus contra Jesus?",
+       "resposta": "Os herodianos (Marcos 3:6)."
+      },
+      {
+       "pergunta": "Que fariseu ajudou a enterrar Jesus?",
+       "resposta": "Nicodemos (João 19:39)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os sete livros a mais",
+   "objetivo": "entender por que há duas listas no Antigo Testamento.",
+   "livro": "MAL",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "Antes de tudo",
+     "paragrafos": [
+      "Esta página é só para estudo. Os sete livros não estão na nossa Bíblia. Aqui explicamos o que eles são, com respeito por quem os lê na igreja."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "canon"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Bíblia católica e protestante no e-book",
+     "texto": "Uma página conta a história. A outra apresenta os sete livros.",
+     "paginas": [
+      "p154",
+      "p155"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Jerônimo traduziu a Bíblia perto de 450",
+       "A própria página diz 400 logo abaixo. O trabalho começou em 382"
+      ],
+      [
+       "A Septuaginta do ano 250 já tinha os livros a mais",
+       "Naquele tempo se traduzia a Lei. Vários dos sete livros foram escritos depois disso"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os sete livros, em poucas palavras",
+     "colunas": [
+      "Livro",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Tobias",
+       "Uma família fiel longe de casa"
+      ],
+      [
+       "Judite",
+       "Uma viúva corajosa numa cidade cercada"
+      ],
+      [
+       "Sabedoria",
+       "Um poema sobre o justo e a sabedoria"
+      ],
+      [
+       "Eclesiástico",
+       "Conselhos de um mestre de Jerusalém. Não é o mesmo que Eclesiastes"
+      ],
+      [
+       "Baruque",
+       "Orações e consolo ligados ao exílio"
+      ],
+      [
+       "1 Macabeus",
+       "A revolta contra o rei Antíoco"
+      ],
+      [
+       "2 Macabeus",
+       "A mesma época, contada de outro jeito"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/TOB",
+       "nome": "Tobias, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/JDT",
+       "nome": "Judite, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/WIS",
+       "nome": "Sabedoria, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/SIR",
+       "nome": "Eclesiástico, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/BAR",
+       "nome": "Baruque, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/1MA",
+       "nome": "1 Macabeus, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      },
+      {
+       "para": "/panorama/aprofundar/2MA",
+       "nome": "2 Macabeus, estudo à parte",
+       "texto": "Para conhecer. Não faz parte dos 66 livros."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Continue no último capítulo",
+     "paragrafos": [
+      "A história completa está no fim do livro, no capítulo “Os livros que ficaram fora da Bíblia”."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Romanos 3:1-2"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos livros tem o Antigo Testamento na nossa Bíblia?",
+       "resposta": "Trinta e nove."
+      },
+      {
+       "pergunta": "O Novo Testamento muda?",
+       "resposta": "Não. São os mesmos vinte e sete."
+      },
+      {
+       "pergunta": "A quem foram confiadas as palavras de Deus?",
+       "resposta": "Aos judeus (Romanos 3:1-2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um só Deus: Pai, Filho e Espírito Santo",
+   "objetivo": "ler o que a Bíblia diz antes de abrir o Novo Testamento.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Deuteronômio 6:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito",
+     "paragrafos": [
+      "Há um só Deus (Deuteronômio 6:4). O Pai é Deus (1 Coríntios 8:6). A Palavra era Deus e se fez carne (João 1:1,14). Mentir ao Espírito Santo é mentir a Deus (Atos 5:3-4). Os três aparecem juntos no batismo de Jesus (3:16-17)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "trindade"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 28:19"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A Trindade no e-book",
+     "texto": "O escudo antigo, os versículos e os erros mais comuns.",
+     "paginas": [
+      "p156",
+      "p157"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A palavra e a verdade",
+     "paragrafos": [
+      "A palavra Trindade não está na Bíblia. Ela junta, em um nome só, o que os textos dizem. Quando ensinar, comece pelos textos, e não pela palavra."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O desenho explica a Trindade",
+       "O desenho resume, mas não explica Deus. A Bíblia mostra o Pai, o Filho e o Espírito, e pede fé e adoração"
+      ],
+      [
+       "O Pai planeja, o Filho redime e o Espírito aplica",
+       "É um resumo de Efésios 1:3-14. Na Bíblia, os três agem juntos: o Pai ressuscita o Filho (Atos 2:32), e o Espírito também dá vida (Romanos 8:11)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Três erros antigos",
+     "texto": "Modalismo, triteísmo e arianismo são nomes que a igreja antiga deu a ideias que ela recusou. O arianismo dizia que o Filho foi criado. Foi esse o assunto principal do Concílio de Niceia, em 325.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia o batismo de Jesus (3:16-17). Um aluno diz onde está o Filho, outro onde está o Espírito, outro de quem é a voz. Não use comparações com ovo ou água: elas ensinam errado sem querer."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Coríntios 13:14"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos deuses há?",
+       "resposta": "Um só (Deuteronômio 6:4)."
+      },
+      {
+       "pergunta": "Onde os três aparecem juntos?",
+       "resposta": "No batismo de Jesus (3:16-17)."
+      },
+      {
+       "pergunta": "Em nome de quem batizamos?",
+       "resposta": "Do Pai, do Filho e do Espírito Santo (28:19)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Septuagint",
+   "url": "https://en.wikipedia.org/wiki/Septuagint"
+  },
+  {
+   "nome": "Wikipédia em inglês, Letter of Aristeas",
+   "url": "https://en.wikipedia.org/wiki/Letter_of_Aristeas"
+  },
+  {
+   "nome": "Wikipédia em inglês, First Council of Nicaea",
+   "url": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+  }
+ ]
+}

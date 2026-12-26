@@ -1,0 +1,1133 @@
+{
+ "paginas": [
+  {
+   "titulo": "O novo rei",
+   "objetivo": "saber como Salomão chegou ao trono e em que livros está a história dele.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 1",
+      "1 Reis 2"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois livros, um rei",
+     "paragrafos": [
+      "Os capítulos 1 a 11 de 1 Reis e 1 a 9 de 2 Crônicas contam o reinado de Salomão. Reis mostra a sabedoria e também a queda. Crônicas fala quase só do templo e não conta a queda. Leia os dois."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: uma disputa em casa",
+     "paragrafos": [
+      "Davi está velho. Adonias, o filho mais velho que restava, diz: “Eu reinarei” (1:5). O pai nunca o tinha corrigido (1:6). Bate-Seba e o profeta Natã lembram a Davi a promessa de que o rei seria Salomão (1:11-13,24-27)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-mula",
+     "legenda": "Salomão vai na mula do rei até Giom, e Zadoque o unge.",
+     "ref": "1:38-40"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos conselhos de Davi",
+     "itens": [
+      {
+       "ref": "2:2",
+       "titulo": "Ser firme",
+       "texto": "“Esforça-te, e sê homem.”"
+      },
+      {
+       "ref": "2:3",
+       "titulo": "Guardar a palavra",
+       "texto": "Andar nos caminhos do SENHOR, como está na lei de Moisés."
+      },
+      {
+       "ref": "2:4",
+       "titulo": "Lembrar a promessa",
+       "texto": "Se os filhos andarem com verdade, não vai faltar rei da família."
+      },
+      {
+       "ref": "2:10-12",
+       "titulo": "A morte de Davi",
+       "texto": "Ele reinou quarenta anos, e o trono de Salomão ficou firme."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um começo com sangue",
+     "paragrafos": [
+      "Davi também pede que Salomão trate dos casos de Joabe e de Simei (2:5-9). Salomão manda matar os dois e também Adonias (2:24-25,34,46). O texto dá as razões políticas e de justiça, mas não esconde a dureza. O reino da paz começou com mortes."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-templo",
+     "legenda": "A glória do SENHOR enche o templo que Salomão construiu.",
+     "ref": "8:10-11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Do auge à divisão",
+     "paragrafos": [
+      "O livro começa com Davi velho e Salomão no trono. O reino está unido, rico e em paz. Termina uns cento e vinte anos depois, com dois reinos separados e um rei morto em batalha.",
+      "No meio do livro, a atenção muda. Os reis falham, e Deus fala pelos profetas. O maior deles é Elias."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 8:27"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Salomão",
+       "(1:1-11:43)",
+       "Sabedoria, templo, riqueza e queda"
+      ],
+      [
+       "Dois reinos",
+       "(12:1-16:34)",
+       "A divisão e os primeiros reis"
+      ],
+      [
+       "Elias e Acabe",
+       "(17:1-22:53)",
+       "O profeta enfrenta o rei e Baal"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como o livro julga um rei",
+     "paragrafos": [
+      "Ele não pergunta se o rei foi rico ou se venceu guerras. Pergunta se o coração dele foi inteiro com Deus (11:4). Acabe reinou vinte e dois anos e construiu cidades (22:39), mas o livro o lembra pelo mal que fez (16:30)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz o nome do autor. A tradição judaica o atribui a Jeremias. O texto cita livros mais antigos que não temos mais, como o das crônicas dos reis de Israel (22:39).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrito?",
+     "texto": "Em hebraico, 1 e 2 Reis eram um livro só. Muitos estudiosos pensam numa primeira versão no fim do século 7 a.C. e na forma final em meados do século 6 a.C., durante o exílio.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "1 Reis no Panorama Bíblico",
+     "livro": "1KI",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a troca de reis",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O reinado de Salomão no e-book",
+     "texto": "Esta página traz a vida de Salomão e compara os três reis.",
+     "paginas": [
+      "p72"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Saul foi escolhido pelo povo, e não por Deus",
+       "O SENHOR escolheu Saul, e o povo o aclamou (1 Samuel 9:17; 10:24)"
+      ],
+      [
+       "Saul não se arrependeu",
+       "Ele disse “Pequei”, mas continuou perseguindo Davi (1 Samuel 26:21)"
+      ],
+      [
+       "Saul ficou sem sucessor na família",
+       "Is-Bosete, filho dele, reinou dois anos sobre as tribos do norte (2 Samuel 2:10)"
+      ],
+      [
+       "As mulheres e concubinas eram estrangeiras",
+       "Havia muitas estrangeiras (11:1). O texto não diz que todas eram"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/1KI",
+       "nome": "1 Reis, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/2CH",
+       "nome": "2 Crônicas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/1KI",
+       "nome": "Mapa de 1 Reis",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/2CH",
+       "nome": "Mapa de 2 Crônicas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem queria ser rei no lugar de Salomão?",
+       "resposta": "Adonias (1:5)."
+      },
+      {
+       "pergunta": "Quem ungiu Salomão?",
+       "resposta": "Zadoque, o sacerdote (1:39)."
+      },
+      {
+       "pergunta": "Quanto tempo Salomão reinou?",
+       "resposta": "Quarenta anos (11:42)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O pedido certo",
+   "objetivo": "ver o que Salomão pediu e o que recebeu.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 3",
+      "1 Reis 4",
+      "2 Crônicas 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-sonho",
+     "legenda": "Em Gibeão, Deus aparece a Salomão num sonho e diz que ele pode pedir.",
+     "ref": "3:5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 3:9"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que pediu e o que ganhou",
+     "colunas": [
+      "Ponto",
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Não pediu",
+       "Vida longa, riquezas ou a morte dos inimigos",
+       "(3:11)"
+      ],
+      [
+       "Pediu",
+       "Entendimento para julgar o povo",
+       "(3:9)"
+      ],
+      [
+       "Ganhou",
+       "Um coração sábio e entendido",
+       "(3:12)"
+      ],
+      [
+       "Ganhou sem pedir",
+       "Riquezas e glória",
+       "(3:13)"
+      ],
+      [
+       "Com condição",
+       "Vida longa, se andasse nos caminhos de Deus",
+       "(3:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: um coração que ouve",
+     "paragrafos": [
+      "Salomão diz que é “um tenro jovem”, que não sabe entrar nem sair (3:7). Ele já era adulto e casado. É um jeito humilde de dizer que o trabalho é maior do que ele. O pedido é para servir ao povo, e não para brilhar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-sabedoria",
+     "legenda": "A mãe de verdade prefere perder o filho a vê-lo morrer.",
+     "ref": "3:24-27"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: as duas mães",
+     "paragrafos": [
+      "As duas dizem que o menino vivo é seu. O rei manda buscar uma espada. A mãe verdadeira pede que o deem à outra, mas vivo (3:26). O amor mostrou quem era a mãe. Israel viu que a sabedoria do rei vinha de Deus (3:28)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Já havia um aviso",
+     "paragrafos": [
+      "No mesmo capítulo do pedido, Salomão se casa com a filha do Faraó, para fazer aliança (3:1), e sacrifica nos altos (3:3). Deus o abençoa, mas a rachadura já aparece."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 4:25"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a sabedoria de Salomão",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O pedido em 2 Crônicas, no Panorama Bíblico",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Cada um escreve o que pediria se Deus lhe dissesse para pedir. Depois leia (3:9-13) e (Tiago 1:5). Pergunte: o meu pedido é para mim ou para servir melhor?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Salomão pediu?",
+       "resposta": "Um coração com entendimento para julgar o povo (3:9)."
+      },
+      {
+       "pergunta": "Como ele descobriu a mãe verdadeira?",
+       "resposta": "Ela preferiu dar o filho a deixá-lo morrer (3:26-27)."
+      },
+      {
+       "pergunta": "De onde vinha a sabedoria dele?",
+       "resposta": "De Deus (3:28; 4:29)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A casa do SENHOR",
+   "objetivo": "conhecer o templo e o que cada parte queria dizer.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 5",
+      "1 Reis 6",
+      "1 Reis 7",
+      "2 Crônicas 2",
+      "2 Crônicas 3",
+      "2 Crônicas 4"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-cedros",
+     "legenda": "A madeira do Líbano desce até o mar e vai em jangadas.",
+     "ref": "5:8-9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Do plano à obra",
+     "itens": [
+      {
+       "ref": "5:1-6",
+       "titulo": "O acordo com Hirão",
+       "texto": "O rei de Tiro foi amigo de Davi e manda cedro."
+      },
+      {
+       "ref": "5:13-18",
+       "titulo": "Os trabalhadores",
+       "texto": "Trinta mil vão ao Líbano em turnos, e muitos cortam e carregam pedra."
+      },
+      {
+       "ref": "6:1",
+       "titulo": "O começo",
+       "texto": "No quarto ano de Salomão, quatrocentos e oitenta anos depois da saída do Egito."
+      },
+      {
+       "ref": "6:7",
+       "titulo": "Uma obra em silêncio",
+       "texto": "As pedras chegavam prontas, e não se ouvia martelo na casa."
+      },
+      {
+       "ref": "6:11-13",
+       "titulo": "O recado no meio da obra",
+       "texto": "Deus vai morar com o povo, se o rei andar nos mandamentos."
+      },
+      {
+       "ref": "6:38",
+       "titulo": "O fim",
+       "texto": "Sete anos depois, a casa está pronta."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O templo em números",
+     "colunas": [
+      "Parte",
+      "Medida ou tempo",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Comprimento",
+       "60 côvados",
+       "(6:2)"
+      ],
+      [
+       "Largura",
+       "20 côvados",
+       "(6:2)"
+      ],
+      [
+       "Altura",
+       "30 côvados",
+       "(6:2)"
+      ],
+      [
+       "As duas colunas",
+       "Jaquim e Boaz",
+       "(7:21)"
+      ],
+      [
+       "Construção",
+       "Sete anos, e as pedras já vinham prontas",
+       "(6:7) e (6:38)"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Do tabernáculo ao templo",
+     "colunas": [
+      "Ponto",
+      "Tabernáculo",
+      "Templo"
+     ],
+     "linhas": [
+      [
+       "Quem mandou fazer",
+       "Deus, a Moisés (Êxodo 25:8-9)",
+       "Deus, a Davi, para Salomão fazer (1 Crônicas 28:10-12)"
+      ],
+      [
+       "Material",
+       "Cortinas e tábuas (Êxodo 26:1,15)",
+       "Pedra, cedro e ouro (6:7,9,21-22)"
+      ],
+      [
+       "Tamanho do lugar santíssimo",
+       "Não vem escrito, mas a conta das tábuas leva a dez côvados",
+       "Vinte côvados de cada lado (6:20)"
+      ],
+      [
+       "Mudava de lugar?",
+       "Sim (Êxodo 40:36)",
+       "Não. Ficava no monte Moriá (2 Crônicas 3:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-querubins",
+     "legenda": "No lugar santíssimo, as asas dos dois querubins iam de parede a parede.",
+     "ref": "6:23-28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem fez as peças de bronze?",
+     "paragrafos": [
+      "Um artesão também chamado Hirão, filho de uma viúva da tribo de Naftali e de um homem de Tiro (7:13-14). Não é o rei. Ele fez as duas colunas, Jaquim e Boaz (7:21), e o grande tanque sobre doze bois (7:23-25)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um lugar com memória",
+     "paragrafos": [
+      "O monte Moriá aparece antes, na história de Abraão e Isaque (Gênesis 22:2). Depois ali foi a eira onde a praga parou (1 Crônicas 21:18-28). Só Crônicas junta tudo e diz que o templo foi feito nesse lugar (3:1)."
+     ],
+     "livro": "2CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A casa do rei",
+     "paragrafos": [
+      "Salomão gastou sete anos no templo (6:38) e treze anos no próprio palácio (7:1). O livro põe os dois números lado a lado e não comenta."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Há restos do templo de Salomão?",
+     "texto": "Até hoje nenhum foi identificado. Não se fazem escavações no monte do templo, por motivos religiosos e políticos. O que sabemos dele vem quase todo da Bíblia. Os estudiosos discutem a data e o tamanho da construção.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o templo",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Marque no chão da sala, com fita, um pedaço da largura do templo: vinte côvados são uns nove metros. Pergunte: por que tanto cuidado com as medidas? Depois leia (1 Coríntios 3:16) e pergunte onde Deus mora hoje."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos anos durou a obra do templo?",
+       "resposta": "Sete (6:38)."
+      },
+      {
+       "pergunta": "Em que monte ele foi feito?",
+       "resposta": "No monte Moriá (2 Crônicas 3:1)."
+      },
+      {
+       "pergunta": "O que havia no lugar santíssimo?",
+       "resposta": "A arca, debaixo das asas dos querubins (6:19; 8:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A glória de Deus",
+   "objetivo": "acompanhar a festa e a oração da dedicação.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Crônicas 5",
+      "2 Crônicas 6",
+      "2 Crônicas 7",
+      "1 Reis 8"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-templo",
+     "legenda": "A nuvem enche a casa do SENHOR.",
+     "ref": "5:13-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a nuvem",
+     "paragrafos": [
+      "Os levitas cantam a uma só voz: ele é bom, a sua misericórdia é para sempre. Então a casa se enche da nuvem, e os sacerdotes não conseguem ficar de pé para servir (5:13-14). Tinha sido assim no tabernáculo (Êxodo 40:34-35)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 8:27"
+    },
+    {
+     "tipo": "quadro",
+     "id": "templo-salomao"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 9",
+     "itens": [
+      {
+       "ref": "1",
+       "titulo": "O pedido em Gibeão",
+       "texto": "Salomão pede sabedoria e conhecimento para dirigir o povo (1:10)."
+      },
+      {
+       "ref": "2",
+       "titulo": "O acordo com Tiro",
+       "texto": "Vêm madeira do Líbano e um mestre de obras."
+      },
+      {
+       "ref": "3-4",
+       "titulo": "A construção",
+       "texto": "O lugar é o monte Moriá, na eira que Davi preparou (3:1)."
+      },
+      {
+       "ref": "5",
+       "titulo": "A música e a nuvem",
+       "texto": "Cantores e trombetas soam como uma só voz (5:13)."
+      },
+      {
+       "ref": "6",
+       "titulo": "A oração",
+       "texto": "Salomão se ajoelha diante de todos (6:13)."
+      },
+      {
+       "ref": "7",
+       "titulo": "O fogo e a resposta",
+       "texto": "Deus aceita a casa e avisa: tudo depende da fidelidade."
+      },
+      {
+       "ref": "8-9",
+       "titulo": "A fama",
+       "texto": "A rainha de Sabá fica admirada."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Salomão pediu na oração",
+     "colunas": [
+      "Quando...",
+      "O pedido",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Alguém pecar contra o próximo",
+       "Que Deus julgue com justiça",
+       "(6:22-23)"
+      ],
+      [
+       "O povo perder uma guerra",
+       "Que Deus perdoe e traga de volta",
+       "(6:24-25)"
+      ],
+      [
+       "Faltar chuva",
+       "Que Deus ensine o caminho e mande chuva",
+       "(6:26-27)"
+      ],
+      [
+       "Houver fome ou doença",
+       "Que Deus ouça cada um",
+       "(6:28-30)"
+      ],
+      [
+       "Vier um estrangeiro",
+       "Que Deus o atenda",
+       "(6:32-33)"
+      ],
+      [
+       "O povo for levado cativo",
+       "Que Deus ouça lá de longe",
+       "(6:36-39)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A promessa de 7:14 no lugar certo",
+     "paragrafos": [
+      "Deus responde à oração. O versículo fala de seca, gafanhotos e doença sobre a terra de Israel (7:13). A promessa foi feita àquele povo, daquele templo. O que ela mostra de Deus continua verdadeiro: ele ouve quem se humilha e se converte."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma casa que não prende Deus",
+     "paragrafos": [
+      "Salomão sabe que o céu não pode conter Deus (6:18). O templo não era uma caixa para guardá-lo. Era o lugar que Deus escolheu para o povo orar e ser ouvido (6:20-21)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-gloria",
+     "legenda": "Fogo desce do céu, e o povo se curva até o chão.",
+     "ref": "7:1-3"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A resposta de Deus",
+     "itens": [
+      {
+       "ref": "7:12",
+       "titulo": "Ele ouviu",
+       "texto": "Deus aparece a Salomão de noite."
+      },
+      {
+       "ref": "7:13-14",
+       "titulo": "O caminho de volta",
+       "texto": "Humilhar-se, orar, buscar a face dele e deixar o mau caminho."
+      },
+      {
+       "ref": "7:17-18",
+       "titulo": "Uma promessa",
+       "texto": "Se Salomão andar como Davi, o trono vai ficar firme."
+      },
+      {
+       "ref": "7:19-22",
+       "titulo": "Um aviso",
+       "texto": "Se servirem a outros deuses, a casa vai ser derrubada."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O aviso se cumpriu",
+     "paragrafos": [
+      "O templo foi queimado pelos babilônios (2 Reis 25:8-9). O prédio não protegia quem abandonava o Dono da casa. Jeremias disse isso à porta do templo (Jeremias 7:4,14)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "2 Crônicas no Panorama Bíblico",
+     "livro": "2CH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o templo",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler o texto do e-book",
+     "paragrafos": [
+      "Ele cita (7:14) como marco também para os cristãos. A promessa de sarar a terra foi feita a Israel, sobre aquele templo. Para nós, ela mostra como Deus recebe quem se humilha e volta."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Divida a turma em grupos. Cada um lê um pedido da oração (6:22-40) e conta aos outros: em que situação se ora assim? Termine com uma oração em que cada grupo faz o seu pedido."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que encheu o templo?",
+       "resposta": "A nuvem, a glória do SENHOR (5:13-14)."
+      },
+      {
+       "pergunta": "Deus cabe no templo?",
+       "resposta": "Não. Nem os céus o podem conter (6:18)."
+      },
+      {
+       "pergunta": "O que o povo devia fazer para ser perdoado?",
+       "resposta": "Humilhar-se, orar, buscar a Deus e deixar os maus caminhos (7:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Riqueza e fama",
+   "objetivo": "ver o auge do reino e o preço dele.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 9",
+      "1 Reis 10",
+      "2 Crônicas 8",
+      "2 Crônicas 9"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-rainha",
+     "legenda": "A rainha de Sabá chega com camelos, especiarias, ouro e pedras preciosas.",
+     "ref": "10:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: ela veio para provar",
+     "paragrafos": [
+      "A rainha ouve falar de Salomão por causa do nome do SENHOR e vem com perguntas difíceis (10:1). Ele responde a todas (10:3). Ela diz que não lhe contaram nem a metade (10:7) e bendiz o SENHOR (10:9)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 10:9"
+    },
+    {
+     "tipo": "quadro",
+     "id": "salomao"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O reino por dentro",
+     "colunas": [
+      "O que havia",
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Ouro",
+       "Seiscentos e sessenta e seis talentos num ano",
+       "(10:14)"
+      ],
+      [
+       "Navios",
+       "A frota voltava de três em três anos com ouro, prata, marfim e animais",
+       "(10:22)"
+      ],
+      [
+       "Carros",
+       "Mil e quatrocentos carros e doze mil cavaleiros",
+       "(10:26)"
+      ],
+      [
+       "Cidades fortes",
+       "Hazor, Megido e Gezer",
+       "(9:15)"
+      ],
+      [
+       "Trabalho obrigatório",
+       "Para o templo, o palácio, o muro e as cidades",
+       "(9:15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a riqueza tinha um peso",
+     "paragrafos": [
+      "O povo comia, bebia e se alegrava (4:20). Mas também havia tributo e trabalho obrigatório (5:13-14; 9:15). Quando Salomão morre, o povo pede ao filho que alivie o jugo pesado (12:4). Era o que Samuel tinha avisado sobre os reis (1 Samuel 8:11-18)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Onde ficava Sabá?",
+     "texto": "Muitos historiadores ligam o reino de Sabá ao povo dos sabeus, no sul da Arábia, no atual Iêmen, região conhecida pelo incenso. Na Etiópia há outra tradição sobre a rainha. A Bíblia não diz o nome dela.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A rainha se casou com Salomão?",
+     "paragrafos": [
+      "A Bíblia não diz. O texto conta que Salomão lhe deu o que ela pediu, e ela voltou para a terra dela com os servos (10:13)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Alguém maior do que Salomão",
+     "paragrafos": [
+      "Jesus lembrou esta visita: a rainha do sul veio dos confins da terra ouvir Salomão, e ali estava alguém maior do que ele (Mateus 12:42)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a rainha de Sabá",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "A rainha em 2 Crônicas, no Panorama Bíblico",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: a rainha viajou muito para ouvir sabedoria. Até onde eu vou para ouvir a Palavra? O que os de fora veem quando visitam a nossa igreja?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que a rainha de Sabá veio?",
+       "resposta": "Para provar Salomão com perguntas difíceis (10:1)."
+      },
+      {
+       "pergunta": "A quem ela bendisse?",
+       "resposta": "Ao SENHOR, Deus de Salomão (10:9)."
+      },
+      {
+       "pergunta": "Quem é maior do que Salomão?",
+       "resposta": "Jesus (Mateus 12:42)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O coração dividido",
+   "objetivo": "entender como o homem mais sábio caiu.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 11"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 11:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como ele caiu",
+     "paragrafos": [
+      "A lei dizia que o rei não devia juntar muitos cavalos, muitas mulheres nem muita prata e ouro (Deuteronômio 17:16-17). Salomão juntou as três coisas (10:26-27) e (11:3). A queda não veio num dia. Ela veio aos poucos, na velhice (11:4)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que a lei pedia ao rei e o que Salomão fez",
+     "colunas": [
+      "A lei (Deuteronômio 17)",
+      "Salomão"
+     ],
+     "linhas": [
+      [
+       "Não juntar muitos cavalos nem voltar ao Egito por eles (Deuteronômio 17:16)",
+       "Trazia cavalos do Egito (10:26,28)"
+      ],
+      [
+       "Não ter muitas mulheres, para o coração não se desviar (Deuteronômio 17:17)",
+       "Setecentas esposas e trezentas concubinas (11:3)"
+      ],
+      [
+       "Não juntar muita prata e ouro (Deuteronômio 17:17)",
+       "A prata não era de estima, de tanta que havia (10:21,27)"
+      ],
+      [
+       "Ler a lei todos os dias (Deuteronômio 17:18-19)",
+       "Não guardou o que o SENHOR lhe tinha mandado (11:10)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A queda passo a passo",
+     "itens": [
+      {
+       "ref": "11:1-2",
+       "titulo": "Ama muitas mulheres",
+       "texto": "Elas vêm de povos com outros deuses."
+      },
+      {
+       "ref": "11:4",
+       "titulo": "O coração se inclina",
+       "texto": "Isso acontece na velhice."
+      },
+      {
+       "ref": "11:7-8",
+       "titulo": "Constrói altares",
+       "texto": "Faz lugares de culto a Camos e a Moloque diante de Jerusalém."
+      },
+      {
+       "ref": "11:9-13",
+       "titulo": "Deus fala",
+       "texto": "O reino vai ser rasgado, mas não nos dias dele, por amor de Davi."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A culpa foi das mulheres?",
+     "paragrafos": [
+      "O texto diz que elas inclinaram o coração dele (11:4). Mas a ira de Deus é contra Salomão, porque ele foi avisado duas vezes (11:9-10). Quem escolheu e quem construiu os altares foi o rei."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 11",
+     "itens": [
+      {
+       "ref": "1-2",
+       "titulo": "O trono",
+       "texto": "Adonias tenta ser rei (1:5). Davi manda ungir Salomão e lhe dá os últimos conselhos (2:2-3)."
+      },
+      {
+       "ref": "3:5-15",
+       "titulo": "O pedido",
+       "texto": "Deus diz: pede o que queres. Salomão pede um coração que saiba julgar."
+      },
+      {
+       "ref": "3:16-28",
+       "titulo": "As duas mulheres",
+       "texto": "Duas mães disputam um bebê. Salomão descobre a verdadeira pelo amor dela."
+      },
+      {
+       "ref": "5-7",
+       "titulo": "A construção",
+       "texto": "O templo leva sete anos (6:38). O palácio leva treze (7:1)."
+      },
+      {
+       "ref": "8",
+       "titulo": "A dedicação",
+       "texto": "A arca entra, a nuvem enche a casa, e Salomão ora."
+      },
+      {
+       "ref": "9-10",
+       "titulo": "A fama",
+       "texto": "A rainha de Sabá vem de longe com perguntas difíceis."
+      },
+      {
+       "ref": "11",
+       "titulo": "A queda",
+       "texto": "O coração de Salomão se divide, e Deus anuncia que o reino também vai se dividir (11:11)."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-sabedoria",
+     "legenda": "As duas mães diante de Salomão.",
+     "ref": "3:24-27"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 3:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma oração com lugar para todos",
+     "paragrafos": [
+      "Salomão sabe que Deus não cabe numa casa (8:27). Mesmo assim, pede que ele ouça quem orar voltado para lá. Pede também pelo estrangeiro que vier de longe (8:41-43)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Salomão se arrependeu?",
+     "paragrafos": [
+      "A Bíblia não conta. 1 Reis 11 termina com a morte dele. Muitos leem Eclesiastes como a voz de um rei que olhou para trás e viu que tudo passa. É uma leitura antiga, e não uma informação do texto."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A promessa continua",
+     "paragrafos": [
+      "Deus deixa uma tribo para que Davi tenha uma lâmpada em Jerusalém (11:36). O rei falhou. A promessa feita a Davi não falhou."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a queda",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 1 Reis, no Panorama Bíblico",
+     "livro": "1KI",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (3:9) e depois (11:4). Pergunte: o que aconteceu entre um versículo e outro? Uma pessoa sábia pode se perder? O que me ajuda a chegar ao fim com o coração inteiro?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que desviou o coração de Salomão?",
+       "resposta": "O amor a mulheres que serviam a outros deuses (11:1-4)."
+      },
+      {
+       "pergunta": "O que Deus disse que faria com o reino?",
+       "resposta": "Que o rasgaria da mão do filho dele (11:11-12)."
+      },
+      {
+       "pergunta": "Por que uma tribo ficou com a família de Davi?",
+       "resposta": "Por amor de Davi e de Jerusalém (11:13)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Books of Kings",
+   "url": "https://en.wikipedia.org/wiki/Books_of_Kings"
+  },
+  {
+   "nome": "Wikipédia em inglês, Solomon’s Temple",
+   "url": "https://en.wikipedia.org/wiki/Solomon%27s_Temple"
+  },
+  {
+   "nome": "Wikipédia em inglês, Queen of Sheba",
+   "url": "https://en.wikipedia.org/wiki/Queen_of_Sheba"
+  }
+ ]
+}

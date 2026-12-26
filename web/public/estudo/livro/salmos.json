@@ -1,0 +1,1788 @@
+{
+ "paginas": [
+  {
+   "titulo": "O livro dos cânticos",
+   "objetivo": "saber o que é o livro de Salmos e como ele está montado.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 1",
+      "Salmos 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-arvore",
+     "legenda": "Quem medita na lei do SENHOR é como árvore junto às águas.",
+     "ref": "1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um livro para orar e cantar",
+     "paragrafos": [
+      "Salmos reúne 150 orações e cânticos. Há festa, medo, raiva, culpa, saudade e gratidão. Nos outros livros, muitas vezes Deus fala ao povo. Aqui, na maior parte, é o povo que fala com Deus."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 1:1-3"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cinco livros dentro de um",
+     "colunas": [
+      "Livro",
+      "Salmos",
+      "Como termina"
+     ],
+     "linhas": [
+      [
+       "Primeiro",
+       "1 a 41",
+       "(41:13)"
+      ],
+      [
+       "Segundo",
+       "42 a 72",
+       "(72:18-20)"
+      ],
+      [
+       "Terceiro",
+       "73 a 89",
+       "(89:52)"
+      ],
+      [
+       "Quarto",
+       "90 a 106",
+       "(106:48)"
+      ],
+      [
+       "Quinto",
+       "107 a 150",
+       "(150:1-6)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Por que cinco livros?",
+     "texto": "Os organizadores provavelmente imitaram os cinco livros da lei de Moisés. Cada parte termina com um louvor a Deus.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Nomes nos títulos",
+     "colunas": [
+      "Nome",
+      "Quantos salmos",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "Davi",
+       "73",
+       "(23:1)"
+      ],
+      [
+       "Asafe",
+       "12",
+       "(73:1)"
+      ],
+      [
+       "Filhos de Coré",
+       "11",
+       "(42:1)"
+      ],
+      [
+       "Salomão",
+       "2",
+       "(127:1)"
+      ],
+      [
+       "Moisés",
+       "1",
+       "(90:1)"
+      ],
+      [
+       "Hemã e Etã",
+       "1 cada",
+       "(88:1; 89:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma conta que se repete",
+     "paragrafos": [
+      "O Salmo 88 traz no título os filhos de Coré e também Hemã. Por isso, ele entra nas duas contas da tabela."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Davi escreveu todos os 73?",
+     "texto": "A tradição entende que sim. Muitos estudiosos de hoje pensam que os títulos ligam os salmos a pessoas conhecidas, sem garantir o autor.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Números diferentes em outras Bíblias",
+     "texto": "A tradução grega antiga junta e divide alguns salmos de outro modo. Por isso, o nosso Salmo 23 aparece como 22 em alguns textos católicos e ortodoxos.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "autores-salmos"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A porta de entrada",
+     "paragrafos": [
+      "Os dois primeiros salmos abrem o livro. O primeiro mostra dois caminhos: o de quem medita na lei e o de quem anda com os maus (1:1-6). O segundo mostra o Rei que Deus pôs em Sião (2:6-7). Vida com a Palavra e esperança no Rei: é disso que o livro inteiro vai cantar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Salmos vem aqui na nossa ordem",
+     "paragrafos": [
+      "Muitos títulos ligam salmos a Davi, e um deles a Salomão no trono. Por isso, este capítulo vem junto dos reis. Mas o livro foi sendo reunido aos poucos: há uma oração de Moisés (90:1), muito mais antiga, e um canto do exílio (137:1), muito mais novo."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Salmos no Panorama Bíblico",
+     "livro": "PSA",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Os salmos foram escritos ao longo de uns mil anos",
+       "A Bíblia não dá essa conta. Ela mostra um salmo de Moisés (90:1) e um do exílio (137:1)"
+      ],
+      [
+       "Davi é o autor de pelo menos 73 salmos",
+       "Setenta e três trazem o nome dele no título. O Novo Testamento liga a ele também o Salmo 2 (Atos 4:25-26) e o 95 (Hebreus 4:7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/PSA",
+       "nome": "Salmos, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/PSA",
+       "nome": "Mapa de Salmos",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos salmos há no livro?",
+       "resposta": "Cento e cinquenta."
+      },
+      {
+       "pergunta": "O que faz a pessoa bem-aventurada do Salmo 1?",
+       "resposta": "Tem prazer na lei do SENHOR e medita nela de dia e de noite (1:2)."
+      },
+      {
+       "pergunta": "Quem escreveu o Salmo 90?",
+       "resposta": "O título diz Moisés (90:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Cantos na fuga",
+   "objetivo": "ligar os salmos aos dias difíceis de Davi.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 3",
+      "Salmos 7",
+      "Salmos 18",
+      "Salmos 30",
+      "Salmos 34",
+      "Salmos 51",
+      "Salmos 52",
+      "Salmos 54",
+      "Salmos 56",
+      "Salmos 57",
+      "Salmos 59",
+      "Salmos 60",
+      "Salmos 63",
+      "Salmos 142"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: os títulos contam a hora",
+     "paragrafos": [
+      "Alguns salmos dizem no título em que momento Davi orou. Leia primeiro a história em Samuel e depois o salmo. É como ouvir a oração de dentro da cena."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A história e o salmo",
+     "colunas": [
+      "O que aconteceu",
+      "A história",
+      "O salmo"
+     ],
+     "linhas": [
+      [
+       "Saul manda vigiar a casa de Davi para o matar",
+       "1 Samuel 19:11",
+       "(59:1)"
+      ],
+      [
+       "Davi vai a Gate, dos filisteus",
+       "1 Samuel 21:10-11",
+       "(56:1)"
+      ],
+      [
+       "Davi se finge de louco e escapa",
+       "1 Samuel 21:12-15",
+       "(34:1)"
+      ],
+      [
+       "Doegue conta a Saul onde Davi esteve",
+       "1 Samuel 22:9-10",
+       "(52:1)"
+      ],
+      [
+       "Davi se esconde na caverna",
+       "1 Samuel 22:1; 24:3",
+       "(57:1; 142:1)"
+      ],
+      [
+       "Os zifeus entregam o esconderijo",
+       "1 Samuel 23:19",
+       "(54:1)"
+      ],
+      [
+       "Davi vive no deserto de Judá",
+       "1 Samuel 23:14",
+       "(63:1)"
+      ],
+      [
+       "Deus o livra de todos os inimigos",
+       "2 Samuel 22:1",
+       "(18:1)"
+      ],
+      [
+       "Davi guerreia contra os sírios e Edom",
+       "2 Samuel 8:3-14",
+       "(60:1)"
+      ],
+      [
+       "Natã mostra o pecado com Bate-Seba",
+       "2 Samuel 12:1-13",
+       "(51:1)"
+      ],
+      [
+       "Davi foge de Absalão",
+       "2 Samuel 15:14",
+       "(3:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma diferença de nome",
+     "paragrafos": [
+      "O título do Salmo 34 chama o rei de Abimeleque (34:1). Em 1 Samuel, ele é Aquis (1 Samuel 21:10-12). Uma explicação comum é que Abimeleque era um título de reis filisteus, porque o nome já aparece no tempo de Abraão e de Isaque (Gênesis 20:2; 26:1). O texto não explica."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 56:3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 34:18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: fé que fala do medo",
+     "paragrafos": [
+      "Davi não esconde o perigo. Ele diz que está cercado, sozinho e com sede. Mas quase sempre termina em Deus: refúgio, rocha, escudo (18:2; 57:1; 142:5). A oração não mudou a caverna na mesma hora. Mudou quem estava dentro dela."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O Salmo 51 por dentro",
+     "itens": [
+      {
+       "ref": "51:1-2",
+       "titulo": "Pedir misericórdia",
+       "texto": "Ele não apresenta desculpas."
+      },
+      {
+       "ref": "51:3-4",
+       "titulo": "Chamar o pecado pelo nome",
+       "texto": "“Pequei contra ti, contra ti somente.”"
+      },
+      {
+       "ref": "51:10",
+       "titulo": "Pedir um coração novo",
+       "texto": "Só Deus pode criar um coração puro."
+      },
+      {
+       "ref": "51:12-13",
+       "titulo": "Voltar a servir",
+       "texto": "Quem foi perdoado ensina o caminho aos outros."
+      },
+      {
+       "ref": "51:17",
+       "titulo": "O que Deus não despreza",
+       "texto": "Um coração quebrado e arrependido."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dê a cada grupo uma linha da tabela. O grupo lê a história, lê o salmo e responde: o que Davi sentiu? O que ele disse de Deus? Depois cada um escreve duas linhas de oração sobre uma dificuldade sua."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que momento Davi orou o Salmo 3?",
+       "resposta": "Quando fugia de Absalão, seu filho (3:1)."
+      },
+      {
+       "pergunta": "O que ele fazia quando tinha medo?",
+       "resposta": "Confiava em Deus (56:3)."
+      },
+      {
+       "pergunta": "Que salmo veio depois do pecado com Bate-Seba?",
+       "resposta": "O 51 (51:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A segunda linha",
+   "objetivo": "aprender a ler a poesia da Bíblia.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 8",
+      "Salmos 19",
+      "Salmos 23",
+      "Salmos 25",
+      "Salmos 29",
+      "Salmos 33",
+      "Salmos 65",
+      "Salmos 104"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A segunda linha conversa com a primeira",
+     "paragrafos": [
+      "A poesia da Bíblia não depende de rima de sons. O autor diz uma coisa e, na linha seguinte, repete de outro modo, completa ou mostra o contrário. Esse recurso se chama paralelismo."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três jeitos de combinar as linhas",
+     "colunas": [
+      "Jeito",
+      "O que acontece",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Repetir",
+       "“Os céus declaram a glória de Deus” e o firmamento anuncia a obra dele",
+       "(19:1)"
+      ],
+      [
+       "Contrastar",
+       "Deus conhece o caminho dos justos, mas o dos maus perece",
+       "(1:6)"
+      ],
+      [
+       "Completar",
+       "O SENHOR é pastor, e por isso nada falta",
+       "(23:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-pastor",
+     "legenda": "O pastor leva as ovelhas a pastos verdes e águas tranquilas.",
+     "ref": "23:1-3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 23:1-4"
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-corca",
+     "legenda": "A corça procura água, como a alma que tem sede de Deus.",
+     "ref": "42:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Imagens, e não definições",
+     "paragrafos": [
+      "Deus é chamado de pastor (23:1), escudo (3:3), refúgio e fortaleza (46:1). Pergunte sempre: o que essa imagem me faz ver e sentir?"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que é “Selá”?",
+     "texto": "A palavra aparece mais de setenta vezes na Bíblia hebraica, quase todas nos Salmos. Ninguém sabe ao certo o que ela quer dizer. Deve ser um sinal para os músicos ou para a leitura, como uma pausa. Não precisa ser lida em voz alta como parte da frase.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Poemas de A a Z",
+     "texto": "Alguns salmos seguem a ordem do alfabeto hebraico, como o 25, o 34 e o 145. O maior é o 119, com 176 versículos: são 22 grupos de oito, um para cada letra. Em português, isso se perde.",
+     "fontes": [
+      3,
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A harpa de Davi",
+     "texto": "O instrumento se chamava “kinnor”. Era de cordas, e hoje costuma ser traduzido por harpa ou lira. Um relevo assírio mostra exilados de Laquis, cidade de Judá, obrigados a tocar um instrumento desses.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-ceus",
+     "legenda": "Os céus contam a glória de Deus sem usar palavras.",
+     "ref": "19:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 8:3-4"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois livros de Deus no Salmo 19",
+     "colunas": [
+      "Parte",
+      "O que fala",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "A criação",
+       "Os céus declaram a glória de Deus em toda a terra",
+       "(19:1-6)"
+      ],
+      [
+       "A palavra",
+       "A lei é perfeita, restaura a alma e dá sabedoria",
+       "(19:7-11)"
+      ],
+      [
+       "A resposta",
+       "Quem ouve pede para ser guardado e agradar a Deus",
+       "(19:12-14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 23:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o Salmo 23 devagar",
+     "paragrafos": [
+      "Primeiro Davi fala do pastor: “ele me faz deitar”, “guia-me” (23:2-3). No vale escuro, passa a falar com o pastor: “tu estás comigo” (23:4). No fim, a imagem muda: agora é uma mesa, com óleo e cálice, na casa de Deus (23:5-6). O salmo não promete que não haverá vale. Promete companhia nele."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre louvar a Deus",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a confiança",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a lei do SENHOR",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia o Salmo 23 em duas vozes: um lê a primeira metade de cada versículo e o outro a segunda. Depois cada um escolhe a imagem de que mais precisa hoje: pasto, água, cajado, mesa ou casa."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os céus declaram?",
+       "resposta": "A glória de Deus (19:1)."
+      },
+      {
+       "pergunta": "Como é a poesia da Bíblia?",
+       "resposta": "Uma linha conversa com a outra: repete, completa ou mostra o contrário."
+      },
+      {
+       "pergunta": "Por que Davi não temia no vale?",
+       "resposta": "Porque Deus estava com ele (23:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um salmo para cada momento",
+   "objetivo": "achar o salmo certo para a alegria, a dor e a dúvida.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 5",
+      "Salmos 6",
+      "Salmos 9",
+      "Salmos 10",
+      "Salmos 11",
+      "Salmos 12",
+      "Salmos 13",
+      "Salmos 17",
+      "Salmos 26",
+      "Salmos 27",
+      "Salmos 28",
+      "Salmos 31",
+      "Salmos 32",
+      "Salmos 35",
+      "Salmos 36",
+      "Salmos 38",
+      "Salmos 39"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "tipos-salmos"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Tipos de salmo",
+     "colunas": [
+      "Tipo",
+      "Para quando",
+      "Exemplos"
+     ],
+     "linhas": [
+      [
+       "Louvor",
+       "Quero dizer quem Deus é",
+       "(8:1; 100:1; 145:3)"
+      ],
+      [
+       "Lamento",
+       "Estou sofrendo ou com medo",
+       "(13:1; 42:5; 88:1)"
+      ],
+      [
+       "Gratidão",
+       "Deus me ajudou",
+       "(30:1; 116:1)"
+      ],
+      [
+       "Arrependimento",
+       "Eu pequei",
+       "(32:5; 51:1)"
+      ],
+      [
+       "Confiança",
+       "Preciso descansar em Deus",
+       "(23:1; 46:1; 121:1)"
+      ],
+      [
+       "Sabedoria",
+       "Quero viver direito",
+       "(1:1; 37:1)"
+      ],
+      [
+       "Do rei",
+       "Oração pelo rei e esperança no Ungido",
+       "(2:1; 72:1; 110:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os passos de um lamento: Salmo 13",
+     "itens": [
+      {
+       "ref": "13:1-2",
+       "titulo": "Reclamar com Deus",
+       "texto": "“Até quando?” aparece quatro vezes."
+      },
+      {
+       "ref": "13:3-4",
+       "titulo": "Pedir",
+       "texto": "Ele diz com clareza o que precisa."
+      },
+      {
+       "ref": "13:5",
+       "titulo": "Confiar",
+       "texto": "Nada mudou ainda, mas ele lembra quem Deus é."
+      },
+      {
+       "ref": "13:6",
+       "titulo": "Louvar",
+       "texto": "O salmo que começou no choro termina em canto."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 13:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nem todo lamento termina bem",
+     "paragrafos": [
+      "O Salmo 88 acaba na escuridão (88:18). Ele está na Bíblia mesmo assim. Quem ainda não consegue louvar também tem um salmo para orar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-ceus",
+     "legenda": "Diante da lua e das estrelas, o homem se vê pequeno.",
+     "ref": "8:3-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os salmos que pedem castigo",
+     "paragrafos": [
+      "Alguns pedem que Deus castigue os maus (69:22-28; 109:6-15; 137:7-9). São palavras de gente que sofreu violência. Quem ora assim leva a raiva a Deus, em vez de se vingar com as próprias mãos. Jesus nos ensina a orar pelos inimigos (Mateus 5:44)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Como surgiram esses tipos",
+     "texto": "Os estudiosos separam os salmos em grupos, como hinos, lamentos do povo, lamentos de uma pessoa, salmos do rei e agradecimentos. Os lamentos de uma pessoa são os mais comuns. A tabela acima simplifica essa divisão.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 32:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: calar e confessar",
+     "paragrafos": [
+      "Enquanto Davi calava, os ossos dele envelheciam de tanto gemer (32:3). Quando confessou, foi perdoado (32:5). Paulo usou este salmo para mostrar que o perdão é presente, e não salário (Romanos 4:6-8)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Contra quem são esses salmos?",
+     "paragrafos": [
+      "Quem pede castigo entrega a causa a Deus e não faz a vingança com as próprias mãos. Jesus deu um passo a mais: amar os inimigos e orar por quem persegue (Mateus 5:44). O cristão pode contar a Deus toda a sua raiva e também pedir graça para perdoar."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o lamento",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a gratidão",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre justos e maus",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça um mural com cinco palavras: alegria, medo, culpa, gratidão e dúvida. Cada um escreve um salmo que serve para uma delas. Copie o mural e entregue a todos."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Davi sentia quando calava o pecado?",
+       "resposta": "Os ossos envelheciam e o vigor secava (32:3-4)."
+      },
+      {
+       "pergunta": "Todo lamento termina bem?",
+       "resposta": "Não. O Salmo 88 termina na escuridão (88:18)."
+      },
+      {
+       "pergunta": "O que Jesus ensinou sobre os inimigos?",
+       "resposta": "Amar e orar por eles (Mateus 5:44)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Sede de Deus",
+   "objetivo": "ler a segunda e a terceira parte do livro.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 4",
+      "Salmos 14",
+      "Salmos 15",
+      "Salmos 20",
+      "Salmos 21",
+      "Salmos 24",
+      "Salmos 37",
+      "Salmos 42",
+      "Salmos 43",
+      "Salmos 44",
+      "Salmos 46",
+      "Salmos 47",
+      "Salmos 48",
+      "Salmos 49",
+      "Salmos 50",
+      "Salmos 53",
+      "Salmos 55",
+      "Salmos 58",
+      "Salmos 61",
+      "Salmos 62",
+      "Salmos 64",
+      "Salmos 66",
+      "Salmos 67",
+      "Salmos 68",
+      "Salmos 70",
+      "Salmos 71"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-corca",
+     "legenda": "Como a corça procura água, assim a alma procura Deus.",
+     "ref": "42:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 42:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: falar com a própria alma",
+     "paragrafos": [
+      "O cantor está longe do templo. As lágrimas são o seu alimento, e perguntam: “Onde está o teu Deus?” (42:3). Ele não finge alegria. Ele pergunta à própria alma por que está abatida e manda que ela espere em Deus (42:5,11; 43:5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem eram os filhos de Coré?",
+     "paragrafos": [
+      "Coré se levantou contra Moisés e morreu por isso (Números 16:1-3,31-33). Mas os filhos dele não morreram (Números 26:11). Os descendentes serviram na casa de Deus como cantores e porteiros (1 Crônicas 6:31-38; 9:19). A família da revolta se tornou uma família de louvor."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era Asafe?",
+     "paragrafos": [
+      "Um dos levitas que Davi pôs para cantar diante da arca (1 Crônicas 16:4-7). Doze salmos trazem o nome dele: o 50 e os de 73 a 83."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 46:1-2"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Grandes salmos desta parte",
+     "colunas": [
+      "Salmo",
+      "Do que fala"
+     ],
+     "linhas": [
+      [
+       "Salmo 37",
+       "Não invejar os maus. Confiar e esperar (37:1-7)"
+      ],
+      [
+       "Salmo 46",
+       "Deus é refúgio quando a terra treme (46:1-3)"
+      ],
+      [
+       "Salmo 49",
+       "O dinheiro não compra a vida de ninguém (49:6-9)"
+      ],
+      [
+       "Salmo 50",
+       "Deus quer gratidão, e não só sacrifício (50:14-15,23)"
+      ],
+      [
+       "Salmo 67",
+       "Que todos os povos louvem a Deus (67:3-5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os Salmos 14 e 53 são iguais?",
+     "paragrafos": [
+      "São quase o mesmo poema. No 14 aparece mais o nome SENHOR (14:2,4), e no 53, a palavra Deus (53:2,4). Paulo citou estas linhas para dizer que todos pecaram (Romanos 3:10-12)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Do que a alma do cantor tinha sede?",
+       "resposta": "De Deus, do Deus vivo (42:2)."
+      },
+      {
+       "pergunta": "Os filhos de Coré morreram com ele?",
+       "resposta": "Não (Números 26:11)."
+      },
+      {
+       "pergunta": "O que é Deus na hora da angústia?",
+       "resposta": "Refúgio, fortaleza e socorro (46:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Quando Deus parece longe",
+   "objetivo": "ouvir os salmos da crise e da memória.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 73",
+      "Salmos 74",
+      "Salmos 75",
+      "Salmos 76",
+      "Salmos 77",
+      "Salmos 78",
+      "Salmos 79",
+      "Salmos 80",
+      "Salmos 81",
+      "Salmos 82",
+      "Salmos 83",
+      "Salmos 84",
+      "Salmos 85",
+      "Salmos 86",
+      "Salmos 87",
+      "Salmos 88",
+      "Salmos 89"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 73:25-26"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O Salmo 73 passo a passo",
+     "itens": [
+      {
+       "ref": "73:2-3",
+       "titulo": "A inveja",
+       "texto": "Asafe quase escorrega ao ver os maus prosperarem."
+      },
+      {
+       "ref": "73:13-14",
+       "titulo": "A dúvida",
+       "texto": "Ele pensa que foi inútil ter o coração limpo."
+      },
+      {
+       "ref": "73:17",
+       "titulo": "A virada",
+       "texto": "Ele entra no santuário e entende o fim deles."
+      },
+      {
+       "ref": "73:23-24",
+       "titulo": "A mão",
+       "texto": "Deus o segura pela mão direita e o guia."
+      },
+      {
+       "ref": "73:28",
+       "titulo": "A conclusão",
+       "texto": "“É bom para mim aproximar-me de Deus.”"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a coroa no chão",
+     "paragrafos": [
+      "O Salmo 89 começa cantando a promessa feita a Davi: um trono por todas as gerações (89:3-4). Depois chora, porque a coroa foi jogada por terra (89:38-39). E pergunta: “Senhor, onde estão tuas leais bondades do passado?” (89:49). O salmo não responde. A resposta vem com o anjo que fala a Maria do trono de Davi (Lucas 1:32-33)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Contar aos filhos",
+     "paragrafos": [
+      "O Salmo 78 conta a história do Egito até Davi. O motivo está escrito no começo: que os filhos ponham a esperança em Deus e não se esqueçam do que ele fez (78:4-7). É um bom salmo para a Escola Dominical."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 84:10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O pardal no templo",
+     "paragrafos": [
+      "O cantor tem inveja do pardal e da andorinha, que fazem ninho perto do altar (84:3). Para ele, um dia ali vale mais do que mil em outro lugar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: já senti inveja de quem faz o mal e vai bem? O que mudou para Asafe quando ele entrou no santuário? O que vou contar aos mais novos sobre o que Deus fez na minha vida?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quando Asafe entendeu o fim dos maus?",
+       "resposta": "Quando entrou nos santuários de Deus (73:17)."
+      },
+      {
+       "pergunta": "Por que contar as obras de Deus aos filhos?",
+       "resposta": "Para que ponham a esperança em Deus (78:7)."
+      },
+      {
+       "pergunta": "O que é melhor do que mil dias?",
+       "resposta": "Um dia nos pátios do SENHOR (84:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O SENHOR reina",
+   "objetivo": "louvar o Deus eterno, criador e rei.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 90",
+      "Salmos 91",
+      "Salmos 92",
+      "Salmos 93",
+      "Salmos 94",
+      "Salmos 95",
+      "Salmos 96",
+      "Salmos 97",
+      "Salmos 98",
+      "Salmos 99",
+      "Salmos 100",
+      "Salmos 101",
+      "Salmos 102",
+      "Salmos 103",
+      "Salmos 105",
+      "Salmos 106",
+      "Salmos 107",
+      "Salmos 108",
+      "Salmos 111",
+      "Salmos 112",
+      "Salmos 113",
+      "Salmos 114",
+      "Salmos 115",
+      "Salmos 116",
+      "Salmos 117"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 90:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a oração de Moisés",
+     "paragrafos": [
+      "Para Deus, mil anos são como o dia de ontem (90:4). Nós somos como a erva, que de manhã cresce e à tarde seca (90:5-6). Por isso Moisés pede: ensina-nos a contar os nossos dias (90:12)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“O SENHOR reina”",
+     "paragrafos": [
+      "Os Salmos 93, 96, 97 e 99 repetem esta frase (93:1; 96:10; 97:1; 99:1). O rei da terra podia cair. O Rei do céu, não. E ele vem julgar a terra com justiça (96:13; 98:9)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 103:8-10"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Até onde vai o perdão, no Salmo 103",
+     "colunas": [
+      "A imagem",
+      "O que ela mostra",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Céu e terra",
+       "O tamanho da bondade de Deus",
+       "(103:11)"
+      ],
+      [
+       "Oriente e ocidente",
+       "A distância em que ele põe o nosso pecado",
+       "(103:12)"
+      ],
+      [
+       "Um pai e os filhos",
+       "Como ele tem compaixão",
+       "(103:13)"
+      ],
+      [
+       "Pó",
+       "Ele sabe que somos frágeis",
+       "(103:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma promessa torcida",
+     "paragrafos": [
+      "O diabo citou o Salmo 91 para Jesus se jogar do templo (91:11-12; Mateus 4:5-6). Jesus respondeu que não se deve pôr Deus à prova (Mateus 4:7). O salmo é para quem confia, e não para quem quer testar Deus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas memórias, lado a lado",
+     "paragrafos": [
+      "O Salmo 105 conta a história pelo que Deus fez. O Salmo 106 conta a mesma história pelo que o povo fez de errado (106:6). Leia os dois juntos: a fidelidade é dele, e a falha é nossa."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a presença de Deus",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia o Salmo 107. São quatro situações: perdidos no deserto, presos, doentes e marinheiros na tempestade (107:4,10,17-18,23-27). Em cada uma, o povo clama e Deus livra (107:6,13,19,28). Com qual delas a sua história se parece?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Moisés pediu sobre os nossos dias?",
+       "resposta": "Que Deus nos ensine a contá-los (90:12)."
+      },
+      {
+       "pergunta": "A que distância Deus afasta o nosso pecado?",
+       "resposta": "Como o oriente está longe do ocidente (103:12)."
+      },
+      {
+       "pergunta": "Quem citou o Salmo 91 para tentar Jesus?",
+       "resposta": "O diabo (Mateus 4:5-6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Cânticos da estrada",
+   "objetivo": "andar com o povo até Jerusalém.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 119",
+      "Salmos 120",
+      "Salmos 121",
+      "Salmos 122",
+      "Salmos 123",
+      "Salmos 124",
+      "Salmos 125",
+      "Salmos 126",
+      "Salmos 127",
+      "Salmos 128",
+      "Salmos 129",
+      "Salmos 130",
+      "Salmos 131",
+      "Salmos 133",
+      "Salmos 134",
+      "Salmos 135",
+      "Salmos 136"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-degraus",
+     "legenda": "Peregrinos sobem a Jerusalém cantando.",
+     "ref": "122:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quinze cânticos dos degraus",
+     "paragrafos": [
+      "Os salmos 120 a 134 têm o mesmo título: cântico dos degraus. São curtos e fáceis de guardar. Falam de viagem, proteção, família, trabalho e união."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Por que “dos degraus”?",
+     "texto": "Muitos acham que eram cantados por quem subia a Jerusalém para as festas. Outros pensam nos levitas, nos quinze degraus do templo. A Mishná, um livro antigo dos judeus, nota que são quinze cânticos e quinze degraus.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Três paradas da viagem",
+     "itens": [
+      {
+       "ref": "120:1",
+       "titulo": "Longe de casa",
+       "texto": "O primeiro cântico começa na angústia."
+      },
+      {
+       "ref": "122:1-2",
+       "titulo": "A chegada",
+       "texto": "Os pés já estão dentro das portas de Jerusalém."
+      },
+      {
+       "ref": "134:1-3",
+       "titulo": "A despedida",
+       "texto": "O último abençoa quem serve no templo."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 121:1-4"
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-rios",
+     "legenda": "Junto aos rios da Babilônia, as harpas ficam nos salgueiros.",
+     "ref": "137:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cantar em terra estranha",
+     "paragrafos": [
+      "O Salmo 137 nasceu do exílio. Os opressores pediam músicas alegres de Sião, e o povo não conseguia cantar (137:3-4). O Salmo 126 lembra a volta: “nossa boca se encheu de riso” (126:2)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os salmos do Mar Morto",
+     "texto": "Em 1956, foi achado numa caverna, perto do Mar Morto, um rolo de couro com mais de quatro metros. Tem cerca de cinquenta composições, e umas quarenta são salmos da nossa Bíblia. Foi copiado há quase dois mil anos.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "De quando são os salmos?",
+     "texto": "Datar cada um é muito difícil. Alguns são de antes do exílio na Babilônia, e outros, de depois. O livro foi sendo reunido aos poucos.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 121:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O salmo mais longo",
+     "paragrafos": [
+      "O Salmo 119 tem cento e setenta e seis versículos, e quase todos falam da palavra de Deus: lei, mandamento, testemunho, promessa. Ela é guardada no coração (119:11) e ilumina o passo seguinte (119:105). Uma lâmpada não mostra a estrada inteira. Mostra onde pôr o pé."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que os cânticos dos degraus ensinam",
+     "colunas": [
+      "Tema",
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Proteção",
+       "O Guardião de Israel não dorme",
+       "(121:3-4)"
+      ],
+      [
+       "Trabalho",
+       "Sem Deus, o construtor trabalha em vão",
+       "(127:1)"
+      ],
+      [
+       "Família",
+       "Filhos são herança do SENHOR",
+       "(127:3)"
+      ],
+      [
+       "Perdão",
+       "Se Deus anotasse os pecados, ninguém ficaria de pé",
+       "(130:3-4)"
+      ],
+      [
+       "Humildade",
+       "A alma quieta, como criança no colo da mãe",
+       "(131:2)"
+      ],
+      [
+       "União",
+       "É bom que os irmãos vivam em união",
+       "(133:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escolha seis salmos da tabela e ponha cada um num canto da sala. A turma “sobe” de um canto ao outro, lendo em cada parada. No fim, cante um hino que fale da casa de Deus."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De onde vem o socorro?",
+       "resposta": "Do SENHOR, que fez o céu e a terra (121:2)."
+      },
+      {
+       "pergunta": "O que é a palavra de Deus para quem anda?",
+       "resposta": "Lâmpada para os pés e luz para o caminho (119:105)."
+      },
+      {
+       "pergunta": "Por que o povo não cantava na Babilônia?",
+       "resposta": "Porque estava em terra estranha e chorava por Sião (137:1-4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jesus nos Salmos",
+   "objetivo": "ver o que os Salmos dizem do Messias.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 16",
+      "Salmos 22",
+      "Salmos 40",
+      "Salmos 41",
+      "Salmos 45",
+      "Salmos 69",
+      "Salmos 72",
+      "Salmos 109",
+      "Salmos 110",
+      "Salmos 118",
+      "Salmos 132"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Jesus disse",
+     "paragrafos": [
+      "Depois de ressuscitar, Jesus disse que tinha de se cumprir tudo o que estava escrito sobre ele na lei de Moisés, nos profetas e nos Salmos (Lucas 24:44). Por isso, o jeito mais seguro de achar Jesus nos Salmos é ver quais o Novo Testamento liga a ele."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "messianicos"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O salmo e onde o Novo Testamento o liga a Jesus",
+     "colunas": [
+      "Salmo",
+      "O que diz",
+      "Onde se cumpre"
+     ],
+     "linhas": [
+      [
+       "(2:7)",
+       "“Tu és meu Filho”",
+       "Atos 13:33"
+      ],
+      [
+       "(8:4-6)",
+       "Pouco menor, e coroado de glória",
+       "Hebreus 2:6-9"
+      ],
+      [
+       "(16:10)",
+       "O Santo não vai ver decomposição",
+       "Atos 2:25-31"
+      ],
+      [
+       "(22:1)",
+       "“Meu Deus, meu Deus, por que me desamparaste?”",
+       "Mateus 27:46"
+      ],
+      [
+       "(22:18)",
+       "Repartem as roupas e lançam sortes",
+       "João 19:23-24"
+      ],
+      [
+       "(31:5)",
+       "“Em tuas mãos entrego meu espírito”",
+       "Lucas 23:46"
+      ],
+      [
+       "(34:20)",
+       "Nenhum osso é quebrado",
+       "João 19:33-36"
+      ],
+      [
+       "(35:19)",
+       "Odiado sem causa",
+       "João 15:25"
+      ],
+      [
+       "(40:6-8)",
+       "Eis aqui venho fazer a tua vontade",
+       "Hebreus 10:5-9"
+      ],
+      [
+       "(41:9)",
+       "O amigo que comia do meu pão",
+       "João 13:18"
+      ],
+      [
+       "(45:6-7)",
+       "Teu trono, ó Deus, é para sempre",
+       "Hebreus 1:8-9"
+      ],
+      [
+       "(68:18)",
+       "Subiu ao alto e levou cativos",
+       "Efésios 4:8"
+      ],
+      [
+       "(69:9)",
+       "O zelo pela tua casa",
+       "João 2:17"
+      ],
+      [
+       "(69:21)",
+       "Vinagre para a sede",
+       "João 19:28-30"
+      ],
+      [
+       "(110:1)",
+       "Assenta-te à minha direita",
+       "Mateus 22:41-45"
+      ],
+      [
+       "(110:4)",
+       "Sacerdote segundo a ordem de Melquisedeque",
+       "Hebreus 7:17"
+      ],
+      [
+       "(118:22)",
+       "A pedra rejeitada",
+       "Mateus 21:42"
+      ],
+      [
+       "(118:26)",
+       "Bendito é aquele que vem",
+       "Mateus 21:9"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Davi falava de si ou de Jesus?",
+     "paragrafos": [
+      "Muitas vezes, dos dois. O salmo nasceu da dor de alguém e ficou cheio em Cristo. Há linhas que passam do tamanho de Davi. Pedro explicou uma delas: Davi morreu, foi sepultado e o túmulo dele estava ali. Quem não viu a decomposição foi Jesus (Atos 2:29-31)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado: nem toda linha é sobre ele",
+     "paragrafos": [
+      "No mesmo Salmo 69, quem ora diz: “meus pecados não estão escondidos de ti” (69:5). E no 41: “pequei contra ti” (41:4). Jesus não pecou (Hebreus 4:15). Por isso, siga o Novo Testamento e não force cada verso."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "estudiosos",
+     "titulo": "“Perfuraram-me as mãos e os pés”",
+     "texto": "A maioria dos manuscritos hebraicos de (22:16) traz aqui uma palavra que se lê com o sentido de leão. A tradução grega antiga traz “cavaram”, e um manuscrito achado perto do Mar Morto apoia a leitura com verbo. As Bíblias escolhem uma das duas e às vezes avisam em nota.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Salmos, no Panorama Bíblico",
+     "livro": "PSA",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o Rei e o Messias",
+     "livro": "PSA",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia o Salmo 22 inteiro e depois (Mateus 27:35-46). A turma marca o que aparece nos dois. Termine com o fim do salmo: ele não acaba na cruz, e sim com todas as nações adorando (22:27-28)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que palavras do Salmo 22 Jesus disse na cruz?",
+       "resposta": "“Meu Deus, meu Deus, por que me desamparaste?” (22:1)."
+      },
+      {
+       "pergunta": "Que salmo fala da pedra rejeitada?",
+       "resposta": "O 118 (118:22)."
+      },
+      {
+       "pergunta": "Quem explicou o Salmo 16 no dia de Pentecostes?",
+       "resposta": "Pedro (Atos 2:25-31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Tudo o que respira",
+   "objetivo": "fechar o livro com louvor e preparar a aula.",
+   "livro": "PSA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Salmos 137",
+      "Salmos 138",
+      "Salmos 139",
+      "Salmos 140",
+      "Salmos 141",
+      "Salmos 143",
+      "Salmos 144",
+      "Salmos 145",
+      "Salmos 146",
+      "Salmos 147",
+      "Salmos 148",
+      "Salmos 149",
+      "Salmos 150"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 139:7-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: não há lugar longe demais",
+     "paragrafos": [
+      "Deus conhece o sentar, o levantar e a palavra antes de ela sair da boca (139:1-4). Ele viu a pessoa ser formada no ventre da mãe (139:13-16). Quem ora assim termina pedindo: “Examina-me” (139:23-24)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-louvor",
+     "legenda": "Trombeta, harpa, tamborim, flauta e címbalos. Tudo o que respira louve o SENHOR.",
+     "ref": "150:3-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cinco aleluias no fim",
+     "paragrafos": [
+      "Os últimos cinco salmos, de 146 a 150, começam e terminam com “Aleluia”, que quer dizer: louvem o SENHOR. O livro passou por choro, medo e culpa. E chega ao fim cantando."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus orava com os salmos",
+     "paragrafos": [
+      "Na cruz, ele disse as palavras do Salmo 22:1 (Mateus 27:46). Depois de ressuscitar, disse que os Salmos falavam dele (Lucas 24:44)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Salmos e o Novo Testamento",
+     "colunas": [
+      "Em Salmos",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(2:7)",
+       "Hebreus 1:5",
+       "“Tu és meu Filho”"
+      ],
+      [
+       "(16:10)",
+       "Atos 2:27",
+       "Deus não o deixou na morte"
+      ],
+      [
+       "(22:18)",
+       "João 19:24",
+       "As roupas repartidas por sorteio"
+      ],
+      [
+       "(69:21)",
+       "Mateus 27:34",
+       "A bebida amarga oferecida na cruz"
+      ],
+      [
+       "(110:1)",
+       "Mateus 22:44",
+       "“Assenta-te à minha direita”"
+      ],
+      [
+       "(118:22)",
+       "Atos 4:11",
+       "A pedra rejeitada"
+      ],
+      [
+       "(51:4)",
+       "Romanos 3:4",
+       "Deus é justo quando julga"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PSA-louvor",
+     "legenda": "Trombeta, harpa, tamborim e címbalos: tudo o que respira louva.",
+     "ref": "150:1-6"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "46:10",
+       "titulo": "Deus reina",
+       "texto": "“Aquietai-vos, e sabei que eu sou Deus”."
+      },
+      {
+       "ref": "62:8",
+       "titulo": "Falar tudo a Deus",
+       "texto": "Derramar o coração diante dele."
+      },
+      {
+       "ref": "51:17",
+       "titulo": "Ele recebe quem se arrepende",
+       "texto": "O coração quebrantado não é desprezado."
+      },
+      {
+       "ref": "150:6",
+       "titulo": "O fim é louvor",
+       "texto": "O livro termina chamando todos a louvar."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Qual sentimento é mais difícil de contar a Deus?”"
+      },
+      {
+       "ref": "13:1-6",
+       "titulo": "Leia um lamento",
+       "texto": "Peça à turma para achar onde o tom muda."
+      },
+      {
+       "ref": "23:1-6",
+       "titulo": "Leia um salmo de confiança",
+       "texto": "Que imagens aparecem?"
+      },
+      {
+       "titulo": "Escrevam um salmo",
+       "texto": "Use os passos do 13: reclamar, pedir, confiar e louvar."
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escolha um salmo e ore com ele todos os dias desta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Leia o salmo inteiro antes de usar um versículo.",
+      "Um salmo é oração e poesia, e não um contrato. “nada me faltará” (23:1) foi escrito por quem também passou pelo vale (23:4).",
+      "Não apresse quem está triste a chegar ao louvor. Os próprios salmos dão tempo para o choro."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Existe lugar longe do Espírito de Deus?",
+       "resposta": "Não (139:7-10)."
+      },
+      {
+       "pergunta": "Quem deve louvar o SENHOR?",
+       "resposta": "Tudo o que respira (150:6)."
+      },
+      {
+       "pergunta": "Como terminam os Salmos?",
+       "resposta": "Com cinco salmos de aleluia (146 a 150)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Psalms",
+   "url": "https://en.wikipedia.org/wiki/Psalms"
+  },
+  {
+   "nome": "Wikipédia em inglês, Selah",
+   "url": "https://en.wikipedia.org/wiki/Selah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Psalm 119",
+   "url": "https://en.wikipedia.org/wiki/Psalm_119"
+  },
+  {
+   "nome": "Wikipédia em inglês, Biblical poetry",
+   "url": "https://en.wikipedia.org/wiki/Biblical_poetry"
+  },
+  {
+   "nome": "Wikipédia em inglês, Kinnor",
+   "url": "https://en.wikipedia.org/wiki/Kinnor"
+  },
+  {
+   "nome": "Wikipédia em inglês, Song of Ascents",
+   "url": "https://en.wikipedia.org/wiki/Song_of_Ascents"
+  },
+  {
+   "nome": "Wikipédia em inglês, Great Psalms Scroll",
+   "url": "https://en.wikipedia.org/wiki/Great_Psalms_Scroll"
+  },
+  {
+   "nome": "Wikipédia em inglês, They have pierced my hands and my feet",
+   "url": "https://en.wikipedia.org/wiki/They_have_pierced_my_hands_and_my_feet"
+  }
+ ]
+}

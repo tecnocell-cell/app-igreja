@@ -1,0 +1,702 @@
+{
+ "paginas": [
+  {
+   "titulo": "Como usar este livro",
+   "objetivo": "começar do jeito certo.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Atos 17:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A regra deste livro",
+     "paragrafos": [
+      "Primeiro a Bíblia, depois a explicação. Cada página pede que você leia o texto bíblico antes. Tudo o que afirmamos traz o versículo ao lado, para você conferir."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os passos de cada página",
+     "itens": [
+      {
+       "titulo": "Leia",
+       "texto": "Toque em “Leia primeiro na Bíblia” e leia o capítulo."
+      },
+      {
+       "titulo": "Veja",
+       "texto": "Olhe o desenho, o mapa e as tabelas."
+      },
+      {
+       "titulo": "Confira",
+       "texto": "Toque nos versículos citados e veja se é assim mesmo."
+      },
+      {
+       "titulo": "Responda",
+       "texto": "Tente responder às perguntas antes de abrir a resposta."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A ordem",
+     "paragrafos": [
+      "O livro segue a ordem dos fatos. Por isso os profetas aparecem junto dos reis do seu tempo, e Jó aparece perto de Abraão. Na Bíblia impressa a ordem é outra, por tipo de livro."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os três tipos de nota",
+     "colunas": [
+      "Nota",
+      "O que quer dizer"
+     ],
+     "linhas": [
+      [
+       "História",
+       "Um fato de fora da Bíblia, com a fonte no fim da página"
+      ],
+      [
+       "Estudiosos",
+       "Um ponto em que há mais de uma opinião"
+      ],
+      [
+       "Tradição",
+       "Algo que se conta há muito tempo, mas que não está escrito"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A apresentação do e-book",
+     "texto": "O e-book Panorama Bíblico foi juntado a este livro. Aqui está a primeira página dele.",
+     "paginas": [
+      "p2"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quando o e-book e a Bíblia não combinam",
+     "paragrafos": [
+      "As páginas do e-book ficam como são. Onde ele se engana ou diz mais do que o texto, há uma tabela logo abaixo: “Ao ler o e-book, confira na Bíblia”. Quem decide é o versículo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para o professor",
+     "paragrafos": [
+      "Cada página serve para uma aula. Leia o texto com a turma, mostre o desenho, use a atividade e termine com as perguntas e uma oração."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 119:18"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os judeus de Bereia faziam?",
+       "resposta": "Examinavam as escrituras a cada dia, para ver se era assim (Atos 17:11)."
+      },
+      {
+       "pergunta": "O que vem primeiro em cada página?",
+       "resposta": "A leitura da Bíblia."
+      },
+      {
+       "pergunta": "Quem decide quando há dúvida?",
+       "resposta": "O texto bíblico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Por onde começar a ler",
+   "objetivo": "ter um caminho simples para o primeiro mês.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "comecar"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Por onde começar, no e-book",
+     "texto": "Conselhos para quem nunca leu a Bíblia inteira.",
+     "paginas": [
+      "p3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um capítulo por dia",
+     "paragrafos": [
+      "Escolha uma hora fixa. Ore antes. Leia devagar um capítulo. Anote uma coisa sobre Deus e uma coisa para fazer. Se perder um dia, siga em frente no outro."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Timóteo 3:16-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quando não entender",
+     "paragrafos": [
+      "O etíope também não entendia o que lia, e pediu ajuda (Atos 8:30-31). Pergunte a alguém da igreja. Marque o versículo e continue. Muita coisa fica clara mais adiante."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Evangelho começar?",
+       "resposta": "Por Marcos, o mais curto, ou João."
+      },
+      {
+       "pergunta": "O que fazer antes de ler?",
+       "resposta": "Orar (Salmos 119:18)."
+      },
+      {
+       "pergunta": "Para que serve a Escritura?",
+       "resposta": "Para ensinar, mostrar erros, corrigir e instruir na justiça (2 Timóteo 3:16)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que é a Bíblia",
+   "objetivo": "conhecer o livro que é uma biblioteca.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:20-21"
+    },
+    {
+     "tipo": "quadro",
+     "id": "biblia"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O que é a Bíblia, no e-book",
+     "texto": "Um resumo com os dois Testamentos.",
+     "paginas": [
+      "p4"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A Bíblia tem 40 escritores",
+       "É uma conta aproximada. Vários livros não dizem quem os escreveu, como Jó, Ester e Hebreus"
+      ],
+      [
+       "Foi escrita ao longo de 1.600 anos",
+       "É uma conta aproximada, que depende da data de cada livro. A Bíblia não dá esse número"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: Testamento",
+     "paragrafos": [
+      "Testamento, aqui, quer dizer aliança. O Antigo conta a aliança de Deus com Israel. O Novo conta a aliança nova, no sangue de Jesus (Lucas 22:20)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Salmos 119:105"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos livros há na Bíblia?",
+       "resposta": "Sessenta e seis: 39 no Antigo Testamento e 27 no Novo."
+      },
+      {
+       "pergunta": "Quem conduziu os escritores?",
+       "resposta": "O Espírito Santo (2 Pedro 1:21)."
+      },
+      {
+       "pergunta": "Com o que o salmo compara a palavra de Deus?",
+       "resposta": "Com lâmpada e luz (Salmos 119:105)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Por que confiar",
+   "objetivo": "ter respostas calmas para quem duvida.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Lucas 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Lucas investigou",
+     "paragrafos": [
+      "Lucas diz que se informou de tudo desde o princípio, com quem viu, e escreveu em ordem (Lucas 1:1-4). João diz que contou o que viu com os olhos e tocou com as mãos (1 João 1:1)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "confiavel"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Por que a Bíblia é confiável, no e-book",
+     "texto": "Quatro argumentos: unidade, manuscritos, profecias e vidas mudadas.",
+     "paginas": [
+      "p5"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Há números exatos de manuscritos, e o texto está 99,5% certo",
+       "São contas de estudiosos, e mudam conforme o modo de contar e os novos achados. A Bíblia não traz esses números. Não apoie a sua fé neles"
+      ],
+      [
+       "As centenas de profecias cumpridas são prova para todos",
+       "Leia as profecias no seu lugar e veja como o Novo Testamento as usa. Exemplos: Miqueias 5:2 e Mateus 2:5-6; Zacarias 11:12-13 e Mateus 27:9"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Confiar é mais do que provar",
+     "paragrafos": [
+      "Bons argumentos ajudam. Mas a fé vem pelo ouvir a palavra de Deus (Romanos 10:17). Quem quer saber se é verdade pode começar lendo um Evangelho."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça a brincadeira do recado: uma frase passa de ouvido em ouvido e chega trocada. Depois entregue a mesma frase escrita para dez pessoas copiarem. Compare as cópias. Juntando todas, dá para achar os erros. Foi assim que os estudiosos compararam os manuscritos."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Lucas fez antes de escrever?",
+       "resposta": "Informou-se com precisão de tudo (Lucas 1:3)."
+      },
+      {
+       "pergunta": "De onde vem a fé?",
+       "resposta": "De ouvir a palavra de Deus (Romanos 10:17)."
+      },
+      {
+       "pergunta": "Por que muitas cópias ajudam?",
+       "resposta": "Porque dá para comparar umas com as outras."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Como a Bíblia se divide",
+   "objetivo": "achar os livros sem se perder.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "composicao"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A lista e os grupos no e-book",
+     "texto": "Os 66 livros em lista, por tipo e em quadro colorido.",
+     "paginas": [
+      "p6",
+      "p7",
+      "p8"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A Bíblia tem 31.105 versículos",
+       "Na Bíblia deste app são 31.102. O total muda um pouco de uma edição para outra. Os números de capítulo e versículo foram postos muito depois, para ajudar a achar os textos"
+      ],
+      [
+       "O livro se chama Lamentações de Jeremias",
+       "O livro não diz quem o escreveu"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "estilos"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cada texto do seu jeito",
+     "paragrafos": [
+      "Quando o salmo diz que os rios batem palmas (Salmos 98:8), é poesia. Quando Lucas conta em que cidade Jesus nasceu (Lucas 2:4-7), é história. Pergunte sempre: que tipo de texto é este?"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva os 66 nomes em cartões, embaralhe e peça que a turma monte a estante: cinco da Lei, doze históricos, cinco poéticos, dezessete proféticos, quatro Evangelhos, Atos, vinte e uma cartas e Apocalipse."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos livros tem a Lei de Moisés?",
+       "resposta": "Cinco."
+      },
+      {
+       "pergunta": "Quantos Evangelhos há?",
+       "resposta": "Quatro."
+      },
+      {
+       "pergunta": "Por que alguns profetas são chamados de menores?",
+       "resposta": "Porque os livros deles são curtos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Como a Bíblia foi escrita",
+   "objetivo": "conhecer as línguas, os lugares e as pessoas.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Hebreus 1:1-2"
+    },
+    {
+     "tipo": "quadro",
+     "id": "escrita"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Como a Bíblia foi escrita, no e-book",
+     "texto": "As línguas, os lugares e oito escritores.",
+     "paginas": [
+      "p9",
+      "p10",
+      "p11"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Partes de Neemias estão em aramaico",
+       "Os trechos em aramaico estão em Esdras, em Daniel e em um versículo de Jeremias (Jeremias 10:11)"
+      ],
+      [
+       "Salomão escreveu Eclesiastes",
+       "O livro diz só “Pregador, filho de Davi, rei em Jerusalém” (Eclesiastes 1:1)"
+      ],
+      [
+       "Dois milhões de pessoas saíram do Egito",
+       "Está escrito: como seiscentos mil homens a pé, sem contar os meninos (Êxodo 12:37). O total é uma conta a partir daí"
+      ],
+      [
+       "As cartas da prisão foram escritas em Roma",
+       "Paulo diz que estava preso (Efésios 3:1; Filipenses 1:13), mas não escreve o nome da cidade. Roma aparece só num aviso que alguém pôs depois, no fim das cartas (Efésios 6:24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mãos de verdade",
+     "paragrafos": [
+      "Jeremias ditou, e Baruque escreveu (Jeremias 36:4). Tércio escreveu a carta aos Romanos, e mandou lembranças (Romanos 16:22). Paulo pediu a capa e os livros antes do inverno (2 Timóteo 4:13,21). Deus usou gente comum."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que línguas a Bíblia foi escrita?",
+       "resposta": "Hebraico, aramaico e grego."
+      },
+      {
+       "pergunta": "Quem escreveu a carta aos Romanos para Paulo?",
+       "resposta": "Tércio (Romanos 16:22)."
+      },
+      {
+       "pergunta": "Por quem Deus falou por último?",
+       "resposta": "Pelo Filho (Hebreus 1:1-2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A linha do tempo",
+   "objetivo": "ver a história inteira de uma vez.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "tempo"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A linha do tempo no e-book",
+     "texto": "Quatro páginas, de Abraão ao fim do Novo Testamento.",
+     "paginas": [
+      "p12",
+      "p13",
+      "p14",
+      "p15"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Cada fato tem um ano certo",
+       "A Bíblia não usa os nossos anos. Ela conta pelos reis e pelos fatos. Exemplo: o templo começou 480 anos depois da saída do Egito, no quarto ano de Salomão (1 Reis 6:1)"
+      ],
+      [
+       "Jerusalém caiu em 587, e em outra página, em 586",
+       "As duas contas existem. A diferença vem do modo de contar os anos do rei"
+      ],
+      [
+       "Os Evangelhos foram escritos entre 60 e 80",
+       "Os Evangelhos não dizem a data. São contas dos estudiosos"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como guardar",
+     "paragrafos": [
+      "Decore só sete paradas: Abraão, saída do Egito, Davi, queda de Jerusalém, volta, Jesus, igreja. Todo o resto cabe entre elas."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 6:1"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que vem primeiro, Davi ou o exílio?",
+       "resposta": "Davi."
+      },
+      {
+       "pergunta": "Quantos anos há entre a saída do Egito e o começo do templo?",
+       "resposta": "480 (1 Reis 6:1)."
+      },
+      {
+       "pergunta": "A Bíblia dá a data do nascimento de Jesus?",
+       "resposta": "Não. Diz que foi nos dias do rei Herodes (Mateus 2:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "As traduções",
+   "objetivo": "escolher e comparar Bíblias em português.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Neemias 8:8"
+    },
+    {
+     "tipo": "quadro",
+     "id": "versoes"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As versões no e-book",
+     "texto": "A história da tradução e nove versões, com o mesmo salmo em cada uma.",
+     "paginas": [
+      "p16",
+      "p17",
+      "p18",
+      "p19"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A Corrigida é a tradução mais antiga de Almeida",
+       "Ela é uma revisão, feita depois, da tradução de Almeida"
+      ],
+      [
+       "Setenta sábios fizeram a Septuaginta",
+       "É a história que se conta desde a Antiguidade. Veja o capítulo “Entre os Testamentos”"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A Bíblia deste app",
+     "paragrafos": [
+      "O texto usado aqui é o da Bíblia Livre, em português. Quase todas as palavras entre colchetes foram postas pelos tradutores para a frase ficar clara. A sua Bíblia de papel pode usar outras palavras para dizer a mesma coisa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que três pessoas leiam Salmos 1:1-2 em Bíblias diferentes. O que mudou? O que ficou igual? Se uma palavra mudar muito o sentido, procurem juntos o porquê."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os levitas faziam ao ler a Lei?",
+       "resposta": "Explicavam o sentido, para o povo entender (Neemias 8:8)."
+      },
+      {
+       "pergunta": "O que são as palavras entre colchetes?",
+       "resposta": "Quase sempre, palavras que os tradutores puseram para a frase ficar clara."
+      },
+      {
+       "pergunta": "Vale a pena comparar versões?",
+       "resposta": "Sim. Uma ajuda a entender a outra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Uma só história",
+   "objetivo": "ver o fio que liga Gênesis a Apocalipse.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "historia"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Uma única história, no e-book",
+     "texto": "Criação, queda, redenção e o que ainda vem.",
+     "paginas": [
+      "p20"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O começo e o fim se encontram",
+     "colunas": [
+      "No começo",
+      "No fim"
+     ],
+     "linhas": [
+      [
+       "Deus criou os céus e a terra (1:1)",
+       "Céu novo e terra nova (Apocalipse 21:1)"
+      ],
+      [
+       "A árvore da vida (2:9)",
+       "A árvore da vida (Apocalipse 22:2)"
+      ],
+      [
+       "A morte entrou (3:19)",
+       "Não haverá mais morte (Apocalipse 21:4)"
+      ],
+      [
+       "A terra maldita (3:17)",
+       "Nenhuma maldição (Apocalipse 22:3)"
+      ],
+      [
+       "O homem se esconde de Deus (3:8)",
+       "Verão a sua face (Apocalipse 22:4)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 24:44"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia",
+       "nome": "A árvore de Jesus",
+       "texto": "De Adão a Jesus, em uma árvore."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Vamos começar",
+     "paragrafos": [
+      "Vire a página. No princípio, Deus."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como a Bíblia começa?",
+       "resposta": "No princípio Deus criou os céus e a terra (1:1)."
+      },
+      {
+       "pergunta": "Que árvore aparece no começo e no fim?",
+       "resposta": "A árvore da vida (2:9; Apocalipse 22:2)."
+      },
+      {
+       "pergunta": "De quem falam a Lei, os profetas e os salmos?",
+       "resposta": "De Jesus (Lucas 24:44)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": []
+}

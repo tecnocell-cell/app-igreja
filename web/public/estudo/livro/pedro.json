@@ -1,0 +1,4037 @@
+{
+ "paginas": [
+  {
+   "titulo": "1 Pedro: esperança viva",
+   "objetivo": "conhecer a carta aos que viviam longe de casa.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Pedro 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-carta",
+     "legenda": "Pedro fala, e Silvano escreve. É uma ideia de como foi.",
+     "ref": "5:12"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 1:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é Pedro?",
+     "paragrafos": [
+      "Era pescador e virou discípulo de Jesus (Mateus 4:18-20). Negou o Senhor três vezes e chorou (Mateus 26:74-75). Jesus o perdoou e mandou cuidar das ovelhas (João 21:15-17). Agora ele escreve para fortalecer os irmãos, como Jesus pediu (Lucas 22:32)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quem?",
+     "paragrafos": [
+      "Para cristãos espalhados por cinco regiões da Ásia Menor, onde hoje fica a Turquia. Eles eram insultados por causa da fé (4:14)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "As cinco regiões da carta",
+     "area": [
+      25.2,
+      35.6,
+      39.2,
+      43
+     ],
+     "rotas": [
+      {
+       "nome": "Ordem da carta",
+       "cor": "#b5482f",
+       "pontos": [
+        [
+         35.83,
+         40.65
+        ],
+        [
+         32.86,
+         39.93
+        ],
+        [
+         35.49,
+         38.73
+        ],
+        [
+         27.34,
+         37.94
+        ],
+        [
+         29.92,
+         40.77
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Ponto",
+       "em": [
+        35.83,
+        40.65
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Galácia",
+       "em": [
+        32.86,
+        39.93
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Capadócia",
+       "em": [
+        35.49,
+        38.73
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Ásia",
+       "em": [
+        27.34,
+        37.94
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Bitínia",
+       "em": [
+        29.92,
+        40.77
+       ],
+       "lado": "c"
+      }
+     ],
+     "nota": "Mapa simplificado. Cada ponto marca só um lugar dentro da região. A linha segue a ordem dos nomes em 1:1."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A ordem dos nomes",
+     "texto": "As cinco regiões eram províncias romanas. A ordem em que aparecem pode mostrar o caminho do mensageiro que levou a carta.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-viajante",
+     "legenda": "O mensageiro leva a carta de cidade em cidade.",
+     "ref": "1:1"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:3-12",
+       "titulo": "Esperança viva",
+       "texto": "A herança guardada no céu."
+      },
+      {
+       "ref": "1:13-2:10",
+       "titulo": "Povo santo",
+       "texto": "Pedras vivas em uma casa."
+      },
+      {
+       "ref": "2:11-3:12",
+       "titulo": "Vida entre os outros",
+       "texto": "No governo, no trabalho e em casa."
+      },
+      {
+       "ref": "3:13-4:19",
+       "titulo": "Sofrer fazendo o bem",
+       "texto": "Seguindo os passos de Jesus."
+      },
+      {
+       "ref": "5:1-14",
+       "titulo": "Cuidar do rebanho",
+       "texto": "Humildade, vigilância e paz."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Foi Pedro mesmo?",
+     "texto": "O texto e a tradição dizem que sim. Muitos estudiosos duvidam, porque o grego é bom demais para um pescador da Galileia. Outros respondem que Silvano pode ter ajudado a escrever (5:12). A questão continua aberta.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Que Babilônia é essa?",
+     "texto": "Pedro escreve da “Babilônia” (5:13). A maioria pensa que é um nome simbólico para Roma.",
+     "fontes": [
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 1:3-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que viva?",
+     "paragrafos": [
+      "Porque Jesus está vivo (1:3). Pedro viu o túmulo vazio (João 20:6-7). A esperança dele tem um motivo."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas heranças",
+     "colunas": [
+      "Na terra",
+      "No céu"
+     ],
+     "linhas": [
+      [
+       "Pode estragar",
+       "Incorruptível (1:4)"
+      ],
+      [
+       "Pode ser manchada",
+       "Incontaminável (1:4)"
+      ],
+      [
+       "Pode perder o valor",
+       "Não pode ser enfraquecida (1:4)"
+      ],
+      [
+       "Pode ser roubada",
+       "Guardada nos céus (1:4)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Guardados dos dois lados",
+     "paragrafos": [
+      "A herança está guardada para nós (1:4). E nós também estamos guardados, no poder de Deus (1:5)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-ouro",
+     "legenda": "O ouro passa pelo fogo e sai puro.",
+     "ref": "1:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O ouro e o fogo",
+     "paragrafos": [
+      "O fogo não destrói o ouro. Ele separa a sujeira. As provações mostram se a fé é verdadeira. E a fé vale mais que o ouro (1:7)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Alegres e tristes",
+     "paragrafos": [
+      "Pedro põe as duas coisas na mesma frase (1:6). O cristão pode chorar e ter esperança no mesmo dia."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Amar sem ver",
+     "paragrafos": [
+      "Pedro viu Jesus. Os leitores, não. Mesmo assim, amavam (1:8). Jesus já tinha falado bem de quem crê sem ver (João 20:29)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para fazer hoje",
+     "paragrafos": [
+      "Escreva uma tristeza de agora. Ao lado, escreva uma promessa de 1:3-5."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "1 Pedro no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas regiões recebem a carta?",
+       "resposta": "Cinco (1:1)."
+      },
+      {
+       "pergunta": "Por que Pedro escreve?",
+       "resposta": "Para encorajar e mostrar a verdadeira graça de Deus (5:12)."
+      },
+      {
+       "pergunta": "Onde está a nossa herança?",
+       "resposta": "Guardada nos céus (1:4)."
+      },
+      {
+       "pergunta": "O que vale mais que o ouro?",
+       "resposta": "A prova da nossa fé (1:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: santos e em crescimento",
+   "objetivo": "ver o preço do resgate.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 1:10-21"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-profeta",
+     "legenda": "O profeta procura entender. Os anjos também querem olhar.",
+     "ref": "1:10-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que os profetas procuravam",
+     "paragrafos": [
+      "Eles falaram do sofrimento e da glória do Cristo sem ver o dia chegar (1:11). Isaías 53 é um exemplo. Nós vivemos depois, e temos a história completa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Santo não é perfeito e distante",
+     "paragrafos": [
+      "Santo quer dizer separado para Deus. “Sede santos, porque eu sou santo” (1:16) vem de Levítico 19:2. O filho vai ficando parecido com o Pai."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como se preparar",
+     "itens": [
+      {
+       "ref": "1:13",
+       "titulo": "A mente pronta",
+       "texto": "Pensar antes de agir."
+      },
+      {
+       "ref": "1:14",
+       "titulo": "Sem voltar atrás",
+       "texto": "Os velhos desejos já passaram."
+      },
+      {
+       "ref": "1:15",
+       "titulo": "Santo em tudo",
+       "texto": "Em casa, no trabalho, na rua."
+      },
+      {
+       "ref": "1:17",
+       "titulo": "Com temor",
+       "texto": "Respeito por Deus, que é Pai e Juiz."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-cordeiro",
+     "legenda": "Nem prata nem ouro. O preço foi o sangue de Cristo.",
+     "ref": "1:18-19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O preço do resgate",
+     "paragrafos": [
+      "Resgatar é pagar para alguém ficar livre. Na Páscoa, no Egito, o cordeiro sem defeito morreu no lugar do filho (Êxodo 12:5-13). Jesus é o Cordeiro (João 1:29)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Antes do mundo",
+     "paragrafos": [
+      "O plano de Deus não foi um remendo. Cristo já era conhecido antes da fundação do mundo (1:20)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 1:22-2:3"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-leite",
+     "legenda": "A mãe cuida do bebê. Assim a palavra nos faz crescer.",
+     "ref": "2:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma semente que não morre",
+     "paragrafos": [
+      "A vida nova nasce da palavra de Deus (1:23). Tudo murcha como a erva, mas a palavra fica (1:24-25). Pedro cita Isaías 40:6-8."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tire antes de comer",
+     "paragrafos": [
+      "Há cinco coisas que tiram a fome da alma: malícia, enganação, fingimentos, invejas e falas maldosas (2:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leite puro",
+     "paragrafos": [
+      "O bebê chora até mamar. Pedro quer que a gente tenha essa vontade (2:2). “Não falsificado” quer dizer sem mistura."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A prova do sabor",
+     "paragrafos": [
+      "Quem já experimentou “que o Senhor é bom” (2:3) quer mais. O Salmo 34:8 faz o mesmo convite."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um sinal de quem nasceu de novo",
+     "paragrafos": [
+      "O amor sincero pelos irmãos (1:22). Não é só simpatia. É amar “intensamente”."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que devemos ser santos?",
+       "resposta": "Porque Deus é santo (1:16)."
+      },
+      {
+       "pergunta": "Com o que fomos resgatados?",
+       "resposta": "Com o sangue precioso de Cristo (1:19)."
+      },
+      {
+       "pergunta": "De que semente nascemos?",
+       "resposta": "De uma semente imperecível, a palavra de Deus (1:23)."
+      },
+      {
+       "pergunta": "Para que serve o leite?",
+       "resposta": "Para crescer (2:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: pedras vivas",
+   "objetivo": "descobrir quem somos em Cristo.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Pedro 2"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "estrangeiros"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 2:4-10"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-pedra",
+     "legenda": "A pedra rejeitada virou a principal da construção.",
+     "ref": "2:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três textos sobre a pedra",
+     "paragrafos": [
+      "Pedro junta três passagens: Isaías 28:16, Salmos 118:22 e Isaías 8:14. Jesus já tinha usado o salmo para falar de si mesmo (Mateus 21:42)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A pedra de esquina",
+     "texto": "Era a primeira pedra colocada no alicerce. Todas as outras eram postas a partir dela. Ela marcava a posição da construção inteira.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pedro e a pedra",
+     "paragrafos": [
+      "O nome Pedro quer dizer “pedra”. Mas aqui ele não fala de si. A pedra viva é Jesus (2:4), e todos nós somos pedras vivas (2:5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma pedra sozinha não é casa",
+     "paragrafos": [
+      "Deus nos encaixa uns nos outros. A fé não foi feita para viver sozinha."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-luz",
+     "legenda": "Das trevas para a maravilhosa luz de Deus.",
+     "ref": "2:9"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Nomes que Deus deu",
+     "colunas": [
+      "Na carta",
+      "No Antigo Testamento"
+     ],
+     "linhas": [
+      [
+       "Geração escolhida (2:9)",
+       "Isaías 43:20"
+      ],
+      [
+       "Sacerdócio real (2:9)",
+       "Êxodo 19:6"
+      ],
+      [
+       "Nação santa (2:9)",
+       "Êxodo 19:6"
+      ],
+      [
+       "Agora sois povo de Deus (2:10)",
+       "Oseias 2:23"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Todos são sacerdotes",
+     "paragrafos": [
+      "O sacerdote chegava perto de Deus e servia ao povo. Agora todos os que creem podem fazer isso. Os sacrifícios são louvor, bondade e partilha (2:5; Hebreus 13:15-16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quê?",
+     "paragrafos": [
+      "Para anunciar “as virtudes daquele que vos chamou” (2:9). O nome bonito vem com uma tarefa."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 2:11-17"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-governo",
+     "legenda": "Cristãos diante de um governador. É uma ideia de como foi.",
+     "ref": "2:13-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Peregrinos e estrangeiros",
+     "paragrafos": [
+      "Um estrangeiro mora em um lugar, mas pertence a outro (2:11). Os cristãos vivem aqui com responsabilidade, sem esquecer a casa do Pai."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A melhor resposta",
+     "paragrafos": [
+      "Falavam mal dos cristãos (2:12). Pedro não manda brigar. Ele manda fazer o bem, para calar as mentiras (2:15). Jesus ensinou assim (Mateus 5:16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro ordens curtas",
+     "paragrafos": [
+      "“Honrai a todos: amai aos irmãos, temei a Deus, honrai ao rei” (2:17). O rei recebe honra. Só Deus recebe temor."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Obedecer sempre?",
+     "paragrafos": [
+      "O mesmo Pedro disse: “É mais necessário obedecer a Deus do que às pessoas” (Atos 5:29). Quando a autoridade manda pecar, Deus vem primeiro."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Livres para servir",
+     "paragrafos": [
+      "A liberdade em Cristo não é desculpa para fazer o mal (2:16)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem é a pedra viva rejeitada?",
+       "resposta": "Jesus (2:4)."
+      },
+      {
+       "pergunta": "Para que somos povo de Deus?",
+       "resposta": "Para anunciar as virtudes dele (2:9)."
+      },
+      {
+       "pergunta": "Como calar a ignorância dos tolos?",
+       "resposta": "Fazendo o bem (2:15)."
+      },
+      {
+       "pergunta": "Quem deve ser temido?",
+       "resposta": "Deus (2:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: os passos de Jesus",
+   "objetivo": "aprender com Jesus no trabalho e em casa.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Pedro 3"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 2:18-25"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem eram os servos?",
+     "texto": "Muitos eram escravos. Para a lei romana, o escravo era propriedade do dono.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus aprovava a escravidão?",
+     "paragrafos": [
+      "Pedro fala com pessoas que não podiam sair daquela situação. Ele não diz que o senhor cruel está certo: chama aquilo de sofrer “injustamente” (2:19). E dá a elas a maior honra: são parecidas com Jesus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado ao usar este texto",
+     "paragrafos": [
+      "Ele não obriga ninguém a continuar apanhando. Hoje há leis e pessoas que protegem. Quem sofre violência em casa ou no trabalho deve buscar ajuda e sair do perigo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-cruz",
+     "legenda": "Pedro diante da cruz, com as pegadas que devemos seguir.",
+     "ref": "2:21"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Pedro lembra Isaías 53",
+     "colunas": [
+      "Na carta",
+      "Em Isaías"
+     ],
+     "linhas": [
+      [
+       "Não cometeu pecado (2:22)",
+       "Isaías 53:9"
+      ],
+      [
+       "Não insultava de volta (2:23)",
+       "Isaías 53:7"
+      ],
+      [
+       "Levou nossos pecados (2:24)",
+       "Isaías 53:4"
+      ],
+      [
+       "Pela ferida dele fostes sarados (2:24)",
+       "Isaías 53:5"
+      ],
+      [
+       "Ovelhas desviadas (2:25)",
+       "Isaías 53:6"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Exemplo e Salvador",
+     "paragrafos": [
+      "Jesus é o exemplo que seguimos (2:21). Mas é mais que isso: ele levou os nossos pecados (2:24). Ninguém pode imitar essa parte. Só receber."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-pastor",
+     "legenda": "As ovelhas voltaram para o Pastor.",
+     "ref": "2:25"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que Jesus fez com a raiva?",
+     "paragrafos": [
+      "Ele a entregou “ao que julga de maneira justa” (2:23). Não fingiu que estava tudo bem. Confiou no Juiz certo."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 3:1-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-casal",
+     "legenda": "Marido e mulher oram juntos.",
+     "ref": "3:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A situação",
+     "paragrafos": [
+      "Muitas mulheres creram, mas o marido não (3:1). Pedro ensina a ganhar o marido pelo jeito de viver, mais do que por discurso."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os penteados da época",
+     "texto": "Mulheres romanas ricas tinham escravas só para o cabelo, que era refeito todo dia. Havia penteados tão altos que um escritor os comparou a prédios de vários andares.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pode usar trança?",
+     "paragrafos": [
+      "Pedro não proíbe tranças ou roupas. Ele diz que a beleza verdadeira não está nelas (3:3-4). A beleza de dentro não envelhece."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma ordem forte para o marido",
+     "paragrafos": [
+      "Pedro não fala só com a esposa. Ele manda o marido honrar a mulher (3:7). Ela é herdeira da graça junto com ele. Quem trata mal a esposa atrapalha a própria oração."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Vaso mais fraco?",
+     "paragrafos": [
+      "O texto não diz que a mulher vale menos ou é menos inteligente. Fala de fragilidade, talvez do corpo ou da posição na sociedade. Por isso, pede mais cuidado e mais honra."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sujeição não é aceitar violência",
+     "paragrafos": [
+      "Este texto nunca pode ser usado para prender uma mulher a um marido agressor. Quem agride quebra a ordem de 3:7. A vítima precisa de proteção, e a igreja deve ajudar."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jesus deixou para nós?",
+       "resposta": "Um exemplo, para seguirmos os seus passos (2:21)."
+      },
+      {
+       "pergunta": "Quem é o Pastor das nossas almas?",
+       "resposta": "Jesus (2:25)."
+      },
+      {
+       "pergunta": "Qual beleza é preciosa para Deus?",
+       "resposta": "A de um espírito manso e tranquilo (3:4)."
+      },
+      {
+       "pergunta": "O que acontece quando o marido não honra a mulher?",
+       "resposta": "As orações dele são impedidas (3:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: pronto a responder",
+   "objetivo": "responder com mansidão e ler com calma um texto difícil.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 3:8-17"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-resposta",
+     "legenda": "Uma conversa na rua sobre a esperança.",
+     "ref": "3:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quebre a corrente",
+     "paragrafos": [
+      "Mal por mal, insulto por insulto: isso não acaba nunca. Pedro manda responder com bênção (3:9). Depois cita o Salmo 34:12-16."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Alguém perguntou?",
+     "paragrafos": [
+      "A ordem é responder a quem pedir a razão da nossa esperança (3:15). A pergunta nasce quando a vida mostra algo diferente."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como responder",
+     "itens": [
+      {
+       "ref": "3:15",
+       "titulo": "Cristo no centro",
+       "texto": "Primeiro, no coração."
+      },
+      {
+       "ref": "3:15",
+       "titulo": "Preparado",
+       "texto": "Saber dizer em que você crê."
+      },
+      {
+       "ref": "3:15",
+       "titulo": "Com mansidão",
+       "texto": "Sem gritar e sem humilhar."
+      },
+      {
+       "ref": "3:16",
+       "titulo": "Com boa consciência",
+       "texto": "A vida confirma a fala."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Monte a sua resposta",
+     "paragrafos": [
+      "Como eu era?",
+      "O que Jesus fez por mim?",
+      "O que mudou?",
+      "Treine contar em dois minutos."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não tenha medo",
+     "paragrafos": [
+      "Pedro sabe do que está falando. Uma vez, ele teve medo de uma criada e negou Jesus (Mateus 26:69-70). Agora ensina outros a responder."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 3:18-22"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-arca",
+     "legenda": "Oito pessoas foram salvas na arca de Noé.",
+     "ref": "3:20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Comece pelo que é claro",
+     "paragrafos": [
+      "“O justo pelos injustos; para que nos levasse a Deus” (3:18). Cristo morreu, ressuscitou, subiu ao céu e está acima de todos os poderes (3:22). Esse é o centro."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Os espíritos em prisão",
+     "texto": "A maior parte dos teólogos acha 3:19 um dos trechos mais difíceis. Seja humilde ao explicar.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três explicações comuns",
+     "colunas": [
+      "Explicação",
+      "Ideia"
+     ],
+     "linhas": [
+      [
+       "Nos dias de Noé",
+       "O Espírito de Cristo pregou por meio de Noé"
+      ],
+      [
+       "Aos mortos",
+       "Cristo foi ao lugar dos mortos"
+      ],
+      [
+       "Aos anjos rebeldes",
+       "Cristo anunciou a sua vitória"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto não diz",
+     "paragrafos": [
+      "Ele não promete outra chance depois da morte. Não ensine isso com base neste versículo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A água e o batismo",
+     "paragrafos": [
+      "A água que julgou o mundo levantou a arca. O batismo lembra isso (3:21). Pedro explica logo: não é a água lavando o corpo. É o pedido de boa consciência a Deus, por meio da ressurreição de Jesus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Poucos, mas salvos",
+     "paragrafos": [
+      "Os leitores eram poucos no meio de muitos. Noé também era. Deus não esqueceu nenhum dos oito."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como devemos responder?",
+       "resposta": "Com mansidão e respeito (3:15)."
+      },
+      {
+       "pergunta": "O que fazer quando nos insultam?",
+       "resposta": "Bendizer (3:9)."
+      },
+      {
+       "pergunta": "Quantas pessoas foram salvas na arca?",
+       "resposta": "Oito (3:20)."
+      },
+      {
+       "pergunta": "Por que Cristo sofreu?",
+       "resposta": "Para nos levar a Deus (3:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: amor no meio do fogo",
+   "objetivo": "servir e não estranhar a prova.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Pedro 4"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 4:1-11"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-mesa",
+     "legenda": "A família abre a porta para um viajante.",
+     "ref": "4:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os amigos estranharam",
+     "paragrafos": [
+      "Eles pararam de ir às festas de antes, e os amigos falaram mal (4:3-4). Mudar de vida às vezes custa amizades."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O evangelho pregado aos mortos?",
+     "paragrafos": [
+      "Muitos entendem que 4:6 fala de cristãos que ouviram o evangelho em vida e depois morreram. Eles não perderam nada: vivem diante de Deus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O amor cobre pecados",
+     "paragrafos": [
+      "Cobrir não é esconder um crime ou um abuso. É não espalhar as falhas do irmão e estar pronto a perdoar (4:8; Provérbios 10:12)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sem murmurar",
+     "paragrafos": [
+      "Receber gente dá trabalho e custa comida. Pedro sabe disso, e pede hospitalidade “sem murmurações” (4:9). Os pregadores viajantes dependiam dela (3 João 1:5-8)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois tipos de dom",
+     "colunas": [
+      "Falar",
+      "Servir"
+     ],
+     "linhas": [
+      [
+       "Ensinar, aconselhar, pregar",
+       "Cozinhar, visitar, consertar"
+      ],
+      [
+       "Como as palavras de Deus (4:11)",
+       "Segundo a força que Deus dá (4:11)"
+      ],
+      [
+       "Para a glória de Deus (4:11)",
+       "Para a glória de Deus (4:11)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Administrador, não dono",
+     "paragrafos": [
+      "O dom não é meu. Deus me deu para eu repartir (4:10)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 4:12-19"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-insulto",
+     "legenda": "Os cristãos são insultados na rua, mas não respondem.",
+     "ref": "4:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é estranho",
+     "paragrafos": [
+      "Jesus foi perseguido. Quem anda com ele também pode ser (4:12-13; João 15:20). Pedro ouviu isso do próprio Jesus: Mateus 5:11-12."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sofrer por quê?",
+     "paragrafos": [
+      "Há dois sofrimentos. Um vem do erro: matar, roubar, se meter na vida dos outros (4:15). O outro vem de ser cristão (4:16). Só o segundo é motivo de alegria."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um nome raro",
+     "paragrafos": [
+      "A palavra “cristão” aparece só três vezes na Bíblia: Atos 11:26, Atos 26:28 e aqui (4:16)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Julgados pelo nome",
+     "texto": "Perto do ano 110, Plínio governava a Bitínia e o Ponto, duas das regiões da carta. Ele escreveu ao imperador Trajano e perguntou: devo punir alguém só por ter o nome de cristão?",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Era perseguição do governo?",
+     "texto": "Os estudiosos discutem. Pode ter sido oficial, ou pode ter sido o desprezo dos vizinhos: insultos, mentiras e exclusão.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A quem entregar a vida",
+     "paragrafos": [
+      "Ao “fiel Criador, fazendo o bem” (4:19). Confiar e continuar fazendo o bem: as duas coisas juntas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lembre dos perseguidos",
+     "paragrafos": [
+      "Ainda hoje há cristãos presos por causa da fé. Ore por eles."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "sofrer-bem"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que cobre uma multidão de pecados?",
+       "resposta": "O amor (4:8)."
+      },
+      {
+       "pergunta": "Para que recebemos dons?",
+       "resposta": "Para servir aos outros (4:10)."
+      },
+      {
+       "pergunta": "Por qual sofrimento não devemos nos envergonhar?",
+       "resposta": "Por sofrer como cristão (4:16)."
+      },
+      {
+       "pergunta": "Onde começa o julgamento?",
+       "resposta": "Pela casa de Deus (4:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Pedro: cuidar do rebanho",
+   "objetivo": "ser humilde e vigiar.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Pedro 5"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 5:1-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-anciao",
+     "legenda": "O ancião ensina o mais novo a cuidar das ovelhas.",
+     "ref": "5:2-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pedro não se põe acima",
+     "paragrafos": [
+      "Ele é apóstolo, mas se apresenta como “ancião como eles” (5:1). Quem lidera caminha junto."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois jeitos de liderar",
+     "colunas": [
+      "Errado",
+      "Certo"
+     ],
+     "linhas": [
+      [
+       "Por obrigação (5:2)",
+       "Voluntariamente (5:2)"
+      ],
+      [
+       "Por ganância (5:2)",
+       "Com sincera prontidão (5:2)"
+      ],
+      [
+       "Dominando (5:3)",
+       "Dando exemplo (5:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O rebanho tem dono",
+     "paragrafos": [
+      "É “o rebanho de Deus” (5:2). O pastor da igreja cuida do que não é dele, e vai prestar contas ao Pastor Principal (5:4)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma lembrança da praia",
+     "paragrafos": [
+      "Jesus disse a Pedro três vezes para cuidar das ovelhas (João 21:15-17). Agora Pedro passa a mesma ordem adiante."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Vestidos de humildade",
+     "paragrafos": [
+      "“Revestidos de humildade” (5:5) lembra quem põe uma roupa de serviço. Jesus pegou uma toalha e lavou os pés dos discípulos, e também os de Pedro (João 13:4-6)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jogue sobre ele",
+     "paragrafos": [
+      "“Lançando sobre ele toda a vossa ansiedade” (5:7). O motivo é lindo: “ele tem cuidado de vós”. Veja também Salmos 55:22.",
+      "Quem sofre muito com ansiedade pode orar e também procurar um médico. Uma coisa não tira a outra."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Pedro 5:8-14"
+    },
+    {
+     "tipo": "cena",
+     "de": "1PE-leao",
+     "legenda": "O leão ruge perto do acampamento. Eles ficam juntos.",
+     "ref": "5:8"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Havia leões lá?",
+     "texto": "Sim. O leão asiático viveu no leste da Turquia até o século 19. Os leitores entendiam bem a figura.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem o leão procura",
+     "paragrafos": [
+      "A ovelha sozinha, cansada ou distraída. Por isso: sobriedade e vigilância (5:8). Pedro dormiu quando devia vigiar (Mateus 26:40-41). Ele aprendeu."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como resistir",
+     "paragrafos": [
+      "“Firmes na fé” (5:9). E lembrando que não estamos sozinhos: irmãos do mundo todo passam por isso."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro coisas que Deus faz",
+     "itens": [
+      {
+       "ref": "5:10",
+       "titulo": "Aperfeiçoa",
+       "texto": "Conserta o que quebrou."
+      },
+      {
+       "ref": "5:10",
+       "titulo": "Confirma",
+       "texto": "Deixa firme."
+      },
+      {
+       "ref": "5:10",
+       "titulo": "Fortifica",
+       "texto": "Dá força."
+      },
+      {
+       "ref": "5:10",
+       "titulo": "Estabelece",
+       "texto": "Põe sobre um bom alicerce."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os amigos de Pedro",
+     "paragrafos": [
+      "Silvano é o Silas que viajou com Paulo (Atos 15:40). Marcos é chamado de filho (5:13). Quando Pedro saiu da prisão, foi para a casa da mãe de Marcos (Atos 12:12)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Marcos e Pedro",
+     "texto": "A tradição diz que o Evangelho de Marcos guarda a pregação e as lembranças de Pedro.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A morte de Pedro",
+     "texto": "Segundo a tradição, Pedro morreu em Roma, no tempo do imperador Nero, crucificado de cabeça para baixo.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A última palavra",
+     "paragrafos": [
+      "A carta fala muito de sofrimento e termina com paz (5:14)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1PE",
+     "parte": "temas",
+     "itens": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De quem é o rebanho?",
+       "resposta": "De Deus (5:2)."
+      },
+      {
+       "pergunta": "O que fazer com a ansiedade?",
+       "resposta": "Lançar sobre Deus (5:7)."
+      },
+      {
+       "pergunta": "Com o que o diabo é comparado?",
+       "resposta": "Com um leão que ruge (5:8)."
+      },
+      {
+       "pergunta": "Quem é chamado de filho por Pedro?",
+       "resposta": "Marcos (5:13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar 1 Pedro",
+   "objetivo": "preparar a aula.",
+   "livro": "1PE",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "Pedro lembra o que viveu",
+     "colunas": [
+      "Na carta",
+      "Nos Evangelhos"
+     ],
+     "linhas": [
+      [
+       "Pedra viva (2:4)",
+       "Mateus 16:18"
+      ],
+      [
+       "Os passos de Jesus (2:21)",
+       "Marcos 1:17"
+      ],
+      [
+       "Benditos os insultados (4:14)",
+       "Mateus 5:11"
+      ],
+      [
+       "Pastorear o rebanho (5:2)",
+       "João 21:16"
+      ],
+      [
+       "Roupa de humildade (5:5)",
+       "João 13:4-5"
+      ],
+      [
+       "Vigiai (5:8)",
+       "Mateus 26:41"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Seis temas para guardar",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "Esperança viva",
+       "texto": "Jesus ressuscitou."
+      },
+      {
+       "ref": "1:16",
+       "titulo": "Santidade",
+       "texto": "Filhos parecidos com o Pai."
+      },
+      {
+       "ref": "2:9",
+       "titulo": "Povo de Deus",
+       "texto": "Com nome e tarefa."
+      },
+      {
+       "ref": "2:21",
+       "titulo": "Sofrimento",
+       "texto": "Nos passos de Jesus."
+      },
+      {
+       "ref": "4:10",
+       "titulo": "Serviço",
+       "texto": "Cada um com o seu dom."
+      },
+      {
+       "ref": "5:7",
+       "titulo": "Confiança",
+       "texto": "Deus cuida de nós."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Um estudo em cinco encontros",
+     "itens": [
+      {
+       "ref": "1:1-2:3",
+       "titulo": "Esperança e vida nova",
+       "texto": "Que herança ninguém tira?"
+      },
+      {
+       "ref": "2:4-17",
+       "titulo": "Pedras vivas",
+       "texto": "Quem somos juntos?"
+      },
+      {
+       "ref": "2:18-3:12",
+       "titulo": "Trabalho e casa",
+       "texto": "Como honrar as pessoas?"
+      },
+      {
+       "ref": "3:13-4:19",
+       "titulo": "Sofrer fazendo o bem",
+       "texto": "Qual é a razão da sua esperança?"
+      },
+      {
+       "ref": "5:1-14",
+       "titulo": "O rebanho",
+       "texto": "Que ansiedade você vai entregar?"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com crianças",
+     "paragrafos": [
+      "Dê um bloco de montar a cada uma, com o nome dela. Construam uma casa juntos. Falta algum bloco? A casa fica com um buraco. Leia 2:5."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use a carta para manter alguém em situação de violência.",
+      "Não diga que todo sofrimento vem da vontade de Deus. Às vezes vem do nosso erro (4:15) ou da maldade dos outros.",
+      "No trecho dos espíritos em prisão, diga o que é claro e admita o que é difícil."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois desta carta",
+     "paragrafos": [
+      "Vem 2 Pedro, que avisa sobre os falsos mestres e lembra a volta de Jesus (2 Pedro 2:1; 2 Pedro 3:9-10)."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/1PE",
+       "nome": "1 Pedro, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/1PE",
+       "nome": "Mapa de 1 Pedro",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a mensagem principal?",
+       "resposta": "Quem sofre por Cristo tem uma esperança viva (1:3-6)."
+      },
+      {
+       "pergunta": "Que versículo guardar para os dias difíceis?",
+       "resposta": "“Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós” (5:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: degraus da fé",
+   "objetivo": "ouvir a despedida de Pedro.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Pedro 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-carta",
+     "legenda": "Pedro escreve à noite. É uma ideia de como foi.",
+     "ref": "1:13-15"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:1-2"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:12-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A última carta",
+     "paragrafos": [
+      "Pedro sabe que vai morrer em breve (1:14). Ele chama o corpo de “tabernáculo”, uma tenda que se desmonta. Jesus já tinha falado da morte dele (João 21:18-19)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ele quer",
+     "paragrafos": [
+      "Que os irmãos se lembrem da verdade quando ele não estiver mais aqui (1:15). Repetir não é perder tempo. É cuidar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O problema",
+     "paragrafos": [
+      "A primeira carta falava de sofrimento que vinha de fora. Esta fala de um perigo que vem de dentro: mestres falsos na igreja (2:1)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:1-11",
+       "titulo": "Crescer",
+       "texto": "Os degraus da fé."
+      },
+      {
+       "ref": "1:12-21",
+       "titulo": "A verdade tem base",
+       "texto": "Testemunhas e profetas."
+      },
+      {
+       "ref": "2:1-22",
+       "titulo": "Cuidado com os falsos",
+       "texto": "Eles prometem e não têm."
+      },
+      {
+       "ref": "3:1-13",
+       "titulo": "Jesus vai voltar",
+       "texto": "A demora é paciência."
+      },
+      {
+       "ref": "3:14-18",
+       "titulo": "Enquanto isso",
+       "texto": "Viver em paz e crescer."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Foi Pedro mesmo?",
+     "texto": "A carta diz que sim (1:1), e a tradição também. A maior parte dos estudiosos pensa que um seguidor escreveu em nome dele. Um motivo é o estilo, diferente da primeira carta. Quem defende Pedro responde que ele pode ter usado outro secretário.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma carta que demorou a ser aceita",
+     "texto": "A primeira menção segura a esta carta é de Orígenes, que viveu entre 185 e 254. Ele mesmo contou que havia dúvidas sobre ela.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:3-11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus já deu",
+     "paragrafos": [
+      "Antes de pedir esforço, Pedro mostra o presente. Deus deu tudo o que precisamos para viver com ele (1:3). Deu também grandes promessas (1:4)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-escada",
+     "legenda": "A fé é o primeiro degrau. O amor é o último.",
+     "ref": "1:5-7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os oito degraus",
+     "colunas": [
+      "Degrau",
+      "Na prática"
+     ],
+     "linhas": [
+      [
+       "1. Fé",
+       "Confiar em Jesus"
+      ],
+      [
+       "2. Virtude",
+       "Coragem para fazer o certo"
+      ],
+      [
+       "3. Conhecimento",
+       "Aprender quem Deus é"
+      ],
+      [
+       "4. Domínio próprio",
+       "Dizer não a si mesmo"
+      ],
+      [
+       "5. Paciência",
+       "Não desistir na dificuldade"
+      ],
+      [
+       "6. Devoção divina",
+       "Viver diante de Deus"
+      ],
+      [
+       "7. Amor fraternal",
+       "Cuidar dos irmãos"
+      ],
+      [
+       "8. Amor",
+       "Querer o bem de todos"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "É mesmo uma escada?",
+     "paragrafos": [
+      "A escada é só uma ajuda para lembrar. Ninguém precisa terminar um degrau para começar outro. As oito coisas crescem juntas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Esforço para ser salvo?",
+     "paragrafos": [
+      "Não. O esforço vem depois do presente. A criança não corre para nascer. Ela corre porque está viva."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem para de crescer",
+     "paragrafos": [
+      "Fica como quem não enxerga longe, e esquece que foi perdoado (1:9). Lembrar do perdão dá força para andar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para fazer hoje",
+     "paragrafos": [
+      "Escolha um dos oito degraus. Escreva uma atitude pequena para esta semana."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "2 Pedro no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "quadro",
+     "id": "crescer"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Foi escrita em 67, no tempo de Nero",
+       "A carta não traz data. Pedro diz que a sua partida estava perto (1:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Pedro tem pressa?",
+       "resposta": "Porque vai morrer em breve (1:14)."
+      },
+      {
+       "pergunta": "Que perigo a carta combate?",
+       "resposta": "Os falsos instrutores (2:1)."
+      },
+      {
+       "pergunta": "Qual é o primeiro degrau? E o último?",
+       "resposta": "A fé e o amor (1:5-7)."
+      },
+      {
+       "pergunta": "O que acontece com quem tem essas coisas?",
+       "resposta": "Não fica ocioso nem estéril (1:8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: luz no escuro",
+   "objetivo": "ouvir quem viu a glória de Jesus.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:16-18"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-monte",
+     "legenda": "Jesus brilha no monte, com Moisés e Elias.",
+     "ref": "1:17-18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pedro estava lá",
+     "paragrafos": [
+      "Não era lenda. Pedro, Tiago e João viram o rosto de Jesus brilhar como o sol (Mateus 17:1-2). E ouviram a voz de Deus."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Pedro guardou",
+     "colunas": [
+      "Na carta",
+      "No Evangelho"
+     ],
+     "linhas": [
+      [
+       "O santo monte (1:18)",
+       "Mateus 17:1"
+      ],
+      [
+       "A grandiosidade (1:16)",
+       "Mateus 17:2"
+      ],
+      [
+       "A voz do Céu (1:18)",
+       "Mateus 17:5"
+      ],
+      [
+       "“Meu amado Filho” (1:17)",
+       "Marcos 9:7"
+      ],
+      [
+       "“Minha partida” (1:15)",
+       "Lucas 9:31"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que ele conta isso?",
+     "paragrafos": [
+      "Alguns riam da volta de Jesus (3:4). Pedro responde: eu já vi um pouco dessa glória. O que aconteceu no monte mostra como Jesus é."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Que monte era?",
+     "area": [
+      34.7,
+      32.35,
+      36.5,
+      33.7
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Monte Tabor",
+       "em": [
+        35.39,
+        32.69
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Monte Hermom",
+       "em": [
+        35.86,
+        33.42
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Cesareia de Filipe",
+       "em": [
+        35.69,
+        33.25
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Cafarnaum",
+       "em": [
+        35.57,
+        32.88
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. A Bíblia não diz o nome do monte."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Tabor ou Hermom?",
+     "texto": "Desde o século 3, muitos cristãos apontam o monte Tabor. Outros preferem o Hermom, porque fica perto de Cesareia de Filipe, onde Jesus estava pouco antes.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pedro também errou ali",
+     "paragrafos": [
+      "Ele quis fazer três tendas, sem entender (Mateus 17:4). Agora, mais velho, ele entendeu: o importante era ouvir o Filho."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 1:19-21"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-candeia",
+     "legenda": "A lâmpada ilumina até o dia chegar.",
+     "ref": "1:19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma lâmpada para a noite",
+     "paragrafos": [
+      "O mundo é como um quarto escuro. A palavra de Deus é a lâmpada. Ela não mostra tudo de uma vez, mas mostra onde pisar (Salmos 119:105)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A estrela da manhã",
+     "texto": "É o planeta Vênus, quando aparece antes de o sol nascer. Em grego, o nome dela quer dizer “a que traz luz”. Quem a vê sabe que o dia vem.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A estrela é Jesus",
+     "paragrafos": [
+      "Em Apocalipse 22:16, Jesus diz que é “a brilhante estrela da manhã”. Quando ele voltar, não vamos mais precisar da lâmpada."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-profeta",
+     "legenda": "O profeta escreve, conduzido pelo Espírito Santo.",
+     "ref": "1:21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Levados pelo vento",
+     "paragrafos": [
+      "A palavra grega para “conduzidos” (1:21) também aparece em Atos 27:15, quando o vento leva o navio de Paulo. Os profetas escreveram com o próprio jeito, mas quem levava era o Espírito."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é invenção",
+     "paragrafos": [
+      "A profecia não nasceu da vontade humana (1:21). Por isso também não podemos dar a ela o sentido que quisermos (1:20)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Pedro ouviu no monte?",
+       "resposta": "A voz de Deus: “Este é meu amado Filho, em quem me agrado” (1:17)."
+      },
+      {
+       "pergunta": "Pedro contou uma lenda?",
+       "resposta": "Não. Ele foi testemunha ocular (1:16)."
+      },
+      {
+       "pergunta": "Com o que a palavra é comparada?",
+       "resposta": "Com uma luz em lugar escuro (1:19)."
+      },
+      {
+       "pergunta": "Quem conduziu os profetas?",
+       "resposta": "O Espírito Santo (1:21)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: falsos mestres",
+   "objetivo": "reconhecer o engano sem caçar gente.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Pedro 2"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 2:1-3"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-falso",
+     "legenda": "Ele fala bonito, mas olha para a bolsa.",
+     "ref": "2:3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sempre existiram",
+     "paragrafos": [
+      "Houve falsos profetas em Israel, e haverá falsos mestres na igreja (2:1). Jesus já tinha avisado: são lobos vestidos de ovelha (Mateus 7:15)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como eles agem",
+     "colunas": [
+      "O que fazem",
+      "Onde está"
+     ],
+     "linhas": [
+      [
+       "Entram disfarçados",
+       "2:1"
+      ],
+      [
+       "Negam o Senhor",
+       "2:1"
+      ],
+      [
+       "Usam pessoas para ganhar dinheiro",
+       "2:3"
+      ],
+      [
+       "Desprezam autoridades",
+       "2:10"
+      ],
+      [
+       "Falam com arrogância",
+       "2:18"
+      ],
+      [
+       "Prometem uma liberdade que não têm",
+       "2:19"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Eles tratam gente como mercadoria",
+     "paragrafos": [
+      "“Por ganância, eles farão de vós mercadoria” (2:3). O pastor bom dá a vida pelas ovelhas. O falso vive delas."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro perguntas para fazer",
+     "itens": [
+      {
+       "titulo": "O que ele diz de Jesus?",
+       "texto": "Jesus é o Senhor que nos comprou."
+      },
+      {
+       "titulo": "Combina com a Bíblia?",
+       "texto": "Leia o texto inteiro, não uma frase."
+      },
+      {
+       "titulo": "Como ele vive?",
+       "texto": "O fruto mostra a árvore."
+      },
+      {
+       "titulo": "Para onde vai o dinheiro?",
+       "texto": "Ganância é um sinal de alerta."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sem caçar gente",
+     "paragrafos": [
+      "Errar um detalhe não faz de alguém um falso mestre. Todos aprendemos. Pedro fala de quem engana de propósito e não aceita correção."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 2:4-9"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-noe",
+     "legenda": "Noé constrói e avisa. Os vizinhos zombam. É uma ideia de como foi.",
+     "ref": "2:5"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três exemplos",
+     "colunas": [
+      "Quem foi julgado",
+      "Quem foi guardado"
+     ],
+     "linhas": [
+      [
+       "Os anjos que pecaram (2:4)",
+       "Não há resgate no texto"
+      ],
+      [
+       "O mundo antigo (2:5)",
+       "Noé e mais sete (2:5)"
+      ],
+      [
+       "Sodoma e Gomorra (2:6)",
+       "Ló (2:7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Noé, o anunciador",
+     "paragrafos": [
+      "Gênesis conta que ele construiu a arca. Pedro diz que ele também anunciava a justiça (2:5)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-lo",
+     "legenda": "O anjo leva Ló e as filhas para fora de Sodoma.",
+     "ref": "2:6-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ló sofria",
+     "paragrafos": [
+      "Ele via o mal todos os dias, e a alma dele se atormentava (2:8). Quem ama a Deus não se acostuma com a maldade."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma palavra única",
+     "texto": "Em 2:4, a palavra grega para “lançar no inferno” vem de Tártaro. Para os gregos, era o abismo onde os maus eram presos. Este é o único lugar do Novo Testamento em que ela aparece.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava Sodoma?",
+     "texto": "Talvez perto do mar Morto. Há ruínas antigas na região, mas a arqueologia não chegou a uma certeza.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase para guardar",
+     "paragrafos": [
+      "“O Senhor sabe livrar os devotos das tentações” (2:9). Ele sabe como e sabe quando."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como os falsos mestres entram?",
+       "resposta": "Disfarçadamente (2:1)."
+      },
+      {
+       "pergunta": "O que os move?",
+       "resposta": "A ganância (2:3)."
+      },
+      {
+       "pergunta": "Quantas pessoas foram salvas com Noé?",
+       "resposta": "Sete, além dele (2:5)."
+      },
+      {
+       "pergunta": "Como Ló se sentia em Sodoma?",
+       "resposta": "Atormentado com o mal que via e ouvia (2:8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: Balaão e o poço sem água",
+   "objetivo": "ver aonde a ganância leva.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 2:10-16"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-jumenta",
+     "legenda": "A jumenta viu o anjo. O profeta não viu.",
+     "ref": "2:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A história",
+     "paragrafos": [
+      "O rei de Moabe quis pagar Balaão para amaldiçoar Israel (Números 22:4-7). No caminho, um anjo ficou na frente. A jumenta viu e desviou. Balaão bateu nela três vezes (Números 22:23-28)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era o animal?",
+     "paragrafos": [
+      "Pedro usa uma ironia. O profeta, que devia enxergar, estava cego. A jumenta, que não fala, falou com juízo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fim de Balaão",
+     "paragrafos": [
+      "Ele não conseguiu amaldiçoar o povo. Mas deu um conselho que levou Israel a pecar (Números 31:16)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome dele em uma parede",
+     "texto": "Em 1967, em Deir Alla, na Jordânia, acharam um texto antigo escrito em uma parede. Ele fala de Balaão, filho de Beor, um homem que tinha visões. É o mesmo nome da Bíblia, mas a história contada ali é diferente.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Animais sem razão",
+     "paragrafos": [
+      "Quem vive só pelo desejo se parece com um bicho preso pelo instinto (2:12). Pedro não fala do valor da pessoa. Fala do caminho que ela escolheu."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para pensar",
+     "paragrafos": [
+      "Existe alguma coisa que eu faria por dinheiro, mesmo sabendo que é errada?"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 2:17-22"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-fonte",
+     "legenda": "Ela chegou com sede, e o poço está seco.",
+     "ref": "2:17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas decepções",
+     "paragrafos": [
+      "O viajante com sede acha um poço seco. O lavrador vê a nuvem passar sem chover. Assim é o falso mestre: parece ter, mas não tem."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus tem a água",
+     "paragrafos": [
+      "Ele prometeu uma fonte que nunca seca (João 4:14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Liberdade que prende",
+     "paragrafos": [
+      "Eles prometem liberdade, mas são escravos (2:19). Quem não consegue parar não é livre. Jesus disse o mesmo (João 8:34-36)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O cão e a porca",
+     "paragrafos": [
+      "O primeiro ditado vem de Provérbios 26:11. A porca foi lavada por fora, mas continuou gostando da lama. O banho não mudou o que ela é."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dá para perder a salvação?",
+     "paragrafos": [
+      "Os cristãos entendem 2:20-22 de modos diferentes. Uns dizem que a pessoa era salva e se afastou. Outros dizem que ela só conhecia por fora.",
+      "Os dois lados concordam no aviso: não brinque com o pecado."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Se você caiu",
+     "paragrafos": [
+      "Este texto não fecha a porta para quem quer voltar. Pedro negou Jesus, chorou e foi recebido. Deus quer que todos venham ao arrependimento (3:9)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      3,
+      4
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Balaão amou?",
+       "resposta": "O pagamento da injustiça (2:15)."
+      },
+      {
+       "pergunta": "Quem impediu a loucura do profeta?",
+       "resposta": "A jumenta, falando com voz humana (2:16)."
+      },
+      {
+       "pergunta": "Com o que os falsos mestres são comparados?",
+       "resposta": "Com fontes sem água e nuvens levadas pela tempestade (2:17)."
+      },
+      {
+       "pergunta": "De quem a pessoa se torna serva?",
+       "resposta": "Daquilo que a venceu (2:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: Deus não se atrasa",
+   "objetivo": "entender a paciência de Deus.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Pedro 3"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 3:1-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-zomba",
+     "legenda": "Eles zombam, mas o ancião segue firme.",
+     "ref": "3:3-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que eles diziam",
+     "paragrafos": [
+      "“Onde está a promessa da vinda dele?” (3:4). Para eles, nada muda: o mundo sempre foi assim."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A resposta de Pedro",
+     "itens": [
+      {
+       "ref": "3:5",
+       "titulo": "O mundo teve começo",
+       "texto": "Deus falou, e ele existiu."
+      },
+      {
+       "ref": "3:6",
+       "titulo": "O mundo já mudou",
+       "texto": "O dilúvio aconteceu."
+      },
+      {
+       "ref": "3:7",
+       "titulo": "O mundo vai mudar de novo",
+       "texto": "A mesma palavra guarda o dia do juízo."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Esquecer de propósito",
+     "paragrafos": [
+      "Pedro diz que eles ignoram isso “por sua própria vontade” (3:5). Às vezes o problema não é falta de prova. É que a verdade incomoda."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E quando a dúvida é sincera?",
+     "paragrafos": [
+      "Aí é diferente. Tomé duvidou, e Jesus foi ao encontro dele (João 20:27). Quem pergunta de coração merece paciência."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Duas cartas parecidas",
+     "texto": "O capítulo 2 e o começo do 3 lembram muito a carta de Judas. Muitos estudiosos acham que Judas foi escrita primeiro, e que esta carta usou partes dela.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 3:8-9"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-paciencia",
+     "legenda": "A porta ainda está aberta, e as pessoas vêm chegando.",
+     "ref": "3:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O relógio de Deus",
+     "paragrafos": [
+      "“Um dia para o Senhor é como mil anos, e mil anos como um dia” (3:8). A ideia vem do Salmo 90:4."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com as contas",
+     "paragrafos": [
+      "O versículo diz “como”. Não é uma tabela para calcular a data da volta. Jesus disse que ninguém sabe o dia (Mateus 24:36)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é demora, é paciência",
+     "paragrafos": [
+      "Deus espera porque não quer “que alguns pereçam, mas sim que todos venham ao arrependimento” (3:9). Cada dia a mais é um convite."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pense em você",
+     "paragrafos": [
+      "Se Jesus tivesse voltado antes de você crer, o que teria acontecido? A paciência de Deus alcançou você."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um dia a porta se fecha",
+     "paragrafos": [
+      "A paciência não é para sempre (3:10). Na história de Noé, a porta da arca foi fechada (Gênesis 7:16)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "demora"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os escarnecedores perguntam?",
+       "resposta": "Onde está a promessa da vinda de Jesus (3:4)."
+      },
+      {
+       "pergunta": "O que Pedro lembra a eles?",
+       "resposta": "A criação e o dilúvio (3:5-6)."
+      },
+      {
+       "pergunta": "Por que Jesus ainda não voltou?",
+       "resposta": "Porque Deus é paciente e quer que todos se arrependam (3:9)."
+      },
+      {
+       "pergunta": "Podemos calcular a data?",
+       "resposta": "Não. Ninguém sabe o dia (Mateus 24:36)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Pedro: continue crescendo",
+   "objetivo": "esperar o novo céu e a nova terra.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 3:10-14"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-ladrao",
+     "legenda": "O ladrão não avisa a hora. Aquele dia também não.",
+     "ref": "3:10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como um ladrão",
+     "paragrafos": [
+      "A comparação é só com a surpresa. Jesus a usou primeiro (Mateus 24:43), e Paulo também (1 Tessalonicenses 5:2)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Fogo",
+     "paragrafos": [
+      "Pedro fala de céus que se desfazem e de elementos que queimam (3:10). Uns entendem que tudo será destruído e feito de novo. Outros entendem que será purificado e renovado, como o ouro no fogo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-novaterra",
+     "legenda": "Novos céus e nova terra, onde a justiça mora.",
+     "ref": "3:13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fim não é o fogo",
+     "paragrafos": [
+      "O alvo é a nova terra, “em que a justiça habita” (3:13). Sem crime, sem mentira, sem medo. A promessa já estava em Isaías 65:17 e volta em Apocalipse 21:1-4."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como viver até lá",
+     "itens": [
+      {
+       "ref": "3:11",
+       "titulo": "Em santidade",
+       "texto": "O que fica é o que somos diante de Deus."
+      },
+      {
+       "ref": "3:12",
+       "titulo": "Esperando",
+       "texto": "Com desejo, não com pavor."
+      },
+      {
+       "ref": "3:14",
+       "titulo": "Em paz",
+       "texto": "Com Deus e com as pessoas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quem tem medo",
+     "paragrafos": [
+      "Quem está em Cristo espera um encontro, não um castigo. Ele vem buscar os seus (João 14:3)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 3:15-18"
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-cartas",
+     "legenda": "Pedro fala das cartas de Paulo à igreja.",
+     "ref": "3:15-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nosso irmão Paulo",
+     "paragrafos": [
+      "Um dia, Paulo repreendeu Pedro na frente de todos (Gálatas 2:11-14). Pedro não guardou mágoa. Aqui ele o chama de irmão e elogia a sabedoria dele (3:15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Há coisas difíceis",
+     "paragrafos": [
+      "Até Pedro achava algumas partes de Paulo difíceis de entender (3:16). Você não está sozinho. O erro não é ter dúvida. É torcer o texto."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Paulo ao lado das Escrituras",
+     "paragrafos": [
+      "Pedro fala das cartas de Paulo junto com “as outras Escrituras” (3:16). Isso mostra o valor que elas já tinham."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2PE-crescer",
+     "legenda": "A planta cresce um pouco por dia. A fé também.",
+     "ref": "3:18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A última ordem",
+     "paragrafos": [
+      "“Crescei em graça e conhecimento” (3:18). As duas coisas juntas. Conhecimento sem graça deixa a pessoa orgulhosa. Graça sem conhecimento deixa a pessoa fácil de enganar."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que ajuda a crescer",
+     "colunas": [
+      "A planta precisa de",
+      "A fé precisa de"
+     ],
+     "linhas": [
+      [
+       "Água",
+       "Palavra de Deus"
+      ],
+      [
+       "Luz",
+       "Oração"
+      ],
+      [
+       "Terra boa",
+       "Igreja"
+      ],
+      [
+       "Tempo",
+       "Paciência"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2PE",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como virá o dia do Senhor?",
+       "resposta": "Como um ladrão durante a noite (3:10)."
+      },
+      {
+       "pergunta": "O que esperamos?",
+       "resposta": "Novos céus e nova terra, em que a justiça habita (3:13)."
+      },
+      {
+       "pergunta": "Como Pedro chama Paulo?",
+       "resposta": "Nosso irmão Paulo (3:15)."
+      },
+      {
+       "pergunta": "Em que devemos crescer?",
+       "resposta": "Na graça e no conhecimento de Jesus (3:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar 2 Pedro",
+   "objetivo": "preparar a aula.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "titulo": "Seis temas para guardar",
+     "itens": [
+      {
+       "ref": "1:5-7",
+       "titulo": "Crescimento",
+       "texto": "A fé não fica parada."
+      },
+      {
+       "ref": "1:16",
+       "titulo": "Testemunho",
+       "texto": "Pedro viu e ouviu."
+      },
+      {
+       "ref": "1:21",
+       "titulo": "Escritura",
+       "texto": "O Espírito conduziu os profetas."
+      },
+      {
+       "ref": "2:1",
+       "titulo": "Alerta",
+       "texto": "Há falsos mestres."
+      },
+      {
+       "ref": "3:9",
+       "titulo": "Paciência",
+       "texto": "Deus quer salvar."
+      },
+      {
+       "ref": "3:13",
+       "titulo": "Esperança",
+       "texto": "Novos céus e nova terra."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A carta e o Antigo Testamento",
+     "colunas": [
+      "Na carta",
+      "Onde está a história"
+     ],
+     "linhas": [
+      [
+       "Noé (2:5)",
+       "Gênesis 6 a 9"
+      ],
+      [
+       "Sodoma e Ló (2:6-7)",
+       "Gênesis 19"
+      ],
+      [
+       "Balaão (2:15)",
+       "Números 22 a 24"
+      ],
+      [
+       "O cão (2:22)",
+       "Provérbios 26:11"
+      ],
+      [
+       "Mil anos (3:8)",
+       "Salmos 90:4"
+      ],
+      [
+       "Nova terra (3:13)",
+       "Isaías 65:17"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Um estudo em cinco encontros",
+     "itens": [
+      {
+       "ref": "1:1-11",
+       "titulo": "Os oito degraus",
+       "texto": "Em qual você precisa crescer?"
+      },
+      {
+       "ref": "1:12-21",
+       "titulo": "A palavra confiável",
+       "texto": "Por que confiar na Bíblia?"
+      },
+      {
+       "ref": "2:1-22",
+       "titulo": "Os falsos mestres",
+       "texto": "Como reconhecer um?"
+      },
+      {
+       "ref": "3:1-9",
+       "titulo": "A promessa",
+       "texto": "Por que Jesus ainda não voltou?"
+      },
+      {
+       "ref": "3:10-18",
+       "titulo": "Até ele vir",
+       "texto": "Como esperar bem?"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com crianças",
+     "paragrafos": [
+      "Apague a luz da sala e acenda uma lanterna. Peça para alguém achar um objeto. Depois leia 1:19 e pergunte: o que a Bíblia faz por nós?"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use o capítulo 2 para atacar outra igreja ou uma pessoa.",
+      "Não marque datas para a volta de Jesus.",
+      "Não use o fogo do capítulo 3 para assustar. Pedro termina com esperança."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois desta carta",
+     "paragrafos": [
+      "Vem 1 João, escrita para dar certeza da vida eterna a quem crê (1 João 5:13)."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/2PE",
+       "nome": "2 Pedro, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/2PE",
+       "nome": "Mapa de 2 Pedro",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a mensagem principal?",
+       "resposta": "Cresça na verdade enquanto espera Jesus voltar (3:17-18)."
+      },
+      {
+       "pergunta": "Que versículo guardar?",
+       "resposta": "“Crescei em graça e conhecimento de nosso Senhor e Salvador Jesus Cristo” (3:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Judas: batalhar pela fé",
+   "objetivo": "conhecer a carta que mudou de assunto.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Judas 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-carta",
+     "legenda": "Judas escreve uma carta urgente. É uma ideia de como foi.",
+     "ref": "1:3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é Judas Iscariotes",
+     "paragrafos": [
+      "Judas era um nome comum. Este é “irmão de Tiago” (1:1). O traidor já tinha morrido (Mateus 27:5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Irmão de Jesus?",
+     "paragrafos": [
+      "O Evangelho de Marcos dá os nomes dos irmãos de Jesus: Tiago, José, Judas e Simão (Marcos 6:3). A tradição entende que o autor é este Judas. Antes, os irmãos não criam em Jesus (João 7:5). Depois, estavam orando com os discípulos (Atos 1:14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ele se chama de servo",
+     "paragrafos": [
+      "Judas não diz “sou irmão de Jesus”. Diz “servo de Jesus Cristo” (1:1). Ele não usou a família para parecer importante."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Foi ele mesmo?",
+     "texto": "Muitos cristãos dizem que sim. Alguns estudiosos duvidam, porque o grego da carta é muito bem escrito para um homem simples da Galileia. A data também é discutida: as propostas vão mais ou menos do ano 50 ao 110.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Os netos de Judas",
+     "texto": "Um escritor antigo, Hegésipo, conta que descendentes de Judas foram levados ao imperador Domiciano, por serem da família de Davi. Hoje há quem duvide que o encontro tenha acontecido.",
+     "fontes": [
+      15,
+      16
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:1-4",
+       "titulo": "O motivo",
+       "texto": "Homens falsos entraram na igreja."
+      },
+      {
+       "ref": "1:5-7",
+       "titulo": "Três avisos",
+       "texto": "O povo, os anjos e Sodoma."
+      },
+      {
+       "ref": "1:8-16",
+       "titulo": "Os falsos",
+       "texto": "Como vivem e como falam."
+      },
+      {
+       "ref": "1:17-23",
+       "titulo": "Os amados",
+       "texto": "O que a igreja deve fazer."
+      },
+      {
+       "ref": "1:24-25",
+       "titulo": "O louvor",
+       "texto": "Deus é poderoso para guardar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tudo de três em três",
+     "paragrafos": [
+      "Judas gosta de juntar três coisas: “Misericórdia”, “paz” e “amor” (1:2). Procure outros grupos de três enquanto lê."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:3-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A carta que mudou",
+     "paragrafos": [
+      "Judas queria escrever sobre a salvação. Mas apareceu um perigo, e ele precisou mudar de assunto (1:3)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-entrou",
+     "legenda": "Eles entraram sem ninguém perceber o perigo.",
+     "ref": "1:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Entraram disfarçados",
+     "paragrafos": [
+      "O perigo não vinha de fora. Estava dentro da igreja, sentado junto com todos (1:4). Jesus já tinha avisado sobre lobos “vestidos de ovelhas” (Mateus 7:15)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois erros",
+     "colunas": [
+      "O que faziam",
+      "O que isso quer dizer"
+     ],
+     "linhas": [
+      [
+       "Distorciam a graça (1:4)",
+       "“Deus perdoa, então posso pecar”"
+      ],
+      [
+       "Negavam a Jesus (1:4)",
+       "Não obedeciam ao Senhor"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A graça não é licença",
+     "paragrafos": [
+      "A graça perdoa e também ensina a dizer não ao pecado (Tito 2:11-12). Quem usa o perdão como desculpa não entendeu o perdão."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A fé entregue uma vez",
+     "paragrafos": [
+      "A mensagem sobre Jesus “de uma vez foi entregue aos santos” (1:3). Não precisa de uma versão nova. Precisa ser guardada e ensinada."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Batalhar não é brigar",
+     "paragrafos": [
+      "A luta é pela verdade, não contra pessoas. No fim, a mesma carta manda ter misericórdia (1:22). E o servo do Senhor não deve ser briguento (2 Timóteo 2:24)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Judas e 2 Pedro",
+     "texto": "Judas 1:4-18 é muito parecida com 2 Pedro 2. A maioria dos estudiosos pensa que Judas foi escrita primeiro. Outros pensam o contrário, ou que as duas usaram um mesmo texto.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Judas no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Judas era meio-irmão de Jesus",
+       "A carta diz “irmão de Tiago” (1:1). Entre os irmãos de Jesus há um Tiago e um Judas (Mateus 13:55), e daí vem a ideia"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De quem Judas era irmão?",
+       "resposta": "De Tiago (1:1)."
+      },
+      {
+       "pergunta": "Como ele se apresenta?",
+       "resposta": "Como servo de Jesus Cristo (1:1)."
+      },
+      {
+       "pergunta": "Sobre o que Judas queria escrever?",
+       "resposta": "Sobre a salvação (1:3)."
+      },
+      {
+       "pergunta": "Onde estavam os homens falsos?",
+       "resposta": "Dentro da igreja, disfarçados (1:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Judas: três avisos",
+   "objetivo": "aprender com o que já aconteceu.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "alertas-judas"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:5-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-deserto",
+     "legenda": "O povo saiu do Egito, mas reclamou de Deus no deserto.",
+     "ref": "1:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "1. O povo no deserto",
+     "paragrafos": [
+      "Deus tirou o povo do Egito. Mesmo assim, muitos não creram e morreram no caminho (Números 14:29). Começar bem não basta. É preciso continuar crendo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-anjos",
+     "legenda": "Os anjos que deixaram o seu lugar aguardam o julgamento.",
+     "ref": "1:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "2. Os anjos",
+     "paragrafos": [
+      "Eles tinham um lugar dado por Deus e o abandonaram (1:6). Ninguém é tão alto que não possa cair."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Que anjos são estes?",
+     "texto": "A Bíblia conta pouco. Muitos ligam este versículo a Gênesis 6:2 e ao Livro de Enoque, que fala de anjos que desceram e pecaram com mulheres. Outros pensam na queda de Satanás e seus anjos. Ensine o que é claro: Deus julga também os anjos.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-sodoma",
+     "legenda": "Fogo cai sobre Sodoma e Gomorra.",
+     "ref": "1:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "3. Sodoma e Gomorra",
+     "paragrafos": [
+      "As cidades viraram exemplo (1:7). A história está em Gênesis 19. O profeta Ezequiel lembra outros pecados delas: orgulho, fartura e não ajudar o pobre (Ezequiel 16:49)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os três juntos",
+     "colunas": [
+      "Quem",
+      "O que perdeu"
+     ],
+     "linhas": [
+      [
+       "O povo (1:5)",
+       "A terra prometida"
+      ],
+      [
+       "Os anjos (1:6)",
+       "A sua habitação"
+      ],
+      [
+       "As cidades (1:7)",
+       "Tudo, pelo fogo"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que lembrar?",
+     "paragrafos": [
+      "Judas não conta isso para assustar os fiéis. Ele mostra que Deus leva o mal a sério, e que os falsos não vão escapar."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:8-10"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-miguel",
+     "legenda": "Miguel não xinga. Ele deixa o julgamento com Deus.",
+     "ref": "1:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que aconteceu",
+     "paragrafos": [
+      "O arcanjo Miguel discutia com o diabo sobre o corpo de Moisés. Miguel é forte. Mesmo assim, só disse: “O Senhor te repreenda” (1:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que a Bíblia conta de Moisés",
+     "paragrafos": [
+      "Deus o enterrou em Moabe, “e ninguém sabe seu sepulcro até hoje” (Deuteronômio 34:6). O Antigo Testamento não fala da discussão."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "De onde veio esta história?",
+     "texto": "Escritores cristãos antigos, como Orígenes, dizem que ela estava em um livro judaico chamado Assunção de Moisés. O único manuscrito que temos está incompleto, e essa parte não aparece nele.",
+     "fontes": [
+      18
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mesma frase em Zacarias",
+     "paragrafos": [
+      "O Senhor diz a Satanás: “O SENHOR te repreenda, Satanás” (Zacarias 3:2). A autoridade é de Deus, não nossa."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois jeitos de falar",
+     "colunas": [
+      "Miguel",
+      "Os falsos"
+     ],
+     "linhas": [
+      [
+       "Sabe com quem fala (1:9)",
+       "Insultam o que não conhecem (1:10)"
+      ],
+      [
+       "Deixa o juízo com Deus (1:9)",
+       "Rejeitam a autoridade (1:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E nós?",
+     "paragrafos": [
+      "Se um arcanjo teve cuidado com as palavras, nós também devemos ter. Não precisamos gritar nem fazer graça com o diabo. Confiamos em Jesus, que já o venceu (Colossenses 2:15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para fazer hoje",
+     "paragrafos": [
+      "Antes de responder com raiva, pare e entregue a Deus a pessoa que feriu você."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "temas",
+     "itens": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que o povo morreu no deserto?",
+       "resposta": "Porque não creu (1:5)."
+      },
+      {
+       "pergunta": "Para que Sodoma serve?",
+       "resposta": "De exemplo e aviso (1:7)."
+      },
+      {
+       "pergunta": "O que Miguel disse ao diabo?",
+       "resposta": "“O Senhor te repreenda” (1:9)."
+      },
+      {
+       "pergunta": "O que os falsos insultam?",
+       "resposta": "Tudo aquilo que não conhecem (1:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Judas: três caminhos maus",
+   "objetivo": "olhar para dentro antes de apontar.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:11"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-caim",
+     "legenda": "Caim olha com inveja para o irmão Abel.",
+     "ref": "1:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Caim: a inveja",
+     "paragrafos": [
+      "Ele matou o irmão no campo (Gênesis 4:8). João explica: “Porque as suas obras eram más, e as do seu irmão justas” (1 João 3:12)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-balaao",
+     "legenda": "Os enviados de Moabe oferecem dinheiro a Balaão.",
+     "ref": "1:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Balaão: o dinheiro",
+     "paragrafos": [
+      "Ofereceram pagamento para ele amaldiçoar Israel (Números 22:7). Ele não conseguiu amaldiçoar. Mas deu um conselho que levou o povo a pecar (Números 31:16)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-core",
+     "legenda": "A terra se abre debaixo dos rebeldes.",
+     "ref": "1:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Coré: a rebelião",
+     "paragrafos": [
+      "Ele e outros 250 homens se levantaram contra Moisés e Arão (Números 16:2-3). A terra se abriu e os tragou (Números 16:32)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que há no coração",
+     "colunas": [
+      "Quem",
+      "O pecado hoje"
+     ],
+     "linhas": [
+      [
+       "Caim",
+       "Não suportar o bem do outro"
+      ],
+      [
+       "Balaão",
+       "Usar Deus para ganhar dinheiro"
+      ],
+      [
+       "Coré",
+       "Querer o lugar que Deus deu a outro"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Repare nos passos",
+     "paragrafos": [
+      "Entraram no caminho, se entregaram ao engano e pereceram (1:11). O pecado anda. É mais fácil voltar no começo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com esta comparação",
+     "paragrafos": [
+      "Fazer uma pergunta honesta ao líder não é ser Coré. Os irmãos de Bereia conferiam na Bíblia o que Paulo dizia, e foram elogiados (Atos 17:11)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:12-13"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-mesa",
+     "legenda": "Um come sozinho. Os outros ficam olhando.",
+     "ref": "1:12"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os banquetes de amor",
+     "texto": "Os primeiros cristãos faziam refeições juntos, chamadas em grego de “ágape”, que quer dizer amor. Judas 1:12 fala delas. No começo, a Ceia do Senhor também acontecia ali.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pastores de si mesmos",
+     "paragrafos": [
+      "Eles comiam sem temor e cuidavam só de si (1:12). Deus já tinha reclamado disso: “Ai dos pastores de Israel, que se apascentam a si mesmos” (Ezequiel 34:2)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-nuvem",
+     "legenda": "Nuvem que não chove e árvore que não dá fruto.",
+     "ref": "1:12"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-mar",
+     "legenda": "Ondas furiosas e uma estrela que se perde no escuro.",
+     "ref": "1:13"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As figuras de Judas",
+     "colunas": [
+      "Figura",
+      "O que ensina"
+     ],
+     "linhas": [
+      [
+       "Nuvem sem água (1:12)",
+       "Promete e não entrega"
+      ],
+      [
+       "Árvore sem fruto (1:12)",
+       "Não tem vida por dentro"
+      ],
+      [
+       "Onda furiosa (1:13)",
+       "Faz barulho e mostra sujeira"
+      ],
+      [
+       "Estrela errante (1:13)",
+       "Não serve para guiar ninguém"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que a nuvem?",
+     "paragrafos": [
+      "Em terra seca, a nuvem dá esperança ao lavrador. Se ela passa sem chover, fica só a tristeza. Provérbios 25:14 usa a mesma figura para quem se gaba do que não dá."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como conferir",
+     "paragrafos": [
+      "Jesus disse: “Pelos seus frutos vós os conhecereis” (Mateus 7:16). Olhe a vida, não só a fala bonita."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Olhe para dentro",
+     "paragrafos": [
+      "O que eu prometi e ainda não cumpri?"
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Balaão queria?",
+       "resposta": "Lucro (1:11)."
+      },
+      {
+       "pergunta": "O que Coré fez?",
+       "resposta": "Uma rebelião (1:11)."
+      },
+      {
+       "pergunta": "Quem eles apascentavam?",
+       "resposta": "A si mesmos (1:12)."
+      },
+      {
+       "pergunta": "O que falta nas nuvens?",
+       "resposta": "Água (1:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Judas: mas vós, amados",
+   "objetivo": "ouvir Enoque e edificar a fé.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:14-16"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-enoque",
+     "legenda": "Enoque andou com Deus. É uma ideia de como foi.",
+     "ref": "1:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Enoque?",
+     "paragrafos": [
+      "Ele viveu antes de Noé. “Caminhou, pois, Enoque com Deus, e desapareceu, porque Deus o levou” (Gênesis 5:24). Contando desde Adão, é o sétimo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O Livro de Enoque",
+     "texto": "Estas palavras aparecem também em um livro judaico antigo, o Livro de Enoque. Ele foi escrito muito depois do tempo de Enoque. As partes mais antigas são de cerca de 300 a 200 antes de Cristo.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Então esse livro é Bíblia?",
+     "paragrafos": [
+      "Judas usa uma frase dele. Isso não torna o livro inteiro Palavra de Deus. Paulo também citou poetas gregos (Atos 17:28)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que as igrejas dizem",
+     "texto": "Quase todas as igrejas e quase todos os judeus não têm o Livro de Enoque na Bíblia. A Igreja Ortodoxa da Etiópia e a da Eritreia têm.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O Senhor vem",
+     "paragrafos": [
+      "Judas repete a palavra “ímpios” para ninguém esquecer (1:15). Deus vai julgar as obras e também as palavras duras."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como eles falavam",
+     "itens": [
+      {
+       "ref": "1:16",
+       "titulo": "Murmuravam",
+       "texto": "Nada estava bom."
+      },
+      {
+       "ref": "1:16",
+       "titulo": "Eram arrogantes",
+       "texto": "Falavam grande de si."
+      },
+      {
+       "ref": "1:16",
+       "titulo": "Elogiavam por interesse",
+       "texto": "Agradavam para ganhar algo."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:17-21"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-lembrar",
+     "legenda": "A igreja lembra o que os apóstolos ensinaram.",
+     "ref": "1:17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mas vós",
+     "paragrafos": [
+      "Depois de falar dos falsos, Judas olha para a igreja e diz: “Mas vós, amados” (1:17, 1:20). Agora o assunto é o que nós fazemos."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não se assuste",
+     "paragrafos": [
+      "Os apóstolos já tinham avisado que viriam escarnecedores (1:18). Quando alguém zomba da fé, isso não pega Deus de surpresa."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-edificar",
+     "legenda": "Construir a fé é como levantar uma parede: pedra por pedra.",
+     "ref": "1:20"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro coisas para fazer",
+     "itens": [
+      {
+       "ref": "1:20",
+       "titulo": "Edificar",
+       "texto": "Crescer na fé, juntos."
+      },
+      {
+       "ref": "1:20",
+       "titulo": "Orar",
+       "texto": "No Espírito Santo."
+      },
+      {
+       "ref": "1:21",
+       "titulo": "Conservar-se",
+       "texto": "Ficar no amor de Deus."
+      },
+      {
+       "ref": "1:21",
+       "titulo": "Esperar",
+       "texto": "A misericórdia de Jesus."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Orar no Espírito",
+     "paragrafos": [
+      "É orar com a ajuda dele, do jeito que agrada a Deus. “Não sabemos orar como se deve, mas o próprio Espírito intercede por nós” (Romanos 8:26)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pai, Filho e Espírito",
+     "paragrafos": [
+      "Em dois versículos aparecem o Espírito Santo, Deus e o nosso Senhor Jesus Cristo (1:20-21). Os três cuidam de nós."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ficar no amor",
+     "paragrafos": [
+      "Não é fazer Deus nos amar. Ele já ama. É não sair de perto, como quem fica ao sol para se aquecer. Jesus disse: “permanecei no meu amor” (João 15:9)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos vêm com o Senhor?",
+       "resposta": "Dezenas de milhares de santos (1:14)."
+      },
+      {
+       "pergunta": "Por que elogiavam as pessoas?",
+       "resposta": "Para o próprio proveito (1:16)."
+      },
+      {
+       "pergunta": "O que devemos lembrar?",
+       "resposta": "As palavras dos apóstolos (1:17)."
+      },
+      {
+       "pergunta": "Como devemos orar?",
+       "resposta": "No Espírito Santo (1:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Judas: tirar do fogo",
+   "objetivo": "ajudar quem duvida e confiar em quem guarda.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "guardar"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:22-23"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-fogo",
+     "legenda": "É preciso puxar depressa quem está perto do fogo.",
+     "ref": "1:23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nem todos são iguais",
+     "paragrafos": [
+      "Judas manda usar “discernimento” (1:22). A mesma palavra dura não serve para todos."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cada um de um jeito",
+     "colunas": [
+      "Como a pessoa está",
+      "O que fazer"
+     ],
+     "linhas": [
+      [
+       "Tem dúvidas e está confusa",
+       "Ter paciência e misericórdia (1:22)"
+      ],
+      [
+       "Está em grande perigo",
+       "Agir depressa (1:23)"
+      ],
+      [
+       "Está presa no pecado",
+       "Ajudar com cuidado para não cair (1:23)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um tição tirado do fogo",
+     "paragrafos": [
+      "A figura vem dos profetas. Deus chamou Josué, o sacerdote, de “um tição tirado do fogo” (Zacarias 3:2). Depois tirou dele a roupa impura e deu roupa nova (Zacarias 3:4)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A roupa contaminada",
+     "paragrafos": [
+      "Odiar a roupa suja não é odiar a pessoa. É amar a pessoa e não querer o pecado dela (1:23)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Bíblias diferentes",
+     "paragrafos": [
+      "Se a sua Bíblia de papel tiver uma frase um pouco diferente aqui, não estranhe. O ensino é o mesmo: ter misericórdia e salvar."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como ajudar alguém",
+     "itens": [
+      {
+       "titulo": "Ore antes",
+       "texto": "Peça amor e sabedoria."
+      },
+      {
+       "titulo": "Ouça",
+       "texto": "Descubra o que a pessoa sente."
+      },
+      {
+       "titulo": "Fale a verdade",
+       "texto": "Com calma e com a Bíblia."
+      },
+      {
+       "titulo": "Não vá sozinho",
+       "texto": "Se o perigo for grande, leve um irmão maduro."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:24-25"
+    },
+    {
+     "tipo": "cena",
+     "de": "JUD-gloria",
+     "legenda": "Jesus apresenta os seus com alegria. É uma ideia de como será.",
+     "ref": "1:24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem segura quem?",
+     "paragrafos": [
+      "A carta tem avisos fortes. Mas não termina com medo. Termina olhando para Deus, que é “poderoso para vos guardar de tropeçar” (1:24)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Guardados e guardando",
+     "colunas": [
+      "Deus faz",
+      "Nós fazemos"
+     ],
+     "linhas": [
+      [
+       "Guarda os seus (1:1)",
+       "Conservamo-nos no amor (1:21)"
+      ],
+      [
+       "Guarda de tropeçar (1:24)",
+       "Batalhamos pela fé (1:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As duas coisas juntas",
+     "paragrafos": [
+      "A criança segura a mão do pai ao atravessar a rua. Mas o que dá segurança é a mão do pai segurando a dela."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com alegria",
+     "paragrafos": [
+      "Um dia estaremos diante da glória de Deus sem culpa e com alegria (1:24). Não pelo que fizemos, mas pela misericórdia de Jesus (1:21)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro palavras de louvor",
+     "itens": [
+      {
+       "ref": "1:25",
+       "titulo": "Glória",
+       "texto": "Deus é belo e santo."
+      },
+      {
+       "ref": "1:25",
+       "titulo": "Majestade",
+       "texto": "Deus é o grande Rei."
+      },
+      {
+       "ref": "1:25",
+       "titulo": "Poder",
+       "texto": "Nada é difícil para ele."
+      },
+      {
+       "ref": "1:25",
+       "titulo": "Autoridade",
+       "texto": "A última palavra é dele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Agora e sempre",
+     "paragrafos": [
+      "O louvor vale “agora, e para todo o sempre” (1:25). Muitas igrejas usam estes versículos como bênção no fim do culto."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "JUD",
+     "parte": "temas",
+     "itens": [
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De quem devemos ter misericórdia?",
+       "resposta": "De alguns, com discernimento (1:22)."
+      },
+      {
+       "pergunta": "De onde outros são arrancados?",
+       "resposta": "Do fogo (1:23)."
+      },
+      {
+       "pergunta": "Do que Deus pode nos guardar?",
+       "resposta": "De tropeçar (1:24)."
+      },
+      {
+       "pergunta": "Como seremos apresentados?",
+       "resposta": "Irrepreensíveis e com alegria (1:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar Judas",
+   "objetivo": "preparar a aula.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "titulo": "Cinco temas para guardar",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "Fé",
+       "texto": "Entregue uma vez, para ser guardada."
+      },
+      {
+       "ref": "1:4",
+       "titulo": "Graça",
+       "texto": "Não é licença para pecar."
+      },
+      {
+       "ref": "1:15",
+       "titulo": "Juízo",
+       "texto": "Deus leva o mal a sério."
+      },
+      {
+       "ref": "1:22",
+       "titulo": "Misericórdia",
+       "texto": "Salvar quem está em perigo."
+      },
+      {
+       "ref": "1:24",
+       "titulo": "Segurança",
+       "texto": "Deus é poderoso para guardar."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A carta e outros textos",
+     "colunas": [
+      "Em Judas",
+      "Em outro livro"
+     ],
+     "linhas": [
+      [
+       "O deserto (1:5)",
+       "Números 14"
+      ],
+      [
+       "Sodoma (1:7)",
+       "Gênesis 19"
+      ],
+      [
+       "Moisés (1:9)",
+       "Deuteronômio 34:5-6"
+      ],
+      [
+       "Caim (1:11)",
+       "Gênesis 4"
+      ],
+      [
+       "Balaão (1:11)",
+       "Números 22 a 24"
+      ],
+      [
+       "Coré (1:11)",
+       "Números 16"
+      ],
+      [
+       "Enoque (1:14)",
+       "Gênesis 5:21-24"
+      ],
+      [
+       "Os falsos (1:4-18)",
+       "2 Pedro 2"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Um estudo em quatro encontros",
+     "itens": [
+      {
+       "ref": "1:1-7",
+       "titulo": "O perigo",
+       "texto": "O que eu preciso guardar?"
+      },
+      {
+       "ref": "1:8-16",
+       "titulo": "Os falsos",
+       "texto": "Que frutos eu vejo?"
+      },
+      {
+       "ref": "1:17-23",
+       "titulo": "Os amados",
+       "texto": "A quem posso ajudar?"
+      },
+      {
+       "ref": "1:24-25",
+       "titulo": "O louvor",
+       "texto": "Quem me segura?"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com crianças",
+     "paragrafos": [
+      "Peça que uma criança ande sobre uma linha no chão, de olhos fechados. Depois, dê a mão a ela. Leia 1:24 e diga: Deus segura a nossa mão."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use a carta para chamar de falso quem só pensa diferente em coisas pequenas.",
+      "Não faça da história dos anjos o centro da aula. Judas fala dela em um só versículo (1:6).",
+      "Não termine a aula no versículo 16. Vá até o louvor."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois desta carta",
+     "paragrafos": [
+      "Vem o Apocalipse, o último livro. Ele mostra a vitória final de Jesus."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/JUD",
+       "nome": "Judas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/JUD",
+       "nome": "Mapa de Judas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a mensagem principal?",
+       "resposta": "Guarde a fé, ajude quem está em perigo e confie em Deus, que guarda você (1:3, 1:23-24)."
+      },
+      {
+       "pergunta": "Que versículo guardar?",
+       "resposta": "“Conservai a vós mesmos no amor de Deus” (1:21)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Agape feast",
+   "url": "https://en.wikipedia.org/wiki/Agape_feast"
+  },
+  {
+   "nome": "Wikipédia em inglês, Slavery in ancient Rome",
+   "url": "https://en.wikipedia.org/wiki/Slavery_in_ancient_Rome"
+  },
+  {
+   "nome": "Wikipédia em inglês, Roman hairstyles",
+   "url": "https://en.wikipedia.org/wiki/Roman_hairstyles"
+  },
+  {
+   "nome": "Wikipédia em inglês, First Epistle of Peter",
+   "url": "https://en.wikipedia.org/wiki/First_Epistle_of_Peter"
+  },
+  {
+   "nome": "Wikipédia em inglês, Saint Peter",
+   "url": "https://en.wikipedia.org/wiki/Saint_Peter"
+  },
+  {
+   "nome": "Wikipédia em inglês, Cornerstone",
+   "url": "https://en.wikipedia.org/wiki/Cornerstone"
+  },
+  {
+   "nome": "Wikipédia em inglês, Pliny the Younger on Christians",
+   "url": "https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians"
+  },
+  {
+   "nome": "Wikipédia em inglês, Asiatic lion",
+   "url": "https://en.wikipedia.org/wiki/Asiatic_lion"
+  },
+  {
+   "nome": "Wikipédia em inglês, Second Epistle of Peter",
+   "url": "https://en.wikipedia.org/wiki/Second_Epistle_of_Peter"
+  },
+  {
+   "nome": "Wikipédia em inglês, Transfiguration of Jesus",
+   "url": "https://en.wikipedia.org/wiki/Transfiguration_of_Jesus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Phosphorus (morning star)",
+   "url": "https://en.wikipedia.org/wiki/Phosphorus_(morning_star)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tartarus",
+   "url": "https://en.wikipedia.org/wiki/Tartarus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sodom and Gomorrah",
+   "url": "https://en.wikipedia.org/wiki/Sodom_and_Gomorrah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Deir Alla inscription",
+   "url": "https://en.wikipedia.org/wiki/Deir_Alla_Inscription"
+  },
+  {
+   "nome": "Wikipédia em inglês, Epistle of Jude",
+   "url": "https://en.wikipedia.org/wiki/Epistle_of_Jude"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jude, brother of Jesus",
+   "url": "https://en.wikipedia.org/wiki/Jude,_brother_of_Jesus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Enoch",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+  },
+  {
+   "nome": "Wikipédia em inglês, Assumption of Moses",
+   "url": "https://en.wikipedia.org/wiki/Assumption_of_Moses"
+  }
+ ]
+}

@@ -1,0 +1,2301 @@
+{
+ "paginas": [
+  {
+   "titulo": "Para que serve a sabedoria",
+   "objetivo": "saber o que é Provérbios e por onde ele começa.",
+   "livro": "PRO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Provérbios 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-conselho",
+     "legenda": "Pai e mãe ensinam o filho a viver com sabedoria.",
+     "ref": "1:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sabedoria para o dia a dia",
+     "paragrafos": [
+      "Provérbios fala de trabalho, dinheiro, língua, amizade, família e justiça. O próprio livro diz para que serve: dar inteligência aos simples e conhecimento aos jovens. O sábio também pode crescer (1:4-5)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 1:7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Várias coleções num livro só",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "De quem são"
+     ],
+     "linhas": [
+      [
+       "Conselhos ao filho",
+       "(1:1-9:18)",
+       "Provérbios de Salomão"
+      ],
+      [
+       "Provérbios curtos",
+       "(10:1-22:16)",
+       "Provérbios de Salomão"
+      ],
+      [
+       "Palavras dos sábios",
+       "(22:17-24:34)",
+       "Mestres sem nome"
+      ],
+      [
+       "Cópia do tempo de Ezequias",
+       "(25:1-29:27)",
+       "Provérbios de Salomão"
+      ],
+      [
+       "Palavras de Agur",
+       "(30:1-33)",
+       "Agur, filho de Jaque"
+      ],
+      [
+       "Palavras de Lemuel",
+       "(31:1-9)",
+       "O que a mãe do rei ensinou"
+      ],
+      [
+       "A mulher de valor",
+       "(31:10-31)",
+       "Um poema sem nome de autor"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-copistas",
+     "legenda": "Os homens do rei Ezequias copiam provérbios de Salomão.",
+     "ref": "25:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Séculos entre um e outro",
+     "paragrafos": [
+      "Salomão propôs três mil provérbios (1 Reis 4:32). Uns duzentos e cinquenta anos depois, os homens de Ezequias ainda copiavam alguns deles (25:1). O livro foi crescendo com o tempo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu e quando?",
+     "texto": "A tradição liga o livro a Salomão. Para muitos estudiosos, os títulos separam coleções e não provam o autor de cada frase. Dizem também que não dá para datar os provérbios com exatidão. Os capítulos 1 a 9 talvez sejam os mais recentes.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 9:10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o começo de tudo",
+     "paragrafos": [
+      "“O temor ao SENHOR é o princípio do conhecimento” (1:7). Temer, aqui, não é ter pavor. É levar Deus a sério e se curvar diante dele. Sem isso, a pessoa pode saber muito e ainda viver mal."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três livros ligados a Salomão",
+     "paragrafos": [
+      "Provérbios ensina a viver bem. Eclesiastes pergunta se a vida tem sentido. Cântico dos Cânticos canta o amor. Os três trazem o nome ou a figura de Salomão (Provérbios 1:1; Eclesiastes 1:1; Cântico dos Cânticos 1:1). Por isso, estão juntos neste capítulo."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Provérbios no Panorama Bíblico",
+     "livro": "PRO",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o temor do SENHOR",
+     "livro": "PRO",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "“O temor do Senhor é o princípio da sabedoria (Pv 1:7)”",
+       "Em (1:7) está “princípio do conhecimento”. A frase com “sabedoria” está em (9:10)"
+      ],
+      [
+       "Salomão é o homem mais sábio da história de Israel",
+       "Está escrito que Deus lhe deu um coração como não houve antes nem depois (1 Reis 3:12). Jesus disse ser maior do que ele (Mateus 12:42)"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/PRO",
+       "nome": "Provérbios, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/ECC",
+       "nome": "Eclesiastes, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/SOL",
+       "nome": "Cânticos, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/PRO",
+       "nome": "Mapa de Provérbios",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/ECC",
+       "nome": "Mapa de Eclesiastes",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/SOL",
+       "nome": "Mapa de Cânticos",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde começa o conhecimento?",
+       "resposta": "No temor ao SENHOR (1:7)."
+      },
+      {
+       "pergunta": "Provérbios tem um só autor?",
+       "resposta": "Não. O livro traz também palavras dos sábios, de Agur e de Lemuel (22:17; 30:1; 31:1)."
+      },
+      {
+       "pergunta": "Quem pode aprender com o livro?",
+       "resposta": "Os simples, os jovens e também o sábio (1:4-5)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Dois caminhos",
+   "objetivo": "ouvir o pai, a Sabedoria e a Insensatez.",
+   "livro": "PRO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Provérbios 2",
+      "Provérbios 3",
+      "Provérbios 4",
+      "Provérbios 5",
+      "Provérbios 6",
+      "Provérbios 7",
+      "Provérbios 8",
+      "Provérbios 9"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 9",
+     "itens": [
+      {
+       "ref": "1:8-19",
+       "titulo": "Más companhias",
+       "texto": "O primeiro aviso é sobre amigos que chamam para roubar."
+      },
+      {
+       "ref": "2:1-9",
+       "titulo": "Procurar",
+       "texto": "Buscar sabedoria como quem busca um tesouro."
+      },
+      {
+       "ref": "3:1-12",
+       "titulo": "Confiar",
+       "texto": "Não se apoiar só no próprio entendimento."
+      },
+      {
+       "ref": "4:20-27",
+       "titulo": "Guardar o coração",
+       "texto": "Dele saem as fontes da vida."
+      },
+      {
+       "ref": "5:1-23",
+       "titulo": "Ser fiel",
+       "texto": "O adultério parece doce e termina amargo."
+      },
+      {
+       "ref": "6:1-19",
+       "titulo": "Dívida, preguiça e brigas",
+       "texto": "E a lista do que o SENHOR odeia."
+      },
+      {
+       "ref": "8:1-36",
+       "titulo": "A Sabedoria fala",
+       "texto": "Ela estava com Deus antes da criação."
+      },
+      {
+       "ref": "9:1-18",
+       "titulo": "Dois convites",
+       "texto": "A Sabedoria e a Loucura chamam quem passa."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-praca",
+     "legenda": "A Sabedoria chama em voz alta no meio da cidade.",
+     "ref": "1:20-23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A Sabedoria como mulher",
+     "paragrafos": [
+      "No livro, a Sabedoria é descrita como uma mulher que fala nas ruas, onde todos passam. É um jeito poético de ensinar. Ela não é segredo de poucos: está à vista de quem quiser ouvir."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois convites do capítulo 9",
+     "colunas": [
+      "A Sabedoria",
+      "A mulher louca"
+     ],
+     "linhas": [
+      [
+       "Construiu a casa e preparou a mesa (9:1-2)",
+       "Fica sentada à porta (9:14)"
+      ],
+      [
+       "Chama os ingênuos (9:4)",
+       "Chama os mesmos ingênuos (9:16)"
+      ],
+      [
+       "Oferece pão e vinho (9:5)",
+       "Oferece água roubada e pão escondido (9:17)"
+      ],
+      [
+       "O fim é vida (9:6)",
+       "O fim é morte (9:18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 3:5-6"
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-formiga",
+     "legenda": "O preguiçoso é mandado observar a formiga.",
+     "ref": "6:6-8"
+    },
+    {
+     "tipo": "quadro",
+     "id": "dois-caminhos"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 3:5-6"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois caminhos",
+     "colunas": [
+      "O caminho dos justos",
+      "O caminho dos maus"
+     ],
+     "linhas": [
+      [
+       "Luz que cresce até o dia ficar claro (4:18)",
+       "Escuridão, sem saber em que se tropeça (4:19)"
+      ],
+      [
+       "Quem acha a sabedoria acha a vida (8:35)",
+       "Quem a odeia ama a morte (8:36)"
+      ],
+      [
+       "Guardar o coração, de onde sai a vida (4:23)",
+       "Parece correto, mas o fim é a morte (14:12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A Sabedoria do capítulo 8 é Jesus?",
+     "paragrafos": [
+      "No poema, a Sabedoria fala como uma pessoa e diz que estava com Deus na criação (8:22-31). O texto não diz que ela é o Filho. Mas o Novo Testamento chama Cristo de “sabedoria de Deus” (1 Coríntios 1:24) e diz que nele estão todos os tesouros da sabedoria (Colossenses 2:3). O poema aponta, e Cristo cumpre."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a sabedoria que chama",
+     "livro": "PRO",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dois alunos leem os convites do capítulo 9: um lê a Sabedoria (9:4-6), e o outro, a Insensatez (9:16-17). A turma responde: como saber quem está me chamando? Escreva no quadro sinais de um convite e do outro."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em quem devo confiar de todo o coração?",
+       "resposta": "No SENHOR (3:5)."
+      },
+      {
+       "pergunta": "O que devo guardar acima de tudo?",
+       "resposta": "O coração (4:23)."
+      },
+      {
+       "pergunta": "Quem o Novo Testamento chama de sabedoria de Deus?",
+       "resposta": "Cristo (1 Coríntios 1:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Frases para a vida",
+   "objetivo": "usar os provérbios em casa, no trabalho e na fala.",
+   "livro": "PRO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Provérbios 10",
+      "Provérbios 11",
+      "Provérbios 12",
+      "Provérbios 13",
+      "Provérbios 14",
+      "Provérbios 15",
+      "Provérbios 16",
+      "Provérbios 17",
+      "Provérbios 18",
+      "Provérbios 19",
+      "Provérbios 20",
+      "Provérbios 21"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como um provérbio funciona",
+     "paragrafos": [
+      "Do capítulo 10 em diante, quase cada versículo é uma frase completa. Muitas têm um “mas” no meio e comparam dois jeitos de viver. Leia poucas por dia e pense nelas."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Provérbios por assunto",
+     "colunas": [
+      "Assunto",
+      "Ideia",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Língua",
+       "A resposta suave acalma",
+       "(15:1)"
+      ],
+      [
+       "Língua",
+       "Quem fala demais acaba errando",
+       "(10:19)"
+      ],
+      [
+       "Trabalho",
+       "O campo do preguiçoso enche de espinhos",
+       "(24:30-34)"
+      ],
+      [
+       "Dinheiro",
+       "Bom nome vale mais que riqueza",
+       "(22:1)"
+      ],
+      [
+       "Pobres",
+       "Quem ajuda o pobre empresta ao SENHOR",
+       "(19:17)"
+      ],
+      [
+       "Amizade",
+       "O amigo ama em todo tempo",
+       "(17:17)"
+      ],
+      [
+       "Orgulho",
+       "A soberba vem antes da queda",
+       "(16:18)"
+      ],
+      [
+       "Planos",
+       "O homem planeja, e o SENHOR dirige",
+       "(16:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-balanca",
+     "legenda": "No mercado, o peso justo agrada ao SENHOR.",
+     "ref": "11:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Negócio também é assunto de Deus",
+     "paragrafos": [
+      "Alguns vendedores usavam pesos falsos para enganar. O livro diz que Deus detesta isso (11:1; 20:10). Honestidade no caixa faz parte da vida com ele."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois conselhos que parecem brigar",
+     "paragrafos": [
+      "“Não respondas ao tolo conforme sua loucura” (26:4). Logo depois: “Responde ao tolo conforme sua loucura” (26:5). Os dois estão certos, em horas diferentes. Sabedoria é saber qual serve agora."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 26:4-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Regra geral não é promessa",
+     "paragrafos": [
+      "Um provérbio mostra como a vida costuma ser. O trabalhador costuma prosperar (10:4), mas também há quem roube o pobre (22:22). Por isso, a Bíblia também tem Jó, o justo que sofreu."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "temas-proverbios"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 18:21"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Mais provérbios para guardar",
+     "colunas": [
+      "Assunto",
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Companhia",
+       "Quem anda com sábios fica sábio",
+       "(13:20)"
+      ],
+      [
+       "Orgulho",
+       "A arrogância vem antes da queda",
+       "(16:18)"
+      ],
+      [
+       "Planos",
+       "A pessoa planeja, e o SENHOR dirige os passos",
+       "(16:9)"
+      ],
+      [
+       "Amizade",
+       "O amigo ama em todo tempo",
+       "(17:17)"
+      ],
+      [
+       "Pobres",
+       "Quem ajuda o pobre empresta ao SENHOR",
+       "(19:17)"
+      ],
+      [
+       "Generosidade",
+       "Há quem reparte e tem cada vez mais",
+       "(11:24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre língua, família e amizade",
+     "livro": "PRO",
+     "parte": "temas",
+     "itens": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre trabalho, justiça e dinheiro",
+     "livro": "PRO",
+     "parte": "temas",
+     "itens": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A diligência conduz à prosperidade, e a preguiça, à pobreza",
+       "É assim em geral (10:4). Mas o livro sabe que há pobres que são roubados e pisados (22:22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Um provérbio por dia: o livro tem trinta e um capítulos, um para cada dia do mês. Combine com a turma ler o capítulo do dia e mandar uma frase aos colegas."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que a resposta suave faz?",
+       "resposta": "Desvia o furor (15:1)."
+      },
+      {
+       "pergunta": "O que vem antes da queda?",
+       "resposta": "A soberba (16:18)."
+      },
+      {
+       "pergunta": "Provérbio é promessa que nunca falha?",
+       "resposta": "Não. Ele mostra como a vida costuma ser."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os últimos mestres",
+   "objetivo": "aprender com os sábios, com Agur e com uma mãe.",
+   "livro": "PRO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Provérbios 22",
+      "Provérbios 23",
+      "Provérbios 24",
+      "Provérbios 25",
+      "Provérbios 26",
+      "Provérbios 27",
+      "Provérbios 28",
+      "Provérbios 29",
+      "Provérbios 30",
+      "Provérbios 31"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 22 a 31",
+     "itens": [
+      {
+       "ref": "22:17-24:22",
+       "titulo": "Palavras dos sábios",
+       "texto": "Não roubar o pobre, não beber demais, não invejar os maus."
+      },
+      {
+       "ref": "24:23-34",
+       "titulo": "Mais palavras dos sábios",
+       "texto": "Julgar sem favorecer ninguém."
+      },
+      {
+       "ref": "25:1-29:27",
+       "titulo": "A coleção de Ezequias",
+       "texto": "Muitas comparações: ouro, neve, nuvem, fogo."
+      },
+      {
+       "ref": "30:1-33",
+       "titulo": "Agur",
+       "texto": "Ele confessa que sabe pouco e ora por uma vida simples."
+      },
+      {
+       "ref": "31:1-9",
+       "titulo": "A mãe de Lemuel",
+       "texto": "O rei deve ficar longe da bebida e defender quem não tem voz."
+      },
+      {
+       "ref": "31:10-31",
+       "titulo": "A mulher de valor",
+       "texto": "Um poema em ordem alfabética."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Um livro parecido no Egito",
+     "texto": "A “Instrução de Amenemope” é uma obra egípcia de trinta capítulos, provavelmente mais antiga que Salomão. Vários conselhos se parecem com Provérbios 22:17 a 23:11. A maioria dos estudiosos acha que os sábios de Israel a conheciam. Uma minoria discorda.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 30:8-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro bichos pequenos",
+     "paragrafos": [
+      "Agur aprende com a formiga, com um roedor das rochas, com o gafanhoto e com a lagartixa (30:24-28). Eles são fracos, mas vivem com sabedoria."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "PRO-mulher",
+     "legenda": "A mulher de valor trabalha a lã e ajuda os necessitados.",
+     "ref": "31:19-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Força e bondade",
+     "paragrafos": [
+      "Ela compra um campo, planta, vende tecidos, cuida da casa e ajuda os pobres (31:16-24). Fala com sabedoria (31:26). O poema não elogia a aparência: diz que a beleza passa e que a mulher que teme ao SENHOR será louvada (31:30)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "De A a Z",
+     "texto": "Os versículos 10 a 31 formam um poema em ordem alfabética: cada um começa com uma letra do alfabeto hebraico. A palavra traduzida por “virtuosa” também pode indicar força e valentia. Em muitas casas judaicas, o poema é cantado no jantar do sábado.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a oração de Agur",
+     "paragrafos": [
+      "“não me dês nem pobreza nem riqueza” (30:8). Com muito, ele teme esquecer Deus. Com pouco, teme roubar (30:9). É uma oração rara: pedir só o necessário. Jesus ensinou a pedir o pão de cada dia (Mateus 6:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A pergunta de Agur",
+     "paragrafos": [
+      "Agur pergunta quem subiu ao céu e desceu, e qual é o nome dele e o do filho (30:4). Jesus disse que ninguém subiu ao céu, a não ser aquele que desceu do céu, o Filho do homem (João 3:13)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Provérbios 31:8-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma mãe ensina um rei",
+     "paragrafos": [
+      "As palavras de Lemuel são o que a mãe lhe ensinou (31:1). Antes do poema da mulher de valor, ela diz ao filho que rei não existe para beber e se divertir, e sim para defender quem não tem voz (31:4-9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Rute, a mulher de valor",
+     "paragrafos": [
+      "Boaz usou esta mesma expressão para Rute (Rute 3:11). Ela era pobre, viúva e estrangeira. O valor de que o poema fala não depende de casa rica."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (31:10-31) e faça duas listas: o que ela faz pela família e o que ela faz pelos de fora. O poema serve para homens também? Leia de novo pensando em quem manda e em quem serve."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Agur pediu?",
+       "resposta": "Nem pobreza, nem riqueza, e só o pão necessário (30:8)."
+      },
+      {
+       "pergunta": "Quem ensinou Lemuel?",
+       "resposta": "A mãe dele (31:1)."
+      },
+      {
+       "pergunta": "O que merece louvor na mulher do poema?",
+       "resposta": "O temor ao SENHOR (31:30)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Provérbios e Jesus",
+   "objetivo": "ver a sabedoria em pessoa e preparar a aula.",
+   "livro": "PRO",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "Alguém maior do que Salomão",
+     "paragrafos": [
+      "Jesus ensinou com frases curtas, comparações e perguntas, como os sábios. As pessoas perguntavam de onde vinha aquela sabedoria (Mateus 13:54). Ele disse que estava ali alguém maior do que Salomão (Mateus 12:42)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Coríntios 1:30"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:7",
+       "titulo": "Tudo começa em Deus",
+       "texto": "Sem temor ao SENHOR, o conhecimento fica sem base."
+      },
+      {
+       "ref": "4:23",
+       "titulo": "O coração vem primeiro",
+       "texto": "Os atos nascem do que está dentro."
+      },
+      {
+       "ref": "18:21",
+       "titulo": "Palavras têm poder",
+       "texto": "Elas podem ferir ou curar (12:18)."
+      },
+      {
+       "ref": "14:31",
+       "titulo": "Deus defende o pobre",
+       "texto": "Oprimir o pobre é insultar o Criador."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Provérbios e o resto da Bíblia",
+     "colunas": [
+      "Em Provérbios",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(3:11-12)",
+       "Hebreus 12:5-6",
+       "Deus corrige a quem ama"
+      ],
+      [
+       "(3:34)",
+       "Tiago 4:6",
+       "Graça para os humildes"
+      ],
+      [
+       "(10:12)",
+       "1 Pedro 4:8",
+       "O amor cobre pecados"
+      ],
+      [
+       "(25:21-22)",
+       "Romanos 12:20",
+       "Dar de comer ao inimigo"
+      ],
+      [
+       "(27:1)",
+       "Tiago 4:13-14",
+       "Ninguém sabe o dia de amanhã"
+      ],
+      [
+       "(2:6)",
+       "Tiago 1:5",
+       "Quem precisa de sabedoria deve pedir"
+      ],
+      [
+       "(8:22-31)",
+       "1 Coríntios 1:24",
+       "Cristo é a sabedoria de Deus"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que ditado seus pais ou avós sempre repetiam?”"
+      },
+      {
+       "ref": "1:1-7",
+       "titulo": "Leia para que serve o livro",
+       "texto": "Quem pode aprender com ele?"
+      },
+      {
+       "ref": "9:1-18",
+       "titulo": "Leia os dois convites",
+       "texto": "O que é igual e o que é diferente?"
+      },
+      {
+       "titulo": "Trabalho em grupos",
+       "texto": "Cada grupo escolhe um assunto da página 3 e conta um caso de hoje."
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Decore um provérbio e pratique durante a semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use 22:6 para culpar pais de filhos que se afastaram. É uma orientação, e o filho também faz escolhas.",
+      "Os textos sobre a vara (13:24) falam de corrigir com amor. Não autorizam bater, humilhar nem machucar uma criança.",
+      "Não use o capítulo 31 como lista de cobrança para as mulheres. É um poema de elogio, e termina pedindo que ela seja reconhecida (31:31)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Provérbios, no Panorama Bíblico",
+     "livro": "PRO",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem se tornou para nós sabedoria da parte de Deus?",
+       "resposta": "Jesus Cristo (1 Coríntios 1:30)."
+      },
+      {
+       "pergunta": "Provérbios 22:6 culpa os pais?",
+       "resposta": "Não. É uma orientação para ensinar, e o filho também escolhe (22:6)."
+      },
+      {
+       "pergunta": "Que carta usa Provérbios 3:34?",
+       "resposta": "A de Tiago (Tiago 4:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Tudo é futilidade?",
+   "objetivo": "entender a pergunta do Pregador.",
+   "livro": "ECC",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Eclesiastes 1",
+      "Eclesiastes 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-sol",
+     "legenda": "O sol nasce, os rios correm para o mar, e tudo se repete.",
+     "ref": "1:4-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma pergunta difícil",
+     "paragrafos": [
+      "O livro pergunta o que sobra de tanto trabalho (1:3). O sol nasce e se põe, o vento gira, os rios correm, e o mar não se enche. As pessoas passam, e a terra fica."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 1:2-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem fala",
+     "paragrafos": [
+      "Ele se chama de Pregador, filho de Davi, rei em Jerusalém (1:1). O livro não diz o nome dele. No fim, outra voz conta que o Pregador foi sábio, ensinou o povo e organizou muitos provérbios (12:9)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome do livro",
+     "texto": "Em hebraico, o Pregador é “Qohélet”, alguém que fala diante de uma assembleia. O nome “Eclesiastes” vem da tradução grega dessa palavra.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Foi Salomão?",
+     "texto": "A tradição judaica diz que sim, e que ele escreveu na velhice. Muitos estudiosos datam o livro bem depois, entre os anos 450 e 180 antes de Cristo, por causa de palavras persas e aramaicas no texto.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas expressões que se repetem",
+     "colunas": [
+      "Expressão",
+      "O que quer dizer",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "“Futilidade”",
+       "Algo que passa e não se consegue segurar",
+       "(1:14)"
+      ],
+      [
+       "“Abaixo do sol”",
+       "A vida como se vê daqui, neste mundo",
+       "(1:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A palavra por trás de “futilidade”",
+     "texto": "Em hebraico é “hével”. Pode indicar algo sem peso, vazio, inútil ou sem sentido. Outras Bíblias traduzem por “vaidade”. Aqui, essa palavra não fala de gostar do espelho.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "vaidade"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que ele tentou",
+     "itens": [
+      {
+       "ref": "1:16-18",
+       "titulo": "Conhecimento",
+       "texto": "Ficou mais sábio do que todos, e a angústia aumentou."
+      },
+      {
+       "ref": "2:1-3",
+       "titulo": "Riso e vinho",
+       "texto": "Achou graça por um tempo, e não bastou."
+      },
+      {
+       "ref": "2:4-6",
+       "titulo": "Grandes obras",
+       "texto": "Casas, vinhas, jardins e tanques de água."
+      },
+      {
+       "ref": "2:7-8",
+       "titulo": "Riqueza",
+       "texto": "Rebanhos, prata, ouro e cantores."
+      },
+      {
+       "ref": "2:10-11",
+       "titulo": "O balanço",
+       "texto": "Não negou nada a si mesmo, e viu que não havia proveito."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-jardins",
+     "legenda": "O rei olha os jardins e os tanques que construiu.",
+     "ref": "2:4-6"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 2:10-11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três coisas que incomodam",
+     "paragrafos": [
+      "O sábio e o tolo morrem do mesmo jeito (2:16). Tudo o que ele juntou vai ficar para outra pessoa, e ninguém sabe se ela será sábia ou tola (2:18-19). E, de noite, o coração de quem só trabalha não descansa (2:23)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A primeira luz",
+     "paragrafos": [
+      "Depois de tudo isso, ele descobre uma coisa boa e simples: comer, beber e ter alegria no trabalho. E diz de onde isso vem: “da mão de Deus” (2:24)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A forma do livro",
+     "texto": "Não há acordo sobre como dividir Eclesiastes. Ele mistura memórias, poemas e provérbios. Por isso, não estranhe se o assunto mudar de repente.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 2:11"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Eclesiastes no Panorama Bíblico",
+     "livro": "ECC",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a busca do Pregador",
+     "livro": "ECC",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Salomão relata a sua busca",
+       "O livro diz “o Pregador”, filho de Davi, rei em Jerusalém (1:1), e não traz o nome de Salomão"
+      ],
+      [
+       "“Vaidade de vaidades”",
+       "Na nossa Bíblia está “Futilidade das futilidades” (1:2). É a mesma palavra em hebraico"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leve um pouco de vapor ou de fumaça de uma xícara quente. Peça que alguém tente segurar. É essa a imagem do livro. Pergunte: o que na minha vida é assim? O que fica?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como o Pregador se apresenta?",
+       "resposta": "Filho de Davi, rei em Jerusalém (1:1)."
+      },
+      {
+       "pergunta": "O que ele negou aos olhos?",
+       "resposta": "Nada do que desejaram (2:10)."
+      },
+      {
+       "pergunta": "De quem vem a alegria simples de comer e trabalhar?",
+       "resposta": "Da mão de Deus (2:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Tempo de tudo",
+   "objetivo": "aprender sobre tempo, companhia, culto e dinheiro.",
+   "livro": "ECC",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Eclesiastes 3",
+      "Eclesiastes 4",
+      "Eclesiastes 5",
+      "Eclesiastes 6"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "tempo-de-tudo"
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-tempo",
+     "legenda": "Tempo de plantar e tempo de colher o que foi plantado.",
+     "ref": "3:1-2"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 3:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatorze pares",
+     "paragrafos": [
+      "O poema tem quatorze pares: nascer e morrer, chorar e rir, calar e falar (3:2-8). Ele não manda fazer cada coisa. Mostra que a vida tem horas diferentes e que não controlamos todas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Eternidade no coração",
+     "paragrafos": [
+      "Deus fez tudo belo ao seu tempo e pôs no coração humano a sensação de eternidade. Mesmo assim, ninguém entende toda a obra dele (3:11). Queremos o quadro inteiro e só vemos um pedaço."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-dois",
+     "legenda": "Se um cair, o outro levanta o companheiro.",
+     "ref": "4:9-10"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Conselhos dos capítulos 4 a 6",
+     "colunas": [
+      "Assunto",
+      "O que ele viu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Injustiça",
+       "Os oprimidos choram, e ninguém os consola",
+       "(4:1)"
+      ],
+      [
+       "Descanso",
+       "Uma mão cheia com descanso vale mais que duas cheias de correria",
+       "(4:6)"
+      ],
+      [
+       "Amizade",
+       "Dois são melhores do que um",
+       "(4:9-12)"
+      ],
+      [
+       "Culto",
+       "Chegar para ouvir e falar pouco",
+       "(5:1-2)"
+      ],
+      [
+       "Promessa",
+       "Melhor não prometer do que prometer e não cumprir",
+       "(5:4-5)"
+      ],
+      [
+       "Dinheiro",
+       "Quem ama o dinheiro nunca acha que tem bastante",
+       "(5:10)"
+      ],
+      [
+       "Morte",
+       "Ninguém leva nada na mão",
+       "(5:15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O cordão de três dobras",
+     "paragrafos": [
+      "O versículo fala de companhia e de ajuda no perigo (4:12). Muita gente o usa em casamentos, com Deus como a terceira dobra. É uma boa aplicação, mas o texto fala de qualquer companheiro."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 3:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: na casa de Deus",
+     "paragrafos": [
+      "Guardar os passos, chegar para ouvir e falar pouco (5:1-2). Quem faz um voto deve cumprir. É melhor não prometer do que prometer e não pagar (5:4-5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O dinheiro que não enche",
+     "paragrafos": [
+      "“O que amar o dinheiro nunca se saciará do dinheiro” (5:10). O trabalhador dorme bem, e o rico, com a sua fartura, não consegue dormir (5:12). Nu a pessoa veio, e nu vai voltar (5:15). Paulo repete isso a Timóteo (1 Timóteo 6:7-10)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o tempo de Deus",
+     "livro": "ECC",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre dinheiro e injustiça",
+     "livro": "ECC",
+     "parte": "temas",
+     "itens": [
+      3,
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva os quatorze pares em cartões e distribua (3:2-8). Cada um diz em que tempo está hoje. A turma ora por quem está no tempo de chorar e agradece com quem está no tempo de rir."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus pôs no coração humano?",
+       "resposta": "A sensação de eternidade (3:11)."
+      },
+      {
+       "pergunta": "Por que dois são melhores do que um?",
+       "resposta": "Se um cair, o outro o levanta (4:9-10)."
+      },
+      {
+       "pergunta": "Quem ama o dinheiro fica satisfeito?",
+       "resposta": "Nunca (5:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A conclusão",
+   "objetivo": "seguir o Pregador até a última palavra.",
+   "livro": "ECC",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Eclesiastes 7",
+      "Eclesiastes 8",
+      "Eclesiastes 9",
+      "Eclesiastes 10",
+      "Eclesiastes 11",
+      "Eclesiastes 12"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 7 a 12",
+     "itens": [
+      {
+       "ref": "7:2-4",
+       "titulo": "A casa do luto",
+       "texto": "Pensar na morte ensina a viver."
+      },
+      {
+       "ref": "7:14",
+       "titulo": "Dia bom e dia ruim",
+       "texto": "Alegrar-se em um e refletir no outro."
+      },
+      {
+       "ref": "8:14",
+       "titulo": "A vida nem sempre é justa",
+       "texto": "Há justos que sofrem o que os maus mereciam."
+      },
+      {
+       "ref": "9:11",
+       "titulo": "Nem sempre vence o mais rápido",
+       "texto": "O imprevisto alcança a todos."
+      },
+      {
+       "ref": "9:14-16",
+       "titulo": "O pobre sábio",
+       "texto": "Salvou a cidade, e ninguém se lembrou dele."
+      },
+      {
+       "ref": "11:1-6",
+       "titulo": "Fazer o bem mesmo sem saber",
+       "texto": "Quem só olha o vento nunca semeia."
+      },
+      {
+       "ref": "12:1-7",
+       "titulo": "Lembrar do Criador cedo",
+       "texto": "Antes que as forças acabem."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-mesa",
+     "legenda": "Pão, família e alegria, como presente de Deus.",
+     "ref": "9:7-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sete vezes a alegria",
+     "paragrafos": [
+      "O livro volta várias vezes ao mesmo conselho: aproveitar com gratidão a comida, o trabalho e a família (2:24; 3:12-13; 3:22; 5:18-19; 8:15; 9:7-9; 11:9). Não é fugir da realidade. É receber o dia como presente."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ele diz dos mortos",
+     "paragrafos": [
+      "“os mortos não sabem coisa alguma” (9:5). Ele fala do que se vê abaixo do sol: quem morreu já não participa do que se faz aqui (9:6). A Bíblia fala mais sobre a ressurreição em outros livros, como em 1 Coríntios 15:54."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ECC-velhice",
+     "legenda": "O idoso e o jovem: lembrar do Criador desde cedo.",
+     "ref": "12:1"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O poema da velhice",
+     "colunas": [
+      "Imagem",
+      "O que muitos leitores entendem"
+     ],
+     "linhas": [
+      [
+       "Os guardas da casa tremem (12:3)",
+       "As mãos e os braços"
+      ],
+      [
+       "Os moedores são poucos (12:3)",
+       "Os dentes"
+      ],
+      [
+       "Os que olham pelas janelas escurecem (12:3)",
+       "Os olhos"
+      ],
+      [
+       "A amendoeira floresce (12:5)",
+       "Os cabelos brancos"
+      ],
+      [
+       "O vaso se quebra junto à fonte (12:6)",
+       "A morte"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma leitura possível",
+     "paragrafos": [
+      "O texto não explica as imagens. A leitura da tabela é antiga e comum, mas não é a única. O sentido geral é claro: a força passa, e o tempo de lembrar de Deus é agora."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 12:13-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Faça bem o que está na mão",
+     "paragrafos": [
+      "“Tudo quanto vier à tua mão para fazer, faze conforme as tuas forças” (9:10). A corrida nem sempre é dos velozes, porque a ocasião imprevista chega a todos (9:11). O Pregador não promete resultado. Ele manda trabalhar, repartir (11:1-2) e semear mesmo sem saber o que vai dar certo (11:6)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Eclesiastes 12:13-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leia até o fim",
+     "paragrafos": [
+      "Quem para no meio pode achar que nada vale a pena. O final responde: temer a Deus e guardar os mandamentos. Se Deus vai julgar cada obra, então o que fazemos importa."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu o final?",
+     "texto": "Muitos estudiosos, mas não todos, pensam que os versículos 12:9-14 foram acrescentados por outra pessoa. De qualquer modo, eles fazem parte do livro e fecham o assunto.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um livro para uma festa",
+     "texto": "Eclesiastes é um dos cinco rolos que os judeus ligam a datas do ano. Em algumas comunidades, ele é lido em público na festa das Cabanas.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "5:19",
+       "titulo": "Tudo é presente",
+       "texto": "Os bens e a alegria de usá-los vêm de Deus."
+      },
+      {
+       "ref": "7:20",
+       "titulo": "Ninguém é justo o tempo todo",
+       "texto": "Não há quem faça o bem e nunca peque."
+      },
+      {
+       "ref": "8:17",
+       "titulo": "Não sabemos tudo",
+       "texto": "Nem o sábio entende toda a obra de Deus."
+      },
+      {
+       "ref": "12:14",
+       "titulo": "Haverá julgamento",
+       "texto": "Até o que está escondido será visto."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Eclesiastes e o Novo Testamento",
+     "colunas": [
+      "Em Eclesiastes",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(2:18-19)",
+       "Lucas 12:16-20",
+       "O rico juntou muito e morreu naquela noite"
+      ],
+      [
+       "(5:15)",
+       "Mateus 6:19-20",
+       "Tesouros na terra e no céu"
+      ],
+      [
+       "(1:2)",
+       "Romanos 8:20-21",
+       "A criação sujeita à futilidade, com esperança"
+      ],
+      [
+       "(6:12)",
+       "Tiago 4:14",
+       "A vida é como um vapor"
+      ],
+      [
+       "(12:14)",
+       "2 Coríntios 5:10",
+       "Todos diante do Tribunal de Cristo"
+      ],
+      [
+       "(2:11)",
+       "1 Coríntios 15:58",
+       "No Senhor, o trabalho não é vão"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que você achou que ia te deixar feliz, e não deixou?”"
+      },
+      {
+       "ref": "2:1-11",
+       "titulo": "Leia a busca do rei",
+       "texto": "Façam a lista do que ele tentou."
+      },
+      {
+       "ref": "3:1-8",
+       "titulo": "Leia o poema do tempo",
+       "texto": "Em que tempo cada um está hoje?"
+      },
+      {
+       "ref": "12:13-14",
+       "titulo": "Leia a conclusão",
+       "texto": "O que muda quando Deus entra na conta?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Agradeça todo dia por uma coisa simples."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use uma frase solta como se fosse a palavra final do livro. O Pregador pensa em voz alta e só conclui no fim.",
+      "O livro fala de cansaço e de vontade de desistir (2:17). Se alguém da turma se vir nisso, escute com calma e ajude a buscar apoio. No Brasil, o CVV atende de graça pelo telefone 188.",
+      "A frase sobre a mulher (7:28) é uma observação do Pregador sobre a sua busca. Não serve para diminuir as mulheres. O versículo seguinte fala de todos (7:29)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre sabedoria e morte",
+     "livro": "ECC",
+     "parte": "temas",
+     "itens": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
+     "livro": "ECC",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Eclesiastes, no Panorama Bíblico",
+     "livro": "ECC",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A resposta a uma pergunta antiga",
+     "paragrafos": [
+      "O Pregador via que todos morrem e perguntava que proveito há (1:3). Paulo escreve depois da ressurreição de Jesus e responde: no Senhor, o trabalho de vocês não é inútil (1 Coríntios 15:58)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a conclusão do livro?",
+       "resposta": "Temer a Deus e guardar os mandamentos dele (12:13)."
+      },
+      {
+       "pergunta": "Quando lembrar do Criador?",
+       "resposta": "Nos dias da juventude (12:1)."
+      },
+      {
+       "pergunta": "O que Deus vai julgar?",
+       "resposta": "Toda obra, até a encoberta (12:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O mais belo dos cânticos",
+   "objetivo": "ouvir as vozes do poema.",
+   "livro": "SOL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Cânticos 1",
+      "Cânticos 2",
+      "Cânticos 3"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-vinha",
+     "legenda": "Ela trabalha nas vinhas, queimada de sol.",
+     "ref": "1:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma canção de amor",
+     "paragrafos": [
+      "O livro é um poema sobre o amor entre um homem e uma mulher. Fala de saudade, elogio, procura e encontro. “Cântico dos cânticos” (1:1) quer dizer o mais belo de todos os cânticos."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Cânticos 1:1-4"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem fala",
+     "colunas": [
+      "Voz",
+      "Quem é",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "Ela",
+       "A amada, chamada de Sulamita (6:13)",
+       "(1:5)"
+      ],
+      [
+       "Ele",
+       "O amado, comparado a um pastor e a um rei",
+       "(1:15)"
+      ],
+      [
+       "As moças",
+       "As filhas de Jerusalém",
+       "(5:9)"
+      ],
+      [
+       "Os irmãos",
+       "Cuidam da irmã mais nova",
+       "(8:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como acompanhar",
+     "paragrafos": [
+      "Nesta Bíblia, a voz aparece entre colchetes: [Ela], [Ele], [Moças]. Os tradutores puseram essas marcas para ajudar. Elas não estão no texto hebraico, e outras Bíblias podem dividir as falas de outro modo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ela fala primeiro",
+     "paragrafos": [
+      "A primeira voz e a última são dela (1:2; 8:14). Ela conta que trabalhou nas vinhas porque os irmãos mandaram e que a pele escureceu ao sol. E diz que é bela (1:5-6)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Salomão escreveu?",
+     "texto": "O título liga o livro a Salomão (1:1). Estudiosos observam que esse título não funciona como uma assinatura de hoje. As datas propostas vão do tempo de Salomão até uns dois séculos antes de Cristo.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Do convite ao casamento",
+     "itens": [
+      {
+       "ref": "1:7-8",
+       "titulo": "A pergunta",
+       "texto": "Onde ele leva o rebanho ao meio-dia?"
+      },
+      {
+       "ref": "2:3-4",
+       "titulo": "A sombra e o banquete",
+       "texto": "Ele é como uma macieira no bosque."
+      },
+      {
+       "ref": "2:8-13",
+       "titulo": "Ele chega",
+       "texto": "Vem saltando pelos montes e chama para o campo."
+      },
+      {
+       "ref": "3:1-4",
+       "titulo": "Ela procura",
+       "texto": "De noite, corre a cidade até achá-lo."
+      },
+      {
+       "ref": "3:6-11",
+       "titulo": "O cortejo",
+       "texto": "A liteira de Salomão, no dia do casamento."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-primavera",
+     "legenda": "O inverno passou: figos verdes, flores e a voz da rolinha.",
+     "ref": "2:11-13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Cânticos 2:10-13"
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-guardas",
+     "legenda": "De noite, ela pergunta aos guardas pelo amado.",
+     "ref": "3:2-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O refrão",
+     "paragrafos": [
+      "Três vezes ela pede às moças: não acordem o amor até que ele queira (2:7; 3:5; 8:4). É um conselho para quem ainda vai amar: o amor tem hora certa, e não deve ser apressado."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As raposinhas",
+     "paragrafos": [
+      "“Tomai-nos as raposas, as raposinhas, que danificam as vinhas” (2:15). O texto não explica quem são. Muitos entendem que são as pequenas coisas que estragam um amor que está florescendo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-liteira",
+     "legenda": "Sessenta guerreiros acompanham a liteira de Salomão.",
+     "ref": "3:7-9"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Cântico dos Cânticos no Panorama Bíblico",
+     "livro": "SOL",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o começo do poema",
+     "livro": "SOL",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Escrito por Salomão",
+       "O título liga o livro a Salomão (1:1). No poema, alguém fala a Salomão: “Minha vinha, que me pertence, está à minha disposição” (8:12). Há leituras diferentes"
+      ],
+      [
+       "A mulher é chamada muitas vezes de sulamita",
+       "A palavra aparece em um só versículo (6:13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que quer dizer “Cântico dos cânticos”?",
+       "resposta": "O mais belo de todos os cânticos (1:1)."
+      },
+      {
+       "pergunta": "Quem fala primeiro?",
+       "resposta": "Ela (1:2)."
+      },
+      {
+       "pergunta": "Qual é o refrão?",
+       "resposta": "Não acordar o amor até que ele queira (2:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Forte como a morte",
+   "objetivo": "ver o amor que se guarda, se perde e se acha.",
+   "livro": "SOL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Cânticos 4",
+      "Cânticos 5",
+      "Cânticos 6",
+      "Cânticos 7",
+      "Cânticos 8"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Elogios de outro tempo",
+     "paragrafos": [
+      "Ele diz que o cabelo dela é como um rebanho de cabras descendo o monte (4:1). Hoje soa estranho. Para quem vivia no campo, era uma cena linda. Pergunte sempre: o que há de belo nessa imagem?"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Comparações e o que elas mostram",
+     "colunas": [
+      "Imagem",
+      "O que pode mostrar",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Olhos como pombas",
+       "Doçura",
+       "(4:1)"
+      ],
+      [
+       "Dentes como ovelhas lavadas",
+       "Brancos e sem falhas",
+       "(4:2)"
+      ],
+      [
+       "Pescoço como a torre de Davi",
+       "Firmeza e dignidade",
+       "(4:4)"
+      ],
+      [
+       "Ele como um corço",
+       "Rapidez e alegria",
+       "(2:9)"
+      ],
+      [
+       "Ela como lírio entre espinhos",
+       "Única entre todas",
+       "(2:2)"
+      ],
+      [
+       "Jardim fechado",
+       "O amor guardado para um só",
+       "(4:12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Lugares do poema",
+     "area": [
+      34.2,
+      31,
+      37,
+      34.4
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Engedi",
+       "em": [
+        35.33,
+        31.46
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Sarom",
+       "em": [
+        34.87,
+        32.35
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Carmelo",
+       "em": [
+        35.04,
+        32.73
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Tirza",
+       "em": [
+        35.34,
+        32.29
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Gileade",
+       "em": [
+        35.85,
+        32.2
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Hesbom",
+       "em": [
+        35.81,
+        31.8
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Hermom",
+       "em": [
+        35.857,
+        33.416
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Líbano",
+       "em": [
+        35.9,
+        34
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Damasco",
+       "em": [
+        36.3,
+        33.51
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. Lugares citados: Engedi (1:14), Sarom (2:1), Gileade (4:1), Líbano e Hermom (4:8), Tirza e Jerusalém (6:4), Hesbom e Damasco (7:4), Carmelo (7:5)."
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-jardim",
+     "legenda": "Um jardim com romãs, fonte e perfumes.",
+     "ref": "4:12-15"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Cânticos 4:12-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O jardim",
+     "paragrafos": [
+      "Ele a chama de jardim fechado e fonte selada (4:12). Só depois ela o convida a entrar (4:16). O amor do poema é desejado pelos dois, e ninguém é forçado."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Desencontro e reencontro",
+     "itens": [
+      {
+       "ref": "5:2-6",
+       "titulo": "A porta",
+       "texto": "Ele bate, ela demora, e ele vai embora."
+      },
+      {
+       "ref": "5:7",
+       "titulo": "A violência",
+       "texto": "Os guardas batem nela e tomam o véu."
+      },
+      {
+       "ref": "5:10-16",
+       "titulo": "O retrato dele",
+       "texto": "Ela descreve o amado para as moças."
+      },
+      {
+       "ref": "6:3",
+       "titulo": "A certeza",
+       "texto": "Um é do outro."
+      },
+      {
+       "ref": "7:11-12",
+       "titulo": "O convite",
+       "texto": "Ela o chama para o campo e as vinhas."
+      },
+      {
+       "ref": "8:5",
+       "titulo": "Juntos",
+       "texto": "Ela volta apoiada no amado."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Cânticos 8:6-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "SOL-selo",
+     "legenda": "Põe-me como selo sobre o teu coração.",
+     "ref": "8:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O selo",
+     "paragrafos": [
+      "O selo marcava a quem uma coisa pertencia. Ela pede para ser essa marca no coração e no braço dele. É um amor que se compromete."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não se compra",
+     "paragrafos": [
+      "Nem muitas águas apagam esse amor. E quem oferecesse toda a sua riqueza por ele seria desprezado (8:7). O amor é dado, e não vendido."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um é do outro",
+     "paragrafos": [
+      "“Meu amado é meu, e eu sou sua” (2:16). Depois, “Eu sou do meu amado, e meu amado é meu” (6:3). Os dois se dão por inteiro. Paulo fala de cuidado parecido entre marido e mulher (1 Coríntios 7:3-4)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Cântico dos Cânticos 8:6-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um rei com muitas, e um amor único",
+     "paragrafos": [
+      "O poema fala de sessenta rainhas e oitenta concubinas, e diz: “uma é a minha pomba” (6:8-9). Salomão teve setecentas esposas e trezentas concubinas (1 Reis 11:3). O amor que o livro louva é o de um só para uma só, como no jardim (Gênesis 2:24)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre casamento e reencontro",
+     "livro": "SOL",
+     "parte": "temas",
+     "itens": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim do poema",
+     "livro": "SOL",
+     "parte": "temas",
+     "itens": [
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com o que o amor é comparado?",
+       "resposta": "Com a morte, em força, e com brasas de fogo (8:6)."
+      },
+      {
+       "pergunta": "Dá para comprar o amor?",
+       "resposta": "Não. Quem tentasse seria desprezado (8:7)."
+      },
+      {
+       "pergunta": "Como ela descreve os dois?",
+       "resposta": "“Eu sou do meu amado, e meu amado é meu” (6:3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O amor e Cristo",
+   "objetivo": "ler o Cântico com respeito e ensinar bem.",
+   "livro": "SOL",
+   "blocos": [
+    {
+     "tipo": "quadro",
+     "id": "leituras-cantares"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Como ler o Cântico",
+     "texto": "A tradição judaica viu nele o amor entre Deus e Israel. A tradição cristã viu Cristo e a Igreja. Hoje, a maioria dos estudiosos o lê como um poema sobre o amor humano. Muitos leitores juntam as duas coisas: o amor do casal é bom em si mesmo e também lembra o amor de Deus.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um livro para a Páscoa",
+     "texto": "Muitos judeus leem o Cântico na Páscoa. O costume já aparece registrado no século oito depois de Cristo. Ele é um dos cinco rolos ligados a datas do ano.",
+     "fontes": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O Cântico e o resto da Bíblia",
+     "colunas": [
+      "No Cântico",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(7:10)",
+       "Gênesis 2:23-25",
+       "O casal unido, sem vergonha"
+      ],
+      [
+       "(2:16)",
+       "1 Coríntios 7:3-4",
+       "Os dois se entregam um ao outro"
+      ],
+      [
+       "(8:7)",
+       "1 Coríntios 13:7",
+       "O amor tudo suporta"
+      ],
+      [
+       "(3:11)",
+       "Apocalipse 19:7",
+       "A festa do casamento do Cordeiro"
+      ],
+      [
+       "(4:7)",
+       "Efésios 5:25-27",
+       "Cristo e a Igreja sem mancha"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:15-16",
+       "titulo": "Elogiar faz bem",
+       "texto": "Os dois dizem o que admiram um no outro."
+      },
+      {
+       "ref": "2:7",
+       "titulo": "O amor tem hora",
+       "texto": "Não se deve apressar."
+      },
+      {
+       "ref": "4:12",
+       "titulo": "O corpo merece respeito",
+       "texto": "Intimidade é jardim fechado, e não praça."
+      },
+      {
+       "ref": "8:6-7",
+       "titulo": "Amor é compromisso",
+       "texto": "É forte, fiel e não se compra."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que música de amor diz algo verdadeiro?”"
+      },
+      {
+       "ref": "2:10-13",
+       "titulo": "Leia o convite da primavera",
+       "texto": "Que imagens aparecem?"
+      },
+      {
+       "ref": "2:7",
+       "titulo": "Leia o refrão",
+       "texto": "Por que esperar a hora certa?"
+      },
+      {
+       "ref": "8:6-7",
+       "titulo": "Leia o centro do poema",
+       "texto": "O que diferencia amor de paixão rápida?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Os casais podem escrever um elogio um para o outro."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Escolha os trechos conforme a turma. Há versículos sobre o corpo que pedem um grupo de adultos ou de casais.",
+      "Os guardas que batem nela (5:7) mostram uma violência, e não um exemplo. Aproveite para dizer: quem ama não agride. No Brasil, o telefone 180 atende mulheres em situação de violência.",
+      "Lembre dos solteiros, viúvos e separados. O livro celebra o casal, mas ninguém vale menos por estar só."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cristo e a Igreja: onde está escrito?",
+     "paragrafos": [
+      "O Cântico não fala de Cristo diretamente, e o Novo Testamento não o cita com clareza. Quem une as duas coisas é Paulo, ao falar do casamento: o marido deve amar a esposa como Cristo amou a Igreja e se entregou por ela (Efésios 5:25). Um casamento cheio de amor e respeito mostra algo desse amor (Efésios 5:31-32)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Efésios 5:25"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus no Cântico dos Cânticos, no Panorama Bíblico",
+     "livro": "SOL",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como a maioria dos estudiosos lê o Cântico hoje?",
+       "resposta": "Como um poema sobre o amor humano."
+      },
+      {
+       "pergunta": "Quem compara o casamento a Cristo e a Igreja?",
+       "resposta": "Paulo (Efésios 5:25-32)."
+      },
+      {
+       "pergunta": "O amor deve ser apressado?",
+       "resposta": "Não (2:7)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Book of Proverbs",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Proverbs"
+  },
+  {
+   "nome": "Wikipédia em inglês, Instruction of Amenemope",
+   "url": "https://en.wikipedia.org/wiki/Instruction_of_Amenemope"
+  },
+  {
+   "nome": "Wikipédia em inglês, Proverbs 31",
+   "url": "https://en.wikipedia.org/wiki/Proverbs_31"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ecclesiastes",
+   "url": "https://en.wikipedia.org/wiki/Ecclesiastes"
+  },
+  {
+   "nome": "Wikipédia em inglês, Five Megillot",
+   "url": "https://en.wikipedia.org/wiki/Five_Megillot"
+  },
+  {
+   "nome": "Wikipédia em inglês, Song of Songs",
+   "url": "https://en.wikipedia.org/wiki/Song_of_Songs"
+  }
+ ]
+}

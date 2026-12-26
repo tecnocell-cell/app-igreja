@@ -1,0 +1,3903 @@
+{
+ "paginas": [
+  {
+   "titulo": "Gálatas: o evangelho não se troca",
+   "objetivo": "ver por que Paulo escreveu com tanta pressa.",
+   "livro": "GAL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gálatas 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-carta",
+     "legenda": "Paulo escreve com letras grandes, de próprio punho.",
+     "ref": "6:11"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 1:1-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma carta urgente",
+     "paragrafos": [
+      "Paulo costuma agradecer a Deus pela igreja logo no começo das cartas (1 Coríntios 1:4). Aqui, não. Ele vai direto ao problema: “Admiro-me de que tão rapidamente vos desviastes” (1:6). O assunto era sério."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Qual era o problema",
+     "paragrafos": [
+      "Paulo ensinou que somos salvos pela fé em Jesus. Depois chegaram outros mestres. Eles diziam que os cristãos que não eram judeus também precisavam se circuncidar (6:12). Paulo responde: isso já é outro evangelho (1:6-7)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que era a circuncisão",
+     "texto": "Era o sinal da aliança de Deus com Abraão, feito no corpo dos meninos (Gênesis 17:10-12). Nos primeiros anos da igreja, houve uma grande discussão: quem não era judeu precisava guardar a lei de Moisés para ser aceito?",
+     "fontes": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Cidades da Galácia que Paulo visitou",
+     "area": [
+      27.4,
+      34,
+      39.6,
+      41
+     ],
+     "rotas": [
+      {
+       "nome": "A ida, na primeira viagem (aproximado)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         36.16,
+         36.2
+        ],
+        [
+         35.95,
+         36.1
+        ],
+        [
+         34.6,
+         35.4
+        ],
+        [
+         33.9,
+         35.18
+        ],
+        [
+         32.9,
+         34.65
+        ],
+        [
+         32.42,
+         34.76
+        ],
+        [
+         31.4,
+         35.9
+        ],
+        [
+         30.85,
+         36.96
+        ],
+        [
+         31.19,
+         38.31
+        ],
+        [
+         32.49,
+         37.87
+        ],
+        [
+         32.34,
+         37.6
+        ],
+        [
+         33.36,
+         37.35
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Antioquia da Síria",
+       "em": [
+        36.16,
+        36.2
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Perge",
+       "em": [
+        30.85,
+        36.96
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Antioquia da Pisídia",
+       "em": [
+        31.19,
+        38.31
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Icônio",
+       "em": [
+        32.49,
+        37.87
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Listra",
+       "em": [
+        32.34,
+        37.6
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Derbe",
+       "em": [
+        33.36,
+        37.35
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. A viagem está em Atos 13 e 14. Esta carta não diz o nome das cidades."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem eram os gálatas?",
+     "texto": "Os gálatas eram um povo celta que se mudou para o centro da atual Turquia. Os romanos deram o nome de Galácia a uma província maior, que incluía cidades mais ao sul. Alguns pensam que a carta foi para o norte. Outros, para Antioquia da Pisídia, Icônio, Listra e Derbe.",
+     "fontes": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrita?",
+     "texto": "Todos concordam que o autor é Paulo. A data vai do fim dos anos 40 até perto do ano 57. Pode ser uma das cartas mais antigas dele. A frase entre colchetes no fim de 6:18 é uma nota antiga, e não faz parte do texto de Paulo.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:1-2:21",
+       "titulo": "De onde vem o evangelho",
+       "texto": "Paulo conta a sua história."
+      },
+      {
+       "ref": "3:1-4:31",
+       "titulo": "Fé ou lei?",
+       "texto": "Ele explica com Abraão, o tutor e as duas mães."
+      },
+      {
+       "ref": "5:1-6:18",
+       "titulo": "Como viver livre",
+       "texto": "O Espírito, o amor e a cruz."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 1:6-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que ele fala tão forte",
+     "paragrafos": [
+      "Se alguém põe outra coisa no lugar de Jesus, as pessoas perdem o caminho. Por isso Paulo não abre exceção: nem para ele mesmo, nem para um anjo (1:8). Quem julga a mensagem não é a fama de quem fala."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Agradar a quem?",
+     "paragrafos": [
+      "Paulo não queria aplauso (1:10). Quem quer agradar a todos acaba mudando a mensagem."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 1:11-12"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A história de Paulo",
+     "itens": [
+      {
+       "ref": "1:13-14",
+       "titulo": "O perseguidor",
+       "texto": "Ele tentava destruir a igreja e era muito zeloso das tradições."
+      },
+      {
+       "ref": "1:15-16",
+       "titulo": "O chamado",
+       "texto": "Deus o chamou pela graça e lhe revelou Jesus."
+      },
+      {
+       "ref": "1:17",
+       "titulo": "Arábia e Damasco",
+       "texto": "Ele não foi logo a Jerusalém."
+      },
+      {
+       "ref": "1:18-19",
+       "titulo": "Quinze dias com Pedro",
+       "texto": "Foi três anos depois. Ele também viu Tiago, o irmão do Senhor."
+      },
+      {
+       "ref": "1:21",
+       "titulo": "Síria e Cilícia",
+       "texto": "Paulo era de Tarso, na Cilícia (Atos 21:39)."
+      },
+      {
+       "ref": "2:1",
+       "titulo": "De volta a Jerusalém",
+       "texto": "Depois de catorze anos, com Barnabé e Tito."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-arabia",
+     "legenda": "Paulo vai para a Arábia.",
+     "ref": "1:17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ele fez na Arábia?",
+     "paragrafos": [
+      "A Bíblia não conta. Muitos imaginam um tempo de oração e estudo. Outros pensam que ele já pregava ali. Naquele tempo, “Arábia” podia ser a região perto de Damasco ou mais ao sul."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 1:22-24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus muda pessoas",
+     "paragrafos": [
+      "As igrejas ouviram que o perseguidor agora pregava a fé. E louvaram a Deus (1:24). Ninguém está longe demais para Deus alcançar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-colunas",
+     "legenda": "Tiago, Cefas e João dão a mão a Paulo e a Barnabé.",
+     "ref": "2:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um só evangelho",
+     "paragrafos": [
+      "Em Jerusalém, os líderes não acrescentaram nada à mensagem de Paulo (2:6). Tito era grego e não foi obrigado a se circuncidar (2:3). Eles combinaram o trabalho: uns iriam aos judeus, outros aos outros povos (2:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lembrar dos pobres",
+     "paragrafos": [
+      "Houve um só pedido: não esquecer dos pobres (2:10). Paulo levou isso a sério e juntou ofertas para Jerusalém (Romanos 15:25-26)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Qual foi essa visita?",
+     "texto": "Muitos pensam que 2:1-10 é a reunião contada em Atos 15. Outros pensam na visita de Atos 11:30, quando Paulo e Barnabé levaram ajuda. A Bíblia não resolve essa dúvida.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Gálatas no Panorama Bíblico",
+     "livro": "GAL",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Foi escrita em 50",
+       "A carta não traz data. Há quem pense em 48 e quem pense em alguns anos depois"
+      ],
+      [
+       "Foi escrita de Roma, diz o aviso no fim da nossa Bíblia",
+       "A carta não diz de onde foi escrita. O aviso foi posto depois (6:18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que notícia deixou Paulo admirado?",
+       "resposta": "Os gálatas estavam indo atrás de outro evangelho (1:6)."
+      },
+      {
+       "pergunta": "Quem escreve a carta?",
+       "resposta": "Paulo, com os irmãos que estavam com ele (1:1-2)."
+      },
+      {
+       "pergunta": "De quem Paulo recebeu o evangelho?",
+       "resposta": "De Jesus Cristo, por revelação (1:12)."
+      },
+      {
+       "pergunta": "O que os líderes pediram a Paulo?",
+       "resposta": "Que se lembrasse dos pobres (2:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gálatas: aceitos pela fé",
+   "objetivo": "entender o que é ser justificado.",
+   "livro": "GAL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gálatas 2",
+      "Gálatas 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mesa em Antioquia",
+     "paragrafos": [
+      "Pedro comia com os cristãos que não eram judeus. Então chegaram pessoas ligadas a Tiago. Com medo delas, Pedro se afastou da mesa (2:12). Outros o imitaram, até Barnabé (2:13)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-antioquia",
+     "legenda": "Paulo corrige Pedro, que tinha deixado a mesa.",
+     "ref": "2:11-12"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 2:11-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que uma mesa importa tanto",
+     "paragrafos": [
+      "Ao se levantar dali, Pedro dizia sem palavras: “Vocês não são bons o bastante”. Isso ia contra o evangelho. Se Jesus aceitou essas pessoas, quem pode mandá-las para outra mesa?"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Líderes também erram",
+     "paragrafos": [
+      "Pedro sabia o que era certo (Atos 10:28). Errou por medo. Paulo falou na frente de todos porque o erro foi na frente de todos (2:14). Ele não espalhou o caso pelas costas."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Como a briga terminou?",
+     "texto": "Paulo não conta o que Pedro respondeu. Os estudiosos têm opiniões diferentes. Mais tarde, uma carta de Pedro chama Paulo de “nosso irmão” (2 Pedro 3:15).",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 2:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que é ser justificado",
+     "paragrafos": [
+      "É uma palavra de tribunal. O juiz declara que a pessoa é justa, sem culpa. Deus faz isso por quem crê em Jesus. Não é um prêmio por bom comportamento."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois caminhos",
+     "colunas": [
+      "Pelas obras da Lei",
+      "Pela fé em Jesus"
+     ],
+     "linhas": [
+      [
+       "Ninguém é justificado (2:16)",
+       "Quem crê é justificado (2:16)"
+      ],
+      [
+       "Cristo teria morrido por nada (2:21)",
+       "Cristo me amou e se entregou por mim (2:20)"
+      ],
+      [
+       "Volta a construir o que caiu (2:18)",
+       "Cristo vive em mim (2:20)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 2:19-21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Cristo vive em mim”",
+     "paragrafos": [
+      "Paulo não deixou de ser ele mesmo. Ele diz que a vida antiga, que tentava merecer o amor de Deus, morreu na cruz. Agora ele vive confiando em quem o amou."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A lei é ruim?",
+     "paragrafos": [
+      "Não. Paulo diz que a lei é santa e boa (Romanos 7:12). O erro é usar a lei como escada para chegar a Deus."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 3:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma pergunta simples",
+     "paragrafos": [
+      "Paulo faz os gálatas lembrarem: como vocês receberam o Espírito (3:2)? Foi crendo na mensagem. Então, por que terminar de outro jeito o que começou pela fé (3:3)?"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-promessa",
+     "legenda": "Abraão creu em Deus. Em Gênesis, Deus lhe mostra as estrelas.",
+     "ref": "3:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O exemplo de Abraão",
+     "paragrafos": [
+      "Os outros mestres falavam da lei. Paulo volta mais atrás, até Abraão. Ele creu, e Deus o aceitou (Gênesis 15:5-6). Isso foi antes da circuncisão (Gênesis 17) e muito antes da lei de Moisés."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A família de Abraão",
+     "paragrafos": [
+      "Quem crê é filho de Abraão (3:7). Deus já tinha prometido abençoar todas as nações por meio dele (Gênesis 12:3). Os cristãos de outros povos não são convidados de última hora."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Primeiro a promessa, depois a lei",
+     "itens": [
+      {
+       "quando": "Primeiro",
+       "nome": "Deus promete a Abraão",
+       "ref": "3:16"
+      },
+      {
+       "quando": "430 anos depois",
+       "nome": "A lei é dada",
+       "ref": "3:17"
+      },
+      {
+       "quando": "No tempo certo",
+       "nome": "Vem o descendente, que é Cristo",
+       "ref": "3:16"
+      },
+      {
+       "quando": "Agora",
+       "nome": "Quem é de Cristo herda a promessa",
+       "ref": "3:29"
+      }
+     ],
+     "nota": "Os números são os que Paulo usa na carta."
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 3:13-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus levou a maldição",
+     "paragrafos": [
+      "A lei diz que quem não cumpre tudo está sob maldição (3:10). Ninguém cumpre tudo. Jesus tomou o nosso lugar na cruz (3:13). Paulo lembra Deuteronômio 21:23, que fala de quem era pendurado num madeiro."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Para que serviu a lei?",
+     "colunas": [
+      "O que Paulo diz",
+      "Versículo"
+     ],
+     "linhas": [
+      [
+       "Veio por causa das transgressões",
+       "(3:19)"
+      ],
+      [
+       "Não é contra as promessas",
+       "(3:21)"
+      ],
+      [
+       "Não podia dar vida",
+       "(3:21)"
+      ],
+      [
+       "Vigiou até a fé chegar",
+       "(3:23)"
+      ],
+      [
+       "Foi um tutor até Cristo",
+       "(3:24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-tutor",
+     "legenda": "O tutor leva o menino até o mestre.",
+     "ref": "3:24"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 3:24-26"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem era o tutor",
+     "texto": "Em grego, a palavra é paidagogos. Era um escravo que tomava conta do menino a partir dos sete anos. Ele cuidava e corrigia. Quando o menino crescia, esse trabalho acabava.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E os Dez Mandamentos?",
+     "paragrafos": [
+      "Paulo não diz que agora podemos matar ou roubar. Ele diz que a lei não salva. Quem é guiado pelo Espírito ama o próximo, e o amor cumpre a lei (5:14)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "GAL",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Pedro se afastou da mesa?",
+       "resposta": "Por medo dos que eram da circuncisão (2:12)."
+      },
+      {
+       "pergunta": "Como somos justificados?",
+       "resposta": "Pela fé em Jesus Cristo (2:16)."
+      },
+      {
+       "pergunta": "O que veio primeiro, a promessa ou a lei?",
+       "resposta": "A promessa. A lei veio 430 anos depois (3:17)."
+      },
+      {
+       "pergunta": "Quem são os filhos de Abraão?",
+       "resposta": "Os que são da fé (3:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gálatas: filhos e livres",
+   "objetivo": "ver a diferença entre escravo e filho.",
+   "livro": "GAL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gálatas 4",
+      "Gálatas 5"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 3:26-29"
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-um",
+     "legenda": "Pessoas diferentes, e uma só família em Cristo.",
+     "ref": "3:28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Todos um",
+     "paragrafos": [
+      "Naquele mundo, a origem, a condição e o sexo decidiam quanto a pessoa valia. Em Cristo, todos têm o mesmo lugar diante de Deus (3:28). As diferenças continuam existindo, mas ninguém vale menos por causa delas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Vestidos de Cristo",
+     "paragrafos": [
+      "O batismo é como trocar de roupa: “já vos revestistes de Cristo” (3:27). Quando Deus olha para nós, vê filhos."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 4:4-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-filho",
+     "legenda": "O pai recebe como filho quem antes era escravo.",
+     "ref": "4:7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que mudou",
+     "colunas": [
+      "Antes",
+      "Agora"
+     ],
+     "linhas": [
+      [
+       "Servo (4:7)",
+       "Filho (4:7)"
+      ],
+      [
+       "Criança sob tutores (4:1-2)",
+       "Herdeiro (4:7)"
+      ],
+      [
+       "Não conhecia a Deus (4:8)",
+       "Conhecido por Deus (4:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A adoção entre os romanos",
+     "texto": "Na lei romana, um homem podia adotar alguém para continuar a sua família. O adotado passava para a autoridade do novo pai e podia herdar. Muitas vezes o adotado já era adulto.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Aba, Pai!”",
+     "paragrafos": [
+      "“Aba” é “pai” em aramaico, a língua que Jesus falava. Ele orou assim no Getsêmani (Marcos 14:36). O Espírito nos ensina a chamar Deus do mesmo jeito (4:6)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Se “pai” é uma palavra difícil",
+     "paragrafos": [
+      "Nem todos tiveram um bom pai. Deus não é uma cópia dos pais da terra. Ele enviou o Filho para nos buscar (4:4-5). Fale disso com carinho."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 4:8-11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Voltar para trás",
+     "paragrafos": [
+      "Os gálatas estavam guardando dias e tempos como se isso os salvasse (4:10). Paulo temia ter trabalhado em vão (4:11). Ter datas especiais não é o erro. O erro é achar que elas compram o amor de Deus."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma doença e uma amizade",
+     "paragrafos": [
+      "Paulo chegou doente à Galácia pela primeira vez (4:13). Eles o receberam muito bem e dariam até os olhos por ele (4:14-15). Alguns pensam que ele tinha um problema de visão, mas a carta não diz isso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como uma mãe",
+     "paragrafos": [
+      "Paulo compara a sua preocupação a dores de parto (4:19). Ele não queria ganhar a briga. Queria ver Cristo formado neles."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-maes",
+     "legenda": "Agar com Ismael, e Sara com Isaque.",
+     "ref": "4:22-23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A história por trás",
+     "paragrafos": [
+      "Deus prometeu um filho a Abraão e Sara. O tempo passou, e eles tentaram resolver sozinhos. Abraão teve Ismael com Agar, a escrava (Gênesis 16:1-4). Depois nasceu Isaque, o filho da promessa (Gênesis 21:1-3)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A ilustração de Paulo",
+     "colunas": [
+      "Agar",
+      "Sara"
+     ],
+     "linhas": [
+      [
+       "Escrava (4:22)",
+       "Livre (4:22)"
+      ],
+      [
+       "Filho segundo a carne (4:23)",
+       "Filho pela promessa (4:23)"
+      ],
+      [
+       "Monte Sinai (4:24)",
+       "Jerusalém de cima (4:26)"
+      ],
+      [
+       "Escravidão (4:24)",
+       "Liberdade (4:31)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 4:28-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com esta ilustração",
+     "paragrafos": [
+      "Paulo diz que é uma ilustração (4:24). Ela não ensina a desprezar Agar nem os seus descendentes. Em Gênesis, Deus viu Agar, ouviu o choro do menino e cuidou dos dois (Gênesis 16:13; 21:17-20). Também não é motivo para desprezar os judeus. Paulo era judeu."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-liberdade",
+     "legenda": "Livre das correntes e do jugo.",
+     "ref": "5:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ele quer dizer com 5:4",
+     "paragrafos": [
+      "Paulo fala com quem queria ser aceito por Deus por meio da lei. Quem troca Cristo pela lei se afasta da graça. Ele não fala de quem tropeça e se arrepende."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:5-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Correndo bem",
+     "paragrafos": [
+      "Os gálatas estavam correndo bem, até que alguém atrapalhou (5:7). Um pouco de ensino errado se espalha como fermento na massa (5:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma frase dura",
+     "paragrafos": [
+      "Em 5:12, Paulo usa palavras muito fortes contra os que perturbavam a igreja. É a indignação de quem vê os seus filhos na fé em perigo. Não é um modelo para xingar pessoas. Logo depois ele pede amor (5:13-14)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:13-15"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que a liberdade é e não é",
+     "colunas": [
+      "Não é",
+      "É"
+     ],
+     "linhas": [
+      [
+       "Voltar à escravidão (5:1)",
+       "Ficar firme em Cristo (5:1)"
+      ],
+      [
+       "Desculpa para pecar (5:13)",
+       "Servir uns aos outros (5:13)"
+      ],
+      [
+       "Morder e devorar (5:15)",
+       "Amar o próximo (5:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "GAL",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o Espírito clama em nosso coração?",
+       "resposta": "“Aba, Pai!” (4:6)."
+      },
+      {
+       "pergunta": "Por que não há mais diferença de valor entre as pessoas?",
+       "resposta": "Porque todos são um em Cristo Jesus (3:28)."
+      },
+      {
+       "pergunta": "Para que fomos chamados?",
+       "resposta": "Para a liberdade (5:13)."
+      },
+      {
+       "pergunta": "Em que regra a lei se cumpre?",
+       "resposta": "Amarás ao teu próximo como a ti mesmo (5:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gálatas: o fruto do Espírito",
+   "objetivo": "ver o que Deus faz crescer em nós.",
+   "livro": "GAL",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gálatas 6"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:16-18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma luta dentro de nós",
+     "paragrafos": [
+      "“Carne”, aqui, não é o corpo. É a nossa vontade de viver longe de Deus. Ela puxa para um lado, e o Espírito puxa para o outro (5:17). Sentir essa luta não quer dizer que você não é cristão."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Andar no Espírito",
+     "paragrafos": [
+      "Andar é dar um passo depois do outro. Paulo não fala de um momento especial, mas da vida de cada dia: “também no Espírito andemos” (5:25)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As obras da carne em 5:19-21",
+     "colunas": [
+      "Tipo",
+      "Exemplos"
+     ],
+     "linhas": [
+      [
+       "Sexo fora do plano de Deus",
+       "Adultério, pecado sexual, impureza, devassidão"
+      ],
+      [
+       "Falsa adoração",
+       "Idolatria, feitiçaria"
+      ],
+      [
+       "Brigas",
+       "Inimizades, ciúmes, iras, rivalidades, desavenças, facções, invejas, homicídios"
+      ],
+      [
+       "Falta de controle",
+       "Bebedices, orgias"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sobre essa tabela",
+     "paragrafos": [
+      "Paulo não divide a lista em grupos. A divisão é só para ajudar a memória. Repare que as brigas ocupam o maior espaço. Era o problema deles (5:15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-fruto",
+     "legenda": "Um só cacho com nove uvas: o fruto é um só.",
+     "ref": "5:22-23"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:22-23"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As nove partes do fruto",
+     "colunas": [
+      "Fruto",
+      "Na prática"
+     ],
+     "linhas": [
+      [
+       "Amor",
+       "Querer o bem do outro"
+      ],
+      [
+       "Alegria",
+       "Contentamento em Deus, mesmo em dia difícil"
+      ],
+      [
+       "Paz",
+       "Descansar em Deus e buscar acordo"
+      ],
+      [
+       "Paciência",
+       "Aguentar sem explodir"
+      ],
+      [
+       "Benignidade",
+       "Tratar bem as pessoas"
+      ],
+      [
+       "Bondade",
+       "Fazer o que é certo"
+      ],
+      [
+       "Fidelidade",
+       "Cumprir a palavra"
+      ],
+      [
+       "Mansidão",
+       "Ter força sem ferir"
+      ],
+      [
+       "Domínio próprio",
+       "Saber dizer não a si mesmo"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Fruto, e não frutos",
+     "paragrafos": [
+      "Paulo fala das “obras” da carne, no plural, e do “fruto” do Espírito, no singular. As nove partes crescem juntas. Não dá para escolher só as mais fáceis."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem faz crescer?",
+     "paragrafos": [
+      "Fruto não se fabrica. Ele nasce quando o ramo está ligado à planta. Jesus disse isso em João 15:4-5. A nossa parte é ficar perto dele e obedecer."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 5:24-26"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Pratique nesta semana",
+     "itens": [
+      {
+       "ref": "5:22",
+       "titulo": "Escolha uma parte do fruto",
+       "texto": "Peça a Deus que ela cresça em você."
+      },
+      {
+       "ref": "5:25",
+       "titulo": "Dê um passo",
+       "texto": "Faça uma coisa simples por dia."
+      },
+      {
+       "ref": "5:26",
+       "titulo": "Pare de se comparar",
+       "texto": "Não provoque nem inveje ninguém."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 6:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como ajudar quem caiu",
+     "paragrafos": [
+      "O alvo é restaurar, e não envergonhar. O jeito é a mansidão. E quem ajuda também se cuida, porque pode cair (6:1)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-cargas",
+     "legenda": "Dois levam juntos o peso que era de um só.",
+     "ref": "6:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas cargas diferentes",
+     "paragrafos": [
+      "Em 6:2, devemos levar as cargas uns dos outros. Em 6:5, cada um leva a sua. Não é contradição. Há pesos grandes demais para uma pessoa só. E há responsabilidades que ninguém pode assumir no nosso lugar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não se compare",
+     "paragrafos": [
+      "Cada um deve olhar para a sua própria obra (6:4). Comparar-se com o vizinho traz orgulho ou desânimo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidar de quem ensina",
+     "paragrafos": [
+      "Quem aprende a palavra deve repartir coisas boas com quem ensina (6:6). É uma forma de gratidão."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 6:7-10"
+    },
+    {
+     "tipo": "cena",
+     "de": "GAL-colheita",
+     "legenda": "No tempo certo, vem a colheita.",
+     "ref": "6:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Plantar e colher",
+     "paragrafos": [
+      "Paulo fala de semear para a carne ou para o Espírito (6:8). Não é uma regra para explicar toda dor. Jó sofreu e era íntegro (Jó 1:8). Nunca diga a quem sofre: “Você está colhendo o que plantou”."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não se canse",
+     "paragrafos": [
+      "Fazer o bem cansa, e às vezes ninguém vê. A colheita tem hora, e quem marca é Deus (6:9). Faça o bem a todos, começando pela família da fé (6:10)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Letras grandes",
+     "paragrafos": [
+      "Paulo pega a pena e escreve ele mesmo (6:11). As letras grandes podem ser para dar força às palavras. Também pode ser por causa da vista. A carta não explica."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gálatas 6:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Orgulho só da cruz",
+     "paragrafos": [
+      "Os outros mestres queriam se orgulhar de quantas pessoas convenceram (6:13). Paulo só se orgulha da cruz de Jesus. O que vale é ser nova criatura (6:15)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "As marcas de Jesus",
+     "texto": "Paulo diz que tem no corpo as marcas do Senhor Jesus (6:17). A palavra grega é stigmata, que quer dizer marca ou sinal feito na pele. O mais provável é que ele fale das cicatrizes das pedradas e surras que levou por pregar (Atos 14:19; 2 Coríntios 11:24-25).",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "fruto"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O fruto do Espírito no e-book",
+     "texto": "As nove partes, com e sem o Espírito.",
+     "paginas": [
+      "p202"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Jesus viveu todos os frutos",
+       "A palavra está no singular: “o fruto do Espírito” (5:22). É um fruto só, com nove partes, e crescem juntas"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "GAL",
+     "parte": "temas",
+     "itens": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quais são as nove partes do fruto?",
+       "resposta": "Amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão e domínio próprio (5:22-23)."
+      },
+      {
+       "pergunta": "O que devemos fazer se vivemos no Espírito?",
+       "resposta": "Andar também no Espírito (5:25)."
+      },
+      {
+       "pergunta": "Como cumprimos a lei de Cristo?",
+       "resposta": "Levando as cargas uns dos outros (6:2)."
+      },
+      {
+       "pergunta": "De que Paulo se orgulhava?",
+       "resposta": "Só da cruz do nosso Senhor Jesus Cristo (6:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar Gálatas",
+   "objetivo": "preparar uma aula sobre a graça e a liberdade.",
+   "livro": "GAL",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "A carta e o Antigo Testamento",
+     "colunas": [
+      "Na carta",
+      "No outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(3:6)",
+       "Gênesis 15:6",
+       "Abraão creu em Deus"
+      ],
+      [
+       "(3:8)",
+       "Gênesis 12:3",
+       "A bênção para todas as nações"
+      ],
+      [
+       "(3:10)",
+       "Deuteronômio 27:26",
+       "Quem não cumpre toda a lei"
+      ],
+      [
+       "(3:11)",
+       "Habacuque 2:4",
+       "O justo viverá pela fé"
+      ],
+      [
+       "(3:12)",
+       "Levítico 18:5",
+       "Quem fizer viverá"
+      ],
+      [
+       "(3:13)",
+       "Deuteronômio 21:23",
+       "Pendurado num madeiro"
+      ],
+      [
+       "(4:22)",
+       "Gênesis 16:15; 21:2",
+       "Os dois filhos de Abraão"
+      ],
+      [
+       "(4:27)",
+       "Isaías 54:1",
+       "Alegra-te, ó estéril"
+      ],
+      [
+       "(5:14)",
+       "Levítico 19:18",
+       "Amar o próximo"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco temas para guardar",
+     "itens": [
+      {
+       "ref": "2:16",
+       "titulo": "Aceitos pela fé",
+       "texto": "E não por merecer."
+      },
+      {
+       "ref": "3:28",
+       "titulo": "Todos um em Cristo",
+       "texto": "Ninguém vale menos."
+      },
+      {
+       "ref": "4:6",
+       "titulo": "Deus é nosso Pai",
+       "texto": "Somos filhos, e não escravos."
+      },
+      {
+       "ref": "5:22-23",
+       "titulo": "O Espírito dá fruto",
+       "texto": "Ele muda o nosso jeito de viver."
+      },
+      {
+       "ref": "6:14",
+       "titulo": "A cruz basta",
+       "texto": "É o nosso único orgulho."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Gálatas e Tiago",
+     "colunas": [
+      "Paulo",
+      "Tiago"
+     ],
+     "linhas": [
+      [
+       "Somos justificados pela fé (2:16)",
+       "A fé sem obras é morta (Tiago 2:26)"
+      ],
+      [
+       "Fala com quem queria merecer a salvação",
+       "Fala com quem dizia ter fé e não fazia nada (Tiago 2:14)"
+      ],
+      [
+       "A fé opera por meio do amor (5:6)",
+       "A fé se mostra pelas obras (Tiago 2:18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que as pessoas acham que precisam fazer para Deus gostar delas?”"
+      },
+      {
+       "ref": "2:16",
+       "titulo": "Leia a resposta",
+       "texto": "Pelo que somos aceitos?"
+      },
+      {
+       "ref": "4:4-7",
+       "titulo": "Leia a figura do filho",
+       "texto": "Qual a diferença entre um empregado e um filho em casa?"
+      },
+      {
+       "ref": "5:22-23",
+       "titulo": "Leia o fruto",
+       "texto": "Qual parte você mais precisa hoje?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Cada um escolhe uma carga de alguém para ajudar a levar nesta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não fale mal dos judeus. Jesus, Paulo e os primeiros cristãos eram judeus. Paulo é contra exigir a lei para salvar.",
+      "Não use “liberdade” como licença para pecar. O próprio Paulo avisa (5:13).",
+      "Não use a lista de 5:19-21 só contra o pecado dos outros. Ela também fala de ciúme, briga e inveja.",
+      "Não crie regras novas para alguém ser aceito na igreja, como roupa, dinheiro ou estudo.",
+      "Quando corrigir alguém, use mansidão (6:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma carta que marcou a história",
+     "paragrafos": [
+      "Gálatas teve enorme influência na história da igreja. Ela lembra, em todo tempo, que a salvação é presente de Deus."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/GAL",
+       "nome": "Gálatas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/GAL",
+       "nome": "Mapa de Gálatas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a diferença entre ser servo e ser filho?",
+       "resposta": "O filho é amado e herdeiro de Deus por meio de Cristo (4:7)."
+      },
+      {
+       "pergunta": "Como a fé verdadeira aparece?",
+       "resposta": "Ela opera por meio do amor (5:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Tessalonicenses: uma igreja nova",
+   "objetivo": "conhecer a cidade e os irmãos.",
+   "livro": "1TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Tessalonicenses 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-carta",
+     "legenda": "Paulo escreve, com Silvano e Timóteo ao lado.",
+     "ref": "1:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma igreja bem nova",
+     "paragrafos": [
+      "Paulo tinha acabado de fundar aquela igreja quando precisou sair às pressas (Atos 17:10). Ele ficou preocupado: será que os novos irmãos iam aguentar a perseguição (3:5)?"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que ele escreveu",
+     "paragrafos": [
+      "Timóteo foi visitar a igreja e voltou com boas notícias (3:6). Paulo escreve aliviado. Ele agradece, anima e responde a dúvidas, como a tristeza pelos que morreram (4:13)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é Silvano?",
+     "paragrafos": [
+      "É o companheiro que Atos chama de Silas. Ele e Timóteo estavam com Paulo naquela viagem (Atos 17:14)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:1-10",
+       "titulo": "Obrigado, Deus",
+       "texto": "A fé deles ficou conhecida por toda parte."
+      },
+      {
+       "ref": "2:1-3:13",
+       "titulo": "A saudade de Paulo",
+       "texto": "Como ele viveu ali, e a visita de Timóteo."
+      },
+      {
+       "ref": "4:1-12",
+       "titulo": "Viver para agradar a Deus",
+       "texto": "Pureza, amor e trabalho."
+      },
+      {
+       "ref": "4:13-5:11",
+       "titulo": "Jesus vai voltar",
+       "texto": "Consolo no luto e vida acordada."
+      },
+      {
+       "ref": "5:12-28",
+       "titulo": "Conselhos finais",
+       "texto": "Cuidar uns dos outros, orar e agradecer."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A volta de Jesus em todos os capítulos",
+     "colunas": [
+      "Onde ler",
+      "O que diz"
+     ],
+     "linhas": [
+      [
+       "(1:10)",
+       "Esperar dos céus o Filho de Deus"
+      ],
+      [
+       "(2:19)",
+       "A alegria de Paulo naquele dia"
+      ],
+      [
+       "(3:13)",
+       "Corações firmes e santos"
+      ],
+      [
+       "(4:16-17)",
+       "O encontro com o Senhor"
+      ],
+      [
+       "(5:23)",
+       "Guardados por inteiro até a vinda"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um dos textos mais antigos do Novo Testamento",
+     "texto": "A maioria dos estudiosos coloca a carta entre os anos 49 e 51. Seria então um dos primeiros livros do Novo Testamento a ser escrito. Quase todos concordam que o autor é Paulo.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Como se chegou a essa data?",
+     "texto": "Atos diz que Paulo esteve diante de Gálio, em Corinto (Atos 18:12). Uma pedra achada em Delfos, na Grécia, traz uma carta do imperador do ano 52 que fala desse mesmo Gálio.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Corinto ou Atenas?",
+     "texto": "Uma nota antiga no fim da carta diz que ela foi escrita em Atenas. Mas a maioria pensa em Corinto, poucos meses depois da saída de Tessalônica.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-cidade",
+     "legenda": "Tessalônica, cidade de porto, com o monte Olimpo ao longe. É uma ideia de como era.",
+     "ref": "1:8"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "O caminho de Paulo",
+     "area": [
+      17.5,
+      37.0,
+      28.5,
+      41.7
+     ],
+     "rotas": [
+      {
+       "nome": "Viagem de Paulo",
+       "cor": "#b5482f",
+       "pontos": [
+        [
+         24.28,
+         41.01
+        ],
+        [
+         22.94,
+         40.64
+        ],
+        [
+         22.2,
+         40.52
+        ],
+        [
+         23.72,
+         37.98
+        ],
+        [
+         22.88,
+         37.91
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Filipos",
+       "em": [
+        24.28,
+        41.01
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Tessalônica",
+       "em": [
+        22.94,
+        40.64
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Bereia",
+       "em": [
+        22.2,
+        40.52
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Atenas",
+       "em": [
+        23.72,
+        37.98
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Corinto",
+       "em": [
+        22.88,
+        37.91
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado, conforme Atos 17 e 18. As linhas mostram só a ordem das paradas."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Atos conta",
+     "colunas": [
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Paulo ensina na sinagoga por três sábados",
+       "Atos 17:2-3"
+      ],
+      [
+       "Judeus, muitos gregos e mulheres importantes creem",
+       "Atos 17:4"
+      ],
+      [
+       "Um grupo agita a cidade e ataca a casa de Jasão",
+       "Atos 17:5"
+      ],
+      [
+       "A acusação: eles dizem que há outro rei, Jesus",
+       "Atos 17:7"
+      ],
+      [
+       "Paulo e Silas saem de noite para Bereia",
+       "Atos 17:10"
+      ],
+      [
+       "Paulo segue para Atenas, sem Silas e Timóteo",
+       "Atos 17:14-15"
+      ],
+      [
+       "Silas e Timóteo o encontram em Corinto",
+       "Atos 18:5"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Atos 17:2-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Fé que nasceu na dificuldade",
+     "paragrafos": [
+      "A igreja começou com tumulto e acusações. Por isso Paulo diz que eles receberam a palavra “em meio a muita aflição”, mas com alegria do Espírito Santo (1:6)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade",
+     "texto": "Foi fundada perto do ano 315 antes de Cristo pelo rei Cassandro. Ele deu a ela o nome da esposa, Tessalônica, irmã por parte de pai de Alexandre, o Grande. No tempo de Paulo era a capital da Macedônia romana. Hoje é a segunda maior cidade da Grécia.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Lucas acertou o título",
+     "texto": "Em Atos 17:6, as autoridades são chamadas em grego de “politarcas”. Esse título apareceu em pedras antigas da própria cidade. Uma delas está no Museu Britânico, em Londres.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quanto tempo Paulo ficou lá?",
+     "paragrafos": [
+      "Atos fala de três sábados na sinagoga (Atos 17:2). Mas talvez tenha sido um pouco mais. Paulo trabalhou para se sustentar (2:9), e os filipenses mandaram ajuda para ele ali mais de uma vez (Filipenses 4:16)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "1 Tessalonicenses no Panorama Bíblico",
+     "livro": "1TH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Paulo escreveu de Corinto",
+       "É a conta dos estudiosos, que junta a carta com (Atos 18:1,5). A carta fala de Atenas (3:1), e o aviso no fim da nossa Bíblia também diz Atenas"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem trouxe notícias da igreja?",
+       "resposta": "Timóteo (3:6)."
+      },
+      {
+       "pergunta": "Que assunto aparece em todos os capítulos?",
+       "resposta": "A volta de Jesus."
+      },
+      {
+       "pergunta": "De que acusaram Paulo e Silas?",
+       "resposta": "De dizer que havia outro rei, Jesus (Atos 17:7)."
+      },
+      {
+       "pergunta": "Para onde eles foram de noite?",
+       "resposta": "Para Bereia (Atos 17:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Tessalonicenses: fé que se espalha",
+   "objetivo": "ver uma conversão de verdade.",
+   "livro": "1TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Tessalonicenses 2"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 1:4-10"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Fé, amor e esperança",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "A obra da fé",
+       "texto": "Quem crê faz alguma coisa."
+      },
+      {
+       "ref": "1:3",
+       "titulo": "O trabalho do amor",
+       "texto": "Amar dá trabalho mesmo."
+      },
+      {
+       "ref": "1:3",
+       "titulo": "A firmeza da esperança",
+       "texto": "Quem espera Jesus não desiste."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As três voltam no fim",
+     "paragrafos": [
+      "Paulo fala das mesmas três palavras em 5:8, como roupa de soldado. É um jeito fácil de guardar a carta."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-idolos",
+     "legenda": "Eles deixaram os ídolos para servir ao Deus vivo.",
+     "ref": "1:9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que é se converter",
+     "itens": [
+      {
+       "ref": "1:9",
+       "titulo": "Deixar",
+       "texto": "Eles largaram os ídolos."
+      },
+      {
+       "ref": "1:9",
+       "titulo": "Servir",
+       "texto": "Passaram a servir ao Deus vivo e verdadeiro."
+      },
+      {
+       "ref": "1:10",
+       "titulo": "Esperar",
+       "texto": "Aguardam Jesus, que virá dos céus."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os deuses do Olimpo",
+     "texto": "Os gregos diziam que os seus deuses moravam no monte Olimpo, o mais alto da Grécia, com mais de 2.900 metros.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deixar isso custava caro",
+     "paragrafos": [
+      "A religião estava nas festas, nos negócios e na família. Quem parava de adorar os ídolos ficava diferente de todo mundo. Muitos sofreram por parte dos próprios compatriotas (2:14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E os nossos ídolos?",
+     "paragrafos": [
+      "Ídolo é tudo o que toma o lugar de Deus. Pode ser dinheiro, fama ou até uma pessoa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A notícia correu",
+     "paragrafos": [
+      "A palavra “ressoou” a partir deles (1:8). Tessalônica tinha porto e estrada. Mas o que mais chamou a atenção foi a mudança de vida."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 2:3-8"
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-familia",
+     "legenda": "Suaves como a mãe com o filho, e presentes como o pai que anima.",
+     "ref": "2:7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como Paulo viveu ali",
+     "colunas": [
+      "O que ele não fez",
+      "O que ele fez"
+     ],
+     "linhas": [
+      [
+       "Enganar (2:3)",
+       "Falar para agradar a Deus (2:4)"
+      ],
+      [
+       "Usar palavras de lisonja (2:5)",
+       "Ser suave, como mãe (2:7)"
+      ],
+      [
+       "Buscar dinheiro (2:5)",
+       "Trabalhar noite e dia (2:9)"
+      ],
+      [
+       "Buscar elogio (2:6)",
+       "Exortar e consolar, como pai (2:11)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dar a própria vida",
+     "paragrafos": [
+      "Paulo não queria só passar uma mensagem. Queria dividir a própria vida com eles (2:8). Quem ensina a Bíblia ensina também com a amizade."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-trabalho",
+     "legenda": "Paulo trabalha à noite para não ser um peso para ninguém.",
+     "ref": "2:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O trabalho de Paulo",
+     "paragrafos": [
+      "Atos diz que o ofício dele era fazer tendas (Atos 18:3). Ele tinha direito de ser sustentado como apóstolo (2:6), mas preferiu trabalhar ali."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 2:9-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quem lidera",
+     "paragrafos": [
+      "Este capítulo é um bom espelho. Um líder deve ser honesto com dinheiro, carinhoso e não viver atrás de elogio. Quem manda pelo medo não segue o exemplo de Paulo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com 2:14-16",
+     "paragrafos": [
+      "Paulo era judeu, e os primeiros cristãos também. Aqui ele fala de pessoas que perseguiram os profetas, Jesus e as igrejas. Ele não fala de todos os judeus.",
+      "Este texto já foi usado para espalhar ódio contra os judeus. Isso é errado. Em Romanos, Paulo mostra um amor enorme pelo seu povo (Romanos 9:1-5)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1TH",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que eles deixaram?",
+       "resposta": "Os ídolos (1:9)."
+      },
+      {
+       "pergunta": "Quais são as três palavras de 1:3?",
+       "resposta": "Fé, amor e esperança."
+      },
+      {
+       "pergunta": "Com quem Paulo compara o seu cuidado?",
+       "resposta": "Com uma mãe (2:7) e com um pai (2:11)."
+      },
+      {
+       "pergunta": "Por que ele trabalhava noite e dia?",
+       "resposta": "Para não ser um peso para eles (2:9)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Tessalonicenses: uma vida que agrada a Deus",
+   "objetivo": "aprender com o cuidado de Paulo.",
+   "livro": "1TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Tessalonicenses 3",
+      "1 Tessalonicenses 4"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 2:17-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Longe dos olhos, perto do coração",
+     "paragrafos": [
+      "Paulo estava separado deles “em presença, não no coração” (2:17). Ele quis voltar mais de uma vez, mas foi impedido (2:18). Não sabemos como."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Timóteo vai no lugar",
+     "paragrafos": [
+      "Paulo não aguentou esperar (3:1). Ficou sozinho em Atenas e mandou Timóteo para fortalecer os irmãos (3:2)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-timoteo",
+     "legenda": "Timóteo volta com boas notícias da fé e do amor da igreja.",
+     "ref": "3:6"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 3:6-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um apóstolo que também sofria",
+     "paragrafos": [
+      "Paulo diz que não podia mais suportar (3:5). Ele teve medo de que tudo tivesse sido perdido. Ter fé não é nunca ficar preocupado. É continuar orando e fazendo o que é possível."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Agora vivemos”",
+     "paragrafos": [
+      "Quando soube que estavam firmes, ele respirou aliviado (3:8). A fé dos novos irmãos consolou o missionário. Todos precisam uns dos outros."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Aflição não é castigo",
+     "paragrafos": [
+      "Paulo já tinha avisado que viriam dificuldades (3:4). Quem segue Jesus também sofre. Isso não quer dizer que Deus foi embora."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A oração de Paulo",
+     "itens": [
+      {
+       "ref": "3:11",
+       "titulo": "Pelo caminho",
+       "texto": "Que Deus abra a estrada até eles."
+      },
+      {
+       "ref": "3:12",
+       "titulo": "Pelo amor",
+       "texto": "Que cresça entre eles e por todos."
+      },
+      {
+       "ref": "3:13",
+       "titulo": "Pelo coração",
+       "texto": "Que esteja firme quando Jesus voltar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para fazer hoje",
+     "paragrafos": [
+      "Pense em alguém que começou na fé há pouco tempo. Uma visita ou uma mensagem pode ser o Timóteo que essa pessoa precisa."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 4:1-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A vontade de Deus",
+     "paragrafos": [
+      "Muita gente pergunta qual é a vontade de Deus. Aqui está uma resposta clara: a nossa santificação (4:3). Santificação é ser cada vez mais de Deus, por dentro e por fora."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O corpo também é de Deus",
+     "paragrafos": [
+      "Paulo pede para fugir do pecado sexual (4:3) e viver em santidade e honra (4:4). E avisa que ninguém deve explorar nem enganar o irmão nesse assunto (4:6). Deus defende quem é usado e ferido."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que é o “vaso”? (4:4)",
+     "paragrafos": [
+      "Uns entendem que é o próprio corpo. Outros, que é a esposa. Nos dois casos, a lição é a mesma: respeito, e não uso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quem foi ferido",
+     "paragrafos": [
+      "Quem sofreu abuso não é culpado. O pecado é de quem fez. É certo contar para alguém de confiança e denunciar. No Brasil, o número 100 recebe denúncias de graça. Em perigo na hora, ligue 190."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 4:9-12"
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-maos",
+     "legenda": "Cada um trabalha com as próprias mãos: o carpinteiro, o pescador e a padeira.",
+     "ref": "4:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ainda mais",
+     "paragrafos": [
+      "Eles já amavam os irmãos (4:10). Mesmo assim, Paulo pede que amem ainda mais. No amor, sempre dá para crescer."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma vida tranquila",
+     "paragrafos": [
+      "Cuidar da própria vida e trabalhar com as mãos (4:11) também é testemunho. Quem está de fora repara (4:12)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado",
+     "paragrafos": [
+      "Não use 4:11 para humilhar quem está sem emprego. Paulo fala com quem podia trabalhar. A mesma carta manda apoiar os fracos (5:14)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1TH",
+     "parte": "temas",
+     "itens": [
+      3,
+      4
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem Paulo enviou?",
+       "resposta": "Timóteo (3:2)."
+      },
+      {
+       "pergunta": "O que consolou Paulo?",
+       "resposta": "Saber da fé deles (3:7)."
+      },
+      {
+       "pergunta": "Qual é a vontade de Deus em 4:3?",
+       "resposta": "A nossa santificação."
+      },
+      {
+       "pergunta": "Por que trabalhar em paz?",
+       "resposta": "Para andar de maneira respeitosa e não depender dos outros (4:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Tessalonicenses: esperança no luto",
+   "objetivo": "ler com calma o texto sobre a volta de Jesus.",
+   "livro": "1TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Tessalonicenses 5"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "volta-jesus"
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-luto",
+     "legenda": "A igreja chora junto, mas com esperança.",
+     "ref": "4:13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 4:13-18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A dúvida deles",
+     "paragrafos": [
+      "Alguns irmãos tinham morrido. Os outros pensavam: será que eles vão perder a volta de Jesus? Paulo responde que não. Eles vão ressuscitar primeiro (4:16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pode chorar",
+     "paragrafos": [
+      "Paulo não proíbe a tristeza. Ele diz para não ficar triste “como os outros que não têm esperança” (4:13). Jesus chorou quando Lázaro morreu (João 11:35)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O luto entre os gregos",
+     "texto": "As mulheres da família lavavam o corpo e lideravam o lamento, com roupas escuras. No terceiro dia, antes de o sol nascer, o cortejo levava o corpo. Famílias ricas até pagavam pessoas para chorar.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-vinda",
+     "legenda": "O Senhor desce do céu, e todos os seus se encontram com ele. É só uma ideia: a Bíblia não descreve os detalhes.",
+     "ref": "4:16-17"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que Paulo diz que vai acontecer",
+     "itens": [
+      {
+       "ref": "4:16",
+       "titulo": "O Senhor desce do céu",
+       "texto": "Com aclamação, voz de arcanjo e trombeta."
+      },
+      {
+       "ref": "4:16",
+       "titulo": "Os mortos em Cristo ressuscitam",
+       "texto": "Eles vêm primeiro."
+      },
+      {
+       "ref": "4:17",
+       "titulo": "Os vivos vão junto",
+       "texto": "Todos se encontram com o Senhor."
+      },
+      {
+       "ref": "4:17",
+       "titulo": "Para sempre com ele",
+       "texto": "Esse é o centro da promessa."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A visita do rei",
+     "texto": "A palavra grega para “vinda” (4:15) é “parusia”. Ela era usada para a visita de um rei a uma cidade.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O arrebatamento",
+     "texto": "“Seremos arrebatados” (4:17) quer dizer ser levado de repente. Muitas igrejas evangélicas ensinam que isso virá antes de um tempo de grande tribulação. Muitas outras entendem que é o mesmo dia da volta de Jesus. O primeiro ensino, no formato de hoje, ficou conhecido a partir dos anos 1830.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "No que todos concordam",
+     "paragrafos": [
+      "Jesus vai voltar. Os mortos em Cristo vão ressuscitar. E estaremos com ele para sempre. Paulo escreveu isso para consolar (4:18), e não para causar medo nem briga."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao visitar uma família de luto",
+     "paragrafos": [
+      "Fique perto, ouça e ajude nas coisas simples. Não diga “não chore”. Se a tristeza não deixar a pessoa viver, ela também pode procurar um médico ou psicólogo."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 5:1-6"
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-ladrao",
+     "legenda": "O ladrão não avisa a hora. Assim também será o dia do Senhor.",
+     "ref": "5:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ninguém sabe a data",
+     "paragrafos": [
+      "Jesus já tinha usado a figura do ladrão que vem de noite (Mateus 24:43). Por isso, desconfie de quem marca o dia."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Muitas datas já falharam",
+     "texto": "Ao longo da história, muita gente marcou o dia da volta de Jesus. Várias dessas datas já passaram, e nada aconteceu.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não é para ter medo",
+     "paragrafos": [
+      "O ladrão assusta quem está no escuro. Mas nós somos filhos da luz (5:5). Quem anda com Jesus não será pego de surpresa (5:4)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-dia",
+     "legenda": "Quem é do dia veste a couraça da fé e do amor, e o capacete da esperança.",
+     "ref": "5:8"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 5:8-11"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Noite e dia",
+     "colunas": [
+      "Noite",
+      "Dia"
+     ],
+     "linhas": [
+      [
+       "Dormir, sem ligar para Deus (5:6)",
+       "Vigiar (5:6)"
+      ],
+      [
+       "Ficar bêbado (5:7)",
+       "Ser sóbrio (5:8)"
+      ],
+      [
+       "Falsa segurança (5:3)",
+       "Esperança da salvação (5:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O capacete",
+     "texto": "O soldado romano usava um capacete de metal chamado gálea. Havia modelos com proteção para o rosto.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma roupa que vem de Deus",
+     "paragrafos": [
+      "Isaías já falava de Deus vestido de justiça e com o “capacete da salvação” (Isaías 59:17). Mais tarde, a carta aos Efésios fala da armadura completa (Efésios 6:13-17)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que é vigiar",
+     "paragrafos": [
+      "Não é ficar olhando para o céu nem procurar sinais em toda notícia. É viver cada dia com fé, amor e esperança, e animar os outros (5:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ajuda com a bebida",
+     "paragrafos": [
+      "Quem luta com o álcool precisa de apoio, e não de vergonha. A igreja pode ajudar junto com o posto de saúde e grupos de apoio."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1TH",
+     "parte": "temas",
+     "itens": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem ressuscita primeiro?",
+       "resposta": "Os que morreram em Cristo (4:16)."
+      },
+      {
+       "pergunta": "Para que servem essas palavras?",
+       "resposta": "Para consolar uns aos outros (4:18)."
+      },
+      {
+       "pergunta": "Como virá o dia do Senhor?",
+       "resposta": "Como um ladrão de noite (5:2)."
+      },
+      {
+       "pergunta": "Para que Deus nos destinou?",
+       "resposta": "Para a salvação, e não para a ira (5:9)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "1 Tessalonicenses: a vida em igreja",
+   "objetivo": "guardar conselhos curtos e preparar a aula.",
+   "livro": "1TH",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 5:12-15"
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-cuidado",
+     "legenda": "Consolar quem está desanimado, apoiar o fraco e ter paciência com todos.",
+     "ref": "5:14"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cada pessoa precisa de um cuidado",
+     "colunas": [
+      "Quem",
+      "O que fazer (5:14)"
+     ],
+     "linhas": [
+      [
+       "Os desordeiros",
+       "Advertir"
+      ],
+      [
+       "Os de pouco ânimo",
+       "Consolar"
+      ],
+      [
+       "Os fracos",
+       "Apoiar"
+      ],
+      [
+       "Todos",
+       "Ter paciência"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não trate todos igual",
+     "paragrafos": [
+      "Quem está desanimado não precisa de bronca. Precisa de consolo. Antes de falar, descubra como a pessoa está."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1TH-oracao",
+     "legenda": "Alegria, oração e gratidão, todos os dias.",
+     "ref": "5:16-18"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Tessalonicenses 5:16-24"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Três frases para decorar",
+     "itens": [
+      {
+       "ref": "5:16",
+       "titulo": "Alegrai-vos sempre",
+       "texto": "A alegria vem do Senhor, e não só dos dias bons."
+      },
+      {
+       "ref": "5:17",
+       "titulo": "Orai sem cessar",
+       "texto": "É viver em conversa com Deus, e não falar o dia todo."
+      },
+      {
+       "ref": "5:18",
+       "titulo": "Agradecei em tudo",
+       "texto": "“Em tudo”, até no dia difícil. O texto não manda chamar o mal de bem."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ouvir e examinar",
+     "paragrafos": [
+      "Paulo pede duas coisas juntas. Não desprezar as profecias (5:20) e examinar tudo (5:21). Nem rejeitar sem ouvir, nem aceitar sem pensar. Os irmãos de Bereia faziam isso com as Escrituras (Atos 17:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus cuida da pessoa inteira",
+     "paragrafos": [
+      "Espírito, alma e corpo (5:23). E quem faz isso é o próprio Deus. Ele é fiel e o fará (5:24)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O beijo santo",
+     "paragrafos": [
+      "Era o jeito de cumprimentar com carinho (5:26). Hoje cada lugar tem o seu: aperto de mão, abraço ou sorriso. É bom respeitar quem não quer ser tocado."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lida para todos",
+     "paragrafos": [
+      "Paulo manda ler a carta a todos os irmãos (5:27). Muita gente não sabia ler. A palavra de Deus não era só para alguns."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A carta e o Antigo Testamento",
+     "colunas": [
+      "Na carta",
+      "No Antigo Testamento"
+     ],
+     "linhas": [
+      [
+       "Deus prova os corações (2:4)",
+       "Jeremias 11:20"
+      ],
+      [
+       "Deus nos dá o seu Espírito (4:8)",
+       "Ezequiel 36:27"
+      ],
+      [
+       "A trombeta quando Deus desce (4:16)",
+       "Êxodo 19:16"
+      ],
+      [
+       "O encontro nas nuvens (4:17)",
+       "Daniel 7:13"
+      ],
+      [
+       "O dia do Senhor (5:2)",
+       "Joel 2:1"
+      ],
+      [
+       "O capacete da salvação (5:8)",
+       "Isaías 59:17"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco temas para guardar",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "Fé, amor e esperança",
+       "texto": "Um resumo da vida cristã."
+      },
+      {
+       "ref": "2:8",
+       "titulo": "Dividir a vida",
+       "texto": "Ensinar com carinho."
+      },
+      {
+       "ref": "4:3",
+       "titulo": "Santificação",
+       "texto": "A vontade de Deus para nós."
+      },
+      {
+       "ref": "4:18",
+       "titulo": "Consolo no luto",
+       "texto": "Jesus vai voltar."
+      },
+      {
+       "ref": "5:24",
+       "titulo": "Deus é fiel",
+       "texto": "Ele termina o que promete."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Do que você tem mais saudade?”"
+      },
+      {
+       "ref": "3:6-8",
+       "titulo": "Leia sobre a notícia",
+       "texto": "Como Paulo ficou?"
+      },
+      {
+       "ref": "4:13-18",
+       "titulo": "Leia sobre a esperança",
+       "texto": "O que mais consola neste texto?"
+      },
+      {
+       "ref": "5:14",
+       "titulo": "Leia sobre o cuidado",
+       "texto": "Quem precisa de consolo entre nós?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Cada um manda uma mensagem de ânimo para alguém ainda hoje."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com crianças",
+     "paragrafos": [
+      "Ensine 5:16-18 com gestos: um sorriso, mãos juntas e mãos abertas. Depois cada criança diz um motivo para agradecer."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use a volta de Jesus para assustar, principalmente crianças. O texto foi escrito para consolar (4:18).",
+      "Não marque datas (5:1-2).",
+      "Fale do arrebatamento com respeito por quem pensa diferente.",
+      "Não diga a quem está triste que falta alegria no Senhor."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois desta carta",
+     "paragrafos": [
+      "Paulo escreveu outra carta para a mesma igreja. Alguns ficaram abalados, pensando que o dia do Senhor já tinha chegado (2 Tessalonicenses 2:1-2). Outros tinham parado de trabalhar (2 Tessalonicenses 3:11)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "conselhos-tessalonica"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "1TH",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/1TH",
+       "nome": "1 Tessalonicenses, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/1TH",
+       "nome": "Mapa de 1 Tessalonicenses",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que fazer com quem está desanimado?",
+       "resposta": "Consolar (5:14)."
+      },
+      {
+       "pergunta": "O que fazer com o que ouvimos?",
+       "resposta": "Examinar tudo e ficar com o que é bom (5:21)."
+      },
+      {
+       "pergunta": "Para que Paulo fala da volta de Jesus?",
+       "resposta": "Para consolar (4:18)."
+      },
+      {
+       "pergunta": "Em quem está a nossa segurança?",
+       "resposta": "Em Deus, que é fiel (5:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Tessalonicenses: fé que cresce",
+   "objetivo": "ver a igreja firme no aperto.",
+   "livro": "2TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Tessalonicenses 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-carta",
+     "legenda": "Paulo dita a carta, com Silvano e Timóteo. É uma ideia de como foi.",
+     "ref": "1:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A segunda carta",
+     "paragrafos": [
+      "A igreja de Tessalônica já tinha recebido uma carta de Paulo. Agora chega outra. Os remetentes são os mesmos três: Paulo, Silvano e Timóteo (1:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que estava acontecendo",
+     "paragrafos": [
+      "A perseguição continuava (1:4). Alguns estavam abalados por causa do dia do Senhor (2:2). E outros não queriam trabalhar (3:11). A carta tem três capítulos, e cada um cuida de um desses problemas."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da carta",
+     "itens": [
+      {
+       "ref": "1:1-12",
+       "titulo": "Para quem sofre",
+       "texto": "Deus vê, e Deus é justo."
+      },
+      {
+       "ref": "2:1-12",
+       "titulo": "Para quem está assustado",
+       "texto": "Ainda não chegou o dia. Não se deixem enganar."
+      },
+      {
+       "ref": "2:13-3:5",
+       "titulo": "Para todos",
+       "texto": "Fiquem firmes e orem."
+      },
+      {
+       "ref": "3:6-15",
+       "titulo": "Para quem não quer trabalhar",
+       "texto": "Trabalhem e comam o próprio pão."
+      },
+      {
+       "ref": "3:16-18",
+       "titulo": "Paz e assinatura",
+       "texto": "Paulo assina com a própria mão."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As duas cartas lado a lado",
+     "colunas": [
+      "Primeira carta",
+      "Segunda carta"
+     ],
+     "linhas": [
+      [
+       "Consola quem perdeu alguém (1 Tessalonicenses 4:13)",
+       "Acalma quem se assustou (2:2)"
+      ],
+      [
+       "O dia vem como ladrão (1 Tessalonicenses 5:2)",
+       "Antes dele, algumas coisas acontecem (2:3)"
+      ],
+      [
+       "Pede trabalho e vida tranquila (1 Tessalonicenses 4:11)",
+       "Fala mais firme sobre isso (3:10)"
+      ],
+      [
+       "Paulo trabalhava noite e dia (1 Tessalonicenses 2:9)",
+       "Ele lembra desse exemplo (3:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quando foi escrita?",
+     "texto": "Quem entende que a carta é de Paulo costuma colocá-la perto dos anos 51 e 52, pouco depois da primeira. O lugar mais provável é Corinto.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Foi Paulo mesmo?",
+     "texto": "A carta diz que sim (1:1; 3:17), e os cristãos antigos a aceitaram. Alguns estudiosos duvidam, por causa do estilo e do jeito de falar do fim. Numa pesquisa de 2011 com 111 estudiosos, 63 disseram que é de Paulo, 13 disseram que não e 35 ficaram em dúvida.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-cresce",
+     "legenda": "Como uma árvore bem cuidada, a fé deles crescia muito.",
+     "ref": "1:3"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 1:3-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Paulo pediu, e Deus respondeu",
+     "paragrafos": [
+      "Na primeira carta, Paulo orou para que o amor deles aumentasse (1 Tessalonicenses 3:12). Agora ele agradece, porque o amor “é cada vez maior” (1:3)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Primeiro o elogio",
+     "paragrafos": [
+      "A carta tem correções sérias. Mas Paulo começa agradecendo. Quem vai corrigir alguém pode aprender com isso."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-aflicao",
+     "legenda": "Na hora difícil, a igreja fica junta.",
+     "ref": "1:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cresceram na dificuldade",
+     "paragrafos": [
+      "A vida não ficou mais fácil. Havia perseguições e aflições (1:4). Mesmo assim, a fé e o amor cresceram."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sofrer não é sinal de que Deus foi embora",
+     "paragrafos": [
+      "Paulo não diz que eles sofriam por falta de fé. Ele diz o contrário: eles suportavam com paciência e fé (1:4)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que crescia ali",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "A fé",
+       "texto": "Crescia muito."
+      },
+      {
+       "ref": "1:3",
+       "titulo": "O amor",
+       "texto": "De cada um por todos."
+      },
+      {
+       "ref": "1:4",
+       "titulo": "A paciência",
+       "texto": "Eles não desistiam."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um cuidado",
+     "paragrafos": [
+      "Este texto fala de quem é perseguido por causa da fé. Não use para mandar alguém aguentar violência em casa. Quem sofre violência deve buscar ajuda. No Brasil, o número 180 atende mulheres, e o 190 é para emergência."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "2 Tessalonicenses no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem assina a carta com Paulo?",
+       "resposta": "Silvano e Timóteo (1:1)."
+      },
+      {
+       "pergunta": "Quais eram os três problemas?",
+       "resposta": "A perseguição, o susto com o dia do Senhor e quem não queria trabalhar."
+      },
+      {
+       "pergunta": "O que crescia na igreja?",
+       "resposta": "A fé e o amor (1:3)."
+      },
+      {
+       "pergunta": "Por que Paulo se orgulhava deles?",
+       "resposta": "Pela paciência e fé nas perseguições (1:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Tessalonicenses: não se assustem",
+   "objetivo": "aprender a não correr atrás de boatos.",
+   "livro": "2TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Tessalonicenses 2"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "dia-tessalonica"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 1:6-10"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-vinda",
+     "legenda": "O Senhor Jesus aparece do céu com os anjos do seu poder. É só uma ideia da cena.",
+     "ref": "1:7-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Alívio para os aflitos",
+     "paragrafos": [
+      "Paulo fala com gente machucada. Ele promete “alívio conosco” (1:7). O próprio Paulo também esperava esse descanso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A justiça é de Deus",
+     "paragrafos": [
+      "Quem faz justiça aqui é Deus, e não a igreja (1:6). Paulo não manda ninguém se vingar. Em outra carta, ele diz isso com todas as letras (Romanos 12:19)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fogo",
+     "paragrafos": [
+      "No Antigo Testamento, o fogo muitas vezes mostra a presença de Deus, como no Sinai (Êxodo 19:18). Isaías também fala do Senhor que vem com fogo (Isaías 66:15)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas situações naquele dia",
+     "colunas": [
+      "Quem crê",
+      "Quem rejeita"
+     ],
+     "linhas": [
+      [
+       "Recebe alívio (1:7)",
+       "Recebe o justo castigo (1:6)"
+      ],
+      [
+       "Se admira de Jesus (1:10)",
+       "Não quis obedecer ao Evangelho (1:8)"
+      ],
+      [
+       "Jesus é glorificado neles (1:12)",
+       "Fica longe da face do Senhor (1:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma palavra séria",
+     "paragrafos": [
+      "“Eterna perdição” (1:9) é uma expressão forte. O pior dela é ficar longe do Senhor. Fale disso com tristeza e amor, nunca com gosto. O convite do Evangelho ainda está aberto."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 1:11-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A oração de Paulo",
+     "paragrafos": [
+      "Ele não para na promessa. Ele ora para que Deus complete neles “todo bom desejo e a obra da fé” (1:11). Deus dá força para fazer o bem que temos vontade de fazer."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 2:1-3"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-susto",
+     "legenda": "Uma notícia falsa deixou a igreja abalada.",
+     "ref": "2:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A notícia que assustou",
+     "paragrafos": [
+      "Alguém espalhou uma ideia errada sobre o dia do Senhor. Paulo não sabe bem de onde ela veio. Pode ter sido “por espírito”, “por palavra” ou “por carta” com o nome dele (2:2)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "De onde pode vir o engano (2:2)",
+     "colunas": [
+      "Naquele tempo",
+      "Hoje, por exemplo"
+     ],
+     "linhas": [
+      [
+       "Por espírito",
+       "Alguém diz: “Deus me revelou a data”"
+      ],
+      [
+       "Por palavra",
+       "Um boato ou uma pregação sem base"
+      ],
+      [
+       "Por carta",
+       "Mensagem, vídeo ou postagem com nome falso"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Perto ou já chegou?",
+     "texto": "Nossa Bíblia diz “estivesse perto” (2:2). Muitas outras traduzem “já tivesse chegado”. Nesse caso, os irmãos agiam como se o dia do Senhor já tivesse acontecido.",
+     "fontes": [
+      18
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que Paulo pede",
+     "paragrafos": [
+      "Que eles não se abalem facilmente nem se perturbem (2:2). E que ninguém os engane (2:3). A fé não precisa de pânico."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus disse o mesmo",
+     "paragrafos": [
+      "“Que não vos espanteis”, falou ele sobre guerras e rumores de guerras (Mateus 24:6). E avisou que ninguém sabe o dia nem a hora (Mateus 24:36)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Antes de repassar uma notícia",
+     "itens": [
+      {
+       "titulo": "Pare",
+       "texto": "O susto faz a gente correr."
+      },
+      {
+       "titulo": "Pergunte",
+       "texto": "Quem disse isso? Onde está na Bíblia?"
+      },
+      {
+       "titulo": "Compare",
+       "texto": "Combina com o que os apóstolos ensinaram (2:15)?"
+      },
+      {
+       "titulo": "Só então fale",
+       "texto": "Se não tiver certeza, não passe adiante."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A nossa reunião com ele",
+     "paragrafos": [
+      "Paulo começa com uma coisa boa: “nossa reunião com ele” (2:1). O centro da esperança é estar com Jesus. Não é descobrir datas."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "temas",
+     "itens": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus promete aos aflitos?",
+       "resposta": "Alívio, quando Jesus aparecer (1:7)."
+      },
+      {
+       "pergunta": "Quem faz justiça neste texto?",
+       "resposta": "Deus (1:6)."
+      },
+      {
+       "pergunta": "Quais eram os três caminhos do engano?",
+       "resposta": "Por espírito, por palavra e por carta (2:2)."
+      },
+      {
+       "pergunta": "O que Paulo pede?",
+       "resposta": "Que não se abalem facilmente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Tessalonicenses: o homem do pecado",
+   "objetivo": "separar o que está escrito do que se imagina.",
+   "livro": "2TH",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 2:3-8"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-trono",
+     "legenda": "Ele se senta no templo e quer ser tratado como Deus. É só uma ideia: a Bíblia não descreve o rosto dele.",
+     "ref": "2:4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que o texto diz com clareza",
+     "itens": [
+      {
+       "ref": "2:3",
+       "titulo": "Vem a apostasia",
+       "texto": "Apostasia é abandonar a fé."
+      },
+      {
+       "ref": "2:4",
+       "titulo": "Ele se põe no lugar de Deus",
+       "texto": "Quer ser adorado."
+      },
+      {
+       "ref": "2:7",
+       "titulo": "O mal já trabalha",
+       "texto": "De um jeito escondido."
+      },
+      {
+       "ref": "2:9",
+       "titulo": "Ele engana com sinais falsos",
+       "texto": "Nem todo milagre vem de Deus."
+      },
+      {
+       "ref": "2:8",
+       "titulo": "Jesus vence",
+       "texto": "Com o sopro da sua boca."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nós não sabemos tudo",
+     "paragrafos": [
+      "Paulo já tinha explicado isso a eles pessoalmente (2:5). Nós não ouvimos aquela conversa. Por isso, algumas partes ficam sem resposta certa."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um rei que se dizia deus",
+     "texto": "Uns duzentos anos antes de Paulo, o rei Antíoco IV usava nas moedas o título “deus manifesto”. Ele proibiu os costumes dos judeus e pôs no templo de Jerusalém o culto a Zeus.",
+     "fontes": [
+      19
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A estátua que não chegou",
+     "texto": "Perto do ano 40, o imperador Calígula mandou pôr uma estátua sua no templo de Jerusalém. O governador da Síria foi adiando, com medo de uma revolta, e o plano parou. Isso foi cerca de dez anos antes desta carta.",
+     "fontes": [
+      20
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem é ele?",
+     "texto": "Quase todos os comentaristas o ligam ao Anticristo. Mas não concordam sobre quem seria. Já falaram em imperadores romanos, e alguns protestantes falaram do papado. Muitos esperam alguém no fim dos tempos.",
+     "fontes": [
+      18
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que o detém? (2:6-7)",
+     "texto": "A igreja de Tessalônica sabia, mas nós não. As respostas mais comuns são o Império Romano e seu imperador, o governo, a igreja ou o Espírito Santo.",
+     "fontes": [
+      21
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com nomes",
+     "paragrafos": [
+      "Muita gente já deu nome a esse homem. Não use este texto para acusar um político, um país ou outra igreja."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-sopro",
+     "legenda": "O trono cai. Jesus vence só com o sopro da sua boca.",
+     "ref": "2:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não há luta igual",
+     "paragrafos": [
+      "O inimigo parece enorme. Mas basta o sopro do Senhor (2:8). Isaías já tinha dito algo parecido (Isaías 11:4). Lá, “espírito” é a mesma palavra que, em hebraico, quer dizer sopro."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 2:9-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O perigo de não amar a verdade",
+     "paragrafos": [
+      "Eles se perdem porque “não receberam o amor da verdade” (2:10). Quem escolhe a mentira muitas vezes acaba preso nela (2:11). Amar a verdade é a melhor proteção."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 2:13-17"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-firmes",
+     "legenda": "O vento sopra forte, mas eles ficam firmes no que aprenderam.",
+     "ref": "2:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois do assunto pesado, o consolo",
+     "paragrafos": [
+      "Paulo muda o tom e começa com “mas” (2:13). Eles não precisam ter medo. São amados pelo Senhor."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Deus cuida do começo ao fim",
+     "itens": [
+      {
+       "ref": "2:13",
+       "titulo": "Amou e escolheu",
+       "texto": "A salvação começa nele."
+      },
+      {
+       "ref": "2:13",
+       "titulo": "Separou pelo Espírito",
+       "texto": "É a santificação."
+      },
+      {
+       "ref": "2:14",
+       "titulo": "Chamou",
+       "texto": "Por meio do Evangelho."
+      },
+      {
+       "ref": "2:14",
+       "titulo": "Dará a glória",
+       "texto": "A glória do nosso Senhor Jesus Cristo."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pai, Filho e Espírito",
+     "paragrafos": [
+      "Em poucas linhas aparecem Deus, o Senhor e o Espírito (2:13). O Pai, o Filho e o Espírito Santo agem juntos para nos salvar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que são as “tradições”? (2:15)",
+     "paragrafos": [
+      "É aquilo que os apóstolos ensinaram, falando ou por carta. Não é qualquer costume antigo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como as igrejas entendem 2:15",
+     "paragrafos": [
+      "Católicos e ortodoxos veem aqui apoio para guardar também o ensino passado de boca em boca. Evangélicos entendem que esse ensino ficou para nós na Bíblia."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Segurar com as duas mãos",
+     "paragrafos": [
+      "São duas ordens: “ficai firmes” e “retende” (2:15). Uma é não sair do lugar. A outra é não soltar."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Deus já nos deu",
+     "colunas": [
+      "O presente",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "O seu amor",
+       "(2:16)"
+      ],
+      [
+       "Eterna consolação",
+       "(2:16)"
+      ],
+      [
+       "Boa esperança",
+       "(2:16)"
+      ],
+      [
+       "Força para falar e fazer o bem",
+       "(2:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Palavra e obra",
+     "paragrafos": [
+      "Deus fortalece para “toda boa palavra e obra” (2:17). As duas andam juntas: o que falamos e o que fazemos."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "temas",
+     "itens": [
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o homem do pecado quer?",
+       "resposta": "Ser tratado como Deus (2:4)."
+      },
+      {
+       "pergunta": "Como Jesus o vence?",
+       "resposta": "Pelo sopro da sua boca (2:8)."
+      },
+      {
+       "pergunta": "Quais são as duas ordens de 2:15?",
+       "resposta": "Ficar firmes e reter o que foi ensinado."
+      },
+      {
+       "pergunta": "O que Deus nos deu pela graça?",
+       "resposta": "Eterna consolação e boa esperança (2:16)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Tessalonicenses: oração, trabalho e pão",
+   "objetivo": "ver a fé nas coisas de todo dia.",
+   "livro": "2TH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Tessalonicenses 3"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 3:1-5"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-corrida",
+     "legenda": "Paulo pede oração para que a palavra continue a correr.",
+     "ref": "3:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A palavra que corre",
+     "paragrafos": [
+      "Nossa Bíblia diz “continue seu percurso” (3:1). Em grego, o verbo é “correr”. Paulo pensa na palavra de Deus como alguém que corre de cidade em cidade."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A corrida em outros textos",
+     "paragrafos": [
+      "Paulo usa a corrida em outras cartas (1 Coríntios 9:24). E um Salmo já dizia que a palavra de Deus corre depressa (Salmos 147:15)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Dois pedidos de Paulo",
+     "itens": [
+      {
+       "ref": "3:1",
+       "titulo": "Pela palavra",
+       "texto": "Que ela corra e seja honrada."
+      },
+      {
+       "ref": "3:2",
+       "titulo": "Por proteção",
+       "texto": "Contra homens corruptos e maus."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Até Paulo pedia oração",
+     "paragrafos": [
+      "Ele era apóstolo, mas não se achava forte sozinho. Pastores, missionários e líderes precisam da oração da igreja."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-guarda",
+     "legenda": "Lá fora é noite. O Senhor é fiel e guarda os seus.",
+     "ref": "3:3"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As pessoas falham, Deus não",
+     "colunas": [
+      "As pessoas",
+      "O Senhor"
+     ],
+     "linhas": [
+      [
+       "A fé não é de todos (3:2)",
+       "Ele é fiel (3:3)"
+      ],
+      [
+       "Há homens maus (3:2)",
+       "Ele guarda do maligno (3:3)"
+      ],
+      [
+       "Nosso coração se perde",
+       "Ele guia o coração (3:5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Guardar não é nunca sofrer",
+     "paragrafos": [
+      "A igreja era guardada e, mesmo assim, perseguida (1:4). Deus guarda a nossa fé e nos dá força (3:3)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um coração guiado",
+     "paragrafos": [
+      "Paulo pede que Deus leve o coração deles para dois lugares: “o amor de Deus e a paciência de Cristo” (3:5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para fazer hoje",
+     "paragrafos": [
+      "Escolha um missionário ou líder. Ore por ele com os dois pedidos de Paulo e mande uma mensagem contando."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 3:6-10"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-pao",
+     "legenda": "Paulo não comia de graça. Ele pagava pelo próprio pão.",
+     "ref": "3:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Primeiro o exemplo",
+     "paragrafos": [
+      "Paulo tinha o direito de receber ajuda (3:9). Mas trabalhou de noite e de dia para dar exemplo. Só depois ele cobrou."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-campo",
+     "legenda": "Uns colhem. Outros só ficam sentados, se metendo na vida alheia.",
+     "ref": "3:11"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 3:11-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não querer é diferente de não poder",
+     "paragrafos": [
+      "O texto diz “se alguém não quiser trabalhar” (3:10). Não fala de quem está doente, idoso, desempregado ou cuida da casa e dos filhos. Esses precisam de apoio."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem é quem",
+     "colunas": [
+      "Situação",
+      "O que a Bíblia ensina"
+     ],
+     "linhas": [
+      [
+       "Não quer trabalhar",
+       "Trabalhe e coma o próprio pão (3:12)"
+      ],
+      [
+       "Não pode trabalhar",
+       "Apoiar os fracos (1 Tessalonicenses 5:14)"
+      ],
+      [
+       "Passa necessidade",
+       "Repartir com ele (Efésios 4:28)"
+      ],
+      [
+       "Já ajuda e está cansado",
+       "Não se canse de fazer o bem (3:13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que eles pararam?",
+     "paragrafos": [
+      "A carta não explica. Muitos pensam que era por acharem que Jesus voltaria logo. Outros pensam que viviam à custa de gente rica. Não dá para ter certeza."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma frase que rodou o mundo",
+     "texto": "Em 1609, John Smith usou 3:10 com os colonos ingleses de Jamestown, na América. Ele deixou de fora da regra quem estava doente. No século 20, Lênin também citou a frase na Rússia.",
+     "fontes": [
+      22
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Regra parecida entre os primeiros cristãos",
+     "texto": "A Didaquê é um manual cristão muito antigo. Ela trata do irmão de fora que quer ficar morando com a igreja. A regra é que ele trabalhe e coma.",
+     "fontes": [
+      23
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não pare de ajudar",
+     "paragrafos": [
+      "Alguns abusavam da bondade da igreja. Mesmo assim, Paulo diz: “não vos canseis de fazer o bem” (3:13). Um abuso não é motivo para fechar a mão."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Paulo pede em primeiro lugar?",
+       "resposta": "Que a palavra do Senhor siga e seja honrada (3:1)."
+      },
+      {
+       "pergunta": "Por que podemos confiar?",
+       "resposta": "Porque o Senhor é fiel (3:3)."
+      },
+      {
+       "pergunta": "Quem não devia comer, segundo 3:10?",
+       "resposta": "Quem não quisesse trabalhar."
+      },
+      {
+       "pergunta": "O que a igreja não pode parar de fazer?",
+       "resposta": "O bem (3:13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "2 Tessalonicenses: corrigir como irmão",
+   "objetivo": "fechar a carta e preparar a aula.",
+   "livro": "2TH",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Tessalonicenses 3:14-18"
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-irmao",
+     "legenda": "Uma conversa firme, mas de irmão para irmão.",
+     "ref": "3:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Firme e com amor",
+     "paragrafos": [
+      "Havia um limite: não se misturar com quem insistia no erro (3:14). Mas o motivo era fazer a pessoa pensar e voltar. “Não o considereis como inimigo” (3:15)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da correção",
+     "itens": [
+      {
+       "ref": "3:7",
+       "titulo": "Dar o exemplo",
+       "texto": "Quem corrige vive o que ensina."
+      },
+      {
+       "ref": "3:12",
+       "titulo": "Falar com clareza",
+       "texto": "Paulo manda e também exorta."
+      },
+      {
+       "ref": "3:14",
+       "titulo": "Pôr limite",
+       "texto": "Quando a pessoa não quer ouvir."
+      },
+      {
+       "ref": "3:15",
+       "titulo": "Tratar como irmão",
+       "texto": "A porta fica aberta."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que não é correção",
+     "paragrafos": [
+      "Expor a pessoa, espalhar a história ou proibir a família de falar com ela não é o que Paulo ensina. O alvo é ganhar o irmão. Jesus mandou começar a conversa a sós (Mateus 18:15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quando há crime",
+     "paragrafos": [
+      "Violência e abuso não se resolvem só com conversa na igreja. É preciso proteger a vítima e chamar as autoridades."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2TH-assinatura",
+     "legenda": "Paulo assina. As palavras em grego dizem: “A saudação de minha própria mão, Paulo”.",
+     "ref": "3:17"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem escrevia as cartas?",
+     "texto": "No mundo romano, era comum ditar para um secretário. Muitos deles eram escravos ou libertos, e escreviam bem rápido.",
+     "fontes": [
+      24
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Paulo também tinha ajuda",
+     "paragrafos": [
+      "Em Romanos, quem escreveu aparece pelo nome: Tércio (Romanos 16:22). No fim, Paulo pegava a pena e escrevia algumas palavras, com letras grandes (Gálatas 6:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para que servia a assinatura",
+     "paragrafos": [
+      "Podia haver carta falsa com o nome dele (2:2). A letra de Paulo mostrava que a carta era verdadeira (3:17)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A última palavra é paz",
+     "paragrafos": [
+      "A igreja estava perseguida, assustada e com problemas. Paulo termina pedindo paz “sempre” e “em toda maneira” (3:16). Quem dá é o próprio Senhor da paz."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A carta e o Antigo Testamento",
+     "colunas": [
+      "Na carta",
+      "No Antigo Testamento"
+     ],
+     "linhas": [
+      [
+       "O Senhor vem com fogo (1:8)",
+       "Isaías 66:15"
+      ],
+      [
+       "Um rei que se levanta contra Deus (2:4)",
+       "Daniel 11:36"
+      ],
+      [
+       "O sopro que vence o perverso (2:8)",
+       "Isaías 11:4"
+      ],
+      [
+       "A palavra que corre (3:1)",
+       "Salmos 147:15"
+      ],
+      [
+       "Comer o próprio pão (3:12)",
+       "Gênesis 3:19"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco temas para guardar",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "Fé que cresce",
+       "texto": "Até na dificuldade."
+      },
+      {
+       "ref": "1:7",
+       "titulo": "Deus é justo",
+       "texto": "Ele dará alívio."
+      },
+      {
+       "ref": "2:2",
+       "titulo": "Sem pânico",
+       "texto": "Não se abalar facilmente."
+      },
+      {
+       "ref": "2:15",
+       "titulo": "Firmeza",
+       "texto": "Segurar o ensino dos apóstolos."
+      },
+      {
+       "ref": "3:13",
+       "titulo": "Fazer o bem",
+       "texto": "Sem se cansar."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Você já se assustou com uma notícia falsa?”"
+      },
+      {
+       "ref": "2:1-3",
+       "titulo": "Leia sobre o susto",
+       "texto": "O que Paulo pede?"
+      },
+      {
+       "ref": "2:15-17",
+       "titulo": "Leia sobre a firmeza",
+       "texto": "Em que eles deviam se segurar?"
+      },
+      {
+       "ref": "3:10-13",
+       "titulo": "Leia sobre o trabalho",
+       "texto": "Qual a diferença entre não querer e não poder?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Cada um escolhe um bem para fazer nesta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com crianças",
+     "paragrafos": [
+      "Conte a história da notícia falsa e brinque de telefone sem fio. A mensagem chega mudada. Depois leia 2:15: é bom voltar à carta e conferir."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use o capítulo 2 para assustar nem para marcar datas.",
+      "Diga “não sei” quando a Bíblia não explica. Paulo tinha contado mais àquela igreja (2:5).",
+      "Não use 3:10 contra pobres, doentes ou desempregados.",
+      "Não use 3:14 para isolar alguém por qualquer motivo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que fica das duas cartas",
+     "paragrafos": [
+      "Jesus vai voltar. Enquanto isso, a igreja ama, trabalha, ora e fica firme."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os temas desta parte no Panorama Bíblico",
+     "livro": "2TH",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/2TH",
+       "nome": "2 Tessalonicenses, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/2TH",
+       "nome": "Mapa de 2 Tessalonicenses",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como tratar quem está errado?",
+       "resposta": "Como irmão, e não como inimigo (3:15)."
+      },
+      {
+       "pergunta": "Como saber que a carta era de Paulo?",
+       "resposta": "Pela assinatura da própria mão (3:17)."
+      },
+      {
+       "pergunta": "O que fazer diante de um boato sobre o fim?",
+       "resposta": "Não se abalar e conferir com o ensino dos apóstolos (2:2; 2:15)."
+      },
+      {
+       "pergunta": "Quem fortalece a igreja?",
+       "resposta": "O Senhor, que é fiel (3:3)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Delphi Inscription",
+   "url": "https://en.wikipedia.org/wiki/Delphi_Inscription"
+  },
+  {
+   "nome": "Wikipédia em inglês, Epistle to the Galatians",
+   "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Galatians"
+  },
+  {
+   "nome": "Wikipédia em inglês, Incident at Antioch",
+   "url": "https://en.wikipedia.org/wiki/Incident_at_Antioch"
+  },
+  {
+   "nome": "Wikipédia em inglês, Galatia",
+   "url": "https://en.wikipedia.org/wiki/Galatia"
+  },
+  {
+   "nome": "Wikipédia em inglês, Galatia (Roman province)",
+   "url": "https://en.wikipedia.org/wiki/Galatia_(Roman_province)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Paedagogus (occupation)",
+   "url": "https://en.wikipedia.org/wiki/Paedagogus_(occupation)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Adoption in ancient Rome",
+   "url": "https://en.wikipedia.org/wiki/Adoption_in_ancient_Rome"
+  },
+  {
+   "nome": "Wikipédia em inglês, Stigmata",
+   "url": "https://en.wikipedia.org/wiki/Stigmata"
+  },
+  {
+   "nome": "Wikipédia em inglês, First Epistle to the Thessalonians",
+   "url": "https://en.wikipedia.org/wiki/First_Epistle_to_the_Thessalonians"
+  },
+  {
+   "nome": "Wikipédia em inglês, Thessaloniki",
+   "url": "https://en.wikipedia.org/wiki/Thessaloniki"
+  },
+  {
+   "nome": "Wikipédia em inglês, Politarch",
+   "url": "https://en.wikipedia.org/wiki/Politarch"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mount Olympus",
+   "url": "https://en.wikipedia.org/wiki/Mount_Olympus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ancient Greek funeral and burial practices",
+   "url": "https://en.wikipedia.org/wiki/Ancient_Greek_funeral_and_burial_practices"
+  },
+  {
+   "nome": "Wikipédia em inglês, Second Coming",
+   "url": "https://en.wikipedia.org/wiki/Second_Coming"
+  },
+  {
+   "nome": "Wikipédia em inglês, Rapture",
+   "url": "https://en.wikipedia.org/wiki/Rapture"
+  },
+  {
+   "nome": "Wikipédia em inglês, Galea (helmet)",
+   "url": "https://en.wikipedia.org/wiki/Galea_(helmet)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Second Epistle to the Thessalonians",
+   "url": "https://en.wikipedia.org/wiki/Second_Epistle_to_the_Thessalonians"
+  },
+  {
+   "nome": "Wikipédia em inglês, Man of sin",
+   "url": "https://en.wikipedia.org/wiki/Man_of_sin"
+  },
+  {
+   "nome": "Wikipédia em inglês, Antiochus IV Epiphanes",
+   "url": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes"
+  },
+  {
+   "nome": "Wikipédia em inglês, Caligula",
+   "url": "https://en.wikipedia.org/wiki/Caligula"
+  },
+  {
+   "nome": "Wikipédia em inglês, Katechon",
+   "url": "https://en.wikipedia.org/wiki/Katechon"
+  },
+  {
+   "nome": "Wikipédia em inglês, He who does not work, neither shall he eat",
+   "url": "https://en.wikipedia.org/wiki/He_who_does_not_work,_neither_shall_he_eat"
+  },
+  {
+   "nome": "Enciclopédia Britânica de 1911, em inglês, Charity and Charities",
+   "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Charity_and_Charities"
+  },
+  {
+   "nome": "Wikipédia em inglês, Amanuensis",
+   "url": "https://en.wikipedia.org/wiki/Amanuensis"
+  }
+ ]
+}

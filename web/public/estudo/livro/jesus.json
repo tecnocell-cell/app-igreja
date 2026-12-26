@@ -1,0 +1,2556 @@
+{
+ "paginas": [
+  {
+   "titulo": "Quatro livros, um só Jesus",
+   "objetivo": "saber por que há quatro Evangelhos.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "João 20:30-31"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-monte",
+     "legenda": "Jesus se assenta no monte e ensina.",
+     "ref": "5:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O Rei prometido",
+     "paragrafos": [
+      "A primeira frase já diz o assunto: “Jesus Cristo, filho de Davi, filho de Abraão” (1:1). Abraão é o pai do povo. Davi é o grande rei. Mateus quer mostrar que Jesus é aquele que as Escrituras esperavam."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 1:1"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quatro livros, um só Jesus",
+     "colunas": [
+      "Livro",
+      "O que ele destaca",
+      "Um lugar para começar"
+     ],
+     "linhas": [
+      [
+       "Mateus",
+       "Jesus, o Rei prometido",
+       "(21:4-5)"
+      ],
+      [
+       "Marcos",
+       "Jesus em ação, o servo que dá a vida",
+       "Marcos 10:45"
+      ],
+      [
+       "Lucas",
+       "Jesus perto dos esquecidos",
+       "Lucas 19:10"
+      ],
+      [
+       "João",
+       "Quem Jesus é",
+       "João 20:31"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco grandes ensinos",
+     "itens": [
+      {
+       "ref": "5:1-7:29",
+       "titulo": "O sermão no monte",
+       "texto": "Como vive quem é do Reino."
+      },
+      {
+       "ref": "10:1-42",
+       "titulo": "O envio dos doze",
+       "texto": "Como levar a mensagem."
+      },
+      {
+       "ref": "13:1-53",
+       "titulo": "As parábolas do Reino",
+       "texto": "Com o que o Reino se parece."
+      },
+      {
+       "ref": "18:1-35",
+       "titulo": "A vida em comunidade",
+       "texto": "Humildade, cuidado e perdão."
+      },
+      {
+       "ref": "24:1-25:46",
+       "titulo": "A espera pelo Senhor",
+       "texto": "Vigiar e servir até ele voltar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase que se repete",
+     "paragrafos": [
+      "No fim de cada um desses ensinos, Mateus escreve quase a mesma coisa: Jesus acabou de falar, e a história continua (7:28; 11:1; 13:53; 19:1; 26:1). É como o fim de um capítulo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "O texto não traz o nome do autor. A tradição antiga aponta Mateus, o apóstolo. Papias, que viveu entre os séculos 1 e 2, é o primeiro que conhecemos a citar esse nome. A maioria dos estudiosos de hoje trata o livro como anônimo, mas há quem defenda a tradição.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrito?",
+     "texto": "Muitos estudiosos põem o livro entre os anos 80 e 90. Outros defendem uma data mais cedo, nas décadas de 40 ou 50.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Mateus e Marcos",
+     "texto": "Os dois livros têm cerca de 600 versículos em comum. A maioria dos estudiosos pensa que Mateus usou Marcos como uma de suas fontes.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "evangelhos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os quatro Evangelhos no e-book",
+     "texto": "Uma página para cada jeito de contar, e uma tabela.",
+     "paginas": [
+      "p158",
+      "p159"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Cada Evangelho foi escrito para um povo e num ano certo",
+       "Lucas diz para quem escreve: Teófilo (Lucas 1:3). Os outros não dizem. Os povos e os anos são contas dos estudiosos, e há mais de uma opinião"
+      ],
+      [
+       "Mateus, Marcos, Lucas e João são os autores",
+       "Os nomes vêm da tradição antiga. Dentro dos livros, os autores não escrevem o próprio nome"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como vamos ler",
+     "paragrafos": [
+      "Vamos seguir a vida de Jesus em ordem, juntando os quatro. Quando dois contam o mesmo fato, leia os dois. Eles não se copiam palavra por palavra: cada um mostra um detalhe."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-tempestade",
+     "legenda": "“Cala-te, aquieta-te!” O vento e o mar obedecem.",
+     "ref": "4:39",
+     "livro": "MAR"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma história com pressa",
+     "paragrafos": [
+      "Marcos não conta o nascimento de Jesus. Começa com João no Jordão e logo mostra Jesus em ação. As palavras “logo” e “imediatamente” aparecem mais de dez vezes só no primeiro capítulo."
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 1:14-15"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas metades",
+     "colunas": [
+      "Parte",
+      "A pergunta",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Primeira",
+       "Quem é este?",
+       "(1:1-8:30)"
+      ],
+      [
+       "Segunda",
+       "O que ele veio fazer?",
+       "(8:31-16:20)"
+      ]
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O meio do livro",
+     "paragrafos": [
+      "No capítulo 8, Pedro responde: “Tu és o Cristo” (8:29). Logo depois, Jesus fala pela primeira vez que vai sofrer, morrer e ressuscitar (8:31). Daí em diante, o caminho vai para a cruz."
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem disse quem ele é",
+     "colunas": [
+      "Quem falou",
+      "O que disse",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "O autor, na primeira frase",
+       "Filho de Deus",
+       "(1:1)"
+      ],
+      [
+       "A voz do céu",
+       "Meu Filho amado",
+       "(1:11; 9:7)"
+      ],
+      [
+       "Espíritos imundos",
+       "O Filho de Deus",
+       "(3:11)"
+      ],
+      [
+       "Pedro",
+       "O Cristo",
+       "(8:29)"
+      ],
+      [
+       "Um soldado romano",
+       "Filho de Deus",
+       "(15:39)"
+      ]
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "O texto não traz o nome do autor. Papias, que viveu entre os séculos 1 e 2, conta que João Marcos escreveu o que Pedro pregava. Os estudiosos discutem se o autor foi mesmo esse João Marcos, companheiro de Pedro.",
+     "fontes": [
+      2
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O Evangelho mais antigo",
+     "texto": "A maioria dos estudiosos pensa que Marcos foi escrito primeiro, por volta do ano 70, e que Mateus e Lucas usaram o livro dele. É também o Evangelho mais curto, com 16 capítulos.",
+     "fontes": [
+      2
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Mateus no Panorama Bíblico",
+     "livro": "MAT",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Marcos no Panorama Bíblico",
+     "livro": "MAR",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Para que João escreveu?",
+       "resposta": "Para crermos que Jesus é o Cristo, o Filho de Deus (João 20:31)."
+      },
+      {
+       "pergunta": "Qual é o Evangelho mais curto?",
+       "resposta": "Marcos."
+      },
+      {
+       "pergunta": "Para quem Lucas escreveu?",
+       "resposta": "Para Teófilo (Lucas 1:3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "No princípio era a Palavra",
+   "objetivo": "ver quem Jesus é, antes de Belém.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "João 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-pastor",
+     "legenda": "“Eu sou o bom Pastor, e conheço as minhas.”",
+     "ref": "10:14"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 20:30-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O livro diz para que foi escrito",
+     "paragrafos": [
+      "João escolheu alguns sinais entre muitos (20:30). Ele quer que o leitor creia que Jesus é o Cristo, o Filho de Deus, e tenha vida (20:31). Por isso, a pergunta de cada página é: quem é Jesus?"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho do livro",
+     "itens": [
+      {
+       "ref": "1:1-18",
+       "titulo": "A abertura",
+       "texto": "A Palavra se fez carne."
+      },
+      {
+       "ref": "1:19-12:50",
+       "titulo": "Os sinais",
+       "texto": "Jesus mostra quem é, diante do povo."
+      },
+      {
+       "ref": "13:1-20:31",
+       "titulo": "A hora de Jesus",
+       "texto": "A última noite, a cruz e a ressurreição."
+      },
+      {
+       "ref": "21:1-25",
+       "titulo": "O encerramento",
+       "texto": "Um encontro na praia."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O começo antes de tudo",
+     "paragrafos": [
+      "Mateus e Lucas contam o nascimento de Jesus. João começa antes: “No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus” (1:1). Depois diz que a Palavra “se fez carne, e habitou entre nós” (1:14)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 1:9-14"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro diz que o testemunho vem do “discípulo a quem Jesus amava” (21:20, 24), mas não dá o nome dele. A tradição antiga, desde Irineu, diz que é o apóstolo João. Os estudiosos não têm acordo sobre isso. Muitos datam o livro entre os anos 90 e 100, e o lugar mais citado é Éfeso.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um pedacinho muito antigo",
+     "texto": "O papiro P52 tem partes de João 18 e é menor que a palma de muitas mãos: cerca de 9 por 6 centímetros. Costuma ser datado do século 2, mas a data exata é discutida. Ele está em Manchester, na Inglaterra.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-pastores",
+     "legenda": "A notícia chega primeiro a pastores no campo.",
+     "ref": "2:8-14",
+     "livro": "LUK"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um relato pesquisado",
+     "paragrafos": [
+      "Lucas conta que se informou “com precisão de tudo desde o princípio” e que escreveu em ordem (1:3). Ele usou o que contaram os que viram os fatos desde o princípio (1:2). O livro é para Teófilo, para que ele tenha certeza do que aprendeu (1:4)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho do livro",
+     "itens": [
+      {
+       "ref": "1:1-4:13",
+       "titulo": "Nascimento e preparo",
+       "texto": "De Zacarias até a tentação no deserto."
+      },
+      {
+       "ref": "4:14-9:50",
+       "titulo": "Na Galileia",
+       "texto": "Jesus ensina, cura e chama discípulos."
+      },
+      {
+       "ref": "9:51-19:27",
+       "titulo": "A caminho de Jerusalém",
+       "texto": "Muitas parábolas que só Lucas conta."
+      },
+      {
+       "ref": "19:28-24:53",
+       "titulo": "Em Jerusalém",
+       "texto": "A cruz, o túmulo vazio e a subida ao céu."
+      }
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Só em Lucas",
+     "colunas": [
+      "História",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Os pastores e a manjedoura",
+       "(2:7-20)"
+      ],
+      [
+       "O bom samaritano",
+       "(10:30-37)"
+      ],
+      [
+       "Marta e Maria em casa",
+       "(10:38-42)"
+      ],
+      [
+       "O filho perdido",
+       "(15:11-32)"
+      ],
+      [
+       "Zaqueu",
+       "(19:1-10)"
+      ],
+      [
+       "O caminho de Emaús",
+       "(24:13-35)"
+      ]
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "O texto não traz o nome do autor. A tradição antiga diz que foi Lucas, o médico que viajou com Paulo. O primeiro a registrar isso foi Irineu, no século 2. Os estudiosos discutem se foi ele mesmo.",
+     "fontes": [
+      5
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Dois livros, uma obra",
+     "texto": "Lucas e Atos formam uma obra só, em dois volumes, e os dois são dedicados a Teófilo. Juntos, são mais de um quarto do Novo Testamento. Muitos estudiosos datam a obra entre os anos 80 e 90.",
+     "fontes": [
+      5
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o Filho não começou em Belém",
+     "paragrafos": [
+      "No princípio, a Palavra já existia, estava com Deus e era Deus (1:1). Tudo foi feito por ela (1:3). E a Palavra se fez carne (1:14). O bebê que Maria segurou é aquele que fez o mundo."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 1:29"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Lucas no Panorama Bíblico",
+     "livro": "LUK",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "João no Panorama Bíblico",
+     "livro": "JOH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "João escreveu em Éfeso, entre 90 e 95",
+       "O livro não diz o lugar nem o ano. É uma tradição antiga"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem fez todas as coisas?",
+       "resposta": "A Palavra, que é o Filho (1:1-3)."
+      },
+      {
+       "pergunta": "Como João Batista chamou Jesus?",
+       "resposta": "Cordeiro de Deus (1:29)."
+      },
+      {
+       "pergunta": "O que recebe quem crê nele?",
+       "resposta": "O poder de ser filho de Deus (1:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A família de Jesus",
+   "objetivo": "ler as duas listas com cuidado.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 1",
+      "Lucas 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma família com história",
+     "paragrafos": [
+      "Mateus conta a família em três partes de catorze gerações: de Abraão a Davi, de Davi ao exílio e do exílio a Cristo (1:17). Além de Maria, ele cita quatro mulheres. A história de cada uma mostra a graça de Deus em situações difíceis."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As mulheres da lista",
+     "colunas": [
+      "Nome",
+      "Onde está em Mateus",
+      "A história dela"
+     ],
+     "linhas": [
+      [
+       "Tamar",
+       "(1:3)",
+       "Gênesis 38:6-26"
+      ],
+      [
+       "Raabe",
+       "(1:5)",
+       "Josué 2:1-21"
+      ],
+      [
+       "Rute",
+       "(1:5)",
+       "Rute 1:16-17"
+      ],
+      [
+       "A que fora mulher de Urias",
+       "(1:6)",
+       "2 Samuel 11:2-27"
+      ],
+      [
+       "Maria",
+       "(1:16)",
+       "(1:18-25)"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "genealogia"
+    },
+    {
+     "tipo": "quadro",
+     "id": "mulheres"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A árvore e as cinco mulheres no e-book",
+     "texto": "Um quadro com as duas listas e duas páginas sobre as mulheres.",
+     "paginas": [
+      "p167",
+      "p168",
+      "p169"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A lista de Lucas é a família de Maria",
+       "Está escrito que Jesus era, “como se pensava”, filho de José, de Eli (Lucas 3:23). O nome de Maria não aparece na lista. Que a lista seja dela é uma explicação antiga, e não está escrita"
+      ],
+      [
+       "Nenhum descendente de Jeoaquim podia ser rei, e por isso Jesus não podia vir de José",
+       "A palavra dura de (Jeremias 22:30) é sobre Jeconias, também chamado Conias, filho de Jeoaquim. Depois do exílio, Deus chama Zorobabel, da mesma família, de anel de selar (Ageu 2:23). A Bíblia não explica como as duas coisas se juntam"
+      ],
+      [
+       "Depois de Josias vem Jeoaquim",
+       "Mateus passa direto de Josias para Jeconias (1:11)"
+      ],
+      [
+       "Rute foi avó de Davi",
+       "Foi bisavó: Obede, Jessé, Davi (Rute 4:17)"
+      ],
+      [
+       "As genealogias dos judeus nunca citavam mulheres",
+       "Tamar e outras aparecem nas listas de Crônicas (1 Crônicas 2:4,18-19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia",
+       "nome": "A árvore de Jesus",
+       "texto": "As duas listas inteiras, com cada passo e as dúvidas explicadas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que as duas listas afirmam juntas",
+     "paragrafos": [
+      "Jesus é filho de Davi e filho de Abraão (1:1). A lista de Lucas volta até Adão, filho de Deus (Lucas 3:38). Ele veio para Israel e para o mundo inteiro."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com quem Mateus começa a lista?",
+       "resposta": "Com Abraão (1:2)."
+      },
+      {
+       "pergunta": "Até quem Lucas volta?",
+       "resposta": "Até Adão (Lucas 3:38)."
+      },
+      {
+       "pergunta": "Que mulher estrangeira foi bisavó de Davi?",
+       "resposta": "Rute (Rute 4:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O menino nasce",
+   "objetivo": "ver a alegria e o perigo do nascimento.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Lucas 1",
+      "Lucas 2",
+      "Mateus 2"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Duas crianças prometidas",
+     "itens": [
+      {
+       "ref": "1:5-25",
+       "titulo": "Zacarias e Isabel",
+       "texto": "Um casal idoso vai ter um filho."
+      },
+      {
+       "ref": "1:26-38",
+       "titulo": "Maria",
+       "texto": "O anjo Gabriel anuncia o nascimento de Jesus."
+      },
+      {
+       "ref": "1:39-56",
+       "titulo": "O encontro",
+       "texto": "Isabel abençoa Maria, e Maria louva a Deus."
+      },
+      {
+       "ref": "1:57-80",
+       "titulo": "João nasce",
+       "texto": "Zacarias volta a falar."
+      },
+      {
+       "ref": "2:1-20",
+       "titulo": "Jesus nasce",
+       "texto": "Os pastores vão até ele."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 1:46-53"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A canção de Maria",
+     "paragrafos": [
+      "Maria canta que Deus derruba os poderosos dos tronos, eleva os humildes e enche de bens os famintos (1:52-53). O livro inteiro mostra isso acontecendo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-manjedoura",
+     "legenda": "O menino envolto em panos, deitado numa manjedoura.",
+     "ref": "2:7, 16"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 2:10-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem ouviu primeiro",
+     "paragrafos": [
+      "A notícia não foi primeiro ao palácio. Foi a trabalhadores que vigiavam o rebanho de noite (2:8). E era para “todo o povo” (2:10)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-simeao",
+     "legenda": "Simeão toma o menino nos braços.",
+     "ref": "2:27-32"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois idosos que esperavam",
+     "paragrafos": [
+      "Simeão disse que o menino seria luz para os gentios, isto é, para os outros povos (2:32). Ana, viúva, falava dele a todos os que esperavam a redenção (2:38). A oferta dos pais foi a de duas aves (2:24). Pela Lei, quem não tinha posses para um cordeiro podia levar duas aves (Levítico 12:8)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A palavra “hospedaria”",
+     "texto": "A palavra grega de 2:7 pode ser hospedaria, mas também o quarto de hóspedes de uma casa. Não dá para ter certeza. O texto também não fala de um dono de hospedaria que mandou a família embora.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O censo de Quirino",
+     "texto": "Fora da Bíblia, o censo conhecido de Quirino é do ano 6 depois de Cristo, anos depois da morte de Herodes. Muitos estudiosos veem aqui um problema de data. Outros defendem um censo anterior, ou leem “antes” em vez de “primeiro” em 2:2.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "cancoes-natal"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 1:20-23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "José, o homem justo",
+     "paragrafos": [
+      "José podia expor Maria, mas não quis (1:19). Depois do sonho, ele obedeceu e deu ao menino o nome de JESUS, “porque ele salvará seu povo de seus pecados” (1:21)."
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-magos",
+     "legenda": "Os magos entram na casa e oferecem presentes ao menino.",
+     "ref": "2:11",
+     "livro": "MAT"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois modos de receber o Rei",
+     "paragrafos": [
+      "Gente de longe viajou para adorar o menino. Herodes, que estava perto, ficou perturbado e quis matá-lo (2:3, 13). Os escribas sabiam até a cidade certa (2:5), mas o texto não conta que algum deles tenha ido até lá."
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-egito",
+     "legenda": "José leva o menino e sua mãe para o Egito, de noite.",
+     "ref": "2:14",
+     "livro": "MAT"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os caminhos do menino",
+     "itens": [
+      {
+       "ref": "2:1",
+       "titulo": "Belém",
+       "texto": "Ele nasce na cidade de Davi."
+      },
+      {
+       "ref": "2:14",
+       "titulo": "Egito",
+       "texto": "A família foge de Herodes."
+      },
+      {
+       "ref": "2:20",
+       "titulo": "De volta a Israel",
+       "texto": "Herodes tinha morrido."
+      },
+      {
+       "ref": "2:23",
+       "titulo": "Nazaré",
+       "texto": "A família vai morar na Galileia."
+      }
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto não diz",
+     "paragrafos": [
+      "Mateus não diz quantos eram os magos, nem os chama de reis, nem dá nomes a eles. Os três presentes são ouro, incenso e mirra. A visita foi numa casa (2:11), e não na manjedoura de que Lucas fala."
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem foi esse Herodes",
+     "texto": "Herodes recebeu do senado romano o título de rei da Judeia. Foi ele quem mandou fazer a grande reforma do templo de Jerusalém. Os estudiosos põem a morte dele no ano 4 ou no ano 1 antes de Cristo.",
+     "fontes": [
+      8
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Por que Jesus nasceu “antes de Cristo”?",
+     "texto": "Jesus nasceu quando Herodes ainda vivia (2:1). Como Herodes morreu no ano 4 ou no ano 1 antes de Cristo, o nascimento foi um pouco antes do ano 1 do nosso calendário.",
+     "fontes": [
+      8
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O presépio e o que está escrito",
+     "colunas": [
+      "O que se diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Eram três reis magos",
+       "Mateus fala em magos do oriente e em três presentes. Não diz quantos eram nem que eram reis (Mateus 2:1,11)"
+      ],
+      [
+       "Os magos estavam na estrebaria",
+       "Eles entraram na casa e viram o menino (Mateus 2:11)"
+      ],
+      [
+       "Havia boi e burro",
+       "Lucas fala só da manjedoura (2:7)"
+      ],
+      [
+       "Foi em 25 de dezembro",
+       "A Bíblia não diz o dia"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem ouviu a notícia primeiro?",
+       "resposta": "Pastores no campo (2:8-11)."
+      },
+      {
+       "pergunta": "Por que a família foi para o Egito?",
+       "resposta": "Porque Herodes queria matar o menino (Mateus 2:13)."
+      },
+      {
+       "pergunta": "O que Maria respondeu ao anjo?",
+       "resposta": "Eis aqui a serva do Senhor (1:38)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A água e o deserto",
+   "objetivo": "ver o Filho obediente começar a obra.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 3",
+      "Mateus 4"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-batismo",
+     "legenda": "O Espírito de Deus desce como uma pomba sobre Jesus.",
+     "ref": "3:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "João prepara o caminho",
+     "paragrafos": [
+      "João pregava no deserto da Judeia e batizava no Jordão (3:1, 6). Ele não queria batizar Jesus: “Eu preciso ser batizado por ti” (3:14). Jesus respondeu que convinha “cumprir toda a justiça” (3:15)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 3:16-17"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As três tentações",
+     "colunas": [
+      "O que o tentador propôs",
+      "A resposta de Jesus",
+      "De onde ele citou"
+     ],
+     "linhas": [
+      [
+       "Pedras virarem pães (4:3)",
+       "Não só de pão (4:4)",
+       "Deuteronômio 8:3"
+      ],
+      [
+       "Pular do alto do templo (4:6)",
+       "Não tentar a Deus (4:7)",
+       "Deuteronômio 6:16"
+      ],
+      [
+       "Adorar em troca dos reinos (4:9)",
+       "Adorar só a Deus (4:10)",
+       "Deuteronômio 6:13"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A Palavra na hora da prova",
+     "paragrafos": [
+      "Israel foi provado no deserto por quarenta anos e falhou muitas vezes. Jesus jejuou quarenta dias no deserto e venceu com a Palavra (4:2-4). O tentador também citou a Bíblia (4:6). Por isso é preciso ler o texto inteiro, e não só um pedaço."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-pescadores",
+     "legenda": "“Vinde após mim, e eu vos farei pescadores de gente.”",
+     "ref": "4:19"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Lugares do livro de Mateus",
+     "area": [
+      34.3,
+      31.2,
+      36.4,
+      33.6
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Tiro",
+       "em": [
+        35.2,
+        33.27
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Cesareia de Filipe",
+       "em": [
+        35.69,
+        33.25
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Cafarnaum",
+       "em": [
+        35.575,
+        32.88
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Nazaré",
+       "em": [
+        35.3,
+        32.7
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.46,
+        31.87
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Belém",
+       "em": [
+        35.2,
+        31.7
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. Jesus cresceu em Nazaré e foi morar em Cafarnaum, junto ao mar da Galileia (4:13)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A luz chega à Galileia",
+     "paragrafos": [
+      "Mateus cita Isaías: “O povo assentado em trevas viu uma grande luz” (4:16). A obra de Jesus não começa no palácio nem no templo. Começa entre pescadores."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "batismo"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Por que Jesus foi batizado, no e-book",
+     "texto": "Quatro razões, com a Trindade no Jordão.",
+     "paginas": [
+      "p183"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "tentacoes"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As três tentações no e-book",
+     "texto": "O que o tentador disse, e o que Jesus respondeu.",
+     "paginas": [
+      "p162"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A ordem é: pão, templo, reinos",
+       "É a ordem de Mateus (4:3-10). Lucas põe o templo por último (Lucas 4:3-12). Os dois contam as mesmas três provas"
+      ],
+      [
+       "Jesus viveu anônimo até os 30 anos",
+       "Lucas diz que ele tinha cerca de trinta anos quando começou (Lucas 3:23). Da infância, conta só o dia no templo, aos doze anos (Lucas 2:42)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Hebreus 4:15"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Jesus quis ser batizado?",
+       "resposta": "Para cumprir toda a justiça (3:15)."
+      },
+      {
+       "pergunta": "Com o que ele venceu as tentações?",
+       "resposta": "Com o que está escrito (4:4,7,10)."
+      },
+      {
+       "pergunta": "Quem ele chamou no mar?",
+       "resposta": "Pedro, André, Tiago e João (4:18-22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os primeiros encontros",
+   "objetivo": "ouvir Jesus conversar com gente muito diferente.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "João 2",
+      "João 3",
+      "João 4"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-cana",
+     "legenda": "Os serventes enchem os seis vasos de pedra.",
+     "ref": "2:6-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A festa de Caná",
+     "paragrafos": [
+      "Faltou vinho no casamento. Maria disse aos serventes: “Fazei tudo quanto ele vos disser” (2:5). Eles encheram os vasos até a borda, e a água virou vinho bom (2:7-10)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-nicodemos",
+     "legenda": "Nicodemos vem conversar com Jesus de noite.",
+     "ref": "3:1-2"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 3:3-6"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 3:16-17"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-samaritana",
+     "legenda": "“Dá-me de beber.” A conversa começa com um pedido simples.",
+     "ref": "4:6-7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas pessoas bem diferentes",
+     "colunas": [
+      "Pergunta",
+      "Nicodemos",
+      "A mulher samaritana"
+     ],
+     "linhas": [
+      [
+       "Quem era?",
+       "Fariseu, um chefe dos judeus (3:1)",
+       "Uma samaritana, sem nome no texto (4:7)"
+      ],
+      [
+       "Quando foi?",
+       "De noite (3:2)",
+       "Quase à hora sexta (4:6)"
+      ],
+      [
+       "O que Jesus ofereceu?",
+       "Nascer de novo (3:3)",
+       "Água viva (4:10)"
+      ],
+      [
+       "O que aconteceu depois?",
+       "Defendeu Jesus e ajudou no sepultamento (7:50-51; 19:39)",
+       "Chamou a cidade para ver Jesus (4:28-30)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A hora sexta",
+     "paragrafos": [
+      "Contando as horas desde o nascer do sol, como era comum, a hora sexta é perto do meio-dia. Nicodemos veio no escuro, e a mulher encontrou Jesus em plena luz."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 4:23-26"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mulher que chamou a cidade",
+     "paragrafos": [
+      "Ela deixou o vaso de água e foi contar a todos (4:28-29). Muitos samaritanos creram por causa dela (4:39). Depois ouviram o próprio Jesus e disseram: “verdadeiramente este é o Cristo, o Salvador do mundo” (4:42)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Dois montes",
+     "texto": "A mulher fala de adorar “neste monte” (4:20). É o Gerizim, onde os samaritanos tiveram um templo, destruído pelo governante judeu João Hircano mais de cem anos antes de Jesus. Até hoje os samaritanos têm esse monte como santo.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O poço de Jacó",
+     "texto": "Há um poço muito fundo perto de Nablus, na Cisjordânia, que judeus, samaritanos, cristãos e muçulmanos ligam a Jacó. Em 1935, mediram 41 metros de profundidade.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: nascer de novo",
+     "paragrafos": [
+      "Nicodemos sabia muito e veio de noite. Jesus não lhe deu mais uma regra. Disse que é preciso nascer da água e do Espírito (3:5). A mulher de Samaria sabia pouco e veio ao meio-dia. A ela Jesus disse claramente quem era (4:25-26)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde foi o primeiro sinal?",
+       "resposta": "Em Caná da Galileia (2:11)."
+      },
+      {
+       "pergunta": "Quem precisa nascer de novo?",
+       "resposta": "Todos, até o mestre de Israel (3:3,10)."
+      },
+      {
+       "pergunta": "Que água Jesus oferece?",
+       "resposta": "A que vira fonte para a vida eterna (4:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um dia em Cafarnaum",
+   "objetivo": "ver como era um dia cheio de Jesus.",
+   "livro": "MAR",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Marcos 1",
+      "Marcos 2",
+      "Lucas 4"
+     ],
+     "resto": [
+      "Marcos 3",
+      "Lucas 5"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "dia-cafarnaum"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Do sábado à madrugada",
+     "itens": [
+      {
+       "ref": "1:21-22",
+       "titulo": "Na sinagoga",
+       "texto": "Ele ensina com autoridade."
+      },
+      {
+       "ref": "1:23-26",
+       "titulo": "Ainda ali",
+       "texto": "Ele liberta um homem."
+      },
+      {
+       "ref": "1:29-31",
+       "titulo": "Na casa de Simão",
+       "texto": "Ele cura a sogra de Simão."
+      },
+      {
+       "ref": "1:32-34",
+       "titulo": "Ao pôr do sol",
+       "texto": "A cidade inteira se junta à porta."
+      },
+      {
+       "ref": "1:35",
+       "titulo": "De madrugada",
+       "texto": "Ele sai para orar sozinho."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O segredo do dia cheio",
+     "paragrafos": [
+      "Todos buscavam Jesus, mas ele separou tempo para o Pai (1:35-37). Depois disso, ele não ficou onde era famoso. Foi às aldeias vizinhas, “pois para isso eu vim” (1:38)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-telhado",
+     "legenda": "Quatro amigos abrem o telhado e baixam o paralítico.",
+     "ref": "2:3-5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 2:3-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro amigos",
+     "paragrafos": [
+      "O paralítico não podia chegar sozinho. Jesus viu “a fé deles” (2:5). Primeiro perdoou os pecados do homem, e só depois mandou andar. A cura mostrou que ele tinha poder para perdoar (2:10-12)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cinco discussões seguidas",
+     "colunas": [
+      "Assunto",
+      "A resposta de Jesus",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Perdoar pecados",
+       "Ele tem esse poder",
+       "(2:6-12)"
+      ],
+      [
+       "Comer com pecadores",
+       "Os doentes é que precisam de médico",
+       "(2:15-17)"
+      ],
+      [
+       "Jejum",
+       "Ninguém jejua com o noivo presente",
+       "(2:18-20)"
+      ],
+      [
+       "Espigas no sábado",
+       "O sábado foi feito para o ser humano",
+       "(2:23-28)"
+      ],
+      [
+       "Curar no sábado",
+       "É hora de fazer o bem",
+       "(3:1-6)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Casas antigas em Cafarnaum",
+     "texto": "Cafarnaum era uma aldeia de pescadores na margem norte do mar da Galileia. A partir de 1968, escavaram ali uma casa do século 1, que muitos cristãos creem ter sido a de Pedro. Há estudiosos que discordam.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-nazare",
+     "legenda": "Jesus lê o livro de Isaías na sinagoga de Nazaré.",
+     "ref": "4:16-21",
+     "livro": "LUK"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 4:18-21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O programa de Jesus",
+     "paragrafos": [
+      "Ali Jesus disse para que veio. No começo, todos admiraram as palavras dele (4:22). Depois ele lembrou que Deus também cuidou de estrangeiros, uma viúva de Sidom e Naamã, o sírio (4:25-27). Então quiseram jogá-lo do alto do monte (4:29)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que ele leu e o que ele fez",
+     "colunas": [
+      "Palavra de Isaías",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Boa notícia aos pobres",
+       "“Bem-aventurados sois vós, os pobres”",
+       "(6:20)"
+      ],
+      [
+       "Liberdade aos cativos",
+       "A mulher encurvada foi solta",
+       "(13:12-16)"
+      ],
+      [
+       "Vista aos cegos",
+       "O cego perto de Jericó voltou a ver",
+       "(18:42-43)"
+      ]
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-naim",
+     "legenda": "Jesus devolve o filho à viúva de Naim.",
+     "ref": "7:12-15",
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A viúva de Naim",
+     "paragrafos": [
+      "Ela já tinha perdido o marido e agora enterrava o filho único (7:12). Ninguém pediu nada. Jesus a viu, teve compaixão e disse: “Não chores” (7:13)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mulheres que seguiam Jesus",
+     "paragrafos": [
+      "Maria Madalena, Joana, Susana e muitas outras andavam com Jesus e os doze, e ajudavam com seus bens (8:1-3). Algumas delas estariam depois no túmulo vazio (24:10)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus ora",
+     "paragrafos": [
+      "Lucas mostra Jesus orando no batismo (3:21), antes de escolher os doze (6:12), no monte em que seu rosto mudou (9:28-29) e na cruz (23:34, 46)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 1:35"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jesus fazia de madrugada?",
+       "resposta": "Orava num lugar deserto (1:35)."
+      },
+      {
+       "pergunta": "O que ele disse primeiro ao paralítico?",
+       "resposta": "Filho, os teus pecados estão perdoados (2:5)."
+      },
+      {
+       "pergunta": "Que profeta ele leu em Nazaré?",
+       "resposta": "Isaías (Lucas 4:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os doze",
+   "objetivo": "conhecer os homens que andaram com Jesus.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 10",
+      "Lucas 6"
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "doze"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os doze apóstolos no e-book",
+     "texto": "Um quadro com cada um deles.",
+     "paginas": [
+      "p163"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Simão era revolucionário contra Roma",
+       "A Bíblia só o chama de zelote (10:4). Não conta o passado dele"
+      ],
+      [
+       "Bartolomeu é Natanael",
+       "É uma ideia antiga, porque Filipe trouxe Natanael (João 1:45). O texto não junta os dois nomes"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: uma noite de oração",
+     "paragrafos": [
+      "Antes de escolher, Jesus passou a noite orando (Lucas 6:12-13). Ele chamou pescadores, um cobrador de impostos e um zelote. Gente que não se juntaria sozinha."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 6:12-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Aprendam os doze em grupos de quatro: Pedro, André, Tiago e João. Filipe, Bartolomeu, Tomé e Mateus. Tiago de Alfeu, Tadeu, Simão e Judas Iscariotes. Repitam batendo palmas."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jesus fez antes de escolher os doze?",
+       "resposta": "Orou a noite inteira (Lucas 6:12)."
+      },
+      {
+       "pergunta": "Qual deles cobrava impostos?",
+       "resposta": "Mateus (10:3)."
+      },
+      {
+       "pergunta": "Quais eram irmãos?",
+       "resposta": "Pedro e André, Tiago e João (10:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O sermão no monte",
+   "objetivo": "ouvir o ensino mais conhecido de Jesus.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 5",
+      "Mateus 6",
+      "Mateus 7"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 5:3-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é feliz?",
+     "paragrafos": [
+      "O mundo chama de feliz quem é forte e rico. Jesus começa pelos humildes, pelos que choram e pelos mansos. As bem-aventuranças mostram o caráter de quem pertence ao Reino."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "“Porém eu vos digo”",
+     "colunas": [
+      "Assunto",
+      "O que Jesus ensina",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Homicídio",
+       "A ira também é julgada",
+       "(5:21-22)"
+      ],
+      [
+       "Adultério",
+       "O olhar e o coração contam",
+       "(5:27-28)"
+      ],
+      [
+       "Juramento",
+       "Que o sim seja sim",
+       "(5:33-37)"
+      ],
+      [
+       "Vingança",
+       "Não responder ao mal com mal",
+       "(5:38-39)"
+      ],
+      [
+       "Inimigos",
+       "Amar e orar por eles",
+       "(5:43-44)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cumprir, não apagar",
+     "paragrafos": [
+      "Jesus disse que não veio revogar a Lei, mas cumprir (5:17). Ele vai até a raiz: não basta não matar, é preciso cuidar do ódio."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Três coisas feitas em segredo",
+     "itens": [
+      {
+       "ref": "6:3-4",
+       "titulo": "Dar esmola",
+       "texto": "Sem buscar aplauso."
+      },
+      {
+       "ref": "6:6",
+       "titulo": "Orar",
+       "texto": "Com a porta fechada."
+      },
+      {
+       "ref": "6:17-18",
+       "titulo": "Jejuar",
+       "texto": "Sem cara triste para os outros verem."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 6:9-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A oração do Pai nosso",
+     "paragrafos": [
+      "Primeiro vêm o nome, o Reino e a vontade de Deus. Depois vêm o pão, o perdão e a proteção. É uma oração feita em grupo: “nosso”, “nos”."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-rocha",
+     "legenda": "A casa na rocha fica de pé. A casa na areia cai.",
+     "ref": "7:24-27"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As duas casas",
+     "paragrafos": [
+      "A chuva cai sobre as duas. Os dois homens ouviram as mesmas palavras. A diferença é que um praticou e o outro não (7:24, 26)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O fim do Pai nosso",
+     "texto": "A frase “Porque teu é o Reino, o poder, e a glória” (6:13) está em muitos manuscritos, mas falta nos mais antigos. Por isso algumas Bíblias a põem em nota ou entre colchetes. A nossa a mantém no texto.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "sermao"
+    },
+    {
+     "tipo": "quadro",
+     "id": "painosso"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O Pai nosso e as bem-aventuranças no e-book",
+     "texto": "A oração, frase por frase, e as nove bem-aventuranças.",
+     "paginas": [
+      "p164",
+      "p165",
+      "p166"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O Pai nosso termina em “livra-nos do mal”",
+       "A nossa Bíblia traz também: “Porque teu é o Reino, o poder, e a glória, para sempre” (6:13). Essa parte não está em todas as cópias antigas"
+      ],
+      [
+       "Só o pedido do perdão tem uma explicação depois",
+       "Sim, está em (6:14-15). Quem não perdoa deve levar isso a sério"
+      ],
+      [
+       "A página traz as parábolas de Mateus",
+       "Falta nela a dos talentos, que está em (25:14-30)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jesus veio fazer com a Lei?",
+       "resposta": "Cumprir, e não revogar (5:17)."
+      },
+      {
+       "pergunta": "Com quem se parece quem ouve e pratica?",
+       "resposta": "Com o homem que fez a casa na rocha (7:24)."
+      },
+      {
+       "pergunta": "O que o Pai faz com quem perdoa?",
+       "resposta": "Perdoa também (6:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Com o que o Reino se parece",
+   "objetivo": "aprender com as histórias de Jesus.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 13",
+      "Marcos 4"
+     ],
+     "resto": [
+      "Mateus 11",
+      "Mateus 12"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-semeador",
+     "legenda": "A mesma semente cai em quatro tipos de terra.",
+     "ref": "13:3-8"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As quatro terras",
+     "colunas": [
+      "Terra",
+      "O que acontece",
+      "O que Jesus explica"
+     ],
+     "linhas": [
+      [
+       "Beira do caminho (13:4)",
+       "As aves comem",
+       "Não entende, e o maligno arrebata (13:19)"
+      ],
+      [
+       "Pedregal (13:5-6)",
+       "O sol queima",
+       "Alegria sem raiz (13:20-21)"
+      ],
+      [
+       "Espinhos (13:7)",
+       "A planta é sufocada",
+       "Preocupações e riquezas (13:22)"
+      ],
+      [
+       "Boa terra (13:8)",
+       "Dá fruto",
+       "Ouve e entende (13:23)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Reino dos céus",
+     "paragrafos": [
+      "É a expressão preferida de Mateus. Os outros Evangelhos dizem “reino de Deus”, e Mateus também usa essa forma algumas vezes (12:28; 19:24). As duas falam do governo de Deus, que já chegou com Jesus e ainda vai ser visto por todos."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Parábolas curtas do capítulo 13",
+     "colunas": [
+      "O Reino é como",
+      "A lição"
+     ],
+     "linhas": [
+      [
+       "Trigo e joio juntos (13:24-30)",
+       "O julgamento é de Deus, na hora certa"
+      ],
+      [
+       "Grão de mostarda (13:31-32)",
+       "Começa pequeno e cresce"
+      ],
+      [
+       "Fermento (13:33)",
+       "Age por dentro, em tudo"
+      ],
+      [
+       "Tesouro e pérola (13:44-46)",
+       "Vale mais que tudo"
+      ],
+      [
+       "Rede (13:47-50)",
+       "No fim, haverá separação"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 18:21-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A conta que não fecha",
+     "paragrafos": [
+      "Um servo devia dez mil talentos e foi perdoado. Depois ele prendeu um colega que devia cem denários (18:24, 28, 30). Quem foi muito perdoado precisa perdoar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O patrão generoso",
+     "paragrafos": [
+      "Na vinha, quem trabalhou uma hora recebeu o mesmo que quem trabalhou o dia todo (20:9-12). O patrão não foi injusto com os primeiros. Ele foi bom com os últimos."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quanto valia um denário?",
+     "texto": "O denário era uma moeda romana de prata. Por volta do ano 27 antes de Cristo, um trabalhador sem profissão especial ganhava um por dia. É o mesmo pagamento da parábola da vinha (20:2).",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "parabolas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As parábolas no e-book",
+     "texto": "Uma lista com quarenta parábolas e onde achar cada uma.",
+     "paginas": [
+      "p179"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "São 40 parábolas",
+       "A Bíblia não dá o número. A conta muda, porque uns contam também as comparações curtas"
+      ],
+      [
+       "Os talentos estão em Lucas 19",
+       "Em Lucas 19:12-27 são minas. A dos talentos está em (25:14-30). São parecidas, mas não iguais"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Jesus contava histórias",
+     "paragrafos": [
+      "Os discípulos perguntaram. Jesus respondeu que a eles era dado conhecer os segredos do Reino, e que muitos ouviam sem entender (13:10-13). A parábola abre para quem quer ouvir e fecha para quem não quer."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que é a semente na parábola do semeador?",
+       "resposta": "A palavra do Reino (13:19)."
+      },
+      {
+       "pergunta": "Quantas vezes devemos perdoar?",
+       "resposta": "Até setenta vezes sete (18:22)."
+      },
+      {
+       "pergunta": "Quando o joio será separado?",
+       "resposta": "Na colheita, que é o fim dos tempos (13:39-40)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Mais forte do que tudo",
+   "objetivo": "ver Jesus vencer o mar, o mal, a doença e a morte.",
+   "livro": "MAR",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Marcos 5",
+      "Mateus 8",
+      "Mateus 9"
+     ],
+     "resto": [
+      "Lucas 7",
+      "Lucas 8"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quatro forças vencidas",
+     "colunas": [
+      "O que ameaçava",
+      "O que Jesus fez",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "A tempestade",
+       "Mandou o mar se calar",
+       "(4:35-41)"
+      ],
+      [
+       "Uma legião de demônios",
+       "Libertou o homem",
+       "(5:1-20)"
+      ],
+      [
+       "Doze anos de doença",
+       "A mulher foi curada",
+       "(5:25-34)"
+      ],
+      [
+       "A morte",
+       "Levantou a menina",
+       "(5:35-43)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 4:39-41"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-gadareno",
+     "legenda": "O homem agora está sentado, vestido e em são juízo.",
+     "ref": "5:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O homem das sepulturas",
+     "paragrafos": [
+      "Ninguém conseguia prender aquele homem, e ele se feria com pedras (5:3-5). Depois do encontro com Jesus, ele quis ir junto. Jesus o mandou contar em casa a misericórdia de Deus (5:18-19). Ele foi e falou disso em Decápolis (5:20)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Ao redor do mar da Galileia",
+     "area": [
+      34.8,
+      32.4,
+      36.2,
+      33.5
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Tiro",
+       "em": [
+        35.2,
+        33.27
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Cesareia de Filipe",
+       "em": [
+        35.69,
+        33.25
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Cafarnaum",
+       "em": [
+        35.575,
+        32.88
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Betsaida",
+       "em": [
+        35.63,
+        32.91
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Nazaré",
+       "em": [
+        35.3,
+        32.7
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Gadara",
+       "em": [
+        35.68,
+        32.65
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar exato de Betsaida é discutido. Decápolis ficava quase toda a leste do rio Jordão."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas filhas",
+     "paragrafos": [
+      "A menina tinha doze anos, e a mulher estava doente havia doze anos (5:25, 42). Uma era filha de um homem importante. A outra tinha gastado tudo com médicos. Jesus chamou a mulher de “Filha” (5:34) e tomou a menina pela mão (5:41)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-menina",
+     "legenda": "“Talita cumi”: “Menina, eu te digo, levanta-te.”",
+     "ref": "5:41-42"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Palavras na língua de Jesus",
+     "colunas": [
+      "Palavra",
+      "O que significa",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Talita cumi",
+       "Menina, levanta-te",
+       "(5:41)"
+      ],
+      [
+       "Efatá",
+       "Abre-te",
+       "(7:34)"
+      ],
+      [
+       "Aba",
+       "Pai",
+       "(14:36)"
+      ],
+      [
+       "Eloí, Eloí, lamá sabactâni",
+       "Deus meu, Deus meu, por que me desamparaste?",
+       "(15:34)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Que língua Jesus falava?",
+     "texto": "Os estudiosos concordam que Jesus falava e ensinava muitas vezes em aramaico. É provável que ele também soubesse hebraico e um pouco de grego.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Decápolis",
+     "texto": "O nome quer dizer “dez cidades”. Era um grupo de cidades de cultura grega, quase todas a leste do Jordão. Gadara era uma delas.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um barco daquele tempo",
+     "texto": "Em 1986, a seca baixou a água do mar da Galileia e apareceu um barco antigo. Ele tem uns 8 metros de comprimento e é de perto do tempo de Jesus. Nada indica que Jesus ou os discípulos o tenham usado.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "milagres"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os milagres no e-book",
+     "texto": "Uma lista com trinta e cinco milagres e onde ler.",
+     "paginas": [
+      "p180"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "São 35 milagres",
+       "É a conta dos que são contados um por um. João diz que Jesus fez muitos outros (João 20:30; 21:25)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os discípulos perguntaram depois da tempestade?",
+       "resposta": "Quem é este, que até o vento e o mar lhe obedecem? (4:41)"
+      },
+      {
+       "pergunta": "Quantos anos a mulher esteve doente?",
+       "resposta": "Doze (5:25)."
+      },
+      {
+       "pergunta": "Quantos anos tinha a menina?",
+       "resposta": "Doze (5:42)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Pão, olhos e ouvidos",
+   "objetivo": "ver a compaixão de Jesus pela multidão.",
+   "livro": "MAR",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Marcos 6",
+      "João 5",
+      "João 6"
+     ],
+     "resto": [
+      "Marcos 7",
+      "Marcos 8",
+      "Mateus 14",
+      "Mateus 15"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 6:34"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-paes",
+     "legenda": "Grupos sentados na relva verde, e doze cestos no fim.",
+     "ref": "6:39-43"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas refeições",
+     "paragrafos": [
+      "Na primeira, foram cinco pães para quase cinco mil homens, e sobraram doze cestos (6:38-44). Na segunda, sete pães para quase quatro mil, e sobraram sete cestos (8:5-9). Antes do pão, Jesus teve compaixão da multidão (6:34; 8:2)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que suja a pessoa",
+     "paragrafos": [
+      "Alguns reclamavam de comer sem lavar as mãos do jeito da tradição. Jesus mostrou que o problema vem de dentro, do coração (7:20-23)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quem precisava de ajuda",
+     "itens": [
+      {
+       "ref": "7:24-30",
+       "titulo": "A mãe sirofenícia",
+       "texto": "Uma estrangeira pede pela filha."
+      },
+      {
+       "ref": "7:31-37",
+       "titulo": "O surdo",
+       "texto": "Os ouvidos se abrem, e ele fala bem."
+      },
+      {
+       "ref": "8:22-26",
+       "titulo": "O cego de Betsaida",
+       "texto": "Ele é curado em duas etapas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ver aos poucos",
+     "paragrafos": [
+      "O cego viu primeiro as pessoas “como árvores andando” (8:24). Só depois enxergou bem. Pouco antes, Jesus tinha perguntado aos discípulos: “Vós, tendo olhos, não vedes?” (8:18). Muitos leitores percebem uma ligação: os discípulos também estavam entendendo aos poucos."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O mar da Galileia",
+     "texto": "Na verdade, é um lago de água doce. Tem uns 21 quilômetros de comprimento e 13 de largura. Fica a mais de 200 metros abaixo do nível do mar.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que “sinal”?",
+     "paragrafos": [
+      "Um sinal aponta para algo maior. Em João, cada milagre mostra quem Jesus é. Depois do primeiro, “seus discípulos creram nele” (2:11)."
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os sete sinais",
+     "colunas": [
+      "Sinal",
+      "Lugar",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Água feita vinho",
+       "Caná",
+       "(2:1-11)"
+      ],
+      [
+       "O filho do oficial é curado de longe",
+       "Caná e Cafarnaum",
+       "(4:46-54)"
+      ],
+      [
+       "O homem doente havia 38 anos",
+       "Tanque de Betesda",
+       "(5:1-9)"
+      ],
+      [
+       "Pão para cinco mil homens",
+       "Do outro lado do mar",
+       "(6:1-14)"
+      ],
+      [
+       "Jesus anda sobre o mar",
+       "Mar da Galileia",
+       "(6:16-21)"
+      ],
+      [
+       "O cego de nascença",
+       "Tanque de Siloé",
+       "(9:1-7)"
+      ],
+      [
+       "Lázaro volta a viver",
+       "Betânia",
+       "(11:38-44)"
+      ]
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-betesda",
+     "legenda": "“Levanta-te, toma o teu leito, e anda.”",
+     "ref": "5:8-9",
+     "livro": "JOH"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 5:6-9"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-cego",
+     "legenda": "O homem volta do tanque de Siloé vendo.",
+     "ref": "9:7",
+     "livro": "JOH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Eu era cego, e agora vejo”",
+     "paragrafos": [
+      "Os discípulos queriam saber de quem era a culpa. Jesus disse que não era pecado dele nem dos pais (9:2-3). O homem foi entendendo aos poucos: primeiro falou do “homem chamado Jesus” (9:11), depois disse que era profeta (9:17), e no fim o adorou (9:38)."
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Lugares do livro de João",
+     "area": [
+      34.6,
+      31.4,
+      36.2,
+      33.1
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Caná",
+       "em": [
+        35.34,
+        32.82
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Cafarnaum",
+       "em": [
+        35.575,
+        32.88
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Sicar",
+       "em": [
+        35.29,
+        32.21
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.22,
+        31.78
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Betânia",
+       "em": [
+        35.27,
+        31.77
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar exato de Caná e de Sicar é discutido.",
+     "livro": "JOH"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O tanque de Betesda",
+     "texto": "João fala de cinco entradas cobertas (5:2). Escavações perto da Porta dos Leões, em Jerusalém, acharam ali os restos de dois tanques grandes.",
+     "fontes": [
+      18
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O tanque de Siloé",
+     "texto": "Em 2004, acharam em Jerusalém degraus de um grande tanque do tempo de Jesus. Moedas presas no reboco ajudaram a datar a obra. Ele foi usado até perto do ano 70.",
+     "fontes": [
+      19
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 6:35"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os primeiros temas de Marcos no Panorama Bíblico",
+     "livro": "MAR",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os primeiros temas de Mateus no Panorama Bíblico",
+     "livro": "MAT",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os primeiros temas de Lucas no Panorama Bíblico",
+     "livro": "LUK",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os primeiros temas de João no Panorama Bíblico",
+     "livro": "JOH",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Jesus teve compaixão da multidão?",
+       "resposta": "Porque eram como ovelhas sem pastor (6:34)."
+      },
+      {
+       "pergunta": "Quem é o pão da vida?",
+       "resposta": "Jesus (João 6:35)."
+      },
+      {
+       "pergunta": "Para onde Pedro disse que iria?",
+       "resposta": "Para ninguém mais: só Jesus tem palavras de vida eterna (João 6:68)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Gospel of Matthew",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthew"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gospel of Mark",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gospel of John",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_John"
+  },
+  {
+   "nome": "Wikipédia em inglês, Rylands Library Papyrus P52",
+   "url": "https://en.wikipedia.org/wiki/Rylands_Library_Papyrus_P52"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gospel of Luke",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_Luke"
+  },
+  {
+   "nome": "Wikipédia em inglês, Nativity of Jesus",
+   "url": "https://en.wikipedia.org/wiki/Nativity_of_Jesus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Census of Quirinius",
+   "url": "https://en.wikipedia.org/wiki/Census_of_Quirinius"
+  },
+  {
+   "nome": "Wikipédia em inglês, Herod the Great",
+   "url": "https://en.wikipedia.org/wiki/Herod_the_Great"
+  },
+  {
+   "nome": "Wikipédia em inglês, Samaritans",
+   "url": "https://en.wikipedia.org/wiki/Samaritans"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jacob's Well",
+   "url": "https://en.wikipedia.org/wiki/Jacob%27s_Well"
+  },
+  {
+   "nome": "Wikipédia em inglês, Capernaum",
+   "url": "https://en.wikipedia.org/wiki/Capernaum"
+  },
+  {
+   "nome": "Wikipédia em inglês, Lord's Prayer",
+   "url": "https://en.wikipedia.org/wiki/Lord%27s_Prayer"
+  },
+  {
+   "nome": "Wikipédia em inglês, Denarius",
+   "url": "https://en.wikipedia.org/wiki/Denarius"
+  },
+  {
+   "nome": "Wikipédia em inglês, Language of Jesus",
+   "url": "https://en.wikipedia.org/wiki/Language_of_Jesus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Decapolis",
+   "url": "https://en.wikipedia.org/wiki/Decapolis"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sea of Galilee Boat",
+   "url": "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sea of Galilee",
+   "url": "https://en.wikipedia.org/wiki/Sea_of_Galilee"
+  },
+  {
+   "nome": "Wikipédia em inglês, Pool of Bethesda",
+   "url": "https://en.wikipedia.org/wiki/Pool_of_Bethesda"
+  },
+  {
+   "nome": "Wikipédia em inglês, Pool of Siloam",
+   "url": "https://en.wikipedia.org/wiki/Pool_of_Siloam"
+  }
+ ]
+}

@@ -1,0 +1,2203 @@
+{
+ "paginas": [
+  {
+   "titulo": "O reino se rasga",
+   "objetivo": "entender por que um povo virou dois reinos.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 12",
+      "1 Reis 13",
+      "1 Reis 14",
+      "2 Crônicas 10",
+      "2 Crônicas 11",
+      "2 Crônicas 12"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-capa",
+     "legenda": "Aías rasga a capa em doze pedaços e dá dez a Jeroboão.",
+     "ref": "11:29-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o conselho errado",
+     "paragrafos": [
+      "O povo pede a Roboão que alivie o jugo pesado de Salomão (12:4). Os mais velhos aconselham: seja servo deste povo, e eles o servirão (12:7). Os amigos aconselham o contrário (12:10-11). Roboão fica com os amigos e perde quase todo o reino (12:16-20)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 12:7"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "De quem foi a culpa?",
+     "colunas": [
+      "Causa",
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Salomão",
+       "Seguiu outros deuses, e Deus disse que rasgaria o reino",
+       "(11:9-13)"
+      ],
+      [
+       "Roboão",
+       "Respondeu ao povo com dureza",
+       "(12:13-14)"
+      ],
+      [
+       "Deus",
+       "A mudança vinha dele, para cumprir a sua palavra",
+       "(12:15,24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-bezerros",
+     "legenda": "Jeroboão põe um bezerro de ouro em Betel e outro em Dã.",
+     "ref": "12:28-30"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O pecado de Jeroboão",
+     "paragrafos": [
+      "Ele teve medo de que o povo subisse a Jerusalém e voltasse para Roboão (12:26-27). Então fez deuses mais perto de casa. Usou até as palavras do bezerro do deserto: os deuses que te fizeram subir do Egito (12:28; Êxodo 32:4). Deus lhe tinha prometido uma casa firme, se obedecesse (11:38). Ele não confiou."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 12 a 16",
+     "itens": [
+      {
+       "ref": "12:1-15",
+       "titulo": "O conselho errado",
+       "texto": "O povo pede um jugo mais leve. Roboão despreza os mais velhos e ouve os amigos."
+      },
+      {
+       "ref": "12:16-24",
+       "titulo": "A divisão",
+       "texto": "Dez tribos seguem Jeroboão. Judá fica com a casa de Davi."
+      },
+      {
+       "ref": "12:26-33",
+       "titulo": "Os bezerros de ouro",
+       "texto": "Jeroboão tem medo de que o povo volte a Jerusalém. Põe um bezerro em Betel e outro em Dã."
+      },
+      {
+       "ref": "14:25-28",
+       "titulo": "O ataque do Egito",
+       "texto": "Sisaque leva os tesouros do templo e do palácio."
+      },
+      {
+       "ref": "15:9-15",
+       "titulo": "Asa",
+       "texto": "Um bom rei em Judá. O coração dele foi inteiro com Deus."
+      },
+      {
+       "ref": "16:23-33",
+       "titulo": "Onri e Acabe",
+       "texto": "Onri funda Samaria. Acabe casa com Jezabel e serve a Baal."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois reinos",
+     "colunas": [
+      "",
+      "Reino do norte",
+      "Reino do sul"
+     ],
+     "linhas": [
+      [
+       "Nome",
+       "Israel",
+       "Judá"
+      ],
+      [
+       "Capital",
+       "Siquém e Tirsa no começo, depois Samaria (16:24)",
+       "Jerusalém"
+      ],
+      [
+       "Primeiro rei",
+       "Jeroboão (12:20)",
+       "Roboão (12:17)"
+      ],
+      [
+       "Culto",
+       "Betel e Dã (12:29)",
+       "O templo"
+      ],
+      [
+       "Família real",
+       "Mudou várias vezes, com golpes (16:8-10)",
+       "Quase sempre a de Davi"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os dois reinos",
+     "area": [
+      33.9,
+      31,
+      36.6,
+      33.8
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Dã",
+       "em": [
+        35.652,
+        33.249
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Tirsa",
+       "em": [
+        35.34,
+        32.287
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Samaria",
+       "em": [
+        35.19,
+        32.276
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Siquém",
+       "em": [
+        35.28,
+        32.21
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Betel",
+       "em": [
+        35.22,
+        31.93
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Carmelo",
+       "em": [
+        35.05,
+        32.73
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jezreel",
+       "em": [
+        35.33,
+        32.557
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Berseba",
+       "em": [
+        34.79,
+        31.245
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Sarepta",
+       "em": [
+        35.295,
+        33.457
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "De Betel para o norte ficava Israel. De Jerusalém para o sul ficava Judá. A fronteira mudou de lugar ao longo dos anos."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quantas tribos ficaram com Judá?",
+     "paragrafos": [
+      "Aías fala de uma tribo (11:32). O texto diz que só Judá seguiu a casa de Davi (12:20) e logo depois junta Benjamim (12:21). Os levitas do norte também vieram para Jerusalém, e com eles gente de todas as tribos que queria buscar o SENHOR (2 Crônicas 11:13-16). Judá não era só uma tribo: era uma casa aberta."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Sisaque",
+     "texto": "Os estudiosos em geral o identificam com o faraó Sheshonk I. Ele deixou em Karnak, no Egito, uma lista de cidades. Jerusalém não aparece nela, e há mais de uma explicação para isso. A campanha costuma ser datada de cerca de 925 a.C.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A divisão do reino no e-book",
+     "texto": "Duas páginas mostram os dois reinos, as capitais e o fim de cada um.",
+     "paginas": [
+      "p73",
+      "p74"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Israel teve oito dinastias (famílias de reis)",
+       "Pelo texto, são nove: Jeroboão, Baasa, Zinri, Onri, Jeú, Salum, Menaém, Peca e Oseias (15:27-28; 16:9-10,16-22; 2 Reis 9:6; 15:10,14,25,30)"
+      ],
+      [
+       "A capital do norte era Samaria",
+       "Só depois de Onri (16:24). Antes foram Siquém e Tirza (12:25; 14:17; 15:33)"
+      ],
+      [
+       "As dez tribos foram dispersas",
+       "Muitos foram levados (2 Reis 17:6). Mas ainda havia gente de Efraim, Manassés, Aser e Zebulom na terra no tempo de Ezequias (2 Crônicas 30:10-11,18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a divisão",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dois alunos leem os dois conselhos dados a Roboão (12:7,10-11). A turma vota e explica o voto. Pergunte: a quem eu peço conselho? Como sei se a pessoa me diz a verdade ou só o que eu quero ouvir?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que conselho Roboão seguiu?",
+       "resposta": "O dos amigos, que mandaram ser duro (12:8,13-14)."
+      },
+      {
+       "pergunta": "Onde ficaram os bezerros de ouro?",
+       "resposta": "Em Betel e em Dã (12:29)."
+      },
+      {
+       "pergunta": "Quem foi o primeiro rei do norte?",
+       "resposta": "Jeroboão (12:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Reis contra reis",
+   "objetivo": "seguir as duas listas de reis sem se perder.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 15",
+      "1 Reis 16",
+      "2 Crônicas 13",
+      "2 Crônicas 14",
+      "2 Crônicas 15",
+      "2 Crônicas 16"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os primeiros reis",
+     "colunas": [
+      "Rei",
+      "Reino",
+      "Tempo"
+     ],
+     "linhas": [
+      [
+       "Jeroboão",
+       "Israel",
+       "22 anos (14:20)"
+      ],
+      [
+       "Nadabe",
+       "Israel",
+       "2 anos (15:25)"
+      ],
+      [
+       "Baasa",
+       "Israel",
+       "24 anos (15:33)"
+      ],
+      [
+       "Elá",
+       "Israel",
+       "2 anos (16:8)"
+      ],
+      [
+       "Zinri",
+       "Israel",
+       "7 dias (16:15)"
+      ],
+      [
+       "Onri",
+       "Israel",
+       "12 anos (16:23)"
+      ],
+      [
+       "Acabe",
+       "Israel",
+       "22 anos (16:29)"
+      ],
+      [
+       "Roboão",
+       "Judá",
+       "17 anos (14:21)"
+      ],
+      [
+       "Abião",
+       "Judá",
+       "3 anos (15:2)"
+      ],
+      [
+       "Asa",
+       "Judá",
+       "41 anos (15:10)"
+      ],
+      [
+       "Josafá",
+       "Judá",
+       "25 anos (22:42)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como o livro mede um rei",
+     "paragrafos": [
+      "O livro quase não fala de riqueza nem de batalhas. A pergunta é sempre a mesma: fez o que era correto aos olhos do SENHOR? (15:11,26,34). Onri foi um rei importante e fundou Samaria. A Bíblia lhe dá poucos versículos (16:23-28)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Onri nas pedras antigas",
+     "texto": "A Estela de Mesa, de Moabe, chama Onri de rei de Israel. Os assírios chamavam o reino do norte de “casa de Onri”.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Asa",
+     "paragrafos": [
+      "Asa enfrentou um exército enorme e orou: SENHOR, ajuda-nos, porque em ti nos apoiamos (2 Crônicas 14:11). Venceu. Anos depois, diante de um inimigo menor, comprou a ajuda da Síria com a prata do templo (2 Crônicas 16:2-3). Um profeta lhe disse:"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 16:9"
+    },
+    {
+     "tipo": "quadro",
+     "id": "reis-israel"
+    },
+    {
+     "tipo": "quadro",
+     "id": "reis-juda"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os reis em ordem, no e-book",
+     "texto": "A página põe os reis dos dois reinos lado a lado, com datas aproximadas.",
+     "paginas": [
+      "p75"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Zedequias: 597 a 567",
+       "É um erro de escrita. Ele reinou onze anos (2 Reis 24:18), até a queda de Jerusalém, por volta de 586"
+      ],
+      [
+       "Israel teve “O dinastias”",
+       "Faltou o número na página. Pelo texto, são nove famílias"
+      ],
+      [
+       "Cada rei tem uma data certa",
+       "A Bíblia dá os anos de cada reinado, e não datas do nosso calendário. As datas são contas dos estudiosos"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para que servem tantos reis?",
+     "paragrafos": [
+      "A lista mostra uma coisa simples: homem nenhum deu conta. Uns começaram bem e acabaram mal. Mas a família de Davi continuou, por causa da promessa (15:4). O rei que Israel precisava ainda ia nascer."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/1KI",
+       "nome": "1 Reis, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/2KI",
+       "nome": "2 Reis, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/2CH",
+       "nome": "2 Crônicas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/1KI",
+       "nome": "Mapa de 1 Reis",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/2KI",
+       "nome": "Mapa de 2 Reis",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/2CH",
+       "nome": "Mapa de 2 Crônicas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o livro pergunta sobre cada rei?",
+       "resposta": "Se fez o que era correto aos olhos do SENHOR (15:11,26)."
+      },
+      {
+       "pergunta": "Quem fundou Samaria?",
+       "resposta": "Onri (16:23-24)."
+      },
+      {
+       "pergunta": "Por que a família de Davi continuou?",
+       "resposta": "Por amor de Davi e pela promessa de Deus (15:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O Deus que responde",
+   "objetivo": "estar com Elias na seca e no Carmelo.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 17",
+      "1 Reis 18"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era Acabe",
+     "paragrafos": [
+      "Acabe, filho de Onri, se casou com Jezabel, filha do rei dos sidônios, e fez um templo para Baal em Samaria (16:31-32). Muitos povos vizinhos pensavam que Baal mandava a chuva. É nesse tempo que Elias diz: não vai haver nem orvalho, a não ser pela minha palavra (17:1)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 17 a 22",
+     "itens": [
+      {
+       "ref": "17:1-6",
+       "titulo": "A seca e os corvos",
+       "texto": "Elias anuncia que não vai chover. Deus o sustenta junto a um ribeiro."
+      },
+      {
+       "ref": "17:8-24",
+       "titulo": "A viúva de Sarepta",
+       "texto": "A farinha e o azeite não acabam. O filho dela volta a viver."
+      },
+      {
+       "ref": "18",
+       "titulo": "O monte Carmelo",
+       "texto": "Dois altares, dois sacrifícios. O Deus que responder com fogo é Deus."
+      },
+      {
+       "ref": "19:1-8",
+       "titulo": "O cansaço",
+       "texto": "Ameaçado por Jezabel, Elias foge e pede para morrer. Um anjo lhe dá pão e água."
+      },
+      {
+       "ref": "19:9-18",
+       "titulo": "Horebe",
+       "texto": "Vento, terremoto e fogo passam. Depois vem uma voz suave."
+      },
+      {
+       "ref": "19:19-21",
+       "titulo": "Eliseu",
+       "texto": "Elias lança o manto sobre quem vai continuar a obra."
+      },
+      {
+       "ref": "21",
+       "titulo": "A vinha de Nabote",
+       "texto": "Jezabel manda matar um homem inocente por um pedaço de terra."
+      },
+      {
+       "ref": "22",
+       "titulo": "A morte de Acabe",
+       "texto": "O profeta Micaías diz a verdade sozinho. Acabe se disfarça, mas é atingido."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-corvos",
+     "legenda": "Os corvos levam pão e carne a Elias, junto ao ribeiro.",
+     "ref": "17:5-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a viúva de fora",
+     "paragrafos": [
+      "Quando o ribeiro seca, Deus manda Elias a Sarepta, na terra dos sidônios, a terra de Jezabel (17:9). Uma viúva pobre divide o último pão. A farinha e o azeite não acabam (17:14-16). Jesus lembrou que Elias foi enviado a uma estrangeira (Lucas 4:25-26)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-carmelo",
+     "legenda": "O fogo do SENHOR cai e consome a oferta, a lenha, as pedras e a água.",
+     "ref": "18:36-39"
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 18:21"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois lados no monte",
+     "colunas": [
+      "Profetas de Baal",
+      "Elias"
+     ],
+     "linhas": [
+      [
+       "Quatrocentos e cinquenta homens (18:22)",
+       "Um só (18:22)"
+      ],
+      [
+       "Gritam da manhã ao meio-dia (18:26)",
+       "Faz uma oração curta (18:36-37)"
+      ],
+      [
+       "Pulam e se cortam (18:26,28)",
+       "Conserta o altar com doze pedras (18:30-32)"
+      ],
+      [
+       "Ninguém responde (18:29)",
+       "Cai fogo do SENHOR (18:38)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A chuva",
+     "paragrafos": [
+      "Depois do fogo, Elias se curva e ora. Manda o servo olhar para o mar sete vezes. Na sétima, sobe uma nuvem pequena, do tamanho da mão de um homem (18:42-44). Tiago usa esta oração como exemplo e lembra que Elias era gente como nós (Tiago 5:17-18)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Elias",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (18:21) e deixe um minuto de silêncio, porque o povo não respondeu nada. Depois pergunte: entre que duas coisas eu tenho ficado parado?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem alimentou Elias junto ao ribeiro?",
+       "resposta": "Os corvos, por ordem de Deus (17:4-6)."
+      },
+      {
+       "pergunta": "Que pergunta Elias fez ao povo?",
+       "resposta": "Até quando hesitareis entre dois pensamentos? (18:21)."
+      },
+      {
+       "pergunta": "O que o povo disse quando caiu o fogo?",
+       "resposta": "O SENHOR é o Deus! (18:39)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Uma voz suave",
+   "objetivo": "ver Deus cuidar do profeta cansado e julgar o rei injusto.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "1 Reis 19",
+      "1 Reis 20",
+      "1 Reis 21",
+      "1 Reis 22"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-horebe",
+     "legenda": "Na porta da caverna, Elias cobre o rosto ao ouvir a voz suave.",
+     "ref": "19:12-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus cuida de um profeta cansado",
+     "paragrafos": [
+      "Logo depois da grande vitória, Elias desanima. Deus não começa com uma bronca. Dá sono, comida e água (19:5-8). Depois faz uma pergunta, ouve a resposta e lhe dá trabalho e companhia (19:15-18). Elias pensava estar só. Havia sete mil fiéis (19:18)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Reis 19:18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: eu só restei?",
+     "paragrafos": [
+      "Elias diz duas vezes que ficou sozinho (19:10,14). Deus responde que ainda há sete mil (19:18). Ele também lhe dá um companheiro, Eliseu (19:19-21). O cansaço diminui o que a gente enxerga."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "1KI-nabote",
+     "legenda": "Nabote não vende a vinha, porque é herança de seus pais.",
+     "ref": "21:1-3"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A vinha de Nabote",
+     "itens": [
+      {
+       "ref": "21:3",
+       "titulo": "O não",
+       "texto": "A terra era herança da família. A lei protegia isso (Levítico 25:23)."
+      },
+      {
+       "ref": "21:8-10",
+       "titulo": "A carta",
+       "texto": "Jezabel usa o selo do rei e arranja testemunhas falsas."
+      },
+      {
+       "ref": "21:13",
+       "titulo": "A morte",
+       "texto": "Nabote é apedrejado."
+      },
+      {
+       "ref": "21:19",
+       "titulo": "A palavra",
+       "texto": "Elias encontra Acabe na vinha: mataste e também tomaste posse?"
+      },
+      {
+       "ref": "21:27-29",
+       "titulo": "O arrependimento",
+       "texto": "Acabe se humilha, e Deus adia o castigo."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A flecha sem alvo",
+     "paragrafos": [
+      "Quatrocentos profetas prometem vitória. Só Micaías fala a verdade, e vai preso (22:6,17,26-27). Acabe se disfarça para não ser atingido. Um homem atira ao acaso e acerta entre as juntas da armadura (22:30,34). O texto diz que se cumpriu a palavra do SENHOR (22:38)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Acabe numa pedra assíria",
+     "texto": "Um monólito assírio achado em 1861 em Kurkh, na atual Turquia, conta uma batalha contra uma aliança de reis. Um deles é lido como Acabe de Israel, com muitos carros de guerra. A Bíblia não fala dessa batalha. Alguns estudiosos discordam da leitura do nome. A pedra está no Museu Britânico.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A casa de marfim",
+     "texto": "O livro diz que Acabe fez uma casa de marfim (22:39). Nas escavações de Samaria foram achados pedaços de marfim esculpido. Alguns estudiosos os ligam a esse palácio.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim de Acabe",
+     "livro": "1KI",
+     "parte": "temas",
+     "itens": [
+      8
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Elias unge Eliseu",
+       "Deus mandou ungir (19:16). O que o texto conta é que Elias lançou o manto sobre ele (19:19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: o que eu faria se quisessem tomar algo do meu vizinho com mentira? Quem na nossa cidade está no lugar de Nabote? Ore por eles e pense em uma ajuda possível."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde estava o SENHOR: no vento, no terremoto ou no fogo?",
+       "resposta": "Em nenhum deles. Depois veio uma voz suave (19:11-12)."
+      },
+      {
+       "pergunta": "Por que Nabote não vendeu a vinha?",
+       "resposta": "Era herança dos pais (21:3)."
+      },
+      {
+       "pergunta": "Quantos não se curvaram a Baal?",
+       "resposta": "Sete mil (19:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A batalha é de Deus",
+   "objetivo": "aprender com Josafá e com os erros dele.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Crônicas 17",
+      "2 Crônicas 18",
+      "2 Crônicas 19",
+      "2 Crônicas 20"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a lei nas cidades",
+     "paragrafos": [
+      "Josafá mandou levitas e sacerdotes com o livro da lei por todas as cidades de Judá, para ensinar o povo (17:7-9). Também pôs juízes e lhes disse que julgavam no lugar de Deus, e não de homens (19:5-7)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 20:12"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O dia em que o coral foi na frente",
+     "itens": [
+      {
+       "ref": "20:3",
+       "titulo": "O medo",
+       "texto": "Josafá tem medo e busca o SENHOR com jejum."
+      },
+      {
+       "ref": "20:13",
+       "titulo": "A família toda",
+       "texto": "Homens, mulheres e crianças ficam diante de Deus."
+      },
+      {
+       "ref": "20:15",
+       "titulo": "A resposta",
+       "texto": "“a batalha não é vossa, mas sim, de Deus.”"
+      },
+      {
+       "ref": "20:21",
+       "titulo": "Os cantores",
+       "texto": "Eles saem diante do exército, louvando."
+      },
+      {
+       "ref": "20:24-26",
+       "titulo": "O vale",
+       "texto": "Quando chegam, não há mais com quem lutar."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-cantores",
+     "legenda": "Os cantores vão à frente do exército.",
+     "ref": "20:21-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O erro de Josafá",
+     "paragrafos": [
+      "Ele se aliou a Acabe e quase morreu na guerra (18:1,31). Um profeta o repreendeu (19:2). Depois se juntou ao filho de Acabe, e os navios se quebraram (20:35-37). E o filho de Josafá se casou com a filha de Acabe (21:6). Essa aliança ia custar muito sangue."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre os primeiros reis de Judá",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Ensine a oração de Josafá em três partes: não temos força, não sabemos o que fazer, os nossos olhos estão em ti (20:12). Cada um completa em silêncio com o seu problema."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Josafá fez quando teve medo?",
+       "resposta": "Buscou o SENHOR e proclamou jejum (20:3)."
+      },
+      {
+       "pergunta": "Quem foi na frente do exército?",
+       "resposta": "Os cantores (20:21)."
+      },
+      {
+       "pergunta": "De quem era a batalha?",
+       "resposta": "De Deus (20:15)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O manto de Elias",
+   "objetivo": "acompanhar a passagem de Elias para Eliseu.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 1",
+      "2 Reis 2",
+      "2 Reis 3",
+      "2 Reis 4"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-carro",
+     "legenda": "Elias sobe ao céu, e Eliseu fica com o manto.",
+     "ref": "2:11-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois finais tristes",
+     "paragrafos": [
+      "O livro continua a história sem parar. O reino do norte cai diante da Assíria (17:6). Mais de cem anos depois, o reino do sul cai diante da Babilônia (25:8-11).",
+      "No caminho há muita bondade: uma viúva sai das dívidas, um general é curado, dois reis levam o povo de volta a Deus. E a última cena é uma mesa posta para um rei preso (25:27-30)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 17:13"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Eliseu",
+       "(1:1-8:15)",
+       "A sucessão de Elias e os milagres"
+      ],
+      [
+       "Até a queda do norte",
+       "(8:16-17:41)",
+       "Reis dos dois reinos e o fim de Samaria"
+      ],
+      [
+       "Só Judá",
+       "(18:1-25:30)",
+       "Ezequias, Josias e o fim de Jerusalém"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A explicação do próprio livro",
+     "paragrafos": [
+      "O capítulo 17 para a história e explica por que o norte caiu. O povo temeu outros deuses (17:7). Deus avisou por todos os profetas, e ninguém ouviu (17:13-14)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz. A tradição judaica atribui Reis a Jeremias. A primeira parte da história está em 1 Reis, e os dois eram um livro só.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Um livro escrito no exílio?",
+     "texto": "O último fato contado é a saída do rei Joaquim da prisão, na Babilônia. Por isso muitos estudiosos pensam que a forma final é desse tempo, em meados do século 6 a.C.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 2:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: porção dobrada",
+     "paragrafos": [
+      "Na lei, o filho mais velho recebia uma porção dobrada da herança (Deuteronômio 21:17). Eliseu pede para ser o herdeiro do ministério, e não para ser maior do que Elias."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-azeite",
+     "legenda": "O azeite da viúva enche todos os vasos.",
+     "ref": "4:3-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a mulher de Suném",
+     "paragrafos": [
+      "Ela prepara um quarto com cama, mesa, cadeira e candelabro para o profeta (4:10). Recebe um filho, e ele morre (4:16-20). Ela não desiste e vai até Eliseu (4:22-30). Eliseu fecha a porta e ora, e o menino abre os olhos (4:33-35)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Mesa, rei de Moabe",
+     "texto": "O capítulo 3 fala da revolta do rei de Moabe (3:4-5). Uma pedra escrita em nome desse rei foi achada em 1868 em Dibom, na atual Jordânia. Ela conta a mesma revolta do ponto de vista dele, com diferenças. Está no Museu do Louvre, em Paris.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "2 Reis no Panorama Bíblico",
+     "livro": "2KI",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Elias, Eliseu e Moabe",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Elias foi levado com carros e cavalos de fogo",
+       "O carro de fogo separou os dois, e Elias subiu ao céu num turbilhão (2:11)"
+      ],
+      [
+       "O livro cobre uns 300 anos",
+       "Da morte de Acabe até a saída de Joaquim da prisão são perto de 290 anos, pelas contas dos estudiosos"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Eliseu pediu?",
+       "resposta": "Porção dobrada do espírito de Elias (2:9)."
+      },
+      {
+       "pergunta": "O que a viúva tinha em casa?",
+       "resposta": "Só uma botija de azeite (4:2)."
+      },
+      {
+       "pergunta": "Como Elias subiu ao céu?",
+       "resposta": "Num turbilhão (2:11)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Olhos abertos",
+   "objetivo": "ver a graça de Deus passar as fronteiras.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 5",
+      "2 Reis 6",
+      "2 Reis 7",
+      "2 Reis 8"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 8",
+     "itens": [
+      {
+       "ref": "2:1-15",
+       "titulo": "A despedida de Elias",
+       "texto": "Eliseu pede porção dobrada do espírito de Elias e recolhe o manto."
+      },
+      {
+       "ref": "4:1-7",
+       "titulo": "O azeite da viúva",
+       "texto": "Ela tem só uma botija. O azeite para quando acabam os vasos."
+      },
+      {
+       "ref": "4:8-37",
+       "titulo": "A mulher de Suném",
+       "texto": "Ela prepara um quarto para o profeta. O filho dela morre e volta a viver."
+      },
+      {
+       "ref": "4:42-44",
+       "titulo": "Vinte pães para cem",
+       "texto": "Todos comem, e ainda sobra."
+      },
+      {
+       "ref": "5",
+       "titulo": "Naamã",
+       "texto": "Um general estrangeiro é curado da lepra no Jordão."
+      },
+      {
+       "ref": "6:1-7",
+       "titulo": "O machado",
+       "texto": "O ferro emprestado flutua."
+      },
+      {
+       "ref": "6:8-23",
+       "titulo": "Olhos abertos",
+       "texto": "O servo vê o monte cheio de carros de fogo. Os inimigos recebem comida e vão embora."
+      },
+      {
+       "ref": "6:24-7:20",
+       "titulo": "O fim da fome",
+       "texto": "Quatro leprosos descobrem o acampamento vazio e dão a boa notícia."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-azeite",
+     "legenda": "A viúva enche os vasos emprestados pelos vizinhos.",
+     "ref": "4:3-6"
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-naama",
+     "legenda": "Naamã mergulha sete vezes no Jordão.",
+     "ref": "5:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem ajudou Naamã",
+     "paragrafos": [
+      "O general era importante, mas quem apontou o caminho foi uma menina levada como cativa (5:2-3). E quem o convenceu a obedecer foram os seus servos (5:13). O rei de Israel só ficou com medo (5:7)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Elias e Eliseu",
+     "colunas": [
+      "",
+      "Elias",
+      "Eliseu"
+     ],
+     "linhas": [
+      [
+       "Onde aparece mais",
+       "Diante dos reis (1 Reis 18:17)",
+       "Nas casas e com os discípulos (4:1) e (6:1)"
+      ],
+      [
+       "A viúva",
+       "Farinha e azeite em Sarepta (1 Reis 17:14-16)",
+       "Azeite para pagar a dívida (4:7)"
+      ],
+      [
+       "O filho que volta a viver",
+       "O da viúva (1 Reis 17:22)",
+       "O da mulher de Suném (4:35)"
+      ],
+      [
+       "O Jordão",
+       "Abre com o manto (2:8)",
+       "Abre com o mesmo manto (2:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 6:16"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 5:15"
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-fogo",
+     "legenda": "O servo vê o monte cheio de cavalos e carros de fogo.",
+     "ref": "6:15-17"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 6:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: pão para o inimigo",
+     "paragrafos": [
+      "Os soldados sírios, sem enxergar, são levados até Samaria. O rei quer matá-los. Eliseu manda servir pão e água. Eles comem e voltam para casa (6:18-23). E as tropas não vieram mais."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro leprosos com uma boa notícia",
+     "paragrafos": [
+      "No cerco de Samaria, quatro leprosos acham o acampamento inimigo vazio. Comem, guardam coisas e depois dizem: não estamos fazendo bem, hoje é dia de boa notícia e nós calamos (7:3-9). É uma boa figura de quem fala de Jesus: um faminto que mostra a outro onde há pão."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "eliseu"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os milagres de Eliseu no e-book",
+     "texto": "Uma tabela com quatorze milagres e onde ler cada um.",
+     "paginas": [
+      "p79"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler a tabela",
+     "paragrafos": [
+      "A Bíblia não numera os milagres de Eliseu. Quatorze é a conta desta página, e outros autores contam de outro jeito. Confira cada um no texto."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Naamã",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Conte a história de Naamã pelos pequenos: a menina cativa (5:2-3), o mensageiro (5:10) e os servos (5:13). Pergunte: qual ajuda pequena eu posso dar esta semana?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem falou do profeta à mulher de Naamã?",
+       "resposta": "Uma menina levada cativa de Israel (5:2-3)."
+      },
+      {
+       "pergunta": "Quantas vezes Naamã mergulhou?",
+       "resposta": "Sete (5:14)."
+      },
+      {
+       "pergunta": "O que Eliseu mandou dar aos inimigos?",
+       "resposta": "Pão e água (6:22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O menino escondido",
+   "objetivo": "ver como a família de Davi quase acabou.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 9",
+      "2 Reis 10",
+      "2 Reis 11",
+      "2 Reis 12",
+      "2 Reis 13",
+      "2 Crônicas 21",
+      "2 Crônicas 22",
+      "2 Crônicas 23",
+      "2 Crônicas 24"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Jeú",
+     "paragrafos": [
+      "Um discípulo de Eliseu unge Jeú, para dar fim à casa de Acabe (9:6-8). Ele acaba com o culto de Baal (10:28), mas conserva os bezerros de ouro (10:29,31). Oseias, mais tarde, fala do sangue derramado em Jezreel (Oseias 1:4). Obedecer pela metade também é registrado."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-joas",
+     "legenda": "Joiada põe a coroa no menino, e o povo bate palmas.",
+     "ref": "11:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Seis anos dentro do templo",
+     "paragrafos": [
+      "Atalia, filha de Acabe, manda matar toda a família real de Judá (11:1). Uma tia esconde o bebê Joás no templo (11:2-3). Aos sete anos, ele é coroado (11:12,21). Se Joás tivesse morrido, a promessa feita a Davi pararia ali. Uma mulher corajosa e um sacerdote fiel guardaram a linhagem."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 21:7"
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-cofre",
+     "legenda": "O povo traz as ofertas para consertar o templo.",
+     "ref": "24:8-11",
+     "livro": "2CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Joás esqueceu",
+     "paragrafos": [
+      "Enquanto Joiada viveu, Joás andou bem (24:2). Depois ouviu maus conselhos e mandou matar Zacarias, filho do homem que o salvou (24:17-22). Jesus lembrou esta morte (Mateus 23:35; Lucas 11:51)."
+     ],
+     "livro": "2CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A flecha de Eliseu",
+     "paragrafos": [
+      "Já doente, Eliseu manda o rei Joás de Israel ferir a terra com as flechas. Ele bate só três vezes e para (13:14-19). Pouca fé, vitória curta. Mesmo assim, Deus teve compaixão por causa do pacto com Abraão, Isaque e Jacó (13:23)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois reis com o mesmo nome",
+     "paragrafos": [
+      "Há um Joás em Judá, o menino escondido (11:21), e um Joás em Israel, que visitou Eliseu (13:10,14). Há também dois Jeorões na mesma época (8:16). Olhe sempre de qual reino o texto fala."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre os ossos de Eliseu",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem escondeu Joás?",
+       "resposta": "Jeoseba, a tia dele (11:2)."
+      },
+      {
+       "pergunta": "Quantos anos ele tinha quando começou a reinar?",
+       "resposta": "Sete (11:21)."
+      },
+      {
+       "pergunta": "Jeú acabou com toda a idolatria?",
+       "resposta": "Não. Ele ficou com os bezerros de ouro (10:29)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O perigo do sucesso",
+   "objetivo": "aprender com Uzias, Jotão e Acaz.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Crônicas 25",
+      "2 Crônicas 26",
+      "2 Crônicas 27",
+      "2 Crônicas 28",
+      "2 Reis 14",
+      "2 Reis 15",
+      "2 Reis 16"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 10 a 28",
+     "itens": [
+      {
+       "ref": "10-12",
+       "titulo": "Roboão",
+       "texto": "Perde dez tribos. Quando se humilha, Deus alivia o castigo (12:7)."
+      },
+      {
+       "ref": "14-16",
+       "titulo": "Asa",
+       "texto": "Clama a Deus contra um grande exército e vence. No fim da vida, confia na Síria e nos médicos, e não em Deus."
+      },
+      {
+       "ref": "17-20",
+       "titulo": "Josafá",
+       "texto": "Manda ensinar a lei de cidade em cidade (17:9) e vence uma guerra cantando."
+      },
+      {
+       "ref": "22-24",
+       "titulo": "Joás",
+       "texto": "É salvo ainda bebê e conserta o templo. Depois que Joiada morre, abandona a Deus."
+      },
+      {
+       "ref": "26",
+       "titulo": "Uzias",
+       "texto": "Prospera, mas fica orgulhoso e entra no templo para queimar incenso."
+      },
+      {
+       "ref": "28",
+       "titulo": "Acaz",
+       "texto": "Fecha as portas do templo (28:24)."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-uzias",
+     "legenda": "Uzias entra no templo com o incenso, e a lepra aparece na testa.",
+     "ref": "26:16-20"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 26:16"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Começo e fim",
+     "colunas": [
+      "Rei",
+      "Como começou",
+      "Como terminou"
+     ],
+     "linhas": [
+      [
+       "Asa",
+       "Confiou em Deus (14:11)",
+       "Não buscou a Deus na doença (16:12)"
+      ],
+      [
+       "Joás",
+       "Consertou o templo (24:4)",
+       "Mandou matar o filho de quem o salvou (24:20-22)"
+      ],
+      [
+       "Uzias",
+       "Buscou a Deus (26:5)",
+       "O orgulho o derrubou (26:16)"
+      ],
+      [
+       "Manassés",
+       "Fez pior que as nações (33:9)",
+       "Humilhou-se e voltou (33:12-13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Lugares do livro",
+     "area": [
+      34.2,
+      31,
+      36.2,
+      33
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gibeão",
+       "em": [
+        35.185,
+        31.85
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Maressa (Asa)",
+       "em": [
+        34.9,
+        31.593
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "En-Gedi",
+       "em": [
+        35.388,
+        31.46
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Tecoa (Josafá)",
+       "em": [
+        35.21,
+        31.636
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Megido (Josias)",
+       "em": [
+        35.18,
+        32.585
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. O exército veio contra Josafá por En-Gedi (20:2), e ele saiu para o deserto de Tecoa (20:20)."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O sepulcro de Uzias",
+     "texto": "Em 1931 foi identificada em Jerusalém uma placa de pedra que diz que para ali foram levados os ossos de Uzias, rei de Judá, e que não se deve abrir. A letra é do século 1 d.C., uns 700 anos depois do rei.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "No norte, dinheiro e injustiça",
+     "paragrafos": [
+      "Jeroboão II reinou quarenta e um anos e recuperou terras (2 Reis 14:23-25). O texto cita Jonas, que anunciou isso (2 Reis 14:25). Foi um tempo rico, mas Amós e Oseias mostraram o que havia por baixo: pobres pisados e outros deuses (Amós 8:4-6; Oseias 4:1-2)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Acaz fecha a porta",
+     "paragrafos": [
+      "Acaz pede socorro à Assíria em vez de confiar em Deus (2 Reis 16:7-8). Copia um altar de Damasco (2 Reis 16:10-11), queima um filho no fogo (2 Reis 16:3) e fecha as portas do templo (28:24). É a ele que Isaías dá o sinal do Emanuel (Isaías 7:10-14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma luz em Samaria",
+     "paragrafos": [
+      "Os homens do norte trazem duzentos mil cativos de Judá. O profeta Obede diz que são irmãos. Então vestem os que estavam nus, dão comida, passam óleo nas feridas, põem os fracos em jumentos e os levam a Jericó (28:8-15). Quem conhece a parábola do bom samaritano reconhece a cena (Lucas 10:33-34)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre os reis que se perderam",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (26:5) e (26:16). Pergunte: o que protegia Uzias no começo? Por que ficar forte é perigoso? Quem tem liberdade para me corrigir?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Até quando Uzias prosperou?",
+       "resposta": "Nos dias em que buscou ao SENHOR (26:5)."
+      },
+      {
+       "pergunta": "Quem ajudou os cativos de Judá?",
+       "resposta": "Homens de Efraim, no reino do norte (28:12-15)."
+      },
+      {
+       "pergunta": "A quem Acaz pediu socorro?",
+       "resposta": "Ao rei da Assíria (2 Reis 16:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O fim de Samaria",
+   "objetivo": "entender por que o reino do norte caiu.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 17"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 17:13-14"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 9 a 17",
+     "itens": [
+      {
+       "ref": "9-10",
+       "titulo": "Jeú",
+       "texto": "Ele derruba a casa de Acabe e o culto de Baal, mas mantém os bezerros de ouro (10:29)."
+      },
+      {
+       "ref": "11",
+       "titulo": "O menino escondido",
+       "texto": "Atalia manda matar a família real. Joás é escondido no templo por seis anos (11:2-3)."
+      },
+      {
+       "ref": "12",
+       "titulo": "O conserto do templo",
+       "texto": "Joás e o sacerdote Joiada juntam ofertas num cofre (12:9)."
+      },
+      {
+       "ref": "14:23-29",
+       "titulo": "Jeroboão II",
+       "texto": "O reino do norte cresce. O texto cita o profeta Jonas (14:25)."
+      },
+      {
+       "ref": "15",
+       "titulo": "Golpe atrás de golpe",
+       "texto": "Quatro reis de Israel são mortos por quem toma o lugar deles."
+      },
+      {
+       "ref": "17",
+       "titulo": "O fim de Samaria",
+       "texto": "Depois de três anos de cerco, a cidade cai, e o povo é levado."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os últimos reis de Israel",
+     "colunas": [
+      "Rei",
+      "Tempo",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Acazias",
+       "2 anos",
+       "(1 Reis 22:51)"
+      ],
+      [
+       "Jorão",
+       "12 anos",
+       "(3:1)"
+      ],
+      [
+       "Jeú",
+       "28 anos",
+       "(10:36)"
+      ],
+      [
+       "Jeoacaz",
+       "17 anos",
+       "(13:1)"
+      ],
+      [
+       "Joás",
+       "16 anos",
+       "(13:10)"
+      ],
+      [
+       "Jeroboão II",
+       "41 anos",
+       "(14:23)"
+      ],
+      [
+       "Zacarias",
+       "6 meses",
+       "(15:8)"
+      ],
+      [
+       "Salum",
+       "1 mês",
+       "(15:13)"
+      ],
+      [
+       "Menaém",
+       "10 anos",
+       "(15:17)"
+      ],
+      [
+       "Pecaías",
+       "2 anos",
+       "(15:23)"
+      ],
+      [
+       "Peca",
+       "20 anos",
+       "(15:27)"
+      ],
+      [
+       "Oseias",
+       "9 anos",
+       "(17:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Atenção às contas",
+     "paragrafos": [
+      "Somar os anos de todos os reis não dá uma conta certa entre os dois reinos. Uma explicação comum é que alguns pais e filhos reinaram juntos por um tempo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O retrato de um rei de Israel",
+     "texto": "O Obelisco Negro, achado em 1846 em Nimrud, no atual Iraque, mostra um rei curvado diante do rei da Assíria. A legenda costuma ser lida como Jeú. Alguns estudiosos discordam. É considerada a única imagem antiga conhecida de um rei de Israel ou de Judá. Está no Museu Britânico.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os levados de Samaria",
+     "texto": "A queda de Samaria é datada de cerca de 722 a.C. O rei assírio Sargão II escreveu que levou 27.290 pessoas. Muitas outras ficaram na terra.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De onde vieram os samaritanos",
+     "paragrafos": [
+      "A Assíria trouxe outros povos para morar em Samaria (17:24). Eles temiam ao SENHOR e serviam também aos seus deuses (17:33). Séculos depois, judeus e samaritanos não se davam (João 4:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A explicação do livro",
+     "paragrafos": [
+      "O texto não culpa só a força da Assíria. O povo esqueceu quem o tirou do Egito, seguiu os costumes das nações, fez os dois bezerros, serviu a Baal e queimou filhos no fogo (17:7-17). Deus avisou por todos os profetas. Duzentos anos de aviso são paciência, e não demora."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que aconteceu com as dez tribos?",
+     "paragrafos": [
+      "Muitos foram levados para a Assíria e a Média (17:6). Outros ficaram, e outros já tinham ido para Judá (2 Crônicas 15:9; 30:11). No tempo de Jesus, Ana era da tribo de Aser (Lucas 2:36). Tiago escreve às doze tribos (Tiago 1:1). Histórias sobre onde estariam as tribos perdidas hoje não têm base na Bíblia."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a queda do norte",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Samaria não acabou ali",
+     "paragrafos": [
+      "Jesus conversou com uma mulher samaritana e ficou dois dias com o povo dela (João 4:7,40). Depois mandou os discípulos a Samaria (Atos 1:8), e Filipe pregou lá (Atos 8:5-8)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem tomou Samaria?",
+       "resposta": "O rei da Assíria (17:6)."
+      },
+      {
+       "pergunta": "Por que o reino caiu?",
+       "resposta": "Porque pecou contra o SENHOR e não ouviu os profetas (17:7,13-14)."
+      },
+      {
+       "pergunta": "De que tribo era Ana, no tempo de Jesus?",
+       "resposta": "De Aser (Lucas 2:36)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Profetas e nomes do povo",
+   "objetivo": "saber em que tempo falou cada profeta e quem era quem.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "O que é um profeta",
+     "paragrafos": [
+      "Profeta é quem fala em nome de Deus. Deus disse a Moisés que poria as suas palavras na boca do profeta (Deuteronômio 18:18). Ele anuncia o futuro algumas vezes. Quase sempre, chama o povo de volta agora. Uns não deixaram livro, como Elias e Eliseu. Outros deixaram, e vamos lê-los nos próximos capítulos, cada um no seu tempo."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "profetas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os profetas no e-book",
+     "texto": "Uma tabela com a época, o povo e os reis de cada profeta.",
+     "paginas": [
+      "p76"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Isaías profetizou no tempo de Ezequias",
+       "Está escrito: nos dias de Uzias, Jotão, Acaz e Ezequias (Isaías 1:1)"
+      ],
+      [
+       "Miqueias: Uzias, Jotão, Acaz e Ezequias",
+       "São três reis: Jotão, Acaz e Ezequias (Miqueias 1:1)"
+      ],
+      [
+       "Oseias: Jeroboão II, Uzias, Jotão e Acaz",
+       "Falta Ezequias (Oseias 1:1)"
+      ],
+      [
+       "Amós: Jeroboão II",
+       "Também Uzias, de Judá (Amós 1:1)"
+      ],
+      [
+       "Joel profetizou no tempo de Joás",
+       "O livro não diz o tempo nem o rei (Joel 1:1). Há várias propostas"
+      ],
+      [
+       "Obadias aparece como “pré-exílio”, com data de 586",
+       "O livro fala do dia em que Jerusalém foi invadida (Obadias 1:11-14). A data é discutida"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os profetas com livro e o que o próprio livro diz do tempo",
+     "colunas": [
+      "Profeta",
+      "Tempo",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Jonas",
+       "Jeroboão II, no norte",
+       "(2 Reis 14:25)"
+      ],
+      [
+       "Amós",
+       "Uzias e Jeroboão II",
+       "(Amós 1:1)"
+      ],
+      [
+       "Oseias",
+       "De Uzias a Ezequias, e Jeroboão II",
+       "(Oseias 1:1)"
+      ],
+      [
+       "Isaías",
+       "De Uzias a Ezequias",
+       "(Isaías 1:1)"
+      ],
+      [
+       "Miqueias",
+       "De Jotão a Ezequias",
+       "(Miqueias 1:1)"
+      ],
+      [
+       "Sofonias",
+       "Josias",
+       "(Sofonias 1:1)"
+      ],
+      [
+       "Jeremias",
+       "De Josias até o exílio",
+       "(Jeremias 1:2-3)"
+      ],
+      [
+       "Ezequiel",
+       "No exílio, desde o quinto ano de Joaquim",
+       "(Ezequiel 1:2)"
+      ],
+      [
+       "Daniel",
+       "De Nabucodonosor até Ciro",
+       "(Daniel 1:1,21)"
+      ],
+      [
+       "Ageu e Zacarias",
+       "Segundo ano de Dario",
+       "(Ageu 1:1; Zacarias 1:1)"
+      ],
+      [
+       "Joel, Obadias, Naum, Habacuque e Malaquias",
+       "Não dizem o rei",
+       "(Joel 1:1; Malaquias 1:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "povo"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Hebreu, israelita e judeu no e-book",
+     "texto": "A página explica os três nomes, um ao lado do outro.",
+     "paginas": [
+      "p77"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O nome “judeu” surge apenas com o exílio",
+       "Ele já aparece no tempo de Acaz, antes do exílio (2 Reis 16:6)"
+      ],
+      [
+       "Esaú era hebreu",
+       "A Bíblia chama Abraão de hebreu (Gênesis 14:13), mas não usa essa palavra para Esaú"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os três nomes, em poucas palavras",
+     "paragrafos": [
+      "Hebreu é o nome mais antigo, usado muitas vezes diante de estrangeiros (Gênesis 14:13; Jonas 1:9). Israelita é quem vem de Jacó, que recebeu o nome de Israel (Gênesis 32:28). Judeu vem de Judá, a tribo e o reino do sul. Paulo usou os três para si (Filipenses 3:5; Atos 22:3)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que faz um profeta?",
+       "resposta": "Fala as palavras que Deus lhe dá (Deuteronômio 18:18)."
+      },
+      {
+       "pergunta": "De onde vem o nome judeu?",
+       "resposta": "De Judá."
+      },
+      {
+       "pergunta": "Que profeta com livro é citado em 2 Reis 14?",
+       "resposta": "Jonas (2 Reis 14:25)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lições dos dois reinos",
+   "objetivo": "juntar o que aprendemos e preparar a aula.",
+   "livro": "1KI",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "3:9",
+       "titulo": "Pedir sabedoria",
+       "texto": "Salomão pede para servir melhor, e não para ter mais."
+      },
+      {
+       "ref": "8:27",
+       "titulo": "Deus é maior que o templo",
+       "texto": "A casa é lugar de encontro. Ela não prende Deus."
+      },
+      {
+       "ref": "11:4",
+       "titulo": "O coração dividido",
+       "texto": "Começar bem não garante terminar bem."
+      },
+      {
+       "ref": "18:21",
+       "titulo": "Escolher",
+       "texto": "Não dá para seguir a Deus e a Baal."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "1 Reis lido pelo Novo Testamento",
+     "colunas": [
+      "Em 1 Reis",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(8:27)",
+       "Atos 7:47-49",
+       "Deus não habita em casas feitas por mãos"
+      ],
+      [
+       "(10:1)",
+       "Mateus 12:42",
+       "A rainha veio de longe ouvir Salomão, e Jesus é maior"
+      ],
+      [
+       "(10:4-5)",
+       "Mateus 6:29",
+       "Nem Salomão se vestiu como os lírios"
+      ],
+      [
+       "(17:9)",
+       "Lucas 4:25-26",
+       "Elias foi enviado a uma viúva estrangeira"
+      ],
+      [
+       "(18:42-45)",
+       "Tiago 5:17-18",
+       "Elias era humano como nós, e orou"
+      ],
+      [
+       "(19:18)",
+       "Romanos 11:2-5",
+       "Sempre há um grupo fiel, pela graça"
+      ],
+      [
+       "(16:31)",
+       "Apocalipse 2:20",
+       "Jezabel vira o nome de quem engana a igreja"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Você já se sentiu sozinho fazendo a coisa certa?”"
+      },
+      {
+       "ref": "18:21",
+       "titulo": "Leia a pergunta de Elias",
+       "texto": "Quais eram os dois pensamentos do povo?"
+      },
+      {
+       "ref": "18:30-39",
+       "titulo": "Leia o que aconteceu no monte",
+       "texto": "Por que Elias molhou o altar?"
+      },
+      {
+       "ref": "19:1-18",
+       "titulo": "Leia sobre a caverna",
+       "texto": "Liste tudo o que Deus fez por Elias."
+      },
+      {
+       "titulo": "Feche com cuidado",
+       "texto": "Pergunte quem está cansado e ore por essas pessoas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Depois do Carmelo, os profetas de Baal são mortos (18:40). É um fato daquele tempo, e não um modelo. Quando os discípulos quiseram imitar o fogo de Elias, Jesus os repreendeu (Lucas 9:54-55).",
+      "Não trate o desânimo de Elias como falta de fé. O texto mostra cansaço e medo, e Deus cuidando dele. Quem pensa em morrer precisa de companhia e de ajuda de profissionais de saúde, além de oração.",
+      "A voz suave não quer dizer que Deus nunca age com força. Um capítulo antes, ele tinha mandado fogo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus e os dois reinos",
+     "paragrafos": [
+      "Os profetas prometeram que os dois reinos voltariam a ser um, com um só rei (Ezequiel 37:22; Oseias 1:11). O anjo disse a Maria que o filho dela reinaria sobre a casa de Jacó para sempre (Lucas 1:32-33). E a Igreja nasceu com gente de Judá, de Samaria e de todas as nações (Atos 1:8)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 37:22"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o Carmelo ensina?",
+       "resposta": "Que é preciso escolher a quem servir (18:21)."
+      },
+      {
+       "pergunta": "O que os profetas prometeram sobre os dois reinos?",
+       "resposta": "Que voltariam a ser um, com um só rei (Ezequiel 37:22)."
+      },
+      {
+       "pergunta": "Quem é o rei que reina para sempre sobre a casa de Jacó?",
+       "resposta": "Jesus (Lucas 1:32-33)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Shoshenq I",
+   "url": "https://en.wikipedia.org/wiki/Shoshenq_I"
+  },
+  {
+   "nome": "Wikipédia em inglês, Omri",
+   "url": "https://en.wikipedia.org/wiki/Omri"
+  },
+  {
+   "nome": "Wikipédia em inglês, Kurkh Monoliths",
+   "url": "https://en.wikipedia.org/wiki/Kurkh_Monoliths"
+  },
+  {
+   "nome": "Wikipédia em inglês, Samaria (ancient city)",
+   "url": "https://en.wikipedia.org/wiki/Samaria_(ancient_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Books of Kings",
+   "url": "https://en.wikipedia.org/wiki/Books_of_Kings"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mesha Stele",
+   "url": "https://en.wikipedia.org/wiki/Mesha_Stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, Uzziah",
+   "url": "https://en.wikipedia.org/wiki/Uzziah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Black Obelisk of Shalmaneser III",
+   "url": "https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III"
+  },
+  {
+   "nome": "Wikipédia em inglês, Assyrian captivity",
+   "url": "https://en.wikipedia.org/wiki/Assyrian_captivity"
+  }
+ ]
+}

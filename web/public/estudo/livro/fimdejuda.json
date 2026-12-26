@@ -1,0 +1,2835 @@
+{
+ "paginas": [
+  {
+   "titulo": "Quem é esse Deus?",
+   "objetivo": "ver o Deus que é paciente e justo.",
+   "livro": "NAH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Naum 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-ninive",
+     "legenda": "Nínive, a capital da Assíria, com seus muros e carros de guerra.",
+     "ref": "2:3-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Naum",
+     "paragrafos": [
+      "Só sabemos o nome e a origem: “Naum o elcosita” (1:1). Ele era de Elcós. O livro inteiro é um recado sobre a cidade de Nínive."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Naum 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Depois de Jonas",
+     "paragrafos": [
+      "No livro de Jonas, Nínive ouviu o aviso e se arrependeu (Jonas 3:5-10). Em Naum, ela voltou à violência (3:1). Agora o recado é de juízo."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Capítulo",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "1",
+       "Quem é o Deus que julga e que protege"
+      ],
+      [
+       "2",
+       "O ataque a Nínive"
+      ],
+      [
+       "3",
+       "Por que Nínive caiu"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O tempo de Naum",
+     "itens": [
+      {
+       "quando": "722 ou 721",
+       "nome": "A Assíria toma Samaria"
+      },
+      {
+       "quando": "701",
+       "nome": "Senaqueribe invade Judá"
+      },
+      {
+       "quando": "663",
+       "nome": "A Assíria saqueia Tebas, no Egito",
+       "ref": "3:8"
+      },
+      {
+       "quando": "612",
+       "nome": "Nínive cai",
+       "ref": "3:7"
+      }
+     ],
+     "nota": "Datas antes de Cristo."
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Nínive e Tebas",
+     "area": [
+      30.2,
+      25,
+      46.5,
+      38.2
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Nínive",
+       "em": [
+        43.15,
+        36.36
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Tebas (Nô-Amom)",
+       "em": [
+        32.64,
+        25.72
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. Nô-Amom é o nome antigo de Tebas, no Egito (3:8)."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Como sabemos a época",
+     "texto": "Naum fala da queda de Tebas como coisa passada (3:8-10). Isso foi em 663 antes de Cristo. E fala da queda de Nínive, que foi em 612. Por isso, a maioria põe o livro entre essas duas datas. O nome Naum quer dizer “consolo”.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava Elcós?",
+     "texto": "Não se sabe. Já sugeriram a Galileia e também Alqosh, uma cidade no norte do Iraque.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-tempestade",
+     "legenda": "A tempestade é forte, mas há abrigo para quem confia.",
+     "ref": "1:3-7"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Naum 1:3-8"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os dois lados do mesmo Deus",
+     "colunas": [
+      "Justiça",
+      "Bondade"
+     ],
+     "linhas": [
+      [
+       "Não trata o culpado como inocente (1:3)",
+       "É tardio para se irar (1:3)"
+      ],
+      [
+       "Os montes tremem diante dele (1:5)",
+       "É fortaleza no dia da angústia (1:7)"
+      ],
+      [
+       "Acaba com o opressor (1:8)",
+       "Conhece os que nele confiam (1:7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O versículo do meio",
+     "paragrafos": [
+      "No meio da tempestade aparece uma frase calma: “O SENHOR é bom, é fortaleza no dia da angústia” (1:7). Para Judá, a mesma notícia que assustava Nínive era alívio."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O jugo quebrado",
+     "paragrafos": [
+      "A Assíria dominava Judá havia muitos anos. Deus promete: “quebrarei o seu jugo de sobre ti, e romperei as tuas correntes” (1:13)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-boas-novas",
+     "legenda": "Sobre os montes vem quem anuncia a paz.",
+     "ref": "1:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pés sobre os montes",
+     "paragrafos": [
+      "O mensageiro traz a boa notícia, e o povo pode voltar a festejar (1:15). Isaías usa a mesma imagem (Isaías 52:7), e Paulo a aplica a quem anuncia o evangelho (Romanos 10:15)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Naum 1:7"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Contra que cidade Naum fala?",
+       "resposta": "Contra Nínive (1:1)."
+      },
+      {
+       "pergunta": "Como é Deus, segundo (1:3)?",
+       "resposta": "Tardio em se irar e grande em poder. Ele não inocenta o culpado."
+      },
+      {
+       "pergunta": "O que Deus é para quem confia nele?",
+       "resposta": "Bom, uma fortaleza no dia da angústia (1:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A cidade cai",
+   "objetivo": "acompanhar a queda de Nínive.",
+   "livro": "NAH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Naum 2",
+      "Naum 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como um filme",
+     "paragrafos": [
+      "Naum escreve com frases curtas e rápidas. O leitor vê escudos vermelhos, carros correndo e gente fugindo (2:3-8)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "As cenas do ataque",
+     "itens": [
+      {
+       "ref": "2:3",
+       "titulo": "Os soldados",
+       "texto": "Escudos vermelhos e roupa escarlate."
+      },
+      {
+       "ref": "2:4",
+       "titulo": "Os carros",
+       "texto": "Correm pelas ruas como relâmpagos."
+      },
+      {
+       "ref": "2:6",
+       "titulo": "As águas",
+       "texto": "“As comportas dos rios são abertas, e o palácio é arruinado”."
+      },
+      {
+       "ref": "2:8",
+       "titulo": "A fuga",
+       "texto": "“Parai, parai; mas ninguém olha para trás”."
+      },
+      {
+       "ref": "2:9",
+       "titulo": "O saque",
+       "texto": "A cidade que roubava é roubada."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-comportas",
+     "legenda": "As comportas se abrem, e a água invade a cidade.",
+     "ref": "2:6"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Naum 2:6-10"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O fim de Nínive",
+     "texto": "Em 612 antes de Cristo, babilônios e medos cercaram a cidade por cerca de três meses, de maio a agosto. O rei Sin-shar-ishkun morreu. Uma tábua de barro da Babilônia, guardada no Museu Britânico, conta essa queda.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Houve mesmo uma enchente?",
+     "texto": "Um escritor grego antigo, Diodoro, disse que o rio inundou Nínive. Muitos desconfiam do relato dele. Outra ideia é que os atacantes desviaram o Khosr, um rio que passava pela cidade.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-leoes",
+     "legenda": "A toca dos leões está vazia.",
+     "ref": "2:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Onde estão os leões?",
+     "paragrafos": [
+      "O leão caçava e enchia a toca (2:12). Assim fazia a Assíria com os outros povos. Agora Naum pergunta: “Onde está a morada dos leões?” (2:11)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Naum 3:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cidade sanguinária",
+     "paragrafos": [
+      "Deus não julgou Nínive por ser estrangeira. Julgou por mentira, roubo e violência (3:1). Os povos vizinhos conheciam bem essa maldade (3:19)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Comparações do capítulo 3",
+     "colunas": [
+      "Imagem",
+      "O que quer dizer",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Figos maduros",
+       "As fortalezas caem com uma sacudida",
+       "(3:12)"
+      ],
+      [
+       "Gafanhotos no muro",
+       "Os oficiais somem quando o sol esquenta",
+       "(3:17)"
+      ],
+      [
+       "Pastores cochilando",
+       "Os líderes já não cuidam",
+       "(3:18)"
+      ],
+      [
+       "Ferida sem cura",
+       "O império chegou ao fim",
+       "(3:19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NAH-gafanhotos",
+     "legenda": "Quando o sol se levanta, os gafanhotos voam e somem.",
+     "ref": "3:17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lembre de Tebas",
+     "paragrafos": [
+      "Tebas era cercada de água e tinha aliados fortes. Mesmo assim, caiu (3:8-10). Foi a própria Assíria que a saqueou. Naum pergunta: “És tu melhor que Nô-Amom?”"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O saque de Tebas",
+     "texto": "Em 663 antes de Cristo, o rei assírio Assurbanípal tomou Tebas. Seus textos falam em ouro, prata, cavalos, pessoas levadas e dois obeliscos.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma parede que mostra a guerra",
+     "texto": "No palácio de Senaqueribe, em Nínive, placas de pedra mostravam a tomada de Laquis, em Judá, com prisioneiros e bens levados. Hoje estão em Londres. Elas ajudam a entender o medo que a Assíria causava.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As palmas do fim",
+     "paragrafos": [
+      "O livro termina com os povos batendo palmas (3:19). Não é maldade de vizinho. É o alívio de quem sofreu muito tempo."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "ninive"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O nome de Nínive sumiria da história",
+       "Está escrito que o nome não teria mais descendência (1:14). A cidade caiu, e o nome dela continuou lembrado, também por Jesus (Mateus 12:41)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como Nínive é chamada?",
+       "resposta": "Cidade sanguinária (3:1)."
+      },
+      {
+       "pergunta": "Que cidade serve de exemplo?",
+       "resposta": "Nô-Amom, que é Tebas, no Egito (3:8)."
+      },
+      {
+       "pergunta": "O que fazem os que ouvem a notícia?",
+       "resposta": "Batem palmas (3:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jonas e Naum juntos",
+   "objetivo": "ensinar Naum sem gosto de vingança.",
+   "livro": "NAH",
+   "blocos": [
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "Paciência não é descuido",
+       "texto": "Deus demora a se irar, mas não ignora o mal."
+      },
+      {
+       "ref": "1:7",
+       "titulo": "Deus é abrigo",
+       "texto": "Ele conhece quem confia nele."
+      },
+      {
+       "ref": "1:13",
+       "titulo": "O jugo tem fim",
+       "texto": "Nenhum opressor dura para sempre."
+      },
+      {
+       "ref": "3:8",
+       "titulo": "Nenhum império é eterno",
+       "texto": "Tebas caiu, e Nínive também."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Naum e outros textos",
+     "colunas": [
+      "Em Naum",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:3)",
+       "Êxodo 34:6-7",
+       "Tardio para a ira, mas justo"
+      ],
+      [
+       "(1:7)",
+       "Salmo 46:1",
+       "Socorro na angústia"
+      ],
+      [
+       "(1:15)",
+       "Romanos 10:15",
+       "Os pés de quem anuncia boas novas"
+      ],
+      [
+       "(3:1)",
+       "Habacuque 2:12",
+       "Ai da cidade feita com sangue"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jonas e Naum juntos",
+     "paragrafos": [
+      "Leia os dois. Jonas mostra que Deus perdoa até Nínive, quando ela se arrepende. Naum mostra que ele não fecha os olhos quando a violência volta."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que você sente quando vê alguém fazer o mal e nada acontecer?”"
+      },
+      {
+       "ref": "1:2-8",
+       "titulo": "Leia quem é Deus",
+       "texto": "Marque o que fala de justiça e o que fala de bondade."
+      },
+      {
+       "ref": "1:15",
+       "titulo": "Leia a boa notícia",
+       "texto": "Para quem ela era boa?"
+      },
+      {
+       "ref": "3:1-7",
+       "titulo": "Leia a acusação",
+       "texto": "O que a cidade fazia?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Ore por um povo que hoje sofre com a guerra."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "O livro não ensina a festejar a dor de ninguém. Deus julga. Nós somos chamados a não nos vingar (Romanos 12:19).",
+      "O capítulo 3 compara a cidade a uma mulher envergonhada em público (3:4-7). É figura da época para a queda de uma capital. Não serve para justificar humilhação ou violência contra mulheres.",
+      "Não diga que um país de hoje é a “Nínive” da profecia. O texto fala da antiga Assíria.",
+      "As cenas de guerra são fortes (3:3, 10). Com crianças, fique no capítulo 1."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Lido há muito tempo",
+     "texto": "Entre os Manuscritos do Mar Morto há um comentário de Naum, copiado no século primeiro antes de Cristo.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Naum no Panorama Bíblico",
+     "livro": "NAH",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Naum",
+     "livro": "NAH",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Naum, no Panorama Bíblico",
+     "livro": "NAH",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/NAH",
+       "nome": "Naum, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/NAH",
+       "nome": "Mapa de Naum",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que outro profeta falou a Nínive?",
+       "resposta": "Jonas (Jonas 3:4)."
+      },
+      {
+       "pergunta": "Quem anuncia a paz sobre os montes?",
+       "resposta": "O que traz boas notícias (1:15)."
+      },
+      {
+       "pergunta": "A quem pertence a vingança?",
+       "resposta": "Ao Senhor (Romanos 12:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O grande dia do SENHOR",
+   "objetivo": "ouvir o aviso e o convite de Sofonias.",
+   "livro": "ZEP",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Sofonias 1",
+      "Sofonias 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-dia",
+     "legenda": "“Dia de trombeta”: o aviso soa sobre a cidade.",
+     "ref": "1:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Sofonias",
+     "paragrafos": [
+      "Era filho de Cuxi e falou no tempo do rei Josias (1:1). O livro cita quatro gerações da família dele, até um homem chamado Ezequias."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Sofonias 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um rei menino",
+     "paragrafos": [
+      "Josias começou a reinar com oito anos (2 Reis 22:1). No ano dezoito do reinado, o livro da Lei foi achado no templo (2 Reis 22:3, 8). Depois disso, o rei tirou a idolatria de Judá (2 Reis 23:4-5)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Trecho",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "(1:1-18)",
+       "O dia do SENHOR contra Judá"
+      ],
+      [
+       "(2:1-15)",
+       "Um convite e o recado às nações"
+      ],
+      [
+       "(3:1-20)",
+       "A culpa de Jerusalém e a alegria no fim"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O tempo de Sofonias",
+     "itens": [
+      {
+       "quando": "640",
+       "nome": "Josias começa a reinar"
+      },
+      {
+       "quando": "622",
+       "nome": "O livro da Lei é achado no templo"
+      },
+      {
+       "quando": "612",
+       "nome": "Nínive cai",
+       "ref": "2:13"
+      },
+      {
+       "quando": "609",
+       "nome": "Josias morre em Megido"
+      },
+      {
+       "quando": "587",
+       "nome": "Jerusalém é destruída"
+      }
+     ],
+     "nota": "Datas aproximadas, antes de Cristo."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Que Ezequias é esse?",
+     "texto": "Alguns leitores antigos, como Ibn Ezra, pensaram no famoso rei Ezequias. O livro não diz que era o rei. A palavra Cuxi também pode querer dizer “cuxita”, alguém da região ao sul do Egito. Outros acham que é só um nome.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A data",
+     "texto": "Vários estudiosos põem as mensagens no começo do reinado de Josias, antes da grande reforma. Outros acham que parte do livro foi escrita ou organizada depois da queda de Jerusalém.",
+     "fontes": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que havia de errado",
+     "paragrafos": [
+      "O povo adorava as estrelas nos terraços e jurava por Deus e por Milcom ao mesmo tempo (1:5). Outros nem buscavam a Deus nem perguntavam por ele (1:6)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-lampada",
+     "legenda": "Deus procura em Jerusalém com lâmpadas.",
+     "ref": "1:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A busca com lâmpadas",
+     "paragrafos": [
+      "Deus examina cada canto da cidade. Ele procura os acomodados, que dizem no coração: “O SENHOR nem fará bem nem mal” (1:12). Eles não negavam que Deus existe. Só viviam como se ele não fizesse nada."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Sofonias 1:12-15"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem ouve o aviso",
+     "colunas": [
+      "Grupo",
+      "O problema",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Idólatras",
+       "Misturam Deus com outros deuses",
+       "(1:4-5)"
+      ],
+      [
+       "Príncipes e filhos do rei",
+       "Vestem roupas estrangeiras",
+       "(1:8)"
+      ],
+      [
+       "Servos dos senhores",
+       "Enchem casas com violência e engano",
+       "(1:9)"
+      ],
+      [
+       "Mercadores",
+       "Perdem tudo",
+       "(1:11)"
+      ],
+      [
+       "Acomodados",
+       "Acham que Deus não age",
+       "(1:12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que não salva",
+     "paragrafos": [
+      "Nem a prata nem o ouro livram alguém naquele dia (1:18). O profeta Amós já tinha falado do dia do SENHOR como dia de trevas (Amós 5:18)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um hino famoso",
+     "texto": "O hino medieval em latim “Dies irae” (“dia de ira”) tira o título e as primeiras palavras de Sofonias 1:15-16, na tradução latina.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Sofonias 2:1-3"
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-mansos",
+     "legenda": "Os mansos da terra buscam ao SENHOR.",
+     "ref": "2:3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três vezes “buscai”",
+     "paragrafos": [
+      "Antes que o dia venha, há um convite: buscar ao SENHOR, buscar justiça e buscar mansidão (2:3)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os vizinhos de Judá",
+     "area": [
+      33.9,
+      30.9,
+      36.6,
+      32.5
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Gaza",
+       "em": [
+        34.46,
+        31.5
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Asquelom",
+       "em": [
+        34.55,
+        31.67
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Asdode",
+       "em": [
+        34.65,
+        31.8
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Ecrom",
+       "em": [
+        34.85,
+        31.78
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Rabá",
+       "em": [
+        35.93,
+        31.95
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Dibom",
+       "em": [
+        35.78,
+        31.5
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. Gaza, Asquelom, Asdode e Ecrom eram cidades dos filisteus. Rabá ficava em Amom, e Dibom, em Moabe."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Nos quatro lados de Judá",
+     "colunas": [
+      "Lado",
+      "Povo",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Oeste",
+       "Filisteus",
+       "(2:4-7)"
+      ],
+      [
+       "Leste",
+       "Moabe e Amom",
+       "(2:8-11)"
+      ],
+      [
+       "Sul",
+       "Cuxitas",
+       "(2:12)"
+      ],
+      [
+       "Norte",
+       "Assíria e Nínive",
+       "(2:13-15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-ruina",
+     "legenda": "Onde havia uma cidade orgulhosa, agora descansam animais.",
+     "ref": "2:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A cidade que se achava única",
+     "paragrafos": [
+      "Nínive dizia no coração: “Nenhuma outra há como eu sou” (2:15). O livro de Naum fala da queda dela com mais detalhes."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O sentido do nome",
+     "texto": "O nome hebraico Tsefanyah costuma ser explicado como “o SENHOR escondeu” ou “o SENHOR protege”. Combina com a esperança de ser preservado em 2:3.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "dia-senhor"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "No lugar do tempo de Sofonias, a página traz o de Habacuque",
+       "Sofonias falou nos dias de Josias, filho de Amom (1:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que reinado Sofonias falou?",
+       "resposta": "No de Josias (1:1)."
+      },
+      {
+       "pergunta": "O que não pode livrar ninguém naquele dia?",
+       "resposta": "A prata e o ouro (1:18)."
+      },
+      {
+       "pergunta": "O que os mansos devem buscar?",
+       "resposta": "O SENHOR, a justiça e a mansidão (2:3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Deus canta de alegria",
+   "objetivo": "ver o fim feliz de um livro duro.",
+   "livro": "ZEP",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Sofonias 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O problema estava em casa",
+     "paragrafos": [
+      "Depois de falar das nações, o profeta olha para Jerusalém: “não confia no SENHOR, não se achega a seu Deus” (3:2)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Líderes que falharam",
+     "colunas": [
+      "Quem",
+      "Como são descritos",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Príncipes",
+       "Leões que rugem",
+       "(3:3)"
+      ],
+      [
+       "Juízes",
+       "Lobos da noite",
+       "(3:3)"
+      ],
+      [
+       "Profetas",
+       "Levianos e enganadores",
+       "(3:4)"
+      ],
+      [
+       "Sacerdotes",
+       "Profanam o santuário",
+       "(3:4)"
+      ],
+      [
+       "O SENHOR",
+       "Justo, e nunca falha",
+       "(3:5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A virada",
+     "itens": [
+      {
+       "ref": "3:9",
+       "titulo": "Lábios puros",
+       "texto": "Os povos invocam juntos o nome do SENHOR."
+      },
+      {
+       "ref": "3:10",
+       "titulo": "Adoradores de longe",
+       "texto": "Vêm de além dos rios de Cuxe."
+      },
+      {
+       "ref": "3:12",
+       "titulo": "Um povo humilde",
+       "texto": "Confia no nome do SENHOR."
+      },
+      {
+       "ref": "3:14",
+       "titulo": "Um canto",
+       "texto": "Sião grita de alegria."
+      },
+      {
+       "ref": "3:20",
+       "titulo": "A volta",
+       "texto": "Deus ajunta os seus."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-povos",
+     "legenda": "Gente de muito longe vem adorar.",
+     "ref": "3:9-10"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Sofonias 3:14-17"
+    },
+    {
+     "tipo": "cena",
+     "de": "ZEP-canto",
+     "legenda": "Jerusalém canta, porque o SENHOR está no meio dela.",
+     "ref": "3:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus também se alegra",
+     "paragrafos": [
+      "No versículo 14, o povo é chamado a cantar. No 17, é Deus quem se enche de alegria por causa do seu povo. O livro que começa com destruição termina com festa."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Sofonias e outros textos",
+     "colunas": [
+      "Em Sofonias",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:15)",
+       "Joel 2:2",
+       "Dia de trevas e escuridão"
+      ],
+      [
+       "(2:3)",
+       "Mateus 5:5",
+       "Os mansos"
+      ],
+      [
+       "(3:9)",
+       "Atos 2:21",
+       "Invocar o nome do Senhor"
+      ],
+      [
+       "(3:15)",
+       "João 1:49",
+       "O Rei de Israel"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:12",
+       "titulo": "Deus não é indiferente",
+       "texto": "Ele vê e age."
+      },
+      {
+       "ref": "2:3",
+       "titulo": "Ainda dá tempo",
+       "texto": "O convite vem antes do dia."
+      },
+      {
+       "ref": "3:12",
+       "titulo": "Deus guarda os humildes",
+       "texto": "Eles confiam no nome dele."
+      },
+      {
+       "ref": "3:17",
+       "titulo": "Deus se alegra",
+       "texto": "Ele tem prazer no seu povo."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Em que área da vida nós agimos como se Deus não visse?”"
+      },
+      {
+       "ref": "1:12",
+       "titulo": "Leia a lâmpada",
+       "texto": "O que Deus acharia na nossa casa?"
+      },
+      {
+       "ref": "2:3",
+       "titulo": "Leia o convite",
+       "texto": "Conte os três “buscai”."
+      },
+      {
+       "ref": "3:14-17",
+       "titulo": "Leia o canto",
+       "texto": "Quem canta e quem se alegra?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escolha uma forma simples de buscar a Deus nesta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não pregue só 3:17. A alegria do fim fica mais clara depois do aviso do capítulo 1.",
+      "“Roupas estrangeiras” (1:8) não é regra sobre moda. O trecho fala da elite de Jerusalém, e o versículo não explica o motivo.",
+      "A palavra “talvez” em 2:3 pede humildade. Ela não quer dizer que Deus despreza quem o busca."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Sofonias 3:17"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Sofonias no Panorama Bíblico",
+     "livro": "ZEP",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Sofonias",
+     "livro": "ZEP",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Sofonias, no Panorama Bíblico",
+     "livro": "ZEP",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/ZEP",
+       "nome": "Sofonias, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/ZEP",
+       "nome": "Mapa de Sofonias",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem se alegra com cânticos em (3:17)?",
+       "resposta": "O próprio SENHOR."
+      },
+      {
+       "pergunta": "Que povo Deus deixa na cidade?",
+       "resposta": "Um povo humilde e pobre, que confia no nome dele (3:12)."
+      },
+      {
+       "pergunta": "Quem falhou em Jerusalém?",
+       "resposta": "Príncipes, juízes, profetas e sacerdotes (3:3-4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um rapaz com um recado",
+   "objetivo": "conhecer Jeremias e o seu chamado.",
+   "livro": "JER",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jeremias 1",
+      "Jeremias 2",
+      "Jeremias 7"
+     ],
+     "resto": [
+      "Jeremias 3",
+      "Jeremias 4",
+      "Jeremias 5",
+      "Jeremias 6",
+      "Jeremias 8",
+      "Jeremias 9",
+      "Jeremias 10",
+      "Jeremias 11",
+      "Jeremias 12",
+      "Jeremias 13",
+      "Jeremias 14",
+      "Jeremias 15",
+      "Jeremias 16",
+      "Jeremias 17"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-amendoeira",
+     "legenda": "O jovem Jeremias vê um ramo de amendoeira.",
+     "ref": "1:11-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um profeta jovem",
+     "paragrafos": [
+      "Jeremias era de uma família de sacerdotes de Anatote, perto de Jerusalém (1:1). Quando Deus o chamou, ele disse que era novo demais e não sabia falar (1:6). Deus respondeu: “Não temas diante deles, porque estou contigo” (1:8)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 1:4-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Arrancar e plantar",
+     "paragrafos": [
+      "A tarefa dele tinha dois lados: arrancar e derrubar, edificar e plantar (1:10). O livro tem muitos avisos duros, mas também tem promessas de recomeço."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Os reis no tempo de Jeremias",
+     "itens": [
+      {
+       "quando": "627 ou 626",
+       "nome": "O chamado, no ano 13 do rei Josias",
+       "ref": "1:2"
+      },
+      {
+       "quando": "605",
+       "nome": "A Babilônia vence o Egito em Carquemis, no reinado de Jeoaquim",
+       "ref": "46:2"
+      },
+      {
+       "quando": "597",
+       "nome": "O rei Jeconias é levado para a Babilônia",
+       "ref": "24:1"
+      },
+      {
+       "quando": "587 ou 586",
+       "nome": "Jerusalém cai, no reinado de Zedequias",
+       "ref": "39:2"
+      },
+      {
+       "quando": "Depois da queda",
+       "nome": "Jeremias é levado para o Egito",
+       "ref": "43:6-7"
+      }
+     ],
+     "nota": "Datas aproximadas, antes de Cristo."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "De onde vêm as datas",
+     "texto": "Os historiadores juntam a Bíblia e as crônicas da Babilônia. Nabucodonosor reinou de 605 a 562 antes de Cristo. O ano da queda de Jerusalém ainda é discutido.",
+     "fontes": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Fora de ordem",
+     "paragrafos": [
+      "O livro não segue o calendário. Um capítulo fala de Zedequias, e outro, mais adiante, volta a Jeoaquim (24:1; 25:1). Por isso, veja sempre o nome do rei no começo do capítulo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Dois tamanhos",
+     "texto": "A tradução grega antiga de Jeremias é cerca de um oitavo menor que o texto hebraico, e a ordem é diferente. Perto do Mar Morto, foram achados manuscritos parecidos com as duas formas.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pregar com objetos",
+     "paragrafos": [
+      "Muitas vezes Deus mandou Jeremias mostrar em vez de só falar. Cada objeto virou uma lição."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os objetos e o recado",
+     "colunas": [
+      "Objeto",
+      "Recado",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Cinto de linho",
+       "O povo que se estragou longe de Deus",
+       "(13:1-11)"
+      ],
+      [
+       "Barro do oleiro",
+       "Deus pode refazer",
+       "(18:1-6)"
+      ],
+      [
+       "Jarra quebrada",
+       "A cidade vai ser destruída",
+       "(19:10-11)"
+      ],
+      [
+       "Dois cestos de figos",
+       "Os que foram levados terão futuro",
+       "(24:1-7)"
+      ],
+      [
+       "Jugo no pescoço",
+       "É hora de se render à Babilônia",
+       "(27:2-12)"
+      ],
+      [
+       "Campo comprado",
+       "Ainda haverá vida nesta terra",
+       "(32:9-15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 18:3-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O sermão na porta do templo",
+     "paragrafos": [
+      "O povo achava que o templo os protegia de tudo. Jeremias ficou na porta e avisou: sem justiça, o templo não salva ninguém (7:1-11). Jesus usou uma frase desse sermão quando expulsou os vendedores (Mateus 21:13)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jeremias no Panorama Bíblico",
+     "livro": "JER",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O chamado de Jeremias no Panorama Bíblico",
+     "livro": "JER",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A partir do segundo tema, a página de Jeremias repete os temas de Lamentações",
+       "Estão no capítulo do exílio, junto com Lamentações. Aqui os assuntos de Jeremias vêm do próprio livro"
+      ],
+      [
+       "Jeremias vivia na cidade de Benjamim",
+       "Benjamim é a terra da tribo. A cidade se chamava Anatote (1:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jeremias disse quando foi chamado?",
+       "resposta": "Que não sabia falar, porque era menino (1:6)."
+      },
+      {
+       "pergunta": "O que Deus pôs na boca dele?",
+       "resposta": "As suas palavras (1:9)."
+      },
+      {
+       "pergunta": "Em que o povo confiava, em vez de mudar de vida?",
+       "resposta": "No templo (7:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O barro e o jugo",
+   "objetivo": "ler os recados que se podiam ver.",
+   "livro": "JER",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jeremias 18",
+      "Jeremias 19",
+      "Jeremias 27",
+      "Jeremias 28"
+     ],
+     "resto": [
+      "Jeremias 20",
+      "Jeremias 21",
+      "Jeremias 22",
+      "Jeremias 23",
+      "Jeremias 24",
+      "Jeremias 25",
+      "Jeremias 26"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-oleiro",
+     "legenda": "O vaso se estraga, e o oleiro faz outro com o mesmo barro.",
+     "ref": "18:3-4"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 18:3-6"
+    },
+    {
+     "tipo": "quadro",
+     "id": "sinais-jeremias"
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-jugo",
+     "legenda": "Jeremias anda pela cidade com um jugo no pescoço.",
+     "ref": "27:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois profetas, dois recados",
+     "paragrafos": [
+      "Hananias quebrou o jugo e prometeu paz em dois anos (28:10-11). Era o que todos queriam ouvir. Mas Deus não o tinha enviado (28:15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: Deus é o oleiro",
+     "paragrafos": [
+      "O vaso se estragou, e o oleiro não jogou o barro fora. Fez outro vaso (18:4). Deus explica: se uma nação deixa a maldade, ele muda o que ia fazer (18:7-8). O recado do barro é um convite para voltar enquanto é tempo."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o oleiro fez com o vaso estragado?",
+       "resposta": "Fez outro vaso (18:4)."
+      },
+      {
+       "pergunta": "O que Hananias quebrou?",
+       "resposta": "O jugo do pescoço de Jeremias (28:10)."
+      },
+      {
+       "pergunta": "Quantos anos o povo serviria à Babilônia?",
+       "resposta": "Setenta (25:11)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O preço da verdade",
+   "objetivo": "ver um homem fiel que sofreu.",
+   "livro": "JER",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jeremias 36",
+      "Jeremias 37",
+      "Jeremias 38"
+     ],
+     "resto": [
+      "Jeremias 35",
+      "Jeremias 45"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Perseguido",
+     "itens": [
+      {
+       "ref": "11:21",
+       "titulo": "Ameaçado",
+       "texto": "Os homens da sua própria terra querem matá-lo."
+      },
+      {
+       "ref": "16:2",
+       "titulo": "Sozinho",
+       "texto": "Deus lhe diz para não se casar."
+      },
+      {
+       "ref": "20:1-2",
+       "titulo": "Preso no tronco",
+       "texto": "O sacerdote Pasur manda bater nele."
+      },
+      {
+       "ref": "26:8-16",
+       "titulo": "Julgado",
+       "texto": "Querem a morte dele, mas os príncipes o defendem."
+      },
+      {
+       "ref": "36:20-26",
+       "titulo": "Censurado",
+       "texto": "O rei queima o rolo e manda prendê-lo."
+      },
+      {
+       "ref": "37:13-15",
+       "titulo": "Acusado de traição",
+       "texto": "É preso na porta da cidade."
+      },
+      {
+       "ref": "38:6",
+       "titulo": "Jogado na cisterna",
+       "texto": "Ele afunda na lama."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-rolo",
+     "legenda": "O rei Jeoaquim corta o rolo e o queima no braseiro.",
+     "ref": "36:22-23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A palavra não queimou",
+     "paragrafos": [
+      "O rei queimou o rolo pedaço por pedaço. Jeremias ditou tudo outra vez, e Baruque escreveu de novo, com mais palavras ainda (36:32)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-cisterna",
+     "legenda": "Ebede-Meleque puxa Jeremias da cisterna com cordas e trapos.",
+     "ref": "38:11-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um estrangeiro corajoso",
+     "paragrafos": [
+      "Quem salvou Jeremias foi Ebede-Meleque, um homem de Cuxe que servia no palácio. Ele até levou panos velhos para as cordas não machucarem (38:12). Deus prometeu guardar a vida dele (39:16-18)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Orações sem disfarce",
+     "paragrafos": [
+      "Jeremias reclamou com Deus. Quis parar de falar, mas a palavra era “como um fogo ardente contido em meus ossos” (20:9). Chegou a dizer que era maldito o dia em que nasceu (20:14). Deus não o abandonou."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 20:7-9"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O selo de Baruque",
+     "texto": "Apareceram no comércio duas marcas de argila com o nome de Baruque, o escriba. A maioria dos estudiosos hoje as considera falsas. Por isso, elas não servem de prova.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-queima",
+     "legenda": "O rei Jeoaquim corta o rolo e o joga no fogo.",
+     "ref": "36:22-23"
+    },
+    {
+     "tipo": "quadro",
+     "id": "vida-jeremias"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois reis, duas reações",
+     "paragrafos": [
+      "Josias ouviu o livro e rasgou as roupas (2 Reis 22:11). Jeoaquim, filho dele, ouviu o rolo e rasgou o rolo (36:23-24). A diferença não estava na palavra lida, mas em quem ouvia."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o rei fez com o rolo?",
+       "resposta": "Cortou-o e o queimou (36:23)."
+      },
+      {
+       "pergunta": "Quem tirou Jeremias da cisterna?",
+       "resposta": "Ebede-Meleque, o etíope (38:7-13)."
+      },
+      {
+       "pergunta": "Quem escreveu o que Jeremias ditava?",
+       "resposta": "Baruque (36:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Uma aliança nova",
+   "objetivo": "achar a esperança no meio da guerra.",
+   "livro": "JER",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jeremias 29",
+      "Jeremias 31",
+      "Jeremias 32"
+     ],
+     "resto": [
+      "Jeremias 30",
+      "Jeremias 33",
+      "Jeremias 34"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma carta para longe",
+     "paragrafos": [
+      "Jeremias escreveu aos que já estavam na Babilônia: construam casas, plantem, casem os filhos e busquem o bem da cidade (29:5-7). O exílio seria longo: setenta anos (29:10)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 29:10-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O versículo no seu lugar",
+     "paragrafos": [
+      "A promessa de 29:11 foi feita a um povo que ainda ia esperar setenta anos. Ela não garante que tudo dê certo logo. Garante que Deus não perdeu o rumo da história."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-campo",
+     "legenda": "No meio do cerco, Jeremias compra um campo e guarda o documento num vaso.",
+     "ref": "32:9-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Comprar terra na guerra",
+     "paragrafos": [
+      "O exército inimigo cercava a cidade, e Jeremias estava preso. Mesmo assim, comprou um campo. Era um sinal: “Ainda se comprarão casas, campos, e vinhas nesta terra” (32:15)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 31:31-34"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Cartas de uma cidade cercada",
+     "texto": "Em 1935, acharam em Laquis bilhetes escritos em pedaços de barro, do tempo pouco antes da queda da cidade. São recados de um oficial ao seu superior. Um deles fala de esperar os sinais de fogo de Laquis.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A aliança nova e a ceia",
+     "paragrafos": [
+      "Deus promete escrever a lei no coração e não lembrar mais do pecado (31:33-34). Na última ceia, Jesus tomou o cálice e disse que era a nova aliança no seu sangue (Lucas 22:20). O escritor de Hebreus copia a promessa inteira (Hebreus 8:8-12)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 22:20"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os cativos deviam fazer na Babilônia?",
+       "resposta": "Construir casas, plantar, casar e orar pela paz da cidade (29:5-7)."
+      },
+      {
+       "pergunta": "O que Jeremias comprou durante o cerco?",
+       "resposta": "Um campo em Anatote (32:7-9)."
+      },
+      {
+       "pergunta": "Onde Deus escreve a lei na aliança nova?",
+       "resposta": "No coração (31:33)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A cidade cai",
+   "objetivo": "ver cumprida a palavra que ninguém quis ouvir.",
+   "livro": "JER",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jeremias 39",
+      "Jeremias 40",
+      "Jeremias 52"
+     ],
+     "resto": [
+      "Jeremias 41",
+      "Jeremias 42",
+      "Jeremias 43",
+      "Jeremias 44",
+      "Jeremias 46",
+      "Jeremias 47",
+      "Jeremias 48",
+      "Jeremias 49",
+      "Jeremias 50",
+      "Jeremias 51"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos dias",
+     "itens": [
+      {
+       "ref": "39:1-2",
+       "titulo": "O cerco",
+       "texto": "A cidade resiste do nono ao décimo primeiro ano de Zedequias."
+      },
+      {
+       "ref": "39:4-7",
+       "titulo": "A fuga do rei",
+       "texto": "Ele é preso perto de Jericó."
+      },
+      {
+       "ref": "39:8-10",
+       "titulo": "O fogo",
+       "texto": "A cidade queima, e os pobres ficam na terra."
+      },
+      {
+       "ref": "40:4-6",
+       "titulo": "A escolha",
+       "texto": "Jeremias podia ir para a Babilônia e fica com o povo."
+      },
+      {
+       "ref": "43:4-7",
+       "titulo": "O Egito",
+       "texto": "O povo desobedece e leva Jeremias junto."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os últimos caminhos de Jeremias",
+     "area": [
+      31,
+      29.6,
+      36.6,
+      33
+     ],
+     "rotas": [
+      {
+       "nome": "Levado para o Egito",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.22,
+         31.885
+        ],
+        [
+         34.9,
+         31.45
+        ],
+        [
+         34.2,
+         31.1
+        ],
+        [
+         33.2,
+         30.93
+        ],
+        [
+         32.17,
+         30.86
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Mispá",
+       "em": [
+        35.216,
+        31.885
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Laquis",
+       "em": [
+        34.85,
+        31.565
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Tafnes",
+       "em": [
+        32.17,
+        30.86
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado, com caminho provável. Jeremias foi para Mispá (40:6) e depois foi levado até Tafnes, no Egito (43:7). Laquis foi uma das últimas cidades a resistir (34:7)."
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "2:13",
+       "titulo": "Fontes erradas",
+       "texto": "Trocar a água viva por cisternas rachadas."
+      },
+      {
+       "ref": "9:23-24",
+       "titulo": "Do que se orgulhar",
+       "texto": "De conhecer o SENHOR."
+      },
+      {
+       "ref": "17:7-8",
+       "titulo": "Raiz junto à água",
+       "texto": "Quem confia não seca no ano difícil."
+      },
+      {
+       "ref": "31:3",
+       "titulo": "Amor eterno",
+       "texto": "Deus corrige e continua amando."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Jeremias e o resto da Bíblia",
+     "colunas": [
+      "Em Jeremias",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(31:31-34)",
+       "Hebreus 8:8-12",
+       "O novo pacto"
+      ],
+      [
+       "(31:31)",
+       "Lucas 22:20",
+       "O cálice da ceia de Jesus"
+      ],
+      [
+       "(31:15)",
+       "Mateus 2:17-18",
+       "O choro de Raquel"
+      ],
+      [
+       "(7:11)",
+       "Mateus 21:13",
+       "Covil de ladrões"
+      ],
+      [
+       "(9:24)",
+       "1 Coríntios 1:31",
+       "Orgulhar-se no Senhor"
+      ],
+      [
+       "(18:6)",
+       "Romanos 9:20-21",
+       "O oleiro e o barro"
+      ],
+      [
+       "(29:10)",
+       "Daniel 9:2",
+       "Daniel lê sobre os setenta anos"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JER-eufrates",
+     "legenda": "Seraías amarra uma pedra ao livro e o lança no Eufrates.",
+     "ref": "51:63-64"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A Babilônia também cairia",
+     "paragrafos": [
+      "Jeremias mandou ler na Babilônia um livro contra ela e jogá-lo no rio com uma pedra (51:60-64). Quem parecia invencível também prestaria contas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma pequena luz no fim",
+     "paragrafos": [
+      "O último capítulo conta que o rei Joaquim, também chamado Jeconias, preso havia trinta e sete anos, foi solto e comeu à mesa do rei da Babilônia (52:31-34). A família de Davi continuava viva."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Você já teve de dizer uma verdade que ninguém queria ouvir?”"
+      },
+      {
+       "ref": "1:4-10",
+       "titulo": "Leia o chamado",
+       "texto": "Que desculpas nós damos a Deus?"
+      },
+      {
+       "ref": "18:1-6",
+       "titulo": "Leia o oleiro",
+       "texto": "Se puder, leve um pouco de argila para a turma."
+      },
+      {
+       "ref": "29:4-14",
+       "titulo": "Leia a carta",
+       "texto": "Como fazer o bem no lugar onde estamos?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Ore por sua cidade e faça algo por ela."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Leia 29:11 junto com o versículo 10. Assim ninguém promete o que o texto não promete.",
+      "Quando Jeremias fala do dia em que nasceu (20:14), trate com respeito. Se alguém disser que não quer mais viver, não discuta: escute, fique perto e ajude a ligar para o CVV, no 188.",
+      "Deus mandou Jeremias não se casar (16:2) como sinal para aquele tempo. Não é regra para todos."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A morte de Jeremias",
+     "texto": "A Bíblia não conta. Ele provavelmente passou o resto da vida no Egito. As histórias sobre a sua morte surgiram depois.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E as outras nações?",
+     "paragrafos": [
+      "Os capítulos 46 a 51 falam do Egito, da Filístia, de Moabe, de Amom, de Edom, de Damasco e da Babilônia. A Babilônia, que Deus usou contra Judá, também ia prestar contas (51:24)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Jeremias, no Panorama Bíblico",
+     "livro": "JER",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/JER",
+       "nome": "Jeremias, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/JER",
+       "nome": "Mapa de Jeremias",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Para onde levaram Jeremias no fim?",
+       "resposta": "Para o Egito (43:5-7)."
+      },
+      {
+       "pergunta": "O que foi jogado no Eufrates?",
+       "resposta": "Um livro com uma pedra amarrada, contra a Babilônia (51:63-64)."
+      },
+      {
+       "pergunta": "Quem saiu da prisão no fim do livro?",
+       "resposta": "O rei Joaquim (52:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Perguntas a Deus",
+   "objetivo": "levar a Deus as perguntas difíceis.",
+   "livro": "HAB",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Habacuque 1",
+      "Habacuque 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-clamor",
+     "legenda": "“Até quando, SENHOR, eu clamarei, e tu não ouvirás?”",
+     "ref": "1:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Habacuque",
+     "paragrafos": [
+      "O livro só diz que era profeta (1:1). O capítulo 3 é uma oração para ser cantada, com instrumentos de cordas (3:1, 19). De resto, não sabemos a cidade nem a família dele."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Habacuque 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um livro em forma de conversa",
+     "paragrafos": [
+      "Outros profetas falam ao povo em nome de Deus. Habacuque fala a Deus em nome de quem sofre. Ele pergunta, espera, ouve e, no fim, canta."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Capítulo",
+      "O que acontece"
+     ],
+     "linhas": [
+      [
+       "1",
+       "Duas perguntas do profeta e a primeira resposta"
+      ],
+      [
+       "2",
+       "A segunda resposta e os cinco “ais”"
+      ],
+      [
+       "3",
+       "A oração cantada"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O tempo de Habacuque",
+     "itens": [
+      {
+       "quando": "612",
+       "nome": "Nínive cai diante de babilônios e medos"
+      },
+      {
+       "quando": "609 a 597",
+       "nome": "Reinado de Jeoaquim, em Judá",
+       "ref": "1:2-4"
+      },
+      {
+       "quando": "605",
+       "nome": "A Babilônia vence o Egito em Carquemis",
+       "ref": "1:6"
+      },
+      {
+       "quando": "587",
+       "nome": "Jerusalém é destruída"
+      }
+     ],
+     "nota": "Datas antes de Cristo."
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A Babilônia avança",
+     "area": [
+      30,
+      29.8,
+      46.5,
+      38
+     ],
+     "rotas": [
+      {
+       "nome": "Avanço babilônico até Carquemis e o sul (traçado aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         44.42,
+         32.54
+        ],
+        [
+         42.8,
+         33.9
+        ],
+        [
+         40.4,
+         35.4
+        ],
+        [
+         38.2,
+         36.7
+        ],
+        [
+         36.9,
+         35
+        ],
+        [
+         36.3,
+         33.5
+        ],
+        [
+         35.35,
+         31.95
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Nínive",
+       "em": [
+        43.15,
+        36.36
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Carquemis",
+       "em": [
+        38.015,
+        36.83
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. Os caldeus de 1:6 são os babilônios."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A data",
+     "texto": "A maioria dos estudiosos põe o livro no reinado de Jeoaquim, quando a Babilônia crescia. O nome Habacuque pode vir de uma palavra hebraica para “abraçar” ou do nome de uma planta.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A batalha de Carquemis",
+     "texto": "Por volta de 605 antes de Cristo, Nabucodonosor venceu o faraó Neco em Carquemis. Com isso, o Egito perdeu a influência na região de Judá.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A conversa",
+     "itens": [
+      {
+       "ref": "1:2-4",
+       "titulo": "Primeira pergunta",
+       "texto": "Por que há tanta injustiça em Judá e nada muda?"
+      },
+      {
+       "ref": "1:5-11",
+       "titulo": "Primeira resposta",
+       "texto": "Deus vai usar os caldeus para julgar."
+      },
+      {
+       "ref": "1:12-17",
+       "titulo": "Segunda pergunta",
+       "texto": "Como Deus pode usar um povo pior ainda?"
+      },
+      {
+       "ref": "2:1",
+       "titulo": "A espera",
+       "texto": "O profeta fica de vigia."
+      },
+      {
+       "ref": "2:2-20",
+       "titulo": "Segunda resposta",
+       "texto": "O soberbo vai cair. O justo viverá pela fé."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Habacuque 1:12-13"
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-rede",
+     "legenda": "O império pesca os povos como peixes numa rede.",
+     "ref": "1:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Gente tratada como peixe",
+     "paragrafos": [
+      "A Babilônia apanhava nações e depois adorava a própria rede (1:15-16). É o retrato de quem faz da força o seu deus (1:11)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como eram os caldeus",
+     "colunas": [
+      "Imagem",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Cavalos mais rápidos que leopardos",
+       "(1:8)"
+      ],
+      [
+       "Cavaleiros que voam como águias",
+       "(1:8)"
+      ],
+      [
+       "Cativos juntados como areia",
+       "(1:9)"
+      ],
+      [
+       "Passam como o vento",
+       "(1:11)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Perguntar não é falta de fé",
+     "paragrafos": [
+      "Habacuque não se afasta de Deus para reclamar. Ele leva a queixa a Deus e o chama de “meu Deus, meu Santo” (1:12). Deus não o repreende por perguntar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-torre",
+     "legenda": "De vigia na torre, o profeta espera a resposta.",
+     "ref": "2:1"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Habacuque 2:1-4"
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-tabuas",
+     "legenda": "A visão é escrita em tábuas, com letras fáceis de ler.",
+     "ref": "2:2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Se tardar, espera",
+     "paragrafos": [
+      "A visão tinha um tempo certo: “se tardar, espera, porque virá” (2:3). Esperar, aqui, não é cruzar os braços. É continuar fiel enquanto a resposta não chega."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase central",
+     "paragrafos": [
+      "De um lado está o soberbo, que confia em si. Do outro, “o justo viverá por sua fé” (2:4). Fé, nesse texto, é confiar em Deus e permanecer firme."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os cinco “ais”",
+     "colunas": [
+      "Contra quem",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Quem junta o que não é seu",
+       "(2:6)"
+      ],
+      [
+       "Quem enriquece a casa por meios malignos",
+       "(2:9)"
+      ],
+      [
+       "Quem constrói a cidade com sangue",
+       "(2:12)"
+      ],
+      [
+       "Quem embebeda o próximo para humilhar",
+       "(2:15)"
+      ],
+      [
+       "Quem fala com imagens de madeira e pedra",
+       "(2:19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-aguas",
+     "legenda": "A terra cheia do conhecimento de Deus, como as águas cobrem o mar.",
+     "ref": "2:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas frases no meio dos “ais”",
+     "paragrafos": [
+      "“Porque a terra se encherá de conhecimento da glória do SENHOR, como as águas cobrem o mar” (2:14). E, no fim: “que toda a terra se cale diante dele” (2:20). Os impérios passam. Deus fica."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Fé ou fidelidade?",
+     "texto": "A palavra hebraica é emuná. Ela pode ser entendida como fé ou como fidelidade. Os estudiosos discutem qual pesa mais em 2:4.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "perguntas-habacuque"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a primeira pergunta do profeta?",
+       "resposta": "Até quando vou clamar? (1:2)."
+      },
+      {
+       "pergunta": "Quem Deus ia usar contra Judá?",
+       "resposta": "Os caldeus, da Babilônia (1:6)."
+      },
+      {
+       "pergunta": "Como vive o justo?",
+       "resposta": "Pela sua fé (2:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ainda que a figueira não floresça",
+   "objetivo": "cantar antes de a resposta chegar.",
+   "livro": "HAB",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Habacuque 3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ainda sem resposta fácil",
+     "paragrafos": [
+      "Nada mudou do lado de fora. Os caldeus continuam vindo. Quem mudou foi o profeta."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho da oração",
+     "itens": [
+      {
+       "ref": "3:2",
+       "titulo": "Pede",
+       "texto": "“na ira lembra-te da misericórdia”."
+      },
+      {
+       "ref": "3:3-15",
+       "titulo": "Lembra",
+       "texto": "Deus já salvou o seu povo antes, com grande poder."
+      },
+      {
+       "ref": "3:16",
+       "titulo": "Treme",
+       "texto": "O corpo sente medo: lábios, ossos e pernas."
+      },
+      {
+       "ref": "3:17-18",
+       "titulo": "Decide",
+       "texto": "Alegrar-se em Deus mesmo sem colheita."
+      },
+      {
+       "ref": "3:19",
+       "titulo": "Caminha",
+       "texto": "Pés firmes como os das corças."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Habacuque 3:2"
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-figueira",
+     "legenda": "Sem figos, sem uvas e sem gado, ele ainda se alegra em Deus.",
+     "ref": "3:17-18"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Habacuque 3:17-19"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que podia faltar",
+     "colunas": [
+      "Falta",
+      "O que era na vida deles"
+     ],
+     "linhas": [
+      [
+       "Figos e uvas",
+       "Fruta e vinho"
+      ],
+      [
+       "Azeite",
+       "Comida e luz para a casa"
+      ],
+      [
+       "O produto dos campos",
+       "O pão"
+      ],
+      [
+       "Ovelhas",
+       "Lã e leite"
+      ],
+      [
+       "Vacas nos currais",
+       "Trabalho e sustento"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Alegria com os pés no chão",
+     "paragrafos": [
+      "Ele não diz que a fome é boa nem finge que não dói. Diz: “Mesmo assim eu me alegrarei no SENHOR” (3:18). A alegria está em quem Deus é."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "HAB-corca",
+     "legenda": "Pés como os das corças, firmes nos lugares altos.",
+     "ref": "3:19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma imagem de Davi",
+     "paragrafos": [
+      "Davi também cantou sobre pés como os das corças (2 Samuel 22:34; Salmo 18:33). A corça não tira a montanha do caminho. Ela aprende a andar nela."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cópia do mar Morto",
+     "texto": "Em 1947, numa caverna em Qumran, acharam um comentário antigo de Habacuque. Ele explica só os capítulos 1 e 2. Por isso alguns pensam que o 3 circulava à parte. Outros acham que ele foi deixado de fora de propósito.",
+     "fontes": [
+      13,
+      14
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Habacuque e o Novo Testamento",
+     "colunas": [
+      "Em Habacuque",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(2:4)",
+       "Romanos 1:17",
+       "O justo viverá pela fé"
+      ],
+      [
+       "(2:4)",
+       "Gálatas 3:11",
+       "Ninguém é justificado pela Lei"
+      ],
+      [
+       "(2:4)",
+       "Hebreus 10:38",
+       "Não voltar atrás"
+      ],
+      [
+       "(1:5)",
+       "Atos 13:41",
+       "Aviso de Paulo em Antioquia"
+      ],
+      [
+       "(3:18)",
+       "Lucas 1:47",
+       "Maria se alegra em Deus, seu Salvador"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Romanos 1:16-17"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um versículo que marcou a Reforma",
+     "texto": "A frase “O justo viverá pela fé” foi muito importante para Martinho Lutero. Ele viu nela que a pessoa é aceita por Deus pela fé.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:2",
+       "titulo": "Pode perguntar",
+       "texto": "Deus aguenta as nossas dúvidas."
+      },
+      {
+       "ref": "2:3",
+       "titulo": "Pode esperar",
+       "texto": "A resposta tem o tempo de Deus."
+      },
+      {
+       "ref": "2:4",
+       "titulo": "Pode confiar",
+       "texto": "O justo vive pela fé."
+      },
+      {
+       "ref": "3:18",
+       "titulo": "Pode cantar",
+       "texto": "Mesmo antes de tudo se resolver."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que pergunta você faria a Deus hoje?”"
+      },
+      {
+       "ref": "1:2-4",
+       "titulo": "Leia a queixa",
+       "texto": "Ela parece com alguma oração sua?"
+      },
+      {
+       "ref": "2:1-4",
+       "titulo": "Leia a espera",
+       "texto": "O que o profeta fez enquanto esperava?"
+      },
+      {
+       "ref": "3:17-19",
+       "titulo": "Leia o canto",
+       "texto": "Troque a figueira e as ovelhas por coisas da sua vida."
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escreva um “ainda que… mesmo assim…” e ore com ele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não use 3:17-18 para mandar alguém sorrir no luto. O profeta clamou e tremeu antes de cantar (1:2; 3:16).",
+      "Quem tem fome precisa de comida, e não só de um versículo.",
+      "O texto de 2:2 costuma ser usado para falar de metas e projetos. No livro, a visão é a resposta de Deus sobre a justiça, e não um plano nosso.",
+      "Em 2:15 a culpa é de quem embebeda o outro para abusar dele, e nunca da vítima."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Habacuque no Panorama Bíblico",
+     "livro": "HAB",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Habacuque",
+     "livro": "HAB",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Habacuque, no Panorama Bíblico",
+     "livro": "HAB",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Habacuque profetizou no tempo de Jeoacaz e Jeoaquim",
+       "O livro não diz o nome do rei. A ideia vem da chegada dos caldeus (1:6)"
+      ],
+      [
+       "Paulo citou “o justo viverá pela fé” em Romanos, Gálatas e Hebreus",
+       "Em Romanos 1:17 e Gálatas 3:11, sim. Hebreus também cita (Hebreus 10:38), mas a carta não diz quem a escreveu"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/HAB",
+       "nome": "Habacuque, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/HAB",
+       "nome": "Mapa de Habacuque",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que podia faltar a Habacuque?",
+       "resposta": "Figos, uvas, azeite, pão, ovelhas e vacas (3:17)."
+      },
+      {
+       "pergunta": "Em quem ele se alegra?",
+       "resposta": "No SENHOR, o Deus da sua salvação (3:18)."
+      },
+      {
+       "pergunta": "Que carta usa (2:4) logo no começo?",
+       "resposta": "Romanos (Romanos 1:17)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Book of Nahum",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Nahum"
+  },
+  {
+   "nome": "Wikipédia em inglês, Battle of Nineveh (612 BC)",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sack of Thebes",
+   "url": "https://en.wikipedia.org/wiki/Sack_of_Thebes"
+  },
+  {
+   "nome": "Wikipédia em inglês, Lachish reliefs",
+   "url": "https://en.wikipedia.org/wiki/Lachish_reliefs"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Zephaniah",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Zephaniah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Josiah",
+   "url": "https://en.wikipedia.org/wiki/Josiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jeremiah",
+   "url": "https://en.wikipedia.org/wiki/Jeremiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Nebuchadnezzar II",
+   "url": "https://en.wikipedia.org/wiki/Nebuchadnezzar_II"
+  },
+  {
+   "nome": "Wikipédia em inglês, Battle of Carchemish",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Carchemish"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Jeremiah",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Jeremiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Baruch ben Neriah",
+   "url": "https://en.wikipedia.org/wiki/Baruch_ben_Neriah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Lachish letters",
+   "url": "https://en.wikipedia.org/wiki/Lachish_letters"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Habakkuk",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Habakkuk"
+  },
+  {
+   "nome": "Wikipédia em inglês, Habakkuk Commentary",
+   "url": "https://en.wikipedia.org/wiki/Habakkuk_Commentary"
+  }
+ ]
+}

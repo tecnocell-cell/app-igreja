@@ -1,0 +1,1267 @@
+{
+ "paginas": [
+  {
+   "titulo": "As portas abertas",
+   "objetivo": "ver como Ezequias começou o reinado.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Crônicas 29",
+      "2 Crônicas 30",
+      "2 Crônicas 31"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 29 a 36",
+     "itens": [
+      {
+       "ref": "29",
+       "titulo": "As portas abertas",
+       "texto": "No primeiro mês do reinado, Ezequias abre e limpa o templo."
+      },
+      {
+       "ref": "30",
+       "titulo": "Convite para todos",
+       "texto": "Mensageiros chamam também as tribos do norte para a páscoa. Uns riem, outros vêm (30:10-11)."
+      },
+      {
+       "ref": "32",
+       "titulo": "O cerco",
+       "texto": "Ezequias e Isaías oram, e Deus livra a cidade (32:20-21)."
+      },
+      {
+       "ref": "33",
+       "titulo": "Manassés",
+       "texto": "O pior rei se arrepende na prisão."
+      },
+      {
+       "ref": "34-35",
+       "titulo": "Josias",
+       "texto": "Acha o livro da lei e celebra a páscoa."
+      },
+      {
+       "ref": "36:1-21",
+       "titulo": "O fim",
+       "texto": "O povo zomba dos profetas até não haver mais remédio (36:16)."
+      },
+      {
+       "ref": "36:22-23",
+       "titulo": "O recomeço",
+       "texto": "Ciro manda construir a casa de Deus em Jerusalém."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-portas",
+     "legenda": "No primeiro mês, Ezequias abre e conserta as portas do templo.",
+     "ref": "29:3-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um filho diferente do pai",
+     "paragrafos": [
+      "Acaz tinha fechado o templo (28:24). Ezequias, o filho, abre as portas no primeiro mês do reinado (29:3). Em dezesseis dias a casa está limpa (29:17). O povo se alegra, porque tudo foi feito depressa (29:36). Ninguém está preso ao erro dos pais."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um convite aos irmãos do norte",
+     "paragrafos": [
+      "O reino de Israel já sofria com a Assíria. Ezequias manda convidar todas as tribos para a páscoa (30:1,6). Muitos zombam. Alguns se humilham e vêm (30:10-11)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 30:9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma oração pelos que erraram a forma",
+     "paragrafos": [
+      "Muitos comeram a páscoa sem a purificação que a lei pedia. Ezequias orou por quem tinha disposto o coração para buscar a Deus. E Deus ouviu e sarou o povo (30:18-20)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "reformas"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Ezequias",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/2KI",
+       "nome": "2 Reis, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/2CH",
+       "nome": "2 Crônicas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/2KI",
+       "nome": "Mapa de 2 Reis",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/2CH",
+       "nome": "Mapa de 2 Crônicas",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Ezequias fez no primeiro mês?",
+       "resposta": "Abriu e consertou as portas do templo (29:3)."
+      },
+      {
+       "pergunta": "Quem foi convidado para a páscoa?",
+       "resposta": "Todo Israel e Judá, também as tribos do norte (30:1,5)."
+      },
+      {
+       "pergunta": "O que Deus fez quando Ezequias orou pelo povo?",
+       "resposta": "Ouviu e sarou o povo (30:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A carta no templo",
+   "objetivo": "ver Jerusalém cercada pela Assíria.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 18",
+      "2 Reis 19",
+      "2 Reis 20",
+      "2 Crônicas 32"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 18 a 25",
+     "itens": [
+      {
+       "ref": "18-19",
+       "titulo": "Ezequias e a Assíria",
+       "texto": "Senaqueribe cerca Jerusalém. O rei leva a carta ao templo e ora."
+      },
+      {
+       "ref": "20",
+       "titulo": "Quinze anos a mais",
+       "texto": "Ezequias adoece, ora e é curado."
+      },
+      {
+       "ref": "21",
+       "titulo": "Manassés",
+       "texto": "Cinquenta e cinco anos de idolatria (21:1-2)."
+      },
+      {
+       "ref": "22-23",
+       "titulo": "Josias",
+       "texto": "O livro da lei é achado no templo. O rei rasga as roupas e muda o país."
+      },
+      {
+       "ref": "24",
+       "titulo": "A primeira leva",
+       "texto": "Nabucodonosor leva o rei Joaquim e dez mil pessoas (24:14)."
+      },
+      {
+       "ref": "25:1-21",
+       "titulo": "A destruição",
+       "texto": "O templo é queimado, e os muros são derrubados."
+      },
+      {
+       "ref": "25:27-30",
+       "titulo": "Uma luz no fim",
+       "texto": "O rei Joaquim sai da prisão e come à mesa do rei da Babilônia."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-carta",
+     "legenda": "Ezequias estende a carta diante do SENHOR.",
+     "ref": "19:14-19"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 19:19"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Do medo ao livramento",
+     "itens": [
+      {
+       "ref": "18:13-16",
+       "titulo": "O preço",
+       "texto": "Senaqueribe toma as cidades de Judá. Ezequias paga com a prata e o ouro do templo."
+      },
+      {
+       "ref": "18:28-35",
+       "titulo": "O discurso",
+       "texto": "O enviado da Assíria grita na língua do povo: ninguém vai livrar vocês."
+      },
+      {
+       "ref": "18:36",
+       "titulo": "O silêncio",
+       "texto": "O povo não responde nada."
+      },
+      {
+       "ref": "19:14-19",
+       "titulo": "A oração",
+       "texto": "O rei lê a carta e a estende diante de Deus."
+      },
+      {
+       "ref": "19:32-34",
+       "titulo": "A resposta",
+       "texto": "Isaías avisa: ele não vai entrar nesta cidade."
+      },
+      {
+       "ref": "19:35-37",
+       "titulo": "O fim",
+       "texto": "O exército assírio cai numa noite, e Senaqueribe volta para casa."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que Senaqueribe escreveu",
+     "texto": "O rei da Assíria deixou a sua versão num prisma de barro. Diz que tomou 46 cidades de Judá e que prendeu Ezequias em Jerusalém como um pássaro na gaiola. Não diz que tomou a cidade.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Laquis em pedra",
+     "texto": "No palácio de Senaqueribe, em Nínive, foram achadas placas de pedra com o cerco de uma cidade. Em geral ela é identificada com Laquis, onde o rei estava (18:14). As placas estão no Museu Britânico.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O túnel de Ezequias",
+     "texto": "O livro diz que Ezequias fez um tanque e um aqueduto para levar água à cidade (20:20). Em Jerusalém há um túnel de 533 metros cavado na rocha. A opinião mais comum é que seja dele. Alguns pesquisadores pensam que é um pouco mais antigo.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O selo de Ezequias",
+     "texto": "Em 2015, a arqueóloga Eilat Mazar anunciou uma marca de selo em barro achada em Jerusalém. Ela diz: “de Ezequias, filho de Acaz, rei de Judá”.",
+     "fontes": [
+      4
+     ],
+     "livro": "2CH"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O muro largo",
+     "texto": "Nos anos 1970 foi achado em Jerusalém um muro de 7 metros de largura. Por muito tempo ele foi atribuído a Ezequias, que reforçou os muros (32:5). Um estudo de 2024 propõe que é mais antigo, do tempo de Uzias.",
+     "fontes": [
+      5
+     ],
+     "livro": "2CH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A serpente de bronze",
+     "paragrafos": [
+      "Ezequias quebrou a serpente que Moisés tinha feito, porque o povo queimava incenso a ela (18:4; Números 21:9). Uma coisa boa, dada por Deus, tinha virado ídolo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quinze anos a mais",
+     "paragrafos": [
+      "Ezequias adoece, chora e ora. Deus lhe dá mais quinze anos (20:1-6). Depois ele mostra todos os tesouros aos enviados da Babilônia. Isaías diz que tudo aquilo vai ser levado para lá (20:12-18). A oração foi atendida, e o orgulho continuava ali (2 Crônicas 32:25-26)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Cada um escreve num papel a notícia ou conta que tira o seu sono. Leiam (19:14). Depois todos abrem o papel diante de Deus, em silêncio, e alguém ora como Ezequias (19:19)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Ezequias fez com a carta?",
+       "resposta": "Estendeu-a diante do SENHOR no templo (19:14)."
+      },
+      {
+       "pergunta": "Quem lhe trouxe a resposta de Deus?",
+       "resposta": "Isaías (19:20)."
+      },
+      {
+       "pergunta": "Quantos anos Deus lhe acrescentou?",
+       "resposta": "Quinze (20:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O pior rei que voltou",
+   "objetivo": "aprender com a queda e a volta de Manassés.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Crônicas 33",
+      "2 Reis 21"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: cinquenta e cinco anos",
+     "paragrafos": [
+      "Manassés, filho de Ezequias, refaz os altares que o pai derrubou, queima filhos no fogo e põe um ídolo dentro do templo (33:3-7). Também derrama muito sangue inocente (2 Reis 21:16)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2CH-manasses",
+     "legenda": "Preso na Babilônia, Manassés se humilha e ora.",
+     "ref": "33:11-13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 33:12-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que Reis não conta",
+     "paragrafos": [
+      "2 Reis 21:1-18 fala só do mal que Manassés fez. Crônicas acrescenta a prisão, a oração e a volta. Quem voltava do exílio podia se ver ali: preso na Babilônia, humilhado e perdoado."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Manassés nos textos assírios",
+     "texto": "O nome dele aparece em registros de dois reis da Assíria, Esar-Hadom e Assurbanípal, como um rei que lhes pagava serviço. A prisão na Babilônia só é contada em Crônicas.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O perdão não apagou tudo",
+     "paragrafos": [
+      "Manassés tirou os ídolos e mandou o povo servir ao SENHOR (33:15-16). Mas o filho Amom seguiu o exemplo antigo, e não o novo (33:22-23). E Reis diz que a culpa daquele tempo pesou na queda de Judá (2 Reis 24:3-4). Deus perdoa quem volta. As feridas feitas nos outros nem sempre saram depressa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A “Oração de Manassés” que circula por aí",
+     "paragrafos": [
+      "Existe um texto antigo com esse nome. Ele não está na Bíblia hebraica nem na nossa. Crônicas diz só que a oração foi guardada em outros escritos (33:18-19) e não mostra as palavras."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: existe alguém que eu acho que Deus não perdoaria? Leia (33:10-13). Ore por essa pessoa pelo nome, em silêncio."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Manassés fez quando estava angustiado?",
+       "resposta": "Humilhou-se muito e orou (33:12)."
+      },
+      {
+       "pergunta": "O que Deus fez?",
+       "resposta": "Ouviu a oração e o levou de volta a Jerusalém (33:13)."
+      },
+      {
+       "pergunta": "O filho dele seguiu o arrependimento do pai?",
+       "resposta": "Não (33:22-23)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O livro achado",
+   "objetivo": "ver o que a Palavra faz quando é lida.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 22",
+      "2 Reis 23",
+      "2 Crônicas 34",
+      "2 Crônicas 35"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-livro",
+     "legenda": "Safã lê o livro, e o rei Josias rasga as roupas.",
+     "ref": "22:10-11"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Reis 22:13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A volta de Josias",
+     "itens": [
+      {
+       "ref": "22:1",
+       "titulo": "Um rei de oito anos",
+       "texto": "Ele começa a reinar ainda criança."
+      },
+      {
+       "ref": "22:3-7",
+       "titulo": "O conserto",
+       "texto": "No ano dezoito do reinado, ele manda consertar o templo."
+      },
+      {
+       "ref": "22:8-11",
+       "titulo": "O achado",
+       "texto": "Hilquias acha o livro da lei, e o rei rasga as roupas."
+      },
+      {
+       "ref": "22:14-20",
+       "titulo": "A profetisa",
+       "texto": "Hulda confirma a palavra: o juízo vem, mas não nos dias dele."
+      },
+      {
+       "ref": "23:1-3",
+       "titulo": "A aliança",
+       "texto": "O rei lê o livro diante de todos, pequenos e grandes."
+      },
+      {
+       "ref": "23:15-18",
+       "titulo": "O altar de Betel",
+       "texto": "Josias derruba o altar de Jeroboão, como tinha sido anunciado."
+      },
+      {
+       "ref": "23:21-23",
+       "titulo": "A páscoa",
+       "texto": "Uma festa como não havia desde os juízes."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma profecia com nome",
+     "paragrafos": [
+      "Trezentos anos antes, um profeta disse diante do altar de Betel que nasceria um filho na casa de Davi, chamado Josias, que acabaria com aquele altar (1 Reis 13:2). E assim foi (23:15-16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Aos oito e aos dezesseis",
+     "paragrafos": [
+      "Josias tinha oito anos quando virou rei (22:1). Aos dezesseis começou a buscar a Deus (2 Crônicas 34:1-3). A fé de um adolescente mudou um país. Jeremias e Sofonias falaram nesse tempo (Jeremias 1:2; Sofonias 1:1)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Hulda?",
+     "paragrafos": [
+      "Uma profetisa casada, que morava em Jerusalém (22:14). O rei mandou o sacerdote e os oficiais ouvirem dela a palavra do SENHOR. Ela não suavizou o recado."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Josias em 2 Reis",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Josias em 2 Crônicas",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Esconda uma Bíblia na sala antes da aula e peça que a achem. Pergunte: como um livro tão importante se perde dentro do templo? A Bíblia pode se perder dentro da nossa casa?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que idade Josias tinha ao começar a reinar?",
+       "resposta": "Oito anos (22:1)."
+      },
+      {
+       "pergunta": "O que foi achado no templo?",
+       "resposta": "O livro da lei (22:8)."
+      },
+      {
+       "pergunta": "Quem explicou o recado de Deus ao rei?",
+       "resposta": "A profetisa Hulda (22:14-20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A queda de Jerusalém",
+   "objetivo": "acompanhar os últimos reis até o fogo.",
+   "livro": "2KI",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "2 Reis 24",
+      "2 Reis 25",
+      "2 Crônicas 36"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os reis de Judá",
+     "colunas": [
+      "Rei",
+      "Tempo",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Jeorão",
+       "8 anos",
+       "(8:17)"
+      ],
+      [
+       "Acazias",
+       "1 ano",
+       "(8:26)"
+      ],
+      [
+       "Atalia",
+       "Governou por 6 anos",
+       "(11:3)"
+      ],
+      [
+       "Joás",
+       "40 anos",
+       "(12:1)"
+      ],
+      [
+       "Amazias",
+       "29 anos",
+       "(14:2)"
+      ],
+      [
+       "Azarias, ou Uzias",
+       "52 anos",
+       "(15:2)"
+      ],
+      [
+       "Jotão",
+       "16 anos",
+       "(15:33)"
+      ],
+      [
+       "Acaz",
+       "16 anos",
+       "(16:2)"
+      ],
+      [
+       "Ezequias",
+       "29 anos",
+       "(18:2)"
+      ],
+      [
+       "Manassés",
+       "55 anos",
+       "(21:1)"
+      ],
+      [
+       "Amom",
+       "2 anos",
+       "(21:19)"
+      ],
+      [
+       "Josias",
+       "31 anos",
+       "(22:1)"
+      ],
+      [
+       "Jeoacaz",
+       "3 meses",
+       "(23:31)"
+      ],
+      [
+       "Jeoaquim",
+       "11 anos",
+       "(23:36)"
+      ],
+      [
+       "Joaquim",
+       "3 meses",
+       "(24:8)"
+      ],
+      [
+       "Zedequias",
+       "11 anos",
+       "(24:18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os impérios em volta",
+     "area": [
+      33,
+      29.5,
+      49,
+      38
+     ],
+     "rotas": [
+      {
+       "nome": "Para a Assíria (aproximado)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         35.19,
+         32.28
+        ],
+        [
+         36.3,
+         33.5
+        ],
+        [
+         37,
+         35.5
+        ],
+        [
+         40.5,
+         36.8
+        ],
+        [
+         43.15,
+         36.36
+        ]
+       ]
+      },
+      {
+       "nome": "Para a Babilônia (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.235,
+         31.775
+        ],
+        [
+         36.5,
+         34.55
+        ],
+        [
+         38.2,
+         36
+        ],
+        [
+         41,
+         34.4
+        ],
+        [
+         44.42,
+         32.54
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Samaria",
+       "em": [
+        35.19,
+        32.28
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Damasco",
+       "em": [
+        36.3,
+        33.51
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Ribla",
+       "em": [
+        36.55,
+        34.46
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Nínive",
+       "em": [
+        43.15,
+        36.36
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O livro dá os lugares de saída e de chegada, mas não o caminho exato."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os quatro últimos reis",
+     "colunas": [
+      "Rei",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Jeoacaz",
+       "Reinou três meses. O Faraó o levou para o Egito",
+       "(23:31-34)"
+      ],
+      [
+       "Jeoaquim",
+       "Serviu o Egito e depois a Babilônia. Queimou o rolo de Jeremias",
+       "(23:36; 24:1; Jeremias 36:23)"
+      ],
+      [
+       "Joaquim",
+       "Reinou três meses. Foi levado com dez mil cativos",
+       "(24:8,14-15)"
+      ],
+      [
+       "Zedequias",
+       "Reinou onze anos e se rebelou. Perdeu os filhos e os olhos",
+       "(24:18-20; 25:7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-exilio",
+     "legenda": "O templo, a casa do rei e a cidade são queimados.",
+     "ref": "25:8-11"
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 36:15-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois livros, dois finais",
+     "paragrafos": [
+      "Reis termina com Joaquim, neto de Josias, saindo da prisão e comendo à mesa do rei da Babilônia (25:27-30). Crônicas termina com Ciro mandando o povo voltar e construir o templo (2 Crônicas 36:22-23). Os dois fecham com uma porta entreaberta."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-mesa",
+     "legenda": "Joaquim sai da prisão e come à mesa do rei todos os dias.",
+     "ref": "25:27-30"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Joaquim importa",
+     "paragrafos": [
+      "Ele está na lista de Mateus, com o nome de Jeconias (Mateus 1:11-12). A família de Davi foi para o exílio, mas não acabou. Veja a árvore de Jesus no app, na página do exílio."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia",
+       "nome": "A árvore de Jesus",
+       "texto": "De Adão a Jesus, com o exílio e as duas listas."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O pão do rei Joaquim",
+     "texto": "Tabuinhas de barro achadas na Babilônia registram azeite e cevada dados a várias pessoas pelos depósitos do rei. Quatro delas citam Joaquim, rei de Judá, preso ali.",
+     "fontes": [
+      7,
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a queda de Jerusalém",
+     "livro": "2KI",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o exílio e Ciro",
+     "livro": "2CH",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem queimou o templo?",
+       "resposta": "Nebuzaradã, chefe da guarda do rei da Babilônia (25:8-9)."
+      },
+      {
+       "pergunta": "Por que a queda veio?",
+       "resposta": "O povo zombou dos mensageiros de Deus até não haver mais remédio (2 Crônicas 36:16)."
+      },
+      {
+       "pergunta": "Quem mandou o povo voltar?",
+       "resposta": "Ciro, rei da Pérsia (2 Crônicas 36:22-23)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lições dos reis de Judá",
+   "objetivo": "juntar as lições e preparar a aula.",
+   "livro": "2CH",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "2CH-gloria",
+     "legenda": "O fogo desce, e o povo se inclina diante do templo.",
+     "ref": "7:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Só Judá, sempre o templo",
+     "paragrafos": [
+      "O livro cobre quase o mesmo tempo de 1 e 2 Reis. Mas acompanha apenas os reis de Judá, da família de Davi. O reino do norte só aparece quando se cruza com eles.",
+      "O templo está no começo, no meio e no fim. Salomão o constrói, os reis o abandonam ou consertam, a Babilônia o queima, e Ciro manda construir de novo (36:23)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Crônicas 7:14"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Salomão",
+       "(1:1-9:31)",
+       "O templo e a sabedoria"
+      ],
+      [
+       "De Roboão a Acaz",
+       "(10:1-28:27)",
+       "Reis que buscam e reis que abandonam"
+      ],
+      [
+       "Ezequias, Manassés e Josias",
+       "(29:1-35:27)",
+       "Reformas e arrependimento"
+      ],
+      [
+       "O fim e o recomeço",
+       "(36:1-23)",
+       "A destruição e o decreto de Ciro"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase que explica o livro",
+     "paragrafos": [
+      "O profeta Azarias resume: o SENHOR está com vocês enquanto vocês estão com ele. Se o buscarem, vão achá-lo (15:2). Leia cada rei com essa frase na mão."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz. A tradição judaica e cristã aponta Esdras. Ele era um só com 1 Crônicas.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Por que é diferente de Reis?",
+     "texto": "Muitos estudiosos notam que Reis explica o exílio pelo pecado acumulado de várias gerações. Crônicas mostra mais a resposta de Deus na vida do próprio rei. A maioria põe o livro entre 400 e 250 a.C.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "15:2",
+       "titulo": "Buscar",
+       "texto": "Deus se deixa achar."
+      },
+      {
+       "ref": "20:12",
+       "titulo": "Orar sem saber o que fazer",
+       "texto": "Reconhecer a fraqueza já é um começo."
+      },
+      {
+       "ref": "26:16",
+       "titulo": "O perigo do sucesso",
+       "texto": "Uzias caiu quando estava forte."
+      },
+      {
+       "ref": "33:12-13",
+       "titulo": "Nunca é tarde",
+       "texto": "Nem o pior rei estava longe demais."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "2 Crônicas e o Novo Testamento",
+     "colunas": [
+      "Em 2 Crônicas",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(9:1)",
+       "Lucas 11:31",
+       "A rainha do Sul e alguém maior que Salomão"
+      ],
+      [
+       "(24:20-22)",
+       "Lucas 11:51",
+       "O sangue de Zacarias, morto perto do altar"
+      ],
+      [
+       "(7:12)",
+       "Marcos 11:17",
+       "Casa de oração para todas as nações"
+      ],
+      [
+       "(36:16)",
+       "Mateus 23:37",
+       "Jerusalém, que mata os profetas"
+      ],
+      [
+       "(6:18)",
+       "1 Coríntios 3:16",
+       "O Espírito de Deus habita no seu povo"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Qual é a primeira coisa que você faz quando recebe uma notícia ruim?”"
+      },
+      {
+       "ref": "20:1-4",
+       "titulo": "Leia a notícia e a reação",
+       "texto": "O que Josafá sentiu? O que ele fez?"
+      },
+      {
+       "ref": "20:5-12",
+       "titulo": "Leia a oração",
+       "texto": "Marque o que ele lembra sobre Deus antes de pedir."
+      },
+      {
+       "ref": "20:15-22",
+       "titulo": "Leia a resposta",
+       "texto": "De quem era a luta? Quem foi na frente?"
+      },
+      {
+       "titulo": "Feche cantando",
+       "texto": "Escolham um hino e cantem antes de ver a resposta dos pedidos."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não ensine que toda doença é castigo. O livro conta casos de alguns reis. Jesus rejeitou essa conta automática (João 9:1-3).",
+      "Asa não é repreendido por procurar médicos, e sim por não buscar a Deus (16:12). Ninguém deve largar o tratamento.",
+      "Não use 7:14 como promessa direta a um país de hoje. Explique primeiro a quem foi dito.",
+      "A idade de Joaquim é oito anos em 36:9 e dezoito em 2 Reis 24:8. Muitos pensam num erro antigo de cópia. Se perguntarem, mostre os dois textos."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "2KI-exilio",
+     "legenda": "O povo é levado de Jerusalém para a Babilônia.",
+     "ref": "25:8-11",
+     "livro": "2KI"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "5:14",
+       "titulo": "A graça não tem fronteira",
+       "texto": "Deus cura um general do país inimigo."
+      },
+      {
+       "ref": "6:16-17",
+       "titulo": "Mais do que se vê",
+       "texto": "O servo só via o cerco. Deus abriu os olhos dele."
+      },
+      {
+       "ref": "17:13",
+       "titulo": "Deus avisa antes",
+       "texto": "O juízo só veio depois de muitos profetas."
+      },
+      {
+       "ref": "22:11",
+       "titulo": "A palavra acorda",
+       "texto": "Uma leitura mudou um rei e um país."
+      }
+     ],
+     "livro": "2KI"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "2 Reis lido pelo Novo Testamento",
+     "colunas": [
+      "Em 2 Reis",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(1:8)",
+       "Mateus 3:4",
+       "João Batista se vestia como Elias"
+      ],
+      [
+       "(1:10)",
+       "Lucas 9:54",
+       "Os discípulos lembram o fogo de Elias"
+      ],
+      [
+       "(2:11)",
+       "Mateus 17:3",
+       "Elias aparece com Moisés diante de Jesus"
+      ],
+      [
+       "(4:36)",
+       "Hebreus 11:35",
+       "Mulheres receberam de volta os seus mortos"
+      ],
+      [
+       "(4:42-44)",
+       "João 6:9",
+       "Jesus também usa pães de cevada"
+      ],
+      [
+       "(5:14)",
+       "Lucas 4:27",
+       "Só Naamã, o sírio, foi purificado"
+      ],
+      [
+       "(24:15)",
+       "Mateus 1:11-12",
+       "O exílio entra na história de Jesus"
+      ]
+     ],
+     "livro": "2KI"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com um objeto",
+       "texto": "Mostre uma vasilha vazia. “O que você faz quando falta?”"
+      },
+      {
+       "ref": "5:1-3",
+       "titulo": "Leia sobre a menina",
+       "texto": "O que ela tinha perdido? O que ela ofereceu?"
+      },
+      {
+       "ref": "5:9-14",
+       "titulo": "Leia sobre o Jordão",
+       "texto": "Por que Naamã ficou irritado? Quem o ajudou?"
+      },
+      {
+       "ref": "5:15",
+       "titulo": "Leia o que ele disse depois",
+       "texto": "O que mudou, além da pele?"
+      },
+      {
+       "titulo": "Feche com uma decisão",
+       "texto": "Que coisa simples Deus já pediu e nós ainda não fizemos?"
+      }
+     ],
+     "livro": "2KI"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "A história dos rapazes de Betel e das ursas (2:23-24) assusta. O texto é curto e não explica. O que ele mostra é que zombavam do profeta de Deus. Não use para ameaçar crianças.",
+      "Não prometa que o azeite ou a cura virão do mesmo jeito para todos. O próprio Eliseu adoeceu e morreu (13:14).",
+      "Hoje, “lepra” tem tratamento e cura, e o nome usado na saúde é hanseníase. Cuide para que ninguém da turma seja tratado com preconceito."
+     ],
+     "livro": "2KI"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 2 Reis, no Panorama Bíblico",
+     "livro": "2KI",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em 2 Crônicas, no Panorama Bíblico",
+     "livro": "2CH",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O Rei que faltava",
+     "paragrafos": [
+      "Ezequias orou, e teve orgulho. Josias foi fiel, e o povo não mudou por dentro. Jeremias prometeu então um Ramo justo da casa de Davi, um rei que faria juízo e justiça (Jeremias 23:5-6). Mateus abre o evangelho dizendo quem é: Jesus Cristo, filho de Davi (Mateus 1:1)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jeremias 23:5"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que frase explica 2 Crônicas?",
+       "resposta": "O SENHOR está com vocês enquanto vocês estão com ele (15:2)."
+      },
+      {
+       "pergunta": "Que rei os profetas prometeram?",
+       "resposta": "Um Ramo justo da casa de Davi (Jeremias 23:5)."
+      },
+      {
+       "pergunta": "Quem Jesus lembrou, morto perto do altar?",
+       "resposta": "Zacarias (Lucas 11:51)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Sennacherib’s Annals",
+   "url": "https://en.wikipedia.org/wiki/Sennacherib%27s_Annals"
+  },
+  {
+   "nome": "Wikipédia em inglês, Lachish reliefs",
+   "url": "https://en.wikipedia.org/wiki/Lachish_reliefs"
+  },
+  {
+   "nome": "Wikipédia em inglês, Siloam tunnel",
+   "url": "https://en.wikipedia.org/wiki/Siloam_tunnel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Hezekiah",
+   "url": "https://en.wikipedia.org/wiki/Hezekiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Broad Wall (Jerusalem)",
+   "url": "https://en.wikipedia.org/wiki/Broad_Wall_(Jerusalem)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Manasseh of Judah",
+   "url": "https://en.wikipedia.org/wiki/Manasseh_of_Judah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jehoiachin",
+   "url": "https://en.wikipedia.org/wiki/Jehoiachin"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jehoiachin’s Rations Tablets",
+   "url": "https://en.wikipedia.org/wiki/Jehoiachin%27s_Rations_Tablets"
+  },
+  {
+   "nome": "Wikipédia em inglês, Books of Chronicles",
+   "url": "https://en.wikipedia.org/wiki/Books_of_Chronicles"
+  }
+ ]
+}

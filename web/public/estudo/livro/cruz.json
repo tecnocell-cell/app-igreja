@@ -1,0 +1,2222 @@
+{
+ "paginas": [
+  {
+   "titulo": "O caminho do servo",
+   "objetivo": "ver Jesus virar o rosto para a cruz.",
+   "livro": "MAR",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Marcos 9",
+      "Marcos 10",
+      "Mateus 16"
+     ],
+     "resto": [
+      "Mateus 17"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três avisos e três tropeços",
+     "colunas": [
+      "Jesus avisa que vai morrer",
+      "O que os discípulos fazem",
+      "O que Jesus ensina"
+     ],
+     "linhas": [
+      [
+       "(8:31)",
+       "Pedro o repreende (8:32)",
+       "Tomar a cruz (8:34-35)"
+      ],
+      [
+       "(9:31)",
+       "Discutem quem é o maior (9:34)",
+       "Ser o servo de todos (9:35)"
+      ],
+      [
+       "(10:33-34)",
+       "Tiago e João pedem os melhores lugares (10:37)",
+       "Servir, como ele serviu (10:43-45)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 10:42-45"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O versículo que resume o livro",
+     "paragrafos": [
+      "“Porque o Filho do homem também não veio para ser servido, mas para servir, e dar sua vida em resgate por muitos” (10:45). A primeira parte de Marcos mostra Jesus servindo. A segunda mostra Jesus dando a vida."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-criancas",
+     "legenda": "“Deixai vir as crianças a mim, e não as impeçais.”",
+     "ref": "10:14-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem os outros afastavam",
+     "paragrafos": [
+      "Os discípulos repreendiam quem trazia crianças, e Jesus se indignou com isso (10:14). A multidão mandava o cego Bartimeu se calar, e Jesus parou para ouvi-lo (10:48-49)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-bartimeu",
+     "legenda": "Bartimeu larga a capa e vai até Jesus.",
+     "ref": "10:50"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mesma pergunta",
+     "paragrafos": [
+      "A Tiago e João, e também a Bartimeu, Jesus perguntou o que queriam que ele fizesse (10:36, 51). Os dois queriam lugar de honra. O cego queria ver, e depois seguiu Jesus pelo caminho (10:52)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "servo-marcos"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a pergunta",
+     "paragrafos": [
+      "Jesus perguntou quem eles diziam que ele era. Pedro respondeu: “Tu és o Cristo, o Filho do Deus vivo” (Mateus 16:15-16). Logo depois, Jesus disse que ia sofrer, morrer e ressuscitar (Mateus 16:21). Pedro não quis ouvir. A cruz não cabia na ideia dele."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 9:24"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem é o maior, para Jesus?",
+       "resposta": "Quem serve (10:43-44)."
+      },
+      {
+       "pergunta": "Para que o Filho do homem veio?",
+       "resposta": "Para servir e dar a vida em resgate de muitos (10:45)."
+      },
+      {
+       "pergunta": "O que o pai do menino pediu?",
+       "resposta": "Ajuda minha incredulidade (9:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Eu sou",
+   "objetivo": "ouvir quem Jesus diz que é.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "João 7",
+      "João 8",
+      "João 9",
+      "João 10"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Sete vezes “Eu sou”",
+     "colunas": [
+      "Jesus disse",
+      "O que ele promete",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "O pão da vida",
+       "Quem vem a ele não terá fome",
+       "(6:35)"
+      ],
+      [
+       "A luz do mundo",
+       "Não andar em trevas",
+       "(8:12)"
+      ],
+      [
+       "A porta",
+       "Ser salvo e achar pasto",
+       "(10:9)"
+      ],
+      [
+       "O bom Pastor",
+       "Dar a vida pelas ovelhas",
+       "(10:11)"
+      ],
+      [
+       "A ressurreição e a vida",
+       "Viver, ainda que morra",
+       "(11:25)"
+      ],
+      [
+       "O caminho, a verdade e a vida",
+       "Chegar ao Pai",
+       "(14:6)"
+      ],
+      [
+       "A videira verdadeira",
+       "Dar muito fruto",
+       "(15:1, 5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um nome que lembra Moisés",
+     "paragrafos": [
+      "Em 8:58, Jesus diz: “antes que Abraão existisse, eu sou”. Em Êxodo 3:14, Deus se apresenta a Moisés com palavras parecidas. Quem ouviu pegou pedras para atirar nele (8:59), porque entendeu que era algo muito sério."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 10:9-11"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-videira",
+     "legenda": "O ramo só dá fruto se ficar na videira.",
+     "ref": "15:4-5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 15:4-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sinal e palavra andam juntos",
+     "paragrafos": [
+      "Jesus alimenta a multidão e diz que é o pão (6:11, 35). Diz que é a luz e abre os olhos do cego (9:5-7). Diz que é a ressurreição e chama Lázaro para fora (11:25, 43)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A mulher levada para ser apedrejada",
+     "texto": "O trecho de 7:53 a 8:11 falta nos manuscritos mais antigos de João. A maioria dos estudiosos acha que ele foi colocado ali mais tarde. Muitos deles pensam que conta um fato real da vida de Jesus. Muitas Bíblias o mantêm com um aviso, e a nossa o traz no texto.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A festa da dedicação",
+     "texto": "A festa de 10:22 é a que os judeus chamam de Hanucá. Ela lembra o dia em que o templo foi dedicado de novo a Deus, no ano 164 antes de Cristo.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "eusou"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os sete “Eu sou” no e-book",
+     "texto": "Cada frase, com o lugar e a promessa.",
+     "paginas": [
+      "p176",
+      "p177"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O pastor dormia na entrada do curral e era a porta",
+       "A Bíblia não conta esse costume. Está escrito só: “Eu sou a porta” (10:9)"
+      ],
+      [
+       "Jesus falou da luz por causa das grandes lâmpadas da festa",
+       "A festa é a das Cabanas (7:2). As lâmpadas são contadas por escritos judaicos, e não por João"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 8:58"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas vezes João mostra “Eu sou” com uma figura?",
+       "resposta": "Sete."
+      },
+      {
+       "pergunta": "O que o bom Pastor faz?",
+       "resposta": "Dá a vida pelas ovelhas (10:11)."
+      },
+      {
+       "pergunta": "O que o cego sabia?",
+       "resposta": "Eu era cego, e agora vejo (9:25)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "No caminho para Jerusalém",
+   "objetivo": "andar com Jesus e aprender a amar e a orar.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Lucas 9",
+      "Lucas 10",
+      "Lucas 11"
+     ],
+     "resto": [
+      "Lucas 12",
+      "Lucas 13"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 9:51"
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-samaritano",
+     "legenda": "O samaritano cuida do homem ferido na estrada.",
+     "ref": "10:33-34"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é o meu próximo?",
+     "paragrafos": [
+      "Um estudioso da Lei fez essa pergunta (10:29). Na história, o sacerdote e o levita veem o ferido e passam pelo outro lado. O samaritano para, trata as feridas e paga a hospedaria (10:31-35). Jesus muda a pergunta: quem foi o próximo do ferido? (10:36)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 10:36-37"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Lugares da viagem",
+     "area": [
+      34.7,
+      31.55,
+      35.8,
+      32.85
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Nazaré",
+       "em": [
+        35.3,
+        32.7
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Naim",
+       "em": [
+        35.35,
+        32.63
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Samaria",
+       "em": [
+        35.19,
+        32.28
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.23,
+        31.78
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Belém",
+       "em": [
+        35.2,
+        31.7
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. Lucas não dá o trajeto completo da viagem. O lugar exato de Emaús é discutido e por isso não aparece."
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-marta",
+     "legenda": "Maria escuta Jesus, e Marta está ocupada com o serviço.",
+     "ref": "10:39-40"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Marta e Maria",
+     "paragrafos": [
+      "Jesus não despreza o trabalho de Marta. Ele fala com carinho da inquietação dela: “tu estás inquieta e perturbada com muitas coisas” (10:41). Maria escolheu ouvir primeiro (10:42)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-leproso",
+     "legenda": "Só um dos dez voltou para agradecer.",
+     "ref": "17:15-18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dez curados, um agradecido",
+     "paragrafos": [
+      "O que voltou “era samaritano” (17:16). Judeus e samaritanos se evitavam, mas em Lucas são samaritanos que mostram compaixão (10:33) e gratidão (17:16)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem eram os samaritanos?",
+     "texto": "Um povo que também seguia os livros de Moisés, mas adorava no monte Gerizim, e não em Jerusalém. Ainda existe uma pequena comunidade, com cerca de novecentas pessoas.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A estrada de Jericó",
+     "texto": "O caminho de Jerusalém a Jericó descia muito e era conhecido pelos assaltos. Quem ouvia a história conhecia o perigo.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "oracao-lucas"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Conte a história do samaritano com a turma nos papéis. Quem seria, hoje, a pessoa de quem ninguém esperava ajuda? Termine lendo a ordem de Jesus (10:37)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem foi o próximo do homem ferido?",
+       "resposta": "O que usou de misericórdia (10:37)."
+      },
+      {
+       "pergunta": "O que Marta fazia, e o que Maria fazia?",
+       "resposta": "Marta servia preocupada. Maria ouvia Jesus (10:39-40)."
+      },
+      {
+       "pergunta": "O que os discípulos pediram?",
+       "resposta": "Senhor, ensina-nos a orar (11:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que estava perdido",
+   "objetivo": "ver a alegria de Deus quando alguém volta.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Lucas 15",
+      "Lucas 18",
+      "Lucas 19"
+     ],
+     "resto": [
+      "Lucas 14",
+      "Lucas 16",
+      "Lucas 17",
+      "Mateus 18",
+      "Mateus 19",
+      "Mateus 20"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Jesus contou estas histórias",
+     "paragrafos": [
+      "Os fariseus e escribas reclamavam: “Este recebe os pecadores, e come com eles” (15:2). As três parábolas são a resposta de Jesus."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três perdidos",
+     "colunas": [
+      "O que se perdeu",
+      "Quem procura ou espera",
+      "Como termina",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Uma ovelha entre cem",
+       "O pastor",
+       "Alegria com os vizinhos",
+       "(15:4-7)"
+      ],
+      [
+       "Uma moeda entre dez",
+       "A mulher",
+       "Alegria com as amigas",
+       "(15:8-10)"
+      ],
+      [
+       "Um filho entre dois",
+       "O pai",
+       "Uma festa",
+       "(15:11-32)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-ovelha",
+     "legenda": "O pastor volta com a ovelha nos ombros.",
+     "ref": "15:5"
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-filho",
+     "legenda": "O pai corre, abraça e beija o filho.",
+     "ref": "15:20"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 15:20-24"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E o irmão mais velho?",
+     "paragrafos": [
+      "Ele ficou com raiva e não quis entrar (15:28). O pai também saiu para falar com ele. A história para aí, sem dizer se ele entrou. Quem reclamava de Jesus precisava responder."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-zaqueu",
+     "legenda": "Zaqueu sobe na árvore, e Jesus o chama pelo nome.",
+     "ref": "19:4-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Zaqueu",
+     "paragrafos": [
+      "Ele era chefe dos publicanos, os cobradores de impostos, e era rico (19:2). Jesus foi à casa dele antes de qualquer mudança. Depois, Zaqueu decidiu dar metade dos bens aos pobres e devolver quatro vezes o que tinha tomado (19:8)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 19:9-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Outras parábolas para ler",
+     "paragrafos": [
+      "O amigo que bate à meia-noite (11:5-8) e a viúva que insiste com o juiz (18:1-8) falam de não desistir de orar.",
+      "O rico que faz celeiros maiores (12:16-21) e o rico que ignora Lázaro (16:19-31) falam do perigo de viver só para si.",
+      "O fariseu e o publicano (18:9-14) falam de quem se acha justo e de quem pede misericórdia."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "excluidos"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que se perdeu nas três histórias?",
+       "resposta": "Uma ovelha, uma moeda e um filho (15:4,8,24)."
+      },
+      {
+       "pergunta": "O que o pai fez ao ver o filho?",
+       "resposta": "Correu, abraçou-o e o beijou (15:20)."
+      },
+      {
+       "pergunta": "Para que Jesus veio?",
+       "resposta": "Para buscar e salvar o que se havia perdido (19:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lázaro",
+   "objetivo": "crer em Jesus diante da morte.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "João 11",
+      "João 12"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que aconteceu em Betânia",
+     "itens": [
+      {
+       "ref": "11:3",
+       "titulo": "O recado",
+       "texto": "“Aquele a quem tu amas está doente.”"
+      },
+      {
+       "ref": "11:17",
+       "titulo": "A chegada",
+       "texto": "Lázaro estava no túmulo havia quatro dias."
+      },
+      {
+       "ref": "11:25-27",
+       "titulo": "Marta crê",
+       "texto": "Ela diz que Jesus é o Cristo."
+      },
+      {
+       "ref": "11:35",
+       "titulo": "Jesus chora",
+       "texto": "O texto tem só duas palavras."
+      },
+      {
+       "ref": "11:43-44",
+       "titulo": "A ordem",
+       "texto": "“Lázaro, vem para fora!”"
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 11:25-27"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-lazaro",
+     "legenda": "Lázaro sai com as mãos e os pés atados com faixas.",
+     "ref": "11:43-44"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ele chorou",
+     "paragrafos": [
+      "Jesus sabia o que ia fazer, e mesmo assim chorou com quem chorava (11:33-35). A fé não proíbe ninguém de chorar por quem morreu."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: chorou, mesmo sabendo",
+     "paragrafos": [
+      "Jesus sabia que ia chamar Lázaro para fora (11:11). Mesmo assim, chorou (11:35). Saber que há ressurreição não proíbe chorar. A fé chora com esperança."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado ao consolar",
+     "paragrafos": [
+      "Não diga à família em luto que era para ser assim nem que falta fé. Faça como Jesus: chegue perto, ouça e chore junto. Depois leia a promessa (11:25)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Há quantos dias Lázaro estava no túmulo?",
+       "resposta": "Quatro (11:17)."
+      },
+      {
+       "pergunta": "O que Jesus perguntou a Marta?",
+       "resposta": "Se ela cria nele (11:26)."
+      },
+      {
+       "pergunta": "O que os líderes decidiram depois disso?",
+       "resposta": "Matar Jesus (11:53)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O Rei entra na cidade",
+   "objetivo": "acompanhar os dias no templo.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 21",
+      "Mateus 25",
+      "Marcos 12"
+     ],
+     "resto": [
+      "Marcos 11",
+      "Marcos 13",
+      "Mateus 22",
+      "Mateus 23",
+      "Mateus 24",
+      "Lucas 20",
+      "Lucas 21"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-jumentinho",
+     "legenda": "O Rei entra em Jerusalém manso, montado num jumentinho.",
+     "ref": "21:5-9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Da festa ao túmulo vazio",
+     "itens": [
+      {
+       "ref": "21:1-11",
+       "titulo": "A entrada",
+       "texto": "A multidão grita “Hosana ao Filho de Davi!”"
+      },
+      {
+       "ref": "21:12-13",
+       "titulo": "O templo",
+       "texto": "Jesus expulsa os que vendiam e compravam."
+      },
+      {
+       "ref": "26:26-28",
+       "titulo": "A ceia",
+       "texto": "O pão e o cálice."
+      },
+      {
+       "ref": "26:36-46",
+       "titulo": "Getsêmani",
+       "texto": "Jesus ora três vezes."
+      },
+      {
+       "ref": "27:11-26",
+       "titulo": "Pilatos",
+       "texto": "O governador lava as mãos."
+      },
+      {
+       "ref": "27:33-50",
+       "titulo": "A cruz",
+       "texto": "Jesus entrega o espírito."
+      },
+      {
+       "ref": "28:1-10",
+       "titulo": "O primeiro dia da semana",
+       "texto": "Ele ressuscitou."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-virgens",
+     "legenda": "Cinco lâmpadas acesas e cinco se apagando: “vigiai”.",
+     "ref": "25:1-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Vigiar e servir",
+     "paragrafos": [
+      "Antes da cruz, Jesus ensina a esperar por ele. As dez virgens falam de estar pronto. Os talentos falam de trabalhar com o que se recebeu (25:14-30). As ovelhas e os bodes falam de cuidar de quem tem fome, sede e frio (25:35-40)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-viuva",
+     "legenda": "A viúva põe duas pequenas moedas na arca do tesouro.",
+     "ref": "12:41-44",
+     "livro": "MAR"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Duas moedinhas",
+     "paragrafos": [
+      "Os ricos deram do que sobrava. A viúva “lançou tudo o que tinha” (12:44). Pouco antes, Jesus tinha criticado os que “devoram as casas das viúvas” (12:40). Ele olha para o coração de quem dá e também para a injustiça contra quem é pobre."
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quanto valiam as moedas",
+     "texto": "A menor moeda da Judeia era o lepto. As duas juntas valiam um quadrante, a menor moeda romana. Cada uma pagava só alguns minutos de um dia de trabalho.",
+     "fontes": [
+      5
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "quadro",
+     "id": "moedas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As moedas dos Evangelhos no e-book",
+     "texto": "Fotos e valores aproximados.",
+     "paginas": [
+      "p185"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O denário está em Mateus 25:15",
+       "Ali são talentos. O denário como pagamento de um dia está em (20:2)"
+      ],
+      [
+       "Os valores em reais",
+       "São só para dar uma ideia, e envelhecem depressa. Prefira contar em dias de trabalho"
+      ],
+      [
+       "O talento era uma moeda",
+       "Era um peso de metal, muito maior do que uma moeda"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 12:30-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E o dia da volta?",
+     "paragrafos": [
+      "Muitos já marcaram data e erraram. Jesus disse que daquele dia e hora ninguém sabe (Marcos 13:32). Ele não mandou calcular. Mandou vigiar (24:42)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que animal Jesus montou?",
+       "resposta": "Um jumentinho (21:5-7)."
+      },
+      {
+       "pergunta": "Qual é o primeiro mandamento?",
+       "resposta": "Amar a Deus com tudo o que somos (Marcos 12:30)."
+      },
+      {
+       "pergunta": "Quem sabe o dia da volta?",
+       "resposta": "Só o Pai (24:36)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A última noite",
+   "objetivo": "ficar com Jesus na mesa e no jardim.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "João 13",
+      "João 14",
+      "Mateus 26"
+     ],
+     "resto": [
+      "João 15",
+      "João 16",
+      "João 17",
+      "Marcos 14",
+      "Lucas 22"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-lavapes",
+     "legenda": "Jesus lava os pés dos discípulos.",
+     "ref": "13:4-5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 13:12-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O Senhor com a toalha",
+     "paragrafos": [
+      "Lavar pés era trabalho humilde. Jesus lavou os pés de todos, e Judas ainda estava ali (13:2, 11, 26-30). Depois deu um novo mandamento: “que vós ameis uns aos outros; assim como eu vos amei” (13:34)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-ceia",
+     "legenda": "Jesus parte o pão com os discípulos.",
+     "ref": "26:26-28",
+     "livro": "MAT"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 26:26-28"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Jesus prometeu naquela noite",
+     "colunas": [
+      "Promessa",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Preparar lugar na casa do Pai",
+       "(14:2-3)"
+      ],
+      [
+       "O Espírito Santo, o Consolador",
+       "(14:16-17, 26)"
+      ],
+      [
+       "A sua paz",
+       "(14:27)"
+      ],
+      [
+       "Uma alegria que ninguém tira",
+       "(16:22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus orou por nós",
+     "paragrafos": [
+      "No capítulo 17, Jesus ora por si, pelos discípulos e por todos os que ainda iam crer (17:20). Ele pede “que todos sejam um” (17:21)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-getsemani",
+     "legenda": "Jesus ora enquanto os três amigos dormem.",
+     "ref": "14:35-37",
+     "livro": "MAR"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 14:36"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três nomes, três caminhos",
+     "paragrafos": [
+      "Judas vendeu Jesus por trinta moedas (Mateus 26:14-16). Pedro negou que o conhecia, e chorou (Mateus 26:69-75). João ficou perto da cruz (19:26). Todos tinham comido na mesma mesa."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Jesus lavou?",
+       "resposta": "Os pés dos discípulos (13:5)."
+      },
+      {
+       "pergunta": "Quem ele prometeu mandar?",
+       "resposta": "O Consolador, o Espírito Santo (14:26)."
+      },
+      {
+       "pergunta": "Como ele orou no jardim?",
+       "resposta": "Não o que eu quero, mas o que tu queres (Marcos 14:36)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A cruz",
+   "objetivo": "parar diante do que Jesus fez por nós.",
+   "livro": "MAR",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Marcos 15",
+      "Lucas 23",
+      "João 19"
+     ],
+     "resto": [
+      "João 18",
+      "Mateus 27"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "1 Coríntios 15:3-4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos dias",
+     "itens": [
+      {
+       "ref": "11:15-17",
+       "titulo": "No templo",
+       "texto": "“Casa de oração para todas as nações.”"
+      },
+      {
+       "ref": "12:28-31",
+       "titulo": "O maior mandamento",
+       "texto": "Amar a Deus e ao próximo."
+      },
+      {
+       "ref": "14:3-9",
+       "titulo": "Em Betânia",
+       "texto": "Uma mulher derrama perfume sobre Jesus."
+      },
+      {
+       "ref": "14:32-42",
+       "titulo": "No Getsêmani",
+       "texto": "Os discípulos dormem."
+      },
+      {
+       "ref": "14:66-72",
+       "titulo": "No pátio",
+       "texto": "Pedro nega três vezes e chora."
+      },
+      {
+       "ref": "15:16-39",
+       "titulo": "No Gólgota",
+       "texto": "Jesus é crucificado."
+      }
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "paixao"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A semana da cruz no e-book",
+     "texto": "Os dias, os sinais e a ressurreição, com os versículos.",
+     "paginas": [
+      "p181",
+      "p182"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Judas combinou a traição na quinta à noite",
+       "Foi antes. Ele foi aos sacerdotes e, desde então, procurava uma ocasião (Mateus 26:14-16). Na quinta à noite ele o entregou"
+      ],
+      [
+       "O corpo foi sepultado no sábado",
+       "Foi na sexta, antes de o sábado começar (Lucas 23:54). No sábado puseram a guarda (Mateus 27:62-66)"
+      ],
+      [
+       "Jesus foi crucificado às 9 horas",
+       "Marcos fala da hora terceira, perto das nove (15:25). João diz que perto da hora sexta Pilatos ainda o apresentava ao povo (João 19:14). Os estudiosos explicam a diferença de modos diferentes"
+      ],
+      [
+       "Os guardas do túmulo eram soldados romanos",
+       "Pilatos disse: “Vós tendes uma guarda” (Mateus 27:65). O texto não diz com clareza de quem eram"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-cruz",
+     "legenda": "O soldado romano reconhece quem ele é.",
+     "ref": "15:39"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A resposta final",
+     "paragrafos": [
+      "No começo do livro, os céus se abrem e a voz diz: “Tu és meu Filho amado” (1:10-11). No fim, o véu do templo se rasga, e um romano diz: “Verdadeiramente este homem era Filho de Deus” (15:38-39)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "sinais"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O Rei na cruz",
+     "paragrafos": [
+      "Os soldados zombaram: “Saudações, Rei dos Judeus!” (27:29). Pilatos já tinha perguntado se ele era o Rei dos Judeus (27:11), e a placa dizia o mesmo (27:37). Sem saber, eles anunciavam a verdade. O véu do templo se rasgou “de cima a baixo” (27:51)."
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos dias",
+     "itens": [
+      {
+       "ref": "19:41-44",
+       "titulo": "Jesus chora",
+       "texto": "Ele chora pela cidade."
+      },
+      {
+       "ref": "22:14-20",
+       "titulo": "A ceia",
+       "texto": "“Fazei isto em memória de mim.”"
+      },
+      {
+       "ref": "22:54-62",
+       "titulo": "Pedro",
+       "texto": "O Senhor olha para Pedro, e ele chora."
+      },
+      {
+       "ref": "23:1-25",
+       "titulo": "Pilatos e Herodes",
+       "texto": "Pilatos diz três vezes que não acha culpa."
+      },
+      {
+       "ref": "23:33-46",
+       "titulo": "A cruz",
+       "texto": "Jesus perdoa e entrega o espírito ao Pai."
+      }
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Palavras de Jesus na cruz que Lucas conta",
+     "colunas": [
+      "O que ele disse",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "“Pai, perdoa-lhes, porque não sabem o que fazem”",
+       "(23:34)"
+      ],
+      [
+       "“Em verdade te digo, hoje tu estarás comigo no paraíso”",
+       "(23:43)"
+      ],
+      [
+       "“Pai, em tuas mãos entrego o meu espírito”",
+       "(23:46)"
+      ]
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Até o fim, com os perdidos",
+     "paragrafos": [
+      "Um dos homens crucificados ao lado reconheceu a própria culpa e pediu: “lembra-te de mim” (23:41-42). Jesus o recebeu naquele mesmo dia."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A hora de Jesus",
+     "paragrafos": [
+      "Em Caná, a hora dele ainda não tinha chegado (2:4). Agora ela chega (13:1; 17:1). Ninguém tira a vida de Jesus: ele mesmo a dá (10:18). Na prisão, é ele quem se adianta e pergunta: “A quem vós buscais?” (18:4)."
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Na cruz",
+     "itens": [
+      {
+       "ref": "19:19-20",
+       "titulo": "O título",
+       "texto": "Escrito em hebraico, grego e latim."
+      },
+      {
+       "ref": "19:26-27",
+       "titulo": "A mãe",
+       "texto": "Jesus a confia ao discípulo amado."
+      },
+      {
+       "ref": "19:28",
+       "titulo": "A sede",
+       "texto": "“Tenho sede.”"
+      },
+      {
+       "ref": "19:30",
+       "titulo": "O fim da obra",
+       "texto": "“Está consumado.”"
+      }
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois amigos em segredo",
+     "paragrafos": [
+      "José de Arimateia e Nicodemos tinham sido discretos. Na hora mais difícil, eles cuidaram do corpo de Jesus (19:38-40)."
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cruz romana",
+     "texto": "Os romanos usavam a cruz para castigar em público escravos, piratas e rebeldes. Em 1968, acharam em Jerusalém o osso do calcanhar de um homem crucificado, ainda com o prego.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Pilatos numa pedra",
+     "texto": "Em 1961, acharam em Cesareia Marítima uma pedra com o nome de Pôncio Pilatos e o cargo dele na Judeia. Ele governou mais ou menos do ano 26 ao ano 36.",
+     "fontes": [
+      7
+     ],
+     "livro": "MAT"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 19:30"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia em voz baixa as sete palavras de Jesus na cruz, com uma pausa em cada uma: (Lucas 23:34), (Lucas 23:43), (João 19:26-27), (15:34), (João 19:28), (João 19:30) e (Lucas 23:46). Não explique tudo. Termine em silêncio e oração."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Cristo morreu?",
+       "resposta": "Por nossos pecados, segundo as Escrituras (1 Coríntios 15:3)."
+      },
+      {
+       "pergunta": "O que o centurião disse?",
+       "resposta": "Que aquele homem era o Filho de Deus (15:39)."
+      },
+      {
+       "pergunta": "O que se rasgou no templo?",
+       "resposta": "O véu, de cima a baixo (15:38)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ele vive",
+   "objetivo": "alegrar-se com as primeiras testemunhas.",
+   "livro": "JOH",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Mateus 28",
+      "Marcos 16",
+      "Lucas 24",
+      "João 20",
+      "João 21"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "MAR-sepulcro",
+     "legenda": "A pedra já estava revolvida.",
+     "ref": "16:4-6",
+     "livro": "MAR"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 16:6-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“E a Pedro”",
+     "paragrafos": [
+      "O recado do túmulo vazio cita Pedro pelo nome (16:7). Ele tinha negado Jesus poucos dias antes. O convite para recomeçar era para ele também."
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O fim do livro",
+     "texto": "Os versículos de 16:9 a 16:20 faltam em dois dos manuscritos mais antigos, o Sinaítico e o Vaticano. Eles aparecem na grande tradição de manuscritos posteriores. A maioria dos estudiosos acha que foram acrescentados mais tarde. Muitas Bíblias os mantêm com um aviso, e a nossa os traz no texto.",
+     "fontes": [
+      8
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 28:5-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As primeiras testemunhas",
+     "paragrafos": [
+      "As mulheres contaram o que viram no túmulo, mas aos apóstolos as palavras delas “pareciam um absurdo” (24:11). Elas estavam certas."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "cena",
+     "de": "LUK-emaus",
+     "legenda": "Ele parte o pão, e os dois o reconhecem.",
+     "ref": "24:30-31",
+     "livro": "LUK"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 24:30-32"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A estrada da tristeza à alegria",
+     "paragrafos": [
+      "Os dois iam tristes para Emaús (24:17). Jesus caminhou com eles e explicou as Escrituras (24:27). Depois de reconhecê-lo, voltaram na mesma hora para Jerusalém (24:33)."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fim que é um começo",
+     "paragrafos": [
+      "Jesus prometeu poder do alto (24:49), abençoou os discípulos e foi elevado ao céu (24:50-51). O livro termina com alegria no templo (24:52-53), o mesmo lugar em que começou, com Zacarias (1:8-9). Atos continua a história."
+     ],
+     "livro": "LUK"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-jardim",
+     "legenda": "Maria Madalena reconhece Jesus quando ele diz o nome dela.",
+     "ref": "20:16"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 20:15-18"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-tome",
+     "legenda": "“Senhor meu, e Deus meu!”",
+     "ref": "20:27-28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tomé",
+     "paragrafos": [
+      "Ele queria ver para crer (20:25). Jesus não o mandou embora. Oito dias depois, veio e o convidou a ver as mãos (20:26-27). E falou de nós: “bem-aventurados aqueles que não viram, e creram” (20:29)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOH-praia",
+     "legenda": "Brasas, peixe e pão: Jesus prepara a comida.",
+     "ref": "21:9-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três vezes “tu me amas?”",
+     "paragrafos": [
+      "Pedro tinha negado Jesus três vezes, perto de uma fogueira (18:17-18, 25-27). Agora, perto das brasas, Jesus pergunta três vezes se Pedro o ama. A cada resposta, dá a ele um trabalho: cuidar das ovelhas (21:15-17)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 21:15-17"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem viu Jesus vivo",
+     "colunas": [
+      "Quem",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Maria Madalena",
+       "(20:14-18)"
+      ],
+      [
+       "As outras mulheres",
+       "(Mateus 28:9-10)"
+      ],
+      [
+       "Dois discípulos no caminho de Emaús",
+       "(Lucas 24:13-31)"
+      ],
+      [
+       "Pedro",
+       "(Lucas 24:34)"
+      ],
+      [
+       "Os discípulos, sem Tomé",
+       "(20:19-24)"
+      ],
+      [
+       "Os discípulos, com Tomé",
+       "(20:26-29)"
+      ],
+      [
+       "Sete discípulos na praia",
+       "(21:1-14)"
+      ],
+      [
+       "Mais de quinhentos irmãos",
+       "(1 Coríntios 15:6)"
+      ],
+      [
+       "Tiago",
+       "(1 Coríntios 15:7)"
+      ],
+      [
+       "Paulo",
+       "(1 Coríntios 15:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem viu Jesus vivo primeiro, em João?",
+       "resposta": "Maria Madalena (20:14-16)."
+      },
+      {
+       "pergunta": "O que Tomé disse?",
+       "resposta": "Senhor meu, e Deus meu (20:28)."
+      },
+      {
+       "pergunta": "O que Jesus mandou Pedro fazer?",
+       "resposta": "Cuidar das suas ovelhas (21:15-17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ide",
+   "objetivo": "receber a missão e ver aonde ela levou os doze.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Mateus 28:18-20"
+    },
+    {
+     "tipo": "cena",
+     "de": "MAT-envio",
+     "legenda": "Os discípulos no monte da Galileia. Alguns ainda duvidavam.",
+     "ref": "28:16-20"
+    },
+    {
+     "tipo": "quadro",
+     "id": "apostolos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O fim dos apóstolos no e-book",
+     "texto": "O que a Bíblia e a tradição contam de cada um.",
+     "paginas": [
+      "p184"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Cada apóstolo morreu do modo descrito",
+       "A Bíblia conta só a morte de Judas (27:5; Atos 1:18) e a de Tiago, à espada (Atos 12:2). Sobre Pedro, Jesus avisou com que morte ele glorificaria a Deus (João 21:18-19). O resto é tradição, e há versões diferentes"
+      ],
+      [
+       "João foi o único a morrer de velho",
+       "A Bíblia não diz. Havia até um boato de que ele não morreria, e João corrigiu isso (João 21:23)"
+      ],
+      [
+       "Paulo foi decapitado em Roma",
+       "É tradição antiga. Atos termina com Paulo vivo, preso e pregando (Atos 28:30-31)"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "oficios"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Sacerdote, profeta e rei no e-book",
+     "texto": "Três serviços do Antigo Testamento que se encontram em Jesus.",
+     "paginas": [
+      "p160"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Nenhum homem teve mais de um desses serviços",
+       "Melquisedeque era rei e sacerdote (Hebreus 7:1). Davi era rei e é chamado de profeta (Atos 2:29-30). Mas só em Jesus os três se cumprem para sempre"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem tem todo o poder no céu e na terra?",
+       "resposta": "Jesus (28:18)."
+      },
+      {
+       "pergunta": "Até quando ele está conosco?",
+       "resposta": "Todos os dias, até o fim dos tempos (28:20)."
+      },
+      {
+       "pergunta": "Que apóstolo morreu à espada em Atos?",
+       "resposta": "Tiago, irmão de João (Atos 12:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar Mateus e Marcos",
+   "objetivo": "preparar aulas com os dois primeiros Evangelhos.",
+   "livro": "MAT",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "“Para que se cumprisse”",
+     "colunas": [
+      "Em Mateus",
+      "No Antigo Testamento",
+      "O que se cumpriu"
+     ],
+     "linhas": [
+      [
+       "(1:22-23)",
+       "Isaías 7:14",
+       "Emanuel, Deus conosco"
+      ],
+      [
+       "(2:5-6)",
+       "Miqueias 5:2",
+       "O nascimento em Belém"
+      ],
+      [
+       "(2:15)",
+       "Oseias 11:1",
+       "O chamado do Egito"
+      ],
+      [
+       "(2:17-18)",
+       "Jeremias 31:15",
+       "O choro de Raquel"
+      ],
+      [
+       "(4:14-16)",
+       "Isaías 9:1-2",
+       "A luz na Galileia"
+      ],
+      [
+       "(8:17)",
+       "Isaías 53:4",
+       "Ele levou nossas doenças"
+      ],
+      [
+       "(12:17-21)",
+       "Isaías 42:1-4",
+       "O servo escolhido"
+      ],
+      [
+       "(13:35)",
+       "Salmos 78:2",
+       "O ensino por parábolas"
+      ],
+      [
+       "(21:4-5)",
+       "Zacarias 9:9",
+       "O Rei no jumentinho"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Do começo ao fim, conosco",
+     "paragrafos": [
+      "O livro começa com o nome Emanuel, “Deus conosco” (1:23). Termina com a promessa: “eu estou convosco todos os dias” (28:20)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 28:18-20"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:23",
+       "titulo": "Deus conosco",
+       "texto": "Jesus é a presença de Deus entre nós."
+      },
+      {
+       "ref": "5:17",
+       "titulo": "A Palavra cumprida",
+       "texto": "Ele completa o que a Lei e os Profetas diziam."
+      },
+      {
+       "ref": "11:28",
+       "titulo": "Descanso para os cansados",
+       "texto": "O Rei é manso e humilde."
+      },
+      {
+       "ref": "28:19",
+       "titulo": "Todas as nações",
+       "texto": "O convite é para o mundo inteiro."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que tipo de rei as pessoas esperam?”"
+      },
+      {
+       "ref": "2:1-12",
+       "titulo": "Leia a visita dos magos",
+       "texto": "Quem adorou e quem ficou perturbado?"
+      },
+      {
+       "ref": "7:24-27",
+       "titulo": "Leia as duas casas",
+       "texto": "O que eu ouço e ainda não pratico?"
+      },
+      {
+       "ref": "11:28-30",
+       "titulo": "Leia o convite",
+       "texto": "Quem está cansado hoje?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escolha um ensino do sermão no monte para praticar na semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Ao ler as palavras duras do capítulo 23, lembre que Jesus fala a líderes hipócritas do tempo dele. O texto não autoriza desprezo por judeus. Jesus, Maria e os apóstolos eram judeus.",
+      "O grito de 27:25 já foi usado para perseguir judeus. Esse uso é errado: Jesus derramou o sangue para perdão (26:28).",
+      "“Arranca-o” e “corta-a” (5:29-30) são palavras fortes para levar o pecado a sério. Não são ordem para ferir o corpo.",
+      "Ninguém sabe o dia nem a hora da volta de Jesus (24:36). Desconfie de quem marca data."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Marcos e outros textos",
+     "colunas": [
+      "Em Marcos",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:2)",
+       "Malaquias 3:1",
+       "O mensageiro que prepara o caminho"
+      ],
+      [
+       "(1:3)",
+       "Isaías 40:3",
+       "A voz no deserto"
+      ],
+      [
+       "(4:39)",
+       "Salmos 107:29",
+       "O mar que se acalma"
+      ],
+      [
+       "(10:45)",
+       "Isaías 53:11-12",
+       "O servo que carrega os pecados de muitos"
+      ],
+      [
+       "(11:17)",
+       "Isaías 56:7",
+       "Casa de oração"
+      ],
+      [
+       "(12:29-30)",
+       "Deuteronômio 6:4-5",
+       "Amar a Deus de todo o coração"
+      ],
+      [
+       "(15:34)",
+       "Salmos 22:1",
+       "O clamor na cruz"
+      ]
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 8:34-35"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "4:41",
+       "titulo": "Quem é este?",
+       "texto": "Até o vento e o mar obedecem."
+      },
+      {
+       "ref": "5:36",
+       "titulo": "Crer mesmo com medo",
+       "texto": "“Não temas; crê somente.”"
+      },
+      {
+       "ref": "10:45",
+       "titulo": "Servir",
+       "texto": "Jesus deu o exemplo."
+      },
+      {
+       "ref": "16:7",
+       "titulo": "Recomeçar",
+       "texto": "O recado chega também a Pedro."
+      }
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que é ser importante?”"
+      },
+      {
+       "ref": "4:35-41",
+       "titulo": "Leia a tempestade",
+       "texto": "Do que nós temos medo?"
+      },
+      {
+       "ref": "10:35-45",
+       "titulo": "Leia o pedido dos irmãos",
+       "texto": "O que eles queriam, e o que Jesus ofereceu?"
+      },
+      {
+       "ref": "15:37-39",
+       "titulo": "Leia a cruz",
+       "texto": "O que o soldado viu?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escolha alguém para servir nesta semana, sem contar a ninguém."
+      }
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Pegar em serpentes e beber veneno (16:18) não são testes de fé. Ninguém deve tentar isso.",
+      "Não use a viúva de 12:42 para pressionar pessoas pobres a dar o que não têm. Jesus não pediu a oferta. Ele notou o amor dela.",
+      "Não diga que quem não foi curado não teve fé. O pai do menino pediu com fé fraca e foi ouvido (9:24).",
+      "“Tomar a cruz” (8:34) não é aceitar maus-tratos calado. Quem sofre violência precisa de ajuda e proteção."
+     ],
+     "livro": "MAR"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os últimos temas de Mateus no Panorama Bíblico",
+     "livro": "MAT",
+     "parte": "temas",
+     "itens": [
+      8,
+      9
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os últimos temas de Marcos no Panorama Bíblico",
+     "livro": "MAR",
+     "parte": "temas",
+     "itens": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "A morte de Jesus vela o templo",
+       "O que está escrito é que o véu do templo se rasgou de cima a baixo (27:51)"
+      ],
+      [
+       "Marcos termina em 16:8",
+       "A nossa Bíblia traz também de 16:9 a 16:20. Essa parte falta em algumas cópias muito antigas. Veja a nota “O fim do livro”, na página “Ele vive”"
+      ]
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/MAT",
+       "nome": "Mateus, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/MAR",
+       "nome": "Marcos, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/MAT",
+       "nome": "Mapa de Mateus",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/MAR",
+       "nome": "Mapa de Marcos",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com que promessa Mateus começa e termina?",
+       "resposta": "Deus conosco (1:23) e eu estou convosco (28:20)."
+      },
+      {
+       "pergunta": "O que Jesus pede a quem quer segui-lo?",
+       "resposta": "Negar a si mesmo e tomar a cruz (Marcos 8:34)."
+      },
+      {
+       "pergunta": "Qual é o versículo que resume Marcos?",
+       "resposta": "Marcos 10:45."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ensinar Lucas e João",
+   "objetivo": "preparar aulas com os dois últimos Evangelhos.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "Lucas e outros textos",
+     "colunas": [
+      "Em Lucas",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:46-55)",
+       "1 Samuel 2:1-10",
+       "A canção de Maria lembra a de Ana"
+      ],
+      [
+       "(1:32-33)",
+       "2 Samuel 7:12-16",
+       "O trono de Davi"
+      ],
+      [
+       "(2:24)",
+       "Levítico 12:8",
+       "A oferta de quem tinha pouco"
+      ],
+      [
+       "(4:18-19)",
+       "Isaías 61:1-2",
+       "A boa notícia aos pobres"
+      ],
+      [
+       "(4:27)",
+       "2 Reis 5:14",
+       "Naamã, o sírio"
+      ],
+      [
+       "(10:27)",
+       "Levítico 19:18",
+       "Amar o próximo"
+      ],
+      [
+       "(15:4-6)",
+       "Ezequiel 34:11-16",
+       "Deus busca as ovelhas"
+      ],
+      [
+       "(24:49)",
+       "Atos 1:8",
+       "O poder do alto"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lucas 6:36-38"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "4:18",
+       "titulo": "Boa notícia",
+       "texto": "Jesus vai até quem é esquecido."
+      },
+      {
+       "ref": "10:37",
+       "titulo": "Compaixão",
+       "texto": "“Vai, e faze da mesma maneira.”"
+      },
+      {
+       "ref": "15:7",
+       "titulo": "Alegria",
+       "texto": "O céu festeja quem se arrepende."
+      },
+      {
+       "ref": "18:1",
+       "titulo": "Oração",
+       "texto": "Orar sempre, sem desistir."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Você já perdeu algo e procurou até achar?”"
+      },
+      {
+       "ref": "15:1-10",
+       "titulo": "Leia a ovelha e a moeda",
+       "texto": "Quem procura? Quem se alegra?"
+      },
+      {
+       "ref": "15:11-24",
+       "titulo": "Leia o filho mais novo",
+       "texto": "O que o pai faz antes de o filho terminar de falar?"
+      },
+      {
+       "ref": "15:25-32",
+       "titulo": "Leia o irmão mais velho",
+       "texto": "Com qual dos dois eu me pareço hoje?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Pense em alguém afastado e faça contato nesta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "O bom samaritano não serve para falar mal dos judeus. Jesus, os discípulos e quem ouvia eram judeus. A pergunta é para nós.",
+      "Não use Marta para diminuir quem trabalha e serve. A inquietação é o problema, não o serviço.",
+      "“Odiar” pai e mãe (14:26) é uma forma forte de dizer que Jesus vem primeiro. Jesus manda honrar pai e mãe (18:20).",
+      "Tragédias não provam que alguém pecou mais do que os outros. Jesus disse isso claramente (13:1-5)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "João e outros textos",
+     "colunas": [
+      "Em João",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:1-3)",
+       "Gênesis 1:1",
+       "No princípio"
+      ],
+      [
+       "(1:29)",
+       "Êxodo 12:3-7",
+       "O cordeiro"
+      ],
+      [
+       "(3:14)",
+       "Números 21:8-9",
+       "A serpente levantada"
+      ],
+      [
+       "(6:31)",
+       "Êxodo 16:4",
+       "O maná"
+      ],
+      [
+       "(10:11)",
+       "Salmos 23:1",
+       "O pastor"
+      ],
+      [
+       "(12:15)",
+       "Zacarias 9:9",
+       "O Rei no jumentinho"
+      ],
+      [
+       "(15:1)",
+       "Isaías 5:1-7",
+       "A vinha de Deus"
+      ],
+      [
+       "(19:37)",
+       "Zacarias 12:10",
+       "Aquele que foi traspassado"
+      ]
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 14:6"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "1:14",
+       "titulo": "Deus perto",
+       "texto": "A Palavra habitou entre nós."
+      },
+      {
+       "ref": "3:16",
+       "titulo": "Amor",
+       "texto": "Deus deu o seu Filho."
+      },
+      {
+       "ref": "13:35",
+       "titulo": "Marca do discípulo",
+       "texto": "Amor uns aos outros."
+      },
+      {
+       "ref": "20:31",
+       "titulo": "Crer e viver",
+       "texto": "Vida no nome de Jesus."
+      }
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Quem é Jesus para você?”"
+      },
+      {
+       "ref": "4:5-15",
+       "titulo": "Leia o encontro no poço",
+       "texto": "O que Jesus pede, e o que ele oferece?"
+      },
+      {
+       "ref": "4:16-26",
+       "titulo": "Continue a conversa",
+       "texto": "Como Jesus trata a mulher?"
+      },
+      {
+       "ref": "4:28-42",
+       "titulo": "Leia o fim",
+       "texto": "O que ela fez, e o que o povo descobriu?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Convide uma pessoa a ler com você um capítulo de João."
+      }
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Quando João diz “os judeus” em discussões com Jesus, muitas vezes fala dos líderes que se opunham a ele. Jesus, Maria e os discípulos eram judeus, e Jesus disse que “a salvação vem dos judeus” (4:22). O livro nunca deve ser usado para desprezar esse povo.",
+      "Doença não é prova de pecado. Jesus rejeitou essa ideia (9:3).",
+      "O texto não diz por que a samaritana teve cinco maridos. Não invente uma culpa para ela.",
+      "Pedir em nome de Jesus (14:13) não é uma fórmula para conseguir qualquer coisa. É pedir de acordo com Jesus, para a glória do Pai."
+     ],
+     "livro": "JOH"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os últimos temas de Lucas no Panorama Bíblico",
+     "livro": "LUK",
+     "parte": "temas",
+     "itens": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Os últimos temas de João no Panorama Bíblico",
+     "livro": "JOH",
+     "parte": "temas",
+     "itens": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/LUK",
+       "nome": "Lucas, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/aprofundar/JOH",
+       "nome": "João, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/LUK",
+       "nome": "Mapa de Lucas",
+       "texto": "O livro inteiro numa página."
+      },
+      {
+       "para": "/panorama/mapas/JOH",
+       "nome": "Mapa de João",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lucas continua",
+     "paragrafos": [
+      "Lucas escreveu mais um livro. Ele termina o Evangelho com Jesus subindo ao céu e começa Atos no mesmo lugar (24:50-53; Atos 1:1-9). Vire a página: a igreja vai nascer."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como termina Lucas?",
+       "resposta": "Com os discípulos no templo, louvando a Deus (24:53)."
+      },
+      {
+       "pergunta": "Quem é o caminho para o Pai?",
+       "resposta": "Jesus (João 14:6)."
+      },
+      {
+       "pergunta": "Qual é o segundo livro de Lucas?",
+       "resposta": "Atos (Atos 1:1)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Jesus and the woman taken in adultery",
+   "url": "https://en.wikipedia.org/wiki/Jesus_and_the_woman_taken_in_adultery"
+  },
+  {
+   "nome": "Wikipédia em inglês, Hanukkah",
+   "url": "https://en.wikipedia.org/wiki/Hanukkah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Samaritans",
+   "url": "https://en.wikipedia.org/wiki/Samaritans"
+  },
+  {
+   "nome": "Wikipédia em inglês, Parable of the Good Samaritan",
+   "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan"
+  },
+  {
+   "nome": "Wikipédia em inglês, Lesson of the widow's mite",
+   "url": "https://en.wikipedia.org/wiki/Lesson_of_the_widow%27s_mite"
+  },
+  {
+   "nome": "Wikipédia em inglês, Crucifixion",
+   "url": "https://en.wikipedia.org/wiki/Crucifixion"
+  },
+  {
+   "nome": "Wikipédia em inglês, Pontius Pilate",
+   "url": "https://en.wikipedia.org/wiki/Pontius_Pilate"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mark 16",
+   "url": "https://en.wikipedia.org/wiki/Mark_16"
+  }
+ ]
+}

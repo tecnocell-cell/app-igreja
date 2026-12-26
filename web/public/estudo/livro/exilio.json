@@ -1,0 +1,2705 @@
+{
+ "paginas": [
+  {
+   "titulo": "Chorar a cidade",
+   "objetivo": "aprender a chorar diante de Deus.",
+   "livro": "LAM",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Lamentações 1",
+      "Lamentações 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LAM-cidade",
+     "legenda": "Jerusalém é como uma viúva sentada, sozinha.",
+     "ref": "1:1"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cinco poemas de luto",
+     "paragrafos": [
+      "Os babilônios cercaram Jerusalém, queimaram o templo e levaram o povo (2 Reis 25:1-11). Lamentações é o choro de quem viu isso. Ele não esconde a dor nem a apressa."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lamentações 1:1-2"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os cinco poemas",
+     "colunas": [
+      "Capítulo",
+      "Versículos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "1",
+       "22",
+       "A cidade sozinha (1:1)"
+      ],
+      [
+       "2",
+       "22",
+       "A ira do Senhor (2:1)"
+      ],
+      [
+       "3",
+       "66",
+       "Um homem que sofre e espera (3:1)"
+      ],
+      [
+       "4",
+       "22",
+       "A fome no cerco (4:9)"
+      ],
+      [
+       "5",
+       "22",
+       "Uma oração do povo (5:1)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Dor de A a Z",
+     "texto": "Os quatro primeiros poemas seguem a ordem das 22 letras do alfabeto hebraico. No capítulo 3, cada letra ganha três versículos, e por isso são 66. O capítulo 5 tem 22 versículos, mas não segue o alfabeto. Em português, isso se perde.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz o nome. A tradição aponta Jeremias, que viveu a queda da cidade e já tinha feito lamentos pelo rei Josias (2 Crônicas 35:25). A maioria dos estudiosos de hoje pensa em outro autor, ou em mais de um. Eles concordam que foi escrito pouco depois da queda.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A cidade como mulher",
+     "paragrafos": [
+      "O poema fala de Jerusalém como uma viúva. Ela chora de noite, e ninguém a consola (1:2). Depois, ela mesma pergunta a quem passa: “vede se há dor como a minha” (1:12)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que se perdeu",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "A terra",
+       "texto": "Judá foi levado para longe."
+      },
+      {
+       "ref": "1:4",
+       "titulo": "As festas",
+       "texto": "Os caminhos de Sião ficaram vazios."
+      },
+      {
+       "ref": "1:5",
+       "titulo": "As crianças",
+       "texto": "Foram levadas pelo inimigo."
+      },
+      {
+       "ref": "1:10",
+       "titulo": "O templo",
+       "texto": "Os inimigos entraram onde não podiam."
+      },
+      {
+       "ref": "2:14",
+       "titulo": "A verdade",
+       "texto": "Os profetas tinham dito mentiras agradáveis."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LAM-anciaos",
+     "legenda": "Os anciãos se sentam no chão, calados, com pó na cabeça.",
+     "ref": "2:10"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lamentações 2:10-11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ela reconhece a culpa",
+     "paragrafos": [
+      "“O SENHOR é justo; eu que me rebelei contra sua boca” (1:18). O livro não culpa só os babilônios. Durante anos os profetas avisaram, e o povo não quis ouvir."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus como inimigo?",
+     "paragrafos": [
+      "“O Senhor tornou-se como inimigo” (2:5). A frase assusta. É a dor falando com Deus, sem fingir. Mesmo assim, o poeta manda a cidade derramar o coração diante dele (2:19)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Marcas do fogo",
+     "texto": "Em Jerusalém, escavações acharam cinzas, vigas queimadas e pontas de flecha do tempo da destruição pelos babilônios. A data da queda é discutida: 587 ou 586 antes de Cristo.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "poema-dor"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Lamentações foi escrito por Jeremias",
+       "O livro não diz quem escreveu. É uma tradição antiga, e a própria página diz isso no quadro do autor"
+      ],
+      [
+       "Lamentações aparece entre os profetas maiores",
+       "São cinco poemas de luto, e não mensagens de um profeta"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como a cidade é mostrada?",
+       "resposta": "Como uma viúva que chora de noite (1:1-2)."
+      },
+      {
+       "pergunta": "Ela reconhece a própria culpa?",
+       "resposta": "Sim. Ela diz que o SENHOR é justo (1:18)."
+      },
+      {
+       "pergunta": "Quantos poemas tem o livro?",
+       "resposta": "Cinco."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Cada manhã",
+   "objetivo": "achar a esperança que fica no meio do livro.",
+   "livro": "LAM",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Lamentações 3",
+      "Lamentações 4",
+      "Lamentações 5"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Agora fala um homem",
+     "paragrafos": [
+      "“Eu sou o homem que viu a aflição” (3:1). Ele se sente no escuro, preso e sem resposta (3:2-9). Chega a dizer que a esperança acabou (3:18)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A virada",
+     "itens": [
+      {
+       "ref": "3:18",
+       "titulo": "O fundo",
+       "texto": "A força e a esperança se foram."
+      },
+      {
+       "ref": "3:21",
+       "titulo": "A lembrança",
+       "texto": "Ele decide trazer algo à memória."
+      },
+      {
+       "ref": "3:22-23",
+       "titulo": "A misericórdia",
+       "texto": "Ela se renova a cada manhã."
+      },
+      {
+       "ref": "3:26",
+       "titulo": "A espera",
+       "texto": "É bom esperar em silêncio."
+      },
+      {
+       "ref": "3:40-41",
+       "titulo": "A volta",
+       "texto": "Examinar os caminhos e voltar ao SENHOR."
+      },
+      {
+       "ref": "3:57",
+       "titulo": "A resposta",
+       "texto": "Deus chegou perto e disse para não temer."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LAM-manha",
+     "legenda": "As misericórdias se renovam a cada manhã.",
+     "ref": "3:22-23"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lamentações 3:21-26"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nada mudou do lado de fora",
+     "paragrafos": [
+      "A cidade continua em ruínas. O que muda é para onde ele olha. Ele não nega a dor: lembra quem Deus é no meio dela."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus não tem prazer na dor",
+     "paragrafos": [
+      "“não é de sua vontade afligir nem entristecer os filhos dos homens” (3:33). O castigo foi real, mas não é a última palavra (3:31-32)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E depois o choro volta",
+     "paragrafos": [
+      "Logo adiante, os olhos dele voltam a derramar água (3:48-49). Ter esperança não significa parar de chorar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O cerco por dentro",
+     "paragrafos": [
+      "O capítulo 4 conta a fome. As crianças pedem pão, e ninguém tem para dar (4:4). Quem comia bem desmaia nas ruas (4:5). O versículo 10 conta o pior que a fome causou. Leia antes, sozinho, e decida se convém ler com a turma."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Antes e depois",
+     "colunas": [
+      "Antes",
+      "Depois"
+     ],
+     "linhas": [
+      [
+       "Filhos estimados como ouro",
+       "Tratados como vasos de barro (4:2)"
+      ],
+      [
+       "Comiam o melhor",
+       "Desfalecem nas ruas (4:5)"
+      ],
+      [
+       "Ninguém cria que a cidade cairia",
+       "O inimigo entrou pelas portas (4:12)"
+      ],
+      [
+       "Dança",
+       "Luto (5:15)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LAM-sede",
+     "legenda": "O povo precisa pagar pela própria água e pela lenha.",
+     "ref": "5:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A oração do capítulo 5",
+     "paragrafos": [
+      "Agora o povo todo ora junto: “nós”. Eles contam a Deus o que perderam: terra, casa, pais, trabalho livre e alegria (5:2-15). Contar também é orar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LAM-raposas",
+     "legenda": "Raposas andam pelo monte de Sião, em ruínas.",
+     "ref": "5:18"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Lamentações 5:19-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um fim sem final feliz",
+     "paragrafos": [
+      "O livro termina com uma pergunta aberta. Deus não responde ali. A Bíblia guardou essa oração para quem ainda está esperando."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Como se lê o final",
+     "texto": "Em muitas sinagogas, depois do último versículo, repete-se o anterior: o pedido para voltar a Deus (5:21). Assim, a leitura não termina na rejeição.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O dia de lembrar",
+     "texto": "Todo ano, na noite do dia nove do mês judaico de Av, Lamentações é lido nas comunidades judaicas. É um dia de jejum. Ele lembra a destruição do primeiro templo, pelos babilônios, e do segundo, pelos romanos, no ano 70.",
+     "fontes": [
+      3,
+      4
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "2:19",
+       "titulo": "Chorar diante de Deus",
+       "texto": "O lamento também é fé."
+      },
+      {
+       "ref": "1:18",
+       "titulo": "Reconhecer o erro",
+       "texto": "Sem desculpas."
+      },
+      {
+       "ref": "3:22-23",
+       "titulo": "Lembrar da fidelidade",
+       "texto": "Ela não acaba."
+      },
+      {
+       "ref": "5:19",
+       "titulo": "Deus permanece",
+       "texto": "O trono dele não caiu com a cidade."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Lamentações e o resto da Bíblia",
+     "colunas": [
+      "Em Lamentações",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(4:10)",
+       "Deuteronômio 28:53",
+       "O aviso antigo sobre o cerco"
+      ],
+      [
+       "(1:1)",
+       "Lucas 19:41-44",
+       "Jesus chora por Jerusalém"
+      ],
+      [
+       "(2:15)",
+       "Mateus 27:39",
+       "Quem passa balança a cabeça e zomba"
+      ],
+      [
+       "(1:16)",
+       "2 Coríntios 1:3-4",
+       "O Deus de toda consolação"
+      ],
+      [
+       "(3:48)",
+       "Apocalipse 21:4",
+       "Deus limpará toda lágrima"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que ajuda e o que atrapalha quando alguém está de luto?”"
+      },
+      {
+       "ref": "1:1-2",
+       "titulo": "Leia o começo",
+       "texto": "O que a cidade está sentindo?"
+      },
+      {
+       "ref": "3:18-26",
+       "titulo": "Leia a virada",
+       "texto": "O que mudou entre o versículo 18 e o 21?"
+      },
+      {
+       "ref": "5:19-22",
+       "titulo": "Leia o final",
+       "texto": "Por que a Bíblia guardou uma oração sem resposta?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escreva um lamento curto e ore com ele."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não diga a quem sofre que a dor é castigo. Este livro fala de um caso certo, avisado pelos profetas. Jó mostra que nem todo sofrimento é assim.",
+      "Não use 3:22-23 para calar quem chora. O próprio poeta volta a chorar depois.",
+      "Pode haver na turma alguém de luto ou que passou por violência. Avise antes o assunto e deixe a pessoa livre para só ouvir."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Lamentações no Panorama Bíblico",
+     "livro": "LAM",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Lamentações",
+     "livro": "LAM",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Lamentações, no Panorama Bíblico",
+     "livro": "LAM",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus também chorou por Jerusalém",
+     "paragrafos": [
+      "Jesus viu a cidade e chorou por ela, porque ela não conheceu o tempo da sua visita (Lucas 19:41-44). Quem chora pela própria cidade está em boa companhia."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/LAM",
+       "nome": "Lamentações, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/LAM",
+       "nome": "Mapa de Lamentações",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que se renova a cada manhã?",
+       "resposta": "As misericórdias do SENHOR (3:22-23)."
+      },
+      {
+       "pergunta": "Como o livro termina?",
+       "resposta": "Com um pedido: que Deus faça o povo voltar a ele (5:21)."
+      },
+      {
+       "pergunta": "Quem mais chorou por Jerusalém?",
+       "resposta": "Jesus (Lucas 19:41)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O irmão que ficou olhando",
+   "objetivo": "ouvir o recado para Edom.",
+   "livro": "OBA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Obadias 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "OBA-penhasco",
+     "legenda": "Edom morava no alto, nas fendas das rochas.",
+     "ref": "1:3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Obadias",
+     "paragrafos": [
+      "Não sabemos quase nada dele. O livro não diz o nome do pai, a cidade nem o rei da época. Começa direto: “Visão de Obadias” (1:1). Há outras pessoas com esse nome na Bíblia, e nada prova que uma delas seja o profeta."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Obadias 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para quem é o recado",
+     "paragrafos": [
+      "O recado é sobre Edom, o povo que descendia de Esaú, irmão de Jacó (Gênesis 36:8). Israel descendia de Jacó. Por isso o livro chama os dois povos de irmãos (1:10)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Versículos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "(1:1-9)",
+       "O orgulho de Edom vai cair"
+      ],
+      [
+       "(1:10-14)",
+       "O que Edom fez ao irmão"
+      ],
+      [
+       "(1:15-21)",
+       "O dia do SENHOR e o futuro de Sião"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O menor livro",
+     "texto": "Obadias é o livro mais curto do Antigo Testamento. Tem 21 versículos e 440 palavras em hebraico.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi escrito?",
+     "texto": "A maioria dos estudiosos põe o livro pouco depois da queda de Jerusalém, em 587 antes de Cristo. Outros pensam numa invasão bem mais antiga, no tempo do rei Jeorão, por volta de 850. Há também quem veja partes escritas depois do exílio.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Começou antes do nascimento",
+     "paragrafos": [
+      "Deus disse a Rebeca que havia duas nações no ventre dela (Gênesis 25:23). O nome Edom é ligado à cor vermelha da comida que Esaú pediu a Jacó (Gênesis 25:30)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma história de família",
+     "itens": [
+      {
+       "titulo": "Esaú odeia Jacó",
+       "texto": "Por causa da bênção, ele planeja matar o irmão (Gênesis 27:41)."
+      },
+      {
+       "titulo": "Os dois se abraçam",
+       "texto": "Anos depois, Esaú corre, abraça e beija Jacó (Gênesis 33:4)."
+      },
+      {
+       "titulo": "Edom fecha a estrada",
+       "texto": "No tempo de Moisés, o povo pede passagem, e Edom recusa (Números 20:20-21)."
+      },
+      {
+       "titulo": "Deus pede respeito",
+       "texto": "“Não abominarás ao edomita, que teu irmão é” (Deuteronômio 23:7)."
+      },
+      {
+       "ref": "1:11",
+       "titulo": "Jerusalém cai",
+       "texto": "Edom fica do lado dos inimigos."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Judá e Edom",
+     "area": [
+      33.6,
+      29.4,
+      37,
+      32.4
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Bosra",
+       "em": [
+        35.6,
+        30.73
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Sela",
+       "em": [
+        35.58,
+        30.77
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Petra",
+       "em": [
+        35.44,
+        30.33
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. Edom ficava ao sul do mar Morto. Bosra era a capital. O lugar de Sela é o mais aceito hoje."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A terra de Edom",
+     "texto": "Edom ficava no sul das atuais terras de Israel e da Jordânia. Ali havia minas de cobre muito antigas, como as de Timna e Faynan. A capital, Bosra, é hoje Busaira, na Jordânia.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade chamada Rocha",
+     "texto": "“Sela” quer dizer rocha em hebraico. O lugar mais aceito é es-Sela, uma fortaleza de pedra perto de Bosra. Numa parede da rocha há uma inscrição de Nabonido, o último rei da Babilônia. Muita gente confunde esse lugar com Petra, que fica mais ao sul.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "OBA-aguia",
+     "legenda": "Nem o ninho entre as estrelas é alto demais para Deus.",
+     "ref": "1:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem me derrubará?",
+     "paragrafos": [
+      "Edom confiava nas montanhas. Dizia: “Quem me derrubará ao chão?” (1:3). A resposta vem logo: “dali eu te derrubarei, diz o SENHOR” (1:4)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Obadias 1:3-4"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Tudo em que Edom confiava",
+     "colunas": [
+      "Apoio",
+      "O que aconteceria",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "As rochas altas",
+       "Deus derruba de lá",
+       "(1:3-4)"
+      ],
+      [
+       "Os tesouros",
+       "São levados",
+       "(1:6)"
+      ],
+      [
+       "Os aliados",
+       "Enganam e armam cilada",
+       "(1:7)"
+      ],
+      [
+       "Os sábios",
+       "Perecem",
+       "(1:8)"
+      ],
+      [
+       "Os guerreiros",
+       "Ficam com medo",
+       "(1:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pior que um roubo",
+     "paragrafos": [
+      "O ladrão leva o que quer e vai embora. Quem colhe uvas deixa algumas. Com Edom não sobraria nada (1:5-6)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Obadias e Jeremias",
+     "texto": "Obadias 1:1-9 é muito parecido com Jeremias 49:7-22. Compare, por exemplo, 1:3 com Jeremias 49:16. Uma explicação é que os dois usaram uma mensagem mais antiga, que se perdeu.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "edom"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De quem os edomitas descendiam?",
+       "resposta": "De Esaú, irmão de Jacó (Gênesis 36:1,8)."
+      },
+      {
+       "pergunta": "O que enganou Edom?",
+       "resposta": "O orgulho do seu coração (1:3)."
+      },
+      {
+       "pergunta": "Onde eles moravam?",
+       "resposta": "Nas fendas das rochas (1:3)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O reino será do SENHOR",
+   "objetivo": "examinar o próprio coração diante da dor do outro.",
+   "livro": "OBA",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "OBA-irmao",
+     "legenda": "Jerusalém cai, e Edom assiste de braços cruzados.",
+     "ref": "1:11"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Obadias 1:10-14"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Um degrau de cada vez",
+     "itens": [
+      {
+       "ref": "1:11",
+       "titulo": "Ficou de longe",
+       "texto": "Viu estrangeiros levarem o povo e não ajudou."
+      },
+      {
+       "ref": "1:12",
+       "titulo": "Gostou de ver",
+       "texto": "Olhou com prazer e falou com arrogância."
+      },
+      {
+       "ref": "1:13",
+       "titulo": "Aproveitou",
+       "texto": "Entrou pela porta e roubou os bens."
+      },
+      {
+       "ref": "1:14",
+       "titulo": "Ajudou o inimigo",
+       "texto": "Parou os fugitivos e entregou os sobreviventes."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "OBA-encruzilhada",
+     "legenda": "Nas encruzilhadas, Edom fecha o caminho de quem foge.",
+     "ref": "1:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“Tu também eras como um deles”",
+     "paragrafos": [
+      "Essa é a frase mais dura (1:11). Quem devia ser irmão ficou igual ao invasor. Outros textos lembram a mesma dor: Salmo 137:7 e Lamentações 4:21-22."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que aconteceu com Edom",
+     "texto": "Os edomitas podem ter ajudado a saquear Jerusalém. Pouco depois, por volta de 553 antes de Cristo, o próprio Edom foi conquistado por Nabonido, rei da Babilônia. Muitos edomitas passaram a viver no sul de Judá, região que gregos e romanos chamaram de Idumeia. Herodes, o Grande, vinha de família idumeia.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "OBA-siao",
+     "legenda": "No monte Sião haverá livramento.",
+     "ref": "1:17"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Obadias 1:15-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A colheita volta",
+     "paragrafos": [
+      "“Como tu fizeste, assim se fará a ti” (1:15). O aviso começa com Edom e se estende a todas as nações."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A última frase",
+     "paragrafos": [
+      "O livro termina com esperança: “o reino pertencerá ao SENHOR” (1:21). Nem Edom nem a Babilônia têm a palavra final. O Apocalipse repete essa certeza (Apocalipse 11:15)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Obadias e outros textos",
+     "colunas": [
+      "Em Obadias",
+      "Em outro livro",
+      "Ligação"
+     ],
+     "linhas": [
+      [
+       "(1:12)",
+       "Provérbios 24:17",
+       "Não se alegrar com a queda do outro"
+      ],
+      [
+       "(1:15)",
+       "Romanos 12:19",
+       "A vingança pertence a Deus"
+      ],
+      [
+       "(1:21)",
+       "Apocalipse 11:15",
+       "O reino é do Senhor"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Você já viu alguém precisando de ajuda e ficou só olhando?”"
+      },
+      {
+       "ref": "1:3-4",
+       "titulo": "Leia o orgulho",
+       "texto": "Em que Edom confiava?"
+      },
+      {
+       "ref": "1:10-14",
+       "titulo": "Leia as acusações",
+       "texto": "Conte quantas vezes aparece “não devias” ou “nem devias”."
+      },
+      {
+       "ref": "1:17",
+       "titulo": "Leia a promessa",
+       "texto": "Onde haverá livramento?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Pense num parente ou irmão da igreja que está sofrendo e procure-o nesta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "O versículo 18 é uma imagem forte de juízo. Não é ordem para alguém se vingar. No fim, quem reina e julga é Deus (1:21).",
+      "Não chame um povo de hoje de “Edom”. O reino de Edom acabou na Antiguidade.",
+      "Não use o livro para dizer que toda pessoa rica ou bem protegida é orgulhosa. O problema estava no coração (1:3)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Obadias no Panorama Bíblico",
+     "livro": "OBA",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Obadias",
+     "livro": "OBA",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Obadias, no Panorama Bíblico",
+     "livro": "OBA",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/OBA",
+       "nome": "Obadias, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/OBA",
+       "nome": "Mapa de Obadias",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual foi o pecado de Edom?",
+       "resposta": "A violência contra o irmão e o ficar do lado de longe, olhando (1:10-11)."
+      },
+      {
+       "pergunta": "O que volta sobre a cabeça de Edom?",
+       "resposta": "Aquilo que ele fez (1:15)."
+      },
+      {
+       "pergunta": "De quem será o reino?",
+       "resposta": "Do SENHOR (1:21)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Um sacerdote junto ao rio",
+   "objetivo": "ver a glória de Deus longe do templo.",
+   "livro": "EZE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Ezequiel 1",
+      "Ezequiel 2",
+      "Ezequiel 3"
+     ],
+     "resto": [
+      "Ezequiel 4",
+      "Ezequiel 5",
+      "Ezequiel 6",
+      "Ezequiel 7"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-visao",
+     "legenda": "Quatro seres com asas, rodas cheias de olhos e um trono acima.",
+     "ref": "1:4-28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um sacerdote longe do templo",
+     "paragrafos": [
+      "Ezequiel era sacerdote, filho de Buzi (1:3). Foi levado para a Babilônia junto com o rei Joaquim, também chamado Jeconias, e morava com outros exilados junto ao rio Quebar (1:1-3; 3:15). Ali, longe do templo, Deus falou com ele."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma visão difícil de descrever",
+     "paragrafos": [
+      "Ezequiel viu quatro seres, cada um com quatro rostos e quatro asas: homem, leão, boi e águia (1:6-10). Ao lado deles havia rodas, e acima, um trono. Ele repete “semelhança” e “aparência” porque faltam palavras. O recado é claro: Deus não ficou preso em Jerusalém. Ele estava também na Babilônia."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Capítulos",
+      "Assunto",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "1 a 24",
+       "Avisos a Judá e Jerusalém, antes da queda",
+       "(5:5)"
+      ],
+      [
+       "25 a 32",
+       "Recados às nações vizinhas",
+       "(26:3)"
+      ],
+      [
+       "33 a 48",
+       "Esperança depois da queda",
+       "(36:26)"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "As datas de Ezequiel",
+     "itens": [
+      {
+       "quando": "597",
+       "nome": "O rei e muitos do povo são levados para a Babilônia",
+       "ref": "1:2"
+      },
+      {
+       "quando": "593",
+       "nome": "A primeira visão",
+       "ref": "1:1-3"
+      },
+      {
+       "quando": "587 ou 586",
+       "nome": "Jerusalém cai, e a notícia chega ao profeta",
+       "ref": "33:21"
+      },
+      {
+       "quando": "573",
+       "nome": "A visão do novo templo",
+       "ref": "40:1"
+      },
+      {
+       "quando": "571",
+       "nome": "O último recado com data",
+       "ref": "29:17"
+      }
+     ],
+     "nota": "O livro conta os anos a partir do exílio do rei. Datas aproximadas, antes de Cristo."
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Do lar ao exílio",
+     "area": [
+      33,
+      30.2,
+      46.8,
+      38
+     ],
+     "rotas": [
+      {
+       "nome": "Caminho provável dos exilados",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.235,
+         31.775
+        ],
+        [
+         36.3,
+         33.51
+        ],
+        [
+         36.75,
+         35.13
+        ],
+        [
+         38.0,
+         36.3
+        ],
+        [
+         40.1,
+         35.3
+        ],
+        [
+         42.0,
+         34.2
+        ],
+        [
+         44.42,
+         32.54
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Nipur",
+       "em": [
+        45.23,
+        32.13
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado, com caminho provável. Os estudiosos põem o rio Quebar perto de Nipur. O lugar exato de Tel-Abibe (3:15) não foi achado."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O rio Quebar",
+     "texto": "Tabuinhas de barro achadas em Nipur, do século quinto antes de Cristo, citam um canal com nome parecido, Kabaru. Ele fazia parte de uma rede de canais usada para regar a terra e transportar cargas.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 3:1-3"
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-rolo",
+     "legenda": "Ezequiel come o rolo, e ele é doce como o mel.",
+     "ref": "3:3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Primeiro para dentro, depois para fora",
+     "paragrafos": [
+      "O rolo tinha “lamentações, suspiros, e ais” (2:10). Mesmo assim foi doce na boca. Antes de falar, o profeta precisava receber a palavra dentro de si."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-vigia",
+     "legenda": "O vigia toca a trombeta quando o perigo chega.",
+     "ref": "33:2-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O vigia",
+     "paragrafos": [
+      "Deus pôs Ezequiel como vigia da casa de Israel (3:17). O vigia não obriga ninguém a se salvar. O dever dele é avisar (3:18-19)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Recados sem palavras",
+     "colunas": [
+      "O que ele fez",
+      "O que queria dizer",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Desenhou Jerusalém num tijolo e a cercou",
+       "A cidade seria cercada",
+       "(4:1-3)"
+      ],
+      [
+       "Deitou-se de um lado e depois do outro",
+       "Os anos de culpa de Israel e de Judá",
+       "(4:4-6)"
+      ],
+      [
+       "Comeu e bebeu por medida",
+       "A fome durante o cerco",
+       "(4:9-17)"
+      ],
+      [
+       "Cortou o cabelo e a barba e dividiu em partes",
+       "O que aconteceria com os moradores",
+       "(5:1-4)"
+      ],
+      [
+       "Saiu com a bagagem por um buraco na parede",
+       "A partida para o exílio",
+       "(12:3-7)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-tijolo",
+     "legenda": "Com um tijolo e uma chapa de ferro, ele mostra o cerco de Jerusalém.",
+     "ref": "4:1-3"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Junto de que rio Ezequiel viu a visão?",
+       "resposta": "Do rio Quebar, na terra dos caldeus (1:1-3)."
+      },
+      {
+       "pergunta": "O que ele teve de comer?",
+       "resposta": "Um rolo (3:1-3)."
+      },
+      {
+       "pergunta": "Para que Deus o pôs como vigia?",
+       "resposta": "Para avisar o povo da parte dele (3:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A glória sai do templo",
+   "objetivo": "entender por que Jerusalém caiu.",
+   "livro": "EZE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Ezequiel 8",
+      "Ezequiel 10",
+      "Ezequiel 18",
+      "Ezequiel 24"
+     ],
+     "resto": [
+      "Ezequiel 9",
+      "Ezequiel 11",
+      "Ezequiel 12",
+      "Ezequiel 13",
+      "Ezequiel 14",
+      "Ezequiel 15",
+      "Ezequiel 16",
+      "Ezequiel 17",
+      "Ezequiel 19",
+      "Ezequiel 20",
+      "Ezequiel 21",
+      "Ezequiel 22",
+      "Ezequiel 23",
+      "Ezequiel 25",
+      "Ezequiel 26",
+      "Ezequiel 27",
+      "Ezequiel 28",
+      "Ezequiel 29",
+      "Ezequiel 30",
+      "Ezequiel 31",
+      "Ezequiel 32"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A glória vai embora",
+     "paragrafos": [
+      "Em visão, Ezequiel viu ídolos dentro do templo (8:9-12). Depois viu a glória do SENHOR sair da casa, parar na porta e seguir para o monte ao oriente (10:18-19; 11:23). O templo já estava vazio antes de cair."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um dia muito triste",
+     "paragrafos": [
+      "A mulher de Ezequiel morreu, e Deus mandou que ele não fizesse o luto de costume (24:16-18). Foi um sinal: o povo também perderia o que mais amava, o templo (24:21). O texto não diz que a dor dele era pequena. Manda que ele gema em silêncio (24:17)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um ditado antigo",
+     "paragrafos": [
+      "O povo dizia que os pais comeram uvas verdes, e os dentes dos filhos é que se estragaram (18:2). Queriam dizer: “A culpa é dos nossos pais, não há nada a fazer”."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 18:20-23"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A porta está aberta",
+     "paragrafos": [
+      "Deus não quer a morte do perverso. Quer que ele mude de caminho e viva (18:23; 33:11). O passado da família não prende ninguém, e o passado da própria pessoa também não precisa prender."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Imagens fortes dos capítulos 13 a 24",
+     "itens": [
+      {
+       "ref": "13:10-12",
+       "titulo": "A parede mal rebocada",
+       "texto": "Profetas que diziam paz quando não havia paz."
+      },
+      {
+       "ref": "15:1-8",
+       "titulo": "A madeira da videira",
+       "texto": "Sem fruto, ela não serve para mais nada."
+      },
+      {
+       "ref": "16:1-14",
+       "titulo": "A menina abandonada",
+       "texto": "Deus a encontrou, cuidou dela e a fez rainha."
+      },
+      {
+       "ref": "17:22-24",
+       "titulo": "O ramo de cedro",
+       "texto": "Deus planta um raminho que vira árvore grande."
+      },
+      {
+       "ref": "22:30",
+       "titulo": "A brecha no muro",
+       "texto": "Deus procurou alguém que ficasse ali e não achou."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Recados às nações",
+     "colunas": [
+      "Nação",
+      "Motivo ou recado",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Amom",
+       "Zombou quando o templo foi profanado",
+       "(25:3)"
+      ],
+      [
+       "Tiro",
+       "Achou que ia lucrar com a queda de Jerusalém",
+       "(26:2)"
+      ],
+      [
+       "O príncipe de Tiro",
+       "Disse: “Eu sou um deus”",
+       "(28:2)"
+      ],
+      [
+       "Egito",
+       "O faraó dizia que o rio era dele",
+       "(29:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é o rei de Tiro?",
+     "paragrafos": [
+      "O capítulo 28 fala de um rei orgulhoso e cita o Éden (28:12-13). Muitos cristãos leem ali também a queda de Satanás. O texto, porém, diz que o recado é para o rei de Tiro. Ao ensinar, comece pelo que está escrito."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A notícia chega",
+     "paragrafos": [
+      "Um homem que escapou contou: “A cidade já foi ferida” (33:21). O que Ezequiel avisava havia anos tinha acontecido. A partir daqui, o livro muda de tom e passa a falar de esperança."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Como viviam os exilados",
+     "texto": "Cerca de duzentas tabuinhas de barro falam de judeus que viviam na Babilônia nos séculos sexto e quinto antes de Cristo. Um dos lugares se chamava “cidade de Judá”. Eles arrendavam terras, plantavam tâmaras e cevada e prestavam serviços ao rei. Não se sabe onde as tabuinhas foram desenterradas, e por isso o estudo delas pede cuidado.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O rei Jeconias nos recibos",
+     "texto": "Em Babilônia, perto do portão de Istar, acharam tabuinhas que registram porções de azeite para Jeconias, rei de Judá, e seus cinco filhos. São do tempo de Ezequiel.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a glória que sai e volta",
+     "paragrafos": [
+      "A glória do SENHOR sai do templo devagar: da casa, da porta, da cidade (10:18-19; 11:22-23). No fim do livro ela volta, e a casa se enche (43:4-5). Deus foi embora de um templo cheio de ídolos, mas não desistiu do povo."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Cada um responde por qual pecado?",
+       "resposta": "Pelo seu próprio (18:20)."
+      },
+      {
+       "pergunta": "Deus tem prazer na morte do perverso?",
+       "resposta": "Não. Ele quer que o perverso se converta e viva (18:23)."
+      },
+      {
+       "pergunta": "Quem Ezequiel perdeu no dia do começo do cerco?",
+       "resposta": "A esposa, o desejo dos seus olhos (24:15-18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Coração novo",
+   "objetivo": "ver a promessa de vida para ossos secos.",
+   "livro": "EZE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Ezequiel 34",
+      "Ezequiel 36",
+      "Ezequiel 37"
+     ],
+     "resto": [
+      "Ezequiel 33",
+      "Ezequiel 35",
+      "Ezequiel 38",
+      "Ezequiel 39"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-pastor",
+     "legenda": "O pastor busca a perdida e cuida da ferida.",
+     "ref": "34:16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pastores que só cuidavam de si",
+     "paragrafos": [
+      "Os líderes comiam a gordura, vestiam a lã e não cuidavam das ovelhas (34:2-4). Deus diz: “eu mesmo, procurarei minhas ovelhas” (34:11). E promete um só pastor, da família de Davi (34:23)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 36:25-27"
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-ossos",
+     "legenda": "No vale, os ossos secos se juntam e voltam a viver.",
+     "ref": "37:7-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O vale dos ossos",
+     "paragrafos": [
+      "O próprio texto explica a visão: os ossos são a casa de Israel, que dizia “nossa esperança pereceu” (37:11). Deus promete abrir as sepulturas e levar o povo de volta à sua terra (37:12-14)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Ezequiel 37:3-6"
+    },
+    {
+     "tipo": "quadro",
+     "id": "coracao"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O coração novo no e-book",
+     "texto": "A página compara o coração de pedra e o coração de carne.",
+     "paginas": [
+      "p116"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O bom Pastor",
+     "paragrafos": [
+      "Deus acusa os pastores que comem as ovelhas e diz que ele mesmo vai buscá-las (34:2,11). Jesus disse: “Eu sou o bom Pastor” (João 10:11). Ele deu a vida pelas ovelhas."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus tira e o que ele dá?",
+       "resposta": "Tira o coração de pedra e dá um coração de carne (36:26)."
+      },
+      {
+       "pergunta": "O que os ossos secos representavam?",
+       "resposta": "Toda a casa de Israel (37:11)."
+      },
+      {
+       "pergunta": "Quem Deus promete pôr dentro deles?",
+       "resposta": "O seu Espírito (36:27)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O rio que sai do templo",
+   "objetivo": "guardar as lições de Ezequiel.",
+   "livro": "EZE",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Ezequiel 40",
+      "Ezequiel 43",
+      "Ezequiel 47"
+     ],
+     "resto": [
+      "Ezequiel 41",
+      "Ezequiel 42",
+      "Ezequiel 44",
+      "Ezequiel 45",
+      "Ezequiel 46",
+      "Ezequiel 48"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos capítulos",
+     "itens": [
+      {
+       "ref": "37:15-22",
+       "titulo": "Duas varas viram uma",
+       "texto": "Judá e Israel serão um só povo."
+      },
+      {
+       "ref": "38:1-39:29",
+       "titulo": "Gogue, da terra de Magogue",
+       "texto": "Um ataque enorme, que Deus derrota."
+      },
+      {
+       "ref": "40:1-5",
+       "titulo": "Um templo medido",
+       "texto": "Um homem com uma cana mede cada parte."
+      },
+      {
+       "ref": "43:1-5",
+       "titulo": "A glória volta",
+       "texto": "Entra pela porta do oriente."
+      },
+      {
+       "ref": "47:1-12",
+       "titulo": "O rio",
+       "texto": "Sai do templo e leva vida até o mar."
+      },
+      {
+       "ref": "48:35",
+       "titulo": "O nome da cidade",
+       "texto": "“O SENHOR Está Ali.”"
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EZE-rio",
+     "legenda": "A água sai do templo, vira um rio e faz a terra viver.",
+     "ref": "47:1-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quanto mais longe, mais fundo",
+     "paragrafos": [
+      "A água chega aos tornozelos, aos joelhos, à cintura, e depois só se passa a nado (47:3-5). Onde o rio passa, tudo vive (47:9)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ainda se discute",
+     "paragrafos": [
+      "Alguns cristãos esperam que esse templo seja construído um dia. Outros leem os capítulos 40 a 48 como um quadro da presença de Deus com o seu povo. Sobre Gogue também há várias explicações. O livro não dá uma data. Evite ligar esses nomes a países de hoje como se fosse certo."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "11:16",
+       "titulo": "Deus vai junto",
+       "texto": "Ele foi santuário para o povo no exílio."
+      },
+      {
+       "ref": "18:30-32",
+       "titulo": "É possível mudar",
+       "texto": "“convertei-vos, pois, e vivereis.”"
+      },
+      {
+       "ref": "36:26-27",
+       "titulo": "Mudança por dentro",
+       "texto": "Coração novo e o Espírito de Deus."
+      },
+      {
+       "ref": "36:23",
+       "titulo": "Saberão que eu sou o SENHOR",
+       "texto": "Uma frase que o livro repete muito."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ezequiel e o Novo Testamento",
+     "colunas": [
+      "Em Ezequiel",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(34:11-16)",
+       "João 10:11-16",
+       "O bom Pastor"
+      ],
+      [
+       "(34:16)",
+       "Lucas 19:10",
+       "Buscar o que se perdeu"
+      ],
+      [
+       "(36:25-27)",
+       "João 3:5",
+       "Nascer da água e do Espírito"
+      ],
+      [
+       "(37:27)",
+       "2 Coríntios 6:16",
+       "Deus mora com o seu povo"
+      ],
+      [
+       "(1:10)",
+       "Apocalipse 4:7",
+       "Leão, boi, homem e águia"
+      ],
+      [
+       "(3:3)",
+       "Apocalipse 10:9-10",
+       "O livro doce como mel"
+      ],
+      [
+       "(38:2)",
+       "Apocalipse 20:8",
+       "Gogue e Magogue"
+      ],
+      [
+       "(47:12)",
+       "Apocalipse 22:1-2",
+       "O rio e as folhas que curam"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ouvir não é o mesmo que obedecer",
+     "paragrafos": [
+      "O povo gostava de ouvir Ezequiel como quem ouve um bom cantor. Ouvia e não praticava (33:31-32). É um aviso para quem prega e para quem escuta."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que você faria se perdesse sua casa e sua igreja no mesmo dia?”"
+      },
+      {
+       "ref": "1:1-3",
+       "titulo": "Situe a turma",
+       "texto": "Mostre no mapa onde Ezequiel estava."
+      },
+      {
+       "ref": "37:1-14",
+       "titulo": "Leia o vale dos ossos",
+       "texto": "O que parecia sem jeito? O que Deus fez?"
+      },
+      {
+       "ref": "36:26-27",
+       "titulo": "Leia a promessa",
+       "texto": "O que é um coração de pedra?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Ore por alguém que perdeu a esperança e procure essa pessoa."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Os capítulos 16 e 23 falam de infidelidade com palavras muito fortes. Não são para crianças. Com adultos, prepare antes e explique que são comparações sobre a nação.",
+      "O capítulo 18 não apaga o sofrimento que passa de pai para filho. Ele diz que a culpa não passa.",
+      "A ordem de não fazer luto (24:16-17) foi um sinal só para Ezequiel. Quem perdeu alguém pode e deve chorar."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu?",
+     "texto": "A maioria dos estudiosos aceita que o livro vem mesmo de Ezequiel, com acréscimos feitos por seguidores. Uma tradição judaica diz que os homens da Grande Assembleia o puseram por escrito. A tradução grega antiga é um pouco mais curta que o texto hebraico.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "O túmulo de Ezequiel",
+     "texto": "A Bíblia não conta como ele morreu. Uma tradição mostra o túmulo dele em al-Kifl, no Iraque, perto da antiga Babilônia. Outra aponta um lugar na Turquia.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Ezequiel no Panorama Bíblico",
+     "livro": "EZE",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Ezequiel",
+     "livro": "EZE",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Ezequiel, no Panorama Bíblico",
+     "livro": "EZE",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/EZE",
+       "nome": "Ezequiel, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/EZE",
+       "nome": "Mapa de Ezequiel",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "De onde sai o rio?",
+       "resposta": "De debaixo da porta do templo (47:1)."
+      },
+      {
+       "pergunta": "O que o rio faz por onde passa?",
+       "resposta": "Dá vida (47:9)."
+      },
+      {
+       "pergunta": "Que nome a cidade recebe no fim?",
+       "resposta": "O SENHOR está ali (48:35)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Quatro jovens na Babilônia",
+   "objetivo": "aprender a ser fiel longe de casa.",
+   "livro": "DAN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Daniel 1",
+      "Daniel 2"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-legumes",
+     "legenda": "Daniel e os amigos pedem legumes e água.",
+     "ref": "1:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro jovens numa terra estranha",
+     "paragrafos": [
+      "Nabucodonosor levou de Judá rapazes de famílias importantes para servir no palácio (1:1-4). Quatro deles são Daniel, Ananias, Misael e Azarias. Na Babilônia, receberam outros nomes: Beltessazar, Sadraque, Mesaque e Abednego (1:6-7)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 1:8-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Firme e educado",
+     "paragrafos": [
+      "Daniel decidiu não se contaminar com a comida do rei. Mas não fez escândalo: pediu com respeito e propôs um teste de dez dias (1:8-13). No fim, os quatro estavam com aparência melhor (1:15)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em duas partes",
+     "colunas": [
+      "Capítulos",
+      "O que há",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "1 a 6",
+       "Histórias de Daniel e dos amigos na corte",
+       "(6:16)"
+      ],
+      [
+       "7 a 12",
+       "Visões que Daniel recebeu",
+       "(7:13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Os reis do livro",
+     "itens": [
+      {
+       "quando": "Capítulos 1 a 4",
+       "nome": "Nabucodonosor, da Babilônia",
+       "ref": "1:1"
+      },
+      {
+       "quando": "Capítulo 5",
+       "nome": "Belsazar, na última noite da Babilônia",
+       "ref": "5:30"
+      },
+      {
+       "quando": "Capítulos 6 e 9",
+       "nome": "Dario, o medo",
+       "ref": "5:31"
+      },
+      {
+       "quando": "Capítulo 10",
+       "nome": "Ciro, rei da Pérsia",
+       "ref": "10:1"
+      }
+     ],
+     "nota": "O livro não segue sempre a ordem do tempo: os capítulos 7 e 8 voltam ao reinado de Belsazar."
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os lugares de Daniel",
+     "area": [
+      33,
+      29.4,
+      50,
+      37.4
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Susã",
+       "em": [
+        48.26,
+        32.19
+       ],
+       "lado": "c"
+      }
+     ],
+     "nota": "Mapa simplificado. Daniel foi levado de Jerusalém para a Babilônia (1:1-6). Numa visão, ele se viu em Susã (8:2). Hoje a Babilônia fica no Iraque, e Susã, no Irã."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Duas línguas no mesmo livro",
+     "texto": "O capítulo 1 e os capítulos 8 a 12 estão em hebraico. Do meio de 2:4 até o fim do capítulo 7, o livro está em aramaico, uma língua muito usada naquela região.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-estatua",
+     "legenda": "A estátua do sonho e a pedra que a derruba.",
+     "ref": "2:31-35"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um sonho que ninguém sabia",
+     "paragrafos": [
+      "O rei queria que os sábios contassem o sonho e a explicação (2:5). Daniel chamou os amigos para orar (2:17-18). Deus mostrou o mistério, e Daniel agradeceu antes de ir ao rei (2:19-23)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A estátua",
+     "colunas": [
+      "Parte",
+      "Material",
+      "Explicação do texto"
+     ],
+     "linhas": [
+      [
+       "Cabeça",
+       "Ouro",
+       "Nabucodonosor (2:38)"
+      ],
+      [
+       "Peito e braços",
+       "Prata",
+       "Outro reino, inferior (2:39)"
+      ],
+      [
+       "Ventre e coxas",
+       "Bronze",
+       "O terceiro reino (2:39)"
+      ],
+      [
+       "Pernas e pés",
+       "Ferro, e nos pés também barro",
+       "O quarto reino, forte e frágil (2:40-42)"
+      ],
+      [
+       "A pedra",
+       "Cortada sem mãos",
+       "O reino que Deus levanta (2:44-45)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 2:44"
+    },
+    {
+     "tipo": "quadro",
+     "id": "estatua"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A estátua no e-book",
+     "texto": "Um desenho liga cada parte da estátua a um reino.",
+     "paginas": [
+      "p120"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Cada parte da estátua tem o nome de um reino",
+       "O texto só dá nome à cabeça de ouro: Nabucodonosor (2:37-38). Os outros reinos não têm nome ali. A Medo-Pérsia e a Grécia aparecem com nome em outra visão (8:20-21). O quarto reino é entendido de modos diferentes"
+      ],
+      [
+       "A pedra é Cristo e o seu reino",
+       "O texto diz que o Deus do céu levanta um reino que nunca será destruído (2:44-45). Os cristãos reconhecem ali o reino de Cristo"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Daniel decidiu no coração?",
+       "resposta": "Não se contaminar com a comida do rei (1:8)."
+      },
+      {
+       "pergunta": "Quem era a cabeça de ouro?",
+       "resposta": "Nabucodonosor (2:37-38)."
+      },
+      {
+       "pergunta": "Que reino não acaba?",
+       "resposta": "O que o Deus do céu levanta (2:44)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Fogo, orgulho e leões",
+   "objetivo": "ver Deus livrar os seus.",
+   "livro": "DAN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Daniel 3",
+      "Daniel 4",
+      "Daniel 5",
+      "Daniel 6"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-fornalha",
+     "legenda": "O rei vê quatro homens soltos no meio do fogo.",
+     "ref": "3:24-25"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 3:16-18"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“E se não”",
+     "paragrafos": [
+      "Os três sabiam que Deus podia livrar. E disseram que, mesmo sem o livramento, não adorariam a estátua (3:17-18). A fé deles não dependia do resultado."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-arvore",
+     "legenda": "A árvore grande do sonho abriga aves e animais.",
+     "ref": "4:10-12"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O rei orgulhoso",
+     "itens": [
+      {
+       "ref": "4:10-14",
+       "titulo": "O sonho",
+       "texto": "Uma árvore enorme é cortada."
+      },
+      {
+       "ref": "4:27",
+       "titulo": "O conselho",
+       "texto": "Daniel pede que o rei tenha misericórdia dos pobres."
+      },
+      {
+       "ref": "4:30",
+       "titulo": "O orgulho",
+       "texto": "“Não é esta a grande Babilônia, que eu edifiquei”"
+      },
+      {
+       "ref": "4:33",
+       "titulo": "A queda",
+       "texto": "Ele vive como os animais do campo."
+      },
+      {
+       "ref": "4:34-37",
+       "titulo": "A volta",
+       "texto": "Levanta os olhos ao céu e louva a Deus."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade que ele construiu",
+     "texto": "Nabucodonosor mandou fazer em Babilônia o portão de Istar, de tijolos azuis, com figuras de touros, leões e dragões. A parte da frente foi remontada e está num museu de Berlim.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-parede",
+     "legenda": "Dedos de uma mão escrevem na parede do palácio.",
+     "ref": "5:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A festa de Belsazar",
+     "paragrafos": [
+      "O rei bebeu vinho nos vasos tirados do templo e louvou deuses de ouro e de pedra (5:2-4). Então apareceu a escrita."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que estava escrito",
+     "colunas": [
+      "Palavra",
+      "Explicação de Daniel"
+     ],
+     "linhas": [
+      [
+       "MENE",
+       "Deus contou o reino e o acabou (5:26)"
+      ],
+      [
+       "TEQUEL",
+       "Foi pesado e achado em falta (5:27)"
+      ],
+      [
+       "PERES",
+       "O reino foi dividido e entregue a medos e persas (5:28)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ele sabia",
+     "paragrafos": [
+      "Daniel lembrou ao rei o que tinha acontecido com Nabucodonosor e disse que ele não se humilhou “mesmo sabendo de tudo isto” (5:22). Naquela noite, Belsazar foi morto (5:30)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-janela",
+     "legenda": "Daniel ora de joelhos, com as janelas abertas para Jerusalém.",
+     "ref": "6:10"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 6:10"
+    },
+    {
+     "tipo": "cena",
+     "de": "DAN-leoes",
+     "legenda": "Na cova, os leões não fazem mal a Daniel.",
+     "ref": "6:22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sem nada para acusar",
+     "paragrafos": [
+      "Os inimigos procuraram um erro no trabalho de Daniel e não acharam (6:4). Só podiam atacar a sua fé. Daniel não mudou o costume: continuou orando três vezes ao dia (6:10)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Quem era Belsazar?",
+     "texto": "Textos da Babilônia mostram que Belsazar existiu. Era filho do rei Nabonido e cuidou do governo enquanto o pai passou cerca de dez anos fora. Esses textos o chamam de príncipe herdeiro, não de rei. Daniel o chama de filho de Nabucodonosor (5:22). Talvez fosse neto dele, mas isso não é certo.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A queda da cidade",
+     "texto": "Os persas entraram na Babilônia em outubro de 539 antes de Cristo. As crônicas da Babilônia dizem que foi sem batalha. Escritores gregos falam de um cerco.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem foi Dario, o medo?",
+     "texto": "Nenhum texto fora da Bíblia fala de um rei Dario, o medo, entre Belsazar e Ciro. A maioria dos estudiosos o vê como personagem literário. Outros pensam que era um segundo nome de Ciro ou de um governador dele, como Gubaru. A questão está em aberto.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "O quarto homem na fornalha é uma manifestação divina",
+       "O rei disse que ele parecia um filho dos deuses e depois falou em anjo (3:25,28). O texto não explica mais"
+      ],
+      [
+       "Nabucodonosor viveu como animal por sete anos",
+       "Está escrito “sete tempos” (4:16,32). Muitos entendem sete anos"
+      ]
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos homens o rei viu no fogo?",
+       "resposta": "Quatro (3:25)."
+      },
+      {
+       "pergunta": "O que estava escrito na parede?",
+       "resposta": "Menê, Menê, Tequel, Ufarsim (5:25)."
+      },
+      {
+       "pergunta": "Quantas vezes por dia Daniel orava?",
+       "resposta": "Três (6:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O Filho do Homem",
+   "objetivo": "ler as visões com reverência e sem pressa.",
+   "livro": "DAN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Daniel 7",
+      "Daniel 8",
+      "Daniel 9"
+     ],
+     "resto": [
+      "Daniel 10",
+      "Daniel 11",
+      "Daniel 12"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que Daniel viu",
+     "itens": [
+      {
+       "ref": "7:1-8",
+       "titulo": "Quatro animais",
+       "texto": "Um como leão, outro como urso, outro como leopardo e um quarto, terrível."
+      },
+      {
+       "ref": "7:9-10",
+       "titulo": "O Ancião de dias",
+       "texto": "O julgamento começa, e os livros são abertos."
+      },
+      {
+       "ref": "7:13-14",
+       "titulo": "Um como filho do homem",
+       "texto": "Recebe um reino que não passa."
+      },
+      {
+       "ref": "8:1-8",
+       "titulo": "O carneiro e o bode",
+       "texto": "Um derruba o outro."
+      },
+      {
+       "ref": "9:24-27",
+       "titulo": "As setenta semanas",
+       "texto": "A resposta à oração de Daniel."
+      },
+      {
+       "ref": "10:4-6",
+       "titulo": "O homem à beira do Tigre",
+       "texto": "Rosto como relâmpago."
+      },
+      {
+       "ref": "12:1-3",
+       "titulo": "A ressurreição",
+       "texto": "Muitos que dormem no pó vão acordar."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 7:13-14"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que o próprio livro explica",
+     "colunas": [
+      "Imagem",
+      "Explicação",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Quatro animais",
+       "Quatro reis",
+       "(7:17)"
+      ],
+      [
+       "Carneiro de dois chifres",
+       "Reis da Média e da Pérsia",
+       "(8:20)"
+      ],
+      [
+       "Bode",
+       "O rei da Grécia",
+       "(8:21)"
+      ],
+      [
+       "Chifre grande quebrado",
+       "O primeiro rei; depois surgem quatro reinos",
+       "(8:21-22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que ele não explica",
+     "paragrafos": [
+      "O livro não diz o nome do quarto reino dos capítulos 2 e 7. Muitos cristãos leem Roma. Outros leem a Grécia. As setenta semanas também têm várias explicações, e as contas não batem todas entre si. Conte à turma que há mais de uma leitura."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A oração do capítulo 9",
+     "paragrafos": [
+      "Daniel leu Jeremias, viu que os setenta anos estavam no fim e foi orar (9:2-3). Ele confessou o pecado do povo dizendo “Nós pecamos” (9:5). Não pediu por merecimento, mas pela misericórdia de Deus (9:18)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Daniel 9:18-19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nem Daniel entendeu tudo",
+     "paragrafos": [
+      "No fim, ele disse: “E eu ouvi, mas não entendi” (12:8). A resposta foi que seguisse o seu caminho, porque iria descansar e ressuscitar (12:9, 13)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando o livro foi escrito?",
+     "texto": "A leitura tradicional diz que Daniel escreveu no século sexto antes de Cristo. A maioria dos estudiosos de hoje pensa que o livro ficou pronto por volta de 165 antes de Cristo, quando o rei Antíoco perseguia os judeus, usando histórias mais antigas. Jesus citou o livro falando do “profeta Daniel” (Mateus 24:15).",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Cópias muito antigas",
+     "texto": "Entre os rolos do Mar Morto há oito cópias de Daniel. As mais velhas são de mais ou menos 125 antes de Cristo.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "2:21",
+       "titulo": "Deus está acima dos reis",
+       "texto": "Ele tira e põe reis."
+      },
+      {
+       "ref": "1:8",
+       "titulo": "Fidelidade no dia a dia",
+       "texto": "Começa nas coisas pequenas."
+      },
+      {
+       "ref": "6:10",
+       "titulo": "Vida de oração",
+       "texto": "Um costume que o medo não mudou."
+      },
+      {
+       "ref": "12:2",
+       "titulo": "A morte não é o fim",
+       "texto": "Uma das promessas mais claras de ressurreição no Antigo Testamento."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Daniel e o Novo Testamento",
+     "colunas": [
+      "Em Daniel",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(7:13)",
+       "Marcos 14:62",
+       "Jesus fala do Filho do Homem nas nuvens"
+      ],
+      [
+       "(7:13)",
+       "Mateus 24:30",
+       "A vinda do Filho do homem"
+      ],
+      [
+       "(9:27)",
+       "Mateus 24:15",
+       "A abominação da desolação"
+      ],
+      [
+       "(6:22)",
+       "Hebreus 11:33",
+       "Fecharam bocas de leões"
+      ],
+      [
+       "(3:27)",
+       "Hebreus 11:34",
+       "Apagaram o poder do fogo"
+      ],
+      [
+       "(7:9)",
+       "Apocalipse 1:14",
+       "Cabelos brancos como a lã"
+      ],
+      [
+       "(7:14)",
+       "Apocalipse 11:15",
+       "O reino que não acaba"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Onde é mais difícil ser fiel a Deus: em casa, no trabalho ou na escola?”"
+      },
+      {
+       "ref": "1:3-16",
+       "titulo": "Leia a escolha",
+       "texto": "Como Daniel disse não sem ofender?"
+      },
+      {
+       "ref": "3:13-18",
+       "titulo": "Leia a resposta dos três",
+       "texto": "O que quer dizer “E se não”?"
+      },
+      {
+       "ref": "6:1-23",
+       "titulo": "Leia a cova",
+       "texto": "O que Daniel fazia antes do perigo?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Escolha um horário fixo de oração para esta semana."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Deus livrou os três do fogo e Daniel dos leões. Mas nem todo fiel é livrado assim. Hebreus 11 fala dos que escaparam e também dos que morreram (Hebreus 11:33-37).",
+      "A comida do capítulo 1 não é uma dieta para emagrecer nem uma regra para a igreja. Era uma questão de fidelidade.",
+      "Não marque datas para o fim. O livro manda viver com fé enquanto se espera (12:12-13).",
+      "Com crianças, conte as histórias dos capítulos 1, 3 e 6. Deixe de lado o castigo das famílias (6:24)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Histórias a mais",
+     "texto": "A tradução grega antiga de Daniel traz partes que não estão no texto hebraico e aramaico: a oração de Azarias com o cântico dos três jovens, Susana, e Bel e o dragão. As Bíblias católicas têm essas partes. As evangélicas, não.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O nome que Jesus escolheu",
+     "paragrafos": [
+      "Daniel viu alguém como filho do homem vindo com as nuvens e recebendo um reino eterno (7:13-14). Diante do sumo sacerdote, Jesus usou essas palavras sobre si mesmo (Marcos 14:61-62). Foi por elas que o condenaram."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Marcos 14:61-62"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "colunas": [
+      "O que ele diz",
+      "O que está escrito"
+     ],
+     "linhas": [
+      [
+       "Os quatro animais são Babilônia, Medo-Pérsia, Grécia e Roma",
+       "O anjo diz só que são quatro reis da terra (7:17). É a leitura mais comum entre os cristãos, mas o texto não dá os nomes"
+      ],
+      [
+       "As setenta semanas têm datas certas",
+       "O texto fala em semanas (9:24-27). Os cristãos fazem as contas de modos diferentes"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Daniel no Panorama Bíblico",
+     "livro": "DAN",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Daniel",
+     "livro": "DAN",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Daniel, no Panorama Bíblico",
+     "livro": "DAN",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/DAN",
+       "nome": "Daniel, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/DAN",
+       "nome": "Mapa de Daniel",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "A quem é dado o reino eterno?",
+       "resposta": "A alguém como filho do homem (7:13-14)."
+      },
+      {
+       "pergunta": "Que livro Daniel estava lendo no capítulo 9?",
+       "resposta": "O de Jeremias (9:2)."
+      },
+      {
+       "pergunta": "Quem usou esse nome para si?",
+       "resposta": "Jesus (Marcos 14:62)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Book of Lamentations",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Lamentations"
+  },
+  {
+   "nome": "Wikipédia em inglês, Siege of Jerusalem (587 BC)",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tisha B’Av",
+   "url": "https://en.wikipedia.org/wiki/Tisha_B%27Av"
+  },
+  {
+   "nome": "Wikipédia em inglês, Five Megillot",
+   "url": "https://en.wikipedia.org/wiki/Five_Megillot"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Obadiah",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Obadiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Edom",
+   "url": "https://en.wikipedia.org/wiki/Edom"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sela (Edom)",
+   "url": "https://en.wikipedia.org/wiki/Sela_(Edom)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tel Abib",
+   "url": "https://en.wikipedia.org/wiki/Tel_Abib"
+  },
+  {
+   "nome": "Wikipédia em inglês, Al-Yahudu Tablets",
+   "url": "https://en.wikipedia.org/wiki/Al-Yahudu_Tablets"
+  },
+  {
+   "nome": "Wikipédia em inglês, Jehoiachin's Rations Tablets",
+   "url": "https://en.wikipedia.org/wiki/Jehoiachin%27s_Rations_Tablets"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Ezekiel",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Ezekiel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ezekiel",
+   "url": "https://en.wikipedia.org/wiki/Ezekiel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Daniel",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Daniel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ishtar Gate",
+   "url": "https://en.wikipedia.org/wiki/Ishtar_Gate"
+  },
+  {
+   "nome": "Wikipédia em inglês, Belshazzar",
+   "url": "https://en.wikipedia.org/wiki/Belshazzar"
+  },
+  {
+   "nome": "Wikipédia em inglês, Fall of Babylon",
+   "url": "https://en.wikipedia.org/wiki/Fall_of_Babylon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Darius the Mede",
+   "url": "https://en.wikipedia.org/wiki/Darius_the_Mede"
+  }
+ ]
+}

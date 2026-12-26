@@ -1,0 +1,719 @@
+{
+ "paginas": [
+  {
+   "titulo": "Foi em Niceia?",
+   "objetivo": "responder à pergunta mais comum sobre a Bíblia.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Lucas 1:1-4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A resposta curta",
+     "paragrafos": [
+      "Não. O Concílio de Niceia, no ano 325, não escolheu os livros da Bíblia. A reunião tratou de outra pergunta: Jesus é Deus de verdade ou foi criado? Ela afirmou que o Filho é Deus. Também acertou a data da Páscoa e fez regras para as igrejas."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que os registros mostram",
+     "texto": "Não há registro de conversa sobre a lista dos livros da Bíblia em Niceia. O que ficou de lá foi a declaração de fé, a data da Páscoa e vinte regras.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "De onde vem a história do altar",
+     "texto": "Conta-se que puseram os livros junto do altar e os verdadeiros ficaram em cima. Isso aparece num livro sem autor conhecido, do século 9, mais de quinhentos anos depois. O escritor francês Voltaire espalhou a história no século 18. Os estudiosos não a aceitam.",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que se ouve e o que aconteceu",
+     "colunas": [
+      "O que se ouve",
+      "O que aconteceu"
+     ],
+     "linhas": [
+      [
+       "O imperador Constantino escolheu os livros",
+       "Ele mandou fazer cinquenta Bíblias, em 331. Não há prova de que tenha escolhido a lista"
+      ],
+      [
+       "A Igreja Católica tirou livros da Bíblia",
+       "A Bíblia católica tem sete livros a mais que a nossa, e não a menos"
+      ],
+      [
+       "Os protestantes arrancaram sete livros",
+       "Eles seguiram a lista hebraica. No começo ainda imprimiam os sete em uma parte separada"
+      ],
+      [
+       "Esconderam os evangelhos verdadeiros",
+       "Os outros evangelhos são mais novos e contam outro Jesus. Hoje qualquer pessoa pode ler"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "As cinquenta Bíblias",
+     "texto": "Constantino pediu ao bispo Eusébio cinquenta Bíblias para as igrejas de Constantinopla. Nem se sabe se eram Bíblias inteiras.",
+     "fontes": [
+      1,
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Niceia discutiu?",
+       "resposta": "Se o Filho é Deus como o Pai."
+      },
+      {
+       "pergunta": "Em que ano foi?",
+       "resposta": "Em 325."
+      },
+      {
+       "pergunta": "Lucas foi o primeiro a escrever sobre Jesus?",
+       "resposta": "Não. Ele diz que muitos já tinham feito relatos (1:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A lista do Antigo Testamento",
+   "objetivo": "ver que livros Jesus chamava de Escritura.",
+   "livro": "LUK",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Lucas 24:44"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a Bíblia de Jesus",
+     "paragrafos": [
+      "Jesus falou da Lei de Moisés, dos profetas e dos salmos (24:44). São as três partes da Bíblia hebraica. Paulo diz que as palavras de Deus foram confiadas aos judeus (Romanos 3:1-2). E Timóteo aprendeu as Sagradas Escrituras desde a infância (2 Timóteo 3:15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: 24 ou 39?",
+     "paragrafos": [
+      "A Bíblia hebraica junta livros que nós separamos. Samuel é um só, Reis é um só, e os doze profetas menores são um só. Por isso ela conta 24, e nós contamos 39. O conteúdo é o mesmo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que disse Josefo",
+     "texto": "O historiador judeu Josefo, no fim do século 1, falou de 22 livros sagrados, em três partes. Alguns estudiosos acham que ele juntava Rute com Juízes e Lamentações com Jeremias. Outros acham que uns poucos livros ainda eram discutidos.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "De onde vieram as duas listas",
+     "itens": [
+      {
+       "quando": "A partir de cerca de 250 a.C.",
+       "nome": "A Lei é traduzida para o grego. Os outros livros vêm depois"
+      },
+      {
+       "quando": "Séculos 1 a 4",
+       "nome": "Muitos cristãos leem em grego, também os sete livros a mais"
+      },
+      {
+       "quando": "Perto do ano 400",
+       "nome": "Jerônimo traduz do hebraico e diz que os sete não estão na lista hebraica"
+      },
+      {
+       "quando": "393 e 397",
+       "nome": "Reuniões em Hipona e Cartago aceitam a lista com os sete"
+      },
+      {
+       "quando": "1534",
+       "nome": "Lutero põe os sete em uma parte separada: bons para ler, mas não iguais à Escritura"
+      },
+      {
+       "quando": "1546",
+       "nome": "O Concílio de Trento confirma os sete como Escritura para os católicos"
+      },
+      {
+       "quando": "1826",
+       "nome": "A sociedade bíblica britânica deixa de imprimir os sete"
+      }
+     ],
+     "nota": "As datas vêm dos livros de história citados nas fontes."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Jerônimo e Lutero",
+     "texto": "Jerônimo pôs esses livros fora da lista, embora os tenha citado. Lutero escreveu que eles não são iguais às Escrituras, mas são úteis e bons de ler.",
+     "fontes": [
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Hipona, Cartago e Trento",
+     "texto": "A primeira reunião de bispos a aprovar uma lista como a católica de hoje foi a de Hipona, no norte da África. Trento, em 1546, tornou a lista obrigatória para os católicos.",
+     "fontes": [
+      7,
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que a nossa Bíblia não tem os sete",
+     "paragrafos": [
+      "Por três motivos simples. Eles não estão na Bíblia hebraica. Nenhum livro do Novo Testamento os cita dizendo “está escrito”. E as igrejas antigas não concordavam sobre eles. Os católicos respondem que a igreja os lia desde cedo. Podemos discordar com respeito."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/TOB",
+       "nome": "Tobias, estudo à parte",
+       "texto": "Um dos sete livros, para conhecer."
+      },
+      {
+       "para": "/panorama/aprofundar/1MA",
+       "nome": "1 Macabeus, estudo à parte",
+       "texto": "A revolta que explica a festa da Dedicação."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que três partes Jesus dividiu as Escrituras?",
+       "resposta": "Lei de Moisés, profetas e salmos (24:44)."
+      },
+      {
+       "pergunta": "Que concílio confirmou os sete livros para os católicos?",
+       "resposta": "O de Trento, em 1546."
+      },
+      {
+       "pergunta": "Lutero proibiu ler os sete?",
+       "resposta": "Não. Disse que eram bons para ler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A lista do Novo Testamento",
+   "objetivo": "ver as cartas virarem um livro.",
+   "livro": "2PE",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "2 Pedro 3:15-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: já se chamava Escritura",
+     "paragrafos": [
+      "Pedro põe as cartas de Paulo ao lado das outras Escrituras (3:15-16). Paulo cita como Escritura uma frase que está em Lucas (1 Timóteo 5:18; Lucas 10:7). Isso acontece ainda dentro do Novo Testamento."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como as cartas se juntaram",
+     "colunas": [
+      "Passo",
+      "Está escrito"
+     ],
+     "linhas": [
+      [
+       "Eram lidas em voz alta",
+       "A carta devia ser lida a todos os irmãos (1 Tessalonicenses 5:27)"
+      ],
+      [
+       "Eram trocadas",
+       "Uma igreja mandava a carta para a outra (Colossenses 4:16)"
+      ],
+      [
+       "Foram reunidas",
+       "Pedro já fala de todas as cartas de Paulo (3:16)"
+      ],
+      [
+       "Foram guardadas",
+       "Feliz quem lê e quem guarda (Apocalipse 1:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Os passos até a lista de 27",
+     "itens": [
+      {
+       "quando": "Perto de 140",
+       "nome": "Marcião faz uma lista cortada: só um Lucas mudado e dez cartas. A igreja de Roma o põe para fora"
+      },
+      {
+       "quando": "Entre 170 e 200",
+       "nome": "Uma lista antiga já traz quatro Evangelhos, Atos e treze cartas de Paulo"
+      },
+      {
+       "quando": "Perto de 330",
+       "nome": "Eusébio separa os livros aceitos por todos e os discutidos por alguns"
+      },
+      {
+       "quando": "367",
+       "nome": "Atanásio escreve a primeira lista com os 27, os mesmos de hoje"
+      },
+      {
+       "quando": "393 e 397",
+       "nome": "Reuniões em Hipona e Cartago aceitam os 27"
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A lista de Muratori",
+     "texto": "É um pedaço de texto em latim. A maioria dos estudiosos o põe no fim do século 2. Alguns o põem no século 4. Faltam nele Hebreus, Tiago e as cartas de Pedro.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Marcião",
+     "texto": "Ele rejeitou o Antigo Testamento inteiro. A resposta das igrejas ajudou a deixar a lista mais clara.",
+     "fontes": [
+      10,
+      11
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Atanásio",
+     "texto": "Na carta de Páscoa do ano 367, o bispo de Alexandria listou os 27 livros. Citou também outros bons para quem está começando, mas fora da lista, e avisou contra livros falsos.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Livros discutidos",
+     "paragrafos": [
+      "Hebreus, Tiago, 2 Pedro, 2 e 3 João, Judas e Apocalipse demoraram mais a ser aceitos em toda parte. As igrejas tomavam cuidado. Os quatro Evangelhos e as cartas principais de Paulo eram lidos em toda parte desde cedo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que eles perguntavam",
+     "paragrafos": [
+      "O livro vem de um apóstolo ou de alguém perto dele? Combina com a fé recebida? É lido nas igrejas de todo lugar? A reunião não dava autoridade ao livro. Ela reconhecia o que as igrejas já liam."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como Pedro trata as cartas de Paulo?",
+       "resposta": "Como Escritura (3:16)."
+      },
+      {
+       "pergunta": "Quem fez a primeira lista com os 27 livros?",
+       "resposta": "Atanásio, em 367."
+      },
+      {
+       "pergunta": "Quantos anos depois de Niceia?",
+       "resposta": "Quarenta e dois."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os livros que ficaram de fora",
+   "objetivo": "saber que livros são e o que dizem.",
+   "livro": "JUD",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "titulo": "Três grupos bem diferentes",
+     "paragrafos": [
+      "Muita gente junta tudo no nome “apócrifos”. Mas são coisas diferentes: os sete livros da Bíblia católica, livros judaicos antigos, e livros escritos por cristãos ou em nome dos apóstolos."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Alguns livros de fora",
+     "colunas": [
+      "Livro",
+      "O que é",
+      "Por que ficou de fora"
+     ],
+     "linhas": [
+      [
+       "Tobias, Judite, Sabedoria, Eclesiástico, Baruque, 1 e 2 Macabeus",
+       "Livros judaicos, lidos na Bíblia católica",
+       "Não estão na Bíblia hebraica"
+      ],
+      [
+       "1 Enoque",
+       "Visões dadas em nome de Enoque",
+       "Escrito séculos depois dele. Só igrejas da Etiópia e da Eritreia o têm na Bíblia"
+      ],
+      [
+       "Pastor de Hermas",
+       "Visões e conselhos, do século 2",
+       "Muito lido e respeitado, mas veio depois dos apóstolos"
+      ],
+      [
+       "Ensino dos Apóstolos",
+       "Um manual curto da igreja antiga",
+       "Atanásio o achava bom para quem começa, mas fora da lista"
+      ],
+      [
+       "Evangelho de Tomé",
+       "114 frases atribuídas a Jesus",
+       "Quase não conta fatos. Não fala da ressurreição, e o autor não é Tomé"
+      ],
+      [
+       "Evangelho de Judas",
+       "Conversa secreta de Jesus com Judas",
+       "Já era recusado por volta de 180. Conta outro ensino"
+      ],
+      [
+       "Evangelhos da infância",
+       "Histórias de Jesus menino",
+       "Escritos do século 2 em diante, para encher o que não se sabia"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O Evangelho de Tomé",
+     "texto": "Foi achado no Egito em 1945. A maioria dos estudiosos o põe no século 2. Perto da metade das frases se parece com as dos Evangelhos.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O Evangelho de Judas",
+     "texto": "Irineu, por volta de 180, já falava dele e o recusava. A única cópia conhecida está em copta.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Enoque e Hermas",
+     "texto": "Partes de Enoque são de 300 a 200 antes de Cristo. O Pastor de Hermas é do século 2, e muitas igrejas o liam.",
+     "fontes": [
+      15,
+      16
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Judas 1:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mas Judas não cita Enoque?",
+     "paragrafos": [
+      "Judas repete uma palavra de Enoque (1:14-15), que também está no livro de Enoque. Citar uma frase não faz do livro inteiro uma Escritura. Paulo citou poetas gregos em Atenas (Atos 17:28) e um escritor de Creta (Tito 1:12). A frase era verdadeira e serviu ao ensino."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que os Evangelhos contam da infância",
+     "paragrafos": [
+      "Jesus foi achado no templo aos doze anos, crescia em sabedoria e obedecia aos pais (Lucas 2:46-52). O resto nós não sabemos. João diz que Jesus fez muitas outras coisas, e que o que foi escrito basta para crer (João 20:30-31; 21:25)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os evangelhos da infância",
+     "texto": "Nenhum deles entrou na Bíblia. Mesmo assim, foram muito copiados.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Paulo citou poetas gregos?",
+       "resposta": "Sim, em Atenas (Atos 17:28)."
+      },
+      {
+       "pergunta": "O que o Evangelho de Tomé é?",
+       "resposta": "Uma lista de frases, e não uma história."
+      },
+      {
+       "pergunta": "Para que João escreveu?",
+       "resposta": "Para crermos que Jesus é o Cristo (João 20:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Livros perdidos?",
+   "objetivo": "não se assustar com os livros citados na Bíblia.",
+   "livro": "NUM",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Números 21:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito",
+     "paragrafos": [
+      "A Bíblia cita outros livros do seu tempo: o livro das batalhas do SENHOR (21:14), o livro de Jasar (Josué 10:13; 2 Samuel 1:18), as crônicas de Samuel, de Natã e de Gade (1 Crônicas 29:29). Nenhum deles chegou até nós."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E as cartas de Paulo?",
+     "paragrafos": [
+      "Paulo fala de uma carta anterior aos coríntios (1 Coríntios 5:9) e de uma carta que viria de Laodiceia (Colossenses 4:16). A primeira não chegou até nós. A segunda não sabemos qual é."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Falta alguma coisa na Bíblia?",
+     "paragrafos": [
+      "Não. Os escritores usaram registros do seu tempo, como fazemos hoje. Citar um livro não quer dizer que ele era Escritura. O que Deus quis guardar para nós está guardado, e basta para ensinar, corrigir e preparar para toda boa obra (2 Timóteo 3:16-17)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "2 Timóteo 3:16-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Nada a acrescentar",
+     "paragrafos": [
+      "A Lei já dizia para não acrescentar nem diminuir (Deuteronômio 4:2). O Apocalipse termina com um aviso parecido sobre as suas palavras (Apocalipse 22:18-19)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que livro Números cita?",
+       "resposta": "O livro das batalhas do SENHOR (21:14)."
+      },
+      {
+       "pergunta": "Quem escreveu sobre Davi, além da Bíblia?",
+       "resposta": "Samuel, Natã e Gade (1 Crônicas 29:29)."
+      },
+      {
+       "pergunta": "A Escritura que temos basta?",
+       "resposta": "Sim, para sermos preparados para toda boa obra (2 Timóteo 3:17)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Como responder e como ensinar",
+   "objetivo": "falar disso com verdade e com paz.",
+   "livro": "1JO",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 João 4:1"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Perguntas da rua e respostas curtas",
+     "colunas": [
+      "Pergunta",
+      "Resposta"
+     ],
+     "linhas": [
+      [
+       "Quem escolheu os livros?",
+       "Ninguém sozinho. As igrejas foram reconhecendo os livros que já liam"
+      ],
+      [
+       "Foi em Niceia?",
+       "Não. Niceia falou sobre quem é Jesus"
+      ],
+      [
+       "Por que a Bíblia católica é maior?",
+       "Ela tem sete livros do Antigo Testamento que não estão na lista hebraica"
+      ],
+      [
+       "Posso ler os livros de fora?",
+       "Pode, para conhecer. Só não os use como Palavra de Deus"
+      ],
+      [
+       "Esconderam alguma coisa?",
+       "Não. Esses livros estão publicados e podem ser lidos por todos"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Uma aula em cinco passos",
+     "colunas": [
+      "Passo",
+      "O que fazer"
+     ],
+     "linhas": [
+      [
+       "1. Comece por Jesus",
+       "Leia Lucas 24:44. Que livros ele chamava de Escritura?"
+      ],
+      [
+       "2. Leia Pedro",
+       "Leia 2 Pedro 3:15-16. O que ele pensava das cartas de Paulo?"
+      ],
+      [
+       "3. Leia Lucas",
+       "Leia Lucas 1:1-4. Como ele trabalhou?"
+      ],
+      [
+       "4. Monte a linha",
+       "Ponha em ordem: Muratori, Niceia, Atanásio, Hipona, Trento"
+      ],
+      [
+       "5. Termine",
+       "Leia João 20:31. Para que tudo isso foi escrito?"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não zombe da Bíblia dos católicos. Eles têm os mesmos 27 livros do Novo Testamento e creem no mesmo Jesus morto e ressuscitado. Não invente datas nem histórias. Quando não souber, diga que vai procurar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que fica no coração",
+     "paragrafos": [
+      "A pergunta mais importante não é quantos livros há na estante. É se lemos os que temos. Escolha hoje um Evangelho e comece."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "João 20:30-31"
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que João manda fazer com os espíritos?",
+       "resposta": "Provar se são de Deus (4:1)."
+      },
+      {
+       "pergunta": "Que lista os protestantes seguem no Antigo Testamento?",
+       "resposta": "A mesma da Bíblia hebraica."
+      },
+      {
+       "pergunta": "Para que os Evangelhos foram escritos?",
+       "resposta": "Para crermos e termos vida (João 20:31)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, First Council of Nicaea",
+   "url": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+  },
+  {
+   "nome": "Wikipédia em inglês, Synodicon Vetus",
+   "url": "https://en.wikipedia.org/wiki/Libellus_Synodicus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Biblical canon",
+   "url": "https://en.wikipedia.org/wiki/Biblical_canon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Development of the Hebrew Bible canon",
+   "url": "https://en.wikipedia.org/wiki/Development_of_the_Hebrew_Bible_canon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Deuterocanonical books",
+   "url": "https://en.wikipedia.org/wiki/Deuterocanonical_books"
+  },
+  {
+   "nome": "Wikipédia em inglês, Biblical apocrypha",
+   "url": "https://en.wikipedia.org/wiki/Biblical_apocrypha"
+  },
+  {
+   "nome": "Wikipédia em inglês, Synod of Hippo",
+   "url": "https://en.wikipedia.org/wiki/Synod_of_Hippo"
+  },
+  {
+   "nome": "Wikipédia em inglês, Council of Trent",
+   "url": "https://en.wikipedia.org/wiki/Council_of_Trent"
+  },
+  {
+   "nome": "Wikipédia em inglês, Muratorian fragment",
+   "url": "https://en.wikipedia.org/wiki/Muratorian_fragment"
+  },
+  {
+   "nome": "Wikipédia em inglês, Marcion of Sinope",
+   "url": "https://en.wikipedia.org/wiki/Marcion_of_Sinope"
+  },
+  {
+   "nome": "Wikipédia em inglês, Development of the New Testament canon",
+   "url": "https://en.wikipedia.org/wiki/Development_of_the_New_Testament_canon"
+  },
+  {
+   "nome": "Wikipédia em inglês, Easter letter",
+   "url": "https://en.wikipedia.org/wiki/Easter_letter"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gospel of Thomas",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_Thomas"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gospel of Judas",
+   "url": "https://en.wikipedia.org/wiki/Gospel_of_Judas"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Enoch",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Enoch"
+  },
+  {
+   "nome": "Wikipédia em inglês, The Shepherd of Hermas",
+   "url": "https://en.wikipedia.org/wiki/Shepherd_of_Hermas"
+  },
+  {
+   "nome": "Wikipédia em inglês, New Testament apocrypha",
+   "url": "https://en.wikipedia.org/wiki/New_Testament_apocrypha"
+  }
+ ]
+}

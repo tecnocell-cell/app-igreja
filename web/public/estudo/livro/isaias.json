@@ -1,0 +1,1004 @@
+{
+ "paginas": [
+  {
+   "titulo": "O homem que viu o Rei",
+   "objetivo": "conhecer Isaías e o seu chamado.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 6",
+      "Isaías 1"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-chamado",
+     "legenda": "Um serafim toca os lábios de Isaías com uma brasa.",
+     "ref": "6:6-7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi Isaías",
+     "paragrafos": [
+      "Era filho de Amoz e falou a Judá e Jerusalém nos dias de quatro reis: Uzias, Jotão, Acaz e Ezequias (1:1). Era casado e tinha filhos com nomes que eram recados de Deus (7:3; 8:3)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 6:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O chamado",
+     "paragrafos": [
+      "No ano em que o rei Uzias morreu, Isaías viu o Senhor no trono. Ele se achou perdido, foi purificado e ouviu a pergunta: “A quem enviarei?”. Respondeu: “Eis-me aqui! Envia-me!” (6:8)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O livro em três partes",
+     "colunas": [
+      "Capítulos",
+      "Assunto",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "1 a 39",
+       "Avisos a Judá e às nações, no tempo da Assíria",
+       "(10:5)"
+      ],
+      [
+       "40 a 55",
+       "Consolo para quem estava no exílio",
+       "(40:1)"
+      ],
+      [
+       "56 a 66",
+       "Como viver depois da volta e o futuro de Deus",
+       "(65:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Um autor ou mais?",
+     "texto": "A tradição diz que Isaías escreveu os 66 capítulos. A maioria dos estudiosos de hoje pensa que as partes 2 e 3 vieram de outros profetas, no exílio e depois dele. Há também quem destaque a unidade do livro. O Novo Testamento cita as várias partes com o nome de Isaías (João 12:38-41).",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O rolo de Isaías",
+     "texto": "Entre 1946 e 1947, pastores acharam rolos numa caverna perto do Mar Morto. Um deles traz quase todo o livro de Isaías, em mais de sete metros de couro. Foi copiado mais de cem anos antes de Cristo e está guardado em Jerusalém.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "chamado-isaias"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: envia-me a mim",
+     "paragrafos": [
+      "Isaías vê o Senhor no trono, e os serafins clamam que ele é santo (6:1-3). Ele não se acha bom: diz que está perdido (6:5). Uma brasa do altar toca os lábios, e o pecado é perdoado (6:6-7). Só depois ele responde ao chamado (6:8)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Isaías no Panorama Bíblico",
+     "livro": "ISA",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O chamado de Isaías no Panorama Bíblico",
+     "livro": "ISA",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que ano Isaías teve a visão?",
+       "resposta": "No ano em que o rei Uzias morreu (6:1)."
+      },
+      {
+       "pergunta": "O que os serafins clamavam?",
+       "resposta": "Santo, santo, santo é o SENHOR dos exércitos (6:3)."
+      },
+      {
+       "pergunta": "O que Isaías respondeu?",
+       "resposta": "Aqui estou eu. Envia-me (6:8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O menino e o ramo",
+   "objetivo": "achar as promessas do Rei nos primeiros capítulos.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 7",
+      "Isaías 9",
+      "Isaías 11"
+     ],
+     "resto": [
+      "Isaías 2",
+      "Isaías 3",
+      "Isaías 4",
+      "Isaías 5",
+      "Isaías 8",
+      "Isaías 10",
+      "Isaías 12"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-vinha",
+     "legenda": "A vinha bem cuidada, com torre e cerca, deu uvas ruins.",
+     "ref": "5:1-2"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A canção da vinha",
+     "paragrafos": [
+      "Isaías canta como quem conta uma história de amor. No fim, revela: a vinha é Israel. Deus esperava justiça e encontrou opressão (5:7)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Quem ameaçava Judá",
+     "area": [
+      33,
+      30.4,
+      46.5,
+      38
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Samaria",
+       "em": [
+        35.19,
+        32.28
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Damasco",
+       "em": [
+        36.3,
+        33.51
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Nínive",
+       "em": [
+        43.15,
+        36.36
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Babilônia",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. Primeiro, Damasco e Samaria se juntaram contra Jerusalém (7:1-2). Depois veio a Assíria, do rei que vivia em Nínive (37:37). Isaías avisou que um dia seria a Babilônia (39:6)."
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-espadas",
+     "legenda": "As espadas viram ferramentas de plantar.",
+     "ref": "2:4"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 9:6-7"
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-lobo",
+     "legenda": "O lobo com o cordeiro, e um menino guia os animais.",
+     "ref": "11:6"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um rei que parecia esquecido",
+     "texto": "Isaías 20:1 cita Sargom, rei da Assíria. Durante séculos, quase nada se sabia dele. No século dezenove, acharam as ruínas da cidade que ele construiu, com seu nome nas inscrições. Ele reinou de 722 a 705 antes de Cristo.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "promessas-isaias"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: Emanuel",
+     "paragrafos": [
+      "O rei Acaz estava com medo de dois reis (7:1-2). Deus deu um sinal: um filho chamado Emanuel (7:14). Aquele tempo já tinha o seu sentido, porque os dois reis iam cair logo (7:16). Mateus mostra o sentido inteiro: Jesus nasce de Maria, virgem, e é Deus conosco (Mateus 1:22-23)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Mateus 1:22-23"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Judá e Emanuel",
+     "livro": "ISA",
+     "parte": "temas",
+     "itens": [
+      1,
+      2,
+      8
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que nome teria o filho do sinal?",
+       "resposta": "Emanuel (7:14)."
+      },
+      {
+       "pergunta": "De que família sai o ramo?",
+       "resposta": "Do tronco de Jessé, pai de Davi (11:1)."
+      },
+      {
+       "pergunta": "Que nomes o menino recebe?",
+       "resposta": "Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz (9:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "As nações e o fim da morte",
+   "objetivo": "ver Deus como Senhor de todos os povos.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 13",
+      "Isaías 25",
+      "Isaías 35"
+     ],
+     "resto": [
+      "Isaías 14",
+      "Isaías 15",
+      "Isaías 16",
+      "Isaías 17",
+      "Isaías 18",
+      "Isaías 19",
+      "Isaías 20",
+      "Isaías 21",
+      "Isaías 22",
+      "Isaías 23",
+      "Isaías 24",
+      "Isaías 26",
+      "Isaías 27",
+      "Isaías 28",
+      "Isaías 29",
+      "Isaías 30",
+      "Isaías 31",
+      "Isaías 32",
+      "Isaías 33",
+      "Isaías 34"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 35",
+     "itens": [
+      {
+       "ref": "1:16-18",
+       "titulo": "Lavai-vos",
+       "texto": "Deus quer justiça, e oferece perdão."
+      },
+      {
+       "ref": "2:2-4",
+       "titulo": "Paz entre as nações",
+       "texto": "As espadas virarão enxadas."
+      },
+      {
+       "ref": "5:1-7",
+       "titulo": "A vinha",
+       "texto": "Deus cuidou dela e colheu uvas que não prestavam."
+      },
+      {
+       "ref": "7:1-14",
+       "titulo": "Emanuel",
+       "texto": "O rei Acaz tem medo, e Deus lhe dá um sinal."
+      },
+      {
+       "ref": "9:1-7",
+       "titulo": "O menino que nasce",
+       "texto": "Luz para quem andava em trevas."
+      },
+      {
+       "ref": "11:1-10",
+       "titulo": "O ramo de Jessé",
+       "texto": "Um rei justo e a criação em paz."
+      },
+      {
+       "ref": "13:1-23:18",
+       "titulo": "Recados às nações",
+       "texto": "Babilônia, Moabe, Damasco, Egito, Tiro e outras."
+      },
+      {
+       "ref": "28:16",
+       "titulo": "A pedra em Sião",
+       "texto": "Quem crer não precisará fugir."
+      },
+      {
+       "ref": "35:1-10",
+       "titulo": "O deserto floresce",
+       "texto": "Os resgatados voltam cantando."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Deus governa todos",
+     "paragrafos": [
+      "Do capítulo 13 ao 23, Isaías fala da Babilônia, de Moabe, de Damasco, do Egito, de Tiro e de outros. Nenhum deles é grande demais para Deus. E o fim surpreende: Egito e Assíria vão adorar junto com Israel (19:23-25)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 25:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A morte engolida",
+     "paragrafos": [
+      "Isaías 25 mostra um banquete para todos os povos (25:6). Ali Deus acaba com a morte e enxuga as lágrimas (25:8). Paulo cita essa promessa quando fala da ressurreição (1 Coríntios 15:54), e o Apocalipse a mostra cumprida (Apocalipse 21:4)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sinais do Messias",
+     "paragrafos": [
+      "Os cegos veem, os surdos ouvem e o coxo salta (35:5-6). João Batista perguntou se Jesus era o prometido. Jesus respondeu com esses sinais (Mateus 11:4-5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidado com Isaías 14",
+     "paragrafos": [
+      "O texto é um canto sobre o rei da Babilônia (14:4). Muitos cristãos leram nele também a queda de Satanás. A ideia vem de uma leitura antiga. O texto mesmo fala do rei orgulhoso que quis subir ao céu (14:12-15)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as nações",
+     "livro": "ISA",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Contra quem é o canto do capítulo 14?",
+       "resposta": "Contra o rei da Babilônia (14:4)."
+      },
+      {
+       "pergunta": "O que Deus fará com a morte?",
+       "resposta": "Vai acabar com ela para sempre (25:8)."
+      },
+      {
+       "pergunta": "Que sinais Jesus mandou contar a João?",
+       "resposta": "Cegos veem, coxos andam, surdos ouvem (Mateus 11:5)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Ezequias diante da ameaça",
+   "objetivo": "ler a história que fica no meio do livro.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 36",
+      "Isaías 37",
+      "Isaías 38",
+      "Isaías 39"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A história",
+     "itens": [
+      {
+       "ref": "36:1-3",
+       "titulo": "O exército chega",
+       "texto": "Senaqueribe já tinha tomado as cidades fortes de Judá."
+      },
+      {
+       "ref": "36:18-20",
+       "titulo": "A provocação",
+       "texto": "“Onde estão os deuses de Hamate e de Arpade?”"
+      },
+      {
+       "ref": "37:1-7",
+       "titulo": "O pedido de ajuda",
+       "texto": "O rei manda procurar Isaías."
+      },
+      {
+       "ref": "37:14-20",
+       "titulo": "A oração",
+       "texto": "Ezequias abre a carta diante do SENHOR."
+      },
+      {
+       "ref": "37:33-37",
+       "titulo": "O livramento",
+       "texto": "O exército cai, e Senaqueribe volta para casa."
+      },
+      {
+       "ref": "38:1-8",
+       "titulo": "A doença",
+       "texto": "Ezequias ora e recebe mais quinze anos."
+      },
+      {
+       "ref": "39:1-7",
+       "titulo": "O erro",
+       "texto": "Ele mostra os tesouros aos homens da Babilônia."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-carta",
+     "legenda": "Ezequias estende a carta da ameaça diante do SENHOR.",
+     "ref": "37:14"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 37:14-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que fazer com uma ameaça",
+     "paragrafos": [
+      "Ezequias não respondeu com outra ameaça. Levou a carta ao templo e a abriu diante de Deus. É um bom exemplo para quem recebe uma notícia que dá medo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma vitória e um descuido",
+     "paragrafos": [
+      "O mesmo rei que orou tão bem se encheu de alegria com a visita da Babilônia e mostrou tudo o que tinha (39:2). Isaías avisou: tudo aquilo seria levado para lá (39:6). O capítulo 40 já fala com quem sofreu isso."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A mesma história em outro livro",
+     "paragrafos": [
+      "Os capítulos 36 a 39 são quase iguais a 2 Reis 18:13 a 20:19. Vale ler os dois."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O ano da invasão",
+     "texto": "A campanha de Senaqueribe contra Judá foi no ano 701 antes de Cristo.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/2KI",
+       "nome": "O estudo de 2 Reis",
+       "texto": "A mesma história, com as descobertas sobre Senaqueribe."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem ameaçou Jerusalém?",
+       "resposta": "Senaqueribe, rei da Assíria (36:1)."
+      },
+      {
+       "pergunta": "O que o rei fez com a carta?",
+       "resposta": "Estendeu-a diante do SENHOR (37:14)."
+      },
+      {
+       "pergunta": "Que erro Ezequias cometeu depois?",
+       "resposta": "Mostrou todos os tesouros aos enviados da Babilônia (39:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O Servo que sofreu",
+   "objetivo": "ver Jesus em Isaías 40 a 55.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 40",
+      "Isaías 53",
+      "Isaías 55"
+     ],
+     "resto": [
+      "Isaías 41",
+      "Isaías 42",
+      "Isaías 43",
+      "Isaías 44",
+      "Isaías 45",
+      "Isaías 46",
+      "Isaías 47",
+      "Isaías 48",
+      "Isaías 49",
+      "Isaías 50",
+      "Isaías 51",
+      "Isaías 52",
+      "Isaías 54"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 40:1-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O tom muda",
+     "paragrafos": [
+      "“Consolai, consolai a meu povo” (40:1). Agora o livro fala com gente cansada, longe de casa. Deus promete um caminho de volta. E chama pelo nome o rei que abriria a porta: Ciro (44:28; 45:1)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-aguia",
+     "legenda": "Os que confiam no SENHOR sobem com asas como águias.",
+     "ref": "40:31"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os quatro poemas do Servo",
+     "colunas": [
+      "Texto",
+      "O Servo"
+     ],
+     "linhas": [
+      [
+       "(42:1-4)",
+       "Traz justiça às nações sem gritar e sem quebrar o fraco"
+      ],
+      [
+       "(49:1-6)",
+       "É luz para as nações"
+      ],
+      [
+       "(50:4-9)",
+       "Apanha e não esconde o rosto"
+      ],
+      [
+       "(52:13-53:12)",
+       "Sofre no lugar de muitos e é exaltado"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-servo",
+     "legenda": "Como ovelha muda diante de quem a tosquia.",
+     "ref": "53:7"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 53:4-6"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem é o Servo?",
+     "texto": "Em alguns versículos, o Servo é o povo de Israel (49:3). Em outros, é alguém que sofre pelo povo (53:8). Leitores judeus costumam entender que é Israel. O Novo Testamento vê ali Jesus (Atos 8:32-35).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "servo"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Isaías 53 e o que os evangelhos contam",
+     "colunas": [
+      "Isaías",
+      "Está escrito",
+      "Novo Testamento"
+     ],
+     "linhas": [
+      [
+       "(53:3)",
+       "Desprezado e rejeitado",
+       "João 1:11"
+      ],
+      [
+       "(53:5)",
+       "Ferido por nossas transgressões",
+       "1 Pedro 2:24"
+      ],
+      [
+       "(53:7)",
+       "Não abriu a boca",
+       "Mateus 27:12-14"
+      ],
+      [
+       "(53:9)",
+       "Com o rico na morte",
+       "Mateus 27:57-60"
+      ],
+      [
+       "(53:12)",
+       "Contado com os transgressores",
+       "Lucas 22:37"
+      ],
+      [
+       "(53:12)",
+       "Orou pelos transgressores",
+       "Lucas 23:34"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A pergunta do etíope",
+     "paragrafos": [
+      "Um homem lia Isaías 53 no carro e perguntou de quem o profeta falava. Filipe começou por aquele texto e lhe anunciou Jesus (Atos 8:32-35). Quando alguém perguntar, faça o mesmo."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Atos 8:35"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o Servo e o consolo",
+     "livro": "ISA",
+     "parte": "temas",
+     "itens": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por quem o Servo foi ferido?",
+       "resposta": "Por nossas transgressões (53:5)."
+      },
+      {
+       "pergunta": "Quem explicou Isaías 53 ao etíope?",
+       "resposta": "Filipe (Atos 8:35)."
+      },
+      {
+       "pergunta": "Quanto custa a água que Deus oferece?",
+       "resposta": "Nada. Quem não tem dinheiro pode vir (55:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Céus novos e terra nova",
+   "objetivo": "guardar a esperança e preparar a aula.",
+   "livro": "ISA",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Isaías 58",
+      "Isaías 61",
+      "Isaías 65"
+     ],
+     "resto": [
+      "Isaías 56",
+      "Isaías 57",
+      "Isaías 59",
+      "Isaías 60",
+      "Isaías 62",
+      "Isaías 63",
+      "Isaías 64",
+      "Isaías 66"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os últimos capítulos",
+     "itens": [
+      {
+       "ref": "55:1-3",
+       "titulo": "Um convite de graça",
+       "texto": "Água, vinho e leite sem dinheiro."
+      },
+      {
+       "ref": "58:6-7",
+       "titulo": "O jejum que Deus quer",
+       "texto": "Soltar o oprimido e repartir o pão."
+      },
+      {
+       "ref": "61:1-3",
+       "titulo": "Boas novas",
+       "texto": "Óleo de alegria no lugar da tristeza."
+      },
+      {
+       "ref": "65:17",
+       "titulo": "Tudo novo",
+       "texto": "Novos céus e nova terra."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O jejum que Deus escolheu",
+     "paragrafos": [
+      "O povo jejuava e brigava no mesmo dia (58:3-4). Deus pede outra coisa: soltar o preso, repartir o pão, vestir o nu (58:6-7)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Isaías 65:17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Jesus leu Isaías em voz alta",
+     "paragrafos": [
+      "Na sinagoga de Nazaré, Jesus abriu o rolo de Isaías, leu o começo do capítulo 61 e disse: “Hoje esta escritura se cumpriu em vossos ouvidos” (Lucas 4:17-21)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Isaías e o Novo Testamento",
+     "colunas": [
+      "Em Isaías",
+      "Em outro livro",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(7:14)",
+       "Mateus 1:22-23",
+       "Emanuel, Deus conosco"
+      ],
+      [
+       "(9:1-2)",
+       "Mateus 4:14-16",
+       "A luz na Galileia"
+      ],
+      [
+       "(40:3)",
+       "Lucas 3:4",
+       "João Batista prepara o caminho"
+      ],
+      [
+       "(42:1-4)",
+       "Mateus 12:17-21",
+       "O Servo escolhido"
+      ],
+      [
+       "(53:4)",
+       "Mateus 8:17",
+       "Ele levou nossas doenças"
+      ],
+      [
+       "(53:5-9)",
+       "1 Pedro 2:22-25",
+       "Por suas feridas fomos curados"
+      ],
+      [
+       "(28:16)",
+       "1 Pedro 2:6",
+       "A pedra escolhida"
+      ],
+      [
+       "(56:7)",
+       "Mateus 21:13",
+       "Casa de oração"
+      ],
+      [
+       "(25:8)",
+       "1 Coríntios 15:54",
+       "A morte é tragada"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro temas para guardar",
+     "itens": [
+      {
+       "ref": "6:3",
+       "titulo": "Deus é santo",
+       "texto": "“Santo de Israel” é um nome que o livro repete muito."
+      },
+      {
+       "ref": "1:17",
+       "titulo": "Fé e justiça andam juntas",
+       "texto": "Defender o órfão e a viúva."
+      },
+      {
+       "ref": "41:10",
+       "titulo": "Não temas",
+       "texto": "Deus sustenta o seu povo."
+      },
+      {
+       "ref": "45:22",
+       "titulo": "Salvação para todos",
+       "texto": "Todos os confins da terra são chamados."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "ISA-caminho",
+     "legenda": "Voz no deserto: preparem o caminho do SENHOR.",
+     "ref": "40:3-4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Quem já consolou você na hora certa?”"
+      },
+      {
+       "ref": "6:1-8",
+       "titulo": "Leia o chamado",
+       "texto": "O que Isaías sentiu antes de dizer “Envia-me”?"
+      },
+      {
+       "ref": "37:14-20",
+       "titulo": "Leia a oração do rei",
+       "texto": "Que carta você precisa abrir diante de Deus?"
+      },
+      {
+       "ref": "53:1-6",
+       "titulo": "Leia o Servo",
+       "texto": "O que ele fez por nós?"
+      },
+      {
+       "titulo": "Feche com um passo",
+       "texto": "Console alguém nesta semana com um versículo e uma visita."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "O livro é grande. Não tente dar tudo em uma aula: use uma página deste estudo por encontro.",
+      "Antes de aplicar uma promessa, veja com quem Deus estava falando e por quê.",
+      "“por suas feridas fomos curados” (53:5) não é garantia de cura de toda doença agora. Pedro usa a frase para falar de deixar o pecado (1 Pedro 2:24). Nunca diga a um doente que lhe falta fé nem que largue o tratamento."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A morte de Isaías",
+     "texto": "A Bíblia não conta como ele morreu. Uma tradição judaica antiga diz que foi serrado ao meio, no reinado de Manassés. Alguns ligam isso a Hebreus 11:37, mas o versículo não cita o nome dele.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a renovação final",
+     "livro": "ISA",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Isaías, no Panorama Bíblico",
+     "livro": "ISA",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/ISA",
+       "nome": "Isaías, estudo aprofundado",
+       "texto": "Este livro da Bíblia, página por página."
+      },
+      {
+       "para": "/panorama/mapas/ISA",
+       "nome": "Mapa de Isaías",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que jejum agrada a Deus?",
+       "resposta": "O que solta o preso e reparte o pão (58:6-7)."
+      },
+      {
+       "pergunta": "Que texto Jesus leu em Nazaré?",
+       "resposta": "O começo de Isaías 61 (Lucas 4:17-21)."
+      },
+      {
+       "pergunta": "O que Deus promete criar?",
+       "resposta": "Céus novos e terra nova (65:17)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Book of Isaiah",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Isaiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Isaiah",
+   "url": "https://en.wikipedia.org/wiki/Isaiah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Isaiah Scroll",
+   "url": "https://en.wikipedia.org/wiki/Isaiah_Scroll"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sargon II",
+   "url": "https://en.wikipedia.org/wiki/Sargon_II"
+  }
+ ]
+}
