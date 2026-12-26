@@ -159,15 +159,15 @@ export function TelaDoCapitulo() {
   );
 }
 
-/** Sem `livro`, leva ao índice; com ele, ao capítulo daquele livro da Bíblia, quando já existe. */
+/** Sem `livro`, leva ao índice; com ele, aos capítulos daquele livro da Bíblia que já existem. */
 export function ConviteDoLivro({ livro }: { livro?: string }) {
-  const capitulo = livro ? CAPITULOS.find((c) => c.livros.includes(livro)) : undefined;
-  if (livro && !capitulo) return null;
-  return (
-    <Link className="mapas-convite" to={capitulo ? `${ENDERECO}/${capitulo.id}` : ENDERECO}>
-      <img src="/estudo/cenas/GEN-luz.svg" alt="" />
-      <span><strong>{capitulo ? `Livro de estudos: ${capitulo.titulo}` : "Livro de estudos da Bíblia"}</strong><span>{capitulo?.resumo ?? "A Bíblia na ordem dos fatos, com tudo junto: e-book, mapas, desenhos e estudos."}</span></span>
-      <Icone nome="avancar" />
-    </Link>
-  );
+  if (!livro) return <Convite para={ENDERECO} titulo="Livro de estudos da Bíblia" texto="A Bíblia na ordem dos fatos, com tudo junto: e-book, mapas, desenhos e estudos." />;
+  return CAPITULOS.filter((c) => c.livros.includes(livro)).map((c) => <Convite key={c.id} para={`${ENDERECO}/${c.id}`} titulo={`Livro de estudos: ${c.titulo}`} texto={c.resumo} />);
 }
+const Convite = ({ para, titulo, texto }: { para: string; titulo: string; texto: string }) => (
+  <Link className="mapas-convite" to={para}>
+    <img src="/estudo/cenas/GEN-luz.svg" alt="" />
+    <span><strong>{titulo}</strong><span>{texto}</span></span>
+    <Icone nome="avancar" />
+  </Link>
+);

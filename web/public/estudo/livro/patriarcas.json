@@ -1,0 +1,2744 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "conhecer a família que Deus escolheu, a ordem dos fatos e as datas propostas.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GEN-partida",
+     "legenda": "Abrão, Sarai e Ló saem de Harã.",
+     "ref": "12:4-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Do mundo inteiro a uma família",
+     "paragrafos": [
+      "Em Babel, os povos se espalharam. Agora a Bíblia deixa todos eles e segue um casal idoso e sem filhos. Deus promete que, por essa família, todas as famílias da terra serão benditas (12:3).",
+      "Este período vai do chamado de Abrão até a morte de José no Egito (50:26). O livro de Jó entra no fim, porque a história dele lembra a vida dos patriarcas."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que é um patriarca?",
+     "paragrafos": [
+      "É o pai de um povo. A Bíblia chama assim Abraão (Hebreus 7:4) e também os doze filhos de Jacó (Atos 7:8). Quando Deus falou com Moisés, muito tempo depois, disse que era o Deus de Abraão, o Deus de Isaque e o Deus de Jacó (Êxodo 3:6)."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O período em dez cenas",
+     "itens": [
+      {
+       "quando": "1",
+       "nome": "Deus chama Abrão",
+       "ref": "12:1-9"
+      },
+      {
+       "quando": "2",
+       "nome": "O pacto e o nome novo",
+       "ref": "15:1-17:27"
+      },
+      {
+       "quando": "3",
+       "nome": "Sodoma é destruída",
+       "ref": "18:16-19:29"
+      },
+      {
+       "quando": "4",
+       "nome": "Isaque nasce",
+       "ref": "21:1-7"
+      },
+      {
+       "quando": "5",
+       "nome": "A prova no monte Moriá",
+       "ref": "22:1-19"
+      },
+      {
+       "quando": "6",
+       "nome": "Jacó toma a bênção de Esaú",
+       "ref": "27:1-45"
+      },
+      {
+       "quando": "7",
+       "nome": "Jacó recebe o nome de Israel",
+       "ref": "32:22-32"
+      },
+      {
+       "quando": "8",
+       "nome": "José é vendido",
+       "ref": "37:12-36"
+      },
+      {
+       "quando": "9",
+       "nome": "José governa o Egito",
+       "ref": "41:37-57"
+      },
+      {
+       "quando": "10",
+       "nome": "A família se muda para o Egito",
+       "ref": "46:1-47:12"
+      }
+     ]
+    },
+    {
+     "tipo": "barras",
+     "titulo": "Quem viveu ao mesmo tempo",
+     "unidade": "Anos contados desde o nascimento de Abraão",
+     "itens": [
+      {
+       "nome": "Abraão",
+       "de": 0,
+       "ate": 175
+      },
+      {
+       "nome": "Sara",
+       "de": 10,
+       "ate": 137
+      },
+      {
+       "nome": "Ismael",
+       "de": 86,
+       "ate": 223
+      },
+      {
+       "nome": "Isaque",
+       "de": 100,
+       "ate": 280
+      },
+      {
+       "nome": "Jacó",
+       "de": 160,
+       "ate": 307
+      },
+      {
+       "nome": "José",
+       "de": 251,
+       "ate": 361
+      }
+     ],
+     "nota": "A conta usa as idades de Gênesis: (17:17), (21:5), (25:7), (25:17), (25:26), (35:28), (47:28), (50:26). O nascimento de José sai de duas somas: ele tinha 30 anos quando governou, passaram sete de fartura e dois de fome (41:46), (45:6), e então Jacó tinha 130 (47:9). Por essa conta, Isaque ainda vivia quando José foi vendido."
+    },
+    {
+     "tipo": "quadro",
+     "id": "patriarcas"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "De onde vêm as datas?",
+     "texto": "O texto dá idades, e não datas. As datas do e-book, como 2166 a.C. para o nascimento de Abraão, vêm de uma soma para trás: o ano do templo de Salomão, mais 480 anos (1 Reis 6:1), mais 430 no Egito (Êxodo 12:40), mais as idades de Gênesis. Outras contas chegam a datas mais recentes. Use sempre a palavra “aproximadamente”.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O que a arqueologia diz",
+     "texto": "Nenhum achado aceito traz o nome de Abraão, Isaque ou Jacó. A maioria dos estudiosos diz que não dá para provar nem para negar, por esse caminho, que eles viveram. O que se encontra ajuda a entender os lugares e os costumes. Era de se esperar: eles moravam em tendas e não eram reis.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Dias da criação e cronologia dos patriarcas",
+     "texto": "A segunda tabela é a deste período. As idades conferem com Gênesis. As datas são aproximadas.",
+     "paginas": [
+      "p24-topo"
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/mapas/GEN",
+       "nome": "Mapa de Gênesis",
+       "texto": "O livro inteiro numa página, com a rota e três perguntas para o grupo."
+      },
+      {
+       "para": "/panorama/aprofundar/GEN?p=3",
+       "nome": "Gênesis, estudo aprofundado",
+       "texto": "As páginas 3 e 4 resumem este período."
+      },
+      {
+       "para": "/panorama/genealogia?p=4",
+       "nome": "Árvore genealógica de Jesus",
+       "texto": "De Isaque a Davi, nome por nome."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é a promessa que move todo este período?",
+       "resposta": "Por meio da família de Abrão, todas as famílias da terra serão benditas (12:3)."
+      },
+      {
+       "pergunta": "A Bíblia dá a data em que Abraão nasceu?",
+       "resposta": "Não. Ela dá idades. As datas são contas feitas depois."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O chamado de Abrão",
+   "objetivo": "ver o que Deus prometeu, como Abrão respondeu e onde ele falhou.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 12",
+      "Gênesis 13",
+      "Gênesis 14"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 12:2-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De onde Abrão saiu",
+     "paragrafos": [
+      "A família vivia em Ur dos caldeus e já tinha partido para Harã (11:31). Josué lembra que os antepassados serviam a outros deuses (Josué 24:2). Deus não chamou Abrão porque a família dele já era fiel."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três promessas",
+     "paragrafos": [
+      "Uma terra (12:7), uma grande nação (12:2) e bênção para todas as famílias da terra (12:3). Havia um problema: Sarai não podia ter filhos (11:30). O resto da história responde a uma pergunta: como Deus vai cumprir?"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "12:1-9",
+       "titulo": "Ele vai",
+       "texto": "Abrão tem 75 anos. Deus não diz o nome da terra: só que vai mostrar. Em Siquém e perto de Betel, ele levanta altares."
+      },
+      {
+       "ref": "12:10-20",
+       "titulo": "Ele tem medo",
+       "texto": "Há fome, e ele desce ao Egito. Diz que Sarai é irmã dele, e ela é levada para a casa de Faraó. Quem a livra é Deus."
+      },
+      {
+       "ref": "13:1-18",
+       "titulo": "Ele cede",
+       "texto": "Os pastores dele e os de Ló brigam. Abrão deixa o sobrinho escolher primeiro. Ló escolhe a planície do Jordão, perto de Sodoma."
+      },
+      {
+       "ref": "14:1-16",
+       "titulo": "Ele luta",
+       "texto": "Quatro reis levam Ló preso. Abrão sai com 318 homens e traz todos de volta."
+      },
+      {
+       "ref": "14:17-24",
+       "titulo": "Ele recusa",
+       "texto": "O rei de Sodoma oferece riquezas. Abrão não aceita nem um fio."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "As viagens de Abraão",
+     "area": [
+      29.3,
+      28.3,
+      48.6,
+      38.2
+     ],
+     "rotas": [
+      {
+       "nome": "De Ur a Harã (11:31)",
+       "cor": "#8a5a1f",
+       "pontos": [
+        [
+         46.1,
+         30.96
+        ],
+        [
+         44.6,
+         32.3
+        ],
+        [
+         42.6,
+         33.9
+        ],
+        [
+         40.5,
+         35
+        ],
+        [
+         39.03,
+         36.87
+        ]
+       ]
+      },
+      {
+       "nome": "De Harã a Canaã (12:4-9)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         39.03,
+         36.87
+        ],
+        [
+         37.4,
+         35.6
+        ],
+        [
+         36.4,
+         33.6
+        ],
+        [
+         35.6,
+         32.5
+        ],
+        [
+         35.28,
+         32.21
+        ],
+        [
+         35.1,
+         31.53
+        ]
+       ]
+      },
+      {
+       "nome": "Ao Egito e de volta (12:10), (13:1-3)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         35.1,
+         31.53
+        ],
+        [
+         33.6,
+         30.9
+        ],
+        [
+         31.25,
+         29.85
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Ur",
+       "em": [
+        46.1,
+        30.96
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Harã",
+       "em": [
+        39.03,
+        36.87
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Siquém",
+       "em": [
+        35.28,
+        32.21
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Egito",
+       "em": [
+        31.25,
+        29.85
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "O caminho exato é aproximado. Em linha reta, são cerca de 920 km de Ur a Harã e 620 km de Harã a Siquém."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava Ur?",
+     "texto": "A maioria aponta para Tell el-Muqayyar, no sul do Iraque, escavada por Leonard Woolley a partir de 1922. Lá existe até hoje a base de um grande templo em degraus, mandado fazer pelo rei Ur-Nammu. Alguns estudiosos preferem um lugar mais ao norte, perto de Harã.",
+     "fontes": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-melquisedeque",
+     "legenda": "Melquisedeque, rei e sacerdote, traz pão e vinho e abençoa Abrão.",
+     "ref": "14:18-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem é Melquisedeque?",
+     "paragrafos": [
+      "É rei de Salém e sacerdote do Deus altíssimo (14:18). Aparece em três versículos e some. Não se conta quem eram os pais dele nem quando morreu.",
+      "A carta aos Hebreus usa esse silêncio para falar de Jesus: um sacerdote que não vem da família de Levi e que permanece para sempre (Hebreus 7:1-3), (Hebreus 7:15-17). A mesma carta explica que o nome quer dizer rei de justiça, e que rei de Salém é rei de paz."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Melquisedeque era Sem?",
+     "texto": "Alguns livros judaicos antigos dizem que Melquisedeque era outro nome de Sem, o filho de Noé. A Bíblia não diz isso.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Abrão e a falha",
+     "paragrafos": [
+      "A Bíblia conta a mentira dele sem disfarce (12:13). E ele vai repeti-la mais tarde, em Gerar (20:2). Deus não escolheu um homem sem defeito. Escolheu um homem que aprendia a confiar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (12:1) e pergunte: o que Abrão sabia do destino? Quase nada. Depois leia (Hebreus 11:8). Peça que cada um conte uma decisão que tomou sem ver o fim do caminho."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos anos Abrão tinha quando saiu de Harã?",
+       "resposta": "Setenta e cinco (12:4)."
+      },
+      {
+       "pergunta": "Por que Abrão recusou as riquezas do rei de Sodoma?",
+       "resposta": "Para que ninguém dissesse que foi aquele rei quem o enriqueceu (14:23)."
+      },
+      {
+       "pergunta": "O que Melquisedeque trouxe?",
+       "resposta": "Pão e vinho (14:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O pacto",
+   "objetivo": "entender como Deus confirmou a promessa enquanto o filho não vinha.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 15",
+      "Gênesis 16",
+      "Gênesis 17"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-estrelas",
+     "legenda": "Abrão olha as estrelas que não consegue contar.",
+     "ref": "15:5"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 15:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ele creu",
+     "paragrafos": [
+      "Abrão ainda não tem filho nem terra. Tem só a palavra de Deus. Ele crê, e Deus considera isso por justiça (15:6). Paulo volta a esse versículo para ensinar que somos aceitos pela fé (Romanos 4:3), (Romanos 4:20-22). Tiago lembra que essa fé apareceu em obras (Tiago 2:21-23)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O pacto da noite",
+     "paragrafos": [
+      "Deus manda partir animais ao meio (15:9-10). Ao escurecer, um fogo passa entre as partes (15:17). Abrão está dormindo e não passa (15:12). Só Deus se compromete ali.",
+      "Deus também avisa: os descendentes vão ser escravos em terra alheia por quatrocentos anos, e depois sairão (15:13-14). É o que conta o livro de Êxodo."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A espera e o atalho",
+     "itens": [
+      {
+       "ref": "16:1-4",
+       "titulo": "A ideia de Sarai",
+       "texto": "Depois de dez anos em Canaã, ela entrega a serva Agar a Abrão, para ter um filho por meio dela."
+      },
+      {
+       "ref": "16:4-6",
+       "titulo": "A casa se quebra",
+       "texto": "Agar despreza Sarai. Sarai maltrata Agar. Abrão lava as mãos."
+      },
+      {
+       "ref": "16:7-14",
+       "titulo": "Deus vê Agar",
+       "texto": "Ela foge para o deserto, e o anjo do SENHOR a encontra. Ela chama a Deus de “o Deus da vista”."
+      },
+      {
+       "ref": "16:15-16",
+       "titulo": "Nasce Ismael",
+       "texto": "Abrão tem 86 anos."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os nomes novos e o sinal",
+     "colunas": [
+      "O que muda",
+      "Como fica",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Abrão",
+       "Abraão, pai de multidão de nações",
+       "(17:5)"
+      ],
+      [
+       "Sarai",
+       "Sara, mãe de nações",
+       "(17:15-16)"
+      ],
+      [
+       "O filho que virá",
+       "Isaque. Abraão riu quando ouviu (17:17)",
+       "(17:19)"
+      ],
+      [
+       "O corpo",
+       "A circuncisão, sinal do pacto, aos oito dias de vida",
+       "(17:10-12)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E Ismael?",
+     "paragrafos": [
+      "Deus não o esquece. Promete doze príncipes e uma grande nação (17:20). Mas o pacto segue por Isaque (17:21)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Ismael e os árabes",
+     "texto": "O e-book diz que Ismael é o pai do povo árabe. Gênesis dá os doze filhos dele e diz onde moraram (25:12-18), sem usar esse nome. A ligação com tribos árabes é uma tradição antiga, partilhada por judeus, cristãos e muçulmanos.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Conte os anos: 75 quando saiu (12:4), 86 quando Ismael nasceu (16:16), 99 quando Deus falou de novo (17:1). Treze anos sem nenhuma palavra registrada. Pergunte: o que fazemos quando Deus demora? Que atalhos tomamos?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Deus considerou Abrão justo?",
+       "resposta": "Porque ele creu (15:6)."
+      },
+      {
+       "pergunta": "Quem passou entre as partes dos animais?",
+       "resposta": "Um fogo e uma tocha, sinal de Deus. Abrão dormia (15:12), (15:17)."
+      },
+      {
+       "pergunta": "Quem Agar encontrou no deserto?",
+       "resposta": "O anjo do SENHOR (16:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A visita e Sodoma",
+   "objetivo": "ver Deus à mesa de Abraão, o pedido dele pela cidade e o juízo.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 18",
+      "Gênesis 19",
+      "Gênesis 20"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-visita",
+     "legenda": "Abraão recebe três visitantes. Sara escuta da tenda.",
+     "ref": "18:1-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O riso de Sara",
+     "paragrafos": [
+      "Abraão corre para servir os visitantes. Um deles diz que Sara terá um filho. Ela ri por dentro (18:12). A resposta vira uma das grandes perguntas da Bíblia: “Há para Deus alguma coisa difícil?” (18:14).",
+      "Hebreus parece lembrar essa cena quando pede que recebamos bem as pessoas: alguns hospedaram anjos sem saber (Hebreus 13:2)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Abraão pede pela cidade",
+     "itens": [
+      {
+       "ref": "18:20-21",
+       "titulo": "O clamor",
+       "texto": "Deus conta a Abraão que o clamor contra Sodoma e Gomorra é grande."
+      },
+      {
+       "ref": "18:23-26",
+       "titulo": "Cinquenta justos",
+       "texto": "Abraão pergunta se Deus destruiria o justo com o ímpio. Por cinquenta, Deus pouparia a cidade."
+      },
+      {
+       "ref": "18:27-31",
+       "titulo": "Quarenta e cinco, quarenta, trinta, vinte",
+       "texto": "Ele baixa o número, com respeito. Deus aceita cada pedido."
+      },
+      {
+       "ref": "18:32",
+       "titulo": "Dez",
+       "texto": "Nem dez foram achados."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A noite em Sodoma",
+     "itens": [
+      {
+       "ref": "19:1-3",
+       "titulo": "Ló hospeda os dois",
+       "texto": "Ele insiste para que não fiquem na praça."
+      },
+      {
+       "ref": "19:4-11",
+       "titulo": "A violência",
+       "texto": "Os homens da cidade cercam a casa. Ló faz uma oferta terrível com as próprias filhas. O texto conta e não elogia."
+      },
+      {
+       "ref": "19:12-22",
+       "titulo": "A saída",
+       "texto": "Ló demora, e os anjos o puxam pela mão. Era misericórdia do SENHOR."
+      },
+      {
+       "ref": "19:24-26",
+       "titulo": "O fogo",
+       "texto": "As cidades são destruídas. A mulher de Ló olha para trás e vira estátua de sal."
+      },
+      {
+       "ref": "19:29",
+       "titulo": "O motivo",
+       "texto": "Deus lembrou-se de Abraão e tirou Ló do meio da destruição."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-sodoma",
+     "legenda": "De manhã, Abraão vê a fumaça subir da planície.",
+     "ref": "19:27-28"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Qual foi o pecado de Sodoma?",
+     "paragrafos": [
+      "A Bíblia dá mais de uma resposta. Gênesis mostra a tentativa de violência contra os hóspedes (19:4-9). Judas fala de pecados sexuais (Judas 7). Ezequiel fala de soberba, fartura e falta de ajuda ao pobre (Ezequiel 16:49). Ensine as três, sem esconder nenhuma."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficavam Sodoma e Gomorra?",
+     "texto": "Ninguém sabe ao certo. Bab edh-Dhra e Numeira, perto do mar Morto, estão entre as propostas. Outra é Tell el-Hammam, na Jordânia. Um estudo que falava em destruição por explosão no céu nesse lugar ficou famoso, mas a revista o retirou em abril de 2025, por erros de método e de análise. Não use essa notícia como prova.",
+     "fontes": [
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que veio depois",
+     "paragrafos": [
+      "Ló termina numa caverna. As filhas o embebedam e têm filhos dele, pais dos moabitas e dos amonitas (19:30-38). De Moabe virá Rute, bisavó de Davi (Rute 4:13-17). E Abraão mente outra vez sobre Sara, em Gerar (20:2). De novo, é Deus quem a protege (20:3)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (18:23-32) em duas vozes. Pergunte por quem a turma tem pedido a Deus. Faça uma lista com três nomes e ore. Depois leia (Lucas 17:32): por que Jesus manda lembrar da mulher de Ló?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Até que número Abraão chegou no pedido?",
+       "resposta": "Dez (18:32)."
+      },
+      {
+       "pergunta": "Por que Ló foi tirado da cidade?",
+       "resposta": "Por misericórdia (19:16), porque Deus se lembrou de Abraão (19:29)."
+      },
+      {
+       "pergunta": "O que Ezequiel diz sobre Sodoma?",
+       "resposta": "Que tinha soberba e fartura, e não ajudava o pobre (Ezequiel 16:49)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Isaque e o monte Moriá",
+   "objetivo": "acompanhar o nascimento do filho, a saída de Agar e a prova mais dura de Abraão.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 21",
+      "Gênesis 22",
+      "Gênesis 23"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O filho do riso",
+     "paragrafos": [
+      "Isaque nasce no tempo que Deus tinha dito (21:2). Abraão tem cem anos (21:5). Foram 25 anos desde a saída de Harã. Sara, que riu de dúvida, agora ri de alegria: “Deus me fez rir” (21:6)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-agar",
+     "legenda": "No deserto, Deus abre os olhos de Agar, e ela vê a água.",
+     "ref": "21:17-19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Agar outra vez no deserto",
+     "paragrafos": [
+      "Sara manda embora Agar e o filho. Abraão sofre com isso (21:11). A água acaba, e Agar se afasta para não ver o filho morrer. Deus ouve a voz do jovem, mostra uma fonte e fica com ele (21:17-20). A promessa segue por Isaque, mas o cuidado de Deus vai além dela."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 22:8"
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-moria",
+     "legenda": "O carneiro preso no arbusto morre no lugar de Isaque.",
+     "ref": "22:9-13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A subida, passo a passo",
+     "itens": [
+      {
+       "ref": "22:1-2",
+       "titulo": "A prova",
+       "texto": "O leitor sabe desde o começo que é uma prova. Abraão não sabe."
+      },
+      {
+       "ref": "22:3-5",
+       "titulo": "O caminho",
+       "texto": "São três dias. Ele diz aos servos: “voltaremos até vós”."
+      },
+      {
+       "ref": "22:6-8",
+       "titulo": "A pergunta",
+       "texto": "Isaque leva a lenha e pergunta pelo cordeiro."
+      },
+      {
+       "ref": "22:9-12",
+       "titulo": "A voz",
+       "texto": "O anjo do SENHOR chama duas vezes. Abraão não deve tocar no jovem."
+      },
+      {
+       "ref": "22:13-14",
+       "titulo": "O carneiro",
+       "texto": "Ele é oferecido em lugar do filho. O lugar recebe o nome de “O SENHOR proverá”."
+      },
+      {
+       "ref": "22:15-18",
+       "titulo": "A promessa",
+       "texto": "Deus jura por si mesmo que todas as nações serão abençoadas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como entender esse pedido?",
+     "paragrafos": [
+      "Deus não queria a morte de Isaque: foi ele quem a impediu (22:12). Mais tarde, a Lei proíbe queimar filhos em sacrifício (Deuteronômio 12:31). Hebreus conta o que Abraão pensava: Deus podia até ressuscitar o filho (Hebreus 11:17-19).",
+      "Ninguém deve usar esta passagem para justificar ferir uma criança ou obedecer a uma voz que manda fazer mal."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "moria"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Isaque e Jesus no Panorama Bíblico",
+     "texto": "A página compara a subida de Isaque com a de Jesus. A última linha é a mais importante: Isaque foi poupado, e Jesus não (Romanos 8:32).",
+     "paginas": [
+      "p28"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde fica o monte Moriá?",
+     "texto": "Gênesis fala da “terra de Moriá” (22:2). O segundo livro das Crônicas chama de Moriá o monte do templo, em Jerusalém (2 Crônicas 3:1), e os judeus juntam os dois lugares. Os samaritanos apontam o monte Gerizim, perto de Siquém.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A primeira terra",
+     "paragrafos": [
+      "Sara morre com 127 anos (23:1). Abraão, que recebeu a promessa da terra toda, precisa comprar um lugar para o túmulo. Paga quatrocentos siclos de prata pela caverna de Macpela (23:16-20). É o primeiro pedaço da terra que passa a ser dele."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A caverna de Macpela",
+     "texto": "Em Hebrom há um grande muro do tempo de Herodes em volta do lugar que a tradição aponta como a sepultura de Abraão, Sara, Isaque, Rebeca, Jacó e Lia (49:31). O muro é antigo e está de pé. A identificação do lugar vem da tradição.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Abraão",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (22:7-8) devagar. Pare na pergunta de Isaque: onde está o cordeiro? Depois leia (João 1:29). Deixe a turma ligar os dois textos antes de você explicar."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos anos Abraão esperou por Isaque, desde Harã?",
+       "resposta": "Vinte e cinco: de 75 (12:4) a 100 (21:5)."
+      },
+      {
+       "pergunta": "O que morreu no lugar de Isaque?",
+       "resposta": "Um carneiro (22:13)."
+      },
+      {
+       "pergunta": "Que terra Abraão comprou?",
+       "resposta": "O campo e a caverna de Macpela, em Hebrom (23:17-20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Rebeca, Esaú e Jacó",
+   "objetivo": "ver a promessa passar para a geração seguinte, no meio de uma família dividida.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 24",
+      "Gênesis 25",
+      "Gênesis 26",
+      "Gênesis 27"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-rebeca",
+     "legenda": "Rebeca dá água ao servo e a todos os camelos.",
+     "ref": "24:15-20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma mulher decidida",
+     "paragrafos": [
+      "O servo de Abraão pede um sinal: que a moça ofereça água também aos camelos (24:14). Rebeca aparece antes que ele acabe de orar. São dez camelos (24:10). Quando perguntam se ela quer ir, responde: “Sim, irei” (24:58)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Isaque, o homem dos poços",
+     "paragrafos": [
+      "Isaque é o mais quieto dos três patriarcas. Ele repete o medo do pai e diz que a mulher é irmã dele (26:7). Mas também sabe ceder: quando brigam por um poço, ele cava outro, até ter paz (26:19-22). A ele Deus repete a promessa (26:3-4)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Dois irmãos",
+     "itens": [
+      {
+       "ref": "25:21-26",
+       "titulo": "Gêmeos",
+       "texto": "Rebeca não tinha filhos, e Isaque orou por ela. Antes de nascerem, Deus diz que o maior servirá ao menor. Jacó nasce segurando o calcanhar de Esaú."
+      },
+      {
+       "ref": "25:27-28",
+       "titulo": "Pais com preferidos",
+       "texto": "Isaque ama Esaú. Rebeca ama Jacó."
+      },
+      {
+       "ref": "25:29-34",
+       "titulo": "A primogenitura",
+       "texto": "Esaú chega cansado e troca o direito de filho mais velho por pão e lentilhas."
+      },
+      {
+       "ref": "27:1-29",
+       "titulo": "A bênção",
+       "texto": "Isaque está cego. Rebeca veste Jacó com as roupas de Esaú e peles de cabrito. Jacó mente ao pai."
+      },
+      {
+       "ref": "27:30-40",
+       "titulo": "O choro de Esaú",
+       "texto": "Ele chega tarde e pede: “Abençoa também a mim, meu pai”."
+      },
+      {
+       "ref": "27:41-45",
+       "titulo": "A fuga",
+       "texto": "Esaú quer matar o irmão. Rebeca manda Jacó para Harã. O texto não conta que ela o tenha visto de novo."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-lentilhas",
+     "legenda": "Esaú troca a primogenitura por um prato de lentilhas.",
+     "ref": "25:29-34"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ninguém sai bem",
+     "paragrafos": [
+      "Esaú desprezou o que era santo (25:34), (Hebreus 12:16). Jacó enganou um cego. Rebeca armou o plano. Isaque quis abençoar Esaú, mesmo com o que Deus tinha dito (25:23). E a promessa continuou. Paulo usa essa história para mostrar que a escolha de Deus não nasce do mérito (Romanos 9:10-13)."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "A vida de Abraão, até o fim",
+     "itens": [
+      {
+       "quando": "75 anos",
+       "nome": "Sai de Harã",
+       "ref": "12:4"
+      },
+      {
+       "quando": "86 anos",
+       "nome": "Nasce Ismael",
+       "ref": "16:16"
+      },
+      {
+       "quando": "99 anos",
+       "nome": "O pacto e o novo nome",
+       "ref": "17:1"
+      },
+      {
+       "quando": "100 anos",
+       "nome": "Nasce Isaque",
+       "ref": "21:5"
+      },
+      {
+       "quando": "137 anos",
+       "nome": "Morre Sara, com 127",
+       "ref": "23:1"
+      },
+      {
+       "quando": "140 anos",
+       "nome": "Isaque se casa com Rebeca, aos 40",
+       "ref": "25:20"
+      },
+      {
+       "quando": "160 anos",
+       "nome": "Nascem Esaú e Jacó",
+       "ref": "25:26"
+      },
+      {
+       "quando": "175 anos",
+       "nome": "Morre Abraão. Isaque e Ismael o sepultam juntos",
+       "ref": "25:7-9"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que cada grupo defenda um dos quatro: Isaque, Rebeca, Esaú e Jacó. Depois pergunte: que preferências machucam as famílias de hoje? Termine em (26:22), com o poço sem briga."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por quanto Esaú vendeu a primogenitura?",
+       "resposta": "Por pão e um guisado de lentilhas (25:34)."
+      },
+      {
+       "pergunta": "Quem teve a ideia de enganar Isaque?",
+       "resposta": "Rebeca (27:6-10)."
+      },
+      {
+       "pergunta": "O que Isaque fazia quando brigavam por um poço?",
+       "resposta": "Deixava aquele e cavava outro (26:20-22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jacó vira Israel",
+   "objetivo": "seguir Jacó da fuga até o abraço do irmão.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 28",
+      "Gênesis 29",
+      "Gênesis 30",
+      "Gênesis 31",
+      "Gênesis 32",
+      "Gênesis 33"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-escada",
+     "legenda": "Jacó sonha com a escada e os anjos.",
+     "ref": "28:11-13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 28:15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Betel, a casa de Deus",
+     "paragrafos": [
+      "Jacó foge com uma pedra por travesseiro. Deus não o repreende: repete a ele a promessa de Abraão (28:13-14). Jesus usa essa imagem para falar de si mesmo: os anjos subindo e descendo sobre o Filho do homem (João 1:51)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O enganador é enganado",
+     "itens": [
+      {
+       "ref": "29:15-20",
+       "titulo": "Sete anos por Raquel",
+       "texto": "Pareceram poucos dias, porque ele a amava."
+      },
+      {
+       "ref": "29:21-30",
+       "titulo": "A troca",
+       "texto": "De manhã, a noiva era Lia. Labão enganou quem tinha enganado o pai. Jacó serve mais sete anos."
+      },
+      {
+       "ref": "29:31-30:24",
+       "titulo": "Duas irmãs, muita dor",
+       "texto": "Lia não é amada. Raquel não tem filhos. Deus vê as duas."
+      },
+      {
+       "ref": "31:38-42",
+       "titulo": "Vinte anos",
+       "texto": "Labão mudou o salário dele dez vezes. Mesmo assim, Jacó sai com família e rebanhos."
+      },
+      {
+       "ref": "31:44-49",
+       "titulo": "Um monte de pedras",
+       "texto": "Os dois fazem um acordo e se separam em paz."
+      }
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A noite no Jaboque",
+     "itens": [
+      {
+       "ref": "32:3-8",
+       "titulo": "O medo",
+       "texto": "Esaú vem com quatrocentos homens. Jacó divide o povo em dois grupos."
+      },
+      {
+       "ref": "32:9-12",
+       "titulo": "A oração",
+       "texto": "Ele reconhece que não merece e pede socorro."
+      },
+      {
+       "ref": "32:13-21",
+       "titulo": "O presente",
+       "texto": "Manda na frente mais de quinhentos animais."
+      },
+      {
+       "ref": "32:24-26",
+       "titulo": "A luta",
+       "texto": "Um homem luta com ele até raiar a alva. Jacó não solta: quer a bênção."
+      },
+      {
+       "ref": "32:27-28",
+       "titulo": "O nome",
+       "texto": "“Qual é teu nome?” Quando o pai perguntou, ele disse Esaú (27:19). Agora diz a verdade: Jacó. E passa a se chamar Israel."
+      },
+      {
+       "ref": "32:31",
+       "titulo": "A marca",
+       "texto": "O sol nasce, e ele sai mancando."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-jaboque",
+     "legenda": "Jacó luta até raiar a alva e não solta sem a bênção.",
+     "ref": "32:24-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Com quem Jacó lutou?",
+     "paragrafos": [
+      "O texto diz “um homem” (32:24). Jacó diz que viu a Deus face a face (32:30). Oseias fala de um anjo (Oseias 12:3-4). A Bíblia deixa o mistério, e você também pode deixar."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-esau",
+     "legenda": "Esaú corre, abraça o irmão, e os dois choram.",
+     "ref": "33:4"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os lugares de Jacó em Canaã",
+     "area": [
+      33.7,
+      30.6,
+      37.1,
+      33.4
+     ],
+     "rotas": [
+      {
+       "nome": "A fuga, até Harã, no norte (28:10)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         34.79,
+         31.24
+        ],
+        [
+         35.22,
+         31.93
+        ],
+        [
+         35.35,
+         32.6
+        ],
+        [
+         35.9,
+         33.35
+        ]
+       ]
+      },
+      {
+       "nome": "A volta (32:1-35:27)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         36.6,
+         33.35
+        ],
+        [
+         36.2,
+         32.7
+        ],
+        [
+         35.7,
+         32.18
+        ],
+        [
+         35.55,
+         32.2
+        ],
+        [
+         35.28,
+         32.21
+        ],
+        [
+         35.22,
+         31.93
+        ],
+        [
+         35.2,
+         31.7
+        ],
+        [
+         35.1,
+         31.53
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Berseba",
+       "em": [
+        34.79,
+        31.24
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Betel",
+       "em": [
+        35.22,
+        31.93
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Peniel",
+       "em": [
+        35.7,
+        32.18
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Siquém",
+       "em": [
+        35.28,
+        32.21
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Belém",
+       "em": [
+        35.2,
+        31.7
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar de Peniel é aproximado: fica junto ao ribeiro Jaboque."
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Jacó e Esaú",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: quem você teria medo de encontrar hoje? Leia (33:4) e (33:10). Jacó diz que ver o rosto do irmão foi como ver o rosto de Deus. Ore por uma reconciliação concreta."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos anos Jacó ficou com Labão?",
+       "resposta": "Vinte (31:41)."
+      },
+      {
+       "pergunta": "Que nome Jacó recebeu?",
+       "resposta": "Israel (32:28)."
+      },
+      {
+       "pergunta": "Como Esaú recebeu o irmão?",
+       "resposta": "Correu, abraçou, beijou e chorou (33:4)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "As doze tribos",
+   "objetivo": "conhecer a família que vai virar o povo de Israel.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 34",
+      "Gênesis 35",
+      "Gênesis 36"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De filhos a tribos",
+     "paragrafos": [
+      "Jacó teve doze filhos (35:22-26). Cada um vai dar nome a uma tribo. José receberá porção dobrada, por meio de Efraim e Manassés (48:5)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma família real, com feridas",
+     "paragrafos": [
+      "Diná é violentada por Siquém. Os irmãos Simeão e Levi se vingam matando a cidade inteira (34:25-29). Rúben se deita com a concubina do pai (35:22). O texto não aprova nada disso. Jacó vai lembrar esses atos no leito de morte (49:3-7)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os filhos, na ordem em que nasceram",
+     "colunas": [
+      "Filho",
+      "Mãe",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "1. Rúben",
+       "Lia",
+       "(29:32)"
+      ],
+      [
+       "2. Simeão",
+       "Lia",
+       "(29:33)"
+      ],
+      [
+       "3. Levi",
+       "Lia",
+       "(29:34)"
+      ],
+      [
+       "4. Judá",
+       "Lia",
+       "(29:35)"
+      ],
+      [
+       "5. Dã",
+       "Bila, serva de Raquel",
+       "(30:5-6)"
+      ],
+      [
+       "6. Naftali",
+       "Bila",
+       "(30:7-8)"
+      ],
+      [
+       "7. Gade",
+       "Zilpa, serva de Lia",
+       "(30:10-11)"
+      ],
+      [
+       "8. Aser",
+       "Zilpa",
+       "(30:12-13)"
+      ],
+      [
+       "9. Issacar",
+       "Lia",
+       "(30:17-18)"
+      ],
+      [
+       "10. Zebulom",
+       "Lia",
+       "(30:19-20)"
+      ],
+      [
+       "11. José",
+       "Raquel",
+       "(30:23-24)"
+      ],
+      [
+       "12. Benjamim",
+       "Raquel, que morreu no parto",
+       "(35:16-19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A filha também conta",
+     "paragrafos": [
+      "Lia teve ainda Diná (30:21). É a única filha de Jacó que a Bíblia chama pelo nome, mas o texto fala de outras filhas (37:35)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "tribos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A família de Israel no Panorama Bíblico",
+     "texto": "Dois cuidados com os nomes de baixo. Jeremias nasceu na terra de Benjamim, mas era de família de sacerdotes, ou seja, da tribo de Levi (Jeremias 1:1), (Josué 21:17-19). E a Bíblia diz que Débora atendia no monte de Efraim (Juízes 4:5), sem dizer de que tribo ela era.",
+     "paginas": [
+      "p27"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "De volta a Betel",
+     "itens": [
+      {
+       "ref": "35:1-4",
+       "titulo": "Limpeza",
+       "texto": "Antes de subir, Jacó manda tirar os deuses estranhos e os enterra."
+      },
+      {
+       "ref": "35:9-13",
+       "titulo": "A promessa de novo",
+       "texto": "Deus confirma o nome Israel e a promessa da terra."
+      },
+      {
+       "ref": "35:16-20",
+       "titulo": "Raquel morre",
+       "texto": "Ela dá à luz Benjamim no caminho de Belém."
+      },
+      {
+       "ref": "35:27-29",
+       "titulo": "Isaque morre",
+       "texto": "Esaú e Jacó sepultam o pai juntos."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Esaú também virou povo",
+     "paragrafos": [
+      "O capítulo 36 traz a família de Esaú, chamado Edom (36:1). Os edomitas moraram no monte de Seir (36:8). Eles voltam muitas vezes na Bíblia, quase sempre em conflito com Israel. O livro de Obadias é sobre eles."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "povo"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia?p=4",
+       "nome": "A linha de Judá até Davi",
+       "texto": "De todos os irmãos, é por Judá que a árvore chega a Jesus."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva os doze nomes em papéis e peça que a turma os separe pelas quatro mães. Depois pergunte: por que Deus usou uma família tão complicada?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem são os filhos de Raquel?",
+       "resposta": "José e Benjamim (35:24)."
+      },
+      {
+       "pergunta": "De que filho de Jacó vem Jesus?",
+       "resposta": "De Judá (Mateus 1:2-3)."
+      },
+      {
+       "pergunta": "Quem são os descendentes de Esaú?",
+       "resposta": "Os edomitas (36:9)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "José, vendido e preso",
+   "objetivo": "ver como José foi do amor do pai à prisão, e quem não o deixou.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 37",
+      "Gênesis 38",
+      "Gênesis 39",
+      "Gênesis 40"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-vendido",
+     "legenda": "José é tirado da cisterna e vendido aos mercadores.",
+     "ref": "37:28"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "37:1-11",
+       "titulo": "A roupa e os sonhos",
+       "texto": "José tem 17 anos. O pai mostra que o ama mais, e os irmãos o odeiam. Os sonhos dele pioram tudo."
+      },
+      {
+       "ref": "37:18-24",
+       "titulo": "A cisterna",
+       "texto": "Querem matá-lo. Rúben convence os outros a só jogá-lo na cisterna, para salvá-lo depois."
+      },
+      {
+       "ref": "37:25-28",
+       "titulo": "A venda",
+       "texto": "Judá sugere vender. O preço foi de vinte peças de prata."
+      },
+      {
+       "ref": "37:31-35",
+       "titulo": "A mentira",
+       "texto": "Com sangue de cabrito, enganam o pai. Jacó, que usou peles de cabrito para enganar Isaque (27:16), agora é enganado do mesmo jeito."
+      },
+      {
+       "ref": "39:1-6",
+       "titulo": "Na casa de Potifar",
+       "texto": "José prospera e cuida de tudo."
+      },
+      {
+       "ref": "39:7-20",
+       "titulo": "A acusação falsa",
+       "texto": "Ele recusa a mulher do patrão e foge. Ela mente, e ele vai preso."
+      },
+      {
+       "ref": "40:1-23",
+       "titulo": "Dois sonhos",
+       "texto": "Ele explica os sonhos do copeiro e do padeiro. O copeiro é solto e se esquece dele."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 39:21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A frase que se repete",
+     "paragrafos": [
+      "“O SENHOR foi com José” (39:2), (39:21). Isso está escrito quando ele é escravo e quando está preso. A presença de Deus não tirou José da dor naquele dia. Sustentou José dentro dela."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-prisao",
+     "legenda": "Na prisão, José pergunta aos dois oficiais por que estão tristes.",
+     "ref": "40:5-8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que José disse não?",
+     "paragrafos": [
+      "Ele deu dois motivos: a confiança do patrão e Deus. “Como, pois, faria eu este grande mal e pecaria contra Deus?” (39:9). A insistência era de todo dia (39:10). Um dia, a saída foi fugir (39:12)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A pausa: Judá e Tamar",
+     "paragrafos": [
+      "O capítulo 38 interrompe a história. Judá nega a Tamar o direito que a lei da família lhe dava. Ela se disfarça e engravida dele. Quando querem matá-la, ela mostra o anel, o manto e o bordão de Judá. Ele reconhece: “Mais justa é que eu” (38:26).",
+      "Dela nasce Perez (38:29), que está na família de Jesus (Mateus 1:3). E Judá começa a mudar: o homem que vendeu o irmão vai se oferecer no lugar de outro (44:33)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça uma linha no quadro com altos e baixos: a roupa, a cisterna, a casa de Potifar, a prisão. Pergunte onde Deus estava em cada ponto. Leia (39:2) e (39:21)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por quanto José foi vendido?",
+       "resposta": "Por vinte peças de prata (37:28)."
+      },
+      {
+       "pergunta": "Que motivo José deu para dizer não?",
+       "resposta": "Que seria pecar contra Deus (39:9)."
+      },
+      {
+       "pergunta": "O que o copeiro fez quando saiu?",
+       "resposta": "Esqueceu-se de José (40:23)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "José governa e perdoa",
+   "objetivo": "acompanhar os sonhos de Faraó, a fome e o reencontro dos irmãos.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 41",
+      "Gênesis 42",
+      "Gênesis 43",
+      "Gênesis 44",
+      "Gênesis 45"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-farao",
+     "legenda": "José responde a Faraó que a explicação vem de Deus.",
+     "ref": "41:14-16"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Da prisão ao governo",
+     "itens": [
+      {
+       "ref": "41:1-13",
+       "titulo": "Dois anos depois",
+       "texto": "Faraó sonha com vacas e espigas. O copeiro, enfim, lembra-se de José."
+      },
+      {
+       "ref": "41:14-16",
+       "titulo": "“Não está em mim”",
+       "texto": "José diz que a resposta é de Deus."
+      },
+      {
+       "ref": "41:25-36",
+       "titulo": "O plano",
+       "texto": "Sete anos de fartura e sete de fome. José sugere guardar a quinta parte."
+      },
+      {
+       "ref": "41:37-46",
+       "titulo": "Governador",
+       "texto": "Ele tem 30 anos. Passaram-se 13 desde a cisterna."
+      },
+      {
+       "ref": "41:50-52",
+       "titulo": "Dois filhos",
+       "texto": "Manassés lembra que Deus o fez esquecer a dor. Efraim lembra que Deus o fez frutificar na terra da aflição."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-celeiros",
+     "legenda": "José junta o trigo dos anos de fartura.",
+     "ref": "41:47-49"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os irmãos diante de José",
+     "itens": [
+      {
+       "ref": "42:6-9",
+       "titulo": "Os feixes se inclinam",
+       "texto": "Os irmãos se curvam, e José se lembra dos sonhos. Eles não o reconhecem."
+      },
+      {
+       "ref": "42:21-24",
+       "titulo": "A culpa acorda",
+       "texto": "Eles falam do irmão que não ouviram. José entende tudo e chora escondido."
+      },
+      {
+       "ref": "43:8-9",
+       "titulo": "Judá se responsabiliza",
+       "texto": "Ele se faz fiador de Benjamim diante do pai."
+      },
+      {
+       "ref": "44:1-17",
+       "titulo": "O copo",
+       "texto": "José manda esconder o copo no saco de Benjamim. Vão abandonar o irmão, como antes?"
+      },
+      {
+       "ref": "44:33-34",
+       "titulo": "“Fique agora teu servo”",
+       "texto": "Judá se oferece como escravo no lugar de Benjamim."
+      },
+      {
+       "ref": "45:1-8",
+       "titulo": "“Eu sou José”",
+       "texto": "Ele não aguenta mais e se revela."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-abraco",
+     "legenda": "José abraça Benjamim diante dos irmãos.",
+     "ref": "45:14-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Perdão não é fingir",
+     "paragrafos": [
+      "José não diz que nada aconteceu. Ele fala claro: “o que vendestes para o Egito” (45:4). Também não se apressa: antes, vê se os irmãos mudaram. E enxerga algo maior: Deus o enviou na frente para conservar vidas (45:5-7).",
+      "Perdoar não obriga ninguém a voltar a uma situação de perigo. A reconciliação veio depois da mudança de Judá."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 45:5"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Uma pedra egípcia com sete anos de fome",
+     "texto": "Na ilha de Sehel, perto de Assuã, há uma inscrição que conta uma fome de sete anos no tempo do rei Djoser. Ela não fala de José, e foi gravada muito tempo depois, no período dos reis gregos do Egito. Mostra apenas que os egípcios também contavam histórias assim.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre José",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (44:18-34), o discurso de Judá. Compare com (37:26-27). Pergunte: o que mudou nele? Como sabemos que alguém se arrependeu de verdade?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos anos se passaram da venda até o governo?",
+       "resposta": "Treze: de 17 (37:2) a 30 (41:46)."
+      },
+      {
+       "pergunta": "Quem se ofereceu no lugar de Benjamim?",
+       "resposta": "Judá (44:33)."
+      },
+      {
+       "pergunta": "Quem, segundo José, o enviou ao Egito?",
+       "resposta": "Deus (45:8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A família no Egito",
+   "objetivo": "ver a promessa chegar ao Egito e esperar pela volta.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 46",
+      "Gênesis 47",
+      "Gênesis 48",
+      "Gênesis 49",
+      "Gênesis 50"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "46:1-7",
+       "titulo": "“Não temas de descer”",
+       "texto": "Em Berseba, Deus fala com Jacó e promete ir junto e trazer o povo de volta."
+      },
+      {
+       "ref": "46:28-30",
+       "titulo": "O abraço",
+       "texto": "Pai e filho se encontram em Gósen."
+      },
+      {
+       "ref": "47:7-10",
+       "titulo": "Jacó e Faraó",
+       "texto": "Jacó tem 130 anos e abençoa o rei do Egito."
+      },
+      {
+       "ref": "48:8-20",
+       "titulo": "As mãos cruzadas",
+       "texto": "Ele adota Efraim e Manassés e dá a bênção maior ao mais novo."
+      },
+      {
+       "ref": "49:1-28",
+       "titulo": "As palavras aos doze",
+       "texto": "Cada filho ouve a sua."
+      },
+      {
+       "ref": "50:1-14",
+       "titulo": "O enterro",
+       "texto": "Jacó é levado para a caverna de Macpela, em Canaã."
+      },
+      {
+       "ref": "50:15-21",
+       "titulo": "O medo dos irmãos",
+       "texto": "Morto o pai, eles temem vingança. José chora."
+      },
+      {
+       "ref": "50:22-26",
+       "titulo": "José morre",
+       "texto": "Tem 110 anos. Pede que levem os ossos dele quando Deus tirar o povo dali."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-bencao",
+     "legenda": "Jacó cruza as mãos e põe a direita sobre Efraim, o mais novo.",
+     "ref": "48:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quantos desceram?",
+     "paragrafos": [
+      "Gênesis conta 66 pessoas que vieram com Jacó, e 70 com José, os filhos dele e o próprio Jacó (46:26-27). Estêvão, em Atos, fala em 75 (Atos 7:14). A conta muda conforme quem entra nela. O importante é o contraste: entrou uma família, e vai sair um povo (Êxodo 1:5-7)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 50:20"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A promessa a Judá",
+     "paragrafos": [
+      "A bênção de Judá olha para longe: o cetro não se afastará de Judá (49:10). De Judá veio Davi. E o Apocalipse chama Jesus de “o Leão da tribo de Judá” (Apocalipse 5:5)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que quer dizer “Siló”?",
+     "texto": "“Até que venha Siló” (49:10) é uma frase difícil no hebraico. Traduções antigas entenderam “aquele a quem pertence” ou “o que está guardado para ele”. Outros leem o nome de um lugar. Muitos cristãos e judeus veem ali uma promessa do Messias.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um caixão que esperava",
+     "paragrafos": [
+      "Gênesis começa com vida e termina com um caixão no Egito (50:26). Mas José deixou uma ordem cheia de fé: “Deus certamente vos visitará” (50:25). Os ossos dele foram levados e enterrados em Siquém (Josué 24:32). Hebreus lembra isso como fé (Hebreus 11:22)."
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os caminhos de Gênesis",
+     "area": [
+      29.3,
+      28.3,
+      48.6,
+      38.2
+     ],
+     "rotas": [
+      {
+       "nome": "Terá e Abrão: de Ur a Harã e a Canaã",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         46.1,
+         30.96
+        ],
+        [
+         44.6,
+         32.3
+        ],
+        [
+         42.6,
+         33.9
+        ],
+        [
+         40.5,
+         35
+        ],
+        [
+         39.03,
+         36.87
+        ],
+        [
+         37.4,
+         35.6
+        ],
+        [
+         36.4,
+         33.6
+        ],
+        [
+         35.6,
+         32.5
+        ],
+        [
+         35.28,
+         32.21
+        ],
+        [
+         35.1,
+         31.53
+        ]
+       ]
+      },
+      {
+       "nome": "José e depois Jacó: de Canaã ao Egito",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         35.24,
+         32.41
+        ],
+        [
+         34.79,
+         31.24
+        ],
+        [
+         33.4,
+         30.9
+        ],
+        [
+         31.82,
+         30.79
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Ur",
+       "em": [
+        46.1,
+        30.96
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Harã",
+       "em": [
+        39.03,
+        36.87
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Siquém",
+       "em": [
+        35.28,
+        32.21
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gósen",
+       "em": [
+        31.82,
+        30.79
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O caminho exato entre os lugares é aproximado. Em linha reta são cerca de 920 km de Ur a Harã e 620 km de Harã a Siquém. O local de Gósen é o leste do delta do Nilo, sem limites certos."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Famílias de fora entrando no Egito",
+     "texto": "No túmulo de Khnumhotep II, em Beni Hasan, uma pintura mostra um grupo de asiáticos chegando ao Egito, no sexto ano do rei Senusret II, por volta de 1900 a.C. Ela não mostra a família de Jacó. Mostra que viagens assim aconteciam.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Estrangeiros no delta do Nilo",
+     "texto": "Em Tell el-Dab’a, a antiga Aváris, no leste do delta, morou uma população vinda de Canaã. É na região leste do delta que costumam situar Gósen. Nada achado ali traz o nome de José.",
+     "fontes": [
+      13,
+      14
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome Israel numa pedra do Egito",
+     "texto": "A pedra do faraó Merneptá, de cerca de 1208 a.C., tem a menção mais antiga de Israel fora da Bíblia que a maioria aceita. Ela é de muito depois de Jacó, mas mostra que o povo já era conhecido em Canaã.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "jose"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "José e Jesus no Panorama Bíblico",
+     "texto": "O Novo Testamento não chama José de figura de Cristo. A comparação é uma leitura cristã antiga, e ajuda a pregar. Só não a apresente como se estivesse escrita.",
+     "paginas": [
+      "p29"
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a ida ao Egito",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (50:15-21). Os irmãos ainda tinham medo depois de 17 anos de paz. Pergunte: por que é difícil acreditar que fomos perdoados? Depois leia o versículo (50:20) juntos, em voz alta."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde a família morou no Egito?",
+       "resposta": "Na terra de Gósen (47:27)."
+      },
+      {
+       "pergunta": "O que José pediu antes de morrer?",
+       "resposta": "Que levassem os ossos dele quando Deus os visitasse (50:25)."
+      },
+      {
+       "pergunta": "A quem foi prometido o cetro?",
+       "resposta": "A Judá (49:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jó: as perdas e as perguntas",
+   "objetivo": "conhecer Jó, o que ele perdeu e o que os amigos disseram.",
+   "livro": "JOB",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jó 1",
+      "Jó 2",
+      "Jó 3",
+      "Jó 19"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Jó está aqui?",
+     "paragrafos": [
+      "O livro não dá data nem rei. Mas a vida de Jó lembra a dos patriarcas: a riqueza é contada em rebanhos (1:3), o pai oferece os sacrifícios pela família (1:5), e ele vive muito (42:16). Por isso, muitos o colocam neste tempo. Quando o livro foi escrito é outra pergunta."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem escreveu e quando?",
+     "texto": "O livro não diz quem é o autor. Pela língua usada, muitos estudiosos pensam no tempo do domínio persa, entre 540 e 330 a.C. Outras datas também são propostas.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-oferta",
+     "legenda": "De madrugada, Jó oferece holocaustos pelos filhos.",
+     "ref": "1:5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A pergunta do livro",
+     "paragrafos": [
+      "Jó era íntegro e temia a Deus (1:1). Mesmo assim, perdeu quase tudo. O livro pergunta por que um justo sofre. Pergunta também se alguém ama a Deus sem receber nada em troca (1:9).",
+      "O leitor sabe desde o começo o que acontece no céu. Jó nunca fica sabendo."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 1 a 3",
+     "itens": [
+      {
+       "ref": "1:1-5",
+       "titulo": "A família",
+       "texto": "Sete filhos, três filhas e muitos animais. Jó ora pelos filhos."
+      },
+      {
+       "ref": "1:6-12",
+       "titulo": "A acusação",
+       "texto": "Satanás diz que Jó só teme a Deus porque recebe bênçãos."
+      },
+      {
+       "ref": "1:13-22",
+       "titulo": "Quatro mensageiros",
+       "texto": "Num dia, Jó perde os bens, os servos e os filhos. Ele chora e adora."
+      },
+      {
+       "ref": "2:1-10",
+       "titulo": "A doença",
+       "texto": "Feridas cobrem o corpo dele. A mulher, também de luto, desespera."
+      },
+      {
+       "ref": "2:11-13",
+       "titulo": "Os amigos",
+       "texto": "Eles sentam ao lado dele por sete dias, calados."
+      },
+      {
+       "ref": "3",
+       "titulo": "O lamento",
+       "texto": "Jó amaldiçoa o dia em que nasceu."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-noticias",
+     "legenda": "Um mensageiro ainda fala, e outro já chega.",
+     "ref": "1:14-19"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jó 1:21"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-amigos",
+     "legenda": "Os três amigos sentam no chão com Jó, em silêncio.",
+     "ref": "2:12-13"
+    },
+    {
+     "tipo": "quadro",
+     "id": "amigos"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que Jó diz a Deus",
+     "colunas": [
+      "Sentimento",
+      "Frase ou ideia",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Cansaço",
+       "Pergunta por que não morreu ao nascer",
+       "(3:11)"
+      ],
+      [
+       "Falta de alguém no meio",
+       "“Não há entre nós árbitro”",
+       "(9:33)"
+      ],
+      [
+       "Confiança",
+       "“ainda que ele me mate, nele esperarei”",
+       "(13:15)"
+      ],
+      [
+       "Esperança",
+       "“Pois eu sei que meu Redentor vive”",
+       "(19:25)"
+      ],
+      [
+       "Desejo de ser ouvido",
+       "Quer que o Todo-Poderoso responda",
+       "(31:35)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jó 19:25-27"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Onde ficava Uz?",
+     "area": [
+      34,
+      29.3,
+      38.6,
+      34.2
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Damasco (região de Arã)",
+       "em": [
+        36.3,
+        33.51
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Edom",
+       "em": [
+        35.6,
+        30.4
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jerusalém",
+       "em": [
+        35.235,
+        31.775
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. Ninguém sabe ao certo onde ficava a terra de Uz (1:1). As duas propostas mais comuns são Arã, na atual Síria, e Edom, no sul da atual Jordânia."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A terra de Uz",
+     "texto": "A favor de Edom está Lamentações 4:21, que põe os edomitas em Uz. A favor de Arã está o comentarista judeu Rashi. E Jeremias 25:20-21 cita Uz e Edom em separado. Também é possível que houvesse dois lugares com esse nome. Alguns estudiosos acham que o nome é simbólico.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jó no Panorama Bíblico",
+     "livro": "JOB",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "As perdas e a discussão, no Panorama Bíblico",
+     "livro": "JOB",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Jó sofreu porque tinha pecado?",
+       "resposta": "Não. O próprio Deus diz que ele era íntegro (1:8), (2:3)."
+      },
+      {
+       "pergunta": "O que os amigos fizeram de melhor?",
+       "resposta": "Sentaram com ele em silêncio por sete dias (2:13)."
+      },
+      {
+       "pergunta": "Qual era o erro dos amigos?",
+       "resposta": "Achar que todo sofrimento é castigo (4:7-8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jó: Deus responde",
+   "objetivo": "ouvir a resposta de Deus e ver como a história termina.",
+   "livro": "JOB",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Jó 38",
+      "Jó 39",
+      "Jó 40",
+      "Jó 41",
+      "Jó 42"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-redemoinho",
+     "legenda": "O SENHOR responde a Jó do meio de um redemoinho.",
+     "ref": "38:1"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Capítulos 38 a 42",
+     "itens": [
+      {
+       "ref": "38:1-38",
+       "titulo": "A terra, o mar e o céu",
+       "texto": "Deus pergunta onde Jó estava quando o mundo foi feito."
+      },
+      {
+       "ref": "38:39-39:30",
+       "titulo": "Os animais",
+       "texto": "Leões, corvos, cabras, cavalos e águias vivem sob o cuidado dele."
+      },
+      {
+       "ref": "40:1-5",
+       "titulo": "A primeira resposta",
+       "texto": "Jó põe a mão sobre a boca."
+      },
+      {
+       "ref": "40:6-41:34",
+       "titulo": "Beemote e leviatã",
+       "texto": "Criaturas que o homem não consegue dominar."
+      },
+      {
+       "ref": "42:1-6",
+       "titulo": "A segunda resposta",
+       "texto": "Antes Jó só ouvira falar de Deus. Agora o vê."
+      },
+      {
+       "ref": "42:7-17",
+       "titulo": "O final",
+       "texto": "Jó ora pelos amigos e recebe em dobro o que tinha."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-criacao",
+     "legenda": "Deus mostra a Jó os animais e as estrelas que ele fez.",
+     "ref": "38:31-41; 39:1-30"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que Deus não explica",
+     "paragrafos": [
+      "Deus não conta a Jó o que houve no céu. Também não o acusa dos pecados que os amigos inventaram. Ele mostra um mundo muito maior do que Jó podia entender, e cuidado até com os filhotes dos corvos (38:41)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Jó 42:5"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Beemote e leviatã",
+     "texto": "Muitos leem os dois como animais reais, descritos em poesia: o hipopótamo e o crocodilo são as propostas mais comuns. Outros pensam em monstros que representam a desordem.",
+     "fontes": [
+      18,
+      19
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOB-restaurado",
+     "legenda": "Jó, já idoso, com a família e as três filhas.",
+     "ref": "42:12-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tudo em dobro, menos os filhos",
+     "paragrafos": [
+      "O e-book diz que Jó recebeu o dobro de tudo, também dos filhos. O texto mostra outra conta. Os animais dobram (42:12). Os filhos são de novo sete e três (42:13), como no começo (1:2). Um filho não se substitui. Os parentes ainda o consolam depois de tudo (42:11)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "respostas-jo"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "A resposta e a restauração, no Panorama Bíblico",
+     "livro": "JOB",
+     "parte": "temas",
+     "itens": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Jó, no Panorama Bíblico",
+     "livro": "JOB",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os livros poéticos no Panorama Bíblico",
+     "texto": "Jó abre o grupo dos livros poéticos na Bíblia. Os outros quatro aparecem mais tarde na história.",
+     "paginas": [
+      "p96"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Não diga a quem sofre que falta fé ou que há pecado escondido. Foi isso que os amigos fizeram, e Deus os corrigiu (42:7).",
+      "Não prometa que Deus vai devolver tudo em dobro. O livro conta o que aconteceu com Jó, e não uma regra para todos.",
+      "Se alguém da turma falar que quer morrer, como Jó falou, leve a sério. Fique com a pessoa e procure ajuda. No Brasil, o CVV atende pelo telefone 188, de graça, a qualquer hora."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/JOB",
+       "nome": "Jó, estudo aprofundado",
+       "texto": "As cinco páginas do livro, com as três rodadas de conversa."
+      },
+      {
+       "para": "/panorama/mapas/JOB",
+       "nome": "Mapa de Jó",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Deus explicou a Jó o motivo do sofrimento?",
+       "resposta": "Não. Ele mostrou quem é e como cuida do mundo (38:1-41)."
+      },
+      {
+       "pergunta": "O que Jó fez pelos amigos?",
+       "resposta": "Orou por eles (42:8-10)."
+      },
+      {
+       "pergunta": "Os filhos de Jó também dobraram?",
+       "resposta": "Não. Foram sete filhos e três filhas, como antes (1:2), (42:13)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que este período ensina",
+   "objetivo": "juntar tudo, ver Jesus nesta história e preparar a aula.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Hebreus 11:13"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A promessa passa de mão em mão",
+     "itens": [
+      {
+       "ref": "12:1-3",
+       "titulo": "Abraão",
+       "texto": "Terra, povo e bênção para todos."
+      },
+      {
+       "ref": "26:3-4",
+       "titulo": "Isaque",
+       "texto": "Deus repete a promessa durante uma fome."
+      },
+      {
+       "ref": "28:13-15",
+       "titulo": "Jacó",
+       "texto": "Deus repete a promessa a um fugitivo."
+      },
+      {
+       "ref": "49:8-10",
+       "titulo": "Judá",
+       "texto": "O cetro fica com ele."
+      },
+      {
+       "ref": "50:24",
+       "titulo": "José",
+       "texto": "Ele morre esperando a volta para a terra."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O jeito de Deus",
+     "paragrafos": [
+      "Três vezes a mulher escolhida não podia ter filhos: Sara (11:30), Rebeca (25:21) e Raquel (29:31). Várias vezes o escolhido não foi o mais velho: Isaque, Jacó, Judá, Efraim. O povo de Deus não nasceu da força nem do costume. Nasceu da promessa."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Jesus e o Novo Testamento neste período",
+     "colunas": [
+      "Em Gênesis e Jó",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "Todas as famílias da terra (12:3)",
+       "Gálatas 3:8",
+       "A boa notícia anunciada antes a Abraão"
+      ],
+      [
+       "A descendência (22:18)",
+       "Gálatas 3:16",
+       "A descendência é Cristo"
+      ],
+      [
+       "Melquisedeque (14:18)",
+       "Hebreus 7:15-17",
+       "Jesus, sacerdote para sempre"
+      ],
+      [
+       "Abraão creu (15:6)",
+       "Romanos 4:3",
+       "Aceito por Deus pela fé"
+      ],
+      [
+       "Agar e Sara (16:1)",
+       "Gálatas 4:22-26",
+       "Uma imagem de dois pactos"
+      ],
+      [
+       "Isaque no altar (22:9)",
+       "Hebreus 11:17-19",
+       "Recebido de volta como dos mortos"
+      ],
+      [
+       "A escada (28:12)",
+       "João 1:51",
+       "Jesus liga o céu e a terra"
+      ],
+      [
+       "José vendido (37:28)",
+       "Atos 7:9-10",
+       "Rejeitado pelos seus, mas Deus era com ele"
+      ],
+      [
+       "O leão de Judá (49:9)",
+       "Apocalipse 5:5",
+       "Jesus, o Leão da tribo de Judá"
+      ],
+      [
+       "A paciência de Jó (Jó 1:21)",
+       "Tiago 5:11",
+       "O Senhor é cheio de misericórdia"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Personagens deste período, no Panorama Bíblico",
+     "livro": "GEN",
+     "parte": "personagens",
+     "itens": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Qual foi a espera mais longa da sua vida?”"
+      },
+      {
+       "ref": "12:1-4",
+       "titulo": "Leia o chamado",
+       "texto": "Marque a palavra “todas”."
+      },
+      {
+       "ref": "15:1-6",
+       "titulo": "Leia sobre as estrelas",
+       "texto": "O que Abrão tinha na mão? Só a palavra de Deus."
+      },
+      {
+       "ref": "32:24-30",
+       "titulo": "Leia a luta de Jacó",
+       "texto": "Por que dizer o próprio nome era tão importante?"
+      },
+      {
+       "ref": "50:15-21",
+       "titulo": "Feche com José",
+       "texto": "A quem você precisa perdoar? De quem precisa pedir perdão? Ore com a turma."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "Deus chama gente com defeito. A fé espera sem ver. Deus está presente também na prisão. O mal que fizeram não tem a última palavra."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Estes homens tiveram várias mulheres, servas e escravos. A Bíblia conta o que aconteceu, e mostra a dor que isso trouxe: Agar, Lia, Raquel, José. Contar não é aprovar.",
+      "Não use José para dizer que toda injustiça termina em palácio. Nem Jó para prometer tudo em dobro. A promessa é outra: Deus não abandona."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E agora?",
+     "paragrafos": [
+      "O período termina com setenta pessoas em Gósen, um caixão e uma promessa aberta. No próximo, o povo cresce, vira escravo, e Deus chama Moisés (Êxodo 1:8-14), (Êxodo 3:7-10)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "A quem Deus repetiu a promessa de Abraão?",
+       "resposta": "A Isaque (26:3-4) e a Jacó (28:13-15)."
+      },
+      {
+       "pergunta": "Quem é a descendência de Abraão, segundo Paulo?",
+       "resposta": "Cristo (Gálatas 3:16)."
+      },
+      {
+       "pergunta": "Como termina o livro de Gênesis?",
+       "resposta": "Com José num caixão no Egito, à espera da promessa (50:24-26)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Patriarchal age",
+   "url": "https://en.wikipedia.org/wiki/Patriarchal_age"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ur of the Chaldees",
+   "url": "https://en.wikipedia.org/wiki/Ur_of_the_Chaldees"
+  },
+  {
+   "nome": "Revista Archaeology, The Ziggurat Endures",
+   "url": "https://archaeology.org/issues/online/letters-from/letter-from-iraq-the-ziggurat-endures/"
+  },
+  {
+   "nome": "Wikipédia em inglês, Melchizedek",
+   "url": "https://en.wikipedia.org/wiki/Melchizedek"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ishmaelites",
+   "url": "https://en.wikipedia.org/wiki/Ishmaelites"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sodom and Gomorrah",
+   "url": "https://en.wikipedia.org/wiki/Sodom_and_Gomorrah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tell el-Hammam",
+   "url": "https://en.wikipedia.org/wiki/Tell_el-Hammam"
+  },
+  {
+   "nome": "Wikipédia em inglês, Moriah",
+   "url": "https://en.wikipedia.org/wiki/Moriah"
+  },
+  {
+   "nome": "Biblical Archaeology Society, Patriarchal Burial Site Explored for First Time in 700 Years",
+   "url": "https://library.biblicalarchaeology.org/article/patriarchal-burial-site-explored-for-first-time-in-700-years/"
+  },
+  {
+   "nome": "Wikipédia em inglês, Famine Stela",
+   "url": "https://en.wikipedia.org/wiki/Famine_Stela"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shiloh (biblical figure)",
+   "url": "https://en.wikipedia.org/wiki/Shiloh_(biblical_figure)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Khnumhotep II",
+   "url": "https://en.wikipedia.org/wiki/Khnumhotep_II"
+  },
+  {
+   "nome": "Wikipédia em inglês, Avaris",
+   "url": "https://en.wikipedia.org/wiki/Avaris"
+  },
+  {
+   "nome": "Wikipédia em inglês, Land of Goshen",
+   "url": "https://en.wikipedia.org/wiki/Land_of_Goshen"
+  },
+  {
+   "nome": "Wikipédia em inglês, Merneptah Stele",
+   "url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Job",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Job"
+  },
+  {
+   "nome": "Wikipédia em inglês, Land of Uz",
+   "url": "https://en.wikipedia.org/wiki/Land_of_Uz"
+  },
+  {
+   "nome": "Wikipédia em inglês, Behemoth",
+   "url": "https://en.wikipedia.org/wiki/Behemoth"
+  },
+  {
+   "nome": "Wikipédia em inglês, Leviathan",
+   "url": "https://en.wikipedia.org/wiki/Leviathan"
+  }
+ ]
+}

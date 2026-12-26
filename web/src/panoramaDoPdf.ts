@@ -50,6 +50,8 @@ export function usePanoramaDoPdf() {
     let atual = true;
     carregarArquivo<PanoramaDoPdf>(`${PASTA}/panorama.json`).then(
       (d) => {
+        // Em alguns livros, o número da página veio colado no fim deste texto.
+        for (const l of Object.values(d.livros)) l.jesus = l.jesus.replace(new RegExp(`\\s+(${l.paginas.map((p) => `${p}|${p + 1}`).join("|")})$`), "");
         pronto = d;
         if (atual) setDados(d);
       },

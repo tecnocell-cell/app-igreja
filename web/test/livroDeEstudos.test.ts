@@ -12,12 +12,17 @@ const panorama = ler<Panorama>("biblia/panorama.json");
 
 /** O que cada período tem de aproveitar: quadros do app, páginas do e-book e itens dos textos dele. */
 const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; textos: string[]; cenas: string[] }> = {
-  // De Gênesis, as páginas 27 a 29 (tribos, Moriá e José) são do período dos patriarcas.
   comecos: {
     quadros: ["historia", "criacao", "arca", "nacoes", "adao"],
     paginas: ["p21", "p22", "p24-topo", "p25", "p26"],
     textos: ["GEN abertura", "GEN jesus", ...[0, 1, 2, 3, 4].map((i) => `GEN temas ${i}`), ...[0, 1, 2].map((i) => `GEN personagens ${i}`)],
     cenas: ["GEN-luz", "GEN-jardim", "GEN-arca", "GEN-babel"],
+  },
+  patriarcas: {
+    quadros: ["patriarcas", "tribos", "moria", "jose", "povo", "amigos", "respostas-jo"],
+    paginas: ["p24-topo", "p27", "p28", "p29", "p96"],
+    textos: ["JOB abertura", "JOB jesus", ...[5, 6, 7, 8].map((i) => `GEN temas ${i}`), ...[3, 4, 5, 6, 7, 8].map((i) => `GEN personagens ${i}`), ...Array.from({ length: 9 }, (_, i) => `JOB temas ${i}`)],
+    cenas: ["GEN-estrelas", "GEN-escada", "GEN-vendido", "GEN-celeiros", "GEN-abraco", "JOB-oferta", "JOB-noticias", "JOB-amigos", "JOB-redemoinho", "JOB-criacao", "JOB-restaurado"],
   },
 };
 
@@ -86,10 +91,12 @@ for (const { id, titulo } of CAPITULOS) {
   });
 }
 
-test("Da criação a Babel: as datas do dilúvio são as do texto e as leituras cobrem Gênesis 1 a 11", () => {
-  const { paginas } = ler<CapituloDoLivro>("estudo/livro/comecos.json");
-  const lidos = new Set(paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? b.refs.map((r) => localDoTrecho(r)!.capitulo) : []))));
-  assert.deepEqual([...lidos].sort((a, b) => a - b), Array.from({ length: 11 }, (_, i) => i + 1));
+test("as leituras cobrem Gênesis inteiro, sem repetir capítulo entre os períodos", () => {
+  const lidos = ["comecos", "patriarcas"].flatMap((id) => [...new Set(ler<CapituloDoLivro>(`estudo/livro/${id}.json`).paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? b.refs.map((r) => localDoTrecho(r)!) : []))).filter((l) => l.livro === "GEN").map((l) => l.capitulo))].sort((a, b) => a - b));
+  assert.deepEqual(lidos, Array.from({ length: 50 }, (_, i) => i + 1));
+});
+
+test("Da criação a Babel: o texto diz sete vezes que era bom", () => {
   const bom = ler<Capitulos>("biblia/GEN.json")[0]!.filter((v) => /viu Deus .*(era|bo[am])/.test(v));
   assert.equal(bom.length, 7);
 });

@@ -9,6 +9,7 @@ import type { BlocoDaArvore } from "./genealogia";
  */
 export const CAPITULOS: readonly { id: string; /** Nome do período em `ordens.fatos`. */ parte: string; titulo: string; resumo: string; /** Os livros da Bíblia que levam a ele. */ livros: string[] }[] = [
   { id: "comecos", parte: "Começos", titulo: "Da criação a Babel", resumo: "Gênesis 1 a 11: a criação, a queda, o dilúvio e os povos.", livros: ["GEN"] },
+  { id: "patriarcas", parte: "Patriarcas", titulo: "De Abraão a José", resumo: "Gênesis 12 a 50 e o livro de Jó: a família que recebeu a promessa.", livros: ["GEN", "JOB"] },
 ];
 
 export type BlocoDoLivro =
