@@ -36,6 +36,12 @@ const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; text
       ...["acampamento", "uvas", "serpente", "jumenta", "filhas", "bencao"].map((c) => `NUM-${c}`), ...["fala", "familia", "feixe", "terraco", "montes", "nebo", "josue"].map((c) => `DEU-${c}`),
     ],
   },
+  conquista: {
+    quadros: ["refugio"],
+    paginas: ["p54", "p56"],
+    textos: ["JOS abertura", "JOS jesus", ...Array.from({ length: 8 }, (_, i) => `JOS temas ${i}`)],
+    cenas: ["jordao", "raabe", "pedras", "jerico", "calebe", "carvalho"].map((c) => `JOS-${c}`),
+  },
 };
 
 function conferir(referencia: string) {
@@ -108,9 +114,9 @@ test("as leituras cobrem Gênesis inteiro, sem repetir capítulo entre os perío
   assert.deepEqual(lidos, Array.from({ length: 50 }, (_, i) => i + 1));
 });
 
-test("as leituras do Egito ao Jordão cobrem os quatro livros inteiros, uma vez cada capítulo", () => {
-  const refs = ler<CapituloDoLivro>("estudo/livro/egito.json").paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? [...b.refs, ...(b.resto ?? [])].map((r) => localDoTrecho(r)!) : [])));
-  for (const l of ["EXO", "LEV", "NUM", "DEU"]) {
+for (const [id, doPeriodo] of [["egito", ["EXO", "LEV", "NUM", "DEU"]], ["conquista", ["JOS"]]] as const) test(`${id}: as leituras cobrem os livros inteiros, uma vez cada capítulo`, () => {
+  const refs = ler<CapituloDoLivro>(`estudo/livro/${id}.json`).paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? [...b.refs, ...(b.resto ?? [])].map((r) => localDoTrecho(r)!) : [])));
+  for (const l of doPeriodo) {
     assert.deepEqual(refs.filter((r) => r.livro === l).map((r) => r.capitulo).sort((a, b) => a - b), ler<Capitulos>(`biblia/${l}.json`).map((_, i) => i + 1), l);
   }
 });

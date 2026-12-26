@@ -1,0 +1,2602 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "conhecer Josué, o livro e o caminho que ele percorre.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "JOS-jordao",
+     "legenda": "A arca vai à frente, e o povo atravessa o Jordão em seco.",
+     "ref": "3:14-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A promessa vira chão",
+     "paragrafos": [
+      "Deus prometeu esta terra a Abraão: “À tua descendência darei esta terra” (Gênesis 12:7). Passaram-se séculos. A família virou povo, foi escrava no Egito e andou quarenta anos no deserto. Agora Moisés está morto (1:2), e o povo está diante do rio.",
+      "Este período conta a entrada, as guerras, a divisão da terra e a última conversa de Josué com o povo."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Como o livro se divide",
+     "colunas": [
+      "Parte",
+      "Capítulos",
+      "Assunto"
+     ],
+     "linhas": [
+      [
+       "Entrar",
+       "(1:1-5:15)",
+       "A travessia do Jordão e a páscoa em Gilgal"
+      ],
+      [
+       "Conquistar",
+       "(6:1-12:24)",
+       "Jericó, Ai, o sul e o norte"
+      ],
+      [
+       "Repartir",
+       "(13:1-21:45)",
+       "A terra dada a cada tribo"
+      ],
+      [
+       "Permanecer",
+       "(22:1-24:33)",
+       "A despedida e a aliança em Siquém"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O período em doze cenas",
+     "itens": [
+      {
+       "quando": "1",
+       "nome": "“Esforça-te e sê valente”",
+       "ref": "1:1-9"
+      },
+      {
+       "quando": "2",
+       "nome": "Raabe esconde os espias",
+       "ref": "2:1-21"
+      },
+      {
+       "quando": "3",
+       "nome": "A passagem do Jordão",
+       "ref": "3:1-17"
+      },
+      {
+       "quando": "4",
+       "nome": "As doze pedras",
+       "ref": "4:1-24"
+      },
+      {
+       "quando": "5",
+       "nome": "A Páscoa em Gilgal",
+       "ref": "5:10-12"
+      },
+      {
+       "quando": "6",
+       "nome": "A queda de Jericó",
+       "ref": "6:1-27"
+      },
+      {
+       "quando": "7",
+       "nome": "O pecado de Acã",
+       "ref": "7:1-26"
+      },
+      {
+       "quando": "8",
+       "nome": "A leitura da lei no Ebal",
+       "ref": "8:30-35"
+      },
+      {
+       "quando": "9",
+       "nome": "O pacto com Gibeão e o sol parado",
+       "ref": "9:1-10:15"
+      },
+      {
+       "quando": "10",
+       "nome": "Calebe pede o monte",
+       "ref": "14:6-15"
+      },
+      {
+       "quando": "11",
+       "nome": "A terra repartida em Siló",
+       "ref": "18:1-10"
+      },
+      {
+       "quando": "12",
+       "nome": "“Escolhei hoje a quem sirvais”",
+       "ref": "24:1-28"
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem era Josué antes deste livro",
+     "colunas": [
+      "O que a Bíblia conta",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Era da tribo de Efraim e se chamava Oseias. Moisés lhe deu o nome de Josué",
+       "(Números 13:8,16)"
+      ],
+      [
+       "Comandou a luta contra Amaleque",
+       "(Êxodo 17:9-13)"
+      ],
+      [
+       "Subiu com Moisés ao monte de Deus",
+       "(Êxodo 24:13)"
+      ],
+      [
+       "Não se afastava da tenda onde Deus falava",
+       "(Êxodo 33:11)"
+      ],
+      [
+       "Foi um dos doze espias. Só ele e Calebe confiaram em Deus",
+       "(Números 14:6-9)"
+      ],
+      [
+       "Recebeu a imposição das mãos de Moisés diante do povo",
+       "(Números 27:18-23)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome Josué",
+     "texto": "Em hebraico, o nome quer dizer que o SENHOR é salvação. É o mesmo nome que, em grego, chega ao Novo Testamento como Jesus.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "As campanhas de Josué",
+     "area": [
+      34,
+      31,
+      36.6,
+      33.4
+     ],
+     "rotas": [
+      {
+       "nome": "Centro e sul (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.47,
+         31.87
+        ],
+        [
+         35.26,
+         31.92
+        ],
+        [
+         35.185,
+         31.85
+        ],
+        [
+         34.95,
+         31.72
+        ],
+        [
+         34.85,
+         31.565
+        ],
+        [
+         35.1,
+         31.53
+        ]
+       ]
+      },
+      {
+       "nome": "Norte (aproximado)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         35.47,
+         31.9
+        ],
+        [
+         35.42,
+         32.4
+        ],
+        [
+         35.47,
+         32.85
+        ],
+        [
+         35.568,
+         33.017
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Ai",
+       "em": [
+        35.26,
+        31.92
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Gibeão",
+       "em": [
+        35.185,
+        31.85
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Laquis",
+       "em": [
+        34.85,
+        31.565
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Hebrom",
+       "em": [
+        35.1,
+        31.53
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Siquém",
+       "em": [
+        35.28,
+        32.21
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Hazor",
+       "em": [
+        35.568,
+        33.017
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. O livro dá os nomes das cidades, mas não o caminho exato entre elas. O lugar de Ai é discutido."
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Onde Josué fica na Bíblia",
+     "texto": "Esta página do e-book apresenta os doze livros históricos. Josué é o primeiro. Os outros aparecem nos próximos períodos deste livro.",
+     "paginas": [
+      "p54"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O livro não diz o nome do autor. Ele conta que Josué escreveu palavras no livro da lei de Deus (24:26). A antiga tradição judaica considera Josué o autor.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi?",
+     "texto": "O livro não traz datas. O e-book usa 1406 a 1375 a.C., contando a partir dos 480 anos de (1 Reis 6:1). O resumo dos nossos mapas usa o século 13 a.C., data que muitos estudiosos usam para o cenário do livro. Por isso você vai ver as duas datas no app.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que os estudiosos discutem",
+     "texto": "Muitos pesquisadores de hoje pensam que o livro foi escrito séculos depois, a partir do tempo do rei Josias, e duvidam de que a conquista tenha sido como está contada. Outros defendem o relato. Nesta discussão, a data e as escavações pesam muito.",
+     "fontes": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Canaã antes de Israel",
+     "texto": "Cartas achadas em Amarna, no Egito, mostram Canaã no século 14 a.C. como uma terra de muitas cidades, cada uma com o seu rei, todas debaixo do Egito. Jerusalém, Siquém, Gezer e Hazor aparecem nelas. O livro de Josué também mostra um rei para cada cidade (12:9-24).",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Josué no Panorama Bíblico",
+     "livro": "JOS",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ao ler o texto do e-book",
+     "paragrafos": [
+      "A frase “Sê forte e corajoso” é a mesma que, na nossa Bíblia, está assim: “te esforces e sejas valente” (1:9). Muda a tradução, não o sentido.",
+      "O e-book cita o descanso da guerra (11:23). O livro acrescenta que ainda restava muita terra por possuir (13:1)."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/JOS",
+       "nome": "Josué, estudo aprofundado",
+       "texto": "Cinco páginas só sobre este livro."
+      },
+      {
+       "para": "/panorama/mapas/JOS",
+       "nome": "Mapa de Josué",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como Josué se chamava antes?",
+       "resposta": "Oseias (Números 13:16)."
+      },
+      {
+       "pergunta": "Quais dois espias confiaram em Deus?",
+       "resposta": "Josué e Calebe (Números 14:6-9)."
+      },
+      {
+       "pergunta": "A quem Deus prometeu esta terra primeiro?",
+       "resposta": "A Abraão (Gênesis 12:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Josué e Raabe",
+   "objetivo": "ver de onde vem a coragem de Josué e a fé de uma mulher de Jericó.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 1",
+      "Josué 2"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a ordem",
+     "paragrafos": [
+      "Deus fala com Josué depois da morte de Moisés (1:1). Ele não esconde a perda: “Meu servo Moisés é morto” (1:2). E logo manda atravessar o rio.",
+      "A ordem de ter coragem aparece três vezes na fala de Deus (1:6,7,9). O povo a repete no fim do capítulo (1:18)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 1:9"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Por que Josué podia ter coragem",
+     "colunas": [
+      "O que Deus disse",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "“Como eu fui com Moisés, serei contigo”",
+       "(1:5)"
+      ],
+      [
+       "“Não te deixarei, nem te desampararei”",
+       "(1:5)"
+      ],
+      [
+       "A terra foi prometida com juramento aos pais",
+       "(1:6)"
+      ],
+      [
+       "O livro da lei está com ele, para meditar de dia e de noite",
+       "(1:8)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: o que é prosperar aqui?",
+     "paragrafos": [
+      "O versículo 8 promete que o caminho de Josué vai prosperar. O assunto é a tarefa que ele recebeu: levar o povo para dentro da terra, obedecendo à lei. O texto não fala de ficar rico."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-raabe",
+     "legenda": "Raabe desce os espias pela janela da casa no muro.",
+     "ref": "2:15"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: a noite em Jericó",
+     "itens": [
+      {
+       "ref": "2:1",
+       "titulo": "Dois espias",
+       "texto": "Josué manda dois homens em segredo. Eles entram na casa de Raabe, uma prostituta."
+      },
+      {
+       "ref": "2:2-6",
+       "titulo": "O esconderijo",
+       "texto": "O rei manda buscá-los. Ela os esconde no terraço, entre talos de linho."
+      },
+      {
+       "ref": "2:8-11",
+       "titulo": "A confissão",
+       "texto": "Ela diz que o SENHOR é Deus no céu e na terra."
+      },
+      {
+       "ref": "2:12-14",
+       "titulo": "O pedido",
+       "texto": "Ela pede a vida do pai, da mãe e dos irmãos."
+      },
+      {
+       "ref": "2:18",
+       "titulo": "O sinal",
+       "texto": "Um cordão de escarlate na janela, e a família toda dentro de casa."
+      },
+      {
+       "ref": "2:23-24",
+       "titulo": "A notícia",
+       "texto": "Eles contam a Josué: os moradores da terra estão apavorados."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 2:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que Raabe sabia",
+     "paragrafos": [
+      "Raabe não tinha lei nem profeta. Ela tinha ouvido falar do mar Vermelho e dos reis Seom e Ogue (2:10). A cidade inteira ouviu a mesma notícia e teve medo. Raabe ouviu, creu e pediu misericórdia."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Raabe mentiu?",
+     "paragrafos": [
+      "Sim. Ela disse que não sabia de onde eram os homens nem para onde foram (2:4-5). O texto conta isso e não comenta. O Novo Testamento elogia a fé dela, que acolheu os mensageiros e os ajudou a sair por outro caminho (Hebreus 11:31; Tiago 2:25). Ele não elogia a mentira."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Prostituta ou dona de hospedaria?",
+     "texto": "A Bíblia chama Raabe de prostituta, em Josué, em Hebreus e em Tiago. Alguns escritos judaicos antigos e o historiador Josefo falam dela como dona de hospedaria. Fique com o que está escrito: a graça de Deus não precisa que ela tenha outra profissão.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que veio depois na vida dela",
+     "colunas": [
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Ela e a família foram salvas",
+       "(6:22-25)"
+      ],
+      [
+       "Passou a morar entre os israelitas",
+       "(6:25)"
+      ],
+      [
+       "Foi mãe de Boaz e está entre os antepassados de Jesus",
+       "(Mateus 1:5)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (2:8-13) em voz alta. Pergunte: o que Raabe sabia sobre Deus? Por quem ela pediu? Depois cada um escreve o nome de alguém da família e ora por essa pessoa."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que Josué devia meditar?",
+       "resposta": "No livro da lei, de dia e de noite (1:8)."
+      },
+      {
+       "pergunta": "Onde os espias ficaram escondidos?",
+       "resposta": "No terraço, entre talos de linho (2:6)."
+      },
+      {
+       "pergunta": "Qual era o sinal na janela?",
+       "resposta": "Um cordão de escarlate (2:18)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O Jordão e Gilgal",
+   "objetivo": "acompanhar a travessia e o que o povo fez antes da primeira batalha.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 3",
+      "Josué 4",
+      "Josué 5"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o rio cheio",
+     "paragrafos": [
+      "Era tempo de colheita, e o Jordão transbordava (3:15). A arca foi à frente, e o povo ficou a dois mil côvados de distância, perto de novecentos metros, para ver o caminho (3:4)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como foi a travessia",
+     "itens": [
+      {
+       "ref": "3:5",
+       "titulo": "Na véspera",
+       "texto": "Josué diz: “Santificai-vos, porque o SENHOR fará amanhã entre vós maravilhas.”"
+      },
+      {
+       "ref": "3:15-16",
+       "titulo": "Os pés na água",
+       "texto": "Quando os sacerdotes molham os pés, as águas de cima param e se amontoam longe, em Adã."
+      },
+      {
+       "ref": "3:17",
+       "titulo": "O meio do rio",
+       "texto": "Os sacerdotes ficam firmes no seco até o último passar."
+      },
+      {
+       "ref": "4:12-13",
+       "titulo": "Os que já tinham terra",
+       "texto": "Rúben, Gade e meia Manassés vão armados à frente, como prometeram a Moisés (Números 32:20-22)."
+      },
+      {
+       "ref": "4:18",
+       "titulo": "A volta das águas",
+       "texto": "Os sacerdotes saem, e o rio corre cheio outra vez."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A travessia do Jordão",
+     "area": [
+      35.2,
+      31.6,
+      35.85,
+      32.25
+     ],
+     "rotas": [
+      {
+       "nome": "Do acampamento a Gilgal (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         35.67,
+         31.84
+        ],
+        [
+         35.545,
+         31.84
+        ],
+        [
+         35.48,
+         31.86
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Sitim",
+       "em": [
+        35.67,
+        31.84
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.444,
+        31.871
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Adã",
+       "em": [
+        35.547,
+        32.103
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado. O lugar exato de Gilgal e o ponto da passagem não são conhecidos. Adã costuma ser identificada com ruínas em Damia, uns 27 quilômetros ao norte de Jericó."
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O Jordão já parou outras vezes",
+     "texto": "Há registros de que o rio foi represado naquela região quando a margem desabou, como em 1267, por algumas horas. Alguns estudiosos pensam que Deus usou algo assim. O texto não diz o meio. Ele diz o momento: as águas pararam quando os sacerdotes molharam os pés (3:15-16).",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-pedras",
+     "legenda": "As doze pedras em Gilgal, e os filhos que perguntam.",
+     "ref": "4:20-24"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Dois montes de doze pedras",
+     "colunas": [
+      "Onde",
+      "Quem pôs",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Em Gilgal, tiradas do rio",
+       "Doze homens, um por tribo",
+       "(4:3-8,20)"
+      ],
+      [
+       "No meio do Jordão, onde os sacerdotes pararam",
+       "Josué",
+       "(4:9)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 4:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O mar e o rio",
+     "paragrafos": [
+      "O próprio livro compara: Deus secou o Jordão como secou o mar Vermelho (4:23). Os que eram pequenos ou nem tinham nascido na saída do Egito viram agora com os próprios olhos."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: quatro coisas em Gilgal",
+     "itens": [
+      {
+       "ref": "5:2-7",
+       "titulo": "A circuncisão",
+       "texto": "Os que nasceram no deserto não tinham o sinal do pacto. Agora recebem."
+      },
+      {
+       "ref": "5:9",
+       "titulo": "Um nome novo",
+       "texto": "“Hoje tirei de vós a humilhação do Egito.” O lugar passa a se chamar Gilgal."
+      },
+      {
+       "ref": "5:10",
+       "titulo": "A Páscoa",
+       "texto": "No dia catorze do mês, nas planícies de Jericó."
+      },
+      {
+       "ref": "5:11-12",
+       "titulo": "O fim do maná",
+       "texto": "Eles comem do fruto da terra, e o maná cessa no dia seguinte."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: a ordem das coisas",
+     "paragrafos": [
+      "Para um exército, parecia a hora errada. Jericó está perto, e os homens ficam parados até sarar (5:8). Depois celebram uma festa. Antes da primeira batalha, o povo acerta a vida com Deus."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome Gilgal",
+     "texto": "A Bíblia liga o nome ao que Deus tirou, ou fez rolar, de cima do povo (5:9). Os estudiosos entendem que a palavra quer dizer, provavelmente, “círculo de pedras”.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-principe",
+     "legenda": "Josué se prostra diante do Príncipe do exército do SENHOR.",
+     "ref": "5:13-15"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o homem com a espada",
+     "paragrafos": [
+      "Josué pergunta: “És dos nossos, ou de nossos inimigos?” (5:13). A resposta é “Não” (5:14). Ele é o Príncipe do exército do SENHOR. Josué se prostra e tira os sapatos, como Moisés diante da sarça (Êxodo 3:5)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem era ele?",
+     "texto": "O texto não diz o nome dele. Muitos cristãos entendem que era o Filho de Deus antes de nascer em Belém, porque ele aceita a adoração e o lugar fica santo. Outros pensam num anjo enviado por Deus. É uma conclusão de quem lê, e não uma frase da Bíblia."
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a travessia",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leve doze pedras pequenas. Cada aluno pega uma e conta uma coisa que Deus fez na vida dele. Leia (4:21-24) no fim. Pergunte: que “pedras” existem na sua casa para os filhos perguntarem?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Como estava o Jordão naquele tempo?",
+       "resposta": "Cheio, transbordando (3:15)."
+      },
+      {
+       "pergunta": "Para que serviam as doze pedras?",
+       "resposta": "Para os filhos perguntarem e os pais contarem (4:6-7)."
+      },
+      {
+       "pergunta": "Quando o maná parou?",
+       "resposta": "Quando o povo começou a comer do fruto da terra (5:12)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Jericó",
+   "objetivo": "seguir os sete dias e ver quem foi salvo na cidade.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 6"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a cidade fechada",
+     "paragrafos": [
+      "Ninguém entrava, nem saía (6:1). Antes de qualquer passo, Deus diz a Josué: “Eu entreguei em tua mão a Jericó” (6:2). A vitória vem primeiro como palavra."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A ordem da marcha",
+     "colunas": [
+      "Lugar na fila",
+      "Quem ia",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "À frente",
+       "Os homens armados",
+       "(6:9)"
+      ],
+      [
+       "Depois",
+       "Sete sacerdotes com sete trombetas de chifre de carneiro",
+       "(6:8)"
+      ],
+      [
+       "No centro",
+       "A arca do pacto",
+       "(6:8)"
+      ],
+      [
+       "Atrás",
+       "A retaguarda",
+       "(6:9,13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Sete dias",
+     "itens": [
+      {
+       "ref": "6:3",
+       "titulo": "Seis dias",
+       "texto": "Uma volta por dia, e de volta ao acampamento."
+      },
+      {
+       "ref": "6:10",
+       "titulo": "Em silêncio",
+       "texto": "O povo não podia dizer palavra até Josué mandar gritar."
+      },
+      {
+       "ref": "6:15",
+       "titulo": "O sétimo dia",
+       "texto": "Levantam ao romper da alva e dão sete voltas."
+      },
+      {
+       "ref": "6:20",
+       "titulo": "O grito",
+       "texto": "O povo grita, o muro cai, e cada um sobe à cidade em frente de si."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-jerico",
+     "legenda": "No sétimo dia, o povo grita e o muro cai.",
+     "ref": "6:20"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Hebreus 11:30"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: quem venceu Jericó?",
+     "paragrafos": [
+      "Não houve rampa, nem cerco longo, nem plano de guerra. Houve sete dias de obediência que pareciam não dar em nada. Hebreus explica com uma palavra: fé."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que é anátema?",
+     "paragrafos": [
+      "É o que foi separado para Deus e não podia ficar com ninguém (6:17-18). Em Jericó, a cidade foi destruída, e a prata, o ouro, o bronze e o ferro foram para o tesouro do SENHOR (6:19). Guarde esta regra: ela explica a próxima página."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A palavra por trás de anátema",
+     "texto": "Em hebraico, é “hérem”: algo entregue a Deus, que não se pode tomar de volta. Às vezes, quer dizer entregue à destruição. Os estudiosos explicam a palavra de modos diferentes.",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem cumpriu a palavra",
+     "colunas": [
+      "A palavra dada",
+      "Como foi cumprida"
+     ],
+     "linhas": [
+      [
+       "Os espias juraram poupar Raabe (2:14)",
+       "Eles mesmos entraram e tiraram a família dela (6:22-23)"
+      ],
+      [
+       "Josué disse que quem reedificasse Jericó perderia os filhos (6:26)",
+       "Aconteceu com Hiel, séculos depois (1 Reis 16:34)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Jericó e as escavações",
+     "texto": "A arqueóloga Kathleen Kenyon escavou o lugar nos anos 1950. Ela concluiu que a cidade murada caiu por volta de 1500 a.C., antes da data em que muitos põem Josué, e que o lugar estava vazio depois. Uma minoria de estudiosos discorda e defende o relato bíblico.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um arqueólogo antes dela",
+     "texto": "Nos anos 1930, John Garstang achou muros caídos em Jericó e os datou de cerca de 1400 a.C. Foi essa data que Kathleen Kenyon depois corrigiu para mais cedo. Por isso, livros mais antigos dizem que as escavações provaram o relato. Não use a arqueologia de Jericó como prova na aula, nem contra nem a favor: o assunto continua aberto.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Jericó",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um assunto difícil",
+     "paragrafos": [
+      "Homens e mulheres, jovens e velhos morreram em Jericó (6:21). A turma vai perguntar por quê. A última página deste capítulo trata disso com os versículos."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça a turma andar em volta das cadeiras em silêncio, uma volta. Pergunte como se sentiram. Agora imagine seis dias assim, com os moradores olhando do muro. Que ordem de Deus parece não dar resultado hoje?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas voltas foram dadas ao todo?",
+       "resposta": "Treze: uma em cada um dos seis dias e sete no último (6:14-15)."
+      },
+      {
+       "pergunta": "O que podia ser tirado da cidade?",
+       "resposta": "Só a prata, o ouro, o bronze e o ferro, para o tesouro do SENHOR (6:19)."
+      },
+      {
+       "pergunta": "Quem foi salvo em Jericó?",
+       "resposta": "Raabe e a família dela (6:25)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Acã, Ai e o Ebal",
+   "objetivo": "ver a derrota, a causa dela e a volta à palavra de Deus.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 7",
+      "Josué 8"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: a derrota",
+     "paragrafos": [
+      "Depois de Jericó, Ai parecia fácil. Os espias disseram que bastavam dois ou três mil homens (7:3). O povo fugiu, e trinta e seis morreram (7:5).",
+      "Josué rasga as roupas e pergunta por quê (7:6-9). Deus responde: “Israel pecou” (7:11)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Repare no que falta",
+     "paragrafos": [
+      "No capítulo 6, Deus fala antes da batalha (6:2). No capítulo 7, os homens decidem sozinhos, e o texto não mostra ninguém perguntando a Deus. No capítulo 8, ele volta a falar (8:1)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-aca",
+     "legenda": "Acã esconde na tenda o que tomou de Jericó.",
+     "ref": "7:20-22"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 7:21"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Quatro verbos",
+     "itens": [
+      {
+       "ref": "7:21",
+       "titulo": "Vi",
+       "texto": "Uma capa bonita, prata e ouro."
+      },
+      {
+       "ref": "7:21",
+       "titulo": "Cobicei",
+       "texto": "O desejo cresceu."
+      },
+      {
+       "ref": "7:21",
+       "titulo": "Tomei",
+       "texto": "Ele pegou o que era de Deus."
+      },
+      {
+       "ref": "7:21",
+       "titulo": "Escondi",
+       "texto": "No texto: “estão escondidos na terra, no meio de minha tenda”."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Compare com o jardim",
+     "paragrafos": [
+      "Em Gênesis, a mulher viu que a árvore era boa, desejou, tomou, e o casal se escondeu (Gênesis 3:6-8). A história de Acã segue o mesmo caminho."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E a família de Acã?",
+     "paragrafos": [
+      "O texto conta que os filhos e as filhas foram levados com ele ao vale, e que todo o povo o apedrejou e os queimou (7:24-25). Ele não explica se a família sabia do que estava enterrado na tenda. A lei dizia que os filhos não deviam morrer pelos pais (Deuteronômio 24:16). É uma passagem dura. Diga à turma o que está escrito e o que não está."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O vale que mudou de sentido",
+     "paragrafos": [
+      "O lugar ficou com o nome de vale de Acor, por causa da calamidade (7:26). Séculos depois, Deus diz por Oseias que vai fazer dele uma “porta de esperança” (Oseias 2:15)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-ai",
+     "legenda": "Josué estende a lança, e a cidade começa a fumegar.",
+     "ref": "8:18-20"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A segunda vez em Ai",
+     "itens": [
+      {
+       "ref": "8:1-2",
+       "titulo": "A palavra",
+       "texto": "“Não temas.” Agora o povo pode ficar com os despojos."
+      },
+      {
+       "ref": "8:3-9",
+       "titulo": "A emboscada",
+       "texto": "Um grupo se esconde de noite atrás da cidade."
+      },
+      {
+       "ref": "8:14-17",
+       "titulo": "A isca",
+       "texto": "Israel finge fugir, e a cidade fica aberta."
+      },
+      {
+       "ref": "8:18-19",
+       "titulo": "O sinal",
+       "texto": "Josué levanta a lança, e os escondidos entram."
+      },
+      {
+       "ref": "8:28",
+       "titulo": "O fim",
+       "texto": "Ai vira um monte de ruínas."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Se Acã tivesse esperado",
+     "paragrafos": [
+      "Em Jericó, tudo era de Deus. Em Ai, a cidade seguinte, Deus deu os despojos ao povo (8:2,27). Acã tomou escondido o que logo viria de presente."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava Ai?",
+     "texto": "A maioria dos estudiosos põe Ai em et-Tell, perto de Betel. As escavações mostraram que esse lugar estava vazio no tempo em que se costuma pôr Josué. As explicações são várias. Uma delas é que Ai ficava em outro monte.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-leitura",
+     "legenda": "A lei é lida para todos entre os montes Gerizim e Ebal.",
+     "ref": "8:30-35"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: o altar no monte Ebal",
+     "paragrafos": [
+      "Moisés tinha mandado erguer um altar de pedras inteiras e escrever a lei em pedras, no Ebal (Deuteronômio 27:4-8). Josué faz isso (8:30-32). Metade do povo fica voltada para um monte, metade para o outro, e a arca no meio."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 8:35"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem estava ali",
+     "paragrafos": [
+      "O texto faz questão de contar: mulheres, crianças e estrangeiros ouviram cada palavra (8:35). A lei não era só para os chefes."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Um altar achado no Ebal?",
+     "texto": "Em 1980, Adam Zertal achou no monte Ebal uma construção de pedra, com ossos de animais. A maioria dos arqueólogos vê ali um lugar de culto dos primeiros israelitas. Zertal pensou no altar de Josué, e vários colegas não concordam.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva no quadro: vi, cobicei, tomei, escondi. Pergunte em qual dos quatro é mais fácil parar. Leia depois (1 João 1:9)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantos homens morreram na primeira luta em Ai?",
+       "resposta": "Trinta e seis (7:5)."
+      },
+      {
+       "pergunta": "O que Acã tomou?",
+       "resposta": "Uma capa, duzentos siclos de prata e uma barra de ouro (7:21)."
+      },
+      {
+       "pergunta": "Quem ouviu a leitura da lei?",
+       "resposta": "Todos: homens, mulheres, crianças e estrangeiros (8:35)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Gibeão e o sol",
+   "objetivo": "ver um pacto feito sem perguntar a Deus e o dia em que o sol se deteve.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 9",
+      "Josué 10"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-gibeonitas",
+     "legenda": "Roupas remendadas, odres velhos e pão mofado.",
+     "ref": "9:3-15"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: o engano",
+     "itens": [
+      {
+       "ref": "9:3-6",
+       "titulo": "O disfarce",
+       "texto": "Os moradores de Gibeão fingem vir de muito longe."
+      },
+      {
+       "ref": "9:7",
+       "titulo": "A dúvida",
+       "texto": "Alguém desconfia: “Talvez vós habiteis em meio de nós.”"
+      },
+      {
+       "ref": "9:12-13",
+       "titulo": "A prova falsa",
+       "texto": "Eles mostram o pão, os odres e os sapatos."
+      },
+      {
+       "ref": "9:14",
+       "titulo": "O erro",
+       "texto": "Os homens olham a comida e não perguntam ao SENHOR."
+      },
+      {
+       "ref": "9:15",
+       "titulo": "O juramento",
+       "texto": "Josué faz paz com eles, e os chefes juram."
+      },
+      {
+       "ref": "9:16",
+       "titulo": "Três dias depois",
+       "texto": "Israel descobre que são vizinhos."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 9:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Israel não voltou atrás?",
+     "paragrafos": [
+      "Eles tinham jurado pelo SENHOR (9:19). O juramento foi tirado com mentira, e mesmo assim valeu. Os gibeonitas viveram e passaram a cortar lenha e carregar água para a casa de Deus (9:23,27). Séculos depois, o rei Saul quebrou esse juramento, e Deus cobrou (2 Samuel 21:1-2)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Raabe e Gibeão",
+     "paragrafos": [
+      "Os dois ouviram o que Deus fez e tiveram medo (2:10; 9:9-10). Raabe disse a verdade sobre a sua fé e pediu misericórdia. Os gibeonitas mentiram para viver. Deus deixou que os dois ficassem no meio do povo."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Gibeão",
+     "texto": "A cidade é identificada com el-Jib, ao norte de Jerusalém. Asas de jarros achadas ali ajudaram a confirmar o lugar. Um enorme tanque foi cavado na rocha.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: a guerra no sul",
+     "itens": [
+      {
+       "ref": "10:1-5",
+       "titulo": "Cinco reis",
+       "texto": "O rei de Jerusalém junta outros quatro para castigar Gibeão."
+      },
+      {
+       "ref": "10:6-9",
+       "titulo": "A noite inteira",
+       "texto": "Gibeão pede socorro. Josué cumpre a palavra e sobe a noite toda."
+      },
+      {
+       "ref": "10:11",
+       "titulo": "As pedras do céu",
+       "texto": "O granizo mata mais gente que a espada."
+      },
+      {
+       "ref": "10:12-14",
+       "titulo": "O sol e a lua",
+       "texto": "Josué fala ao SENHOR, e o sol se detém."
+      },
+      {
+       "ref": "10:16-27",
+       "titulo": "A caverna",
+       "texto": "Os cinco reis se escondem e são presos."
+      },
+      {
+       "ref": "10:28-43",
+       "titulo": "As cidades",
+       "texto": "Israel vence no sul e volta para Gilgal."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-sol",
+     "legenda": "“Sol, detém-te em Gibeão; e tu, Lua, no vale de Aijalom.”",
+     "ref": "10:12-13"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 10:14"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O dia do sol",
+     "colunas": [
+      "O que está escrito",
+      "O que a Bíblia não diz"
+     ],
+     "linhas": [
+      [
+       "O sol se deteve e a lua parou (10:13)",
+       "Como isso aconteceu no céu"
+      ],
+      [
+       "Durou quase um dia inteiro (10:13)",
+       "Que outros povos viram ou anotaram"
+      ],
+      [
+       "O SENHOR atendeu a voz de um homem (10:14)",
+       "Que se pode repetir: nunca houve outro dia assim"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Como entender este dia?",
+     "texto": "Muitos leitores entendem que o dia ficou mais longo por um milagre. Alguns estudiosos leem as palavras de Josué como poesia: o sol e a lua ficam parados, ao lado de Deus na batalha, como em (Habacuque 3:11). O próprio texto termina no que importa: o SENHOR lutava por Israel (10:14).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Não use esta história",
+     "texto": "Conta-se que computadores da agência espacial americana acharam um dia que falta e provaram este capítulo. Quem investigou não achou prova nenhuma. O centro da agência citado na história respondeu que não sabia de nada disso. A Bíblia não precisa de prova falsa.",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O livro de Jasar",
+     "texto": "O texto cita outro escrito, o livro de Jasar (10:13). Ele aparece de novo no tempo de Davi, onde a nossa Bíblia traduz “livro do direito” (2 Samuel 1:18). Esse livro se perdeu. Os que circulam com esse nome são obras bem mais novas.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Conte a história dos gibeonitas até (9:13) e pare. Pergunte: você faria o pacto? Que perguntas faltaram? Depois leia (9:14)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual foi o erro dos homens de Israel?",
+       "resposta": "Não perguntar ao SENHOR (9:14)."
+      },
+      {
+       "pergunta": "O que os gibeonitas passaram a fazer?",
+       "resposta": "Cortar lenha e carregar água para a casa de Deus (9:27)."
+      },
+      {
+       "pergunta": "Por que Josué foi à guerra no sul?",
+       "resposta": "Para socorrer Gibeão, com quem tinha feito pacto (10:6-7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O norte e os reis",
+   "objetivo": "ver o fim das grandes guerras e entender “toda a terra”.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 11",
+      "Josué 12"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: cavalos e carros",
+     "paragrafos": [
+      "O rei de Hazor chama os reis do norte. O exército é como a areia do mar, com muitos cavalos e carros (11:1-4). O texto não fala de carros do lado de Israel. Deus diz: “Não tenhas medo deles” (11:6)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A guerra no norte",
+     "itens": [
+      {
+       "ref": "11:5",
+       "titulo": "O lugar",
+       "texto": "Os reis se juntam nas águas de Merom."
+      },
+      {
+       "ref": "11:7-8",
+       "titulo": "A surpresa",
+       "texto": "Josué ataca de repente e persegue até Sidom."
+      },
+      {
+       "ref": "11:9",
+       "titulo": "Os carros queimados",
+       "texto": "Ele aleija os cavalos e queima os carros, como Deus mandou."
+      },
+      {
+       "ref": "11:10-13",
+       "titulo": "Hazor",
+       "texto": "Era a cabeça daqueles reinos. Só ela é queimada entre as cidades dos montes."
+      },
+      {
+       "ref": "11:18",
+       "titulo": "Muito tempo",
+       "texto": "A guerra durou muitos dias."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que não ficar com os carros?",
+     "paragrafos": [
+      "O texto só diz que Deus mandou (11:6). A lei proibia o rei de Israel de multiplicar cavalos (Deuteronômio 17:16). E um salmo resume: uns confiam em carros, outros no nome do SENHOR (Salmos 20:7)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O incêndio de Hazor",
+     "texto": "Os escavadores acharam em Hazor restos de um grande incêndio no fim da Idade do Bronze. Um deles, Amnon Ben-Tor, o liga ao relato de Josué. Outros propõem uma revolta interna ou outros povos.",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 11:15"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quanto tempo durou a guerra?",
+     "colunas": [
+      "O que Calebe diz",
+      "Conta"
+     ],
+     "linhas": [
+      [
+       "Tinha 40 anos quando foi espiar a terra (14:7)",
+       "40"
+      ],
+      [
+       "Agora tem 85 (14:10)",
+       "85 - 40 = 45 anos"
+      ],
+      [
+       "De Cades até o fim do deserto passaram 38 anos (Deuteronômio 2:14)",
+       "45 - 38 = 7 anos"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A conta é nossa",
+     "paragrafos": [
+      "O livro diz só “muitos dias” (11:18). Os sete anos saem dos números de Calebe e de Moisés. É um valor aproximado."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: trinta e um reis",
+     "paragrafos": [
+      "O capítulo 12 é uma lista. Primeiro vêm os dois reis vencidos por Moisés, Seom e Ogue (12:1-6). Depois, os trinta e um vencidos por Josué, um por um (12:7-24). Para quem lia, cada nome era uma promessa cumprida."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "“Toda a terra” ou “muita terra por possuir”?",
+     "colunas": [
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Josué tomou toda a terra, e ela repousou da guerra",
+       "(11:23)"
+      ],
+      [
+       "Ainda resta muita terra por possuir",
+       "(13:1)"
+      ],
+      [
+       "Os jebuseus ficaram em Jerusalém",
+       "(15:63)"
+      ],
+      [
+       "Os cananeus ficaram em Gezer",
+       "(16:10)"
+      ],
+      [
+       "Os cananeus ficaram nas cidades de Manassés",
+       "(17:12-13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: as duas frases",
+     "paragrafos": [
+      "O próprio livro põe as duas, uma quase ao lado da outra. As grandes alianças de reis foram vencidas, e a terra pôde ser repartida. Dentro da sua parte, cada tribo ainda tinha trabalho. Moisés já tinha dito que seria aos poucos (Êxodo 23:29-30)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os anaquins",
+     "paragrafos": [
+      "Quarenta e cinco anos antes, os espias tiveram medo deles (Números 13:33). Agora eles são vencidos e só restam em Gaza, Gate e Asdode (11:21-22). De Gate viria Golias (1 Samuel 17:4). A Bíblia não diz que Golias era anaquim."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Israel numa pedra do Egito",
+     "texto": "A Estela de Merneptá, de cerca de 1208 a.C., foi achada em 1896 em Tebas. Ela traz a menção mais antiga conhecida de um povo chamado Israel.",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia o capítulo 12 em revezamento, um rei para cada aluno. No fim, todos dizem o total: trinta e um. Depois cada um faz a sua lista: de que Deus já me livrou?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual cidade era a cabeça dos reinos do norte?",
+       "resposta": "Hazor (11:10)."
+      },
+      {
+       "pergunta": "Quantos reis Josué venceu?",
+       "resposta": "Trinta e um (12:24)."
+      },
+      {
+       "pergunta": "A terra toda ficou ocupada?",
+       "resposta": "Não. Ainda restava muita terra por possuir (13:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A terra repartida",
+   "objetivo": "ver como cada tribo recebeu a sua parte e o pedido de Calebe.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 13",
+      "Josué 14",
+      "Josué 18"
+     ],
+     "resto": [
+      "Josué 15",
+      "Josué 16",
+      "Josué 17",
+      "Josué 19"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Como ler estes capítulos",
+     "paragrafos": [
+      "São listas de cidades e divisas. Parecem secas, mas para uma família que nasceu no deserto era a escritura da casa. Leia os três primeiros botões. Os outros podem ser olhados por alto, com o mapa ao lado."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 13:1"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "As tribos na terra",
+     "area": [
+      34,
+      30.8,
+      36.6,
+      33.5
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Simeão",
+       "em": [
+        34.7,
+        31.2
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Judá",
+       "em": [
+        34.9,
+        31.5
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Benjamim",
+       "em": [
+        35.2,
+        31.87
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Dã",
+       "em": [
+        34.75,
+        31.98
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Efraim",
+       "em": [
+        35.15,
+        32.1
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Manassés",
+       "em": [
+        35.1,
+        32.38
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Issacar",
+       "em": [
+        35.38,
+        32.6
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Zebulom",
+       "em": [
+        35.2,
+        32.76
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Aser",
+       "em": [
+        35.12,
+        33.0
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Naftali",
+       "em": [
+        35.42,
+        32.98
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Rúben",
+       "em": [
+        35.72,
+        31.6
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gade",
+       "em": [
+        35.7,
+        32.1
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Meia Manassés",
+       "em": [
+        35.75,
+        32.75
+       ],
+       "lado": "d"
+      }
+     ],
+     "nota": "Mapa simplificado: o ponto marca a região de cada tribo, e não uma cidade nem a divisa. Dã começou perto do mar e depois tomou uma cidade no extremo norte (19:47)."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quem recebeu e onde ler",
+     "colunas": [
+      "Tribo",
+      "Quem deu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Rúben",
+       "Moisés, a leste do Jordão",
+       "(13:15-23)"
+      ],
+      [
+       "Gade",
+       "Moisés, a leste do Jordão",
+       "(13:24-28)"
+      ],
+      [
+       "Meia tribo de Manassés",
+       "Moisés, a leste do Jordão",
+       "(13:29-31)"
+      ],
+      [
+       "Judá",
+       "Josué, primeira sorte",
+       "(15:1-12)"
+      ],
+      [
+       "Efraim e a outra meia Manassés",
+       "Josué, filhos de José",
+       "(16:1-17:18)"
+      ],
+      [
+       "Benjamim",
+       "Josué, em Siló",
+       "(18:11-28)"
+      ],
+      [
+       "Simeão",
+       "Em Siló, dentro de Judá",
+       "(19:1-9)"
+      ],
+      [
+       "Zebulom",
+       "Em Siló",
+       "(19:10-16)"
+      ],
+      [
+       "Issacar",
+       "Em Siló",
+       "(19:17-23)"
+      ],
+      [
+       "Aser",
+       "Em Siló",
+       "(19:24-31)"
+      ],
+      [
+       "Naftali",
+       "Em Siló",
+       "(19:32-39)"
+      ],
+      [
+       "Dã",
+       "Em Siló",
+       "(19:40-48)"
+      ],
+      [
+       "Levi",
+       "Nenhuma região: o SENHOR é a herança deles",
+       "(13:33)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que são doze, se Levi não recebeu?",
+     "paragrafos": [
+      "José recebeu por dois filhos: Efraim e Manassés contam como duas tribos (14:4). Sem Levi e com os dois, continuam doze."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-calebe",
+     "legenda": "Calebe, com 85 anos, aponta para o monte que pediu.",
+     "ref": "14:10-12"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 14:12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: Calebe",
+     "paragrafos": [
+      "Ele podia pedir uma planície calma. Pediu o monte onde estavam os anaquins, os mesmos que assustaram os outros espias. Três vezes o texto dá a razão: ele seguiu completamente ao SENHOR (14:8,9,14). Depois ele expulsou dali os três filhos de Anaque (15:14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Seis mulheres que pediram",
+     "paragrafos": [
+      "Acsa, filha de Calebe, pediu fontes de água, porque a terra dela era seca, e recebeu (15:18-19). As cinco filhas de Zelofeade lembraram a Josué o que Deus tinha dito a Moisés, e também receberam herança (17:3-4)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma queixa e uma resposta",
+     "paragrafos": [
+      "Os filhos de José acharam pouca a sua parte e tinham medo dos carros de ferro (17:14-16). Josué respondeu: subam ao monte e cortem o bosque (17:15-18). Compare com Calebe: os dois casos falam de um monte e de inimigos fortes."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-sortes",
+     "legenda": "Em Siló, Josué lança as sortes diante do SENHOR.",
+     "ref": "18:8-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: as sortes em Siló",
+     "paragrafos": [
+      "O tabernáculo é armado em Siló (18:1). Sete tribos ainda esperavam, e Josué pergunta: “Até quando sereis negligentes?” (18:3). Três homens de cada tribo percorrem a terra e a descrevem num livro. Só então Josué lança as sortes (18:4-10)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Sorte é acaso?",
+     "paragrafos": [
+      "Para eles, não. Era feito diante do SENHOR (18:6), com o sacerdote presente (14:1-2). Um provérbio explica: a sorte se lança, mas a decisão vem do SENHOR (Provérbios 16:33)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem recebeu por último",
+     "paragrafos": [
+      "Josué só recebeu a sua cidade depois de todos (19:49-50). O chefe não escolheu primeiro."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Siló",
+     "texto": "O lugar é conhecido, entre Betel e Siquém, e foi um dos principais centros de culto antes dos reis. As escavações mostram que foi destruído na segunda metade do século 11 a.C.",
+     "fontes": [
+      16
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as guerras e a divisão",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (14:6-12) com uma pessoa idosa da igreja fazendo a voz de Calebe. Pergunte a ela: que monte você ainda pede a Deus?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que tribo não recebeu uma região?",
+       "resposta": "Levi, porque o SENHOR era a herança deles (13:33)."
+      },
+      {
+       "pergunta": "Quantos anos Calebe tinha?",
+       "resposta": "Oitenta e cinco (14:10)."
+      },
+      {
+       "pergunta": "Onde o tabernáculo foi armado?",
+       "resposta": "Em Siló (18:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Refúgio e altar",
+   "objetivo": "conhecer as cidades de refúgio, as cidades dos levitas e uma guerra que não aconteceu.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 20",
+      "Josué 21",
+      "Josué 22"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-refugio",
+     "legenda": "À porta da cidade, ele conta o caso aos anciãos.",
+     "ref": "20:4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: como funcionava",
+     "itens": [
+      {
+       "ref": "20:3",
+       "titulo": "Para quem",
+       "texto": "Quem matasse por acidente, e não de propósito."
+      },
+      {
+       "ref": "20:4",
+       "titulo": "Na porta",
+       "texto": "Ele conta o caso aos anciãos, que o recebem."
+      },
+      {
+       "ref": "20:5",
+       "titulo": "A proteção",
+       "texto": "Eles não o entregam ao vingador do morto."
+      },
+      {
+       "ref": "20:6",
+       "titulo": "O julgamento",
+       "texto": "Ele fica ali até comparecer diante do povo."
+      },
+      {
+       "ref": "20:6",
+       "titulo": "A volta",
+       "texto": "Depois da morte do sumo sacerdote, volta para casa."
+      },
+      {
+       "ref": "20:9",
+       "titulo": "Para todos",
+       "texto": "Também para o estrangeiro."
+      }
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "refugio"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As cidades de refúgio no Panorama Bíblico",
+     "texto": "O exemplo do machado está na Bíblia, em (Deuteronômio 19:5). A página usa “Mar Salgado” para o que hoje chamamos de mar Morto. A frase de Hebreus fala de quem busca refúgio na esperança (Hebreus 6:18). Ela não cita as seis cidades: a comparação é feita por quem ensina.",
+     "paginas": [
+      "p56"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: as cidades dos levitas",
+     "paragrafos": [
+      "Os levitas receberam quarenta e oito cidades espalhadas entre as tribos (21:41). As seis cidades de refúgio estavam entre elas (Números 35:6). Assim havia levitas perto de todos, e eles deviam ensinar a lei (Deuteronômio 33:10)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma palavra antiga que virou bênção",
+     "paragrafos": [
+      "Jacó disse que Simeão e Levi seriam espalhados em Israel, por causa da violência deles (Gênesis 49:5-7). Simeão ficou dentro de Judá (19:1,9). Levi foi espalhado também, mas para servir a Deus."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 21:45"
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-testemunho",
+     "legenda": "O altar grande, junto ao Jordão.",
+     "ref": "22:10"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que está escrito: quase uma guerra",
+     "itens": [
+      {
+       "ref": "22:1-6",
+       "titulo": "A despedida",
+       "texto": "As tribos do leste cumpriram a palavra e voltam para casa."
+      },
+      {
+       "ref": "22:10",
+       "titulo": "O altar",
+       "texto": "Junto ao Jordão, elas constroem um altar muito grande."
+      },
+      {
+       "ref": "22:12",
+       "titulo": "As armas",
+       "texto": "As outras tribos se reúnem para lutar."
+      },
+      {
+       "ref": "22:13-20",
+       "titulo": "A conversa",
+       "texto": "Antes, mandam Fineias e dez chefes perguntar."
+      },
+      {
+       "ref": "22:22-29",
+       "titulo": "A resposta",
+       "texto": "Não era para sacrifício. Era para os filhos não serem esquecidos do outro lado do rio."
+      },
+      {
+       "ref": "22:30-34",
+       "titulo": "A paz",
+       "texto": "Todos bendizem a Deus, e o altar recebe o nome de testemunho."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para entender: os dois lados tinham razão",
+     "paragrafos": [
+      "Uns levaram a sério a adoração num só lugar. Os outros levaram a sério o futuro dos filhos. A paz veio porque alguém perguntou antes de atacar e porque os acusados responderam com calma."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Divida a turma em dois lados do “rio”. Um lado lê (22:16-18), o outro lê (22:24-27). Pergunte: que briga na família ou na igreja acabaria com uma pergunta?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas eram as cidades de refúgio?",
+       "resposta": "Seis: três de cada lado do Jordão (20:7-8)."
+      },
+      {
+       "pergunta": "Quantas cidades os levitas receberam?",
+       "resposta": "Quarenta e oito (21:41)."
+      },
+      {
+       "pergunta": "Para que servia o altar junto ao Jordão?",
+       "resposta": "Para ser testemunho, e não para sacrifício (22:26-27)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A despedida",
+   "objetivo": "ouvir as últimas palavras de Josué e a escolha do povo.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Josué 23",
+      "Josué 24"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que está escrito: um homem velho fala",
+     "paragrafos": [
+      "Josué reúne os chefes e começa pelo que Deus fez: “O SENHOR vosso Deus lutou por vós” (23:3). Depois pede três coisas: guardar a lei (23:6), achegar-se a Deus (23:8) e amá-lo (23:11). E avisa do perigo de seguir outros deuses (23:12-13)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 23:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Siquém?",
+     "paragrafos": [
+      "Em Siquém, Deus prometeu a terra a Abraão (Gênesis 12:6-7). Ali Jacó escondeu, debaixo de um carvalho, os deuses alheios da família (Gênesis 35:2-4). Agora Josué chama o povo no mesmo lugar e pede a mesma coisa (24:1,23)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A história contada por Deus",
+     "colunas": [
+      "O que Deus fez",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Tomou Abraão, de uma família que servia a outros deuses",
+       "(24:2-3)"
+      ],
+      [
+       "Enviou Moisés e Arão e tirou o povo do Egito",
+       "(24:5-7)"
+      ],
+      [
+       "Não deixou Balaão amaldiçoar",
+       "(24:9-10)"
+      ],
+      [
+       "Fez passar o Jordão e entregou Jericó",
+       "(24:11)"
+      ],
+      [
+       "Deu uma terra que eles não trabalharam",
+       "(24:13)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Conte os verbos",
+     "paragrafos": [
+      "Tomei, trouxe, dei, enviei, tirei: quem faz tudo é Deus (24:3-6). Só depois de ouvir tudo isso o povo é chamado a escolher. Servir a Deus é resposta."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-casa",
+     "legenda": "“Eu e minha casa serviremos ao SENHOR.”",
+     "ref": "24:15"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Josué 24:15"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A conversa em Siquém",
+     "itens": [
+      {
+       "ref": "24:16-18",
+       "titulo": "O povo",
+       "texto": "“Nunca tal aconteça que deixemos ao SENHOR.”"
+      },
+      {
+       "ref": "24:19-20",
+       "titulo": "Josué",
+       "texto": "“Não podereis servir ao SENHOR, porque ele é Deus santo.”"
+      },
+      {
+       "ref": "24:21",
+       "titulo": "O povo",
+       "texto": "“Não, antes ao SENHOR serviremos.”"
+      },
+      {
+       "ref": "24:23",
+       "titulo": "Josué",
+       "texto": "Então tirem os deuses alheios que estão entre vocês."
+      },
+      {
+       "ref": "24:25-27",
+       "titulo": "O pacto",
+       "texto": "Ele escreve as palavras e levanta uma grande pedra debaixo do carvalho."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Josué responde “não podereis”?",
+     "paragrafos": [
+      "Ele não quer afastar o povo. Quer que ninguém prometa com leveza. Ainda havia ídolos guardados nas casas (24:23). O livro seguinte mostra que ele tinha motivo para se preocupar (Juízes 2:10-12)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "JOS-carvalho",
+     "legenda": "A pedra do testemunho debaixo do carvalho.",
+     "ref": "24:26-27"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Três sepulturas no fim do livro",
+     "colunas": [
+      "Quem",
+      "O que lembra",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Josué, com 110 anos",
+       "Morreu na terra que Deus lhe deu",
+       "(24:29-30)"
+      ],
+      [
+       "Os ossos de José",
+       "O pedido feito no Egito foi cumprido (Gênesis 50:25)",
+       "(24:32)"
+      ],
+      [
+       "Eleazar, filho de Arão",
+       "A geração do deserto terminou",
+       "(24:33)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O título de Josué",
+     "paragrafos": [
+      "No começo, ele é o assistente de Moisés (1:1). No fim, recebe o mesmo título que Moisés tinha: “servo do SENHOR” (24:29)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Onde Josué foi enterrado",
+     "texto": "A cidade dele, Timnate-Sera, costuma ser identificada com Khirbet Tibnah, nos montes de Efraim. Outra proposta é Kifl Hares. Escavações começaram em Khirbet Tibnah em 2022.",
+     "fontes": [
+      17
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a despedida",
+     "livro": "JOS",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (24:14-15). Dê um papel para cada um escrever: “Eu e a minha casa…”. Leve para casa e converse com a família. Lembre que Josué falou da própria casa, e não da casa dos outros."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que cidade foi a última reunião?",
+       "resposta": "Em Siquém (24:1)."
+      },
+      {
+       "pergunta": "O que servia de testemunha?",
+       "resposta": "Uma grande pedra debaixo de um carvalho (24:26-27)."
+      },
+      {
+       "pergunta": "Quantos anos Josué viveu?",
+       "resposta": "Cento e dez (24:29)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que fica para nós",
+   "objetivo": "juntar as lições, ver Jesus nesta história e tratar das perguntas difíceis.",
+   "livro": "JOS",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Romanos 15:4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco lições de Josué",
+     "itens": [
+      {
+       "ref": "1:9",
+       "titulo": "A coragem vem da presença",
+       "texto": "Deus não disse que seria fácil. Disse que estaria junto."
+      },
+      {
+       "ref": "4:21-22",
+       "titulo": "A fé se conta em casa",
+       "texto": "As pedras existem para os filhos perguntarem."
+      },
+      {
+       "ref": "7:11",
+       "titulo": "O pecado escondido atinge outros",
+       "texto": "Um homem escondeu, e trinta e seis morreram na luta (7:5)."
+      },
+      {
+       "ref": "9:14",
+       "titulo": "Pergunte antes de decidir",
+       "texto": "O pão mofado convenceu quem não orou."
+      },
+      {
+       "ref": "21:45",
+       "titulo": "Deus cumpre",
+       "texto": "Nenhuma palavra boa faltou."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Josué lido pelo Novo Testamento",
+     "colunas": [
+      "Em Josué",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "(1:5)",
+       "Hebreus 13:5",
+       "“Não te deixarei, nem te desampararei”"
+      ],
+      [
+       "(2:1)",
+       "Tiago 2:25",
+       "A fé de Raabe apareceu no que ela fez"
+      ],
+      [
+       "(6:20)",
+       "Hebreus 11:30",
+       "Os muros caíram pela fé"
+      ],
+      [
+       "(6:25)",
+       "Hebreus 11:31",
+       "Raabe não pereceu"
+      ],
+      [
+       "(22:4)",
+       "Hebreus 4:8-9",
+       "Ainda resta um repouso para o povo de Deus"
+      ],
+      [
+       "(3:14)",
+       "Atos 7:45",
+       "O tabernáculo entrou na terra com Josué"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Josué e Jesus",
+     "colunas": [
+      "Josué",
+      "Jesus",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "O nome que Moisés lhe deu fala de salvação",
+       "Tem o mesmo nome, porque salva o seu povo dos pecados",
+       "(Mateus 1:21)"
+      ],
+      [
+       "Levou o povo ao repouso na terra",
+       "Dá o repouso que Josué não pôde dar",
+       "(Hebreus 4:8-10)"
+      ],
+      [
+       "Venceu reis pela espada",
+       "Venceu na cruz, dando a própria vida",
+       "(Colossenses 2:14-15)"
+      ],
+      [
+       "Repartiu uma herança na terra",
+       "Dá uma herança que não se estraga",
+       "(1 Pedro 1:3-4)"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Josué, no Panorama Bíblico",
+     "livro": "JOS",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "A pergunta difícil: por que tantas mortes?",
+     "paragrafos": [
+      "A Bíblia não esconde estas guerras, e nós também não devemos esconder. Comece pelos versículos e pare onde eles param."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que está escrito sobre estas guerras",
+     "colunas": [
+      "O que a Bíblia diz",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Deus esperou séculos, porque a maldade dos amorreus ainda não estava completa",
+       "(Gênesis 15:16)"
+      ],
+      [
+       "Não foi por mérito de Israel, e sim por causa da maldade daquelas nações",
+       "(Deuteronômio 9:4-5)"
+      ],
+      [
+       "Aqueles povos queimavam filhos e filhas aos seus deuses",
+       "(Deuteronômio 12:31)"
+      ],
+      [
+       "A razão dada era que Israel não aprendesse o mesmo",
+       "(Deuteronômio 20:16-18)"
+      ],
+      [
+       "Quem creu foi recebido: Raabe e a família dela",
+       "(6:25)"
+      ],
+      [
+       "Quando Israel fez o mesmo mal, também perdeu a terra",
+       "(2 Reis 17:7-18)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que a Bíblia não diz",
+     "paragrafos": [
+      "Ela não manda a igreja fazer guerra. Não autoriza ninguém a chamar outro povo de cananeu. Jesus mandou amar os inimigos (Mateus 5:44). Paulo diz que a nossa luta não é contra pessoas (Efésios 6:12).",
+      "Também não responde a tudo o que sentimos ao ler. Pode dizer à turma: “Isto é difícil para mim também.” É melhor que inventar uma resposta."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O modo de contar",
+     "texto": "Os estudiosos não concordam sobre estas guerras. Muitos pensam que o livro foi escrito bem depois e que Israel surgiu aos poucos dentro de Canaã. Alguns chamam de genocídio o que o livro descreve, e outros respondem que a palavra não serve para aquele tempo. O próprio livro mostra cananeus vivos em várias cidades depois das batalhas (16:10; 17:12-13).",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Que coisa nova dá medo em você hoje?”"
+      },
+      {
+       "ref": "1:1-9",
+       "titulo": "Leia o chamado",
+       "texto": "Quantas vezes Deus fala de coragem? Qual é o motivo?"
+      },
+      {
+       "ref": "4:1-9",
+       "titulo": "Leia as pedras",
+       "texto": "O que elas iam contar?"
+      },
+      {
+       "ref": "9:3-15",
+       "titulo": "Leia os gibeonitas",
+       "texto": "Onde faltou oração?"
+      },
+      {
+       "ref": "24:14-15",
+       "titulo": "Feche com a escolha",
+       "texto": "Cada um responde por si e pela sua casa. Ore com a turma."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Jericó não é receita. O povo deu voltas porque Deus mandou, naquele dia e naquele lugar. A Bíblia não ensina a rodear casas ou terrenos para tomar posse deles.",
+      "“Todo lugar que pisar a planta de vosso pé” (1:3) foi dito a Israel, sobre uma terra com divisas marcadas (1:4). Não é promessa de imóvel.",
+      "A Bíblia não diz que o cordão de escarlate de Raabe é o sangue de Jesus. Cristãos antigos fizeram essa comparação. Se usar, diga que é comparação."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "Deus vai à frente, e a arca entra primeiro no rio. Quem ouve e crê é recebido, seja de onde for. O que se esconde de Deus não fica escondido. Escolher a Deus é coisa de hoje."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E agora?",
+     "paragrafos": [
+      "O povo serviu ao SENHOR enquanto viveram os que tinham visto as obras dele (24:31). Depois veio uma geração que não o conhecia (Juízes 2:10). O próximo período é o dos juízes, e também o de Rute, que se casa com Boaz, filho de Raabe (Mateus 1:5)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que repouso Hebreus promete?",
+       "resposta": "O repouso que ainda resta para o povo de Deus (Hebreus 4:8-9)."
+      },
+      {
+       "pergunta": "Por que as nações foram expulsas, segundo Moisés?",
+       "resposta": "Pela maldade delas, e não pela justiça de Israel (Deuteronômio 9:4-5)."
+      },
+      {
+       "pergunta": "Contra quem é a luta da igreja?",
+       "resposta": "Não é contra pessoas (Efésios 6:12)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Joshua",
+   "url": "https://en.wikipedia.org/wiki/Joshua"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Joshua",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Joshua"
+  },
+  {
+   "nome": "Wikipédia em inglês, Fall of Jericho",
+   "url": "https://en.wikipedia.org/wiki/Fall_of_Jericho"
+  },
+  {
+   "nome": "Wikipédia em inglês, Amarna letters",
+   "url": "https://en.wikipedia.org/wiki/Amarna_letters"
+  },
+  {
+   "nome": "Wikipédia em inglês, Rahab",
+   "url": "https://en.wikipedia.org/wiki/Rahab"
+  },
+  {
+   "nome": "Wikipédia em inglês, Joshua 3",
+   "url": "https://en.wikipedia.org/wiki/Joshua_3"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gilgal",
+   "url": "https://en.wikipedia.org/wiki/Gilgal"
+  },
+  {
+   "nome": "Wikipédia em inglês, Herem (war or property)",
+   "url": "https://en.wikipedia.org/wiki/Herem_(war_or_property)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ai (Canaan)",
+   "url": "https://en.wikipedia.org/wiki/Ai_(Canaan)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mount Ebal",
+   "url": "https://en.wikipedia.org/wiki/Mount_Ebal"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gibeon (ancient city)",
+   "url": "https://en.wikipedia.org/wiki/Gibeon_(ancient_city)"
+  },
+  {
+   "nome": "Snopes, Lost Day (em inglês)",
+   "url": "https://snopes.com/religion/lostday.htm"
+  },
+  {
+   "nome": "Wikipédia em inglês, Book of Jasher (biblical book)",
+   "url": "https://en.wikipedia.org/wiki/Book_of_Jasher_(biblical_book)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tel Hazor",
+   "url": "https://en.wikipedia.org/wiki/Tel_Hazor"
+  },
+  {
+   "nome": "Wikipédia em inglês, Merneptah Stele",
+   "url": "https://en.wikipedia.org/wiki/Merneptah_Stele"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shiloh (biblical city)",
+   "url": "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Timnath-heres",
+   "url": "https://en.wikipedia.org/wiki/Timnath-heres"
+  }
+ ]
+}
