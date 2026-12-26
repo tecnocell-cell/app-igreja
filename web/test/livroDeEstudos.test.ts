@@ -24,6 +24,18 @@ const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; text
     textos: ["JOB abertura", "JOB jesus", ...[5, 6, 7, 8].map((i) => `GEN temas ${i}`), ...[3, 4, 5, 6, 7, 8].map((i) => `GEN personagens ${i}`), ...Array.from({ length: 9 }, (_, i) => `JOB temas ${i}`)],
     cenas: ["GEN-estrelas", "GEN-escada", "GEN-vendido", "GEN-celeiros", "GEN-abraco", "JOB-oferta", "JOB-noticias", "JOB-amigos", "JOB-redemoinho", "JOB-criacao", "JOB-restaurado"],
   },
+  egito: {
+    quadros: ["pragas", "deserto", "tabernaculo", "leis", "moises", "pascoa", "ofertas", "festas", "censos", "discursos", "ouve", "refugio"],
+    paginas: ["p32", "p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p42", "p44", "p45", "p46-topo", "p49", "p52-topo"],
+    textos: [
+      ...["EXO", "LEV", "NUM", "DEU"].flatMap((l) => [`${l} abertura`, `${l} jesus`]),
+      ...Object.entries({ "EXO temas": 9, "LEV temas": 9, "LEV personagens": 6, "NUM temas": 7, "DEU temas": 11, "DEU personagens": 1 }).flatMap(([t, n]) => Array.from({ length: n }, (_, i) => `${t} ${i}`)),
+    ],
+    cenas: [
+      ...["tijolos", "sarca", "pascoa", "mar", "mana", "sinai", "planta", "nuvem", "tabuas"].map((c) => `EXO-${c}`), ...["altar", "uncao", "bode", "cabanas", "espigas", "pombinhos"].map((c) => `LEV-${c}`),
+      ...["acampamento", "uvas", "serpente", "jumenta", "filhas", "bencao"].map((c) => `NUM-${c}`), ...["fala", "familia", "feixe", "terraco", "montes", "nebo", "josue"].map((c) => `DEU-${c}`),
+    ],
+  },
 };
 
 function conferir(referencia: string) {
@@ -72,7 +84,7 @@ for (const { id, titulo } of CAPITULOS) {
         else if (x && typeof x === "object") {
           const o = x as Record<string, unknown>;
           // Só números: "2:8-10". Nos trechos de vários capítulos, confere o começo e o fim.
-          if (typeof o.ref === "string" && /^\d/.test(o.ref)) {
+          if (typeof o.ref === "string" && /^\d+:/.test(o.ref)) {
             const dois = /^(\d+:\d+)-(\d+:\d+)$/.exec(o.ref);
             for (const r of dois ? [dois[1], dois[2]] : [o.ref]) conferir(`${nomeDoLivro(p.livro)} ${r}`);
           }
@@ -84,7 +96,7 @@ for (const { id, titulo } of CAPITULOS) {
         }
       };
       percorrer(p.blocos);
-      for (const b of p.blocos) if (b.tipo === "leitura") b.refs.forEach(conferir);
+      for (const b of p.blocos) if (b.tipo === "leitura") [...b.refs, ...(b.resto ?? [])].forEach(conferir);
     }
     assert.ok(total > 100, String(total));
     assert.deepEqual([...usadas].sort((a, b) => a - b), capitulo.fontes.map((_, i) => i + 1));
@@ -94,6 +106,13 @@ for (const { id, titulo } of CAPITULOS) {
 test("as leituras cobrem Gênesis inteiro, sem repetir capítulo entre os períodos", () => {
   const lidos = ["comecos", "patriarcas"].flatMap((id) => [...new Set(ler<CapituloDoLivro>(`estudo/livro/${id}.json`).paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? b.refs.map((r) => localDoTrecho(r)!) : []))).filter((l) => l.livro === "GEN").map((l) => l.capitulo))].sort((a, b) => a - b));
   assert.deepEqual(lidos, Array.from({ length: 50 }, (_, i) => i + 1));
+});
+
+test("as leituras do Egito ao Jordão cobrem os quatro livros inteiros, uma vez cada capítulo", () => {
+  const refs = ler<CapituloDoLivro>("estudo/livro/egito.json").paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? [...b.refs, ...(b.resto ?? [])].map((r) => localDoTrecho(r)!) : [])));
+  for (const l of ["EXO", "LEV", "NUM", "DEU"]) {
+    assert.deepEqual(refs.filter((r) => r.livro === l).map((r) => r.capitulo).sort((a, b) => a - b), ler<Capitulos>(`biblia/${l}.json`).map((_, i) => i + 1), l);
+  }
 });
 
 test("Da criação a Babel: o texto diz sete vezes que era bom", () => {

@@ -16,6 +16,8 @@ export interface PessoaDaArvore {
   /** A mãe do filho que segue na árvore. */
   com?: string;
   etiqueta?: string;
+  /** De quem é filho ou pai, para nomes iguais nos dois ramos. */
+  filiacao?: string;
   /** Onde a Bíblia a põe na lista. */
   ref: string;
   /** Sem texto, a Bíblia só dá o nome. */

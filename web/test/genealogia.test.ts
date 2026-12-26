@@ -28,6 +28,14 @@ test("Lucas 3: todos os nomes, na ordem, de José até Adão", () => {
   assert.equal(lista.length, 75);
 });
 
+test("Salatiel e Zorobabel abrem as duas listas depois do exílio", () => {
+  const [jose, maria] = [r["jose-exilio"], r["maria-exilio"]].map((l) => l.map((p) => p.nome));
+  assert.deepEqual(jose!.slice(0, 3), ["Salatiel", "Zorobabel", "Abiúde"]);
+  assert.deepEqual(maria!.slice(0, 3), ["Salatiel", "Zorobabel", "Ressa"]);
+  assert.deepEqual([r["jose-reis"].at(-1)!.nome, r["maria-reis"].at(-1)!.nome], ["Jeconias", "Neri"]);
+  assert.deepEqual([...r["jose-exilio"], ...r["maria-exilio"]].flatMap((p) => p.filiacao ?? []), ["filho de Jeconias", "pai de Abiúde", "filho de Neri", "pai de Ressa"]);
+});
+
 test("Mateus 1: todos os nomes, na ordem; os quatro reis a mais levam a etiqueta", () => {
   const texto = versos("MAT", 1, 2, 16).join(" ");
   const nomes = [...texto.matchAll(/(\p{Lu}\p{L}+) gerou/gu)].map((m) => m[1]!);

@@ -10,7 +10,7 @@ const ISAQUE = { tunica: "#e8d7ae", cabelo: "#33231a", barba: "" };
 const ABRAAO = { tunica: "#e3d6b8", manto: "#7c4a3a", barba: "#d8d2c4" };
 const JACO = { tunica: "#c9a878", manto: "#4f6a86", barba: "#4a3222" };
 const EGITO = { tunica: "#f4ecd8", cabelo: "#17100c", barba: "" };
-const palacio = (corpo) => quadro(degrade("parede", [[0, "#e9c98f"], [1, "#c1914f"]]) + degrade("piso", [[0, "#b98a54"], [1, "#6d4526"]]) + degrade("coluna", [[0, "#a8552f"], [0.4, "#e0935a"], [1, "#83401f"]], false),
+export const palacio = (corpo) => quadro(degrade("parede", [[0, "#e9c98f"], [1, "#c1914f"]]) + degrade("piso", [[0, "#b98a54"], [1, "#6d4526"]]) + degrade("coluna", [[0, "#a8552f"], [0.4, "#e0935a"], [1, "#83401f"]], false),
   `<rect width="960" height="540" fill="url(#parede)"/><path d="M0 40H960M0 64H960" stroke="#2f6f8c" stroke-width="9"/><path d="M0 52H960" stroke="#a3392a" stroke-width="7"/>
   ${[70, 330, 890].map((x) => `<g transform="translate(${x} 0)"><path d="M-27 90H27L32 396H-32z" fill="url(#coluna)"/><path d="M-27 96Q-52 60 -48 26H48Q52 60 27 96z" fill="#3f8a6d"/><path d="M-28 110H28M-28.500 122H28.500" stroke="#e8c46a" stroke-width="5"/><path d="M-40 390H40V404H-40z" fill="#7a4a28"/></g>`).join("")}
   <rect y="392" width="960" height="148" fill="url(#piso)"/><path d="M480 392V540M330 392L230 540M630 392L730 540M180 392L-20 540M780 392L980 540M0 428H960M0 476H960" stroke="#4d2f18" stroke-width="2" opacity=".45"/>${corpo}`);

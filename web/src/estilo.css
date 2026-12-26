@@ -1846,6 +1846,11 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .arvore-numero { color: #4a5468; font-size: 0.875rem; font-weight: 400; font-variant-numeric: tabular-nums; text-align: center; }
 .arvore-nomes .na-luz .arvore-numero { color: #17324f; }
 .arvore-divisa { justify-self: center; padding: 0.6rem 1.4rem; border-radius: 999px; background: #f0cf7a; color: #17324f; font-weight: 700; text-align: center; }
+.arvore-nomes .filiacao { display: block; }
+.arvore-aviso { padding: 1rem; border: 3px solid #c79a3b; border-radius: 14px; }
+.arvore .arvore-aviso h3 { background: #f0cf7a; color: #17324f; }
+.arvore-aviso h4 { margin-top: 1rem; }
+.arvore-aviso ul { display: grid; gap: 0.5rem; margin-top: 0.4rem; padding-left: 1.2rem; }
 .arvore-jesus { display: grid; justify-self: center; width: min(100%, 30rem); padding: 1.1rem 1.4rem; border: 3px solid #f0cf7a; border-radius: 16px; background: #17324f; color: #ffffff; text-align: center; text-decoration: none; }
 .arvore-jesus strong { color: #f0cf7a; font: 800 1.9rem/1.2 var(--titulo); }
 .pessoas-arvore, .pessoas-nomes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 0 !important; list-style: none; }
@@ -1895,6 +1900,9 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .livro-capitulos strong { display: block; font: 700 1.1875rem/1.3 var(--titulo); }
 .livro-capitulos .discreto { display: block; }
 .livro-leitura { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--relevo); }
+.livro-leitura details { flex-basis: 100%; }
+.livro-leitura summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
+.livro-leitura details div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .livro-dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .livro-dias li { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
 .livro-dias img { display: block; width: 100%; height: auto; }

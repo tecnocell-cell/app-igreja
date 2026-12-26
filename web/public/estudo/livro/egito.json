@@ -1,0 +1,3687 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "conhecer o caminho do Egito até a beira do Jordão, e os quatro livros que o contam.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "EXO-tijolos",
+     "legenda": "Os israelitas fazem tijolos sob capatazes.",
+     "ref": "1:11-14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De uma família a um povo",
+     "paragrafos": [
+      "Gênesis terminou com setenta pessoas em Gósen e um caixão no Egito. Agora a família virou um povo numeroso (1:7), e um rei novo tem medo dele (1:8-10).",
+      "Este período conta como Deus tirou esse povo da escravidão, fez com ele uma aliança, morou no meio dele e o levou até a entrada da terra prometida."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Quatro livros, uma viagem",
+     "colunas": [
+      "Livro",
+      "Onde o povo está",
+      "O que acontece"
+     ],
+     "linhas": [
+      [
+       "Êxodo",
+       "Do Egito ao monte Sinai",
+       "Libertação, mandamentos e tabernáculo"
+      ],
+      [
+       "Levítico",
+       "Ao pé do Sinai",
+       "Como viver perto de um Deus santo"
+      ],
+      [
+       "Números",
+       "Do Sinai aos campos de Moabe",
+       "Quarenta anos no deserto"
+      ],
+      [
+       "Deuteronômio",
+       "Em Moabe, à beira do Jordão",
+       "A despedida de Moisés"
+      ]
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O período em doze cenas",
+     "itens": [
+      {
+       "quando": "1",
+       "nome": "Moisés é tirado do rio",
+       "ref": "2:1-10"
+      },
+      {
+       "quando": "2",
+       "nome": "Deus chama na sarça",
+       "ref": "3:1-15"
+      },
+      {
+       "quando": "3",
+       "nome": "As pragas",
+       "ref": "7:14-11:10"
+      },
+      {
+       "quando": "4",
+       "nome": "A Páscoa e a saída",
+       "ref": "12:1-42"
+      },
+      {
+       "quando": "5",
+       "nome": "A passagem do mar",
+       "ref": "14:1-31"
+      },
+      {
+       "quando": "6",
+       "nome": "Os Dez Mandamentos",
+       "ref": "20:1-17"
+      },
+      {
+       "quando": "7",
+       "nome": "O bezerro de ouro",
+       "ref": "32:1-35"
+      },
+      {
+       "quando": "8",
+       "nome": "O tabernáculo pronto",
+       "ref": "40:17-38"
+      },
+      {
+       "quando": "9",
+       "nome": "Os doze espias",
+       "ref": "Números 13:1-14:45"
+      },
+      {
+       "quando": "10",
+       "nome": "A serpente de bronze",
+       "ref": "Números 21:4-9"
+      },
+      {
+       "quando": "11",
+       "nome": "“Escolhe, pois, a vida”",
+       "ref": "Deuteronômio 30:15-20"
+      },
+      {
+       "quando": "12",
+       "nome": "Moisés vê a terra e morre",
+       "ref": "Deuteronômio 34:1-12"
+      }
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "moises"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A vida de Moisés no Panorama Bíblico",
+     "texto": "Êxodo não diz a idade de Moisés quando ele fugiu. Os quarenta anos vêm de Estêvão (Atos 7:23), e os oitenta, do próprio Êxodo (7:7). A conversa da transfiguração, citada no fim, está em (Lucas 9:30-31).",
+     "paginas": [
+      "p40"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quando foi a saída do Egito?",
+     "texto": "O texto não diz o nome do faraó. Há quem faça a conta pelos 480 anos de 1 Reis 6:1. Há quem parta do nome da cidade de Ramessés (1:11) e pense no tempo do faraó Ramsés II, no século 13 a.C. Não há certeza sobre a data.",
+     "fontes": [
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quatrocentos e trinta anos: contados de onde?",
+     "texto": "Êxodo diz que o povo habitou no Egito 430 anos (12:40). Paulo conta 430 anos da promessa até a Lei (Gálatas 3:17). Por isso, alguns começam a conta em Abraão, e o tempo no Egito fica mais curto. As datas do e-book, como 1446 a.C. para a saída, usam os 430 anos inteiros no Egito e os 480 de (1 Reis 6:1).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "A arqueologia confirma o êxodo?",
+     "texto": "Não há prova arqueológica direta das pessoas e dos fatos de Êxodo. Os estudiosos se dividem: uns veem uma lembrança real por trás do relato, outros duvidam. Quem crê aceita o testemunho da Bíblia. Só não diga na aula que “a ciência já provou”.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Êxodo no Panorama Bíblico",
+     "livro": "EXO",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/EXO",
+       "nome": "Êxodo, estudo aprofundado",
+       "texto": "Cinco páginas só sobre este livro."
+      },
+      {
+       "para": "/panorama/mapas/EXO",
+       "nome": "Mapa de Êxodo",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quais livros contam este período?",
+       "resposta": "Êxodo, Levítico, Números e Deuteronômio."
+      },
+      {
+       "pergunta": "Com que idade Moisés falou a Faraó?",
+       "resposta": "Oitenta anos (7:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O povo escravo e o menino no rio",
+   "objetivo": "ver a opressão, as mulheres que salvaram vidas e a fuga de Moisés.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 1",
+      "Êxodo 2"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O medo de um rei",
+     "paragrafos": [
+      "O novo rei não conhecia José (1:8). Ele vê o povo crescer e o põe em trabalhos forçados. Quanto mais oprime, mais o povo cresce (1:12). Então ele passa do trabalho para a morte: todo menino deve ser lançado no rio (1:22)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cinco mulheres contra a morte",
+     "paragrafos": [
+      "O rei é forte, mas quem estraga o plano dele são mulheres. As parteiras Sifrá e Puá temem a Deus e deixam os meninos viver (1:15-17). A mãe esconde Moisés por três meses (2:2). A irmã vigia a cesta (2:4). A filha do próprio Faraó o tira da água (2:5-6)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-cesta",
+     "legenda": "A filha de Faraó encontra a cesta entre os juncos. A irmã vigia de longe.",
+     "ref": "2:3-6"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "A família de Moisés",
+     "colunas": [
+      "Quem",
+      "O que sabemos",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Anrão e Joquebede",
+       "Os pais, da tribo de Levi",
+       "(6:20)"
+      ],
+      [
+       "Miriã",
+       "A irmã. Neste capítulo ela não tem nome",
+       "(Números 26:59)"
+      ],
+      [
+       "Arão",
+       "O irmão, três anos mais velho",
+       "(7:7)"
+      ],
+      [
+       "A filha de Faraó",
+       "Adotou o menino. A Bíblia não diz o nome dela",
+       "(2:10)"
+      ],
+      [
+       "Zípora",
+       "A esposa, filha do sacerdote de Midiã",
+       "(2:16-21)"
+      ],
+      [
+       "Gérson",
+       "O primeiro filho",
+       "(2:22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "De príncipe a pastor",
+     "itens": [
+      {
+       "ref": "2:11-12",
+       "titulo": "A morte do egípcio",
+       "texto": "Moisés vê um egípcio ferir um hebreu. Ele o mata e esconde o corpo."
+      },
+      {
+       "ref": "2:13-14",
+       "titulo": "“Quem te pôs a ti por príncipe?”",
+       "texto": "No dia seguinte, um hebreu o rejeita. O segredo foi descoberto."
+      },
+      {
+       "ref": "2:15",
+       "titulo": "A fuga",
+       "texto": "Faraó quer matá-lo, e ele foge para Midiã."
+      },
+      {
+       "ref": "2:16-22",
+       "titulo": "Um lar no deserto",
+       "texto": "Ele defende sete irmãs junto a um poço e se casa com uma delas."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 2:24"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que quer dizer o nome Moisés?",
+     "texto": "A Bíblia liga o nome ao verbo tirar: “Porque das águas o tirei” (2:10). Muitos estudiosos notam que ele se parece com uma palavra egípcia para “filho de”, que aparece em nomes de reis como Tutmés e Ramsés.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Trabalhadores estrangeiros no Egito",
+     "texto": "Um papiro egípcio guardado no Brooklyn, escrito entre 1809 e 1743 a.C., traz uma lista de 95 servos, e 45 deles eram de origem asiática. E, entre as pinturas do túmulo do vizir Rekhmire, há núbios e sírios fazendo tijolos. Nenhum dos dois fala de Israel. Eles mostram que esse tipo de trabalho existia.",
+     "fontes": [
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A cidade de Ramessés",
+     "texto": "Os arqueólogos acharam em Qantir, no leste do delta do Nilo, os restos de Pi-Ramsés, a capital construída por Ramsés II. Muitos a ligam à cidade citada em Êxodo 1:11, mas nem todos aceitam essa ligação.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (1:15-21). Pergunte: o que as parteiras podiam perder? Depois leia (2:23-25) e procure os quatro verbos sobre Deus: ouviu, lembrou-se, olhou, reconheceu."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem eram Sifrá e Puá?",
+       "resposta": "As parteiras que não obedeceram à ordem de matar (1:15-17)."
+      },
+      {
+       "pergunta": "Quem criou Moisés nos primeiros anos?",
+       "resposta": "A própria mãe, paga pela filha de Faraó (2:8-9)."
+      },
+      {
+       "pergunta": "Por que Moisés fugiu?",
+       "resposta": "Porque matou um egípcio, e Faraó quis matá-lo (2:15)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A sarça e o chamado",
+   "objetivo": "ouvir o nome de Deus e as desculpas de Moisés.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 3",
+      "Êxodo 4",
+      "Êxodo 5",
+      "Êxodo 6"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-sarca",
+     "legenda": "A sarça arde e não se consome.",
+     "ref": "3:1-6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um dia comum de trabalho",
+     "paragrafos": [
+      "Moisés está com as ovelhas do sogro (3:1). Vê um arbusto que pega fogo e não acaba. Deus o chama pelo nome e manda tirar o calçado: aquele chão é santo (3:4-5)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 3:7"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“EU SOU O QUE SOU”",
+     "paragrafos": [
+      "Moisés pergunta o nome de Deus, e esta é a resposta (3:14). Deus não depende de ninguém para existir. E ele se liga a uma família: é o Deus de Abraão, de Isaque e de Jacó (3:15). Jesus usa as mesmas palavras, “Eu sou”, em (João 8:58)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cinco desculpas e cinco respostas",
+     "colunas": [
+      "O que Moisés disse",
+      "O que Deus respondeu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Quem sou eu?",
+       "Eu serei contigo",
+       "(3:11-12)"
+      ],
+      [
+       "Qual é o teu nome?",
+       "EU SOU me enviou a vós",
+       "(3:13-14)"
+      ],
+      [
+       "Eles não vão acreditar em mim",
+       "Três sinais: a vara, a mão e a água",
+       "(4:1-9)"
+      ],
+      [
+       "Não sei falar bem",
+       "Eu serei em tua boca",
+       "(4:10-12)"
+      ],
+      [
+       "Envia outro",
+       "Arão, teu irmão, vai falar por ti",
+       "(4:13-16)"
+      ]
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A volta ao Egito",
+     "itens": [
+      {
+       "ref": "4:24-26",
+       "titulo": "Uma noite estranha",
+       "texto": "No caminho, o SENHOR quer matá-lo, e Zípora circuncida o filho. O texto é curto e difícil. O que se vê é que o sinal do pacto tinha sido deixado de lado."
+      },
+      {
+       "ref": "5:1-2",
+       "titulo": "O primeiro encontro",
+       "texto": "Faraó pergunta: “Quem é o SENHOR?” As pragas vão responder."
+      },
+      {
+       "ref": "5:6-9",
+       "titulo": "Tijolos sem palha",
+       "texto": "O rei exige a mesma quantidade e não dá mais a palha."
+      },
+      {
+       "ref": "5:22-23",
+       "titulo": "A queixa de Moisés",
+       "texto": "Tudo piorou, e ele diz isso a Deus."
+      },
+      {
+       "ref": "6:6-8",
+       "titulo": "A promessa",
+       "texto": "Deus repete: eu vos tirarei, livrarei, resgatarei e tomarei por meu povo."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O povo não conseguiu ouvir",
+     "paragrafos": [
+      "Quando Moisés contou a promessa, eles não escutaram, por causa da angústia e da dura servidão (6:9). A Bíblia entende quem sofre tanto que não consegue ter esperança. Deus não desistiu deles."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o chamado",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia a tabela das desculpas em duas vozes. Peça que cada um escreva, num papel, a desculpa que mais usa. Termine com (3:12)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que nome Deus disse a Moisés?",
+       "resposta": "EU SOU O QUE SOU (3:14)."
+      },
+      {
+       "pergunta": "Quem falaria por Moisés?",
+       "resposta": "Arão, o irmão dele (4:14-16)."
+      },
+      {
+       "pergunta": "O que Faraó fez depois do primeiro pedido?",
+       "resposta": "Tirou a palha e manteve a mesma quantidade de tijolos (5:7-8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "As dez pragas",
+   "objetivo": "ver como Deus respondeu à pergunta de Faraó.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 7",
+      "Êxodo 8",
+      "Êxodo 9",
+      "Êxodo 10",
+      "Êxodo 11"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-farao",
+     "legenda": "A vara de Arão vira cobra diante de Faraó.",
+     "ref": "7:10-12"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para que serviam as pragas?",
+     "paragrafos": [
+      "Faraó perguntou quem é o SENHOR (5:2). A resposta se repete: “saberão que eu sou o SENHOR” (7:5). As pragas também eram juízo contra os deuses do Egito (12:12)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As dez pragas",
+     "colunas": [
+      "Praga",
+      "O que aconteceu",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "1ª",
+       "A água do rio vira sangue",
+       "(7:20)"
+      ],
+      [
+       "2ª",
+       "Rãs",
+       "(8:6)"
+      ],
+      [
+       "3ª",
+       "Piolhos",
+       "(8:17)"
+      ],
+      [
+       "4ª",
+       "Moscas",
+       "(8:24)"
+      ],
+      [
+       "5ª",
+       "Morte do gado",
+       "(9:6)"
+      ],
+      [
+       "6ª",
+       "Feridas na pele",
+       "(9:10)"
+      ],
+      [
+       "7ª",
+       "Granizo e fogo",
+       "(9:23)"
+      ],
+      [
+       "8ª",
+       "Gafanhotos",
+       "(10:13)"
+      ],
+      [
+       "9ª",
+       "Três dias de trevas",
+       "(10:22)"
+      ],
+      [
+       "10ª",
+       "Morte dos primogênitos",
+       "(12:29)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-gafanhotos",
+     "legenda": "Os gafanhotos cobrem a terra e comem o que o granizo deixou.",
+     "ref": "10:13-15"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Repare nestas mudanças",
+     "itens": [
+      {
+       "ref": "8:18-19",
+       "titulo": "Os magos param",
+       "texto": "Eles imitam os primeiros sinais. Na terceira praga não conseguem e dizem: “Dedo de Deus é este”."
+      },
+      {
+       "ref": "8:22-23",
+       "titulo": "Gósen é separada",
+       "texto": "A partir da quarta praga, o texto diz que Deus poupa a terra onde Israel mora."
+      },
+      {
+       "ref": "9:20-21",
+       "titulo": "Alguns egípcios creem",
+       "texto": "Quem temeu a palavra do SENHOR guardou os servos e o gado antes do granizo."
+      },
+      {
+       "ref": "9:27",
+       "titulo": "Faraó confessa",
+       "texto": "“Pequei esta vez.” Quando o granizo para, volta atrás (9:34)."
+      },
+      {
+       "ref": "10:28",
+       "titulo": "A última ameaça",
+       "texto": "Faraó expulsa Moisés e diz que ele morrerá se voltar."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem endureceu o coração de Faraó?",
+     "paragrafos": [
+      "O texto diz as duas coisas. Faraó endureceu o próprio coração (8:15), (9:34). E Deus o endureceu (9:12), (10:20). Ensine as duas. Faraó não era um homem bom que Deus estragou: ele já matava crianças. Paulo fala disso em (Romanos 9:17-18)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "pragas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As dez pragas no Panorama Bíblico",
+     "texto": "A ligação de cada praga com um deus do Egito é uma explicação dos estudiosos. A Bíblia diz só, de modo geral, que Deus julgou aqueles deuses (12:12).",
+     "paginas": [
+      "p32"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O papiro de Ipuwer prova as pragas?",
+     "texto": "Circula muito que sim, porque ele diz que “o rio é sangue”. A maioria dos estudiosos não aceita. O texto não tem data certa nem conta uma história da época, e fala de estrangeiros chegando ao Egito, e não saindo. Não use como prova.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as pragas",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dê uma praga para cada pessoa ou dupla. Cada uma lê o texto e conta em uma frase o que aconteceu e o que Faraó fez. No fim, pergunte: o que faz um coração ficar duro aos poucos?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que os magos disseram na terceira praga?",
+       "resposta": "“Dedo de Deus é este” (8:19)."
+      },
+      {
+       "pergunta": "Qual foi a nona praga?",
+       "resposta": "Três dias de trevas (10:22)."
+      },
+      {
+       "pergunta": "Que pergunta de Faraó as pragas respondem?",
+       "resposta": "“Quem é o SENHOR?” (5:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A Páscoa e a saída",
+   "objetivo": "entender o cordeiro, o sangue e a pressa daquela noite.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 12",
+      "Êxodo 13"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-pascoa",
+     "legenda": "O sangue do cordeiro nos postes e na verga da porta.",
+     "ref": "12:7"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A noite, passo a passo",
+     "itens": [
+      {
+       "ref": "12:3-5",
+       "titulo": "O cordeiro",
+       "texto": "No dia dez, cada família separa um macho de um ano, sem defeito."
+      },
+      {
+       "ref": "12:6-7",
+       "titulo": "O sangue",
+       "texto": "No dia catorze, ao entardecer, o animal morre, e o sangue marca a porta."
+      },
+      {
+       "ref": "12:8-11",
+       "titulo": "A refeição",
+       "texto": "Carne assada, pão sem fermento e ervas amargas. Todos vestidos para viajar."
+      },
+      {
+       "ref": "12:12-13",
+       "titulo": "A passagem",
+       "texto": "Deus vê o sangue e passa. A casa marcada é poupada."
+      },
+      {
+       "ref": "12:29-32",
+       "titulo": "A meia-noite",
+       "texto": "Morre o primogênito em todas as casas dos egípcios. Faraó manda o povo sair."
+      },
+      {
+       "ref": "12:37-39",
+       "titulo": "A saída",
+       "texto": "A massa ainda não tinha crescido. Outras gentes vão junto com Israel."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 12:13"
+    },
+    {
+     "tipo": "quadro",
+     "id": "pascoa"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que o sangue?",
+     "paragrafos": [
+      "A casa não era poupada porque a família era boa. Era poupada porque um cordeiro tinha morrido ali. João Batista chama Jesus de Cordeiro de Deus (João 1:29). Paulo diz que Cristo é a nossa páscoa (1 Coríntios 5:7)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-saida",
+     "legenda": "O povo sai de noite, com a massa do pão sobre os ombros.",
+     "ref": "12:31-39"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma promessa guardada por séculos",
+     "paragrafos": [
+      "Moisés leva os ossos de José (13:19), como ele tinha pedido (Gênesis 50:25). Deus vai à frente: nuvem de dia, fogo de noite (13:21)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quantas pessoas saíram?",
+     "texto": "O texto fala em cerca de seiscentos mil homens, sem contar os meninos (12:37). Com as famílias, isso daria mais de dois milhões de pessoas. Muitos estudiosos perguntam como o deserto sustentaria tanta gente. A resposta do próprio livro é o maná: quem sustentou foi Deus (16:35).",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A primeira Páscoa no Panorama Bíblico",
+     "texto": "O e-book diz que o anjo do Senhor passaria. O texto diz que o SENHOR passaria e não deixaria entrar o “feridor” (12:23). Hebreus o chama de destruidor (Hebreus 11:28).",
+     "paginas": [
+      "p42"
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a saída",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leve pão sem fermento e uma folha amarga, como o almeirão. Deixe cada um provar enquanto alguém lê (12:8-11). Depois faça a pergunta que o texto prevê: “Que rito é este?” (12:26)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Onde o sangue era posto?",
+       "resposta": "Nos dois postes e na verga da porta (12:7)."
+      },
+      {
+       "pergunta": "Por que o pão era sem fermento?",
+       "resposta": "Porque saíram às pressas, e a massa não cresceu (12:39)."
+      },
+      {
+       "pergunta": "O que Moisés levou do Egito, por causa de um juramento?",
+       "resposta": "Os ossos de José (13:19)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A passagem do mar",
+   "objetivo": "ver o povo sem saída e o caminho que Deus abriu.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 14",
+      "Êxodo 15"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Entre o mar e o exército",
+     "itens": [
+      {
+       "ref": "14:5-9",
+       "titulo": "Faraó muda de ideia",
+       "texto": "Ele percebe que perdeu os escravos e vai atrás com os carros."
+      },
+      {
+       "ref": "14:10-12",
+       "titulo": "O medo",
+       "texto": "O povo diz que era melhor servir no Egito que morrer no deserto."
+      },
+      {
+       "ref": "14:13-14",
+       "titulo": "A ordem",
+       "texto": "“Não temais; ficai quietos.”"
+      },
+      {
+       "ref": "14:15-16",
+       "titulo": "O passo",
+       "texto": "Deus manda marchar. Moisés estende a mão sobre o mar."
+      },
+      {
+       "ref": "14:19-20",
+       "titulo": "A nuvem",
+       "texto": "Ela vai para trás do povo e separa os dois acampamentos a noite toda."
+      },
+      {
+       "ref": "14:21-22",
+       "titulo": "O caminho",
+       "texto": "Um forte vento sopra a noite inteira, e Israel passa em seco."
+      },
+      {
+       "ref": "14:26-28",
+       "titulo": "As águas voltam",
+       "texto": "O exército que entrou atrás deles não escapa."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-mar",
+     "legenda": "Israel passa pelo meio do mar em seco.",
+     "ref": "14:21-22"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 14:14"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ficar quieto e marchar",
+     "paragrafos": [
+      "As duas ordens estão lado a lado (14:14-15). Ficar quieto é parar de se desesperar. Marchar é obedecer. A fé descansa em Deus e dá o passo que ele manda."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-miria",
+     "legenda": "Miriã toma o pandeiro, e as mulheres saem atrás dela, cantando.",
+     "ref": "15:20-21"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O primeiro cântico do povo",
+     "paragrafos": [
+      "Depois da passagem, eles cantam (15:1-18). Miriã, chamada de profetisa, responde com as mulheres (15:20-21). O Apocalipse fala de gente que canta “o cântico de Moisés” e o cântico do Cordeiro (Apocalipse 15:3)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Que mar era esse?",
+     "texto": "O nome em hebraico, yam suf, pode ser entendido como “mar de juncos”. Em outros textos, o mesmo nome indica o mar Vermelho, como em (1 Reis 9:26). O lugar da passagem é discutido: há quem pense no golfo de Suez, no de Ácaba e em lagos do leste do Egito.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Do Egito ao Sinai",
+     "area": [
+      30.2,
+      28,
+      36.4,
+      32.4
+     ],
+     "rotas": [
+      {
+       "nome": "Caminho mais conhecido até o Sinai (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         31.82,
+         30.79
+        ],
+        [
+         32.25,
+         30.45
+        ],
+        [
+         32.62,
+         29.95
+        ],
+        [
+         32.85,
+         29.5
+        ],
+        [
+         33.15,
+         29.05
+        ],
+        [
+         33.5,
+         28.75
+        ],
+        [
+         33.97,
+         28.54
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Ramessés",
+       "em": [
+        31.82,
+        30.79
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Sinai (Jebel Musa)",
+       "em": [
+        33.97,
+        28.54
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Canaã",
+       "em": [
+        35.1,
+        31.75
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. A Bíblia cita os acampamentos pelo nome (Números 33:5-15), mas o lugar de quase todos é incerto. O caminho pela costa era mais curto, e Deus não levou o povo por ali para que não visse a guerra (13:17)."
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a travessia",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (14:10-16) e pare no versículo 12. Pergunte: por que às vezes temos saudade do que nos prendia? Termine cantando um hino de gratidão, como eles fizeram."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus usou para abrir o mar?",
+       "resposta": "Um forte vento oriental, durante toda a noite (14:21)."
+      },
+      {
+       "pergunta": "Onde ficou a nuvem naquela noite?",
+       "resposta": "Entre os egípcios e Israel (14:19-20)."
+      },
+      {
+       "pergunta": "Quem dirigiu o canto das mulheres?",
+       "resposta": "Miriã, irmã de Arão (15:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Do mar ao Sinai",
+   "objetivo": "aprender com a sede, a fome, a guerra e o cansaço.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 16",
+      "Êxodo 17",
+      "Êxodo 18"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Três dias depois do cântico",
+     "paragrafos": [
+      "O povo canta no mar e, três dias depois, reclama da água (15:22-24). A viagem até o Sinai mostra como a memória é curta. E mostra que Deus dá antes de cobrar."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Cada falta e a resposta de Deus",
+     "colunas": [
+      "O que faltou",
+      "O que Deus fez",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Água boa, em Mara",
+       "Tornou doce a água amarga",
+       "(15:23-25)"
+      ],
+      [
+       "Comida",
+       "Codornizes à tarde e maná de manhã",
+       "(16:13-15)"
+      ],
+      [
+       "Água, em Refidim",
+       "Fez sair água da rocha",
+       "(17:1-6)"
+      ],
+      [
+       "Força na guerra",
+       "Deu a vitória sobre Amaleque",
+       "(17:8-13)"
+      ],
+      [
+       "Ajuda no trabalho",
+       "Mandou Jetro com um bom conselho",
+       "(18:13-26)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-mana",
+     "legenda": "O povo recolhe o maná pela manhã.",
+     "ref": "16:14-16"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O pão de cada dia",
+     "paragrafos": [
+      "Quem guardava para o dia seguinte achava bichos (16:20). Na véspera do sábado, a porção era dobrada e não estragava (16:22-24). O povo aprendia a confiar um dia de cada vez. Jesus ensina a pedir o pão de cada dia (Mateus 6:11) e diz que ele mesmo é o pão da vida (João 6:35)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-rocha",
+     "legenda": "Moisés fere a rocha em Horebe, e sai água.",
+     "ref": "17:5-6"
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-maos",
+     "legenda": "Arão e Hur sustentam as mãos de Moisés até o pôr do sol.",
+     "ref": "17:10-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ninguém aguenta sozinho",
+     "paragrafos": [
+      "Duas cenas ensinam a mesma coisa. Na guerra, Arão e Hur seguram os braços cansados de Moisés (17:12). No trabalho, Jetro vê o genro julgando o povo o dia inteiro e manda dividir a tarefa (18:17-22)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O maná era uma coisa natural?",
+     "texto": "Alguns estudiosos o comparam com uma substância doce ligada à tamargueira, um arbusto do Sinai. Outros pensam num líquen. O texto conta mais que isso: caía seis dias por semana, dobrava no sexto e durou quarenta anos (16:26), (16:35).",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o caminho",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      6
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Chame uma pessoa para ficar de braços erguidos enquanto alguém lê (17:8-13). Quando ela cansar, peça que dois a ajudem. Pergunte: quem está com os braços cansados na nossa igreja?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que acontecia com o maná guardado?",
+       "resposta": "Criava bichos e apodrecia (16:20), menos no sábado (16:24)."
+      },
+      {
+       "pergunta": "Quem segurou as mãos de Moisés?",
+       "resposta": "Arão e Hur (17:12)."
+      },
+      {
+       "pergunta": "Que conselho Jetro deu?",
+       "resposta": "Dividir o trabalho com homens tementes a Deus (18:21-22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A Lei no Sinai",
+   "objetivo": "entender a aliança e por que a lei vem depois da liberdade.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 19",
+      "Êxodo 20",
+      "Êxodo 24"
+     ],
+     "resto": [
+      "Êxodo 21",
+      "Êxodo 22",
+      "Êxodo 23"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-sinai",
+     "legenda": "O monte fumega, e o povo fica ao pé dele.",
+     "ref": "19:16-20"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 19:4"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Primeiro a graça, depois a lei",
+     "paragrafos": [
+      "Deus começa lembrando o que fez: eu te tirei do Egito (20:2). Só depois diz o que espera. O povo não obedeceu para ser salvo. Foi salvo, e então aprendeu a viver como povo de Deus."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os Dez Mandamentos (20:3-17)",
+     "colunas": [
+      "Sobre",
+      "O que diz",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Deus",
+       "Não ter outros deuses",
+       "(20:3)"
+      ],
+      [
+       "Deus",
+       "Não fazer imagens para adorar",
+       "(20:4-5)"
+      ],
+      [
+       "Deus",
+       "Não tomar o nome de Deus em vão",
+       "(20:7)"
+      ],
+      [
+       "Deus",
+       "Lembrar o dia do repouso",
+       "(20:8)"
+      ],
+      [
+       "O próximo",
+       "Honrar pai e mãe",
+       "(20:12)"
+      ],
+      [
+       "O próximo",
+       "Não cometer homicídio",
+       "(20:13)"
+      ],
+      [
+       "O próximo",
+       "Não cometer adultério",
+       "(20:14)"
+      ],
+      [
+       "O próximo",
+       "Não furtar",
+       "(20:15)"
+      ],
+      [
+       "O próximo",
+       "Não dar falso testemunho",
+       "(20:16)"
+      ],
+      [
+       "O próximo",
+       "Não cobiçar",
+       "(20:17)"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A contagem dos dez",
+     "texto": "A Bíblia fala em “dez dizeres” (34:28), mas não numera cada um. Esta tabela segue a divisão usada pela maioria dos evangélicos. Católicos e luteranos juntam os dois primeiros e dividem o último. O texto é o mesmo.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A Lei e Jesus no Panorama Bíblico",
+     "texto": "Três cuidados com as referências desta página. No primeiro mandamento, leia Êxodo 20:3. No quinto, a frase sobre amar pai e mãe mais que a Jesus está em (Mateus 10:37). (Mateus 15:4) traz a ordem de honrar os pais. No nono, “de maneira nenhuma jureis” está em (Mateus 5:34).",
+     "paginas": [
+      "p38"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "De onde vem o número 613?",
+     "texto": "A Bíblia não dá esse total. Ele aparece num sermão do rabino Simlai, no século 3, guardado no Talmude: 365 proibições, como os dias do ano, e 248 ordens.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "leis"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As três categorias de leis no Panorama Bíblico",
+     "texto": "Dividir a lei em três é uma ajuda usada por muitos cristãos. A Bíblia não separa as leis com esses nomes, e às vezes elas aparecem juntas no mesmo capítulo.",
+     "paginas": [
+      "p39"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "As leis da vida diária",
+     "itens": [
+      {
+       "ref": "21:1-11",
+       "titulo": "Servos",
+       "texto": "O servo hebreu saía livre no sétimo ano. A lei regulava um costume antigo. Não o apresenta como ideal."
+      },
+      {
+       "ref": "21:22-25",
+       "titulo": "Olho por olho",
+       "texto": "Punha limite no castigo: a pena não podia passar do dano."
+      },
+      {
+       "ref": "22:21-24",
+       "titulo": "Os mais fracos",
+       "texto": "Não oprimir o estrangeiro, a viúva e o órfão."
+      },
+      {
+       "ref": "23:1-9",
+       "titulo": "Justiça",
+       "texto": "Não mentir, não aceitar suborno, ajudar até o animal do inimigo."
+      },
+      {
+       "ref": "24:3-8",
+       "titulo": "A aliança",
+       "texto": "O povo promete obedecer. Moisés lê o livro e esparge o sangue da aliança."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O sangue da aliança",
+     "paragrafos": [
+      "Na última ceia, Jesus usa quase as mesmas palavras de (24:8): “Isto é o meu sangue” (Marcos 14:24). A antiga aliança foi selada com sangue de animais. A nova, com o sangue dele."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Leis de outros povos",
+     "texto": "A lei do rei Hamurabi, da Babilônia, é de cerca de 1753 a.C. e está numa pedra no museu do Louvre. As leis de Êxodo 21 a 23 se parecem com ela em alguns pontos, como o “olho por olho” (21:24). Em Êxodo, quem dá a lei é Deus, e ela lembra que o povo já foi estrangeiro (22:21).",
+     "fontes": [
+      11,
+      12
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde fica o monte Sinai?",
+     "texto": "O lugar exato é discutido. O mais conhecido é o Jebel Musa, no sul da península do Sinai. Há várias outras propostas.",
+     "fontes": [
+      13
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a aliança",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva os dez mandamentos em papéis e misture. A turma separa em dois grupos: os que falam de Deus e os que falam do próximo. Depois leia (Mateus 22:37-40)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Deus lembrou antes de dar os mandamentos?",
+       "resposta": "Que tirou o povo do Egito (20:2)."
+      },
+      {
+       "pergunta": "Quantos dias Moisés ficou no monte?",
+       "resposta": "Quarenta dias e quarenta noites (24:18)."
+      },
+      {
+       "pergunta": "O que selou a aliança?",
+       "resposta": "O sangue (24:8)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O bezerro e o perdão",
+   "objetivo": "ver a queda do povo, a oração de Moisés e quem Deus diz que é.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 32",
+      "Êxodo 33",
+      "Êxodo 34"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quarenta dias bastaram",
+     "paragrafos": [
+      "Eles tinham prometido: “Faremos todas as coisas que o SENHOR disse” (24:7). Moisés demora no monte, e o povo pede um deus que possa ver (32:1). Arão faz o bezerro e ainda anuncia festa ao SENHOR (32:4-5). Misturaram as duas coisas."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-bezerro",
+     "legenda": "Moisés vê o bezerro e as danças e vai quebrar as tábuas.",
+     "ref": "32:19"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Do pecado ao perdão",
+     "itens": [
+      {
+       "ref": "32:7-14",
+       "titulo": "A intercessão",
+       "texto": "Moisés pede pelo povo. Lembra a Deus a promessa feita a Abraão."
+      },
+      {
+       "ref": "32:15-20",
+       "titulo": "As tábuas quebradas",
+       "texto": "Ele quebra as tábuas e reduz o bezerro a pó."
+      },
+      {
+       "ref": "32:21-24",
+       "titulo": "A desculpa",
+       "texto": "Arão diz que lançou o ouro no fogo “e saiu este bezerro”."
+      },
+      {
+       "ref": "32:25-29",
+       "titulo": "O juízo",
+       "texto": "Três mil homens morrem. É um texto duro."
+      },
+      {
+       "ref": "32:31-32",
+       "titulo": "“Apaga-me”",
+       "texto": "Moisés se oferece no lugar do povo. Deus não aceita a troca."
+      },
+      {
+       "ref": "33:14-15",
+       "titulo": "A presença",
+       "texto": "Moisés não quer seguir se Deus não for junto."
+      },
+      {
+       "ref": "34:1-4",
+       "titulo": "Tábuas novas",
+       "texto": "Deus manda preparar outras duas."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 34:6"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O retrato que Deus faz de si",
+     "paragrafos": [
+      "Este versículo volta muitas vezes no Antigo Testamento, como em (Números 14:18), (Salmos 103:8) e (Jonas 4:2). Repare que ele foi dito logo depois do pior pecado do povo. E o versículo seguinte lembra que o culpado não é tratado como inocente (34:7)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-tabuas",
+     "legenda": "Moisés desce do monte com as tábuas, e o rosto dele resplandece.",
+     "ref": "34:29"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Por que Moisés tem chifres em pinturas antigas?",
+     "texto": "A palavra hebraica usada para o brilho se parece com a palavra para chifre. A tradução latina de Jerônimo entendeu assim, e artistas como Michelangelo seguiram essa leitura. O texto fala do rosto que resplandecia (34:29-30).",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Por que um bezerro?",
+     "texto": "O culto a touros era comum no antigo Oriente. No Egito, o deus Ápis era adorado na forma de touro, e alguns pensam que o povo imitou o que tinha visto lá. O texto não explica a escolha. Séculos depois, o rei Jeroboão faria dois bezerros e diria quase a mesma frase (1 Reis 12:28).",
+     "fontes": [
+      14
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia a desculpa de Arão (32:24) e deixe a turma rir. Depois pergunte: que desculpas parecidas nós damos? Feche com (34:6) lido por todos."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quem fez o bezerro?",
+       "resposta": "Arão, com o ouro do povo (32:2-4)."
+      },
+      {
+       "pergunta": "O que Moisés ofereceu por eles?",
+       "resposta": "Ser apagado do livro de Deus (32:32)."
+      },
+      {
+       "pergunta": "Como Deus se descreve?",
+       "resposta": "Misericordioso, piedoso e tardio para a ira (34:6)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A tenda de Deus",
+   "objetivo": "conhecer o tabernáculo, a tenda onde Deus morou no meio do povo.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Êxodo 25",
+      "Êxodo 26",
+      "Êxodo 28",
+      "Êxodo 35",
+      "Êxodo 40"
+     ],
+     "resto": [
+      "Êxodo 27",
+      "Êxodo 29",
+      "Êxodo 30",
+      "Êxodo 31",
+      "Êxodo 36",
+      "Êxodo 37",
+      "Êxodo 38",
+      "Êxodo 39"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Êxodo 25:8"
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-ofertas",
+     "legenda": "Homens e mulheres trazem ouro, prata e tecidos para a obra.",
+     "ref": "35:20-29"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Feito com ofertas e com talento",
+     "paragrafos": [
+      "Ninguém foi obrigado. Trouxe quem quis, e sobrou material (36:5-7). Deus encheu Bezalel e Aoliabe do seu espírito para trabalhar com ouro, madeira e tecido (35:30-35). O trabalho das mãos também é serviço a Deus."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-planta",
+     "legenda": "A planta do tabernáculo, com a entrada no lado do oriente.",
+     "ref": "40:17-33"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que havia em cada lugar",
+     "colunas": [
+      "Objeto",
+      "Onde ficava",
+      "Para que servia",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Altar de bronze",
+       "Pátio",
+       "Os sacrifícios",
+       "(27:1-8)"
+      ],
+      [
+       "Pia de bronze",
+       "Pátio",
+       "Os sacerdotes se lavavam",
+       "(30:18-19)"
+      ],
+      [
+       "Mesa",
+       "Lugar santo",
+       "O pão da proposição",
+       "(25:23-30)"
+      ],
+      [
+       "Candelabro",
+       "Lugar santo",
+       "Sete lâmpadas acesas",
+       "(25:31-37)"
+      ],
+      [
+       "Altar do incenso",
+       "Lugar santo, diante do véu",
+       "O incenso",
+       "(30:1-7)"
+      ],
+      [
+       "Arca",
+       "Lugar santíssimo",
+       "Guardava o testemunho, e dali Deus falava",
+       "(25:10-22)"
+      ]
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "tabernaculo"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O tabernáculo no Panorama Bíblico",
+     "texto": "São três páginas. As medidas em metros são aproximadas, porque o côvado não tinha um tamanho só. O texto bíblico dá cem côvados por cinquenta para o pátio (27:18). O significado de cada peça é leitura cristã, com base em Hebreus 9 e 10.",
+     "paginas": [
+      "p35",
+      "p36",
+      "p37"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E as roupas do sacerdote?",
+     "paragrafos": [
+      "Arão levava no peito doze pedras com os nomes das tribos (28:21), (28:29). Quando entrava, o povo inteiro entrava com ele, sobre o coração."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "EXO-nuvem",
+     "legenda": "A nuvem sobre o tabernáculo.",
+     "ref": "40:34-38"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus veio morar",
+     "paragrafos": [
+      "O livro termina com a glória enchendo a tenda. Nem Moisés pôde entrar (40:35). João usa essa imagem para falar de Jesus: ele “habitou entre nós”, e vimos a glória dele (João 1:14). Quando Jesus morreu, o véu do templo se rasgou (Mateus 27:51)."
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Do Egito ao tabernáculo pronto",
+     "itens": [
+      {
+       "quando": "Mês 1, dia 14",
+       "nome": "O cordeiro da Páscoa",
+       "ref": "12:6"
+      },
+      {
+       "quando": "Mês 1, dia 15",
+       "nome": "A saída do Egito",
+       "ref": "12:51"
+      },
+      {
+       "quando": "Mês 2, dia 15",
+       "nome": "Chegada ao deserto de Sim",
+       "ref": "16:1"
+      },
+      {
+       "quando": "Mês 3",
+       "nome": "Chegada ao Sinai",
+       "ref": "19:1"
+      },
+      {
+       "quando": "Ano 2, mês 1, dia 1",
+       "nome": "O tabernáculo é erguido",
+       "ref": "40:17"
+      }
+     ],
+     "nota": "As datas são contadas a partir da saída, no primeiro mês. O dia 15 está em Números 33:3."
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a tenda",
+     "livro": "EXO",
+     "parte": "temas",
+     "itens": [
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Êxodo, no Panorama Bíblico",
+     "livro": "EXO",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Marque a planta no chão com fita ou barbante: pátio, lugar santo e santíssimo. Ande com a turma da entrada até o véu e explique cada peça no lugar dela. Depois leia (Hebreus 10:19-22)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que separava o lugar santo do santíssimo?",
+       "resposta": "O véu (26:33)."
+      },
+      {
+       "pergunta": "Quem dirigiu o trabalho dos artesãos?",
+       "resposta": "Bezalel, com Aoliabe (35:30-34)."
+      },
+      {
+       "pergunta": "O que encheu o tabernáculo no fim?",
+       "resposta": "A glória do SENHOR (40:34)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Levítico: as ofertas e os sacerdotes",
+   "objetivo": "entender como o povo se aproximava de Deus.",
+   "livro": "LEV",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Levítico 1",
+      "Levítico 4",
+      "Levítico 8",
+      "Levítico 9",
+      "Levítico 10"
+     ],
+     "resto": [
+      "Levítico 2",
+      "Levítico 3",
+      "Levítico 5",
+      "Levítico 6",
+      "Levítico 7"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O livro que muita gente pula",
+     "paragrafos": [
+      "Êxodo acabou com um problema: Deus está perto, e ninguém consegue entrar (Êxodo 40:35). Levítico responde. Deus chama Moisés de dentro da tenda e mostra o caminho (1:1)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Levítico no Panorama Bíblico",
+     "livro": "LEV",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-altar",
+     "legenda": "O holocausto sobre o altar, à porta do tabernáculo.",
+     "ref": "1:3-9"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como era trazer um holocausto",
+     "itens": [
+      {
+       "ref": "1:3",
+       "titulo": "A escolha",
+       "texto": "A pessoa traz um animal macho, sem defeito, até a porta do tabernáculo."
+      },
+      {
+       "ref": "1:4",
+       "titulo": "A mão na cabeça",
+       "texto": "Ela põe a mão sobre a cabeça do animal, que será aceito em favor dela."
+      },
+      {
+       "ref": "1:5",
+       "titulo": "A morte e o sangue",
+       "texto": "O animal é morto, e os sacerdotes espargem o sangue ao redor do altar."
+      },
+      {
+       "ref": "1:9",
+       "titulo": "O fogo",
+       "texto": "Tudo é queimado sobre o altar."
+      }
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "ofertas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os cinco tipos de oferta no Panorama Bíblico",
+     "texto": "Um detalhe sobre a oferta pelo pecado: o corpo era queimado fora do acampamento quando o sangue entrava na tenda, como na oferta pelo sacerdote ou por todo o povo (4:12), (4:21). Nas outras, o sacerdote comia a carne (6:26), (6:30).",
+     "paginas": [
+      "p44",
+      "p45"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ninguém ficava de fora",
+     "paragrafos": [
+      "Quem não podia pagar um cordeiro trazia duas rolinhas ou dois pombinhos (5:7). Quem nem isso tinha trazia um pouco de farinha (5:11). E quem tinha roubado precisava devolver e acrescentar a quinta parte (6:5). Pedir perdão a Deus não dispensava acertar com o próximo."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-pombinhos",
+     "legenda": "Uma família traz duas aves, a oferta de quem tinha pouco.",
+     "ref": "12:8"
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-uncao",
+     "legenda": "Moisés unge Arão com o azeite.",
+     "ref": "8:12"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Os primeiros dias dos sacerdotes",
+     "itens": [
+      {
+       "ref": "8:1-13",
+       "titulo": "A consagração",
+       "texto": "Moisés lava, veste e unge Arão e os filhos."
+      },
+      {
+       "ref": "9:22-24",
+       "titulo": "O primeiro culto",
+       "texto": "Arão abençoa o povo, e o fogo de Deus consome a oferta."
+      },
+      {
+       "ref": "10:1-3",
+       "titulo": "Nadabe e Abiú",
+       "texto": "Dois filhos de Arão oferecem fogo que Deus não mandou, e morrem. Arão se cala."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que era o “fogo estranho”?",
+     "paragrafos": [
+      "O texto só explica que era algo que o SENHOR “nunca lhes mandou” (10:1). Logo depois vem a ordem de os sacerdotes não beberem vinho antes de entrar no tabernáculo (10:9). Alguns ligam as duas coisas, mas a Bíblia não diz que eles estavam bêbados."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as ofertas e os sacerdotes",
+     "livro": "LEV",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Personagens de Levítico, no Panorama Bíblico",
+     "livro": "LEV",
+     "parte": "personagens",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Peça que todos fechem os olhos e imaginem a cena de (1:3-5): a escolha do animal, a mão na cabeça, a morte. Pergunte: o que a pessoa entendia sobre o pecado? Depois leia (Hebreus 10:10-12)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o pobre podia trazer?",
+       "resposta": "Duas aves (5:7) ou um pouco de farinha (5:11)."
+      },
+      {
+       "pergunta": "Quem foi o primeiro sumo sacerdote?",
+       "resposta": "Arão (8:12)."
+      },
+      {
+       "pergunta": "O que Nadabe e Abiú fizeram?",
+       "resposta": "Ofereceram fogo que Deus não tinha mandado (10:1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Levítico: expiação, festas e vida santa",
+   "objetivo": "conhecer o dia mais solene do ano e a santidade no dia a dia.",
+   "livro": "LEV",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Levítico 16",
+      "Levítico 19",
+      "Levítico 23",
+      "Levítico 25"
+     ],
+     "resto": [
+      "Levítico 11",
+      "Levítico 12",
+      "Levítico 13",
+      "Levítico 14",
+      "Levítico 15",
+      "Levítico 17",
+      "Levítico 18",
+      "Levítico 20",
+      "Levítico 21",
+      "Levítico 22",
+      "Levítico 24",
+      "Levítico 26",
+      "Levítico 27"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Puro e impuro (caps. 11-15)",
+     "paragrafos": [
+      "Estes capítulos tratam de comida, parto, doenças de pele e fluxos do corpo. O motivo aparece no próprio texto: o povo devia ser santo porque Deus é santo (11:44), e a impureza não podia chegar ao tabernáculo (15:31).",
+      "A palavra traduzida por “lepra” é mais ampla que a doença de hoje. No texto, ela aparece também em roupas (13:47) e em paredes de casas (14:34). O sacerdote não era médico: ele examinava e dizia se a pessoa podia ficar no acampamento."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-veu",
+     "legenda": "Uma vez no ano, o sumo sacerdote entra atrás do véu, com roupa simples de linho.",
+     "ref": "16:12-14"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O Dia da Expiação (cap. 16)",
+     "itens": [
+      {
+       "ref": "16:4",
+       "titulo": "Roupa simples",
+       "texto": "Arão se lava e veste linho, sem as roupas de glória."
+      },
+      {
+       "ref": "16:6",
+       "titulo": "Primeiro, ele mesmo",
+       "texto": "Oferece um bezerro pelo próprio pecado e pela sua casa."
+      },
+      {
+       "ref": "16:8",
+       "titulo": "Dois bodes",
+       "texto": "Lança sortes: um bode é do SENHOR, e o outro é para Azazel."
+      },
+      {
+       "ref": "16:12-14",
+       "titulo": "Atrás do véu",
+       "texto": "Entra no lugar santíssimo com incenso e com o sangue."
+      },
+      {
+       "ref": "16:15",
+       "titulo": "O bode do povo",
+       "texto": "O sangue do primeiro bode é levado para dentro do véu."
+      },
+      {
+       "ref": "16:21-22",
+       "titulo": "O bode que vai embora",
+       "texto": "Com as mãos na cabeça do bode vivo, ele confessa os pecados do povo. O animal é levado ao deserto."
+      },
+      {
+       "ref": "16:29-30",
+       "titulo": "O povo",
+       "texto": "Ninguém trabalha, e todos se humilham diante de Deus."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-bode",
+     "legenda": "O bode é levado ao deserto.",
+     "ref": "16:21-22"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Levítico 17:11"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma vez por ano, e uma vez por todas",
+     "paragrafos": [
+      "Todo ano o sacerdote precisava voltar. Hebreus ensina que Cristo entrou uma só vez, com o próprio sangue, e isso bastou (Hebreus 9:11-12). Por isso podemos nos aproximar sem medo (Hebreus 10:19-22)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que é Azazel?",
+     "texto": "A palavra aparece neste capítulo, e o texto não a explica. Uns entendem “o bode que vai embora”, outros, um lugar no deserto ou o nome de um ser. O sentido do rito é claro: os pecados são levados para longe (16:22).",
+     "fontes": [
+      15
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "As festas do ano (cap. 23)",
+     "colunas": [
+      "Festa",
+      "Quando",
+      "O que lembrava",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Páscoa",
+       "Mês 1, dia 14",
+       "A noite da saída do Egito",
+       "(23:5)"
+      ],
+      [
+       "Pães sem fermento",
+       "Mês 1, do dia 15, por sete dias",
+       "A saída às pressas",
+       "(23:6)"
+      ],
+      [
+       "Primeiros frutos",
+       "No começo da colheita",
+       "A colheita é de Deus",
+       "(23:10)"
+      ],
+      [
+       "Semanas (Pentecostes)",
+       "50 dias depois",
+       "Gratidão pela colheita",
+       "(23:15-16)"
+      ],
+      [
+       "Trombetas",
+       "Mês 7, dia 1",
+       "Descanso e reunião",
+       "(23:24)"
+      ],
+      [
+       "Dia da Expiação",
+       "Mês 7, dia 10",
+       "Perdão dos pecados",
+       "(23:27)"
+      ],
+      [
+       "Cabanas",
+       "Mês 7, do dia 15, por sete dias",
+       "A vida em cabanas depois do Egito",
+       "(23:34)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-cabanas",
+     "legenda": "O povo mora em cabanas durante a festa.",
+     "ref": "23:40-43"
+    },
+    {
+     "tipo": "quadro",
+     "id": "festas"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As festas judaicas no Panorama Bíblico",
+     "texto": "O e-book junta duas festas que nasceram depois deste período: a da Dedicação (João 10:22) e a de Purim (Ester 9:26-28). Outros dois detalhes vêm da tradição judaica, e não de Levítico: Pentecostes como lembrança da entrega da Lei, e as Trombetas como começo do ano civil.",
+     "paginas": [
+      "p46-topo"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Pentecostes e a entrega da Lei",
+     "texto": "Em Levítico, a festa agradece a colheita (23:15-17). A Bíblia não diz que a Lei foi dada nesse dia, mas a tradição judaica passou a lembrar isso, e hoje é o sentido principal da festa. O ano-novo judaico também cai no dia das Trombetas.",
+     "fontes": [
+      16,
+      17
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "LEV-espigas",
+     "legenda": "O canto do campo fica para o pobre e o estrangeiro.",
+     "ref": "19:9-10"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Santidade na vida comum (cap. 19)",
+     "itens": [
+      {
+       "ref": "19:9-10",
+       "titulo": "Na colheita",
+       "texto": "Deixar o canto do campo para o pobre."
+      },
+      {
+       "ref": "19:13",
+       "titulo": "No trabalho",
+       "texto": "Pagar o assalariado no mesmo dia."
+      },
+      {
+       "ref": "19:14",
+       "titulo": "Com os mais fracos",
+       "texto": "Não amaldiçoar o surdo nem pôr tropeço diante do cego."
+      },
+      {
+       "ref": "19:15",
+       "titulo": "No tribunal",
+       "texto": "Não favorecer nem o pobre nem o poderoso."
+      },
+      {
+       "ref": "19:34",
+       "titulo": "Com o estrangeiro",
+       "texto": "Amá-lo como a si mesmo."
+      },
+      {
+       "ref": "19:36",
+       "titulo": "No comércio",
+       "texto": "Ter balança e peso justos."
+      }
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Levítico 19:18"
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O caminho até o jubileu",
+     "itens": [
+      {
+       "quando": "6 dias",
+       "nome": "Trabalho, e o sétimo é de descanso",
+       "ref": "23:3"
+      },
+      {
+       "quando": "6 anos",
+       "nome": "Plantio, e no sétimo a terra descansa",
+       "ref": "25:3-4"
+      },
+      {
+       "quando": "49 anos",
+       "nome": "Sete vezes sete anos",
+       "ref": "25:8"
+      },
+      {
+       "quando": "Ano 50",
+       "nome": "Liberdade, e cada um volta à sua terra",
+       "ref": "25:10"
+      }
+     ],
+     "nota": "O jubileu era anunciado com a trombeta no Dia da Expiação (25:9)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para que servia o jubileu",
+     "paragrafos": [
+      "Quem ficava pobre podia vender a terra ou o próprio trabalho. No ano cinquenta, ele voltava à família e à terra dela (25:10). O motivo: a terra é de Deus, e o povo mora nela como estrangeiro (25:23). A Bíblia não conta nenhum jubileu sendo celebrado."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estas leis",
+     "livro": "LEV",
+     "parte": "temas",
+     "itens": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um cuidado com o texto acima",
+     "paragrafos": [
+      "No item sobre o Dia da Expiação, o e-book junta dois assuntos. O capítulo 16 trata só da expiação. As leis sobre relações sexuais estão nos capítulos 18 e 20 (18:6), (20:10)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Levítico, no Panorama Bíblico",
+     "livro": "LEV",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/LEV",
+       "nome": "Levítico, estudo aprofundado",
+       "texto": "As cinco páginas do livro."
+      },
+      {
+       "para": "/panorama/mapas/LEV",
+       "nome": "Mapa de Levítico",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Escreva num papel pecados comuns, sem nomes. Leia (16:20-22), rasgue o papel e jogue fora. Depois pergunte qual das ordens do capítulo 19 a turma pode cumprir nesta semana."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas vezes por ano o sumo sacerdote entrava atrás do véu para a expiação?",
+       "resposta": "Uma vez (16:34)."
+      },
+      {
+       "pergunta": "De onde Jesus tirou “amarás a teu próximo”?",
+       "resposta": "De Levítico (19:18)."
+      },
+      {
+       "pergunta": "O que acontecia no ano cinquenta?",
+       "resposta": "Liberdade, e cada um voltava à sua terra (25:10)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Números: do Sinai a Cades",
+   "objetivo": "ver por que uma viagem curta durou quarenta anos.",
+   "livro": "NUM",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Números 6",
+      "Números 11",
+      "Números 12",
+      "Números 13",
+      "Números 14"
+     ],
+     "resto": [
+      "Números 1",
+      "Números 2",
+      "Números 3",
+      "Números 4",
+      "Números 5",
+      "Números 7",
+      "Números 8",
+      "Números 9",
+      "Números 10"
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Números no Panorama Bíblico",
+     "livro": "NUM",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-acampamento",
+     "legenda": "As tribos acampadas em volta do tabernáculo.",
+     "ref": "2:1-31"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tudo pronto para partir",
+     "paragrafos": [
+      "O povo é contado e organizado. No centro do acampamento fica a tenda de Deus. A nuvem diz quando andar e quando parar (9:17-18). Eles ficaram quase um ano no Sinai e partem no dia vinte do segundo mês (10:11-12)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Números 6:24-26"
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-bencao",
+     "legenda": "Arão abençoa o povo.",
+     "ref": "6:22-27"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "A bênção de Números em prata",
+     "texto": "Em 1979, em Ketef Hinom, Jerusalém, foram achadas duas plaquinhas de prata enroladas. Nelas está escrita uma bênção muito parecida com a de Números 6:24-26. São de cerca de 600 a.C. e estão entre os textos bíblicos mais antigos já encontrados.",
+     "fontes": [
+      18
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "A queixa cresce",
+     "itens": [
+      {
+       "ref": "11:1-6",
+       "titulo": "Saudade do Egito",
+       "texto": "Lembram dos peixes e dos pepinos. Esquecem os tijolos."
+      },
+      {
+       "ref": "11:10-17",
+       "titulo": "Moisés não aguenta mais",
+       "texto": "Ele pede até para morrer. Deus reparte a carga com setenta anciãos."
+      },
+      {
+       "ref": "11:31-34",
+       "titulo": "As codornizes",
+       "texto": "Vem carne demais, e com ela uma praga."
+      },
+      {
+       "ref": "12:1-15",
+       "titulo": "Miriã e Arão",
+       "texto": "Os próprios irmãos falam contra Moisés. Miriã fica leprosa, e ele ora por ela."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-codornizes",
+     "legenda": "O vento traz codornizes sobre o acampamento.",
+     "ref": "11:31-32"
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-uvas",
+     "legenda": "Dois homens trazem o cacho de uvas de Escol.",
+     "ref": "13:23"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os mesmos fatos, duas respostas",
+     "colunas": [
+      "",
+      "Os dez",
+      "Calebe e Josué"
+     ],
+     "linhas": [
+      [
+       "O que viram",
+       "Terra boa, povo forte, cidades grandes",
+       "A mesma coisa"
+      ],
+      [
+       "O que disseram",
+       "“Não poderemos subir” (13:31)",
+       "“Subamos logo” (13:30)"
+      ],
+      [
+       "Em que se apoiaram",
+       "Na força do inimigo",
+       "No SENHOR (14:8-9)"
+      ],
+      [
+       "O que aconteceu",
+       "Morreram de praga (14:37)",
+       "Entraram na terra (14:30)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um ano para cada dia",
+     "paragrafos": [
+      "Foram quarenta dias olhando a terra e quarenta anos no deserto (14:34). Moisés pede perdão pelo povo, e Deus perdoa (14:20). Mesmo assim, a consequência fica: aquela geração não entra.",
+      "No dia seguinte, o povo resolve subir por conta própria, sem Moisés e sem a arca, e é derrotado (14:44-45)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "deserto"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os quarenta anos no Panorama Bíblico",
+     "texto": "O caminho e as datas do mapa são uma proposta, e não um dado certo. Pelo próprio texto, o povo chegou ao Sinai no terceiro mês depois da saída (Êxodo 19:1), e portanto no mesmo ano.",
+     "paginas": [
+      "p33",
+      "p34"
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava Cades?",
+     "texto": "A maioria aponta para Ain el-Qudeirat, uma fonte no nordeste do Sinai. Já foram sugeridos muitos outros lugares.",
+     "fontes": [
+      19
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a partida",
+     "livro": "NUM",
+     "parte": "temas",
+     "itens": [
+      0,
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Divida a turma em dois grupos: os dez e os dois. Cada grupo defende o seu relatório com o texto na mão (13:27-33), (14:6-9). Depois pergunte: os fatos eram diferentes ou o olhar era diferente?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quanto tempo os espias ficaram na terra?",
+       "resposta": "Quarenta dias (13:25)."
+      },
+      {
+       "pergunta": "Quem confiou em Deus?",
+       "resposta": "Josué e Calebe (14:6-9)."
+      },
+      {
+       "pergunta": "Quanto tempo durou o castigo?",
+       "resposta": "Quarenta anos, um para cada dia (14:34)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Números: rebelião, rocha e serpente",
+   "objetivo": "ver o povo que não confia, os líderes que falham e o Deus que cura.",
+   "livro": "NUM",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Números 16",
+      "Números 17",
+      "Números 20",
+      "Números 21"
+     ],
+     "resto": [
+      "Números 15",
+      "Números 18",
+      "Números 19"
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Coré e a vara que floresceu",
+     "itens": [
+      {
+       "ref": "16:1-3",
+       "titulo": "A revolta",
+       "texto": "Coré, Datã, Abirão e 250 líderes dizem que Moisés e Arão querem mandar demais."
+      },
+      {
+       "ref": "16:31-35",
+       "titulo": "O juízo",
+       "texto": "A terra se abre, e o fogo consome os 250."
+      },
+      {
+       "ref": "16:46-48",
+       "titulo": "Entre os mortos e os vivos",
+       "texto": "No dia seguinte o povo reclama de novo. Arão corre com o incenso, e a praga para."
+      },
+      {
+       "ref": "17:1-10",
+       "titulo": "A vara de Arão",
+       "texto": "De doze varas, só uma floresce. É a resposta de Deus sobre quem ele escolheu."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-vara",
+     "legenda": "A vara de Arão brota, floresce e dá amêndoas.",
+     "ref": "17:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os filhos de Coré",
+     "paragrafos": [
+      "Eles não morreram com o pai (26:11). A Bíblia guarda salmos ligados à família deles, como o 42 e o 84. A história de uma família não precisa acabar no erro de um pai."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-rocha",
+     "legenda": "Em vez de falar à rocha, Moisés bate nela duas vezes.",
+     "ref": "20:7-11"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas rochas, duas ordens",
+     "colunas": [
+      "",
+      "Em Horebe",
+      "Em Cades"
+     ],
+     "linhas": [
+      [
+       "Onde ler",
+       "(Êxodo 17:1-7)",
+       "(20:1-13)"
+      ],
+      [
+       "Quando",
+       "No começo da viagem",
+       "No fim da viagem"
+      ],
+      [
+       "A ordem de Deus",
+       "Ferir a rocha",
+       "Falar à rocha"
+      ],
+      [
+       "O que Moisés fez",
+       "Feriu, como Deus mandou",
+       "Bateu duas vezes e gritou com o povo"
+      ],
+      [
+       "O resultado",
+       "Saiu água",
+       "Saiu água, mas ele e Arão não entrariam na terra"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Não foi castigo demais?",
+     "paragrafos": [
+      "O texto dá o motivo: eles não creram e não honraram a Deus diante do povo (20:12). O Salmo conta que Moisés estava amargurado e falou sem pensar (Salmos 106:32-33). Um líder cansado também peca. A água saiu do mesmo jeito: Deus não puniu o povo pelo erro dele."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-arao",
+     "legenda": "No monte Hor, Eleazar recebe as roupas de Arão, que vai morrer ali.",
+     "ref": "20:25-28"
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-serpente",
+     "legenda": "Quem olhava para a serpente de bronze vivia.",
+     "ref": "21:8-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Olhar e viver",
+     "paragrafos": [
+      "O povo pecou, as serpentes morderam, e o remédio foi olhar para o que Deus mandou levantar (21:8). Jesus explica a própria cruz com essa cena, pouco antes do versículo mais conhecido da Bíblia (João 3:14-16)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que aconteceu com a serpente",
+     "paragrafos": [
+      "Séculos depois, o povo queimava incenso para ela, e o rei Ezequias a fez em pedaços (2 Reis 18:4). O objeto que Deus usou virou ídolo. Jesus a lembrou para falar da própria morte (João 3:14)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre as rebeliões",
+     "livro": "NUM",
+     "parte": "temas",
+     "itens": [
+      2,
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Ponha algo no alto da sala e peça que todos olhem, sem tocar. Pergunte: o que a pessoa mordida precisava fazer? Não havia remédio para comprar nem obra para cumprir. Leia (João 3:14-16) juntos."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual vara floresceu?",
+       "resposta": "A de Arão (17:8)."
+      },
+      {
+       "pergunta": "O que Moisés devia fazer em Cades?",
+       "resposta": "Falar à rocha (20:8)."
+      },
+      {
+       "pergunta": "Que cena Jesus comparou com a cruz?",
+       "resposta": "A serpente levantada no deserto (João 3:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Números: Balaão e a nova geração",
+   "objetivo": "ver a bênção que ninguém pôde desfazer e os filhos que vão entrar.",
+   "livro": "NUM",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Números 22",
+      "Números 23",
+      "Números 24",
+      "Números 25",
+      "Números 27"
+     ],
+     "resto": [
+      "Números 26",
+      "Números 28",
+      "Números 29",
+      "Números 30",
+      "Números 31",
+      "Números 32",
+      "Números 33",
+      "Números 34",
+      "Números 35",
+      "Números 36"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma batalha que Israel não viu",
+     "paragrafos": [
+      "O rei de Moabe paga Balaão para amaldiçoar o povo (22:5-7). Enquanto isso, Israel está acampado lá embaixo, sem saber de nada. Deus defende o povo dele mesmo quando ele não percebe."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-jumenta",
+     "legenda": "A jumenta vê o anjo no caminho, e Balaão não vê.",
+     "ref": "22:22-31"
+    },
+    {
+     "tipo": "verso",
+     "ref": "Números 23:19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era Balaão?",
+     "paragrafos": [
+      "Era um homem de fora de Israel, chamado para amaldiçoar por pagamento. Ele diz que não pode ir além do que o SENHOR mandar (24:13). Mas o Novo Testamento o cita como exemplo de quem ama o lucro (2 Pedro 2:15). Ele morre na guerra contra Midiã (31:8)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Balaão num texto antigo",
+     "texto": "Em 1967, em Deir Alla, na Jordânia, foi achado um texto escrito em reboco de parede, de perto de 825 a.C. Ele fala de “Balaão, filho de Beor”, um homem que tinha visões. É o mesmo nome de Números 22:5.",
+     "fontes": [
+      20
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que a maldição não fez, a tentação fez",
+     "paragrafos": [
+      "Balaão não conseguiu amaldiçoar. Depois, aconselhou as mulheres a levarem o povo aos ídolos (31:16). Em Peor, Israel cai sozinho (25:1-3), e morrem vinte e quatro mil (25:9). O perigo maior não vinha de fora."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "censos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O caráter de Deus e os dois censos no Panorama Bíblico",
+     "texto": "Conferi os números com os capítulos 1 e 26. Há só um erro de digitação: no segundo censo, Naftali tinha 45.400 homens (26:50), e não “45.4000”. A tribo de Simeão foi a que mais diminuiu.",
+     "paginas": [
+      "p49"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "NUM-filhas",
+     "legenda": "As cinco filhas de Zelofeade diante de Moisés.",
+     "ref": "27:1-7"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Preparando a entrada",
+     "itens": [
+      {
+       "ref": "27:1-11",
+       "titulo": "As filhas de Zelofeade",
+       "texto": "Pedem a herança do pai, e Deus diz que elas têm razão."
+      },
+      {
+       "ref": "27:12-23",
+       "titulo": "Josué",
+       "texto": "Moisés pede um pastor para o povo, e Deus escolhe Josué."
+      },
+      {
+       "ref": "32:1-22",
+       "titulo": "As tribos do outro lado",
+       "texto": "Rúben e Gade pedem a terra a leste do Jordão. Prometem lutar primeiro ao lado dos irmãos."
+      },
+      {
+       "ref": "35:9-12",
+       "titulo": "Cidades de refúgio",
+       "texto": "Protegem quem matou alguém sem querer, até o julgamento."
+      }
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "refugio"
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Do Sinai aos campos de Moabe",
+     "area": [
+      32.6,
+      28,
+      38,
+      32.6
+     ],
+     "rotas": [
+      {
+       "nome": "Do Sinai a Cades (aproximado)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         33.97,
+         28.54
+        ],
+        [
+         34.35,
+         28.95
+        ],
+        [
+         34.55,
+         29.5
+        ],
+        [
+         34.5,
+         30.1
+        ],
+        [
+         34.42,
+         30.65
+        ]
+       ]
+      },
+      {
+       "nome": "De Cades aos campos de Moabe, rodeando Edom (aproximado)",
+       "cor": "#1d4f91",
+       "pontos": [
+        [
+         34.42,
+         30.65
+        ],
+        [
+         34.8,
+         30.2
+        ],
+        [
+         35.02,
+         29.62
+        ],
+        [
+         35.6,
+         29.7
+        ],
+        [
+         36.05,
+         30.4
+        ],
+        [
+         36,
+         31.2
+        ],
+        [
+         35.9,
+         31.7
+        ],
+        [
+         35.63,
+         31.84
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Sinai",
+       "em": [
+        33.97,
+        28.54
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Cades",
+       "em": [
+        34.42,
+        30.65
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Edom",
+       "em": [
+        35.55,
+        30.4
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Campos de Moabe",
+       "em": [
+        35.63,
+        31.84
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Mapa simplificado. O capítulo 33 dá a lista das paradas, mas o lugar de muitas delas é desconhecido."
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Quarenta anos em seis datas",
+     "itens": [
+      {
+       "quando": "Ano 2, mês 2, dia 1",
+       "nome": "A primeira contagem",
+       "ref": "1:1"
+      },
+      {
+       "quando": "Ano 2, mês 2, dia 20",
+       "nome": "A partida do Sinai",
+       "ref": "10:11"
+      },
+      {
+       "quando": "40 dias",
+       "nome": "Os doze percorrem Canaã",
+       "ref": "13:25"
+      },
+      {
+       "quando": "Mês 1",
+       "nome": "Morre Miriã, em Cades",
+       "ref": "20:1"
+      },
+      {
+       "quando": "Ano 40, mês 5, dia 1",
+       "nome": "Morre Arão, com 123 anos",
+       "ref": "33:38-39"
+      },
+      {
+       "quando": "No fim",
+       "nome": "O povo acampa junto ao Jordão",
+       "ref": "33:48-49"
+      }
+     ],
+     "nota": "Quase nada é contado sobre o meio da viagem. O livro mostra o começo e o fim. A data da morte de Arão está em 33:38."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Guerra contra Midiã",
+     "paragrafos": [
+      "O capítulo 31 conta uma guerra dura, com mortes difíceis de ler. Foi uma ordem para aquele momento, ligada ao que houve em Peor (31:2), (31:16). Não é modelo para cristãos. Leia com respeito, sem festejar e sem esconder."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
+     "livro": "NUM",
+     "parte": "temas",
+     "itens": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Números, no Panorama Bíblico",
+     "livro": "NUM",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/NUM",
+       "nome": "Números, estudo aprofundado",
+       "texto": "As cinco páginas do livro."
+      },
+      {
+       "para": "/panorama/mapas/NUM",
+       "nome": "Mapa de Números",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Conte a história da jumenta com vozes diferentes para Balaão, a jumenta e o anjo. Depois pergunte aos adultos: quando insistimos num caminho que Deus estava fechando?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Por que Balaão não amaldiçoou Israel?",
+       "resposta": "Porque Deus tinha abençoado o povo (22:12)."
+      },
+      {
+       "pergunta": "Quem sucedeu Moisés?",
+       "resposta": "Josué (27:18)."
+      },
+      {
+       "pergunta": "O que as filhas de Zelofeade conseguiram?",
+       "resposta": "O direito à herança do pai (27:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Moisés: lembrar e amar",
+   "objetivo": "ouvir, em Deuteronômio, a despedida de Moisés à geração nova.",
+   "livro": "DEU",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Deuteronômio 5",
+      "Deuteronômio 6",
+      "Deuteronômio 8",
+      "Deuteronômio 18"
+     ],
+     "resto": [
+      "Deuteronômio 1",
+      "Deuteronômio 2",
+      "Deuteronômio 3",
+      "Deuteronômio 4",
+      "Deuteronômio 7",
+      "Deuteronômio 9",
+      "Deuteronômio 10",
+      "Deuteronômio 11",
+      "Deuteronômio 12",
+      "Deuteronômio 13",
+      "Deuteronômio 14",
+      "Deuteronômio 15",
+      "Deuteronômio 16",
+      "Deuteronômio 17",
+      "Deuteronômio 19",
+      "Deuteronômio 20",
+      "Deuteronômio 21",
+      "Deuteronômio 22",
+      "Deuteronômio 23",
+      "Deuteronômio 24",
+      "Deuteronômio 25",
+      "Deuteronômio 26"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-fala",
+     "legenda": "Moisés fala a todo Israel antes da travessia do Jordão.",
+     "ref": "1:1-5"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma escola ao ar livre",
+     "paragrafos": [
+      "Quem está ouvindo era criança no Sinai ou nem tinha nascido. Moisés conta tudo de novo, para que a fé dos pais vire a fé dos filhos."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Deuteronômio no Panorama Bíblico",
+     "livro": "DEU",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "quadro",
+     "id": "discursos"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os assuntos do livro no Panorama Bíblico",
+     "texto": "O cântico citado no fim está no capítulo 32. Depois dele ainda vêm a bênção às tribos (33:1) e a morte de Moisés (34:5).",
+     "paginas": [
+      "p52-topo"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Deuteronômio 6:4-5"
+    },
+    {
+     "tipo": "quadro",
+     "id": "ouve"
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-familia",
+     "legenda": "Pais ensinam os filhos em casa.",
+     "ref": "6:6-9"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O deserto foi uma lição",
+     "paragrafos": [
+      "Deus deixou o povo ter fome e o sustentou com maná, para ensinar que não se vive só de pão (8:3). Em quarenta anos, a roupa não envelheceu (8:4). Quando o diabo tentou Jesus no deserto, ele respondeu com este capítulo (Mateus 4:4)."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O sábado, com dois motivos",
+     "colunas": [
+      "Em Êxodo",
+      "Em Deuteronômio"
+     ],
+     "linhas": [
+      [
+       "Porque Deus fez o mundo em seis dias e descansou (Êxodo 20:11)",
+       "Porque você foi escravo, e Deus o tirou de lá (5:15)"
+      ],
+      [
+       "Lembrar da criação",
+       "Lembrar da libertação, e deixar o servo descansar também (5:14)"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Leis que protegem",
+     "colunas": [
+      "Lei",
+      "Quem ela protege",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Perdoar as dívidas de sete em sete anos",
+       "O endividado",
+       "(15:1)"
+      ],
+      [
+       "Abrir a mão ao pobre",
+       "O necessitado",
+       "(15:11)"
+      ],
+      [
+       "Pagar o salário no mesmo dia",
+       "O trabalhador",
+       "(24:15)"
+      ],
+      [
+       "Deixar o feixe esquecido no campo",
+       "Estrangeiro, órfão e viúva",
+       "(24:19)"
+      ],
+      [
+       "Fazer parapeito no terraço",
+       "Quem visita a casa",
+       "(22:8)"
+      ],
+      [
+       "Não tomar a pedra do moinho como garantia",
+       "O sustento da família",
+       "(24:6)"
+      ],
+      [
+       "Exigir duas ou três testemunhas",
+       "O acusado",
+       "(19:15)"
+      ],
+      [
+       "Ter pesos justos",
+       "Quem compra",
+       "(25:13-15)"
+      ],
+      [
+       "Não amordaçar o boi que trilha",
+       "O animal",
+       "(25:4)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-feixe",
+     "legenda": "O feixe esquecido fica para o estrangeiro, o órfão e a viúva.",
+     "ref": "24:19"
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-terraco",
+     "legenda": "A casa com parapeito no terraço.",
+     "ref": "22:8"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O profeta que viria",
+     "paragrafos": [
+      "Moisés anuncia: Deus levantará um profeta como ele (18:15). Pedro diz que esse profeta é Jesus (Atos 3:22-26)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leis difíceis",
+     "paragrafos": [
+      "Há leis duras nestes capítulos, sobre guerra (cap. 20) e penas de morte (cap. 21). Leia dentro do tempo e do lugar em que foram dadas, a um povo antigo que ia entrar numa terra. Não as aplique direto a hoje. Quando não souber explicar, diga que não sabe e procure o seu pastor."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz, capítulo a capítulo",
+     "livro": "DEU",
+     "parte": "temas",
+     "itens": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (6:6-9) e faça uma lista com os quatro momentos do texto: em casa, no caminho, ao deitar e ao levantar. Cada família escolhe um para falar de Deus nesta semana."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual é o primeiro de todos os mandamentos, segundo Jesus?",
+       "resposta": "Amar a Deus de todo o coração (6:5), (Marcos 12:29-30)."
+      },
+      {
+       "pergunta": "Por que o povo teve fome no deserto?",
+       "resposta": "Para aprender que não se vive só de pão (8:3)."
+      },
+      {
+       "pergunta": "Quem é o profeta como Moisés?",
+       "resposta": "Jesus, segundo Pedro (Atos 3:22)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Moisés: a escolha e o monte Nebo",
+   "objetivo": "ouvir, no fim de Deuteronômio, o último apelo e ver a morte de Moisés.",
+   "livro": "DEU",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Deuteronômio 28",
+      "Deuteronômio 30",
+      "Deuteronômio 31",
+      "Deuteronômio 32",
+      "Deuteronômio 34"
+     ],
+     "resto": [
+      "Deuteronômio 27",
+      "Deuteronômio 29",
+      "Deuteronômio 33"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-montes",
+     "legenda": "As tribos nos montes Gerizim e Ebal.",
+     "ref": "27:11-13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois caminhos",
+     "paragrafos": [
+      "Metade das tribos num monte, metade no outro: bênção de um lado, maldição do outro (27:12-13). Moisés não deixa ninguém em cima do muro. E mostra que obedecer não é coisa impossível: a palavra está perto, na boca e no coração (30:11-14)."
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Deuteronômio 30:19"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Moisés já sabia",
+     "paragrafos": [
+      "Ele avisa que o povo vai se desviar e ser espalhado (30:1). Mas promete que Deus o trará de volta e mudará o coração dele (30:3-6). Séculos depois, Jeremias fala de uma nova aliança, escrita no coração (Jeremias 31:31-33)."
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-josue",
+     "legenda": "Moisés anima Josué diante do povo.",
+     "ref": "31:7-8"
+    },
+    {
+     "tipo": "cena",
+     "de": "DEU-nebo",
+     "legenda": "Moisés vê a terra do alto do monte Nebo.",
+     "ref": "34:1-4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O último dia",
+     "itens": [
+      {
+       "ref": "34:1-4",
+       "titulo": "A visão",
+       "texto": "Do monte Nebo, Deus mostra a ele a terra inteira."
+      },
+      {
+       "ref": "34:5-6",
+       "titulo": "A morte",
+       "texto": "Ele morre ali, e Deus o sepulta. Ninguém sabe onde."
+      },
+      {
+       "ref": "34:7-8",
+       "titulo": "A idade e o luto",
+       "texto": "Tinha 120 anos, com a vista boa e forças. O povo chora trinta dias."
+      },
+      {
+       "ref": "34:9",
+       "titulo": "O próximo",
+       "texto": "Josué está cheio de espírito de sabedoria."
+      },
+      {
+       "ref": "34:10-12",
+       "titulo": "A homenagem",
+       "texto": "Nenhum profeta como ele, que falou com Deus face a face."
+      }
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "A terra que Moisés viu",
+     "area": [
+      33.9,
+      30.7,
+      37.2,
+      33.5
+     ],
+     "rotas": [],
+     "lugares": [
+      {
+       "nome": "Monte Nebo",
+       "em": [
+        35.73,
+        31.77
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Jericó",
+       "em": [
+        35.44,
+        31.87
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Gerizim e Ebal",
+       "em": [
+        35.27,
+        32.22
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Dã",
+       "em": [
+        35.65,
+        33.25
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Gileade",
+       "em": [
+        35.95,
+        32.3
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Neguebe (o sul)",
+       "em": [
+        34.85,
+        31.15
+       ],
+       "lado": "b"
+      }
+     ],
+     "nota": "Mapa simplificado. O Neguebe e Gileade são regiões, e o ponto marca só a posição aproximada. Do monte Nebo a Jericó são cerca de 30 km em linha reta. A lista do que Moisés viu está em 34:1-3."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Moisés entrou na terra?",
+     "paragrafos": [
+      "Em vida, não. Mas o Evangelho mostra Moisés num monte, ao lado de Elias, conversando com Jesus (Mateus 17:1-3). Judas também cita uma disputa sobre o corpo dele (Judas 1:9). A Bíblia não explica mais que isso."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O monte Nebo",
+     "texto": "Fica na Jordânia. Os cristãos marcam ali o lugar da visão de Moisés desde a segunda metade do século 4, quando construíram uma igreja no alto.",
+     "fontes": [
+      21
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Um altar no monte Ebal?",
+     "texto": "O arqueólogo Adam Zertal achou no Ebal uma construção de pedra e pensou no altar que Josué fez ali. Vários arqueólogos não concordam.",
+     "fontes": [
+      22
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
+     "livro": "DEU",
+     "parte": "temas",
+     "itens": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Personagens de Deuteronômio, no Panorama Bíblico",
+     "livro": "DEU",
+     "parte": "personagens",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Deuteronômio, no Panorama Bíblico",
+     "livro": "DEU",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/aprofundar/DEU",
+       "nome": "Deuteronômio, estudo aprofundado",
+       "texto": "As cinco páginas do livro."
+      },
+      {
+       "para": "/panorama/mapas/DEU",
+       "nome": "Mapa de Deuteronômio",
+       "texto": "O livro inteiro numa página."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte: que obra você está fazendo sabendo que outro vai terminar? Moisés preparou o povo e não entrou. Ore pelos que vão continuar o trabalho na igreja, dizendo os nomes."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que Moisés manda escolher?",
+       "resposta": "A vida (30:19)."
+      },
+      {
+       "pergunta": "De onde Moisés viu a terra?",
+       "resposta": "Do monte Nebo (34:1)."
+      },
+      {
+       "pergunta": "Quem levaria o povo para dentro da terra?",
+       "resposta": "Josué (31:7)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que este período ensina",
+   "objetivo": "juntar tudo, ver Jesus nesta história e preparar a aula.",
+   "livro": "EXO",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "1 Coríntios 10:11"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Cinco lições do caminho",
+     "itens": [
+      {
+       "ref": "3:7-8",
+       "titulo": "Deus vê e desce",
+       "texto": "Ele ouviu o clamor de escravos antes de qualquer obra deles."
+      },
+      {
+       "ref": "12:13",
+       "titulo": "A salvação vem pelo sangue",
+       "texto": "O cordeiro morreu, e a família viveu."
+      },
+      {
+       "ref": "20:2-3",
+       "titulo": "A lei vem depois da graça",
+       "texto": "Primeiro ele livra. Depois ensina a viver."
+      },
+      {
+       "ref": "Números 14:18-23",
+       "titulo": "O perdão é real, e a consequência também",
+       "texto": "Deus perdoou, e aquela geração não entrou."
+      },
+      {
+       "ref": "Deuteronômio 8:2-3",
+       "titulo": "O deserto ensina",
+       "texto": "Nem todo atraso é abandono."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Jesus e o Novo Testamento neste período",
+     "colunas": [
+      "Em Êxodo a Deuteronômio",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "EU SOU (3:14)",
+       "João 8:58",
+       "“Antes que Abraão existisse, eu sou”"
+      ],
+      [
+       "O cordeiro (12:5-7)",
+       "João 1:29",
+       "Jesus, o Cordeiro de Deus"
+      ],
+      [
+       "O mar (14:22)",
+       "1 Coríntios 10:1-2",
+       "Uma figura do batismo"
+      ],
+      [
+       "O maná (16:15)",
+       "João 6:32-35",
+       "Jesus, o pão da vida"
+      ],
+      [
+       "A rocha (17:6)",
+       "1 Coríntios 10:4",
+       "A pedra era Cristo"
+      ],
+      [
+       "A tenda (40:34)",
+       "João 1:14",
+       "Deus habitou entre nós"
+      ],
+      [
+       "O sumo sacerdote (Levítico 16:15)",
+       "Hebreus 9:11-12",
+       "Entrou uma vez por todas"
+      ],
+      [
+       "A serpente (Números 21:9)",
+       "João 3:14-15",
+       "O Filho do homem levantado"
+      ],
+      [
+       "O profeta (Deuteronômio 18:15)",
+       "Atos 3:22",
+       "Jesus, o profeta prometido"
+      ],
+      [
+       "Moisés, servo fiel (Números 12:7)",
+       "Hebreus 3:5-6",
+       "Cristo, fiel como Filho"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O batismo, a ceia e o deserto",
+     "paragrafos": [
+      "Paulo diz que todos passaram pelo mar, todos comeram o maná e todos beberam da rocha. Mesmo assim, a maioria não agradou a Deus (1 Coríntios 10:1-5). Estar no meio do povo não substitui a fé de cada um."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“O que foi mais difícil: sair de um hábito ou não voltar para ele?”"
+      },
+      {
+       "ref": "3:7-12",
+       "titulo": "Leia o chamado",
+       "texto": "Quem tomou a iniciativa?"
+      },
+      {
+       "ref": "12:21-28",
+       "titulo": "Leia a Páscoa",
+       "texto": "O que protegia a casa?"
+      },
+      {
+       "ref": "Números 13:30-33",
+       "titulo": "Leia os espias",
+       "texto": "Que gigantes a turma vê hoje?"
+      },
+      {
+       "ref": "Deuteronômio 30:19-20",
+       "titulo": "Feche com a escolha",
+       "texto": "O que é escolher a vida nesta semana? Ore com a turma."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "Deus ouve quem ninguém ouve. Ele livra primeiro e ensina depois. Reclamar encurta a memória. O Deus que guiou pelo deserto continua no meio do povo."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Muita coisa que se conta sobre o êxodo vem de filmes: Moisés e o faraó criados como irmãos, o nome do faraó, o mar aberto num instante. O texto não diz isso. O mar levou a noite inteira (14:21).",
+      "As leis deste período foram dadas a Israel, naquele tempo. Ao ensinar, pergunte sempre o que Jesus e os apóstolos disseram sobre elas, como em (Atos 15:19-20).",
+      "Não use as murmurações para calar quem sofre. Moisés também reclamou, e fez isso falando com Deus (Números 11:11-15)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E agora?",
+     "paragrafos": [
+      "Moisés morreu, e o povo está à beira do Jordão. Do outro lado estão Jericó e a promessa feita a Abraão. No próximo período, Josué ouve: “Esforça-te e sê valente” (Josué 1:6)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Segundo Paulo, para que servem estas histórias?",
+       "resposta": "De exemplo e aviso para nós (1 Coríntios 10:11)."
+      },
+      {
+       "pergunta": "Quem Paulo diz que era a pedra?",
+       "resposta": "Cristo (1 Coríntios 10:4)."
+      },
+      {
+       "pergunta": "O que veio primeiro, a libertação ou a lei?",
+       "resposta": "A libertação (20:2)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, The Exodus",
+   "url": "https://en.wikipedia.org/wiki/The_Exodus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Pi-Ramesses",
+   "url": "https://en.wikipedia.org/wiki/Pi-Ramesses"
+  },
+  {
+   "nome": "Wikipédia em inglês, Moses",
+   "url": "https://en.wikipedia.org/wiki/Moses"
+  },
+  {
+   "nome": "Wikipédia em inglês, Papyrus Brooklyn 35.1446",
+   "url": "https://en.wikipedia.org/wiki/Papyrus_Brooklyn_35.1446"
+  },
+  {
+   "nome": "Wikipédia em inglês, TT100 (túmulo de Rekhmire)",
+   "url": "https://en.wikipedia.org/wiki/TT100"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ipuwer Papyrus",
+   "url": "https://en.wikipedia.org/wiki/Ipuwer_Papyrus"
+  },
+  {
+   "nome": "Wikipédia em inglês, Yam Suph",
+   "url": "https://en.wikipedia.org/wiki/Yam_Suph"
+  },
+  {
+   "nome": "Wikipédia em inglês, Manna",
+   "url": "https://en.wikipedia.org/wiki/Manna"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ten Commandments",
+   "url": "https://en.wikipedia.org/wiki/Ten_Commandments"
+  },
+  {
+   "nome": "Wikipédia em inglês, 613 commandments",
+   "url": "https://en.wikipedia.org/wiki/613_commandments"
+  },
+  {
+   "nome": "Wikipédia em inglês, Code of Hammurabi",
+   "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+  },
+  {
+   "nome": "Wikipédia em inglês, Covenant Code",
+   "url": "https://en.wikipedia.org/wiki/Covenant_Code"
+  },
+  {
+   "nome": "Wikipédia em inglês, Biblical Mount Sinai",
+   "url": "https://en.wikipedia.org/wiki/Biblical_Mount_Sinai"
+  },
+  {
+   "nome": "Wikipédia em inglês, Golden calf",
+   "url": "https://en.wikipedia.org/wiki/Golden_calf"
+  },
+  {
+   "nome": "Wikipédia em inglês, Azazel",
+   "url": "https://en.wikipedia.org/wiki/Azazel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Shavuot",
+   "url": "https://en.wikipedia.org/wiki/Shavuot"
+  },
+  {
+   "nome": "Wikipédia em inglês, Rosh Hashanah",
+   "url": "https://en.wikipedia.org/wiki/Rosh_Hashanah"
+  },
+  {
+   "nome": "Wikipédia em inglês, Ketef Hinnom scrolls",
+   "url": "https://en.wikipedia.org/wiki/Ketef_Hinnom_scrolls"
+  },
+  {
+   "nome": "Wikipédia em inglês, Kadesh (biblical)",
+   "url": "https://en.wikipedia.org/wiki/Kadesh_(biblical)"
+  },
+  {
+   "nome": "Wikipédia em inglês, Deir Alla inscription",
+   "url": "https://en.wikipedia.org/wiki/Deir_Alla_inscription"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mount Nebo",
+   "url": "https://en.wikipedia.org/wiki/Mount_Nebo"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mount Ebal",
+   "url": "https://en.wikipedia.org/wiki/Mount_Ebal"
+  }
+ ]
+}

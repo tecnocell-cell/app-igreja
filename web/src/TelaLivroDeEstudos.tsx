@@ -78,6 +78,7 @@ const DO_LIVRO: ReadonlySet<string> = new Set(["ebook", "ebook-texto", "leitura"
 
 function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivro[]; livro: string; panorama?: Panorama | null; abrir: Abrir }) {
   // Os blocos comuns vão juntos, para que os de leitura fiquem lado a lado.
+  const botao = (r: string) => <button key={r} type="button" className="botao" onClick={() => abrir(r)}><Icone nome="biblia" /> {r}</button>;
   const grupos: BlocoDoLivro[][] = [];
   for (const b of blocos) {
     const ultimo = grupos.at(-1);
@@ -89,10 +90,11 @@ function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivr
     switch (b.tipo) {
       case "leitura":
         return (
-          <p key={k} className="livro-leitura">
+          <div key={k} className="livro-leitura">
             <strong>Leia primeiro na Bíblia:</strong>
-            {b.refs.map((r) => <button key={r} type="button" className="botao" onClick={() => abrir(r)}><Icone nome="biblia" /> {r}</button>)}
-          </p>
+            {b.refs.map(botao)}
+            {b.resto && <details><summary>Os outros capítulos deste trecho ({b.resto.length})</summary><div>{b.resto.map(botao)}</div></details>}
+          </div>
         );
       case "quadro": {
         const quadro = panorama?.quadros.find((q) => q.id === b.id);

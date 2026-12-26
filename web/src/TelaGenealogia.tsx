@@ -11,6 +11,19 @@ import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotaoImprimirTudo, ConteudoDoBlo
 
 const ENDERECO = "/panorama/genealogia";
 type Abrir = (referencia: string) => void;
+/** O que está escrito vem primeiro; o que é explicação vem depois, com esse nome. */
+const DOIS_NOMES_IGUAIS = [
+  { titulo: "O que está escrito", itens: [
+    "Mateus: Jeconias gerou Salatiel, Salatiel gerou Zorobabel, e Zorobabel gerou Abiúde (Mateus 1:12-13). Este ramo vem de Salomão (Mateus 1:6).",
+    "Lucas: Neri, Salatiel, Zorobabel e Ressa (Lucas 3:27). Este ramo vem de Natã (Lucas 3:31).",
+    "Os nomes são iguais, mas o pai de Salatiel e o filho de Zorobabel são outros.",
+  ] },
+  { titulo: "O que a Bíblia não diz", itens: [
+    "Se são pessoas diferentes com o mesmo nome. Nesse caso, os dois ramos não se juntam depois de Davi.",
+    "Ou se são as mesmas pessoas, ligadas às duas famílias. Nesse caso, os ramos se juntam em Salatiel e se separam depois de Zorobabel.",
+    "Também não diz que a lista de Lucas é de Maria. O texto traz “filho de José, [filho] de Eli” (Lucas 3:23). Ler ali a família de Maria é uma explicação. Veja a página 8.",
+  ] },
+];
 
 function Nomes({ arvore, ramo }: { arvore: Genealogia; ramo: Ramo }) {
   const pessoas = arvore.ramos[ramo];
@@ -20,7 +33,7 @@ function Nomes({ arvore, ramo }: { arvore: Genealogia; ramo: Ramo }) {
         <li key={p.id}>
           <Link to={`${ENDERECO}?p=${RAMOS[ramo].pagina}#${p.id}`} className={[p.chave && "na-luz", p.etiqueta && "so-em-uma"].filter(Boolean).join(" ") || undefined}>
             <span className="arvore-numero">{p.n}</span>
-            <span>{p.nome}{p.com && <small> e {p.com}</small>}</span>
+            <span>{p.nome}{p.com && <small> e {p.com}</small>}{p.filiacao && <small className="filiacao">{p.filiacao}</small>}</span>
           </Link>
         </li>
       ))}
@@ -28,7 +41,7 @@ function Nomes({ arvore, ramo }: { arvore: Genealogia; ramo: Ramo }) {
   );
 }
 
-function ArvoreInteira({ arvore }: { arvore: Genealogia }) {
+function ArvoreInteira({ arvore, abrir }: { arvore: Genealogia; abrir: Abrir }) {
   return (
     <section className="arvore" aria-label="A árvore inteira">
       <p className="arvore-legenda"><span className="na-luz">Nome em destaque</span> tem mais história. <span className="so-em-uma">Tracejado</span> falta em uma das listas: toque para ver.</p>
@@ -45,13 +58,22 @@ function ArvoreInteira({ arvore }: { arvore: Genealogia }) {
           <Nomes arvore={arvore} ramo="jose-exilio" />
         </section>
         <section className="de-maria">
-          <h3>Família de Maria <span>Lucas 3, pelo filho Natã</span></h3>
+          <h3>Família de Maria <span>Lucas 3, pelo filho Natã. Lucas não escreve o nome dela</span></h3>
           <h4>Até o exílio</h4>
           <Nomes arvore={arvore} ramo="maria-reis" />
           <h4>Do exílio a Maria</h4>
           <Nomes arvore={arvore} ramo="maria-exilio" />
         </section>
       </div>
+      <section className="arvore-aviso">
+        <h3>Salatiel e Zorobabel: os mesmos nomes nos dois ramos</h3>
+        {DOIS_NOMES_IGUAIS.map((d) => (
+          <div key={d.titulo}>
+            <h4>{d.titulo}</h4>
+            <ul>{d.itens.map((x) => <li key={x}><ComReferencias texto={x} abrir={abrir} /></li>)}</ul>
+          </div>
+        ))}
+      </section>
       <Link className="arvore-jesus" to={`${ENDERECO}?p=6#jesus`}><strong>Jesus</strong><span>Filho de Deus, Filho de Davi, Filho de Abraão</span></Link>
     </section>
   );
@@ -131,7 +153,7 @@ function BlocosDaArvore({ blocos, arvore, abrir }: { blocos: BlocoDaArvore[]; ar
     const b = grupo[0]!;
     switch (b.tipo) {
       case "arvore":
-        return <ArvoreInteira key={k} arvore={arvore} />;
+        return <ArvoreInteira key={k} arvore={arvore} abrir={abrir} />;
       case "pessoas":
         if (!b.ao_lado) return <Pessoas key={k} arvore={arvore} ramo={b.ramo} abrir={abrir} />;
         return <div key={k} className="aprofundar-dupla pessoas-dupla"><Pessoas arvore={arvore} ramo={b.ramo} abrir={abrir} /><Pessoas arvore={arvore} ramo={b.ao_lado} abrir={abrir} /></div>;

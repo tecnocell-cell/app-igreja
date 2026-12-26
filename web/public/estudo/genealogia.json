@@ -996,15 +996,17 @@
     "tambem": "Sealtiel",
     "texto": "Filho de Jeconias, nasceu na família levada para a Babilônia (1 Crônicas 3:17).",
     "n": 53,
-    "id": "salatiel-jose-exilio"
+    "id": "salatiel-jose-exilio",
+    "filiacao": "filho de Jeconias"
    },
    {
     "nome": "Zorobabel",
     "ref": "Mateus 1:12-13",
-    "texto": "Voltou da Babilônia com o povo (Esdras 2:2), refez o altar (Esdras 3:2) e começou a reconstruir o templo (Esdras 3:8). Era governador de Judá, não rei (Ageu 1:1). Deus prometeu fazer dele um anel de selar (Ageu 2:23).",
+    "texto": "Voltou da Babilônia com o povo (Esdras 2:2), refez o altar (Esdras 3:2) e começou a reconstruir o templo (Esdras 3:8). Era governador de Judá, não rei (Ageu 1:1). Deus prometeu fazer dele um anel de selar (Ageu 2:23). Crônicas dá os nomes de sete filhos e uma filha: Mesulão, Hananias, Selomite, Hasubá, Oel, Berequias, Hasadias e Jusabe-Hesede (1 Crônicas 3:19-20). Abiúde não está nessa lista, e a Bíblia não explica por quê.",
     "chave": true,
     "n": 54,
-    "id": "zorobabel-jose-exilio"
+    "id": "zorobabel-jose-exilio",
+    "filiacao": "pai de Abiúde"
    },
    {
     "nome": "Abiúde",
@@ -1073,17 +1075,19 @@
    {
     "nome": "Salatiel",
     "ref": "Lucas 3:27",
-    "texto": "Lucas o chama de filho de Neri (Lucas 3:27), e Mateus, de filho de Jeconias (Mateus 1:12). Veja a página 8.",
+    "texto": "Lucas o chama de filho de Neri (Lucas 3:27). O Salatiel de Mateus é filho de Jeconias (Mateus 1:12). A Bíblia não diz se são a mesma pessoa.",
     "n": 55,
-    "id": "salatiel-maria-exilio"
+    "id": "salatiel-maria-exilio",
+    "filiacao": "filho de Neri"
    },
    {
     "nome": "Zorobabel",
     "ref": "Lucas 3:27",
-    "texto": "O nome aparece nas duas listas. Se for a mesma pessoa, é o governador que voltou da Babilônia (Ageu 1:1). Depois dele, as listas se separam outra vez.",
+    "texto": "Filho de Salatiel e pai de Ressa (Lucas 3:27). Tem o mesmo nome do governador que voltou da Babilônia (Ageu 1:1), mas Lucas não diz se é ele. Ressa também não está entre os filhos do governador citados em Crônicas (1 Crônicas 3:19-20).",
     "chave": true,
     "n": 56,
-    "id": "zorobabel-maria-exilio"
+    "id": "zorobabel-maria-exilio",
+    "filiacao": "pai de Ressa"
    },
    {
     "nome": "Ressa",
@@ -1219,8 +1223,9 @@
      "tipo": "texto",
      "titulo": "Como ler a árvore",
      "paragrafos": [
-      "De Adão até Davi, a família é uma só. Depois de Davi, ela se divide em dois ramos. Mateus segue Salomão e chega a José. Lucas segue Natã, outro filho de Davi. O ramo de Natã está aqui como a família de Maria, que é uma leitura conhecida. A página 8 explica por quê.",
-      "O número ao lado de cada nome conta as gerações a partir de Adão, como estão escritas na Bíblia. Os nomes em destaque são os que têm mais história."
+      "De Adão até Davi, a família é uma só. Depois de Davi, ela se divide em dois ramos. Mateus segue Salomão e chega a José. Lucas segue Natã, outro filho de Davi. O ramo de Natã está aqui como a família de Maria, que é uma explicação conhecida. Lucas não escreve isso, e a página 8 conta os dois lados.",
+      "O número ao lado de cada nome conta as gerações a partir de Adão, como estão escritas na Bíblia. Os nomes em destaque são os que têm mais história.",
+      "Salatiel e Zorobabel aparecem nos dois ramos, porque estão em Mateus e em Lucas. O quadro abaixo da árvore separa o que está escrito do que é explicação."
      ]
     },
     {
@@ -1841,7 +1846,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "A palavra de Jeremias contra Jeconias",
-     "texto": "Deus disse que nenhum descendente de Jeconias, também chamado Conias, se sentaria no trono de Davi (Jeremias 22:24-30). Então como Jesus pode ser o Rei? Alguns respondem que Jesus não descende dele pelo sangue, porque José não o gerou. Outros lembram que Deus mudou a imagem no tempo de Zorobabel, da mesma família: ao avô disse que o arrancaria do dedo como um anel (Jeremias 22:24), e ao neto prometeu fazer dele um anel de selar (Ageu 2:23).",
+     "texto": "Jeremias disse a Jeconias, também chamado Conias: “nenhum homem de sua semente prosperará em se sentar sobre o trono de Davi, e em reinar em Judá” (Jeremias 22:30). Foi o que aconteceu: depois dele, a Bíblia não mostra nenhum descendente seu como rei. Zorobabel foi governador, não rei (Ageu 1:1). E Jesus? Mateus não diz que José o gerou (Mateus 1:16). Se o Salatiel de Lucas é outro, ou é filho de Neri pelo sangue, a palavra não alcança o ramo de Natã. Se é o mesmo filho de Jeconias, só essa resposta não basta. Alguns lembram então que Deus falou em arrancar Jeconias como um anel (Jeremias 22:24) e depois prometeu fazer de Zorobabel um anel de selar (Ageu 2:23). A Bíblia não escolhe uma dessas explicações. O que ela afirma é que Deus dá a Jesus o trono de Davi (Lucas 1:32-33).",
      "fontes": [
       1
      ]
@@ -1850,7 +1855,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Quem era o pai de Zorobabel?",
-     "texto": "Quase sempre ele é chamado de filho de Salatiel (Esdras 3:2). Uma lista de Crônicas diz que o pai era Pedaías, irmão de Salatiel (1 Crônicas 3:17-19). Alguns pensam num casamento com a viúva do irmão. Outros acham que o texto grego, que traz Salatiel, guarda a forma original. Também se discute se Salatiel e Zorobabel de Lucas são os mesmos de Mateus.",
+     "texto": "Quase sempre ele é chamado de filho de Salatiel (Esdras 3:2). Uma lista de Crônicas diz que o pai era Pedaías, irmão de Salatiel (1 Crônicas 3:17-19). Alguns pensam num casamento com a viúva do irmão. Outros acham que o texto grego, que traz Salatiel, guarda a forma original. Também se discute se o Salatiel e o Zorobabel de Lucas são os mesmos de Mateus, porque ali o pai de Salatiel é Neri (Lucas 3:27).",
      "fontes": [
       1
      ]

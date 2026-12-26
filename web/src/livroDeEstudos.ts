@@ -10,6 +10,7 @@ import type { BlocoDaArvore } from "./genealogia";
 export const CAPITULOS: readonly { id: string; /** Nome do período em `ordens.fatos`. */ parte: string; titulo: string; resumo: string; /** Os livros da Bíblia que levam a ele. */ livros: string[] }[] = [
   { id: "comecos", parte: "Começos", titulo: "Da criação a Babel", resumo: "Gênesis 1 a 11: a criação, a queda, o dilúvio e os povos.", livros: ["GEN"] },
   { id: "patriarcas", parte: "Patriarcas", titulo: "De Abraão a José", resumo: "Gênesis 12 a 50 e o livro de Jó: a família que recebeu a promessa.", livros: ["GEN", "JOB"] },
+  { id: "egito", parte: "Egito, êxodo e deserto", titulo: "Do Egito à beira do Jordão", resumo: "Êxodo, Levítico, Números e Deuteronômio: a libertação, a Lei, o tabernáculo e os quarenta anos no deserto.", livros: ["EXO", "LEV", "NUM", "DEU"] },
 ];
 
 export type BlocoDoLivro =
@@ -17,8 +18,8 @@ export type BlocoDoLivro =
   | Extract<BlocoDaArvore, { tipo: "ebook" }>
   /** Texto do material da igreja, buscado no servidor: aqui fica só o lugar dele. `itens` conta a partir de 0. */
   | { tipo: "ebook-texto"; titulo: string; livro: string; parte: "abertura" | "jesus" | "temas" | "personagens"; itens?: number[] }
-  /** O que ler na Bíblia antes da página. */
-  | { tipo: "leitura"; refs: string[] }
+  /** O que ler na Bíblia antes da página; `resto` são os outros capítulos do trecho. */
+  | { tipo: "leitura"; refs: string[]; resto?: string[] }
   /** Um quadro do panorama, pelo id. */
   | { tipo: "quadro"; id: string }
   | { tipo: "dias"; titulo: string; itens: { dia: number; de: string; texto: string; ref: string }[] }
