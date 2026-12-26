@@ -30,6 +30,7 @@ import { ModoPregacao } from "./ModoPregacao";
 import { PainelBiblia } from "./PainelBiblia";
 import { TelaAprofundar } from "./TelaAprofundar";
 import { TelaGenealogia } from "./TelaGenealogia";
+import { TelaDoCapitulo, TelaDoLivro } from "./TelaLivroDeEstudos";
 import { TelaMapa, TelaMapas } from "./TelaMapas";
 import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
@@ -101,6 +102,8 @@ function AppComConta() {
           <Route path="/panorama/mapas" element={<TelaMapas />} />
           <Route path="/panorama/mapas/:id" element={<RotaMapa />} />
           <Route path="/panorama/aprofundar/:id" element={<RotaAprofundar />} />
+          <Route path="/panorama/livro" element={<TelaDoLivro />} />
+          <Route path="/panorama/livro/:capitulo" element={<TelaDoCapitulo />} />
           <Route path="/panorama/genealogia" element={<TelaGenealogia />} />
           <Route path="/panorama/:etapa" element={<RotaEtapa />} />
           <Route path="/licao-da-semana" element={<TelaLicaoDaSemana />} />

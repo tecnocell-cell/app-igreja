@@ -432,6 +432,17 @@ regras do estudo aprofundado, e usa a mesma moldura de páginas (`FolhasDoEstudo
 interpretação: a página 8 diz isso, e a frase não pode sair. `web/test/genealogia.test.ts` tira os nomes de Lucas 3, Mateus 1 e
 1 Crônicas 3 da Bíblia do app e compara com a árvore. As páginas do e-book aparecem no fim quando o material está no servidor.
 
+### Livro de estudos
+
+`/panorama/livro` (`TelaLivroDeEstudos.tsx`, `livroDeEstudos.ts`) junta o e-book, os mapas e os estudos em um livro só, na ordem dos
+fatos. O índice segue `ordens.fatos` do `panorama.json`; um período só abre quando entra em `CAPITULOS`, com o arquivo em
+`web/public/estudo/livro/<id>.json`. As regras do texto são as do estudo aprofundado, e cada página diz de que livro são os números
+entre parênteses (`livro`).
+
+O texto e as páginas do e-book **não** ficam no repositório: os blocos `ebook` e `ebook-texto` só apontam para o material do servidor,
+e somem quando ele não está lá. `web/test/livroDeEstudos.test.ts` tem a lista do que cada período precisa aproveitar, para nada se
+perder na união; ao criar um capítulo, acrescente a lista dele.
+
 ## Histórico e séries
 
 A série é um nome na mensagem (`mensagens.serie`); a ordem vem das datas na agenda. O histórico é a própria agenda: o que

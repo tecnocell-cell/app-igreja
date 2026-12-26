@@ -98,7 +98,8 @@ function Pessoas({ arvore, ramo, abrir }: { arvore: Genealogia; ramo: Ramo; abri
   );
 }
 
-function PaginasDoEbook({ b, abrir }: { b: Extract<BlocoDaArvore, { tipo: "ebook" }>; abrir: Abrir }) {
+/** Páginas do material da igreja; sem ele no servidor, o bloco some. */
+export function PaginasDoEbook({ b, livro, abrir }: { b: Extract<BlocoDaArvore, { tipo: "ebook" }>; livro?: string; abrir: Abrir }) {
   const pdf = usePanoramaDoPdf();
   const todas = pdf ? Object.values(pdf.paginas).flat() : [];
   const paginas = b.paginas.flatMap((nome) => todas.find((p) => p.imagem === nome) ?? []);
@@ -106,7 +107,7 @@ function PaginasDoEbook({ b, abrir }: { b: Extract<BlocoDaArvore, { tipo: "ebook
   return (
     <section>
       <h3>{b.titulo}</h3>
-      <p><ComReferencias texto={b.texto} abrir={abrir} /></p>
+      <p><ComReferencias texto={b.texto} livro={livro} abrir={abrir} /></p>
       <div className="arvore-ebook">{paginas.map((p) => <ImagemDoEbook key={p.imagem} imagem={p} rotulo={`Página ${p.pagina} do Panorama Bíblico`} />)}</div>
     </section>
   );

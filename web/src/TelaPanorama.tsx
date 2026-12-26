@@ -7,6 +7,7 @@ import { EtapaGuiada, TelaoSepuder } from "./EtapaGuiada";
 import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
+import { ConviteDoLivro } from "./TelaLivroDeEstudos";
 import { ConviteDaArvore } from "./TelaGenealogia";
 import { CartaoDosMapas } from "./TelaMapas";
 import { carregarPanorama, comecoDoTrecho, corDaEtapa, nomeDaEtapa, sequencia, type Ordem, type Panorama as Dados } from "./panorama";
@@ -97,6 +98,7 @@ export function Panorama() {
         <p>A Bíblia inteira, do começo ao fim, com os temas de cada livro.</p>
       </header>
       <Avisos {...avisos} />
+      <ConviteDoLivro />
       <CartaoDosMapas />
       <ConviteDaArvore />
       {!dados && !avisos.falhou && <p className="discreto">Carregando…</p>}
@@ -347,6 +349,7 @@ export function TelaEtapa({ id }: { id: string }) {
               </>
             )}
           </div>
+          <ConviteDoLivro livro={etapa.livro ?? id} />
           <ConviteDaArvore livro={etapa.livro ?? id} />
           {plano && (
             <section className="concluir-etapa">

@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { livros, nomeDoLivro, type Capitulos } from "../src/biblia";
+import { CAPITULOS, type CapituloDoLivro } from "../src/livroDeEstudos";
+import { localDoTrecho, type Panorama } from "../src/panorama";
+import { separarTrechos } from "../src/referenciasDoPanorama";
+
+const publico = new URL("../public/", import.meta.url);
+const ler = <T>(caminho: string): T => JSON.parse(readFileSync(new URL(caminho, publico), "utf8"));
+const panorama = ler<Panorama>("biblia/panorama.json");
+
+/** O que cada período tem de aproveitar: quadros do app, páginas do e-book e itens dos textos dele. */
+const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; textos: string[]; cenas: string[] }> = {
+  // De Gênesis, as páginas 27 a 29 (tribos, Moriá e José) são do período dos patriarcas.
+  comecos: {
+    quadros: ["historia", "criacao", "arca", "nacoes", "adao"],
+    paginas: ["p21", "p22", "p24-topo", "p25", "p26"],
+    textos: ["GEN abertura", "GEN jesus", ...[0, 1, 2, 3, 4].map((i) => `GEN temas ${i}`), ...[0, 1, 2].map((i) => `GEN personagens ${i}`)],
+    cenas: ["GEN-luz", "GEN-jardim", "GEN-arca", "GEN-babel"],
+  },
+};
+
+function conferir(referencia: string) {
+  const local = localDoTrecho(referencia);
+  assert.ok(local, referencia);
+  const versos = ler<Capitulos>(`biblia/${local.livro}.json`)[local.capitulo - 1];
+  assert.ok(versos, referencia);
+  if (local.de) assert.ok(local.de <= versos.length, referencia);
+  if (local.ate && local.ate !== Infinity) assert.ok(local.ate >= local.de! && local.ate <= versos.length, referencia);
+}
+
+test("cada capítulo tem arquivo e é um período do panorama", () => {
+  assert.deepEqual(readdirSync(new URL("estudo/livro/", publico)).sort(), CAPITULOS.map((c) => `${c.id}.json`).sort());
+  for (const c of CAPITULOS) {
+    assert.ok(panorama.ordens.fatos.some((p) => p.titulo === c.parte), c.parte);
+    assert.ok(NADA_SE_PERDE[c.id], c.id);
+    for (const l of c.livros) assert.ok(livros.some((x) => x.id === l), l);
+  }
+});
+
+for (const { id, titulo } of CAPITULOS) {
+  const capitulo = ler<CapituloDoLivro>(`estudo/livro/${id}.json`);
+  const blocos = capitulo.paginas.flatMap((p) => p.blocos);
+
+  test(`${titulo}: nada do material se perdeu`, () => {
+    const usa = {
+      quadros: blocos.flatMap((b) => (b.tipo === "quadro" ? b.id : [])),
+      paginas: blocos.flatMap((b) => (b.tipo === "ebook" ? b.paginas : [])),
+      textos: blocos.flatMap((b) => (b.tipo !== "ebook-texto" ? [] : b.itens ? b.itens.map((i) => `${b.livro} ${b.parte} ${i}`) : `${b.livro} ${b.parte}`)),
+      cenas: blocos.flatMap((b) => (b.tipo === "cena" ? b.de : b.tipo === "dias" ? b.itens.map((i) => i.de) : [])),
+    };
+    for (const [tipo, lista] of Object.entries(NADA_SE_PERDE[id]!)) for (const item of lista) assert.ok(usa[tipo as keyof typeof usa].includes(item), `${tipo}: ${item}`);
+    for (const q of usa.quadros) assert.ok(panorama.quadros.some((x) => x.id === q), q);
+    for (const c of usa.cenas) assert.ok(existsSync(new URL(`estudo/cenas/${c}.svg`, publico)), c);
+  });
+
+  test(`${titulo}: referências que existem, perguntas em toda página e fontes em tudo que vem de fora da Bíblia`, () => {
+    const usadas = new Set<number>();
+    let total = 0;
+    for (const p of capitulo.paginas) {
+      assert.ok(livros.some((l) => l.id === p.livro) && p.objetivo, p.titulo);
+      assert.ok(p.blocos.some((b) => b.tipo === "perguntas"), p.titulo);
+      const percorrer = (x: unknown): void => {
+        if (typeof x === "string") for (const t of separarTrechos(x, p.livro)) { if (t.referencia) { conferir(t.referencia); total++; } }
+        if (Array.isArray(x)) x.forEach(percorrer);
+        else if (x && typeof x === "object") {
+          const o = x as Record<string, unknown>;
+          // Só números: "2:8-10". Nos trechos de vários capítulos, confere o começo e o fim.
+          if (typeof o.ref === "string" && /^\d/.test(o.ref)) {
+            const dois = /^(\d+:\d+)-(\d+:\d+)$/.exec(o.ref);
+            for (const r of dois ? [dois[1], dois[2]] : [o.ref]) conferir(`${nomeDoLivro(p.livro)} ${r}`);
+          }
+          if (o.tipo === "nota") {
+            if (o.marca !== "tradicao") assert.ok((o.fontes as number[] | undefined)?.length, String(o.titulo));
+            (o.fontes as number[] | undefined)?.forEach((f) => usadas.add(f));
+          }
+          Object.values(o).forEach(percorrer);
+        }
+      };
+      percorrer(p.blocos);
+      for (const b of p.blocos) if (b.tipo === "leitura") b.refs.forEach(conferir);
+    }
+    assert.ok(total > 100, String(total));
+    assert.deepEqual([...usadas].sort((a, b) => a - b), capitulo.fontes.map((_, i) => i + 1));
+  });
+}
+
+test("Da criação a Babel: as datas do dilúvio são as do texto e as leituras cobrem Gênesis 1 a 11", () => {
+  const { paginas } = ler<CapituloDoLivro>("estudo/livro/comecos.json");
+  const lidos = new Set(paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "leitura" ? b.refs.map((r) => localDoTrecho(r)!.capitulo) : []))));
+  assert.deepEqual([...lidos].sort((a, b) => a - b), Array.from({ length: 11 }, (_, i) => i + 1));
+  const bom = ler<Capitulos>("biblia/GEN.json")[0]!.filter((v) => /viu Deus .*(era|bo[am])/.test(v));
+  assert.equal(bom.length, 7);
+});

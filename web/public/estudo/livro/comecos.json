@@ -1,0 +1,1745 @@
+{
+ "paginas": [
+  {
+   "titulo": "Antes de abrir",
+   "objetivo": "saber o que este período conta, de onde vem a história e como estudar cada página.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "cena",
+     "de": "GEN-luz",
+     "legenda": "Deus disse: haja luz.",
+     "ref": "1:1-3"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O começo de tudo",
+     "paragrafos": [
+      "Os onze primeiros capítulos de Gênesis falam do mundo inteiro. Contam a criação, a queda, o primeiro assassinato, o dilúvio e a torre de Babel. No fim, a história chega a um homem só: Abrão (11:26).",
+      "Este capítulo do livro segue a ordem dos fatos. Só um trecho muda de lugar: a lista dos povos (10:1-32) vem antes de Babel na Bíblia, mas já fala de povos com línguas próprias (10:5). Por isso aqui ela aparece depois de Babel."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Como estudar cada página",
+     "itens": [
+      {
+       "titulo": "Leia primeiro na Bíblia",
+       "texto": "O botão do alto abre o trecho. Depois volte para cá."
+      },
+      {
+       "titulo": "Siga a história",
+       "texto": "O desenho e os passos mostram o que aconteceu, com a passagem de cada parte."
+      },
+      {
+       "titulo": "Veja o que vem de fora",
+       "texto": "As notas têm uma etiqueta: tradição, em debate ou fora da Bíblia. Assim ninguém confunde com o texto."
+      },
+      {
+       "titulo": "Responda às perguntas",
+       "texto": "Tente responder antes de abrir a resposta."
+      }
+     ]
+    },
+    {
+     "tipo": "linha",
+     "titulo": "O período em sete cenas",
+     "itens": [
+      {
+       "quando": "1",
+       "nome": "Deus cria os céus e a terra",
+       "ref": "1:1-2:3"
+      },
+      {
+       "quando": "2",
+       "nome": "O jardim no Éden",
+       "ref": "2:4-25"
+      },
+      {
+       "quando": "3",
+       "nome": "A desobediência e a saída do jardim",
+       "ref": "3:1-24"
+      },
+      {
+       "quando": "4",
+       "nome": "Caim mata Abel, e nasce Sete",
+       "ref": "4:1-26"
+      },
+      {
+       "quando": "5",
+       "nome": "O dilúvio",
+       "ref": "6:5-8:14"
+      },
+      {
+       "quando": "6",
+       "nome": "O pacto e o arco nas nuvens",
+       "ref": "8:15-9:17"
+      },
+      {
+       "quando": "7",
+       "nome": "Babel e os povos espalhados",
+       "ref": "10:1-11:9"
+      }
+     ],
+     "nota": "A Bíblia não dá uma data para estes fatos. O app também não: o e-book traz “4000 a.C.”, que vem da soma das idades, e as páginas 5 e 6 explicam por que essa soma não serve como data certa."
+    },
+    {
+     "tipo": "quadro",
+     "id": "historia"
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "Quem escreveu?",
+     "texto": "O texto de Gênesis não diz o nome do autor. A tradição judaica e a cristã ligam a Moisés os cinco primeiros livros da Bíblia."
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O que os estudiosos discutem",
+     "texto": "Muitos pesquisadores entendem que o livro reuniu relatos de épocas diferentes, e não concordam entre si sobre as datas. Outros defendem a origem em Moisés. Por isso, desconfie de quem dá uma data exata como certeza.",
+     "fontes": [
+      9
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Gênesis no Panorama Bíblico",
+     "livro": "GEN",
+     "parte": "abertura"
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "As páginas de abertura do Panorama Bíblico",
+     "texto": "Como o Antigo Testamento e os cinco primeiros livros se organizam.",
+     "paginas": [
+      "p21",
+      "p22"
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/mapas/GEN",
+       "nome": "Mapa de Gênesis",
+       "texto": "O livro inteiro numa página, com a rota e três perguntas para o grupo."
+      },
+      {
+       "para": "/panorama/aprofundar/GEN",
+       "nome": "Gênesis, estudo aprofundado",
+       "texto": "As cinco páginas do livro, até José no Egito."
+      },
+      {
+       "para": "/panorama/genealogia?p=2",
+       "nome": "Árvore genealógica de Jesus",
+       "texto": "As dez gerações de Adão a Noé, uma por uma."
+      }
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Do que falam os capítulos 1 a 11 de Gênesis?",
+       "resposta": "Do mundo inteiro: criação, queda, dilúvio e Babel."
+      },
+      {
+       "pergunta": "Por que aqui a lista dos povos vem depois de Babel?",
+       "resposta": "Porque ela já mostra os povos separados, cada um com a sua língua (10:5), e é Babel que conta como isso começou (11:9)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Deus cria o mundo",
+   "objetivo": "ver o que Deus fez em cada dia e o que o texto ensina sobre ele e sobre nós.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 1",
+      "Gênesis 2:1-3"
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 1:1"
+    },
+    {
+     "tipo": "dias",
+     "titulo": "Os sete dias",
+     "itens": [
+      {
+       "dia": 1,
+       "de": "GEN-luz",
+       "texto": "Deus faz a luz e a separa das trevas.",
+       "ref": "1:3-5"
+      },
+      {
+       "dia": 2,
+       "de": "GEN-dia-2",
+       "texto": "Deus separa as águas de baixo das águas de cima e chama a expansão de Céus.",
+       "ref": "1:6-8"
+      },
+      {
+       "dia": 3,
+       "de": "GEN-dia-3",
+       "texto": "Aparece a terra seca. Dela nascem a erva e as árvores de fruto.",
+       "ref": "1:9-13"
+      },
+      {
+       "dia": 4,
+       "de": "GEN-dia-4",
+       "texto": "O luminar maior para o dia, o menor para a noite, e as estrelas.",
+       "ref": "1:14-19"
+      },
+      {
+       "dia": 5,
+       "de": "GEN-dia-5",
+       "texto": "As criaturas do mar e as aves. Deus as abençoa.",
+       "ref": "1:20-23"
+      },
+      {
+       "dia": 6,
+       "de": "GEN-dia-6",
+       "texto": "Os animais da terra. Por último, o ser humano, homem e mulher, à imagem de Deus.",
+       "ref": "1:24-31"
+      },
+      {
+       "dia": 7,
+       "de": "GEN-dia-7",
+       "texto": "Deus repousa, abençoa o dia e o santifica.",
+       "ref": "2:1-3"
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Primeiro Deus forma, depois enche",
+     "colunas": [
+      "Forma os lugares",
+      "Enche cada um"
+     ],
+     "linhas": [
+      [
+       "Dia 1: luz e trevas (1:3-5)",
+       "Dia 4: sol, lua e estrelas (1:14-19)"
+      ],
+      [
+       "Dia 2: céu e águas (1:6-8)",
+       "Dia 5: aves e peixes (1:20-23)"
+      ],
+      [
+       "Dia 3: terra seca e plantas (1:9-13)",
+       "Dia 6: animais e ser humano (1:24-31)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As frases que se repetem",
+     "paragrafos": [
+      "“E disse Deus” abre cada obra: ele fala, e acontece. “E viu Deus que era bom”, ou quase igual, aparece sete vezes (1:4), (1:10), (1:12), (1:18), (1:21), (1:25), (1:31). Na última, o texto diz que era bom “em grande maneira”.",
+      "O sol e a lua nem recebem nome. São chamados de “luminar maior” e “luminar menor” (1:16). Os vizinhos de Israel adoravam os astros. Aqui eles são apenas obra de Deus, feitos para iluminar e marcar os tempos (1:14)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "À imagem de Deus",
+     "paragrafos": [
+      "Só do ser humano se diz que foi feito à imagem de Deus, e isso vale para o homem e para a mulher (1:27). Ele recebe uma bênção e uma responsabilidade: encher a terra e cuidar dela no lugar de Deus (1:28).",
+      "Depois do pecado, a Bíblia continua dizendo isso. É o motivo para não matar (9:6) e para não amaldiçoar ninguém (Tiago 3:9)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Os dias tinham 24 horas?",
+     "texto": "Os cristãos não pensam todos igual. Uns leem dias comuns, e lembram que o mandamento do sábado usa os seis dias como modelo (Êxodo 20:11). Outros veem os dias como um quadro bem arrumado, em dois grupos de três, para mostrar a ordem da criação. Todos esses leitores confessam o mesmo: foi Deus quem criou.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Outra história de criação",
+     "texto": "Os babilônios contavam a criação num poema chamado Enuma Elish. Há pontos parecidos, como as águas no começo. Mas ali o mundo surge de uma guerra entre deuses. Em Gênesis há um só Deus, que cria falando, sem lutar com ninguém.",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "criacao"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a criação",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      0
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "Os dias da criação no Panorama Bíblico",
+     "texto": "A segunda tabela desta página, a dos patriarcas, volta no próximo período.",
+     "paginas": [
+      "p24-topo"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dê a cada pessoa um dos dias e peça que leia o trecho em voz alta. A turma diz “bom!” toda vez que o texto disser que Deus viu que era bom. No fim, pergunte: o que muda no seu jeito de tratar as pessoas, se todas foram feitas à imagem de Deus?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Em que dia Deus fez o sol?",
+       "resposta": "No quarto (1:14-19). A luz já existia desde o primeiro (1:3)."
+      },
+      {
+       "pergunta": "O que só o ser humano recebeu?",
+       "resposta": "Ser feito à imagem de Deus (1:27)."
+      },
+      {
+       "pergunta": "Quantas vezes o capítulo 1 diz que era bom?",
+       "resposta": "Sete, a última com “bom em grande maneira” (1:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O jardim no Éden",
+   "objetivo": "olhar de perto o que Deus deu ao homem e à mulher antes da queda.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 2:4-25"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-jardim",
+     "legenda": "O jardim, com o rio que o regava.",
+     "ref": "2:8-10"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O mesmo começo, visto de perto",
+     "paragrafos": [
+      "O capítulo 1 mostra o mundo todo. O capítulo 2 chega perto e mostra o ser humano. Deus forma o homem do pó da terra e sopra nele o sopro de vida (2:7)."
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O que Deus deu",
+     "itens": [
+      {
+       "ref": "2:8-9",
+       "titulo": "Um lugar",
+       "texto": "Um jardim com toda árvore agradável à vista e boa para comer. No meio, a árvore da vida e a árvore do conhecimento do bem e do mal."
+      },
+      {
+       "ref": "2:15",
+       "titulo": "Um trabalho",
+       "texto": "Lavrar e guardar o jardim. O trabalho vem antes do pecado: não é castigo."
+      },
+      {
+       "ref": "2:16-17",
+       "titulo": "Um limite",
+       "texto": "Podia comer de toda árvore, menos de uma."
+      },
+      {
+       "ref": "2:18-23",
+       "titulo": "Uma companheira",
+       "texto": "“Não é bom que o homem esteja só.” Deus faz a mulher, e Adão a reconhece: osso dos meus ossos."
+      },
+      {
+       "ref": "2:24",
+       "titulo": "O casamento",
+       "texto": "Os dois deixam pai e mãe e se tornam uma só carne. Jesus cita essa passagem quando fala do casamento (Mateus 19:4-6)."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Os quatro rios",
+     "colunas": [
+      "Rio",
+      "O que o texto diz",
+      "Hoje"
+     ],
+     "linhas": [
+      [
+       "Pisom",
+       "Cerca a terra de Havilá, onde há ouro (2:11-12)",
+       "Não se sabe qual é"
+      ],
+      [
+       "Giom",
+       "Rodeia a terra de Cuxe (2:13)",
+       "Não se sabe qual é"
+      ],
+      [
+       "Tigre",
+       "Vai diante da Assíria (2:14)",
+       "Existe, corre no Iraque e na Turquia"
+      ],
+      [
+       "Eufrates",
+       "O texto só dá o nome (2:14)",
+       "Existe, corre na Turquia, na Síria e no Iraque"
+      ]
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Onde ficava o Éden?",
+     "texto": "Ninguém sabe. Como o texto cita o Tigre e o Eufrates, as sugestões mais comuns são o sul da Mesopotâmia, perto do golfo Pérsico, e a região da Armênia, onde nascem os dois rios. Nenhum lugar foi confirmado.",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Os dois nus, sem vergonha",
+     "paragrafos": [
+      "O capítulo termina com o homem e a mulher sem nada para esconder um do outro (2:25). Guarde essa frase: no capítulo seguinte, a primeira coisa que eles fazem depois de desobedecer é se cobrir (3:7)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Faça duas listas no quadro: “o que Deus deu” e “o que Deus proibiu”. A primeira fica comprida. A segunda tem um item só. Pergunte por que, tantas vezes, olhamos só para a segunda."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O trabalho é castigo pelo pecado?",
+       "resposta": "Não. Deus deu trabalho ao homem antes da queda (2:15). Depois dela, o trabalho ficou penoso (3:17-19)."
+      },
+      {
+       "pergunta": "Quais dos quatro rios conhecemos hoje?",
+       "resposta": "O Tigre e o Eufrates (2:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A queda",
+   "objetivo": "entender como o pecado entrou, o que ele quebrou e o que Deus prometeu.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 3"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-queda",
+     "legenda": "Vestidos por Deus, os dois saem. Querubins guardam o caminho.",
+     "ref": "3:21-24"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "3:1-5",
+       "titulo": "A serpente põe dúvida",
+       "texto": "Ela muda a palavra de Deus, depois a nega: “Não morrereis”."
+      },
+      {
+       "ref": "3:6",
+       "titulo": "Os dois comem",
+       "texto": "A mulher vê, deseja, toma e come. Dá ao marido, que estava com ela, e ele come."
+      },
+      {
+       "ref": "3:7-8",
+       "titulo": "Vergonha e medo",
+       "texto": "Eles se cobrem com folhas e se escondem de Deus."
+      },
+      {
+       "ref": "3:9",
+       "titulo": "Deus procura",
+       "texto": "A primeira pergunta de Deus depois do pecado é “Onde estás?”."
+      },
+      {
+       "ref": "3:12-13",
+       "titulo": "A culpa é do outro",
+       "texto": "O homem culpa a mulher e até Deus, que a deu a ele. A mulher culpa a serpente."
+      },
+      {
+       "ref": "3:14-19",
+       "titulo": "As consequências",
+       "texto": "A serpente e a terra são amaldiçoadas. Vêm a dor, o suor e a volta ao pó."
+      },
+      {
+       "ref": "3:21",
+       "titulo": "Deus os veste",
+       "texto": "Antes de mandá-los embora, Deus faz túnicas de peles para os dois."
+      },
+      {
+       "ref": "3:22-24",
+       "titulo": "Fora do jardim",
+       "texto": "O caminho da árvore da vida fica guardado."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "O que o pecado quebrou",
+     "colunas": [
+      "Entre",
+      "Antes",
+      "Depois"
+     ],
+     "linhas": [
+      [
+       "Pessoas e Deus",
+       "Deus fala com o homem e lhe dá tudo (2:16)",
+       "Medo e esconderijo (3:10)"
+      ],
+      [
+       "Marido e mulher",
+       "Uma só carne, sem vergonha (2:24-25)",
+       "Acusação e domínio (3:12), (3:16)"
+      ],
+      [
+       "Pessoas e a terra",
+       "Lavrar e guardar (2:15)",
+       "Espinhos e suor (3:18-19)"
+      ],
+      [
+       "Pessoas e a vida",
+       "A árvore da vida no jardim (2:9)",
+       "“Ao pó voltarás” (3:19)"
+      ]
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 3:15"
+    },
+    {
+     "tipo": "nota",
+     "marca": "tradicao",
+     "titulo": "A primeira boa notícia",
+     "texto": "Desde os primeiros séculos, muitos cristãos leem em Gênesis 3:15 o primeiro anúncio do Salvador, que venceria a serpente. É uma leitura de fé, feita à luz do Novo Testamento. O versículo em si fala da descendência da mulher, sem dizer um nome."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem era a serpente?",
+     "paragrafos": [
+      "Gênesis diz apenas que era um animal astuto que Deus havia feito (3:1). O Apocalipse chama o diabo de “a serpente antiga” (Apocalipse 12:9), e Paulo lembra que a serpente enganou Eva (2 Coríntios 11:3)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O que o texto não diz",
+     "paragrafos": [
+      "Não diz que o fruto era uma maçã (3:6). Não diz quanto tempo os dois viveram no jardim. E não põe a culpa só na mulher: o marido estava com ela (3:6), e Paulo fala do pecado de Adão (Romanos 5:12-14)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "adao"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre a queda",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      1
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Leia (3:9-13) com três vozes: Deus, o homem e a mulher. Pergunte: qual é a sua desculpa mais comum? Termine em (3:21): mesmo na hora do juízo, Deus cuidou deles."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Qual foi a primeira mentira da serpente?",
+       "resposta": "“Não morrereis” (3:4), o contrário do que Deus tinha dito (2:17)."
+      },
+      {
+       "pergunta": "Onde aparece a primeira promessa?",
+       "resposta": "Em (3:15): a descendência da mulher feriria a cabeça da serpente."
+      },
+      {
+       "pergunta": "O que Deus deu ao casal antes de saírem?",
+       "resposta": "Túnicas de peles (3:21)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Caim, Abel e Sete",
+   "objetivo": "ver o pecado crescer dentro de uma família e a fé continuar em outra.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 4",
+      "Gênesis 5"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-ofertas",
+     "legenda": "Caim traz do fruto da terra. Abel traz dos primeiros das ovelhas.",
+     "ref": "4:3-5"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "4:1-5",
+       "titulo": "Duas ofertas",
+       "texto": "Deus olha com agrado para Abel e para a oferta dele. Para Caim, não."
+      },
+      {
+       "ref": "4:6-7",
+       "titulo": "O aviso",
+       "texto": "Deus fala com Caim antes do crime: o pecado está à porta, mas tu deves dominá-lo."
+      },
+      {
+       "ref": "4:8",
+       "titulo": "O assassinato",
+       "texto": "Caim mata o irmão no campo."
+      },
+      {
+       "ref": "4:9-12",
+       "titulo": "A pergunta",
+       "texto": "“Onde está teu irmão?” Caim responde: “Sou eu guarda do meu irmão?”"
+      },
+      {
+       "ref": "4:13-16",
+       "titulo": "Castigo e proteção",
+       "texto": "Caim vira errante. Mesmo assim, Deus põe nele um sinal para que ninguém o mate."
+      },
+      {
+       "ref": "4:17-24",
+       "titulo": "A família de Caim",
+       "texto": "Surgem a cidade, a criação de gado, a música e o trabalho com metal. Surge também Lameque, que se gaba de matar."
+      },
+      {
+       "ref": "4:25-26",
+       "titulo": "Sete e Enos",
+       "texto": "Nasce outro filho no lugar de Abel. Nesse tempo os homens começam a invocar o nome do SENHOR."
+      }
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Duas famílias",
+     "colunas": [
+      "",
+      "Família de Caim",
+      "Família de Sete"
+     ],
+     "linhas": [
+      [
+       "Marca",
+       "Uma cidade com o nome do filho (4:17)",
+       "Invocar o nome do SENHOR (4:26)"
+      ],
+      [
+       "Um Lameque",
+       "Vinga-se setenta vezes sete (4:23-24)",
+       "Espera alívio e dá ao filho o nome de Noé (5:28-29)"
+      ],
+      [
+       "Um Enoque",
+       "Dá nome à cidade (4:17)",
+       "Anda com Deus, e Deus o leva (5:24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que Deus não aceitou a oferta de Caim?",
+     "paragrafos": [
+      "Gênesis não explica com todas as letras. Mostra que Abel trouxe dos primogênitos e da gordura, e que Caim trouxe do fruto da terra (4:3-4). O Novo Testamento responde olhando para a pessoa: Abel ofereceu pela fé (Hebreus 11:4), e as obras de Caim eram más (1 João 3:12)."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Que sinal Caim recebeu?",
+     "texto": "O texto não descreve. Pode ter sido uma marca nele ou um sinal dado por Deus. O que está claro é para que servia: proteger Caim, e não envergonhá-lo (4:15). Usar essa passagem contra qualquer povo ou cor de pele é torcer a Bíblia.",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "“E morreu”",
+     "paragrafos": [
+      "O capítulo 5 conta dez gerações, de Adão a Noé. Quase todas terminam do mesmo jeito: “e morreu”. Era o que Deus tinha avisado (2:17). Só com Enoque é diferente: ele andou com Deus, e Deus o levou (5:24)."
+     ]
+    },
+    {
+     "tipo": "barras",
+     "titulo": "De Adão a Noé, contando os anos do capítulo 5",
+     "unidade": "anos desde a criação de Adão",
+     "marca": {
+      "em": 1656,
+      "nome": "Dilúvio"
+     },
+     "itens": [
+      {
+       "nome": "Adão",
+       "de": 0,
+       "ate": 930
+      },
+      {
+       "nome": "Sete",
+       "de": 130,
+       "ate": 1042
+      },
+      {
+       "nome": "Enos",
+       "de": 235,
+       "ate": 1140
+      },
+      {
+       "nome": "Cainã",
+       "de": 325,
+       "ate": 1235
+      },
+      {
+       "nome": "Maalalel",
+       "de": 395,
+       "ate": 1290
+      },
+      {
+       "nome": "Jarede",
+       "de": 460,
+       "ate": 1422
+      },
+      {
+       "nome": "Enoque",
+       "de": 622,
+       "ate": 987
+      },
+      {
+       "nome": "Matusalém",
+       "de": 687,
+       "ate": 1656
+      },
+      {
+       "nome": "Lameque",
+       "de": 874,
+       "ate": 1651
+      },
+      {
+       "nome": "Noé",
+       "de": 1056,
+       "ate": 2006
+      }
+     ],
+     "nota": "O gráfico só soma os números do texto (cap. 5), (7:6) e (9:29). Manuscritos antigos, como a tradução grega, trazem alguns números diferentes. E muitos estudiosos pensam que listas assim podem pular gerações. Não use a soma para datar a criação."
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia?p=2",
+       "nome": "Conheça as dez gerações",
+       "texto": "Cada nome de Adão a Noé, com a idade e a passagem, na árvore genealógica de Jesus."
+      }
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Caim e Abel",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      2
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pare a leitura em (4:7), antes do crime. Pergunte: o que Caim ainda podia fazer? Depois leia (4:8). A raiva não era o fim da história. Ele teve um aviso."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Deus avisou Caim antes do crime?",
+       "resposta": "Sim (4:6-7)."
+      },
+      {
+       "pergunta": "Para que servia o sinal de Caim?",
+       "resposta": "Para que ninguém o matasse (4:15)."
+      },
+      {
+       "pergunta": "O que Enoque tem de diferente no capítulo 5?",
+       "resposta": "Dele não se diz “e morreu”: Deus o levou (5:24)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O dilúvio",
+   "objetivo": "seguir Noé da construção da arca até a terra seca, com as datas que o texto dá.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 6",
+      "Gênesis 7",
+      "Gênesis 8:1-14"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-construcao",
+     "legenda": "Noé fez tudo conforme Deus lhe mandou.",
+     "ref": "6:14-22"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Por que veio o dilúvio",
+     "paragrafos": [
+      "A maldade era muita, e os pensamentos eram maus o tempo todo (6:5). A terra estava cheia de violência (6:11). O texto diz que isso pesou no coração de Deus (6:6). Noé, porém, achou favor aos olhos do SENHOR (6:8)."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem foi salvo",
+     "paragrafos": [
+      "Oito pessoas: Noé, a mulher, os três filhos e as mulheres deles (7:13), (1 Pedro 3:20). De cada animal, um casal (6:19). Dos animais limpos e das aves, de sete em sete (7:2-3). Quem fechou a porta foi o SENHOR (7:16)."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "arca"
+    },
+    {
+     "tipo": "linha",
+     "titulo": "Um ano na arca, pelas datas do texto",
+     "itens": [
+      {
+       "quando": "17 do 2º mês, ano 600 de Noé",
+       "nome": "As águas começam",
+       "ref": "7:11"
+      },
+      {
+       "quando": "40 dias",
+       "nome": "A chuva",
+       "ref": "7:12"
+      },
+      {
+       "quando": "150 dias",
+       "nome": "As águas dominam a terra",
+       "ref": "7:24"
+      },
+      {
+       "quando": "17 do 7º mês",
+       "nome": "A arca repousa nos montes de Ararate",
+       "ref": "8:4"
+      },
+      {
+       "quando": "1º do 10º mês",
+       "nome": "Aparecem os cumes dos montes",
+       "ref": "8:5"
+      },
+      {
+       "quando": "Depois de 40 dias",
+       "nome": "Noé solta o corvo e a pomba",
+       "ref": "8:6-9"
+      },
+      {
+       "quando": "Mais 7 dias",
+       "nome": "A pomba volta com uma folha de oliveira",
+       "ref": "8:10-11"
+      },
+      {
+       "quando": "Mais 7 dias",
+       "nome": "A pomba não volta mais",
+       "ref": "8:12"
+      },
+      {
+       "quando": "1º do 1º mês, ano 601",
+       "nome": "As águas se enxugam",
+       "ref": "8:13"
+      },
+      {
+       "quando": "27 do 2º mês",
+       "nome": "A terra está seca",
+       "ref": "8:14"
+      }
+     ],
+     "nota": "Do começo ao fim, um ano e dez dias."
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-pomba",
+     "legenda": "A pomba volta com uma folha de oliveira no bico.",
+     "ref": "8:10-11"
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Quem eram os “filhos de Deus”?",
+     "texto": "O trecho (6:1-4) é um dos mais difíceis da Bíblia. As leituras mais conhecidas são três: anjos, já que Jó usa a mesma expressão para os seres diante de Deus (Jó 1:6); homens da família de Sete; ou reis e poderosos. O texto não resolve. Não vale brigar por isso.",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "O dilúvio cobriu o planeta inteiro?",
+     "texto": "O texto fala de “todos os montes altos” (7:19) e de toda criatura (7:21). Muitos cristãos entendem o mundo inteiro. Outros entendem o mundo que se conhecia então. A pesquisa geológica não encontrou sinal de uma inundação do planeta todo. Jesus e Pedro usam a história como aviso sério de juízo (Mateus 24:37-39), (2 Pedro 3:5-7).",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Já acharam a arca?",
+     "texto": "Não. Muita gente procurou, principalmente no leste da Turquia. O que foi examinado eram formações naturais. Desconfie de vídeos que anunciam a descoberta.",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Os montes de Ararate",
+     "texto": "A Bíblia fala de “montes”, no plural (8:4). É o nome de uma região, que os assírios chamavam de Urartu. A mesma terra aparece em 2 Reis 19:37. A ligação com o monte que hoje se chama Ararate se firmou na Idade Média.",
+     "fontes": [
+      6
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Outros povos também falavam de um dilúvio",
+     "texto": "Tabuinhas de barro da Mesopotâmia, como a de Gilgamesh, que está no Museu Britânico, contam de um homem salvo num barco. Essa cópia é do século 7 a.C., e a história é mais antiga. Há semelhanças com Gênesis e uma grande diferença: em Gênesis há um só Deus, e o motivo é a maldade e a violência humana (6:5).",
+     "fontes": [
+      8
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre o dilúvio",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      3
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "A arca no Panorama Bíblico",
+     "texto": "Dois cuidados. Com o côvado de 45 centímetros, 300 côvados dão 135 metros, e não 137. E o texto da Bíblia diz “montes de Ararate” (8:4), sem dizer qual deles. A comparação com o campo e o avião ajuda muito a turma a imaginar o tamanho.",
+     "paginas": [
+      "p26"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Marque no pátio ou na rua quantos passos dão 22 metros: era a largura da arca. O comprimento era seis vezes isso. Depois leia (6:22) e pergunte: quanto custa obedecer quando ninguém mais está obedecendo?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quantas pessoas estavam na arca?",
+       "resposta": "Oito (7:13), (1 Pedro 3:20)."
+      },
+      {
+       "pergunta": "Era só um casal de cada animal?",
+       "resposta": "De cada espécie, um casal (6:19). Dos limpos e das aves, de sete em sete (7:2-3)."
+      },
+      {
+       "pergunta": "Quanto tempo durou, do começo até a terra secar?",
+       "resposta": "Um ano e dez dias (7:11), (8:14)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O pacto e o recomeço",
+   "objetivo": "conhecer o pacto que Deus fez com toda criatura viva, e a falha que veio logo depois.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 8:15-22",
+      "Gênesis 9"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-altar",
+     "legenda": "Noé levanta um altar logo que sai da arca.",
+     "ref": "8:20-22"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "8:15-19",
+       "titulo": "A saída",
+       "texto": "Noé só sai quando Deus manda."
+      },
+      {
+       "ref": "8:20-22",
+       "titulo": "O altar",
+       "texto": "A primeira coisa que ele faz é oferecer sacrifício. Deus promete que as estações não vão parar."
+      },
+      {
+       "ref": "9:1-7",
+       "titulo": "Uma nova bênção",
+       "texto": "“Frutificai e multiplicai”, como no começo (1:28). A vida humana é protegida, porque a pessoa é imagem de Deus."
+      },
+      {
+       "ref": "9:8-11",
+       "titulo": "O pacto",
+       "texto": "Deus promete que não haverá outro dilúvio para destruir a terra."
+      },
+      {
+       "ref": "9:12-17",
+       "titulo": "O sinal",
+       "texto": "O arco nas nuvens. Deus diz que o verá e se lembrará do pacto."
+      },
+      {
+       "ref": "9:20-23",
+       "titulo": "A vinha e a tenda",
+       "texto": "Noé se embriaga. Cam vê a nudez do pai e conta. Sem e Jafé o cobrem sem olhar."
+      },
+      {
+       "ref": "9:24-27",
+       "titulo": "A maldição e as bênçãos",
+       "texto": "Noé amaldiçoa Canaã e bendiz o SENHOR, o Deus de Sem."
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-arca",
+     "legenda": "Depois do dilúvio, o arco nas nuvens.",
+     "ref": "9:12-17"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Um pacto sem condição",
+     "paragrafos": [
+      "Deus não pede nada em troca. O pacto é com Noé, com os que virão depois e com todos os animais (9:9-10). E ele sabe com quem está tratando: diz que o coração humano é mau desde a juventude (8:21). A paciência de Deus não depende de nós."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O problema continuou dentro da arca",
+     "paragrafos": [
+      "O dilúvio limpou a terra, mas não trocou o coração. O homem justo do capítulo 6 aparece caído na própria tenda (9:21). A Bíblia não esconde a falha dos seus heróis. O mundo precisava de mais do que um recomeço."
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Por que a maldição caiu sobre Canaã?",
+     "texto": "Quem errou foi Cam, mas Noé amaldiçoou Canaã, filho dele (9:25). O texto não explica o motivo, e essa pergunta é discutida há mais de dois mil anos.",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "Um texto usado para o mal",
+     "texto": "Durante séculos, houve quem usasse essa passagem para defender a escravidão dos africanos. Isso é falso. O texto não fala de cor de pele, e Cam não foi amaldiçoado. Paulo ensina que Deus fez de um só sangue todas as nações (Atos 17:26).",
+     "fontes": [
+      7
+     ]
+    },
+    {
+     "tipo": "verso",
+     "ref": "Gênesis 9:13"
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Pergunte quem já viu um arco no céu depois da chuva. Leia (9:16): Deus diz que ele mesmo olha para o arco. Peça que cada um conte uma promessa de Deus que o sustenta."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Com quem Deus fez o pacto do arco?",
+       "resposta": "Com Noé, com os descendentes dele e com toda criatura viva (9:9-10)."
+      },
+      {
+       "pergunta": "Quem foi amaldiçoado, Cam ou Canaã?",
+       "resposta": "Canaã (9:25)."
+      },
+      {
+       "pergunta": "O que Noé fez primeiro quando saiu?",
+       "resposta": "Um altar ao SENHOR (8:20)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "A torre de Babel",
+   "objetivo": "entender o que as pessoas queriam em Babel e por que Deus as espalhou.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 11:1-9"
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-babel",
+     "legenda": "A cidade e a torre feitas de tijolos.",
+     "ref": "11:3-4"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Passo a passo",
+     "itens": [
+      {
+       "ref": "11:1-2",
+       "titulo": "Um povo, uma língua",
+       "texto": "Todos moram juntos num vale, na terra de Sinear."
+      },
+      {
+       "ref": "11:3",
+       "titulo": "Tijolo e betume",
+       "texto": "Eles queimam tijolos, usados no lugar de pedra."
+      },
+      {
+       "ref": "11:4",
+       "titulo": "O plano",
+       "texto": "Uma cidade, uma torre alta e um nome para si, para não serem espalhados."
+      },
+      {
+       "ref": "11:5-7",
+       "titulo": "Deus desce",
+       "texto": "A torre ia chegar ao céu, mas Deus precisa descer para vê-la."
+      },
+      {
+       "ref": "11:8-9",
+       "titulo": "Espalhados",
+       "texto": "A língua é confundida, a obra para, e o povo se espalha por toda a terra."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Qual foi o erro?",
+     "paragrafos": [
+      "Deus tinha mandado encher a terra (9:1). Eles queriam o contrário: ficar juntos e não ser espalhados (11:4). E queriam fazer um nome para si. O texto não diz que tentaram invadir o céu nem fugir de outro dilúvio. Essas ideias vieram depois."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Babel e Abrão",
+     "colunas": [
+      "",
+      "Babel",
+      "Abrão"
+     ],
+     "linhas": [
+      [
+       "O nome",
+       "“Façamo-nos um nome” (11:4)",
+       "“Engrandecerei o teu nome” (12:2)"
+      ],
+      [
+       "O lugar",
+       "Ficar num vale (11:2)",
+       "Sair da sua terra (12:1)"
+      ],
+      [
+       "O resultado",
+       "Povos confundidos (11:9)",
+       "Bênção para todas as famílias (12:3)"
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "de": "GEN-espalhados",
+     "legenda": "As famílias partem, cada uma para um lado.",
+     "ref": "11:8"
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "As torres da Babilônia",
+     "texto": "A região de Sinear era cheia de templos altos em degraus, os zigurates, feitos de tijolo. O mais famoso ficava na Babilônia e se chamava Etemenanki. Um texto antigo lhe dá 91 metros, mas os estudiosos acham que era mais baixo. Alguns o ligam à torre de Babel. Não há prova.",
+     "fontes": [
+      10
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "historia",
+     "titulo": "O nome Babel",
+     "texto": "Para os babilônios, o nome da cidade queria dizer “porta de Deus”. Gênesis faz um jogo com a palavra hebraica que significa confundir (11:9). A cidade que se achava a porta do céu ficou lembrada pela confusão.",
+     "fontes": [
+      11
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De Babel a Pentecostes",
+     "paragrafos": [
+      "Em Atos 2, gente de muitas nações ouve as grandezas de Deus, cada um na sua língua (Atos 2:5-11). Deus não fez todos falarem igual: fez todos entenderem. No fim da Bíblia, a multidão diante do trono é de todas as nações e línguas (Apocalipse 7:9)."
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "O que o Panorama Bíblico diz sobre Babel",
+     "livro": "GEN",
+     "parte": "temas",
+     "itens": [
+      4
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Para a aula",
+     "paragrafos": [
+      "Dê a cada grupo a mesma tarefa simples, mas proíba as palavras. Depois de um minuto, leia (11:7-8). Pergunte: que “torre” construímos para o nosso próprio nome?"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "O que o povo de Babel queria?",
+       "resposta": "Fazer um nome para si e não ser espalhado (11:4)."
+      },
+      {
+       "pergunta": "O que Deus tinha mandado depois do dilúvio?",
+       "resposta": "Encher a terra (9:1)."
+      },
+      {
+       "pergunta": "Quem, no capítulo seguinte, recebe de Deus um grande nome?",
+       "resposta": "Abrão (12:2)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Os povos da terra",
+   "objetivo": "ver como os filhos de Noé deram origem aos povos que a Bíblia vai citar.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "leitura",
+     "refs": [
+      "Gênesis 10",
+      "Gênesis 11:10-32"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Uma lista que vale a pena",
+     "paragrafos": [
+      "Gênesis 10 parece só uma lista de nomes. Mas é ela que apresenta os povos do resto da Bíblia: Egito, Cuxe, Canaã, Assíria, filisteus. Todos vêm da mesma família. Nenhum povo é estranho para Deus."
+     ]
+    },
+    {
+     "tipo": "quadro",
+     "id": "nacoes"
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Nomes que você vai encontrar de novo",
+     "colunas": [
+      "Nome",
+      "Filho de",
+      "Povo ou lugar"
+     ],
+     "linhas": [
+      [
+       "Madai (10:2)",
+       "Jafé",
+       "Os medos"
+      ],
+      [
+       "Javã (10:2)",
+       "Jafé",
+       "Os gregos"
+      ],
+      [
+       "Cuxe (10:6)",
+       "Cam",
+       "A região ao sul do Egito"
+      ],
+      [
+       "Mizraim (10:6)",
+       "Cam",
+       "O Egito"
+      ],
+      [
+       "Canaã (10:15-19)",
+       "Cam",
+       "Os cananeus, entre eles jebuseus e amorreus"
+      ],
+      [
+       "Elão (10:22)",
+       "Sem",
+       "Os elamitas, no sudoeste do Irã"
+      ],
+      [
+       "Assur (10:22)",
+       "Sem",
+       "A Assíria"
+      ],
+      [
+       "Arã (10:22)",
+       "Sem",
+       "Os arameus, na Síria"
+      ]
+     ]
+    },
+    {
+     "tipo": "mapa",
+     "titulo": "Os lugares de Gênesis 1 a 11",
+     "area": [
+      22,
+      24,
+      54,
+      43
+     ],
+     "rotas": [
+      {
+       "nome": "Terá e a família: de Ur a Harã (11:31)",
+       "cor": "#a3271f",
+       "pontos": [
+        [
+         46.1,
+         30.96
+        ],
+        [
+         44.6,
+         32.3
+        ],
+        [
+         42.6,
+         33.9
+        ],
+        [
+         40.5,
+         35
+        ],
+        [
+         39.03,
+         36.87
+        ]
+       ]
+      }
+     ],
+     "lugares": [
+      {
+       "nome": "Montes de Ararate",
+       "em": [
+        44.0,
+        39.3
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Babel (Babilônia)",
+       "em": [
+        44.42,
+        32.54
+       ],
+       "lado": "e"
+      },
+      {
+       "nome": "Nínive",
+       "em": [
+        43.15,
+        36.36
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Ur",
+       "em": [
+        46.1,
+        30.96
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Harã",
+       "em": [
+        39.03,
+        36.87
+       ],
+       "lado": "c"
+      },
+      {
+       "nome": "Elão",
+       "em": [
+        48.26,
+        32.19
+       ],
+       "lado": "d"
+      },
+      {
+       "nome": "Egito",
+       "em": [
+        31.25,
+        29.85
+       ],
+       "lado": "b"
+      },
+      {
+       "nome": "Canaã",
+       "em": [
+        35.2,
+        31.8
+       ],
+       "lado": "e"
+      }
+     ],
+     "nota": "Os lugares são aproximados. O Éden não está no mapa porque ninguém sabe onde ficava. Sobre Ur, veja o estudo aprofundado de Gênesis: alguns preferem um lugar mais ao norte."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ninrode",
+     "paragrafos": [
+      "Neto de Cam, filho de Cuxe. É chamado de poderoso e de vigoroso caçador (10:8-9). O começo do reino dele foi Babel, na terra de Sinear (10:10). O texto não diz que foi ele quem mandou fazer a torre. Essa ligação é antiga, mas vem de fora da Bíblia."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "De Sem a Abrão",
+     "paragrafos": [
+      "Depois de Babel, a Bíblia deixa os outros povos e segue uma linha só, de Sem até Terá (11:10-26). Terá sai de Ur com Abrão, Sarai e Ló, para ir a Canaã, mas para em Harã (11:31). Sarai não podia ter filhos (11:30). É aí que Deus vai começar a cumprir a promessa."
+     ]
+    },
+    {
+     "tipo": "atalhos",
+     "itens": [
+      {
+       "para": "/panorama/genealogia?p=3",
+       "nome": "De Sem a Abraão, nome por nome",
+       "texto": "As gerações de Gênesis 11, com o gráfico das idades."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "marca": "debate",
+     "titulo": "Dá para saber de que povo veio cada nome?",
+     "texto": "De alguns, sim: Elão, Assur, Arã, Cuxe e Canaã deram nome a povos conhecidos. De outros, só há palpites, e os antigos já não concordavam entre si. A Bíblia também não divide a humanidade em raças: fala de famílias, línguas, terras e nações (10:31).",
+     "fontes": [
+      12
+     ]
+    },
+    {
+     "tipo": "ebook",
+     "titulo": "O repovoamento da terra no Panorama Bíblico",
+     "texto": "A página traz mais nomes e regiões. Leia com um cuidado: ligações como Magogue com os citas, Tiras com os trácios e Jafé com germanos e eslavos são sugestões de estudiosos, e não estão na Bíblia. E o amaldiçoado foi Canaã, não os povos africanos (9:25).",
+     "paginas": [
+      "p25"
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Quais são os três filhos de Noé?",
+       "resposta": "Sem, Cam e Jafé (10:1)."
+      },
+      {
+       "pergunta": "Que povo a Bíblia chama de Mizraim?",
+       "resposta": "O Egito, da família de Cam (10:6)."
+      },
+      {
+       "pergunta": "Onde a família de Terá parou?",
+       "resposta": "Em Harã, no caminho para Canaã (11:31)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "O que este período ensina",
+   "objetivo": "juntar tudo, ver Jesus nesta história e preparar a aula.",
+   "livro": "GEN",
+   "blocos": [
+    {
+     "tipo": "verso",
+     "ref": "Hebreus 11:3"
+    },
+    {
+     "tipo": "passos",
+     "titulo": "O caminho que se repete",
+     "itens": [
+      {
+       "titulo": "Deus dá",
+       "texto": "Um mundo bom, um jardim, um recomeço."
+      },
+      {
+       "titulo": "As pessoas estragam",
+       "texto": "No jardim (3:6), no campo (4:8), na terra toda (6:5), na tenda (9:21) e na torre (11:4)."
+      },
+      {
+       "titulo": "Deus julga",
+       "texto": "Ele não finge que o mal não existe."
+      },
+      {
+       "titulo": "Deus cuida",
+       "texto": "Veste o casal (3:21), protege Caim (4:15), salva Noé (8:1) e chama Abrão (12:1)."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "O fio da esperança",
+     "paragrafos": [
+      "A cada queda, uma família continua. De Adão vem Sete; de Sete, Noé; de Noé, Sem; de Sem, Abrão. É a mesma linha que chega a Jesus (Lucas 3:34-38). A promessa de (3:15) não se perdeu."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Jesus e o Novo Testamento neste período",
+     "colunas": [
+      "Em Gênesis",
+      "No Novo Testamento",
+      "O que é dito"
+     ],
+     "linhas": [
+      [
+       "A criação (1:1)",
+       "João 1:1-3",
+       "Tudo foi feito por meio da Palavra, que é Jesus"
+      ],
+      [
+       "O sétimo dia (2:2)",
+       "Hebreus 4:4-10",
+       "Ainda resta um repouso para o povo de Deus"
+      ],
+      [
+       "O casamento (2:24)",
+       "Mateus 19:4-6",
+       "Jesus o confirma"
+      ],
+      [
+       "Adão (3:6)",
+       "Romanos 5:12-19",
+       "Por um veio o pecado; por um só, Jesus, a justiça"
+      ],
+      [
+       "O sangue de Abel (4:10)",
+       "Hebreus 12:24",
+       "O sangue de Jesus fala coisas melhores"
+      ],
+      [
+       "Enoque (5:24)",
+       "Hebreus 11:5",
+       "Agradou a Deus e não viu a morte"
+      ],
+      [
+       "Noé (6:22)",
+       "Hebreus 11:7",
+       "Construiu a arca pela fé"
+      ],
+      [
+       "O dilúvio (7:23)",
+       "1 Pedro 3:20-21",
+       "A arca lembra o batismo"
+      ],
+      [
+       "A árvore da vida (3:24)",
+       "Apocalipse 22:1-2",
+       "Ela volta, aberta para as nações"
+      ]
+     ]
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Jesus em Gênesis, no Panorama Bíblico",
+     "livro": "GEN",
+     "parte": "jesus"
+    },
+    {
+     "tipo": "ebook-texto",
+     "titulo": "Personagens deste período, no Panorama Bíblico",
+     "livro": "GEN",
+     "parte": "personagens",
+     "itens": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "tipo": "passos",
+     "titulo": "Uma aula em cinco passos",
+     "itens": [
+      {
+       "titulo": "Abra com uma pergunta",
+       "texto": "“Por que o mundo é tão bonito e tão quebrado ao mesmo tempo?” Ouça duas ou três respostas."
+      },
+      {
+       "ref": "1:26-31",
+       "titulo": "Leia a criação",
+       "texto": "Destaque: à imagem de Deus, e tudo era bom."
+      },
+      {
+       "ref": "3:8-15",
+       "titulo": "Leia a queda",
+       "texto": "Mostre a pergunta de Deus e a promessa."
+      },
+      {
+       "ref": "6:5-8",
+       "titulo": "Leia sobre Noé",
+       "texto": "Marque o “porém”: Noé achou favor."
+      },
+      {
+       "ref": "12:1-3",
+       "titulo": "Feche com a promessa",
+       "texto": "O mundo espalhado de Babel vai ser abençoado por meio de uma família. Ore por outra nação."
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quatro frases para guardar",
+     "paragrafos": [
+      "Deus fez tudo bom. O pecado começa pequeno e cresce. Deus julga, mas procura e cuida. A história não termina em Babel: continua com uma promessa."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cuidados ao ensinar",
+     "paragrafos": [
+      "Separe sempre três coisas: o que está escrito, o que a tradição diz e o que se discute. Quando a Bíblia não conta, diga isso com calma: a data da criação, o lugar do Éden, o nome do fruto, o sinal de Caim.",
+      "E não use estes textos para diminuir ninguém. Eles dizem o contrário: toda pessoa é imagem de Deus (9:6)."
+     ]
+    },
+    {
+     "tipo": "perguntas",
+     "itens": [
+      {
+       "pergunta": "Que caminho se repete nos onze capítulos?",
+       "resposta": "Deus dá, as pessoas estragam, Deus julga e Deus cuida."
+      },
+      {
+       "pergunta": "Por qual filho de Noé a promessa continua?",
+       "resposta": "Por Sem (11:10-26), até Abrão e depois até Jesus (Lucas 3:34-36)."
+      },
+      {
+       "pergunta": "O que vem no próximo período?",
+       "resposta": "Deus chama Abrão e promete abençoar por ele todas as famílias da terra (12:1-3)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fontes": [
+  {
+   "nome": "Wikipédia em inglês, Genesis creation narrative",
+   "url": "https://en.wikipedia.org/wiki/Genesis_creation_narrative"
+  },
+  {
+   "nome": "Wikipédia em inglês, Garden of Eden",
+   "url": "https://en.wikipedia.org/wiki/Garden_of_Eden"
+  },
+  {
+   "nome": "Wikipédia em inglês, Curse and mark of Cain",
+   "url": "https://en.wikipedia.org/wiki/Curse_and_mark_of_Cain"
+  },
+  {
+   "nome": "Wikipédia em inglês, Sons of God",
+   "url": "https://en.wikipedia.org/wiki/Sons_of_God"
+  },
+  {
+   "nome": "Wikipédia em inglês, Noah’s Ark",
+   "url": "https://en.wikipedia.org/wiki/Noah%27s_Ark"
+  },
+  {
+   "nome": "Wikipédia em inglês, Mountains of Ararat",
+   "url": "https://en.wikipedia.org/wiki/Mountains_of_Ararat"
+  },
+  {
+   "nome": "Wikipédia em inglês, Curse of Ham",
+   "url": "https://en.wikipedia.org/wiki/Curse_of_Ham"
+  },
+  {
+   "nome": "Wikipédia em inglês, Gilgamesh flood myth (tabuinha K.3375 do Museu Britânico)",
+   "url": "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"
+  },
+  {
+   "nome": "Universidade Yale, curso aberto de Bíblia Hebraica, aula 5 (Gênesis e a crítica bíblica)",
+   "url": "https://oyc.yale.edu/node/1728"
+  },
+  {
+   "nome": "Wikipédia em inglês, Etemenanki",
+   "url": "https://en.wikipedia.org/wiki/Etemenanki"
+  },
+  {
+   "nome": "Wikipédia em inglês, Tower of Babel",
+   "url": "https://en.wikipedia.org/wiki/Tower_of_Babel"
+  },
+  {
+   "nome": "Wikipédia em inglês, Generations of Noah",
+   "url": "https://en.wikipedia.org/wiki/Generations_of_Noah"
+  }
+ ]
+}
