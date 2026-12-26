@@ -335,6 +335,13 @@
     },
     {
      "tipo": "texto",
+     "titulo": "O que a sabedoria dá",
+     "paragrafos": [
+      "O livro diz que os caminhos dela são agradáveis e cheios de paz (3:17). Ela é “uma árvore de vida” para quem a segura firme (3:18)."
+     ]
+    },
+    {
+     "tipo": "texto",
      "titulo": "A Sabedoria do capítulo 8 é Jesus?",
      "paragrafos": [
       "No poema, a Sabedoria fala como uma pessoa e diz que estava com Deus na criação (8:22-31). O texto não diz que ela é o Filho. Mas o Novo Testamento chama Cristo de “sabedoria de Deus” (1 Coríntios 1:24) e diz que nele estão todos os tesouros da sabedoria (Colossenses 2:3). O poema aponta, e Cristo cumpre."
@@ -447,6 +454,81 @@
      ]
     },
     {
+     "tipo": "tabela",
+     "titulo": "O que falamos",
+     "colunas": [
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Palavras podem ferir como espada ou curar como remédio",
+       "(12:18)"
+      ],
+      [
+       "Quem conta fofoca revela o segredo",
+       "(11:13)"
+      ],
+      [
+       "O difamador separa até grandes amigos",
+       "(16:28)"
+      ],
+      [
+       "Deus detesta a mentira e gosta da verdade",
+       "(12:22)"
+      ],
+      [
+       "Quem é prudente ignora o insulto",
+       "(12:16)"
+      ]
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Pais, filhos e amigos",
+     "colunas": [
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "O filho deve guardar o que o pai e a mãe ensinam",
+       "(6:20)"
+      ],
+      [
+       "Não desprezar a mãe quando ela envelhecer",
+       "(23:22)"
+      ],
+      [
+       "Quem ama o filho o corrige desde cedo",
+       "(13:24)"
+      ],
+      [
+       "O amigo de verdade diz o que dói ouvir",
+       "(27:6)"
+      ],
+      [
+       "Um amigo afia o outro, como ferro com ferro",
+       "(27:17)"
+      ],
+      [
+       "Há amigo mais chegado que irmão",
+       "(18:24)"
+      ],
+      [
+       "Não andar com quem se enfurece fácil",
+       "(22:24)"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Corrigir não é machucar",
+     "paragrafos": [
+      "Provérbios fala da “vara” na educação dos filhos (13:24), (29:15). O livro liga a correção ao amor e à sabedoria. Não use esses versículos para defender agressão. Paulo pede aos pais que não provoquem os filhos à ira (Efésios 6:4)."
+     ]
+    },
+    {
      "tipo": "cena",
      "de": "PRO-balanca",
      "legenda": "No mercado, o peso justo agrada ao SENHOR.",
@@ -457,6 +539,52 @@
      "titulo": "Negócio também é assunto de Deus",
      "paragrafos": [
       "Alguns vendedores usavam pesos falsos para enganar. O livro diz que Deus detesta isso (11:1; 20:10). Honestidade no caixa faz parte da vida com ele."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Trabalho, dinheiro e honestidade",
+     "colunas": [
+      "O que está escrito",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Quem planeja e se esforça tem fartura. O apressado empobrece",
+       "(21:5)"
+      ],
+      [
+       "O preguiçoso inventa desculpa: “Há um leão lá fora!”",
+       "(22:13)"
+      ],
+      [
+       "Quem toma emprestado fica servo de quem empresta",
+       "(22:7)"
+      ],
+      [
+       "Cuidado ao ser fiador da dívida de outra pessoa",
+       "(6:1-5), (22:26-27)"
+      ],
+      [
+       "Não se matar de trabalhar para ficar rico",
+       "(23:4)"
+      ],
+      [
+       "A ganância perturba a própria casa",
+       "(15:27)"
+      ],
+      [
+       "A alma generosa prospera",
+       "(11:25)"
+      ],
+      [
+       "A integridade guia. A falsidade destrói",
+       "(11:3)"
+      ],
+      [
+       "Os olhos do SENHOR veem os maus e os bons",
+       "(15:3)"
+      ]
      ]
     },
     {

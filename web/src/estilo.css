@@ -1983,6 +1983,10 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
   .aprofundar-folha .gravura img { max-height: 8cm; }
   .aprofundar-cena img { width: auto; max-width: 100%; max-height: 7.5cm; margin-inline: auto; }
   .aprofundar-folha :is(h2, h3, h4) { break-after: avoid; }
-  .aprofundar-folha :is(.aprofundar-passos > li, tr, figure, aside, blockquote, details, .aprofundar-linha) { break-inside: avoid; }
+  .aprofundar-folha :is(.aprofundar-passos > li, tr, figure, aside, blockquote, .aprofundar-perguntas details, .cartoes li, .aprofundar-linha) { break-inside: avoid; }
+  .aprofundar-tabela { overflow: visible; }
+  /* Em bloco, e não em grade: assim o título não fica sozinho no pé da folha. */
+  .aprofundar-folha section { display: block; }
+  .aprofundar-folha section > * + * { margin-top: 0.75rem; }
   .aprofundar-folha { print-color-adjust: exact; }
 }

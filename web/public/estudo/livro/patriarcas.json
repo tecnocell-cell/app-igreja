@@ -2149,6 +2149,42 @@
      "id": "amigos"
     },
     {
+     "tipo": "passos",
+     "titulo": "O meio do livro, capítulos 4 a 37",
+     "itens": [
+      {
+       "ref": "4:7-8",
+       "titulo": "A conta dos amigos",
+       "texto": "Para Elifaz, quem sofre está colhendo o que plantou."
+      },
+      {
+       "ref": "21:7-13",
+       "titulo": "Jó mostra que a conta não fecha",
+       "texto": "Há maus que vivem muito, crescem e passam bem."
+      },
+      {
+       "ref": "23:3-9",
+       "titulo": "Jó procura Deus",
+       "texto": "Ele quer chegar ao trono e apresentar a sua causa, mas não o vê em lugar nenhum."
+      },
+      {
+       "ref": "31:35",
+       "titulo": "Jó pede resposta",
+       "texto": "Ele termina a defesa pedindo que o Todo-Poderoso responda."
+      },
+      {
+       "ref": "32:2-4",
+       "titulo": "Eliú entra na conversa",
+       "texto": "O mais novo se ira com Jó, que se justificava, e com os amigos, que o condenaram sem ter resposta."
+      },
+      {
+       "ref": "33:14-19",
+       "titulo": "O que Eliú ensina",
+       "texto": "Deus fala de vários modos, até na dor, para afastar a pessoa do erro."
+      }
+     ]
+    },
+    {
      "tipo": "tabela",
      "titulo": "O que Jó diz a Deus",
      "colunas": [

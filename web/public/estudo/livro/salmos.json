@@ -673,6 +673,32 @@
      ]
     },
     {
+     "tipo": "tabela",
+     "titulo": "Quando Deus livrou",
+     "colunas": [
+      "O que o salmista diz",
+      "Onde ler"
+     ],
+     "linhas": [
+      [
+       "Os justos clamam, e o SENHOR ouve",
+       "(34:17)"
+      ],
+      [
+       "“O SENHOR é minha força e meu escudo”",
+       "(28:7)"
+      ],
+      [
+       "Escapamos como pássaro da armadilha",
+       "(124:7)"
+      ],
+      [
+       "O nosso socorro está no nome do SENHOR",
+       "(124:8)"
+      ]
+     ]
+    },
+    {
      "tipo": "verso",
      "ref": "Salmos 13:1-2"
     },
@@ -721,6 +747,13 @@
      "titulo": "Contra quem são esses salmos?",
      "paragrafos": [
       "Quem pede castigo entrega a causa a Deus e não faz a vingança com as próprias mãos. Jesus deu um passo a mais: amar os inimigos e orar por quem persegue (Mateus 5:44). O cristão pode contar a Deus toda a sua raiva e também pedir graça para perdoar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Deus vai julgar com justiça",
+     "paragrafos": [
+      "Às vezes parece que os maus vencem. O Salmo 37 responde: eles não vão durar, e quem espera no SENHOR herdará a terra (37:9). O Salmo 96 convida até a natureza a se alegrar, porque Deus vem julgar o mundo com justiça (96:11-13). O Salmo 98 diz o mesmo (98:7-9)."
      ]
     },
     {
@@ -961,6 +994,13 @@
      "titulo": "O pardal no templo",
      "paragrafos": [
       "O cantor tem inveja do pardal e da andorinha, que fazem ninho perto do altar (84:3). Para ele, um dia ali vale mais do que mil em outro lugar."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Perto de Deus para sempre",
+     "paragrafos": [
+      "Davi pede uma só coisa: morar na casa do SENHOR todos os dias da vida e contemplar a sua beleza (27:4). Em outro salmo, ele espera ver o rosto de Deus e ficar satisfeito (17:15)."
      ]
     },
     {
