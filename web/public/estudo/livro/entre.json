@@ -17,13 +17,7 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "Cristo em cada livro no e-book",
-     "texto": "Duas páginas mostram uma ligação para cada livro do Antigo Testamento.",
-     "paginas": [
-      "p150",
-      "p151"
-     ]
+     "tipo": "cristo"
     },
     {
      "tipo": "texto",
@@ -35,9 +29,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -98,18 +92,10 @@
      "id": "intertestamentario"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O período entre os Testamentos no e-book",
-     "texto": "O grego, a tradução, Roma e a revolta dos macabeus.",
-     "paginas": [
-      "p152"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -205,18 +191,10 @@
      "id": "grupos"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os grupos judaicos no e-book",
-     "texto": "Nove grupos, com o que cada um queria.",
-     "paginas": [
-      "p153"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -295,25 +273,16 @@
      "id": "canon"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Bíblia católica e protestante no e-book",
-     "texto": "Uma página conta a história. A outra apresenta os sete livros.",
-     "paginas": [
-      "p154",
-      "p155"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
        "Jerônimo traduziu a Bíblia perto de 450",
-       "A própria página diz 400 logo abaixo. O trabalho começou em 382"
+       "O trabalho começou em 382"
       ],
       [
        "A Septuaginta do ano 250 já tinha os livros a mais",
@@ -454,15 +423,6 @@
      "ref": "Mateus 28:19"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A Trindade no e-book",
-     "texto": "O escudo antigo, os versículos e os erros mais comuns.",
-     "paginas": [
-      "p156",
-      "p157"
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "A palavra e a verdade",
      "paragrafos": [
@@ -471,9 +431,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [

@@ -151,18 +151,10 @@
      "id": "reino-unido"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O reino unido no e-book",
-     "texto": "Esta página traz os três reis juntos e a história de Saul. Leia com a tabela que vem a seguir ao lado.",
-     "paginas": [
-      "p70"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -188,14 +180,12 @@
      "tipo": "texto",
      "titulo": "Atenção às datas",
      "paragrafos": [
-      "A Bíblia não usa a.C.. Ela dá a duração dos reinados: Davi reinou quarenta anos (2 Samuel 5:4) e Salomão também (1 Reis 11:42). As datas do quadro e do e-book são contas feitas a partir de outros povos. São aproximadas."
+      "A Bíblia não usa a.C.. Ela dá a duração dos reinados: Davi reinou quarenta anos (2 Samuel 5:4) e Salomão também (1 Reis 11:42). As datas do quadro são contas feitas a partir de outros povos. São aproximadas."
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Samuel no Panorama Bíblico",
-     "livro": "1SA",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1SA"
     },
     {
      "tipo": "atalhos",
@@ -387,15 +377,6 @@
      "texto": "Siló é identificada com Khirbet Seilun, 31 km ao norte de Jerusalém. As escavações mostram que ela foi destruída ou abandonada perto de 1050 a.C. Jeremias 7:12 lembra essa ruína.",
      "fontes": [
       2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      0
      ]
     },
     {
@@ -607,15 +588,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a arca",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -782,16 +754,6 @@
        "titulo": "A promessa",
        "texto": "Samuel não vai deixar de orar por eles."
       }
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o pedido de um rei e a escolha de Saul",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
      ]
     },
     {
@@ -1002,15 +964,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1185,18 +1138,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "Davi, Golias e Jesus no e-book",
-     "texto": "Esta página compara a vitória de Davi com a de Jesus.",
-     "paginas": [
-      "p64"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1336,15 +1281,6 @@
      "titulo": "O sinal das flechas",
      "paragrafos": [
       "Os dois combinam um código, para ninguém saber (20:20-22). A flecha passa além do rapaz: é perigo. Eles choram juntos e se despedem com a aliança: o SENHOR estaria entre os dois e entre os descendentes deles, para sempre (20:41-42). Davi vai cumprir isso com Mefibosete (2 Samuel 9:7)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Davi e Saul",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -1828,22 +1764,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim de Saul",
-     "livro": "1SA",
-     "parte": "temas",
-     "itens": [
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 1 Samuel, no Panorama Bíblico",
-     "livro": "1SA",
-     "parte": "jesus"
-    },
-    {
      "tipo": "cena",
      "de": "1SA-harpa",
      "legenda": "Davi toca harpa, e Saul encontra alívio.",
@@ -2093,10 +2013,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Samuel no Panorama Bíblico",
-     "livro": "2SA",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "2SA"
     },
     {
      "tipo": "texto",
@@ -2229,18 +2147,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "O reinado de Davi no e-book",
-     "texto": "Esta página resume a vida de Davi. Leia com a tabela ao lado.",
-     "paginas": [
-      "p71"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2252,16 +2162,6 @@
        "Datas do reinado",
        "A Bíblia dá a duração: sete anos e meio em Hebrom e trinta e três em Jerusalém (5:5)"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a subida de Davi e Jerusalém",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
      ]
     },
     {
@@ -2467,22 +2367,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a arca e a aliança",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 2 Samuel, no Panorama Bíblico",
-     "livro": "2SA",
-     "parte": "jesus"
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -2679,19 +2563,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Mefibosete",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "texto",
-     "titulo": "Ao ler o texto do e-book",
+     "titulo": "Uma palavra para usar com cuidado",
      "paragrafos": [
-      "Ele usa a palavra “aleijado”. A nossa Bíblia diz “coxo”. Hoje dizemos “pessoa com deficiência”. Numa aula, prefira essa forma."
+      "A nossa Bíblia diz “coxo”, e outras dizem “aleijado”. Hoje dizemos “pessoa com deficiência”. Numa aula, prefira essa forma."
      ]
     },
     {
@@ -2865,15 +2740,6 @@
      "titulo": "E em 1 Crônicas?",
      "paragrafos": [
       "O livro de Crônicas não conta este pecado. Diz só que Davi ficou em Jerusalém (1 Crônicas 20:1). Quem lia já conhecia Samuel. O autor escolheu mostrar Davi e o templo. A Bíblia tem os dois livros, e assim não esconde nada."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre este pecado",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -3178,15 +3044,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Absalão",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -3322,15 +3179,6 @@
      "titulo": "O lugar do templo",
      "paragrafos": [
       "A eira ficava no monte Moriá. Ali Salomão vai construir o templo (2 Crônicas 3:1). O lugar em que a praga parou virou o lugar do perdão."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o censo",
-     "livro": "2SA",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -3593,10 +3441,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Crônicas no Panorama Bíblico",
-     "livro": "1CH",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1CH"
     },
     {
      "tipo": "passos",
@@ -3734,16 +3580,6 @@
     {
      "tipo": "verso",
      "ref": "1 Crônicas 4:10"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as listas",
-     "livro": "1CH",
-     "parte": "temas",
-     "itens": [
-      0,
-      3
-     ]
     },
     {
      "tipo": "texto",
@@ -3954,23 +3790,6 @@
     {
      "tipo": "quadro",
      "id": "templo-planejado"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Davi, o culto e o templo",
-     "livro": "1CH",
-     "parte": "temas",
-     "itens": [
-      1,
-      2,
-      4
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 1 Crônicas, no Panorama Bíblico",
-     "livro": "1CH",
-     "parte": "jesus"
     },
     {
      "tipo": "cena",

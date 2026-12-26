@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Bloco, EstudoAprofundado, PaginaDoEstudo } from "./aprofundar";
 import { carregarArquivo } from "./biblia";
-import type { BlocoDaArvore } from "./genealogia";
 
 /**
- * O livro de estudos: o e-book, os mapas e os estudos do app juntos, na ordem dos fatos.
+ * O livro de estudos: os quadros, os mapas e os estudos do app juntos, na ordem dos fatos.
  * Os períodos são os de `ordens.fatos` do panorama; cada um tem um ou mais capítulos (public/estudo/livro).
  */
 export const CAPITULOS: readonly { id: string; /** Nome do período em `ordens.fatos`. */ parte: string; titulo: string; resumo: string; /** Os livros da Bíblia que levam a ele. */ livros: string[] }[] = [
@@ -43,9 +42,10 @@ export const CAPITULOS: readonly { id: string; /** Nome do período em `ordens.f
 export type BlocoDoLivro =
   /** `livro` quando os números sem nome do bloco são de outro livro que não o da página. */
   | (Bloco & { livro?: string })
-  | Extract<BlocoDaArvore, { tipo: "ebook" }>
-  /** Texto do material da igreja, buscado no servidor: aqui fica só o lugar dele. `itens` conta a partir de 0. */
-  | { tipo: "ebook-texto"; titulo: string; livro: string; parte: "abertura" | "jesus" | "temas" | "personagens"; itens?: number[] }
+  /** O livro da Bíblia em poucas palavras: autor, resumo, contexto e Jesus nele, do panorama. */
+  | { tipo: "visao"; livro: string }
+  /** O que cada livro do Antigo Testamento mostra de Jesus, do panorama. */
+  | { tipo: "cristo" }
   /** O que ler na Bíblia antes da página; `resto` são os outros capítulos do trecho. */
   | { tipo: "leitura"; refs: string[]; resto?: string[] }
   /** Um quadro do panorama, pelo id. */

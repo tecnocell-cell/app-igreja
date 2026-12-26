@@ -3,8 +3,6 @@ import { Link, useLocation, useNavigate, useNavigationType } from "react-router"
 import { guardarPlano, lerPlano } from "./acervo";
 import { textoDoErro, type Plano } from "./api";
 import { CreditoPanorama, FichaDoLivro, QuadroDoPanorama } from "./BlocosPanorama";
-import { EtapaGuiada, TelaoSepuder } from "./EtapaGuiada";
-import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { Dialogo, Icone } from "./componentes";
 import { dataCurta, dataLonga, hojeLocal, montarDatas, reordenarDatas } from "./cronograma";
 import { ConviteDoLivro } from "./TelaLivroDeEstudos";
@@ -71,7 +69,6 @@ function Avisos({ aviso, falhou, tentar }: { aviso: string; falhou: boolean; ten
 }
 
 export function Panorama() {
-  const pdf = usePanoramaDoPdf();
   const { dados, plano, salvar, ...avisos } = usePanorama();
   const [, setEscolha] = useState<Ordem>();
   const [montando, setMontando] = useState(false);
@@ -129,7 +126,7 @@ export function Panorama() {
             <summary>Como estudar o panorama</summary>
             <ol>
               <li><strong>Siga as etapas em ordem.</strong> O botão “{plano?.feitas.length ? "Continuar" : "Começar"}” sempre leva para a próxima que falta.</li>
-              <li><strong>Em cada etapa, faça os passos de cima para baixo:</strong> conheça o livro, entenda a história, veja as ilustrações e leia os trechos na Bíblia.</li>
+              <li><strong>Em cada etapa, vá de cima para baixo:</strong> conheça o livro, entenda a história, veja os quadros e leia os trechos na Bíblia.</li>
               <li><strong>No fim, marque como estudada.</strong> O app guarda onde você parou, em qualquer aparelho.</li>
               <li><strong>Quer um ritmo?</strong> Monte um cronograma: o app distribui as etapas pelos dias que você escolher.</li>
             </ol>
@@ -166,11 +163,8 @@ export function Panorama() {
                         <span>
                           <strong>{nomeDaEtapa(etapa)}{feita && <span className="so-leitor"> (estudada)</span>}</strong>
                           {id === proxima && <span className="etapa-aqui">{plano?.feitas.length ? "Continue daqui" : "Comece aqui"}</span>}
-                          {etapa.livro && !pdf && <span>{dados.livros[etapa.livro]!.tema}</span>}
-                          {temas.length > 0 && !pdf && <span className="etapa-temas">{temas.join(", ")}</span>}
-                          {etapa.livro && pdf?.livros[etapa.livro] && (
-                            <span className="etapa-temas">{pdf.livros[etapa.livro]!.temas.filter((t) => t.titulo).slice(0, 3).map((t) => t.titulo.replace(/\s*\([^)]*\)\s*$/, "")).join(", ")}</span>
-                          )}
+                          {etapa.livro && <span>{dados.livros[etapa.livro]!.tema}</span>}
+                          {temas.length > 0 && <span className="etapa-temas">{temas.join(", ")}</span>}
                         </span>
                         {data && <span className={data < hoje ? "etapa-data passou" : "etapa-data"}>{dataCurta(data)}</span>}
                       </Link>
@@ -261,9 +255,6 @@ const botoesDaEtapa = () => [...document.querySelectorAll<HTMLElement>(".etapa-t
 
 export function TelaEtapa({ id }: { id: string }) {
   const { dados, plano, salvar, ...avisos } = usePanorama();
-  const pdf = usePanoramaDoPdf();
-  // Com o e-book, as páginas dele tomam o lugar dos quadros escritos para o app; estes ficam só onde o e-book não tem ilustração.
-  const comPaginas = !!pdf?.paginas[id]?.length;
   const navegar = useNavigate();
   const voltou = useNavigationType() === "POP";
   const { key } = useLocation();
@@ -307,7 +298,7 @@ export function TelaEtapa({ id }: { id: string }) {
       {dados.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((livro) => (
         <li key={livro}>
           <button type="button" onClick={() => void navegar(`/panorama/${livro}`)}>
-            <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {pdf?.livros[livro]?.jesus || dados.livros[livro]!.cristo}
+            <strong>{nomeDaEtapa(dados.etapas[livro]!)}</strong> {dados.livros[livro]!.cristo}
           </button>
         </li>
       ))}
@@ -328,26 +319,9 @@ export function TelaEtapa({ id }: { id: string }) {
             <h1 className={etapa.livro ? "so-leitor" : "faixa faixa-nome"}>{nomeDaEtapa(etapa)}</h1>
           </header>
           <div className="estudo panorama">
-            {pdf === undefined && <p className="discreto">Carregando…</p>}
-            {pdf && (
-              <TelaoSepuder>
-                <EtapaGuiada
-                  id={id}
-                  livro={etapa.livro}
-                  pdf={pdf}
-                  abrir={abrir}
-                  extra={id === "cristo" ? { titulo: "Livro por livro", dica: "Toque num livro para abrir a etapa dele.", conteudo: cristoLivroALivro } : undefined}
-                  aprofundar={!comPaginas && etapa.quadros.length > 0 ? quadros : undefined}
-                />
-              </TelaoSepuder>
-            )}
-            {pdf === null && (
-              <>
-                {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
-                {id === "cristo" && <section><h3>Livro por livro</h3>{cristoLivroALivro}</section>}
-                {quadros}
-              </>
-            )}
+            {etapa.livro && <FichaDoLivro livro={etapa.livro} dados={dados.livros[etapa.livro]!} abrir={abrir} />}
+            {id === "cristo" && <section><h3>Livro por livro</h3>{cristoLivroALivro}</section>}
+            {quadros}
           </div>
           <ConviteDoLivro livro={etapa.livro ?? id} />
           <ConviteDaArvore livro={etapa.livro ?? id} />
@@ -356,7 +330,7 @@ export function TelaEtapa({ id }: { id: string }) {
               {feita ? (
                 <p>Você já estudou esta etapa.</p>
               ) : (
-                <p><strong>Terminou os passos?</strong> Marque a etapa como estudada{depois ? ` e siga para ${depois.nome}` : ""}.</p>
+                <p><strong>Terminou de estudar?</strong> Marque a etapa como estudada{depois ? ` e siga para ${depois.nome}` : ""}.</p>
               )}
               <div className="andamento-acoes">
                 {!feita && depois && (

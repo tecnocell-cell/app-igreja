@@ -224,19 +224,10 @@
      "id": "eusou"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os sete “Eu sou” no e-book",
-     "texto": "Cada frase, com o lugar e a promessa.",
-     "paginas": [
-      "p176",
-      "p177"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -782,28 +773,20 @@
      "id": "moedas"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As moedas dos Evangelhos no e-book",
-     "texto": "Fotos e valores aproximados.",
-     "paginas": [
-      "p185"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
-       "O denário está em Mateus 25:15",
+       "Mateus 25:15 fala de denários",
        "Ali são talentos. O denário como pagamento de um dia está em (20:2)"
       ],
       [
-       "Os valores em reais",
-       "São só para dar uma ideia, e envelhecem depressa. Prefira contar em dias de trabalho"
+       "Dá para dizer quanto valiam em reais",
+       "Só para dar uma ideia, porque o valor envelhece depressa. Prefira contar em dias de trabalho"
       ],
       [
        "O talento era uma moeda",
@@ -1021,19 +1004,10 @@
      "id": "paixao"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A semana da cruz no e-book",
-     "texto": "Os dias, os sinais e a ressurreição, com os versículos.",
-     "paginas": [
-      "p181",
-      "p182"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1447,18 +1421,10 @@
      "id": "apostolos"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O fim dos apóstolos no e-book",
-     "texto": "O que a Bíblia e a tradição contam de cada um.",
-     "paginas": [
-      "p184"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1481,18 +1447,10 @@
      "id": "oficios"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Sacerdote, profeta e rei no e-book",
-     "texto": "Três serviços do Antigo Testamento que se encontram em Jesus.",
-     "paginas": [
-      "p160"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1778,38 +1736,13 @@
      "livro": "MAR"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os últimos temas de Mateus no Panorama Bíblico",
-     "livro": "MAT",
-     "parte": "temas",
-     "itens": [
-      8,
-      9
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os últimos temas de Marcos no Panorama Bíblico",
-     "livro": "MAR",
-     "parte": "temas",
-     "itens": [
-      7,
-      8,
-      9
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
-      [
-       "A morte de Jesus vela o templo",
-       "O que está escrito é que o véu do templo se rasgou de cima a baixo (27:51)"
-      ],
       [
        "Marcos termina em 16:8",
        "A nossa Bíblia traz também de 16:9 a 16:20. Essa parte falta em algumas cópias muito antigas. Veja a nota “O fim do livro”, na página “Ele vive”"
@@ -2108,30 +2041,6 @@
       "Pedir em nome de Jesus (14:13) não é uma fórmula para conseguir qualquer coisa. É pedir de acordo com Jesus, para a glória do Pai."
      ],
      "livro": "JOH"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os últimos temas de Lucas no Panorama Bíblico",
-     "livro": "LUK",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os últimos temas de João no Panorama Bíblico",
-     "livro": "JOH",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5,
-      6
-     ]
     },
     {
      "tipo": "atalhos",

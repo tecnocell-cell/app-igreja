@@ -57,20 +57,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os livros proféticos no e-book",
-     "texto": "Três páginas apresentam os profetas maiores e menores.",
-     "paginas": [
-      "p107",
-      "p108",
-      "p121"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -342,18 +332,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "A fuga de Jonas no e-book",
-     "texto": "Um mapa com os dois caminhos: Nínive e Társis.",
-     "paginas": [
-      "p132"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -476,23 +458,15 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os tamanhos no e-book",
-     "texto": "Uma figura compara peixes e baleias com um homem.",
-     "paginas": [
-      "p133"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
-       "A página compara tubarões e baleias",
+       "O peixe de Jonas era uma baleia",
        "Está escrito só “um grande peixe”, que o SENHOR preparou (1:17). A Bíblia não diz a espécie nem o tamanho"
       ]
      ]
@@ -757,32 +731,8 @@
      "id": "jonas"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Jonas no Panorama Bíblico",
-     "livro": "JON",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Jonas",
-     "livro": "JON",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Jonas, no Panorama Bíblico",
-     "livro": "JON",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "JON"
     },
     {
      "tipo": "atalhos",
@@ -1366,32 +1316,14 @@
      "id": "visoes-amos"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Amós no Panorama Bíblico",
-     "livro": "AMO",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Amós",
-     "livro": "AMO",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
+     "tipo": "visao",
+     "livro": "AMO"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1544,12 +1476,6 @@
      "fontes": [
       7
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Amós, no Panorama Bíblico",
-     "livro": "AMO",
-     "parte": "jesus"
     },
     {
      "tipo": "atalhos",
@@ -1780,18 +1706,10 @@
      "id": "oseias"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Oseias e o evangelho no e-book",
-     "texto": "A página compara Oseias e Gômer com Deus e o povo.",
-     "paginas": [
-      "p123"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1800,7 +1718,7 @@
        "O texto não conta quantas vezes. Diz que ela era adúltera e amada por outro (3:1)"
       ],
       [
-       "Cumprido em nós: ídolos modernos, resgate e filiação",
+       "Oseias fala dos nossos ídolos de hoje",
        "É uma aplicação. O texto fala de Israel. O Novo Testamento aplica (1:10) e (2:23) aos que vieram dos povos (Romanos 9:24-26; 1 Pedro 2:10)"
       ]
      ]
@@ -2010,26 +1928,8 @@
      "ref": "Oseias 11:8"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Oseias no Panorama Bíblico",
-     "livro": "HOS",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Oseias",
-     "livro": "HOS",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
+     "tipo": "visao",
+     "livro": "HOS"
     },
     {
      "tipo": "perguntas",
@@ -2176,12 +2076,6 @@
      "fontes": [
       10
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Oseias, no Panorama Bíblico",
-     "livro": "HOS",
-     "parte": "jesus"
     },
     {
      "tipo": "atalhos",
@@ -2646,32 +2540,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Joel no Panorama Bíblico",
-     "livro": "JOE",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Joel",
-     "livro": "JOE",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Joel, no Panorama Bíblico",
-     "livro": "JOE",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "JOE"
     },
     {
      "tipo": "atalhos",
@@ -3296,32 +3166,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Miqueias no Panorama Bíblico",
-     "livro": "MIC",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Miqueias",
-     "livro": "MIC",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Miqueias, no Panorama Bíblico",
-     "livro": "MIC",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "MIC"
     },
     {
      "tipo": "atalhos",

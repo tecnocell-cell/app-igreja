@@ -160,15 +160,15 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
        "Lamentações foi escrito por Jeremias",
-       "O livro não diz quem escreveu. É uma tradição antiga, e a própria página diz isso no quadro do autor"
+       "O livro não diz quem escreveu. É uma tradição antiga"
       ],
       [
        "Lamentações aparece entre os profetas maiores",
@@ -465,32 +465,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Lamentações no Panorama Bíblico",
-     "livro": "LAM",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Lamentações",
-     "livro": "LAM",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Lamentações, no Panorama Bíblico",
-     "livro": "LAM",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "LAM"
     },
     {
      "tipo": "texto",
@@ -950,32 +926,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Obadias no Panorama Bíblico",
-     "livro": "OBA",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Obadias",
-     "livro": "OBA",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Obadias, no Panorama Bíblico",
-     "livro": "OBA",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "OBA"
     },
     {
      "tipo": "atalhos",
@@ -1532,14 +1484,6 @@
      "id": "coracao"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O coração novo no e-book",
-     "texto": "A página compara o coração de pedra e o coração de carne.",
-     "paginas": [
-      "p116"
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "O bom Pastor",
      "paragrafos": [
@@ -1783,32 +1727,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Ezequiel no Panorama Bíblico",
-     "livro": "EZE",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Ezequiel",
-     "livro": "EZE",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Ezequiel, no Panorama Bíblico",
-     "livro": "EZE",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "EZE"
     },
     {
      "tipo": "atalhos",
@@ -2033,18 +1953,10 @@
      "id": "estatua"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A estátua no e-book",
-     "texto": "Um desenho liga cada parte da estátua a um reino.",
-     "paginas": [
-      "p120"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2248,9 +2160,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2553,9 +2465,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2570,32 +2482,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Daniel no Panorama Bíblico",
-     "livro": "DAN",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Daniel",
-     "livro": "DAN",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Daniel, no Panorama Bíblico",
-     "livro": "DAN",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "DAN"
     },
     {
      "tipo": "atalhos",

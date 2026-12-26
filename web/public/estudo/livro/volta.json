@@ -799,32 +799,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Ageu no Panorama Bíblico",
-     "livro": "HAG",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Ageu",
-     "livro": "HAG",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Ageu, no Panorama Bíblico",
-     "livro": "HAG",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "HAG"
     },
     {
      "tipo": "texto",
@@ -1467,32 +1443,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Zacarias no Panorama Bíblico",
-     "livro": "ZEC",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Zacarias",
-     "livro": "ZEC",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Zacarias, no Panorama Bíblico",
-     "livro": "ZEC",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "ZEC"
     },
     {
      "tipo": "atalhos",
@@ -1654,9 +1606,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1981,9 +1933,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2256,36 +2208,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Ester no Panorama Bíblico",
-     "livro": "EST",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Ester",
-     "livro": "EST",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Ester, no Panorama Bíblico",
-     "livro": "EST",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "EST"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2555,31 +2485,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Esdras no Panorama Bíblico",
-     "livro": "EZR",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Esdras",
-     "livro": "EZR",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Esdras, no Panorama Bíblico",
-     "livro": "EZR",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "EZR"
     },
     {
      "tipo": "atalhos",
@@ -2892,18 +2799,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "As três fases da volta no e-book",
-     "texto": "Zorobabel, Esdras e Neemias, lado a lado.",
-     "paginas": [
-      "p89"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3347,34 +3246,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Neemias no Panorama Bíblico",
-     "livro": "NEH",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Neemias",
-     "livro": "NEH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Neemias, no Panorama Bíblico",
-     "livro": "NEH",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "NEH"
     },
     {
      "tipo": "atalhos",
@@ -3623,22 +3496,14 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os pecados do tempo de Malaquias no e-book",
-     "texto": "Seis acusações de Deus, com os versículos.",
-     "paginas": [
-      "p148"
-     ]
-    },
-    {
      "tipo": "quadro",
      "id": "malaquias"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3932,32 +3797,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Malaquias no Panorama Bíblico",
-     "livro": "MAL",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Malaquias",
-     "livro": "MAL",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Malaquias, no Panorama Bíblico",
-     "livro": "MAL",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "MAL"
     },
     {
      "tipo": "verso",
@@ -4003,24 +3844,14 @@
    "livro": "NEH",
    "blocos": [
     {
-     "tipo": "ebook",
-     "titulo": "A linha do tempo no e-book",
-     "texto": "Três páginas, da divisão do reino ao nascimento de Jesus.",
-     "paginas": [
-      "p90",
-      "p91",
-      "p92"
-     ]
-    },
-    {
      "tipo": "quadro",
      "id": "queda"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [

@@ -81,7 +81,7 @@
        "ref": "10:1-11:9"
       }
      ],
-     "nota": "A Bíblia não dá uma data para estes fatos. O app também não: o e-book traz “4000 a.C.”, que vem da soma das idades, e as páginas 5 e 6 explicam por que essa soma não serve como data certa."
+     "nota": "A Bíblia não dá uma data para estes fatos. O app também não. A data “4000 a.C.”, que muitos usam, vem da soma das idades. As páginas 5 e 6 explicam por que essa soma não serve como data certa."
     },
     {
      "tipo": "quadro",
@@ -103,19 +103,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Gênesis no Panorama Bíblico",
-     "livro": "GEN",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "As páginas de abertura do Panorama Bíblico",
-     "texto": "Como o Antigo Testamento e os cinco primeiros livros se organizam.",
-     "paginas": [
-      "p21",
-      "p22"
-     ]
+     "tipo": "visao",
+     "livro": "GEN"
     },
     {
      "tipo": "atalhos",
@@ -275,23 +264,6 @@
     {
      "tipo": "quadro",
      "id": "criacao"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a criação",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Os dias da criação no Panorama Bíblico",
-     "texto": "A segunda tabela desta página, a dos patriarcas, volta no próximo período.",
-     "paginas": [
-      "p24-topo"
-     ]
     },
     {
      "tipo": "texto",
@@ -566,15 +538,6 @@
      "id": "adao"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a queda",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -781,15 +744,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Caim e Abel",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -958,23 +912,6 @@
      "texto": "Tabuinhas de barro da Mesopotâmia, como a de Gilgamesh, que está no Museu Britânico, contam de um homem salvo num barco. Essa cópia é do século 7 a.C., e a história é mais antiga. Há semelhanças com Gênesis e uma grande diferença: em Gênesis há um só Deus, e o motivo é a maldade e a violência humana (6:5).",
      "fontes": [
       8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o dilúvio",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      3
-     ]
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "A arca no Panorama Bíblico",
-     "texto": "Dois cuidados. Com o côvado de 45 centímetros, 300 côvados dão 135 metros, e não 137. E o texto da Bíblia diz “montes de Ararate” (8:4), sem dizer qual deles. A comparação com o campo e o avião ajuda muito a turma a imaginar o tamanho.",
-     "paginas": [
-      "p26"
      ]
     },
     {
@@ -1243,15 +1180,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Babel",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1490,14 +1418,6 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "O repovoamento da terra no Panorama Bíblico",
-     "texto": "A página traz mais nomes e regiões. Leia com um cuidado: ligações como Magogue com os citas, Tiras com os trácios e Jafé com germanos e eslavos são sugestões de estudiosos, e não estão na Bíblia. E o amaldiçoado foi Canaã, não os povos africanos (9:25).",
-     "paginas": [
-      "p25"
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1608,23 +1528,6 @@
        "Apocalipse 22:1-2",
        "Ela volta, aberta para as nações"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Gênesis, no Panorama Bíblico",
-     "livro": "GEN",
-     "parte": "jesus"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Personagens deste período, no Panorama Bíblico",
-     "livro": "GEN",
-     "parte": "personagens",
-     "itens": [
-      0,
-      1,
-      2
      ]
     },
     {

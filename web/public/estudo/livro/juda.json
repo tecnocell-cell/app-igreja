@@ -90,15 +90,6 @@
      "id": "reformas"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Ezequias",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -502,24 +493,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Josias em 2 Reis",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Josias em 2 Crônicas",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -846,24 +819,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a queda de Jerusalém",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o exílio e Ciro",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1182,18 +1137,6 @@
       "Hoje, “lepra” tem tratamento e cura, e o nome usado na saúde é hanseníase. Cuide para que ninguém da turma seja tratado com preconceito."
      ],
      "livro": "2KI"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 2 Reis, no Panorama Bíblico",
-     "livro": "2KI",
-     "parte": "jesus"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 2 Crônicas, no Panorama Bíblico",
-     "livro": "2CH",
-     "parte": "jesus"
     },
     {
      "tipo": "texto",

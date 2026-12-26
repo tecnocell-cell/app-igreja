@@ -129,23 +129,15 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "O ciclo e a lista dos juízes",
-     "texto": "Esta página do e-book traz o ciclo do livro, os doze juízes e uma frase sobre cada um. Leia junto com a tabela que vem a seguir.",
-     "paginas": [
-      "p59"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler a página do e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que a página diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
-       "Anos de comando de Otniel, Eúde, Débora e Gideão",
+       "Otniel, Eúde, Débora e Gideão governaram por quarenta ou oitenta anos",
        "São os anos em que a terra repousou (3:11,30; 5:31; 8:28)"
       ],
       [
@@ -290,7 +282,7 @@
      "titulo": "Como juntar esses números?",
      "paragrafos": [
       "Os 480 anos de (1 Reis 6:1) incluem o deserto, Josué, os juízes, Saul e Davi. Os 410 anos de Juízes, um depois do outro, quase não cabem ali. Por isso muita gente entende que alguns juízes viveram ao mesmo tempo, cada um na sua região. É uma conclusão, e não uma frase da Bíblia.",
-      "O e-book põe o período entre 1380 e 1050 a.C. A Bíblia não dá essas datas."
+      "Muitos põem o período entre 1380 e 1050 a.C. A Bíblia não dá essas datas."
      ]
     },
     {
@@ -306,7 +298,7 @@
      "tipo": "nota",
      "marca": "tradicao",
      "titulo": "E Samuel, foi ele?",
-     "texto": "O e-book lembra que a tradição judaica dá o livro a Samuel. O próprio livro não traz nome de autor."
+     "texto": "A tradição judaica dá o livro a Samuel. O próprio livro não traz nome de autor."
     },
     {
      "tipo": "nota",
@@ -318,16 +310,15 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Juízes no Panorama Bíblico",
-     "livro": "JDG",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "JDG"
     },
     {
      "tipo": "texto",
-     "titulo": "Ao ler o texto do e-book",
+     "titulo": "Dois detalhes",
      "paragrafos": [
-      "Otoniel e Otniel são a mesma pessoa. O e-book fala em cerca de 300 anos, número que lembra a fala de Jefté (11:26)."
+      "Otoniel e Otniel são a mesma pessoa. Muda só o jeito de escrever o nome.",
+      "Jefté fala em trezentos anos de Israel naquela terra (11:26)."
      ]
     },
     {
@@ -551,15 +542,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -705,15 +687,6 @@
      "texto": "Anate era o nome de uma deusa de Canaã. Alguns estudiosos pensam que “filho de Anate” era um título de guerreiro, porque a expressão aparece em pontas de flecha antigas. Também pode ser só o nome do pai. O livro não explica.",
      "fontes": [
       4
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o ciclo e Otniel",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      1
      ]
     },
     {
@@ -956,15 +929,6 @@
      "texto": "Quase todas as Bíblias entendem que Lapidote era o marido dela (4:4). Como a palavra hebraica lembra “tochas”, alguns leem “mulher de fogo”.",
      "fontes": [
       5
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Eúde e Débora",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      2
      ]
     },
     {
@@ -1379,15 +1343,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Gideão",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      3
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1524,15 +1479,6 @@
      "texto": "As escavações em Siquém acharam um templo muito grande, com paredes de uns cinco metros de largura, do tipo fortaleza, com torre. Ele foi construído muito antes de Abimeleque. O capítulo 9 fala de uma torre e da fortaleza de um templo naquela cidade (9:46).",
      "fontes": [
       8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Abimeleque",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -1709,15 +1655,6 @@
      "titulo": "Mais três juízes",
      "paragrafos": [
       "Ibsã julgou 7 anos, Elom, 10, e Abdom, 8 (12:8-15). O livro fala dos filhos, dos jumentos e da sepultura."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Jefté",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -2156,15 +2093,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Sansão",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -2599,15 +2527,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
-     "livro": "JDG",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2783,12 +2702,6 @@
      "paragrafos": [
       "Isaías lembra a vitória de Gideão, “como no dia dos midianitas” (Isaías 9:4). Dois versículos depois, fala do menino que nos nasceu, o Príncipe da Paz (Isaías 9:6). É a própria Bíblia que põe os dois juntos."
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Juízes, no Panorama Bíblico",
-     "livro": "JDG",
-     "parte": "jesus"
     },
     {
      "tipo": "passos",
@@ -3154,21 +3067,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Rute no Panorama Bíblico",
-     "livro": "RUT",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre os capítulos 1 e 2",
-     "livro": "RUT",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
+     "tipo": "visao",
+     "livro": "RUT"
     },
     {
      "tipo": "texto",
@@ -3325,7 +3225,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Era a lei do levirato?",
-     "texto": "O e-book usa esse nome. A lei de (Deuteronômio 25:5-10) falava do irmão do morto, que morava junto. Boaz era parente, e não irmão. E ali era a viúva quem tirava o sapato do cunhado. Aqui, o próprio parente tira o seu, para fechar o negócio (4:7-8). As duas ideias se parecem, e os estudiosos discutem como se ligam. O livro mostra Boaz juntando a terra e o casamento (4:5,10).",
+     "texto": "Muitos usam esse nome. A lei de (Deuteronômio 25:5-10) falava do irmão do morto, que morava junto. Boaz era parente, e não irmão. E ali era a viúva quem tirava o sapato do cunhado. Aqui, o próprio parente tira o seu, para fechar o negócio (4:7-8). As duas ideias se parecem, e os estudiosos discutem como se ligam. O livro mostra Boaz juntando a terra e o casamento (4:5,10).",
      "fontes": [
       18,
       19
@@ -3434,22 +3334,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre os capítulos 3 e 4",
-     "livro": "RUT",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "texto",
-     "titulo": "Ao ler o texto do e-book",
+     "titulo": "Boaz e Cristo",
      "paragrafos": [
-      "Ele diz que Boaz é um tipo de Cristo. É uma comparação que muitos cristãos fazem. O Novo Testamento fala de Cristo como quem nos resgatou (Tito 2:14), mas não cita Boaz para isso."
+      "Muitos cristãos comparam Boaz com Cristo. O Novo Testamento fala de Cristo como quem nos resgatou (Tito 2:14), mas não cita Boaz para isso."
      ]
     },
     {
@@ -3636,12 +3524,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Rute, no Panorama Bíblico",
-     "livro": "RUT",
-     "parte": "jesus"
-    },
-    {
      "tipo": "nota",
      "marca": "tradicao",
      "titulo": "Quem escreveu?",
@@ -3661,9 +3543,9 @@
     },
     {
      "tipo": "texto",
-     "titulo": "As datas do e-book",
+     "titulo": "Quando foi?",
      "paragrafos": [
-      "O e-book põe a história entre 1150 e 1100 a.C. O livro diz só “nos dias que governavam os juízes” (1:1)."
+      "O livro diz só “nos dias que governavam os juízes” (1:1). Os anos que aparecem em outros materiais são contas aproximadas."
      ]
     },
     {

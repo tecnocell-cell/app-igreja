@@ -121,14 +121,6 @@
      "id": "moises"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A vida de Moisés no Panorama Bíblico",
-     "texto": "Êxodo não diz a idade de Moisés quando ele fugiu. Os quarenta anos vêm de Estêvão (Atos 7:23), e os oitenta, do próprio Êxodo (7:7). A conversa da transfiguração, citada no fim, está em (Lucas 9:30-31).",
-     "paginas": [
-      "p40"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Quando foi a saída do Egito?",
@@ -142,7 +134,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Quatrocentos e trinta anos: contados de onde?",
-     "texto": "Êxodo diz que o povo habitou no Egito 430 anos (12:40). Paulo conta 430 anos da promessa até a Lei (Gálatas 3:17). Por isso, alguns começam a conta em Abraão, e o tempo no Egito fica mais curto. As datas do e-book, como 1446 a.C. para a saída, usam os 430 anos inteiros no Egito e os 480 de (1 Reis 6:1).",
+     "texto": "Êxodo diz que o povo habitou no Egito 430 anos (12:40). Paulo conta 430 anos da promessa até a Lei (Gálatas 3:17). Por isso, alguns começam a conta em Abraão, e o tempo no Egito fica mais curto. As datas mais conhecidas, como 1446 a.C. para a saída, usam os 430 anos inteiros no Egito e os 480 de (1 Reis 6:1).",
      "fontes": [
       1
      ]
@@ -157,10 +149,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Êxodo no Panorama Bíblico",
-     "livro": "EXO",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "EXO"
     },
     {
      "tipo": "atalhos",
@@ -324,16 +314,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -469,15 +449,6 @@
      "titulo": "O povo não conseguiu ouvir",
      "paragrafos": [
       "Quando Moisés contou a promessa, eles não escutaram, por causa da angústia e da dura servidão (6:9). A Bíblia entende quem sofre tanto que não consegue ter esperança. Deus não desistiu deles."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o chamado",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      2
      ]
     },
     {
@@ -644,29 +615,12 @@
      "id": "pragas"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As dez pragas no Panorama Bíblico",
-     "texto": "A ligação de cada praga com um deus do Egito é uma explicação dos estudiosos. A Bíblia diz só, de modo geral, que Deus julgou aqueles deuses (12:12).",
-     "paginas": [
-      "p32"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "historia",
      "titulo": "O papiro de Ipuwer prova as pragas?",
      "texto": "Circula muito que sim, porque ele diz que “o rio é sangue”. A maioria dos estudiosos não aceita. O texto não tem data certa nem conta uma história da época, e fala de estrangeiros chegando ao Egito, e não saindo. Não use como prova.",
      "fontes": [
       6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as pragas",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -784,23 +738,6 @@
      "texto": "O texto fala em cerca de seiscentos mil homens, sem contar os meninos (12:37). Com as famílias, isso daria mais de dois milhões de pessoas. Muitos estudiosos perguntam como o deserto sustentaria tanta gente. A resposta do próprio livro é o maná: quem sustentou foi Deus (16:35).",
      "fontes": [
       1
-     ]
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "A primeira Páscoa no Panorama Bíblico",
-     "texto": "O e-book diz que o anjo do Senhor passaria. O texto diz que o SENHOR passaria e não deixaria entrar o “feridor” (12:23). Hebreus o chama de destruidor (Hebreus 11:28).",
-     "paginas": [
-      "p42"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a saída",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -995,15 +932,6 @@
      "nota": "Mapa simplificado. A Bíblia cita os acampamentos pelo nome (Números 33:5-15), mas o lugar de quase todos é incerto. O caminho pela costa era mais curto, e Deus não levou o povo por ali para que não visse a guerra (13:17)."
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a travessia",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1124,15 +1052,6 @@
      "texto": "Alguns estudiosos o comparam com uma substância doce ligada à tamargueira, um arbusto do Sinai. Outros pensam num líquen. O texto conta mais que isso: caía seis dias por semana, dobrava no sexto e durou quarenta anos (16:26), (16:35).",
      "fontes": [
       8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o caminho",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      6
      ]
     },
     {
@@ -1267,14 +1186,6 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "A Lei e Jesus no Panorama Bíblico",
-     "texto": "Três cuidados com as referências desta página. No primeiro mandamento, leia Êxodo 20:3. No quinto, a frase sobre amar pai e mãe mais que a Jesus está em (Mateus 10:37). (Mateus 15:4) traz a ordem de honrar os pais. No nono, “de maneira nenhuma jureis” está em (Mateus 5:34).",
-     "paginas": [
-      "p38"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "tradicao",
      "titulo": "De onde vem o número 613?",
@@ -1286,14 +1197,6 @@
     {
      "tipo": "quadro",
      "id": "leis"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "As três categorias de leis no Panorama Bíblico",
-     "texto": "Dividir a lei em três é uma ajuda usada por muitos cristãos. A Bíblia não separa as leis com esses nomes, e às vezes elas aparecem juntas no mesmo capítulo.",
-     "paginas": [
-      "p39"
-     ]
     },
     {
      "tipo": "passos",
@@ -1350,15 +1253,6 @@
      "texto": "O lugar exato é discutido. O mais conhecido é o Jebel Musa, no sul da península do Sinai. Há várias outras propostas.",
      "fontes": [
       13
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a aliança",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -1616,16 +1510,6 @@
      "id": "tabernaculo"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O tabernáculo no Panorama Bíblico",
-     "texto": "São três páginas. As medidas em metros são aproximadas, porque o côvado não tinha um tamanho só. O texto bíblico dá cem côvados por cinquenta para o pátio (27:18). O significado de cada peça é leitura cristã, com base em Hebreus 9 e 10.",
-     "paginas": [
-      "p35",
-      "p36",
-      "p37"
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "E as roupas do sacerdote?",
      "paragrafos": [
@@ -1676,21 +1560,6 @@
       }
      ],
      "nota": "As datas são contadas a partir da saída, no primeiro mês. O dia 15 está em Números 33:3."
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a tenda",
-     "livro": "EXO",
-     "parte": "temas",
-     "itens": [
-      8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Êxodo, no Panorama Bíblico",
-     "livro": "EXO",
-     "parte": "jesus"
     },
     {
      "tipo": "texto",
@@ -1748,10 +1617,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Levítico no Panorama Bíblico",
-     "livro": "LEV",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "LEV"
     },
     {
      "tipo": "cena",
@@ -1788,15 +1655,6 @@
     {
      "tipo": "quadro",
      "id": "ofertas"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Os cinco tipos de oferta no Panorama Bíblico",
-     "texto": "Um detalhe sobre a oferta pelo pecado: o corpo era queimado fora do acampamento quando o sangue entrava na tenda, como na oferta pelo sacerdote ou por todo o povo (4:12), (4:21). Nas outras, o sacerdote comia a carne (6:26), (6:30).",
-     "paginas": [
-      "p44",
-      "p45"
-     ]
     },
     {
      "tipo": "texto",
@@ -1843,31 +1701,6 @@
      "titulo": "O que era o “fogo estranho”?",
      "paragrafos": [
       "O texto só explica que era algo que o SENHOR “nunca lhes mandou” (10:1). Logo depois vem a ordem de os sacerdotes não beberem vinho antes de entrar no tabernáculo (10:9). Alguns ligam as duas coisas, mas a Bíblia não diz que eles estavam bêbados."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as ofertas e os sacerdotes",
-     "livro": "LEV",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Personagens de Levítico, no Panorama Bíblico",
-     "livro": "LEV",
-     "parte": "personagens",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
      ]
     },
     {
@@ -2071,14 +1904,6 @@
      "id": "festas"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As festas judaicas no Panorama Bíblico",
-     "texto": "O e-book junta duas festas que nasceram depois deste período: a da Dedicação (João 10:22) e a de Purim (Ester 9:26-28). Outros dois detalhes vêm da tradição judaica, e não de Levítico: Pentecostes como lembrança da entrega da Lei, e as Trombetas como começo do ano civil.",
-     "paginas": [
-      "p46-topo"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "tradicao",
      "titulo": "Pentecostes e a entrega da Lei",
@@ -2169,33 +1994,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estas leis",
-     "livro": "LEV",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-     ]
-    },
-    {
-     "tipo": "texto",
-     "titulo": "Um cuidado com o texto acima",
-     "paragrafos": [
-      "No item sobre o Dia da Expiação, o e-book junta dois assuntos. O capítulo 16 trata só da expiação. As leis sobre relações sexuais estão nos capítulos 18 e 20 (18:6), (20:10)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Levítico, no Panorama Bíblico",
-     "livro": "LEV",
-     "parte": "jesus"
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -2263,10 +2061,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Números no Panorama Bíblico",
-     "livro": "NUM",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "NUM"
     },
     {
      "tipo": "cena",
@@ -2382,31 +2178,12 @@
      "id": "deserto"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os quarenta anos no Panorama Bíblico",
-     "texto": "O caminho e as datas do mapa são uma proposta, e não um dado certo. Pelo próprio texto, o povo chegou ao Sinai no terceiro mês depois da saída (Êxodo 19:1), e portanto no mesmo ano.",
-     "paginas": [
-      "p33",
-      "p34"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Onde ficava Cades?",
      "texto": "A maioria aponta para Ain el-Qudeirat, uma fonte no nordeste do Sinai. Já foram sugeridos muitos outros lugares.",
      "fontes": [
       19
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a partida",
-     "livro": "NUM",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
      ]
     },
     {
@@ -2569,16 +2346,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as rebeliões",
-     "livro": "NUM",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -2674,14 +2441,6 @@
     {
      "tipo": "quadro",
      "id": "censos"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "O caráter de Deus e os dois censos no Panorama Bíblico",
-     "texto": "Conferi os números com os capítulos 1 e 26. Há só um erro de digitação: no segundo censo, Naftali tinha 45.400 homens (26:50), e não “45.4000”. A tribo de Simeão foi a que mais diminuiu.",
-     "paginas": [
-      "p49"
-     ]
     },
     {
      "tipo": "cena",
@@ -2883,23 +2642,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "NUM",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Números, no Panorama Bíblico",
-     "livro": "NUM",
-     "parte": "jesus"
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -2992,22 +2734,12 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Deuteronômio no Panorama Bíblico",
-     "livro": "DEU",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "DEU"
     },
     {
      "tipo": "quadro",
      "id": "discursos"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Os assuntos do livro no Panorama Bíblico",
-     "texto": "O cântico citado no fim está no capítulo 32. Depois dele ainda vêm a bênção às tribos (33:1) e a morte de Moisés (34:5).",
-     "paginas": [
-      "p52-topo"
-     ]
     },
     {
      "tipo": "verso",
@@ -3128,22 +2860,6 @@
      "titulo": "Leis difíceis",
      "paragrafos": [
       "Há leis duras nestes capítulos, sobre guerra (cap. 20) e penas de morte (cap. 21). Leia dentro do tempo e do lugar em que foram dadas, a um povo antigo que ia entrar numa terra. Não as aplique direto a hoje. Quando não souber explicar, diga que não sabe e procure o seu pastor."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz, capítulo a capítulo",
-     "livro": "DEU",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
      ]
     },
     {
@@ -3345,32 +3061,6 @@
      "fontes": [
       22
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
-     "livro": "DEU",
-     "parte": "temas",
-     "itens": [
-      8,
-      9,
-      10
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Personagens de Deuteronômio, no Panorama Bíblico",
-     "livro": "DEU",
-     "parte": "personagens",
-     "itens": [
-      0
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Deuteronômio, no Panorama Bíblico",
-     "livro": "DEU",
-     "parte": "jesus"
     },
     {
      "tipo": "atalhos",

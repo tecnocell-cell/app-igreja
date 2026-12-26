@@ -260,19 +260,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Pedro no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "1PE"
     },
     {
      "tipo": "perguntas",
@@ -415,15 +404,6 @@
      "titulo": "Um sinal de quem nasceu de novo",
      "paragrafos": [
       "O amor sincero pelos irmãos (1:22). Não é só simpatia. É amar “intensamente”."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      1
      ]
     },
     {
@@ -596,15 +576,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -773,15 +744,6 @@
      "titulo": "Sujeição não é aceitar violência",
      "paragrafos": [
       "Este texto nunca pode ser usado para prender uma mulher a um marido agressor. Quem agride quebra a ordem de 3:7. A vítima precisa de proteção, e a igreja deve ajudar."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -1117,15 +1079,6 @@
      "id": "sofrer-bem"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1316,17 +1269,6 @@
      "titulo": "A última palavra",
      "paragrafos": [
       "A carta fala muito de sofrimento e termina com paz (5:14)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1PE",
-     "parte": "temas",
-     "itens": [
-      5,
-      6,
-      7
      ]
     },
     {
@@ -1694,29 +1636,18 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Pedro no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "2PE"
     },
     {
      "tipo": "quadro",
      "id": "crescer"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1924,15 +1855,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2131,15 +2053,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2272,16 +2185,6 @@
      "titulo": "Se você caiu",
      "paragrafos": [
       "Este texto não fecha a porta para quem quer voltar. Pedro negou Jesus, chorou e foi recebido. Deus quer que todos venham ao arrependimento (3:9)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
      ]
     },
     {
@@ -2427,16 +2330,6 @@
     {
      "tipo": "quadro",
      "id": "demora"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
-     ]
     },
     {
      "tipo": "perguntas",
@@ -2599,15 +2492,6 @@
        "Tempo",
        "Paciência"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2PE",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -2964,26 +2848,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Judas no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
+     "tipo": "visao",
+     "livro": "JUD"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3179,16 +3051,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -3381,15 +3243,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -3562,15 +3415,6 @@
      "titulo": "Ficar no amor",
      "paragrafos": [
       "Não é fazer Deus nos amar. Ele já ama. É não sair de perto, como quem fica ao sol para se aquecer. Jesus disse: “permanecei no meu amor” (João 15:9)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -3767,16 +3611,6 @@
      "titulo": "Agora e sempre",
      "paragrafos": [
       "O louvor vale “agora, e para todo o sempre” (1:25). Muitas igrejas usam estes versículos como bênção no fim do culto."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JUD",
-     "parte": "temas",
-     "itens": [
-      6,
-      7
      ]
     },
     {

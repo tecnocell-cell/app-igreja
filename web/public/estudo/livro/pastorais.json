@@ -254,16 +254,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Timóteo no Panorama Bíblico",
-     "livro": "1TI",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1TI"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -485,17 +483,6 @@
      "titulo": "Para fazer hoje",
      "paragrafos": [
       "Faça uma lista com três nomes: um da família, um da igreja e um que governa. Ore pelos três nesta semana."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TI",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
      ]
     },
     {
@@ -724,20 +711,10 @@
      "id": "lideranca"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TI",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -986,16 +963,6 @@
      "titulo": "Cuide de você também",
      "paragrafos": [
       "“Tem cuidado de ti mesmo e da doutrina” (4:16). Quem só cuida dos outros e se esquece de si acaba caindo. Descansar também faz parte."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TI",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
      ]
     },
     {
@@ -1507,15 +1474,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TI",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -1797,16 +1755,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Tito no Panorama Bíblico",
-     "livro": "TIT",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "TIT"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1980,17 +1936,6 @@
      "titulo": "A prova está na vida",
      "paragrafos": [
       "“Declaram que conhecem a Deus, mas com as obras eles o negam” (1:16). A boca diz uma coisa, e a vida diz outra."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "TIT",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
      ]
     },
     {
@@ -2207,16 +2152,6 @@
     {
      "tipo": "quadro",
      "id": "graca-ensina"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "TIT",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
-     ]
     },
     {
      "tipo": "perguntas",
@@ -2482,16 +2417,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "TIT",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2628,15 +2553,6 @@
      "titulo": "Depois desta carta",
      "paragrafos": [
       "Vem Filemom, a mais curta das cartas de Paulo. Ela fala de perdão entre um senhor e o escravo que virou irmão (Filemom 1:16)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "TIT",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -2852,16 +2768,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Timóteo no Panorama Bíblico",
-     "livro": "2TI",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "2TI"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3052,17 +2966,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TI",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -3223,15 +3126,6 @@
      "titulo": "O que vale é estar limpo",
      "paragrafos": [
       "Em uma casa grande há peças finas e peças simples (2:20). Mas Paulo não manda virar ouro. Manda se purificar (2:21). Um copo de barro limpo serve melhor que um de ouro sujo."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TI",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -3615,17 +3509,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TI",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -3978,15 +3861,6 @@
      "titulo": "Depois desta carta",
      "paragrafos": [
       "Na Bíblia, a próxima carta é a Tito. Ele também era companheiro de Paulo e cuidava das igrejas em Creta (Tito 1:5)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TI",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {

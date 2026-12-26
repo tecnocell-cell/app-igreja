@@ -305,24 +305,14 @@
      "id": "revelacoes"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O Apocalipse no e-book",
-     "texto": "Seis marcas do jeito de escrever deste livro.",
-     "paginas": [
-      "p239"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Apocalipse no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "REV"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -373,14 +363,6 @@
     {
      "tipo": "quadro",
      "id": "igrejas"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "As sete igrejas no e-book",
-     "texto": "Elogio, repreensão, conselho e promessa para cada uma.",
-     "paginas": [
-      "p241"
-     ]
     },
     {
      "tipo": "verso",
@@ -544,15 +526,6 @@
      "titulo": "Sinagoga de Satanás?",
      "paragrafos": [
       "Esta frase dura (2:9) fala de um grupo daquela cidade que acusava os cristãos. Ela não é contra o povo judeu. Jesus, João e os apóstolos eram judeus."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      0
      ]
     },
     {
@@ -727,15 +700,6 @@
      "titulo": "Coluna que não sai",
      "paragrafos": [
       "Jesus promete fazer do vencedor uma coluna no templo de Deus, “e dele nunca mais sairá” (3:12). Para quem vivia com medo de a casa cair, que promessa!"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      1
      ]
     },
     {
@@ -1113,16 +1077,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1302,15 +1256,6 @@
      "titulo": "E não se arrependeram",
      "paragrafos": [
       "É a parte mais triste (9:20-21). O sofrimento, sozinho, não muda o coração."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -1522,15 +1467,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1730,20 +1666,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      6,
-      7
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1956,15 +1882,6 @@
      "titulo": "“Saí dela, povo meu!”",
      "paragrafos": [
       "Deus chama os seus para fora (18:4). Não é fugir do mundo. É não viver como Babilônia vive."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      8
      ]
     },
     {
@@ -2364,15 +2281,6 @@
      "titulo": "A resposta da igreja",
      "paragrafos": [
       "“Sim, vem, Senhor Jesus!” (22:20). Foi a última oração da Bíblia. Pode ser a sua oração hoje."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "REV",
-     "parte": "temas",
-     "itens": [
-      9
      ]
     },
     {

@@ -4,7 +4,7 @@ import { DEUTEROCANONICOS, NOME_DA_MARCA, SO_PARA_ESTUDO, emDuplas, temEstudo, u
 import { carregarLivro, nomeDoLivro } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
-import { ComReferencias } from "./EtapaGuiada";
+import { ComReferencias } from "./ComReferencias";
 import { Gravura } from "./gravuras";
 import { MapaAntigo } from "./MapaDoEstudo";
 import { comecoDoTrecho, localDoTrecho } from "./panorama";

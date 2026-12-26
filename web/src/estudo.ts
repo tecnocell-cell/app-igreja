@@ -139,7 +139,7 @@ export const podeBaixar = () => "caches" in window && "serviceWorker" in navigat
 
 async function situacao() {
   const { arquivos, bytes } = await carregarArquivo<{ arquivos: string[]; bytes: number }>("/estudo/lista.json");
-  const cache = await caches.open("estudo-3");
+  const cache = await caches.open("estudo-4");
   const guardados = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
   return { cache, bytes, total: arquivos.length, faltam: arquivos.map((a) => `/estudo/${a}`).filter((a) => !guardados.has(a)) };
 }

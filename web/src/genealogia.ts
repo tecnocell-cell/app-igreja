@@ -41,9 +41,7 @@ export type BlocoDaArvore =
   | Bloco
   | { tipo: "arvore" }
   | { tipo: "pessoas"; ramo: Ramo; ao_lado?: Ramo }
-  | { tipo: "jesus"; cena: { de: string; ref: string; legenda: string }; nome: string; paragrafos: string[]; titulos: { nome: string; texto: string }[] }
-  /** Páginas do material da igreja; somem quando ele não está no servidor. */
-  | { tipo: "ebook"; titulo: string; texto: string; paginas: string[] };
+  | { tipo: "jesus"; cena: { de: string; ref: string; legenda: string }; nome: string; paragrafos: string[]; titulos: { nome: string; texto: string }[] };
 export interface Genealogia {
   ramos: Record<Ramo, PessoaDaArvore[]>;
   paginas: { titulo: string; objetivo: string; blocos: BlocoDaArvore[] }[];

@@ -11,27 +11,18 @@ const publico = new URL("../public/", import.meta.url);
 const ler = <T>(caminho: string): T => JSON.parse(readFileSync(new URL(caminho, publico), "utf8"));
 const panorama = ler<Panorama>("biblia/panorama.json");
 
-/** O que os primeiros períodos têm de aproveitar: quadros do app, páginas do e-book e itens dos textos deles. */
-const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; textos: string[]; cenas: string[] }> = {
+/** O que os primeiros períodos têm de aproveitar: quadros e desenhos do app. */
+const NADA_SE_PERDE: Record<string, { quadros: string[]; cenas: string[] }> = {
   comecos: {
     quadros: ["historia", "criacao", "arca", "nacoes", "adao"],
-    paginas: ["p21", "p22", "p24-topo", "p25", "p26"],
-    textos: ["GEN abertura", "GEN jesus", ...[0, 1, 2, 3, 4].map((i) => `GEN temas ${i}`), ...[0, 1, 2].map((i) => `GEN personagens ${i}`)],
     cenas: ["GEN-luz", "GEN-jardim", "GEN-arca", "GEN-babel"],
   },
   patriarcas: {
     quadros: ["patriarcas", "tribos", "moria", "jose", "povo", "amigos", "respostas-jo"],
-    paginas: ["p24-topo", "p27", "p28", "p29", "p96"],
-    textos: ["JOB abertura", "JOB jesus", ...[5, 6, 7, 8].map((i) => `GEN temas ${i}`), ...[3, 4, 5, 6, 7, 8].map((i) => `GEN personagens ${i}`), ...Array.from({ length: 9 }, (_, i) => `JOB temas ${i}`)],
     cenas: ["GEN-estrelas", "GEN-escada", "GEN-vendido", "GEN-celeiros", "GEN-abraco", "JOB-oferta", "JOB-noticias", "JOB-amigos", "JOB-redemoinho", "JOB-criacao", "JOB-restaurado"],
   },
   egito: {
     quadros: ["pragas", "deserto", "tabernaculo", "leis", "moises", "pascoa", "ofertas", "festas", "censos", "discursos", "ouve", "refugio"],
-    paginas: ["p32", "p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p42", "p44", "p45", "p46-topo", "p49", "p52-topo"],
-    textos: [
-      ...["EXO", "LEV", "NUM", "DEU"].flatMap((l) => [`${l} abertura`, `${l} jesus`]),
-      ...Object.entries({ "EXO temas": 9, "LEV temas": 9, "LEV personagens": 6, "NUM temas": 7, "DEU temas": 11, "DEU personagens": 1 }).flatMap(([t, n]) => Array.from({ length: n }, (_, i) => `${t} ${i}`)),
-    ],
     cenas: [
       ...["tijolos", "sarca", "pascoa", "mar", "mana", "sinai", "planta", "nuvem", "tabuas"].map((c) => `EXO-${c}`), ...["altar", "uncao", "bode", "cabanas", "espigas", "pombinhos"].map((c) => `LEV-${c}`),
       ...["acampamento", "uvas", "serpente", "jumenta", "filhas", "bencao"].map((c) => `NUM-${c}`), ...["fala", "familia", "feixe", "terraco", "montes", "nebo", "josue"].map((c) => `DEU-${c}`),
@@ -39,14 +30,10 @@ const NADA_SE_PERDE: Record<string, { quadros: string[]; paginas: string[]; text
   },
   conquista: {
     quadros: ["refugio"],
-    paginas: ["p54", "p56"],
-    textos: ["JOS abertura", "JOS jesus", ...Array.from({ length: 8 }, (_, i) => `JOS temas ${i}`)],
     cenas: ["jordao", "raabe", "pedras", "jerico", "calebe", "carvalho"].map((c) => `JOS-${c}`),
   },
   juizes: {
     quadros: ["ciclo", "juizes", "resgate", "mulheres"],
-    paginas: ["p59"],
-    textos: ["JDG abertura", "JDG jesus", "RUT abertura", "RUT jesus", ...Array.from({ length: 8 }, (_, i) => `JDG temas ${i}`), ...Array.from({ length: 7 }, (_, i) => `RUT temas ${i}`)],
     cenas: [...["ciclo", "colunas", "debora", "portas", "tochas", "velo"].map((c) => `JDG-${c}`), ...["caminho", "campo", "eira", "obede", "sandalia"].map((c) => `RUT-${c}`)],
   },
 };
@@ -72,21 +59,17 @@ test("cada capítulo tem arquivo e é um período do panorama", () => {
 
 const usadoEm = (blocos: BlocoDoLivro[]) => ({
   quadros: blocos.flatMap((b) => (b.tipo === "quadro" ? b.id : [])),
-  paginas: blocos.flatMap((b) => (b.tipo === "ebook" ? b.paginas : [])),
-  textos: blocos.flatMap((b) => (b.tipo !== "ebook-texto" ? [] : b.itens ? b.itens.map((i) => `${b.livro} ${b.parte} ${i}`) : `${b.livro} ${b.parte}`)),
   cenas: blocos.flatMap((b) => (b.tipo === "cena" ? b.de : b.tipo === "dias" ? b.itens.map((i) => i.de) : [])),
 });
 
-test("o livro inteiro: nenhuma página, texto, quadro ou desenho ficou de fora", () => {
-  // Só nomes e quantidades do material da igreja; o conteúdo dele não vem para cá.
-  const material = JSON.parse(readFileSync(new URL("material-do-livro.json", import.meta.url), "utf8")) as { paginas: string[]; textos: Record<string, Record<string, number>> };
-  const usado = usadoEm(CAPITULOS.flatMap((c) => ler<CapituloDoLivro>(`estudo/livro/${c.id}.json`).paginas.flatMap((p) => p.blocos)));
+test("o livro inteiro: nenhum quadro, livro da Bíblia ou desenho ficou de fora", () => {
+  const blocos = CAPITULOS.flatMap((c) => ler<CapituloDoLivro>(`estudo/livro/${c.id}.json`).paginas.flatMap((p) => p.blocos));
+  const usado = usadoEm(blocos);
   const falta = (tem: string[], quer: string[]) => quer.filter((x) => !tem.includes(x));
-  assert.deepEqual(falta(usado.paginas, material.paginas), []);
   assert.deepEqual(falta(usado.quadros, panorama.quadros.map((q) => q.id)), []);
-  const textos = Object.entries(material.textos).flatMap(([l, partes]) => Object.entries(partes).flatMap(([p, n]) => (usado.textos.includes(`${l} ${p}`) ? [] : p === "temas" || p === "personagens" ? Array.from({ length: n }, (_, i) => `${l} ${p} ${i}`) : `${l} ${p}`)));
-  // Em Jeremias o e-book repete por engano sete temas de Lamentações, que estão no capítulo do Exílio.
-  assert.deepEqual(falta(usado.textos, textos), [1, 2, 3, 4, 5, 6, 7].map((i) => `JER temas ${i}`));
+  assert.deepEqual(blocos.flatMap((b) => (b.tipo === "visao" ? [b.livro] : [])).sort(), livros.map((l) => l.id).sort());
+  // O livro é do app: nada nele depende do PDF comprado nem fala dele.
+  assert.doesNotMatch(JSON.stringify(blocos), /e-?book|Panorama Bíblico/i);
   const cenas = livros.flatMap((l) => ler<EstudoAprofundado>(`estudo/aprofundar/${l.id}.json`).paginas.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "cena" ? b.de : []))));
   assert.deepEqual(falta(usado.cenas, cenas), []);
 });

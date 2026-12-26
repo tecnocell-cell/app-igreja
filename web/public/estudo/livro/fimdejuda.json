@@ -405,9 +405,9 @@
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -554,32 +554,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Naum no Panorama Bíblico",
-     "livro": "NAH",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Naum",
-     "livro": "NAH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Naum, no Panorama Bíblico",
-     "livro": "NAH",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "NAH"
     },
     {
      "tipo": "atalhos",
@@ -941,20 +917,6 @@
      "id": "dia-senhor"
     },
     {
-     "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
-     "colunas": [
-      "O que ele diz",
-      "O que está escrito"
-     ],
-     "linhas": [
-      [
-       "No lugar do tempo de Sofonias, a página traz o de Habacuque",
-       "Sofonias falou nos dias de Josias, filho de Amom (1:1)"
-      ]
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1181,32 +1143,8 @@
      "ref": "Sofonias 3:17"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Sofonias no Panorama Bíblico",
-     "livro": "ZEP",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Sofonias",
-     "livro": "ZEP",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Sofonias, no Panorama Bíblico",
-     "livro": "ZEP",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "ZEP"
     },
     {
      "tipo": "atalhos",
@@ -1414,32 +1352,17 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Jeremias no Panorama Bíblico",
-     "livro": "JER",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O chamado de Jeremias no Panorama Bíblico",
-     "livro": "JER",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "JER"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
-      [
-       "A partir do segundo tema, a página de Jeremias repete os temas de Lamentações",
-       "Estão no capítulo do exílio, junto com Lamentações. Aqui os assuntos de Jeremias vêm do próprio livro"
-      ],
       [
        "Jeremias vivia na cidade de Benjamim",
        "Benjamim é a terra da tribo. A cidade se chamava Anatote (1:1)"
@@ -2047,12 +1970,6 @@
      "paragrafos": [
       "Os capítulos 46 a 51 falam do Egito, da Filístia, de Moabe, de Amom, de Edom, de Damasco e da Babilônia. A Babilônia, que Deus usou contra Judá, também ia prestar contas (51:24)."
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Jeremias, no Panorama Bíblico",
-     "livro": "JER",
-     "parte": "jesus"
     },
     {
      "tipo": "atalhos",
@@ -2694,38 +2611,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Habacuque no Panorama Bíblico",
-     "livro": "HAB",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Habacuque",
-     "livro": "HAB",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Habacuque, no Panorama Bíblico",
-     "livro": "HAB",
-     "parte": "jesus"
+     "tipo": "visao",
+     "livro": "HAB"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [

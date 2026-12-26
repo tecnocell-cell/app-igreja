@@ -135,33 +135,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Reis no Panorama Bíblico",
-     "livro": "1KI",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a troca de reis",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "O reinado de Salomão no e-book",
-     "texto": "Esta página traz a vida de Salomão e compara os três reis.",
-     "paginas": [
-      "p72"
-     ]
+     "tipo": "visao",
+     "livro": "1KI"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -316,24 +297,6 @@
     {
      "tipo": "verso",
      "ref": "1 Reis 4:25"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a sabedoria de Salomão",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O pedido em 2 Crônicas, no Panorama Bíblico",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
     },
     {
      "tipo": "texto",
@@ -520,15 +483,6 @@
      "titulo": "Há restos do templo de Salomão?",
      "texto": "Até hoje nenhum foi identificado. Não se fazem escavações no monte do templo, por motivos religiosos e políticos. O que sabemos dele vem quase todo da Bíblia. Os estudiosos discutem a data e o tamanho da construção.",
      "fontes": [
-      2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o templo",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
       2
      ]
     },
@@ -729,25 +683,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Crônicas no Panorama Bíblico",
-     "livro": "2CH",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o templo",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
+     "tipo": "visao",
+     "livro": "2CH"
     },
     {
      "tipo": "texto",
-     "titulo": "Ao ler o texto do e-book",
+     "titulo": "Para quem foi esta promessa?",
      "paragrafos": [
-      "Ele cita (7:14) como marco também para os cristãos. A promessa de sarar a terra foi feita a Israel, sobre aquele templo. Para nós, ela mostra como Deus recebe quem se humilha e volta."
+      "Muitos cristãos repetem (7:14). A promessa de sarar a terra foi feita a Israel, sobre aquele templo. Para nós, ela mostra como Deus recebe quem se humilha e volta."
      ]
     },
     {
@@ -875,24 +818,6 @@
      "titulo": "Alguém maior do que Salomão",
      "paragrafos": [
       "Jesus lembrou esta visita: a rainha do sul veio dos confins da terra ouvir Salomão, e ali estava alguém maior do que ele (Mateus 12:42)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a rainha de Sabá",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "A rainha em 2 Crônicas, no Panorama Bíblico",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      2
      ]
     },
     {
@@ -1073,21 +998,6 @@
      "paragrafos": [
       "Deus deixa uma tribo para que Davi tenha uma lâmpada em Jerusalém (11:36). O rei falhou. A promessa feita a Davi não falhou."
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a queda",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em 1 Reis, no Panorama Bíblico",
-     "livro": "1KI",
-     "parte": "jesus"
     },
     {
      "tipo": "texto",

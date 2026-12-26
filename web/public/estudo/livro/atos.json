@@ -78,16 +78,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Atos no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "ACT"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -236,24 +234,6 @@
     {
      "tipo": "quadro",
      "id": "igreja"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "O que é a igreja, no e-book",
-     "texto": "O que a igreja é, e o que ela não é.",
-     "paginas": [
-      "p188"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
     },
     {
      "tipo": "texto",
@@ -484,19 +464,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -632,15 +603,6 @@
      "texto": "O Herodes do capítulo 12 é Agripa I, neto de Herodes, o Grande. O historiador judeu Josefo também conta que ele apareceu com roupas brilhantes, que o povo o tratou como um deus e que ele teve fortes dores e morreu. Foi no ano 44. Isso ajuda a datar esta parte do livro.",
      "fontes": [
       5
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -930,15 +892,6 @@
      "titulo": "Uma briga sem final escondido",
      "paragrafos": [
       "Paulo e Barnabé discordaram sobre levar João Marcos e se separaram (15:37-40). O livro não esconde isso. Mais tarde, Paulo diria que Marcos lhe era útil (2 Timóteo 4:11)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -1271,20 +1224,10 @@
      "id": "paulo"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As viagens de Paulo no e-book",
-     "texto": "Um mapa e as cidades de cada viagem.",
-     "paginas": [
-      "p190",
-      "p191",
-      "p192"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1626,15 +1569,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1964,15 +1898,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ACT",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2111,14 +2036,6 @@
     {
      "tipo": "quadro",
      "id": "cartas"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "As cartas de Paulo no e-book",
-     "texto": "As treze cartas em três grupos.",
-     "paginas": [
-      "p189"
-     ]
     },
     {
      "tipo": "texto",

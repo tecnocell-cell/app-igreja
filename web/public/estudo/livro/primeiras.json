@@ -315,16 +315,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Gálatas no Panorama Bíblico",
-     "livro": "GAL",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "GAL"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -590,17 +588,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "GAL",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -848,15 +835,6 @@
        "Morder e devorar (5:15)",
        "Amar o próximo (5:14)"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "GAL",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -1133,18 +1111,10 @@
      "id": "fruto"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O fruto do Espírito no e-book",
-     "texto": "As nove partes, com e sem o Espírito.",
-     "paginas": [
-      "p202"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1152,17 +1122,6 @@
        "Jesus viveu todos os frutos",
        "A palavra está no singular: “o fruto do Espírito” (5:22). É um fruto só, com nove partes, e crescem juntas"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "GAL",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
      ]
     },
     {
@@ -1671,16 +1630,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Tessalonicenses no Panorama Bíblico",
-     "livro": "1TH",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1TH"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1889,17 +1846,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2072,16 +2018,6 @@
      "titulo": "Cuidado",
      "paragrafos": [
       "Não use 4:11 para humilhar quem está sem emprego. Paulo fala com quem podia trabalhar. A mesma carta manda apoiar os fracos (5:14)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TH",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
      ]
     },
     {
@@ -2312,16 +2248,6 @@
      "titulo": "Ajuda com a bebida",
      "paragrafos": [
       "Quem luta com o álcool precisa de apoio, e não de vergonha. A igreja pode ajudar junto com o posto de saúde e grupos de apoio."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TH",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
      ]
     },
     {
@@ -2577,15 +2503,6 @@
      "id": "conselhos-tessalonica"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1TH",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -2806,20 +2723,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Tessalonicenses no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
+     "tipo": "visao",
+     "livro": "2TH"
     },
     {
      "tipo": "perguntas",
@@ -3019,16 +2924,6 @@
      "titulo": "A nossa reunião com ele",
      "paragrafos": [
       "Paulo começa com uma coisa boa: “nossa reunião com ele” (2:1). O centro da esperança é estar com Jesus. Não é descobrir datas."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
      ]
     },
     {
@@ -3279,16 +3174,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "temas",
-     "itens": [
-      4,
-      5
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -3508,15 +3393,6 @@
      "titulo": "Não pare de ajudar",
      "paragrafos": [
       "Alguns abusavam da bondade da igreja. Mesmo assim, Paulo diz: “não vos canseis de fazer o bem” (3:13). Um abuso não é motivo para fechar a mão."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "temas",
-     "itens": [
-      6
      ]
     },
     {
@@ -3752,15 +3628,6 @@
      "titulo": "O que fica das duas cartas",
      "paragrafos": [
       "Jesus vai voltar. Enquanto isso, a igreja ama, trabalha, ora e fica firme."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2TH",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {

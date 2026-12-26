@@ -128,7 +128,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "De onde vêm as datas?",
-     "texto": "O texto dá idades, e não datas. As datas do e-book, como 2166 a.C. para o nascimento de Abraão, vêm de uma soma para trás: o ano do templo de Salomão, mais 480 anos (1 Reis 6:1), mais 430 no Egito (Êxodo 12:40), mais as idades de Gênesis. Outras contas chegam a datas mais recentes. Use sempre a palavra “aproximadamente”.",
+     "texto": "O texto dá idades, e não datas. Datas como 2166 a.C. para o nascimento de Abraão, vêm de uma soma para trás: o ano do templo de Salomão, mais 480 anos (1 Reis 6:1), mais 430 no Egito (Êxodo 12:40), mais as idades de Gênesis. Outras contas chegam a datas mais recentes. Use sempre a palavra “aproximadamente”.",
      "fontes": [
       1
      ]
@@ -140,14 +140,6 @@
      "texto": "Nenhum achado aceito traz o nome de Abraão, Isaque ou Jacó. A maioria dos estudiosos diz que não dá para provar nem para negar, por esse caminho, que eles viveram. O que se encontra ajuda a entender os lugares e os costumes. Era de se esperar: eles moravam em tendas e não eram reis.",
      "fontes": [
       1
-     ]
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Dias da criação e cronologia dos patriarcas",
-     "texto": "A segunda tabela é a deste período. As idades conferem com Gênesis. As datas são aproximadas.",
-     "paginas": [
-      "p24-topo"
      ]
     },
     {
@@ -548,7 +540,7 @@
      "tipo": "nota",
      "marca": "historia",
      "titulo": "Ismael e os árabes",
-     "texto": "O e-book diz que Ismael é o pai do povo árabe. Gênesis dá os doze filhos dele e diz onde moraram (25:12-18), sem usar esse nome. A ligação com tribos árabes é uma tradição antiga, partilhada por judeus, cristãos e muçulmanos.",
+     "texto": "Muitos dizem que Ismael é o pai do povo árabe. Gênesis dá os doze filhos dele e diz onde moraram (25:12-18), sem usar esse nome. A ligação com tribos árabes é uma tradição antiga, partilhada por judeus, cristãos e muçulmanos.",
      "fontes": [
       5
      ]
@@ -811,14 +803,6 @@
      "id": "moria"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Isaque e Jesus no Panorama Bíblico",
-     "texto": "A página compara a subida de Isaque com a de Jesus. A última linha é a mais importante: Isaque foi poupado, e Jesus não (Romanos 8:32).",
-     "paginas": [
-      "p28"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Onde fica o monte Moriá?",
@@ -841,15 +825,6 @@
      "texto": "Em Hebrom há um grande muro do tempo de Herodes em volta do lugar que a tradição aponta como a sepultura de Abraão, Sara, Isaque, Rebeca, Jacó e Lia (49:31). O muro é antigo e está de pé. A identificação do lugar vem da tradição.",
      "fontes": [
       9
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Abraão",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -1276,15 +1251,6 @@
      "nota": "Mapa simplificado. O lugar de Peniel é aproximado: fica junto ao ribeiro Jaboque."
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Jacó e Esaú",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1418,14 +1384,6 @@
     {
      "tipo": "quadro",
      "id": "tribos"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "A família de Israel no Panorama Bíblico",
-     "texto": "Dois cuidados com os nomes de baixo. Jeremias nasceu na terra de Benjamim, mas era de família de sacerdotes, ou seja, da tribo de Levi (Jeremias 1:1), (Josué 21:17-19). E a Bíblia diz que Débora atendia no monte de Efraim (Juízes 4:5), sem dizer de que tribo ela era.",
-     "paginas": [
-      "p27"
-     ]
     },
     {
      "tipo": "passos",
@@ -1741,15 +1699,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre José",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -2032,23 +1981,6 @@
      "id": "jose"
     },
     {
-     "tipo": "ebook",
-     "titulo": "José e Jesus no Panorama Bíblico",
-     "texto": "O Novo Testamento não chama José de figura de Cristo. A comparação é uma leitura cristã antiga, e ajuda a pregar. Só não a apresente como se estivesse escrita.",
-     "paginas": [
-      "p29"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a ida ao Egito",
-     "livro": "GEN",
-     "parte": "temas",
-     "itens": [
-      8
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -2297,24 +2229,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Jó no Panorama Bíblico",
-     "livro": "JOB",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "As perdas e a discussão, no Panorama Bíblico",
-     "livro": "JOB",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
+     "tipo": "visao",
+     "livro": "JOB"
     },
     {
      "tipo": "perguntas",
@@ -2429,37 +2345,12 @@
      "tipo": "texto",
      "titulo": "Tudo em dobro, menos os filhos",
      "paragrafos": [
-      "O e-book diz que Jó recebeu o dobro de tudo, também dos filhos. O texto mostra outra conta. Os animais dobram (42:12). Os filhos são de novo sete e três (42:13), como no começo (1:2). Um filho não se substitui. Os parentes ainda o consolam depois de tudo (42:11)."
+      "Costuma-se dizer que Jó recebeu o dobro de tudo, também dos filhos. O texto mostra outra conta. Os animais dobram (42:12). Os filhos são de novo sete e três (42:13), como no começo (1:2). Um filho não se substitui. Os parentes ainda o consolam depois de tudo (42:11)."
      ]
     },
     {
      "tipo": "quadro",
      "id": "respostas-jo"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "A resposta e a restauração, no Panorama Bíblico",
-     "livro": "JOB",
-     "parte": "temas",
-     "itens": [
-      6,
-      7,
-      8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Jó, no Panorama Bíblico",
-     "livro": "JOB",
-     "parte": "jesus"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Os livros poéticos no Panorama Bíblico",
-     "texto": "Jó abre o grupo dos livros poéticos na Bíblia. Os outros quatro aparecem mais tarde na história.",
-     "paginas": [
-      "p96"
-     ]
     },
     {
      "tipo": "texto",
@@ -2610,20 +2501,6 @@
        "Tiago 5:11",
        "O Senhor é cheio de misericórdia"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Personagens deste período, no Panorama Bíblico",
-     "livro": "GEN",
-     "parte": "personagens",
-     "itens": [
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
      ]
     },
     {

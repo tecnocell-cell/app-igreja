@@ -93,19 +93,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Isaías no Panorama Bíblico",
-     "livro": "ISA",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O chamado de Isaías no Panorama Bíblico",
-     "livro": "ISA",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "ISA"
     },
     {
      "tipo": "perguntas",
@@ -256,17 +245,6 @@
      "ref": "Mateus 1:22-23"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Judá e Emanuel",
-     "livro": "ISA",
-     "parte": "temas",
-     "itens": [
-      1,
-      2,
-      8
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -401,15 +379,6 @@
      "titulo": "Cuidado com Isaías 14",
      "paragrafos": [
       "O texto é um canto sobre o rei da Babilônia (14:4). Muitos cristãos leram nele também a queda de Satanás. A ideia vem de uma leitura antiga. O texto mesmo fala do rei orgulhoso que quis subir ao céu (14:12-15)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as nações",
-     "livro": "ISA",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -702,17 +671,6 @@
      "ref": "Atos 8:35"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o Servo e o consolo",
-     "livro": "ISA",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -932,21 +890,6 @@
      "fontes": [
       2
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a renovação final",
-     "livro": "ISA",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Isaías, no Panorama Bíblico",
-     "livro": "ISA",
-     "parte": "jesus"
     },
     {
      "tipo": "atalhos",

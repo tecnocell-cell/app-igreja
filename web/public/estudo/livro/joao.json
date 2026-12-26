@@ -222,16 +222,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 João no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1JO"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -413,16 +411,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -579,16 +567,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -735,16 +713,6 @@
      "titulo": "Para quem luta",
      "paragrafos": [
       "Sentir tristeza pelo pecado é bom sinal. Confesse (1:9), levante e peça ajuda."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "temas",
-     "itens": [
-      4,
-      5
      ]
     },
     {
@@ -1058,15 +1026,6 @@
      "id": "deus-e"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1242,15 +1201,6 @@
      "titulo": "O último pedido",
      "paragrafos": [
       "“Filhinhos, guardai-vos dos ídolos” (5:21). Ídolo é tudo o que ocupa o lugar de Deus. Hoje pode ser dinheiro, fama ou até uma pessoa."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1JO",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -1613,19 +1563,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 João no Panorama Bíblico",
-     "livro": "2JO",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2JO",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "2JO"
     },
     {
      "tipo": "perguntas",
@@ -1786,17 +1725,6 @@
      "titulo": "Para quem tem filhos",
      "paragrafos": [
       "Alguns filhos andavam na verdade. O texto não diz que eram todos. Se um filho seu está longe, não desista. Ore, ame e deixe a porta aberta."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2JO",
-     "parte": "temas",
-     "itens": [
-      1,
-      2,
-      3
      ]
     },
     {
@@ -2006,17 +1934,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2JO",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2222,15 +2139,6 @@
      "titulo": "Depois desta carta",
      "paragrafos": [
       "Vem 3 João. Ela mostra o outro lado: como receber bem os irmãos que servem a Deus (3 João 1:5-8)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2JO",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -2447,30 +2355,18 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "3 João no Panorama Bíblico",
-     "livro": "3JO",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "3JO"
     },
     {
      "tipo": "quadro",
      "id": "tres-homens"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "3JO",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2671,15 +2567,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "3JO",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2867,17 +2754,6 @@
      "texto": "Demétrio devia ser um dos irmãos que viajavam. É provável que a carta servisse para apresentá-lo a Gaio. Cartas assim eram comuns na igreja antiga.",
      "fontes": [
       13
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "3JO",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5
      ]
     },
     {
@@ -3083,15 +2959,6 @@
      "titulo": "Depois desta carta",
      "paragrafos": [
       "Vem Judas. Ela pede que a igreja lute pela fé, porque homens falsos entraram no meio dela (Judas 1:3-4)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "3JO",
-     "parte": "temas",
-     "itens": [
-      6
      ]
     },
     {

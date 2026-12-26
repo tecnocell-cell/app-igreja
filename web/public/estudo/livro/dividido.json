@@ -255,19 +255,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "A divisão do reino no e-book",
-     "texto": "Duas páginas mostram os dois reinos, as capitais e o fim de cada um.",
-     "paginas": [
-      "p73",
-      "p74"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -283,16 +274,6 @@
        "As dez tribos foram dispersas",
        "Muitos foram levados (2 Reis 17:6). Mas ainda havia gente de Efraim, Manassés, Aser e Zebulom na terra no tempo de Ezequias (2 Crônicas 30:10-11,18)"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a divisão",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
      ]
     },
     {
@@ -439,29 +420,13 @@
      "id": "reis-juda"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os reis em ordem, no e-book",
-     "texto": "A página põe os reis dos dois reinos lado a lado, com datas aproximadas.",
-     "paginas": [
-      "p75"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
-      [
-       "Zedequias: 597 a 567",
-       "É um erro de escrita. Ele reinou onze anos (2 Reis 24:18), até a queda de Jerusalém, por volta de 586"
-      ],
-      [
-       "Israel teve “O dinastias”",
-       "Faltou o número na página. Pelo texto, são nove famílias"
-      ],
       [
        "Cada rei tem uma data certa",
        "A Bíblia dá os anos de cada reinado, e não datas do nosso calendário. As datas são contas dos estudiosos"
@@ -651,15 +616,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Elias",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -786,19 +742,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim de Acabe",
-     "livro": "1KI",
-     "parte": "temas",
-     "itens": [
-      8
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -901,15 +848,6 @@
      "titulo": "O erro de Josafá",
      "paragrafos": [
       "Ele se aliou a Acabe e quase morreu na guerra (18:1,31). Um profeta o repreendeu (19:2). Depois se juntou ao filho de Acabe, e os navios se quebraram (20:35-37). E o filho de Josafá se casou com a filha de Acabe (21:6). Essa aliança ia custar muito sangue."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre os primeiros reis de Judá",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -1055,27 +993,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Reis no Panorama Bíblico",
-     "livro": "2KI",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Elias, Eliseu e Moabe",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
+     "tipo": "visao",
+     "livro": "2KI"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1255,27 +1180,10 @@
      "id": "eliseu"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os milagres de Eliseu no e-book",
-     "texto": "Uma tabela com quatorze milagres e onde ler cada um.",
-     "paginas": [
-      "p79"
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Ao ler a tabela",
      "paragrafos": [
       "A Bíblia não numera os milagres de Eliseu. Quatorze é a conta desta página, e outros autores contam de outro jeito. Confira cada um no texto."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Naamã",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -1374,15 +1282,6 @@
      "titulo": "Dois reis com o mesmo nome",
      "paragrafos": [
       "Há um Joás em Judá, o menino escondido (11:21), e um Joás em Israel, que visitou Eliseu (13:10,14). Há também dois Jeorões na mesma época (8:16). Olhe sempre de qual reino o texto fala."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre os ossos de Eliseu",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -1599,15 +1498,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre os reis que se perderam",
-     "livro": "2CH",
-     "parte": "temas",
-     "itens": [
-      4
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1802,15 +1692,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a queda do norte",
-     "livro": "2KI",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Samaria não acabou ali",
      "paragrafos": [
@@ -1853,18 +1734,10 @@
      "id": "profetas"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os profetas no e-book",
-     "texto": "Uma tabela com a época, o povo e os reis de cada profeta.",
-     "paginas": [
-      "p76"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1873,15 +1746,15 @@
        "Está escrito: nos dias de Uzias, Jotão, Acaz e Ezequias (Isaías 1:1)"
       ],
       [
-       "Miqueias: Uzias, Jotão, Acaz e Ezequias",
+       "Miqueias profetizou desde o tempo de Uzias",
        "São três reis: Jotão, Acaz e Ezequias (Miqueias 1:1)"
       ],
       [
-       "Oseias: Jeroboão II, Uzias, Jotão e Acaz",
+       "Oseias profetizou só até o tempo de Acaz",
        "Falta Ezequias (Oseias 1:1)"
       ],
       [
-       "Amós: Jeroboão II",
+       "Amós profetizou só no tempo de Jeroboão II",
        "Também Uzias, de Judá (Amós 1:1)"
       ],
       [
@@ -1889,7 +1762,7 @@
        "O livro não diz o tempo nem o rei (Joel 1:1). Há várias propostas"
       ],
       [
-       "Obadias aparece como “pré-exílio”, com data de 586",
+       "Obadias é do ano 586",
        "O livro fala do dia em que Jerusalém foi invadida (Obadias 1:11-14). A data é discutida"
       ]
      ]
@@ -1965,18 +1838,10 @@
      "id": "povo"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Hebreu, israelita e judeu no e-book",
-     "texto": "A página explica os três nomes, um ao lado do outro.",
-     "paginas": [
-      "p77"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [

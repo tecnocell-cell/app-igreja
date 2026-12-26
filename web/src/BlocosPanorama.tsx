@@ -6,15 +6,12 @@ import { Gravura } from "./gravuras";
 import { ConteudoDoMapa } from "./MapaDoLivro";
 import { useMapas } from "./mapas";
 import { corDaEtapa, localNoLivro, numeroDoLivro, tempoDeLeitura, type PanoramaDoLivro, type Quadro } from "./panorama";
-import { DadosDoLivro, HistoriaDoLivro, TemasDoLivro } from "./EtapaGuiada";
-import { usePanoramaDoPdf } from "./panoramaDoPdf";
 
 /** Recebe a referência por extenso, como "Gênesis 12-25". */
 type Abrir = (referencia: string) => void;
 
 export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: PanoramaDoLivro; abrir: Abrir }) {
   const mapas = useMapas();
-  const pdf = usePanoramaDoPdf();
   const [texto, setTexto] = useState<{ livro: string; capitulos: Capitulos }>();
   useEffect(() => {
     let atual = true;
@@ -35,19 +32,6 @@ export function FichaDoLivro({ livro, dados, abrir }: { livro: string; dados: Pa
       <ConteudoDoMapa mapas={mapas} livro={livro} nome={nome} abrir={abrir} />
     </details>
   );
-  // Espera saber se o e-book está no servidor, para não mostrar um texto e logo trocar por outro.
-  if (pdf === undefined) return <p className="discreto">Carregando…</p>;
-  const doPdf = pdf?.livros[livro];
-  if (doPdf) {
-    return (
-      <>
-        <DadosDoLivro livro={livro} dados={doPdf} abrir={abrir} />
-        {mapa}
-        <section><h3>Entenda o livro</h3><HistoriaDoLivro livro={livro} dados={doPdf} abrir={abrir} /></section>
-        <TemasDoLivro livro={livro} dados={doPdf} abrir={abrir} />
-      </>
-    );
-  }
   return (
     <>
       <div className={`faixa ${corDaEtapa(livro)}`}>
@@ -150,8 +134,6 @@ export function QuadroDoPanorama({ quadro: q, abrir }: { quadro: Quadro; abrir: 
 }
 
 export function CreditoPanorama() {
-  const pdf = usePanoramaDoPdf();
-  if (pdf) return <p className="discreto miudo">Conteúdo de {pdf.credito}</p>;
   return (
     <p className="discreto miudo">
       Escrito para este app com ajuda de inteligência artificial. Autores e datas seguem a tradição cristã, com as dúvidas mais

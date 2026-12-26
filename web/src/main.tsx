@@ -161,7 +161,7 @@ function AppComConta() {
 }
 
 // A cópia antiga do material de estudo tem textos que saíram ou foram corrigidos. O nome atual está em estudo.ts e vite.config.ts.
-if ("caches" in window) for (const nome of ["estudo", "estudo-2"]) void caches.delete(nome);
+if ("caches" in window) for (const nome of ["estudo", "estudo-2", "estudo-3", "panorama-pdf"]) void caches.delete(nome);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

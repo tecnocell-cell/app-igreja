@@ -283,14 +283,6 @@
      "nota": "Mapa simplificado. O livro dá os nomes das cidades, mas não o caminho exato entre elas. O lugar de Ai é discutido."
     },
     {
-     "tipo": "ebook",
-     "titulo": "Onde Josué fica na Bíblia",
-     "texto": "Esta página do e-book apresenta os doze livros históricos. Josué é o primeiro. Os outros aparecem nos próximos períodos deste livro.",
-     "paginas": [
-      "p54"
-     ]
-    },
-    {
      "tipo": "nota",
      "marca": "tradicao",
      "titulo": "Quem escreveu?",
@@ -303,7 +295,7 @@
      "tipo": "nota",
      "marca": "debate",
      "titulo": "Quando foi?",
-     "texto": "O livro não traz datas. O e-book usa 1406 a 1375 a.C., contando a partir dos 480 anos de (1 Reis 6:1). O resumo dos nossos mapas usa o século 13 a.C., data que muitos estudiosos usam para o cenário do livro. Por isso você vai ver as duas datas no app.",
+     "texto": "O livro não traz datas. Uma conta antiga dá 1406 a 1375 a.C., contando a partir dos 480 anos de (1 Reis 6:1). O resumo dos nossos mapas usa o século 13 a.C., data que muitos estudiosos usam para o cenário do livro. Por isso você vai ver as duas datas no app.",
      "fontes": [
       1
      ]
@@ -328,17 +320,15 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Josué no Panorama Bíblico",
-     "livro": "JOS",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "JOS"
     },
     {
      "tipo": "texto",
-     "titulo": "Ao ler o texto do e-book",
+     "titulo": "Duas frases para conferir",
      "paragrafos": [
-      "A frase “Sê forte e corajoso” é a mesma que, na nossa Bíblia, está assim: “te esforces e sejas valente” (1:9). Muda a tradução, não o sentido.",
-      "O e-book cita o descanso da guerra (11:23). O livro acrescenta que ainda restava muita terra por possuir (13:1)."
+      "A frase conhecida “Sê forte e corajoso” está assim na nossa Bíblia: “te esforces e sejas valente” (1:9). Muda a tradução, não o sentido.",
+      "A terra descansou da guerra (11:23), mas ainda restava muita terra por possuir (13:1)."
      ]
     },
     {
@@ -521,16 +511,6 @@
        "Foi mãe de Boaz e está entre os antepassados de Jesus",
        "(Mateus 1:5)"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
      ]
     },
     {
@@ -776,15 +756,6 @@
      "texto": "O texto não diz o nome dele. Muitos cristãos entendem que era o Filho de Deus antes de nascer em Belém, porque ele aceita a adoração e o lugar fica santo. Outros pensam num anjo enviado por Deus. É uma conclusão de quem lê, e não uma frase da Bíblia."
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a travessia",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -951,15 +922,6 @@
      "titulo": "Um arqueólogo antes dela",
      "texto": "Nos anos 1930, John Garstang achou muros caídos em Jericó e os datou de cerca de 1400 a.C. Foi essa data que Kathleen Kenyon depois corrigiu para mais cedo. Por isso, livros mais antigos dizem que as escavações provaram o relato. Não use a arqueologia de Jericó como prova na aula, nem contra nem a favor: o assunto continua aberto.",
      "fontes": [
-      3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre Jericó",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
       3
      ]
     },
@@ -1164,16 +1126,6 @@
      "texto": "Em 1980, Adam Zertal achou no monte Ebal uma construção de pedra, com ossos de animais. A maioria dos arqueólogos vê ali um lugar de culto dos primeiros israelitas. Zertal pensou no altar de Josué, e vários colegas não concordam.",
      "fontes": [
       10
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre estes capítulos",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
-      4,
-      5
      ]
     },
     {
@@ -1888,15 +1840,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre as guerras e a divisão",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1980,14 +1923,6 @@
     {
      "tipo": "quadro",
      "id": "refugio"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "As cidades de refúgio no Panorama Bíblico",
-     "texto": "O exemplo do machado está na Bíblia, em (Deuteronômio 19:5). A página usa “Mar Salgado” para o que hoje chamamos de mar Morto. A frase de Hebreus fala de quem busca refúgio na esperança (Hebreus 6:18). Ela não cita as seis cidades: a comparação é feita por quem ensina.",
-     "paginas": [
-      "p56"
-     ]
     },
     {
      "tipo": "texto",
@@ -2246,15 +2181,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a despedida",
-     "livro": "JOS",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -2391,12 +2317,6 @@
        "(1 Pedro 1:3-4)"
       ]
      ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Josué, no Panorama Bíblico",
-     "livro": "JOS",
-     "parte": "jesus"
     },
     {
      "tipo": "texto",

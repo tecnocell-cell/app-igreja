@@ -250,16 +250,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Tiago no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "JAM"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -440,16 +438,6 @@
      "titulo": "Por que órfãos e viúvas?",
      "paragrafos": [
       "Sem marido ou pai, a família ficava sem sustento e sem defesa. Deus sempre cuidou deles (Deuteronômio 10:18; Salmos 68:5)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
      ]
     },
     {
@@ -637,16 +625,6 @@
     {
      "tipo": "quadro",
      "id": "fe-obras"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
-     ]
     },
     {
      "tipo": "perguntas",
@@ -880,16 +858,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "temas",
-     "itens": [
-      4,
-      5
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1038,15 +1006,6 @@
      "paragrafos": [
       "Eu pago em dia quem trabalha para mim?",
       "Tenho coisas estragando que serviriam para alguém?"
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "temas",
-     "itens": [
-      6
      ]
     },
     {
@@ -1238,15 +1197,6 @@
      "texto": "Os primeiros cristãos guardaram a memória de Tiago como “o Justo”, por causa da sua vida correta.",
      "fontes": [
       3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "JAM",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -1456,14 +1406,6 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "As cartas gerais no e-book",
-     "texto": "De Hebreus a Judas, uma palavra sobre cada carta.",
-     "paginas": [
-      "p222"
-     ]
-    },
-    {
      "tipo": "cena",
      "de": "HEB-leitura",
      "legenda": "A igreja ouve a mensagem lida em voz alta. É uma ideia de como foi.",
@@ -1643,22 +1585,20 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Hebreus no Panorama Bíblico",
-     "livro": "HEB",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "HEB"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
       [
        "2 João é a mais curta do Novo Testamento, por ter 13 versículos",
-       "Na nossa Bíblia, 2 João tem 13 versículos e 3 João tem 14. No grego, 3 João tem menos palavras. Por isso o e-book diz uma coisa aqui e outra em 3 João"
+       "Na nossa Bíblia, 2 João tem 13 versículos e 3 João tem 14. No grego, 3 João tem menos palavras. Por isso as duas são chamadas de a mais curta"
       ],
       [
        "Os leitores eram judeus que criam em Jesus",
@@ -1884,19 +1824,6 @@
      "id": "superior"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "HEB",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2071,16 +1998,6 @@
      "titulo": "Duas coisas que não mudam",
      "paragrafos": [
       "A promessa de Deus e o juramento de Deus (6:17-18). Ele jurou por si mesmo, porque não há ninguém maior (6:13). Abraão esperou e recebeu (6:15)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "HEB",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
      ]
     },
     {
@@ -2363,15 +2280,6 @@
      "titulo": "A promessa era antiga",
      "paragrafos": [
       "O novo pacto não foi uma surpresa. Jeremias já tinha falado dele (Jeremias 31:31-34)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "HEB",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {
@@ -3074,15 +2982,6 @@
      "titulo": "Depois deste livro",
      "paragrafos": [
       "Vem Tiago, que mostra a fé em ação, no dia a dia (Tiago 1:22)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "HEB",
-     "parte": "temas",
-     "itens": [
-      8
      ]
     },
     {

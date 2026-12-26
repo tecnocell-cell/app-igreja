@@ -2,14 +2,13 @@ import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { Bloco } from "./aprofundar";
 import { CreditoPanorama, QuadroDoPanorama } from "./BlocosPanorama";
+import { nomeDoLivro } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
-import { ComReferencias, DadosDoLivro } from "./EtapaGuiada";
+import { ComReferencias } from "./ComReferencias";
 import { CAPITULOS, useCapitulo, type BlocoDoLivro } from "./livroDeEstudos";
 import { carregarPanorama, comecoDoTrecho, type Panorama } from "./panorama";
-import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotaoImprimirTudo, FolhasDoEstudo } from "./TelaAprofundar";
-import { PaginasDoEbook } from "./TelaGenealogia";
 
 const ENDERECO = "/panorama/livro";
 type Abrir = (referencia: string) => void;
@@ -30,7 +29,7 @@ export function TelaDoLivro() {
   return (
     <main className="pagina pagina-larga">
       <Topo titulo="Livro de estudos da Bíblia" voltar={{ para: "/panorama", nome: "Panorama" }} />
-      <p>A Bíblia contada na ordem em que os fatos aconteceram. Cada capítulo junta as páginas do Panorama Bíblico, os mapas, os desenhos e os estudos do app.</p>
+      <p>A Bíblia contada na ordem em que os fatos aconteceram. Cada capítulo junta os quadros, os mapas, os desenhos e os estudos do app.</p>
       {dados === undefined && <p className="discreto">Carregando…</p>}
       {dados === null && <p className="aviso" role="alert">O livro não abriu. Confira a conexão e tente de novo.</p>}
       {dados && (
@@ -53,26 +52,28 @@ export function TelaDoLivro() {
   );
 }
 
-function TextoDoEbook({ b, abrir }: { b: Extract<BlocoDoLivro, { tipo: "ebook-texto" }>; abrir: Abrir }) {
-  const dados = usePanoramaDoPdf()?.livros[b.livro];
-  if (!dados) return null;
-  const lista = b.parte === "temas" || b.parte === "personagens" ? (b.itens ?? dados[b.parte].map((_, i) => i)).flatMap((i) => dados[b.parte as "temas"][i] ?? []) : [];
+function VisaoDoLivro({ livro, dados, abrir }: { livro: string; dados: Panorama["livros"][string]; abrir: Abrir }) {
+  const linhas = [["Autor", dados.autor], ["Data aproximada", dados.data], ["Resumo", dados.resumo], ["Contexto", dados.contexto], ["Jesus neste livro", dados.cristo]] as const;
   return (
-    <section className="livro-ebook">
-      <h3>{b.titulo}</h3>
-      {b.parte === "abertura" && (
-        <>
-          <DadosDoLivro livro={b.livro} dados={dados} abrir={abrir} />
-          {dados.explicacao.map((p) => <p key={p}><ComReferencias texto={p} livro={b.livro} abrir={abrir} /></p>)}
-        </>
-      )}
-      {b.parte === "jesus" && <p><ComReferencias texto={dados.jesus} livro={b.livro} abrir={abrir} /></p>}
-      {lista.map((i) => <p key={i.titulo}><strong>{i.titulo}: </strong><ComReferencias texto={i.texto} livro={b.livro} abrir={abrir} /></p>)}
+    <section className="livro-visao">
+      <h3>{nomeDoLivro(livro)} em poucas palavras</h3>
+      <p><strong>{dados.tema}</strong></p>
+      {linhas.map(([nome, texto]) => <p key={nome}><strong>{nome}: </strong><ComReferencias texto={texto} livro={livro} abrir={abrir} /></p>)}
     </section>
   );
 }
 
-const DO_LIVRO: ReadonlySet<string> = new Set(["ebook", "ebook-texto", "leitura", "quadro", "dias", "atalhos"]);
+/** As etapas 1 a 5 da ordem da Bíblia são as partes do Antigo Testamento. */
+const CristoLivroALivro = ({ panorama, abrir }: { panorama: Panorama; abrir: Abrir }) => (
+  <section className="livro-visao">
+    <h3>Jesus em cada livro do Antigo Testamento</h3>
+    {panorama.ordens.biblia.slice(1, 6).flatMap((p) => p.etapas).map((l) => (
+      <p key={l}><strong>{nomeDoLivro(l)}: </strong><ComReferencias texto={panorama.livros[l]!.cristo} livro={l} abrir={abrir} /></p>
+    ))}
+  </section>
+);
+
+const DO_LIVRO: ReadonlySet<string> = new Set(["visao", "cristo", "leitura", "quadro", "dias", "atalhos"]);
 
 function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivro[]; livro: string; panorama?: Panorama | null; abrir: Abrir }) {
   // Os blocos comuns vão juntos, para que os de leitura fiquem lado a lado.
@@ -119,10 +120,12 @@ function BlocosDoLivro({ blocos, livro, panorama, abrir }: { blocos: BlocoDoLivr
             {b.itens.map((i) => <Link key={i.para} to={i.para}><span><strong>{i.nome}</strong>{i.texto}</span><Icone nome="avancar" /></Link>)}
           </nav>
         );
-      case "ebook":
-        return <PaginasDoEbook key={k} b={b} livro={livro} abrir={abrir} />;
-      case "ebook-texto":
-        return <TextoDoEbook key={k} b={b} abrir={abrir} />;
+      case "visao": {
+        const dados = panorama?.livros[b.livro];
+        return dados ? <VisaoDoLivro key={k} livro={b.livro} dados={dados} abrir={abrir} /> : null;
+      }
+      case "cristo":
+        return panorama ? <CristoLivroALivro key={k} panorama={panorama} abrir={abrir} /> : null;
       default:
         return <Fragment key={k}><BlocosDoEstudo blocos={grupo as Bloco[]} livro={livroDe(b)} abrir={abrir} /></Fragment>;
     }
@@ -162,7 +165,7 @@ export function TelaDoCapitulo() {
 
 /** Sem `livro`, leva ao índice; com ele, aos capítulos daquele livro da Bíblia que já existem. */
 export function ConviteDoLivro({ livro }: { livro?: string }) {
-  if (!livro) return <Convite para={ENDERECO} titulo="Livro de estudos da Bíblia" texto="A Bíblia na ordem dos fatos, com tudo junto: e-book, mapas, desenhos e estudos." />;
+  if (!livro) return <Convite para={ENDERECO} titulo="Livro de estudos da Bíblia" texto="A Bíblia na ordem dos fatos, com tudo junto: quadros, mapas, desenhos e estudos." />;
   return CAPITULOS.filter((c) => c.livros.includes(livro)).map((c) => <Convite key={c.id} para={`${ENDERECO}/${c.id}`} titulo={`Livro de estudos: ${c.titulo}`} texto={c.resumo} />);
 }
 const Convite = ({ para, titulo, texto }: { para: string; titulo: string; texto: string }) => (

@@ -127,19 +127,10 @@
      "id": "evangelhos"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os quatro Evangelhos no e-book",
-     "texto": "Uma página para cada jeito de contar, e uma tabela.",
-     "paginas": [
-      "p158",
-      "p159"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -267,16 +258,12 @@
      "livro": "MAR"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Mateus no Panorama Bíblico",
-     "livro": "MAT",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "MAT"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Marcos no Panorama Bíblico",
-     "livro": "MAR",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "MAR"
     },
     {
      "tipo": "perguntas",
@@ -493,22 +480,18 @@
      "ref": "João 1:29"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Lucas no Panorama Bíblico",
-     "livro": "LUK",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "LUK"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "João no Panorama Bíblico",
-     "livro": "JOH",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "JOH"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -601,20 +584,10 @@
      "id": "mulheres"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A árvore e as cinco mulheres no e-book",
-     "texto": "Um quadro com as duas listas e duas páginas sobre as mulheres.",
-     "paginas": [
-      "p167",
-      "p168",
-      "p169"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1067,30 +1040,14 @@
      "id": "batismo"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Por que Jesus foi batizado, no e-book",
-     "texto": "Quatro razões, com a Trindade no Jordão.",
-     "paginas": [
-      "p183"
-     ]
-    },
-    {
      "tipo": "quadro",
      "id": "tentacoes"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As três tentações no e-book",
-     "texto": "O que o tentador disse, e o que Jesus respondeu.",
-     "paginas": [
-      "p162"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1504,18 +1461,10 @@
      "id": "doze"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os doze apóstolos no e-book",
-     "texto": "Um quadro com cada um deles.",
-     "paginas": [
-      "p163"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1696,20 +1645,10 @@
      "id": "painosso"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O Pai nosso e as bem-aventuranças no e-book",
-     "texto": "A oração, frase por frase, e as nove bem-aventuranças.",
-     "paginas": [
-      "p164",
-      "p165",
-      "p166"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1720,10 +1659,6 @@
       [
        "Só o pedido do perdão tem uma explicação depois",
        "Sim, está em (6:14-15). Quem não perdoa deve levar isso a sério"
-      ],
-      [
-       "A página traz as parábolas de Mateus",
-       "Falta nela a dos talentos, que está em (25:14-30)"
       ]
      ]
     },
@@ -1868,18 +1803,10 @@
      "id": "parabolas"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As parábolas no e-book",
-     "texto": "Uma lista com quarenta parábolas e onde achar cada uma.",
-     "paginas": [
-      "p179"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2122,18 +2049,10 @@
      "id": "milagres"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Os milagres no e-book",
-     "texto": "Uma lista com trinta e cinco milagres e onde ler.",
-     "paginas": [
-      "p180"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2401,59 +2320,6 @@
     {
      "tipo": "verso",
      "ref": "João 6:35"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os primeiros temas de Marcos no Panorama Bíblico",
-     "livro": "MAR",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os primeiros temas de Mateus no Panorama Bíblico",
-     "livro": "MAT",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os primeiros temas de Lucas no Panorama Bíblico",
-     "livro": "LUK",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os primeiros temas de João no Panorama Bíblico",
-     "livro": "JOH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
     },
     {
      "tipo": "perguntas",

@@ -43,16 +43,10 @@ export default defineConfig({
             handler: "StaleWhileRevalidate",
             options: { cacheName: "mapas" },
           },
-          // O e-book do panorama, também comprado: o texto e as páginas já vistas ficam no aparelho.
-          {
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/panorama-pdf/"),
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "panorama-pdf" },
-          },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/estudo/"),
             handler: "StaleWhileRevalidate",
-            options: { cacheName: "estudo-3" },
+            options: { cacheName: "estudo-4" },
           },
         ],
         navigateFallbackDenylist: [/^\/api\//],

@@ -1,5 +1,5 @@
 import { NOME_DA_MARCA } from "./aprofundar";
-import { ComReferencias } from "./EtapaGuiada";
+import { ComReferencias } from "./ComReferencias";
 import type { FichaDePalavra } from "./verbetes";
 
 /** O significado de uma palavra da Bíblia, acima dos versículos da busca. */

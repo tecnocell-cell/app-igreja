@@ -269,29 +269,18 @@
      "ref": "1 Coríntios 4:7"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "1 Coríntios no Panorama Bíblico",
-     "livro": "1CO",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "1CO"
     },
     {
      "tipo": "quadro",
      "id": "problemas-corinto"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1CO",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -561,16 +550,6 @@
      "ref": "1 Coríntios 10:31-33"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1CO",
-     "parte": "temas",
-     "itens": [
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -826,16 +805,6 @@
      "texto": "Em 14:34-35, Paulo pede que as mulheres fiquem caladas na igreja. Mas em 11:5 elas oram e profetizam. Uns entendem que ele proíbe só um tipo de conversa ou pergunta. Outros, que ele cita uma frase dos coríntios. Outros ainda acham que as linhas foram acrescentadas depois. Elas estão em todos os manuscritos gregos, mas em alguns aparecem depois do versículo 40.",
      "fontes": [
       6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1CO",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
      ]
     },
     {
@@ -1145,16 +1114,6 @@
     {
      "tipo": "quadro",
      "id": "ressurreicao"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "1CO",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
-     ]
     },
     {
      "tipo": "perguntas",
@@ -1937,20 +1896,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "2 Coríntios no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
+     "tipo": "visao",
+     "livro": "2CO"
     },
     {
      "tipo": "perguntas",
@@ -2206,16 +2153,6 @@
      "titulo": "O tribunal de Cristo",
      "paragrafos": [
       "Todos vamos comparecer diante de Cristo (5:10). Isso não quer dizer que somos salvos pelas obras. O mesmo Paulo ensina que a salvação é pela graça, por meio da fé (Efésios 2:8-9). Mas o que fazemos com a vida é importante para Deus."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "temas",
-     "itens": [
-      2,
-      3
      ]
     },
     {
@@ -2495,15 +2432,6 @@
      "titulo": "Como corrigir alguém",
      "paragrafos": [
       "Paulo não gostou de causar tristeza (7:8). Ele escreveu com lágrimas (2:4). O alvo dele era salvar, e não ferir. Depois, elogiou a igreja e disse que confiava nela (7:16)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
@@ -2816,15 +2744,6 @@
      "texto": "Aretas IV foi rei dos nabateus, um povo vizinho da Judeia, até cerca do ano 40. Não se sabe ao certo se ele mandava em Damasco inteira ou só no grupo nabateu que vivia ali.",
      "fontes": [
       18
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -3147,15 +3066,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "2CO",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -3368,19 +3278,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Romanos no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "ROM"
     },
     {
      "tipo": "perguntas",
@@ -3624,19 +3523,10 @@
      "id": "adao"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Adão e Jesus, e a justificação, no e-book",
-     "texto": "Uma comparação lado a lado e um resumo.",
-     "paginas": [
-      "p194",
-      "p196"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3652,17 +3542,6 @@
        "Jesus foi tentado no Getsêmani, em Lucas 22:44",
        "O versículo fala de agonia e de suor. A palavra tentação aparece ali no conselho aos discípulos (Lucas 22:46)"
       ]
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "temas",
-     "itens": [
-      1,
-      2,
-      3
      ]
     },
     {
@@ -3895,16 +3774,6 @@
      "ref": "Romanos 11:33-36"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "temas",
-     "itens": [
-      4,
-      5
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -4055,16 +3924,6 @@
     {
      "tipo": "verso",
      "ref": "Romanos 15:5-7"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "temas",
-     "itens": [
-      6,
-      7
-     ]
     },
     {
      "tipo": "perguntas",
@@ -4470,15 +4329,6 @@
       "Os capítulos 9 a 11 não podem ser usados contra os judeus. Paulo os ama (9:3), ora por eles (10:1) e proíbe o orgulho (11:18).",
       "O capítulo 1 não serve para atacar pessoas. O alvo de Paulo é mostrar que todos precisam da graça (2:1; 3:9).",
       "Não use 8:28 para calar quem sofre. Paulo também manda chorar com os que choram (12:15)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "ROM",
-     "parte": "temas",
-     "itens": [
-      8
      ]
     },
     {

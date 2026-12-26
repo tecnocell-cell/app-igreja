@@ -115,25 +115,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Provérbios no Panorama Bíblico",
-     "livro": "PRO",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o temor do SENHOR",
-     "livro": "PRO",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
+     "tipo": "visao",
+     "livro": "PRO"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -352,15 +341,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a sabedoria que chama",
-     "livro": "PRO",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -547,32 +527,10 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre língua, família e amizade",
-     "livro": "PRO",
-     "parte": "temas",
-     "itens": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre trabalho, justiça e dinheiro",
-     "livro": "PRO",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -890,12 +848,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Provérbios, no Panorama Bíblico",
-     "livro": "PRO",
-     "parte": "jesus"
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -1071,26 +1023,14 @@
      "ref": "Eclesiastes 2:11"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Eclesiastes no Panorama Bíblico",
-     "livro": "ECC",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a busca do Pregador",
-     "livro": "ECC",
-     "parte": "temas",
-     "itens": [
-      0,
-      1
-     ]
+     "tipo": "visao",
+     "livro": "ECC"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -1247,25 +1187,6 @@
      "titulo": "O dinheiro que não enche",
      "paragrafos": [
       "“O que amar o dinheiro nunca se saciará do dinheiro” (5:10). O trabalhador dorme bem, e o rico, com a sua fartura, não consegue dormir (5:12). Nu a pessoa veio, e nu vai voltar (5:15). Paulo repete isso a Timóteo (1 Timóteo 6:7-10)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o tempo de Deus",
-     "livro": "ECC",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre dinheiro e injustiça",
-     "livro": "ECC",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
      ]
     },
     {
@@ -1560,31 +1481,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre sabedoria e morte",
-     "livro": "ECC",
-     "parte": "temas",
-     "itens": [
-      5,
-      6
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim do livro",
-     "livro": "ECC",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Eclesiastes, no Panorama Bíblico",
-     "livro": "ECC",
-     "parte": "jesus"
-    },
-    {
      "tipo": "texto",
      "titulo": "A resposta a uma pergunta antiga",
      "paragrafos": [
@@ -1762,27 +1658,14 @@
      "ref": "3:7-9"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Cântico dos Cânticos no Panorama Bíblico",
-     "livro": "SOL",
-     "parte": "abertura"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o começo do poema",
-     "livro": "SOL",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
+     "tipo": "visao",
+     "livro": "SOL"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -2068,27 +1951,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre casamento e reencontro",
-     "livro": "SOL",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o fim do poema",
-     "livro": "SOL",
-     "parte": "temas",
-     "itens": [
-      6,
-      7
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2245,12 +2107,6 @@
     {
      "tipo": "verso",
      "ref": "Efésios 5:25"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus no Cântico dos Cânticos, no Panorama Bíblico",
-     "livro": "SOL",
-     "parte": "jesus"
     },
     {
      "tipo": "perguntas",

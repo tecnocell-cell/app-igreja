@@ -68,18 +68,10 @@
      ]
     },
     {
-     "tipo": "ebook",
-     "titulo": "A apresentação do e-book",
-     "texto": "O e-book Panorama Bíblico foi juntado a este livro. Aqui está a primeira página dele.",
-     "paginas": [
-      "p2"
-     ]
-    },
-    {
      "tipo": "texto",
-     "titulo": "Quando o e-book e a Bíblia não combinam",
+     "titulo": "Quando o costume e a Bíblia não combinam",
      "paragrafos": [
-      "As páginas do e-book ficam como são. Onde ele se engana ou diz mais do que o texto, há uma tabela logo abaixo: “Ao ler o e-book, confira na Bíblia”. Quem decide é o versículo."
+      "Muita coisa se repete nas aulas sem estar escrita, ou com um detalhe trocado. Nesses pontos há uma tabela: “Ouviu por aí? Confira na Bíblia”. Quem decide é o versículo."
      ]
     },
     {
@@ -120,14 +112,6 @@
     {
      "tipo": "quadro",
      "id": "comecar"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Por onde começar, no e-book",
-     "texto": "Conselhos para quem nunca leu a Bíblia inteira.",
-     "paginas": [
-      "p3"
-     ]
     },
     {
      "tipo": "texto",
@@ -180,18 +164,10 @@
      "id": "biblia"
     },
     {
-     "tipo": "ebook",
-     "titulo": "O que é a Bíblia, no e-book",
-     "texto": "Um resumo com os dois Testamentos.",
-     "paginas": [
-      "p4"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -256,18 +232,10 @@
      "id": "confiavel"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Por que a Bíblia é confiável, no e-book",
-     "texto": "Quatro argumentos: unidade, manuscritos, profecias e vidas mudadas.",
-     "paginas": [
-      "p5"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -324,20 +292,10 @@
      "id": "composicao"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A lista e os grupos no e-book",
-     "texto": "Os 66 livros em lista, por tipo e em quadro colorido.",
-     "paginas": [
-      "p6",
-      "p7",
-      "p8"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -402,20 +360,10 @@
      "id": "escrita"
     },
     {
-     "tipo": "ebook",
-     "titulo": "Como a Bíblia foi escrita, no e-book",
-     "texto": "As línguas, os lugares e oito escritores.",
-     "paginas": [
-      "p9",
-      "p10",
-      "p11"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -473,21 +421,10 @@
      "id": "tempo"
     },
     {
-     "tipo": "ebook",
-     "titulo": "A linha do tempo no e-book",
-     "texto": "Quatro páginas, de Abraão ao fim do Novo Testamento.",
-     "paginas": [
-      "p12",
-      "p13",
-      "p14",
-      "p15"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -496,7 +433,7 @@
        "A Bíblia não usa os nossos anos. Ela conta pelos reis e pelos fatos. Exemplo: o templo começou 480 anos depois da saída do Egito, no quarto ano de Salomão (1 Reis 6:1)"
       ],
       [
-       "Jerusalém caiu em 587, e em outra página, em 586",
+       "Jerusalém caiu em 587 ou em 586",
        "As duas contas existem. A diferença vem do modo de contar os anos do rei"
       ],
       [
@@ -549,21 +486,10 @@
      "id": "versoes"
     },
     {
-     "tipo": "ebook",
-     "titulo": "As versões no e-book",
-     "texto": "A história da tradução e nove versões, com o mesmo salmo em cada uma.",
-     "paginas": [
-      "p16",
-      "p17",
-      "p18",
-      "p19"
-     ]
-    },
-    {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -618,14 +544,6 @@
     {
      "tipo": "quadro",
      "id": "historia"
-    },
-    {
-     "tipo": "ebook",
-     "titulo": "Uma única história, no e-book",
-     "texto": "Criação, queda, redenção e o que ainda vem.",
-     "paginas": [
-      "p20"
-     ]
     },
     {
      "tipo": "tabela",

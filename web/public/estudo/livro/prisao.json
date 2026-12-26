@@ -221,16 +221,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Efésios no Panorama Bíblico",
-     "livro": "EPH",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "EPH"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -467,17 +465,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "EPH",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -674,16 +661,6 @@
      "titulo": "Cuidado com este versículo",
      "paragrafos": [
       "Paulo não promete que Deus dará tudo o que quisermos. Ele fala do poder que nos fortalece para amar e para glorificar a Deus (3:16-21). Ele mesmo escreveu isso preso."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "EPH",
-     "parte": "temas",
-     "itens": [
-      3,
-      4
      ]
     },
     {
@@ -942,15 +919,6 @@
      "titulo": "Cheios do Espírito",
      "paragrafos": [
       "Paulo compara com o vinho (5:18). O vinho em excesso tira o controle. O Espírito nos leva a cantar, agradecer e servir (5:19-21)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "EPH",
-     "parte": "temas",
-     "itens": [
-      5
      ]
     },
     {
@@ -1359,15 +1327,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "EPH",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -1593,10 +1552,8 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Colossenses no Panorama Bíblico",
-     "livro": "COL",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "COL"
     },
     {
      "tipo": "perguntas",
@@ -1807,17 +1764,6 @@
      "id": "supremacia"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "COL",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -2012,15 +1958,6 @@
      "texto": "Alguns estudiosos pensam em um erro que crescia dentro da igreja. Outros acham que Paulo quer mais animar do que combater. A carta só mostra pistas.",
      "fontes": [
       12
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "COL",
-     "parte": "temas",
-     "itens": [
-      3
      ]
     },
     {
@@ -2230,17 +2167,6 @@
      "titulo": "Para o nosso trabalho",
      "paragrafos": [
       "Faça “de coração, como para o Senhor” (3:23), mesmo quando ninguém vê. E quem é patrão deve ser justo (4:1). Buscar os seus direitos não é falta de fé."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "COL",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6
      ]
     },
     {
@@ -2553,15 +2479,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "COL",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "atalhos",
      "itens": [
       {
@@ -2848,16 +2765,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Filemom no Panorama Bíblico",
-     "livro": "PHM",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "PHM"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3040,18 +2955,6 @@
      "paragrafos": [
       "Ninguém deve usar esta carta para mandar uma pessoa maltratada de volta para quem a maltrata. A Lei de Moisés mandava acolher o escravo que fugia, e não o devolver (Deuteronômio 23:15-16). Aqui, Paulo pede uma recepção de irmão e fica de fiador.",
       "Quem sofre violência deve buscar proteção e ajuda."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHM",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2,
-      3
      ]
     },
     {
@@ -3353,18 +3256,6 @@
      "titulo": "Depois desta carta",
      "paragrafos": [
       "Vem Hebreus, uma carta maior, que mostra como Jesus é superior a tudo o que veio antes (Hebreus 1:1-4)."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHM",
-     "parte": "temas",
-     "itens": [
-      4,
-      5,
-      6,
-      7
      ]
     },
     {
@@ -3700,16 +3591,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Filipenses no Panorama Bíblico",
-     "livro": "PHI",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "PHI"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -3928,17 +3817,6 @@
      "id": "hino-cristo"
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHI",
-     "parte": "temas",
-     "itens": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
      "tipo": "perguntas",
      "itens": [
       {
@@ -4132,17 +4010,6 @@
      "paragrafos": [
       "Não use este texto contra o povo judeu. Paulo era judeu e não tinha vergonha disso. A questão é em que a gente confia para ser aceito por Deus.",
       "Também não use para desprezar o estudo e o trabalho. O problema é confiar neles no lugar de Cristo."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHI",
-     "parte": "temas",
-     "itens": [
-      3,
-      4,
-      5
      ]
     },
     {
@@ -4341,15 +4208,6 @@
     {
      "tipo": "quadro",
      "id": "alegria"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHI",
-     "parte": "temas",
-     "itens": [
-      6
-     ]
     },
     {
      "tipo": "perguntas",
@@ -4589,15 +4447,6 @@
      "titulo": "Uma frase para levar",
      "paragrafos": [
       "Paulo tinha poucos motivos para sorrir. Mas a sua alegria estava “no Senhor” (4:4), e não nas coisas que mudam."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Os temas desta parte no Panorama Bíblico",
-     "livro": "PHI",
-     "parte": "temas",
-     "itens": [
-      7
      ]
     },
     {

@@ -1745,15 +1745,6 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .lista-hinos details .letra { margin: 0.75rem 0 1rem 4rem; font-size: 1rem; }
 .nota ul { margin: 0.25rem 0; padding-left: 1.25rem; }
 
-/* Panorama com o e-book da igreja: páginas como imagem, que ampliam ao tocar. */
-.pagina-ebook { margin: 1rem 0; }
-.pagina-ebook button { display: block; width: 100%; padding: 0; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: #ffffff; cursor: zoom-in; }
-.pagina-ebook img { display: block; width: 100%; height: auto; }
-.pagina-ebook.ampliada { overflow-x: auto; }
-.pagina-ebook.ampliada button { width: 220%; max-width: none; cursor: zoom-out; }
-@media (min-width: 900px) { .pagina-ebook.ampliada button { width: 160%; } }
-.ficha-ebook p, .lista-ebook p { margin: 0.6rem 0; }
-.lista-ebook strong, .ficha-ebook strong { color: var(--tinta); }
 .aprofundar { margin-top: 2rem; }
 .slide-imagem { display: flex; align-items: center; justify-content: center; padding: 1.5vh 1.5vw; background: #ffffff; }
 .slide-imagem img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -1764,14 +1755,10 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .como-estudar ol { margin: 0.75rem 0 0; padding-left: 1.3rem; list-style: decimal; display: grid; gap: 0.45rem; }
 .etapa-proxima > a { outline: 2px solid var(--cor-faixa, var(--mata)); outline-offset: -2px; border-radius: 12px; }
 .etapa-aqui { display: inline-block; width: fit-content; margin-top: 0.2rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--cor-faixa, var(--mata)); color: #ffffff; font-size: 0.8125rem; font-weight: 700; }
-.passo { margin-top: 1.5rem; scroll-margin-top: 1rem; }
-.passo > h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; font-size: 1.25rem; }
-.passo-numero { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--cor-faixa, var(--mata)); color: #ffffff; font-size: 1rem; }
-.passo-dica { margin: 0 0 0.75rem; color: var(--tinta-2); }
 .referencia-texto { display: inline; padding: 0; border: 0; background: none; color: var(--mata); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-.pagina-ebook figcaption { margin-top: 0.4rem; }
 .concluir-etapa { margin: 2rem 0 1rem; padding: 1rem; border-radius: 14px; background: var(--papel); border: 1px solid var(--linha); }
 .concluir-etapa p { margin: 0 0 0.75rem; }
+.concluir-etapa .botao { white-space: normal; }
 
 
 /* Hinos: vinho e dourado, com pauta e notas ao fundo. */
@@ -1875,7 +1862,6 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .jesus-arvore .aprofundar-cena figcaption, .jesus-arvore .referencia-texto { color: #ffffff; }
 .jesus-arvore ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .jesus-arvore h4 { color: #f0cf7a; font: 700 1.125rem/1.4 var(--titulo); }
-.arvore-ebook { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1rem; }
 @media (max-width: 40rem) { .arvore-tronco > section, .arvore-ramos > section { padding: 1rem 0.6rem; } .arvore h3 { margin-inline: -0.6rem !important; } }
 @media (min-width: 60rem) {
   .arvore-tronco { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1911,8 +1897,7 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .livro-atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; }
 .livro-atalhos a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; background: #17324f; color: #ffffff; text-decoration: none; }
 .livro-atalhos strong { display: block; color: #f0cf7a; font: 700 1.0625rem/1.3 var(--titulo); }
-.livro-ebook { display: grid; gap: 0.8rem; padding: 1rem 1.1rem; border: 2px solid #6b3f8f; border-radius: 14px; }
-.livro-ebook > .miudo { font-weight: 700; }
+.livro-visao { display: grid; gap: 0.8rem; padding: 1rem 1.1rem; border: 2px solid #6b3f8f; border-radius: 14px; }
 @media print { .livro-dias { grid-template-columns: repeat(3, minmax(0, 1fr)); } .livro-dias li { break-inside: avoid; } .livro-leitura button { border: 0; } .livro-atalhos { display: none; } }
 
 /* Estudo aprofundado: cinco páginas por livro */

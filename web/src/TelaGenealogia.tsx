@@ -3,10 +3,9 @@ import { Link, useLocation, useNavigate } from "react-router";
 import type { Bloco } from "./aprofundar";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
-import { ComReferencias, ImagemDoEbook } from "./EtapaGuiada";
+import { ComReferencias } from "./ComReferencias";
 import { emGrupos, LIVROS_DA_ARVORE, RAMOS, useGenealogia, type BlocoDaArvore, type Genealogia, type PessoaDaArvore, type Ramo } from "./genealogia";
 import { comecoDoTrecho } from "./panorama";
-import { usePanoramaDoPdf } from "./panoramaDoPdf";
 import { AVISO_DAS_REFERENCIAS, BlocosDoEstudo, BotaoImprimirTudo, ConteudoDoBloco, FolhasDoEstudo } from "./TelaAprofundar";
 
 const ENDERECO = "/panorama/genealogia";
@@ -120,22 +119,7 @@ function Pessoas({ arvore, ramo, abrir }: { arvore: Genealogia; ramo: Ramo; abri
   );
 }
 
-/** Páginas do material da igreja; sem ele no servidor, o bloco some. */
-export function PaginasDoEbook({ b, livro, abrir }: { b: Extract<BlocoDaArvore, { tipo: "ebook" }>; livro?: string; abrir: Abrir }) {
-  const pdf = usePanoramaDoPdf();
-  const todas = pdf ? Object.values(pdf.paginas).flat() : [];
-  const paginas = b.paginas.flatMap((nome) => todas.find((p) => p.imagem === nome) ?? []);
-  if (!paginas.length) return null;
-  return (
-    <section>
-      <h3>{b.titulo}</h3>
-      <p><ComReferencias texto={b.texto} livro={livro} abrir={abrir} /></p>
-      <div className="arvore-ebook">{paginas.map((p) => <ImagemDoEbook key={p.imagem} imagem={p} rotulo={`Página ${p.pagina} do Panorama Bíblico`} />)}</div>
-    </section>
-  );
-}
-
-const DA_ARVORE: ReadonlySet<string> = new Set(["arvore", "pessoas", "jesus", "ebook", "cena"]);
+const DA_ARVORE: ReadonlySet<string> = new Set(["arvore", "pessoas", "jesus", "cena"]);
 
 function BlocosDaArvore({ blocos, arvore, abrir }: { blocos: BlocoDaArvore[]; arvore: Genealogia; abrir: Abrir }) {
   // Os blocos comuns vão juntos, para que os de leitura fiquem lado a lado.
@@ -166,8 +150,6 @@ function BlocosDaArvore({ blocos, arvore, abrir }: { blocos: BlocoDaArvore[]; ar
             <ul>{b.titulos.map((t) => <li key={t.nome}><h4>{t.nome}</h4><p><ComReferencias texto={t.texto} abrir={abrir} /></p></li>)}</ul>
           </section>
         );
-      case "ebook":
-        return <PaginasDoEbook key={k} b={b} abrir={abrir} />;
       case "cena":
         return <Fragment key={k}>{cena(b)}</Fragment>;
       default:

@@ -163,16 +163,14 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "Salmos no Panorama Bíblico",
-     "livro": "PSA",
-     "parte": "abertura"
+     "tipo": "visao",
+     "livro": "PSA"
     },
     {
      "tipo": "tabela",
-     "titulo": "Ao ler o e-book, confira na Bíblia",
+     "titulo": "Ouviu por aí? Confira na Bíblia",
      "colunas": [
-      "O que ele diz",
+      "O que se costuma dizer",
       "O que está escrito"
      ],
      "linhas": [
@@ -546,33 +544,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre louvar a Deus",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      0
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a confiança",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      2
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a lei do SENHOR",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      5
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -750,33 +721,6 @@
      "titulo": "Contra quem são esses salmos?",
      "paragrafos": [
       "Quem pede castigo entrega a causa a Deus e não faz a vingança com as próprias mãos. Jesus deu um passo a mais: amar os inimigos e orar por quem persegue (Mateus 5:44). O cristão pode contar a Deus toda a sua raiva e também pedir graça para perdoar."
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o lamento",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      1
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a gratidão",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      3
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre justos e maus",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      6
      ]
     },
     {
@@ -1148,15 +1092,6 @@
      ]
     },
     {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre a presença de Deus",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      7
-     ]
-    },
-    {
      "tipo": "texto",
      "titulo": "Para a aula",
      "paragrafos": [
@@ -1519,21 +1454,6 @@
      "texto": "A maioria dos manuscritos hebraicos de (22:16) traz aqui uma palavra que se lê com o sentido de leão. A tradução grega antiga traz “cavaram”, e um manuscrito achado perto do Mar Morto apoia a leitura com verbo. As Bíblias escolhem uma das duas e às vezes avisam em nota.",
      "fontes": [
       8
-     ]
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "Jesus em Salmos, no Panorama Bíblico",
-     "livro": "PSA",
-     "parte": "jesus"
-    },
-    {
-     "tipo": "ebook-texto",
-     "titulo": "O que o Panorama Bíblico diz sobre o Rei e o Messias",
-     "livro": "PSA",
-     "parte": "temas",
-     "itens": [
-      4
      ]
     },
     {
