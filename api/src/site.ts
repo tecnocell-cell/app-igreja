@@ -66,7 +66,7 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
   const tem = {
     cultos: ["horarios", dados.horarios.length > 0],
     agenda: ["eventos", eventos.length > 0],
-    contribua: ["contribuicao", true],
+    contribua: ["contribuicao", inicio!.blocos.some((b) => b.tipo === "contribuicao" && (b.chave || b.texto))],
     contato: ["contato", Boolean(dados.endereco || dados.whatsapp || dados.instagram || dados.youtube || dados.facebook || dados.email)],
   } as const;
   const secoes = (Object.keys(tem) as Secao[]).filter((s) => tem[s][1] && inicio!.blocos.some((b) => b.tipo === tem[s][0]));

@@ -260,8 +260,8 @@ function Cabeca({ b }: { b: Pick<BlocoDoSite, "rotulo" | "titulo"> }) {
   return <>{b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}{b.titulo && <h2>{b.titulo}</h2>}</>;
 }
 
-/** O bloco depende de algo que a igreja ainda não tem: no site, a seção inteira some, com título e tudo. */
-function semConteudo(b: BlocoDoSite, s: Site) {
+/** O bloco ainda não foi preenchido, ou depende de algo que a igreja não tem: no site, a seção inteira some, com título e tudo. */
+export function semConteudo(b: BlocoDoSite, s: Site) {
   switch (b.tipo) {
     case "horarios": return !s.horarios.length;
     case "eventos": return !s.eventos.length;
@@ -269,7 +269,10 @@ function semConteudo(b: BlocoDoSite, s: Site) {
     case "contato": return !(s.endereco || s.whatsapp || s.instagram || s.youtube || s.facebook || s.email);
     case "galeria": return !b.imagens.length;
     case "video": return !videoDoYoutube(b.url);
-    case "versiculo": return !b.texto;
+    case "texto": case "versiculo": return !b.texto;
+    case "imagem_texto": return !b.texto && !b.imagem && !b.botoes.length;
+    case "cartoes": return !b.texto && !b.itens.some((i) => i.titulo || i.texto || i.imagem);
+    case "contribuicao": return !b.chave && !b.texto;
     default: return false;
   }
 }

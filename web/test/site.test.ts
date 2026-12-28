@@ -3,6 +3,8 @@ import { test } from "node:test";
 import type { TipoDeBloco } from "../src/api";
 import { conteudo } from "../../api/src/esquemasSite";
 import { arrumarLink, linkValido, MODELOS, noticiaVazia, novoBloco, TIPOS_DE_BLOCO } from "../src/modelosDoSite";
+import type { Site } from "../src/api";
+import { semConteudo } from "../src/SiteBlocos";
 import { separarPartes, separarTrechos } from "../src/SiteTexto";
 
 test("o servidor aceita todo bloco novo e todo modelo, sem mudar nada", () => {
@@ -37,4 +39,14 @@ test("links digitados do jeito comum são arrumados", () => {
   assert.equal(arrumarLink("http://a.com"), "https://a.com");
   assert.equal(arrumarLink("/site/quem-somos"), "/site/quem-somos");
   assert.ok(!linkValido(arrumarLink("javascript:alert(1)")) && linkValido("mapa") && linkValido(""));
+});
+
+test("bloco sem conteúdo some do site e volta quando é preenchido", () => {
+  const site = { horarios: [], eventos: [], noticias: [] } as unknown as Site;
+  const cheio = { texto: { texto: "a" }, imagem_texto: { texto: "a" }, cartoes: { itens: [{ titulo: "a", texto: "", imagem: null, link: "" }] }, contribuicao: { chave: "a" }, versiculo: { texto: "a" } };
+  for (const [tipo, campos] of Object.entries(cheio)) {
+    const vazio = { ...novoBloco(tipo as TipoDeBloco), titulo: "Só o título", texto: "", itens: [], botoes: [] } as Parameters<typeof semConteudo>[0];
+    assert.equal(semConteudo(vazio, site), true, tipo);
+    assert.equal(semConteudo({ ...vazio, ...campos } as typeof vazio, site), false, tipo);
+  }
 });

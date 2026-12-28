@@ -146,6 +146,19 @@ test("imagens: só de verdade, públicas pelo endereço, e a que está em uso n�
   assert.equal((await visitante(`/site/imagens/${id}`)).status, 404);
 });
 
+test("contribuição só entra no menu do site depois de preenchida", async () => {
+  const { id } = (await chamar("GET", "/igreja/paginas")).corpo.find((p: { tipo: string }) => p.tipo === "inicio");
+  const { rascunho } = (await chamar("GET", `/igreja/paginas/${id}`)).corpo;
+  const comPix = async (chave: string) => {
+    const blocos = [...rascunho.blocos, { id: "pix", tipo: "contribuicao", titulo: "Contribua", chave }];
+    assert.equal((await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: { ...rascunho, blocos }, publicar: true })).status, 200);
+    return (await visitante("/site")).corpo.secoes.includes("contribua");
+  };
+  assert.equal(await comPix(""), false);
+  assert.equal(await comPix("chave"), true);
+  await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: rascunho, publicar: true });
+});
+
 test("aparência: tema e cores chegam ao visitante", async () => {
   assert.equal((await visitante("/site")).corpo.aparencia.tema, "classico");
   assert.equal((await chamar("PUT", "/igreja/aparencia", { tema: "noite", cor: "#112233" })).status, 204);
