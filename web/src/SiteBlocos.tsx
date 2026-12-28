@@ -9,12 +9,12 @@ import { SiteTexto } from "./SiteTexto";
 /** Na prévia, um bloco ainda sem conteúdo diz o que falta; no site, ele não aparece. */
 export const Previa = createContext(false);
 
-const hora = (h: string) => h.replace(/^0(\d)/, "$1").replace(/:00$/, "h").replace(":", "h");
+export const horaCurta = (h: string) => h.replace(/^0(\d)/, "$1").replace(/:00$/, "h").replace(":", "h");
 const dia = new Intl.DateTimeFormat("pt-BR", { day: "numeric" });
 const mes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
 const diaPorExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 export const dataLonga = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-const horaDoEvento = (d: Date) => hora(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
+const horaDoEvento = (d: Date) => horaCurta(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
 const linkMapa = (endereco: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
 function linkWhatsapp(numero: string) {
   const digitos = numero.replace(/\D/g, "");
@@ -27,12 +27,15 @@ export const videoDoYoutube = (url: string) => /(?:[?&]v=|\/live\/|\/shorts\/|\/
 const ANCORAS = { horarios: "cultos", eventos: "agenda", contato: "contato", contribuicao: "contribua" } as const;
 export const NOMES_DAS_SECOES = { cultos: "Cultos", agenda: "Agenda", contribua: "Contribua", contato: "Contato" } as const;
 
-/** Para onde o link leva; undefined quando falta o dado (sem endereço, "Como chegar" some). */
+/** Para onde o link leva; undefined quando falta o dado (sem endereço, "Como chegar" some) ou a página não está no ar. */
 function destino(link: string, site: Site) {
   if (link === "mapa") return site.endereco ? linkMapa(site.endereco) : undefined;
   if (link === "whatsapp") return site.whatsapp ? linkWhatsapp(site.whatsapp) : undefined;
   if (link === "/site#cultos" && !site.horarios.length) return undefined;
   if (link === "/site#agenda" && !site.eventos.length) return undefined;
+  if (link === "/site/noticias" && !site.noticias.length) return undefined;
+  const pagina = /^\/site\/([a-z0-9-]+)$/.exec(link)?.[1];
+  if (pagina && pagina !== "noticias" && !site.no_ar.includes(pagina)) return undefined;
   return link || undefined;
 }
 function Ir({ para, className, children }: { para: string; className?: string; children: ReactNode }) {
@@ -48,6 +51,8 @@ function Botoes({ botoes, site }: { botoes: BotaoDoSite[]; site: Site }) {
   if (!prontos.length) return null;
   return <div className="s-botoes">{prontos.map((b, i) => <Ir key={i} para={b.para} className={i ? "s-botao" : "s-botao s-botao-forte"}>{b.texto}</Ir>)}</div>;
 }
+/** Quantas colunas a grade usa quando há espaço: a última linha fica cheia ou quase. */
+const colunas = (n: number) => (n <= 2 ? n : n === 4 || n === 7 || n === 8 ? 4 : 3);
 export function Foto({ imagem, className }: { imagem: ImagemUsada; className?: string }) {
   return <img className={className} src={enderecoDaImagem(imagem.id)} alt={imagem.descricao} loading="lazy" />;
 }
@@ -57,14 +62,19 @@ function Falta({ children }: { children: ReactNode }) {
 
 function Capa({ b, site }: { b: BlocoDo<"capa">; site: Site }) {
   const texto = b.texto || site.apresentacao;
+  // Sem foto, o logotipo da igreja ocupa o outro lado.
+  const comLogo = !b.imagem && site.logo && b.alinhamento === "esquerda";
   return (
-    <div className={`s-capa s-capa-${b.alinhamento}${b.imagem ? " com-foto" : ""}`}>
+    <div className={`s-capa s-capa-${b.alinhamento}${b.imagem ? " com-foto" : ""}${comLogo ? " com-logo" : ""}`}>
       {b.imagem && <img className="s-capa-foto" src={enderecoDaImagem(b.imagem.id)} alt={b.imagem.descricao} />}
       <div className="s-largura">
-        {b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}
-        <h1>{b.titulo || site.nome}</h1>
-        {texto && <p className="s-capa-texto">{texto}</p>}
-        <Botoes botoes={b.botoes} site={site} />
+        <div>
+          {b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}
+          <h1>{b.titulo || site.nome}</h1>
+          {texto && <p className="s-capa-texto">{texto}</p>}
+          <Botoes botoes={b.botoes} site={site} />
+        </div>
+        {comLogo && <img className="s-capa-logo" src={`/api/site/logo?v=${site.logo}`} alt="" />}
       </div>
     </div>
   );
@@ -73,9 +83,9 @@ function Capa({ b, site }: { b: BlocoDo<"capa">; site: Site }) {
 function Horarios({ site }: { site: Site }) {
   if (!site.horarios.length) return <Falta>Os horários aparecem aqui quando você preencher "Horários e contatos".</Falta>;
   return (
-    <ul className="s-horarios">
+    <ul className={`s-horarios${site.horarios.length > 4 ? " s-tres" : ""}`}>
       {site.horarios.map((h, i) => (
-        <li key={i}><span className="s-dia">{h.dia}</span><strong>{hora(h.hora)}</strong>{h.nome && <span className="s-suave">{h.nome}</span>}</li>
+        <li key={i}><span className="s-dia">{h.dia}</span><strong>{horaCurta(h.hora)}</strong>{h.nome && <span className="s-suave">{h.nome}</span>}</li>
       ))}
     </ul>
   );
@@ -102,12 +112,14 @@ function Eventos({ site, quantidade }: { site: Site; quantidade: number }) {
   );
 }
 
-export function CartoesDeNoticias({ noticias }: { noticias: NoticiaResumo[] }) {
+/** Uma notícia sozinha, ou a primeira da lista completa, sai grande, com a foto ao lado do texto. */
+export function CartoesDeNoticias({ noticias, destacar = noticias.length === 1 }: { noticias: NoticiaResumo[]; destacar?: boolean }) {
+  const resto = noticias.length - (destacar ? 1 : 0);
   return (
-    <ul className="s-cartoes">
+    <ul className={`s-cartoes s-colunas-${colunas(resto)}${destacar ? " s-com-destaque" : ""}`}>
       {noticias.map((n) => (
         <li key={n.slug}>
-          <Link className="s-cartao" to={`/site/noticias/${n.slug}`}>
+          <Link className={n.capa ? "s-cartao com-foto" : "s-cartao"} to={`/site/noticias/${n.slug}`}>
             {n.capa && <Foto imagem={n.capa} />}
             <span className="s-cartao-textos">
               <span className="s-dia">{dataLonga.format(new Date(n.publicado_em))}</span>
@@ -121,19 +133,24 @@ export function CartoesDeNoticias({ noticias }: { noticias: NoticiaResumo[] }) {
   );
 }
 
-function Contato({ site, mapa }: { site: Site; mapa: boolean }) {
-  const { endereco, whatsapp, instagram, youtube, facebook, email } = site;
-  const meios = [
+/** Os meios de contato preenchidos; os que são redes sociais vêm marcados. */
+export function meiosDeContato({ endereco, whatsapp, instagram, youtube, facebook, email }: Site) {
+  return [
     endereco && { href: linkMapa(endereco), icone: "local", nome: "Endereço", texto: endereco },
     whatsapp && { href: linkWhatsapp(whatsapp), icone: "conversa", nome: "WhatsApp", texto: whatsapp },
-    instagram && { href: instagram, icone: "camera", nome: "Instagram", texto: instagram.replace(/^https:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "") },
-    youtube && { href: youtube, icone: "video", nome: "YouTube", texto: "Cultos e mensagens" },
-    facebook && { href: facebook, icone: "facebook", nome: "Facebook", texto: "Página da igreja" },
     email && { href: `mailto:${email}`, icone: "email", nome: "E-mail", texto: email },
-  ].filter((m) => !!m) as { href: string; icone: Parameters<typeof Icone>[0]["nome"]; nome: string; texto: string }[];
+    instagram && { href: instagram, icone: "camera", nome: "Instagram", texto: instagram.replace(/^https:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, ""), rede: true },
+    youtube && { href: youtube, icone: "video", nome: "YouTube", texto: "Cultos e mensagens", rede: true },
+    facebook && { href: facebook, icone: "facebook", nome: "Facebook", texto: "Página da igreja", rede: true },
+  ].filter((m) => !!m) as { href: string; icone: Parameters<typeof Icone>[0]["nome"]; nome: string; texto: string; rede?: boolean }[];
+}
+
+function Contato({ site, mapa }: { site: Site; mapa: boolean }) {
+  const meios = meiosDeContato(site);
+  const comMapa = mapa && site.endereco;
   if (!meios.length) return <Falta>O endereço e as redes aparecem aqui quando você preencher "Horários e contatos".</Falta>;
   return (
-    <>
+    <div className={comMapa ? "s-contato com-mapa" : "s-contato"}>
       <ul className="s-contatos">
         {meios.map((m) => (
           <li key={m.nome}>
@@ -141,8 +158,8 @@ function Contato({ site, mapa }: { site: Site; mapa: boolean }) {
           </li>
         ))}
       </ul>
-      {mapa && endereco && <iframe className="s-mapa" title="Mapa da igreja" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(endereco)}&output=embed`} />}
-    </>
+      {comMapa && <iframe className="s-mapa" title="Mapa da igreja" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(site.endereco)}&output=embed`} />}
+    </div>
   );
 }
 
@@ -153,7 +170,7 @@ function Galeria({ imagens }: { imagens: ImagemUsada[] }) {
   const passar = (n: number) => setAberta((a) => ((a ?? 0) + n + imagens.length) % imagens.length);
   return (
     <>
-      <ul className="s-galeria">
+      <ul className={`s-galeria ${imagens.length >= 5 ? "s-mosaico" : `s-colunas-${imagens.length}`}`}>
         {imagens.map((f, i) => (
           <li key={i}><button type="button" aria-label={`Ampliar ${f.descricao || `foto ${i + 1}`}`} onClick={() => setAberta(i)}><Foto imagem={f} /></button></li>
         ))}
@@ -210,16 +227,17 @@ function Miolo({ b, site }: { b: Exclude<BlocoDoSite, { tipo: "capa" }>; site: S
       <>
         {b.texto && <SiteTexto texto={b.texto} />}
         {b.itens.length ? (
-          <ul className="s-cartoes">
+          <ul className={`s-cartoes s-colunas-${colunas(b.itens.length)}`}>
             {b.itens.map((c, i) => {
               const para = destino(c.link, site);
+              const classe = c.imagem ? "s-cartao com-foto" : "s-cartao";
               const dentro = (
                 <>
                   {c.imagem && <Foto imagem={c.imagem} />}
                   <span className="s-cartao-textos"><strong>{c.titulo}</strong>{c.texto && <span className="s-suave">{c.texto}</span>}</span>
                 </>
               );
-              return <li key={i}>{para ? <Ir className="s-cartao" para={para}>{dentro}</Ir> : <div className="s-cartao">{dentro}</div>}</li>;
+              return <li key={i}>{para ? <Ir className={classe} para={para}>{dentro}</Ir> : <div className={classe}>{dentro}</div>}</li>;
             })}
           </ul>
         ) : <Falta>Adicione o primeiro cartão.</Falta>}
@@ -244,20 +262,24 @@ function Miolo({ b, site }: { b: Exclude<BlocoDoSite, { tipo: "capa" }>; site: S
       : <Falta>Escreva o versículo.</Falta>;
     case "horarios": return <Horarios site={site} />;
     case "eventos": return <Eventos site={site} quantidade={b.quantidade} />;
-    case "noticias": return site.noticias.length ? (
-      <>
-        <CartoesDeNoticias noticias={site.noticias.slice(0, b.quantidade)} />
-        <div className="s-botoes"><Link className="s-botao" to="/site/noticias">Todas as notícias</Link></div>
-      </>
-    ) : <Falta>As notícias publicadas aparecem aqui.</Falta>;
+    case "noticias": return site.noticias.length ? <CartoesDeNoticias noticias={site.noticias.slice(0, b.quantidade)} /> : <Falta>As notícias publicadas aparecem aqui.</Falta>;
     case "chamada": return <>{b.texto && <SiteTexto texto={b.texto} />}<Botoes botoes={b.botoes} site={site} /></>;
     case "contato": return <Contato site={site} mapa={b.mapa} />;
     case "contribuicao": return <Contribuicao b={b} />;
   }
 }
 
-function Cabeca({ b }: { b: Pick<BlocoDoSite, "rotulo" | "titulo"> }) {
-  return <>{b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}{b.titulo && <h2>{b.titulo}</h2>}</>;
+/** Nestes blocos, em telas largas, o título fica numa coluna e o conteúdo na outra. */
+const AO_LADO = new Set<BlocoDoSite["tipo"]>(["texto", "horarios", "eventos", "contato", "contribuicao", "chamada"]);
+
+function Cabeca({ b, children }: { b: Pick<BlocoDoSite, "rotulo" | "titulo">; children?: ReactNode }) {
+  if (!b.rotulo && !b.titulo && !children) return null;
+  return (
+    <header className="s-cabeca">
+      <div>{b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}{b.titulo && <h2>{b.titulo}</h2>}</div>
+      {children}
+    </header>
+  );
 }
 
 /** O bloco ainda não foi preenchido, ou depende de algo que a igreja não tem: no site, a seção inteira some, com título e tudo. */
@@ -287,23 +309,49 @@ export function Blocos({ blocos, site }: { blocos: BlocoDoSite[]; site: Site }) 
     if (ancora) usadas.add(ancora);
     if (b.tipo === "capa") return <section key={b.id} data-bloco={b.id}><Capa b={b} site={site} /></section>;
     return (
-      <section key={b.id} id={ancora} data-bloco={b.id} className={`s-secao s-fundo-${b.fundo} s-tipo-${b.tipo}`}>
+      <section key={b.id} id={ancora} data-bloco={b.id} className={`s-secao s-fundo-${b.fundo} s-tipo-${b.tipo}${b.titulo && AO_LADO.has(b.tipo) ? " s-ao-lado" : ""}`}>
         <div className="s-largura">
-          {b.tipo !== "imagem_texto" && <Cabeca b={b} />}
-          <Miolo b={b} site={site} />
+          {b.tipo !== "imagem_texto" && (
+            <Cabeca b={b}>{b.tipo === "noticias" && site.noticias.length > 0 && <Link className="s-mais" to="/site/noticias">Todas as notícias</Link>}</Cabeca>
+          )}
+          <div className="s-miolo"><Miolo b={b} site={site} /></div>
         </div>
       </section>
     );
   });
 }
 
-/** Uma página inteira: o título em cima, a não ser que ela comece com uma capa. */
-export function PaginaDoSite({ conteudo, tipo, data, site }: { conteudo: ConteudoDoSite; tipo: "inicio" | "pagina" | "noticia"; data?: string | null; site: Site }) {
-  const comCapa = conteudo.blocos[0]?.tipo === "capa";
+/** O fim da notícia: compartilhar e as outras mais recentes. */
+function FimDaNoticia({ titulo, slug, site }: { titulo: string; slug?: string; site: Site }) {
+  const outras = site.noticias.filter((n) => n.slug !== slug).slice(0, 3);
+  const recado = `${titulo}\n${window.location.href.split("#")[0]}`;
   return (
     <>
-      {tipo !== "inicio" && !comCapa && (
-        <header className="s-titulo" data-bloco="">
+      <div className="s-largura s-compartilhar">
+        <a className="s-botao" href={`https://wa.me/?text=${encodeURIComponent(recado)}`} target="_blank" rel="noopener noreferrer"><Icone nome="conversa" /> Compartilhar no WhatsApp</a>
+      </div>
+      {outras.length > 0 && (
+        <aside className="s-secao s-fundo-alternado s-tipo-noticias">
+          <div className="s-largura">
+            <Cabeca b={{ rotulo: "", titulo: "Outras notícias" }}><Link className="s-mais" to="/site/noticias">Todas as notícias</Link></Cabeca>
+            <CartoesDeNoticias noticias={outras} />
+          </div>
+        </aside>
+      )}
+    </>
+  );
+}
+
+/** Uma página inteira: o título em cima, a não ser que ela comece com uma capa. */
+export function PaginaDoSite({ conteudo, tipo, slug, data, site }: { conteudo: ConteudoDoSite; tipo: "inicio" | "pagina" | "noticia"; slug?: string; data?: string | null; site: Site }) {
+  const comTitulo = tipo !== "inicio" && conteudo.blocos[0]?.tipo !== "capa";
+  // Nas páginas, a foto fica atrás do título; nas notícias, embaixo, inteira.
+  const fundo = tipo === "pagina" ? conteudo.capa : null;
+  return (
+    <div className={`s-pagina-${tipo}`}>
+      {comTitulo && (
+        <header className={fundo ? "s-titulo com-foto" : "s-titulo"} data-bloco="">
+          {fundo && <img className="s-capa-foto" src={enderecoDaImagem(fundo.id)} alt={fundo.descricao} />}
           <div className="s-largura">
             {tipo === "noticia" && <p className="s-rotulo">{data ? dataLonga.format(new Date(data)) : "Notícia"}</p>}
             <h1>{conteudo.titulo || "Sem título"}</h1>
@@ -311,8 +359,9 @@ export function PaginaDoSite({ conteudo, tipo, data, site }: { conteudo: Conteud
           </div>
         </header>
       )}
-      {tipo !== "inicio" && !comCapa && conteudo.capa && <div className="s-largura s-foto-do-topo"><Foto imagem={conteudo.capa} /></div>}
+      {comTitulo && !fundo && conteudo.capa && <div className="s-largura s-foto-do-topo"><Foto imagem={conteudo.capa} /></div>}
       <Blocos blocos={conteudo.blocos} site={site} />
-    </>
+      {tipo === "noticia" && <FimDaNoticia titulo={conteudo.titulo} slug={slug} site={site} />}
+    </div>
   );
 }

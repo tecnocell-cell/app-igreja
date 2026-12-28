@@ -71,6 +71,13 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   // No púlpito e no telão, nada aparece por cima.
   const pregando = caminho.endsWith("/pregar") || caminho === "/telao";
   const conta = situacao?.conta;
+  const visitando = !conta && caminho === "/" && !situacao?.primeira && !conviteDoLink();
+
+  // O app só é guardado no aparelho de quem entra ou abre a tela de entrar, nunca no de quem só visita o site.
+  const guardar = !!situacao && !visitando;
+  useEffect(() => {
+    if (guardar && import.meta.env.PROD) void navigator.serviceWorker?.register("/sw.js", { scope: "/" }).catch(() => {});
+  }, [guardar]);
 
   useEffect(() => {
     let saiu = false;
@@ -145,7 +152,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   }
 
   // Visitantes caem no site da igreja; a área de membros fica em /entrar.
-  if (!conta && caminho === "/" && !situacao.primeira && !conviteDoLink()) return <SiteIgreja />;
+  if (visitando) return <SiteIgreja />;
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
   const v = conta.vinculo;
   // A ficha faz parte do pedido de entrada. Quem já foi aceito entra direto, e o início lembra da ficha.

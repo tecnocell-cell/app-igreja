@@ -9,6 +9,8 @@ export default defineConfig({
       // A versão nova só assume pelo botão "Atualizar" (VersaoNova.tsx) ou quando o app é fechado e reaberto.
       // "autoUpdate" recarregaria a página sozinho, o que não pode acontecer no púlpito.
       registerType: "prompt",
+      // Quem registra é Conta.tsx: o visitante do site não pode baixar os 21 MB do app.
+      injectRegister: false,
       includeAssets: ["icone.svg", "apple-touch-icon.png"],
       manifest: {
         id: "/",

@@ -2,6 +2,8 @@
 .miudo { font-size: 0.9375rem; }
 .acoes-em-linha { display: inline-flex; align-items: center; gap: 0.25rem; }
 .etiqueta.no-ar { background: color-mix(in srgb, #2e7d4f 22%, var(--papel)); font-weight: 700; }
+.paginas-prontas { display: grid; justify-items: start; gap: 0.6rem; margin-top: 1.5rem; padding: 1.25rem; border-radius: 12px; background: var(--relevo); }
+.paginas-prontas :is(h2, p) { margin: 0; }
 .formulario-site { max-width: 46rem; }
 .formulario-site .dialogo-acoes { align-items: center; }
 .formulario-site textarea, textarea.com-rolagem { overflow: auto; resize: vertical; }

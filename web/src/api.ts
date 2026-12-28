@@ -503,6 +503,8 @@ export interface Site extends DadosSite {
   eventos: { titulo: string; texto: string; inicio: string; local: string; onde: string }[];
   aparencia: Aparencia;
   menu: { slug: string; titulo: string }[];
+  /** Os endereços de todas as páginas publicadas. */
+  no_ar: string[];
   secoes: ("cultos" | "agenda" | "contato" | "contribua")[];
   noticias: NoticiaResumo[];
 }
@@ -712,6 +714,8 @@ export const api = {
   novaPagina: (nova: { tipo: "pagina" | "noticia"; conteudo: ConteudoDoSite; no_menu: boolean }) => chamar<{ id: string }>("POST", "/igreja/paginas", nova),
   salvarPagina: (id: string, dados: { conteudo: ConteudoDoSite; slug?: string; no_menu?: boolean; publicar: boolean }) =>
     chamar<PaginaAberta>("PUT", `/igreja/paginas/${id}`, dados),
+  /** Cria as páginas padrão que ainda não existem. */
+  criarPaginasProntas: () => chamar<void>("POST", "/igreja/paginas/prontas"),
   tirarPaginaDoAr: (id: string) => chamar<void>("POST", `/igreja/paginas/${id}/tirar-do-ar`),
   excluirPagina: (id: string) => chamar<void>("DELETE", `/igreja/paginas/${id}`),
   ordenarPaginas: (ids: string[]) => chamar<void>("PUT", "/igreja/paginas/ordem", { ids }),

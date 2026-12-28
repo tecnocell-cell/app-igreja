@@ -90,6 +90,13 @@ export function TelaPaginas() {
           </tbody>
         </table>
       )}
+      {lista && !soltas.length && (
+        <section className="paginas-prontas">
+          <h2>Comece com o site pronto</h2>
+          <p>Cria as páginas Quem somos, Ministérios, Sua primeira visita, Liderança, Contribua e Fotos. Depois é só trocar os textos e as fotos.</p>
+          <button type="button" className="botao principal" onClick={() => void fazer(api.criarPaginasProntas)}>Criar as páginas</button>
+        </section>
+      )}
       {nova && <NovaPagina aoFechar={() => setNova(false)} />}
     </main>
   );

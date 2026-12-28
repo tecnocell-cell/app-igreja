@@ -42,11 +42,14 @@ export function separarPartes(texto: string): Parte[] {
   return partes;
 }
 
+/** "1 Coríntios 15:3" não se parte no fim da linha. */
+const semQuebra = (t: string) => t.replace(/(?:[1-3] )?\p{Lu}\p{L}+ \d+:\d+/gu, (r) => r.replaceAll(" ", "\u00a0"));
+
 const mostrar = (trechos: Trecho[]): ReactNode =>
   trechos.map((t, i) =>
     t.tipo === "forte" ? <strong key={i}>{t.texto}</strong>
       : t.tipo === "link" ? <a key={i} href={t.link} {...(t.link.startsWith("https") && { target: "_blank", rel: "noopener noreferrer" })}>{t.texto}</a>
-        : t.texto,
+        : semQuebra(t.texto),
   );
 
 export function SiteTexto({ texto }: { texto: string }) {

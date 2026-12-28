@@ -182,7 +182,7 @@ export function EditorPagina({ id }: { id: string }) {
                   <AreaTexto id="p-resumo" maxLength={300} valor={conteudo.resumo} aoMudar={(resumo) => mudarConteudo({ resumo })} />
                   <p className="discreto miudo">Aparece {pagina.tipo !== "inicio" && "embaixo do título e "}quando alguém compartilha o link no WhatsApp.</p>
                 </div>
-                <CampoImagem rotulo={pagina.tipo === "inicio" ? "Imagem ao compartilhar o link" : "Imagem do topo"} valor={conteudo.capa} aoMudar={(capa) => mudarConteudo({ capa })} />
+                <CampoImagem rotulo={pagina.tipo === "inicio" ? "Imagem ao compartilhar o link" : pagina.tipo === "pagina" ? "Foto atrás do título" : "Imagem do topo"} valor={conteudo.capa} aoMudar={(capa) => mudarConteudo({ capa })} />
                 {pagina.tipo === "pagina" && (
                   <label className="marcar"><input type="checkbox" checked={edicao.no_menu} onChange={(e) => setEdicao({ ...edicao, no_menu: e.target.checked })} /> <span>Mostrar no menu do site</span></label>
                 )}
@@ -197,7 +197,7 @@ export function EditorPagina({ id }: { id: string }) {
           </PaginasDoSite>
         </div>
         <PreviaDoSite aoEscolher={(bloco) => { setParte("blocos"); setAberto(bloco); setVendo(false); }}>
-          <MolduraDoSite site={site}><PaginaDoSite conteudo={conteudo} tipo={pagina.tipo} data={pagina.publicado_em} site={site} /></MolduraDoSite>
+          <MolduraDoSite site={site}><PaginaDoSite conteudo={conteudo} tipo={pagina.tipo} slug={pagina.slug} data={pagina.publicado_em} site={site} /></MolduraDoSite>
         </PreviaDoSite>
       </main>
 

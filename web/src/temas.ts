@@ -4,7 +4,7 @@ import type { Aparencia, Tema } from "./api";
 
 interface DadosDoTema { nome: string; sobre: string; cor: string; destaque: string; papel: string; escuro?: boolean }
 export const TEMAS: Record<Tema, DadosDoTema> = {
-  classico: { nome: "Clássico", sobre: "Sóbrio, com capa em degradê e cartões arredondados.", cor: "#1f3a5f", destaque: "#d9b46a", papel: "#ffffff" },
+  classico: { nome: "Clássico", sobre: "Sóbrio, com linhas finas e bastante espaço.", cor: "#1f3a5f", destaque: "#d9b46a", papel: "#ffffff" },
   tradicao: { nome: "Tradição", sobre: "Títulos com serifa, seções no centro e linhas finas.", cor: "#4a1f2b", destaque: "#b98a3e", papel: "#fffdf9" },
   leve: { nome: "Leve", sobre: "Branco e arejado, com cantos bem redondos.", cor: "#1c6b57", destaque: "#f2b84b", papel: "#ffffff" },
   juventude: { nome: "Juventude", sobre: "Letras grandes em maiúsculas e cor forte.", cor: "#3a22c9", destaque: "#ffd23f", papel: "#ffffff" },

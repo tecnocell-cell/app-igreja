@@ -445,11 +445,15 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
   // O CMS do site: páginas, notícias, imagens e aparência.
-  const cmsDe = (res: Response) => criarCms(db, soAdmin(contaDe(res).vinculo));
+  const cmsDe = (res: Response) => criarCms(db, soAdmin(contaDe(res).vinculo), pastaWeb);
   api.get("/igreja/paginas", async (_req, res) => void res.json(await cmsDe(res).listar()));
   api.post("/igreja/paginas", async (req, res) => void res.status(201).json(await cmsDe(res).criar(esquemasSite.novaPagina.parse(req.body))));
   api.put("/igreja/paginas/ordem", async (req, res) => {
     await cmsDe(res).ordenar(esquemasSite.ordemPaginas.parse(req.body).ids);
+    res.status(204).end();
+  });
+  api.post("/igreja/paginas/prontas", async (_req, res) => {
+    await cmsDe(res).criarProntas();
     res.status(204).end();
   });
   api.get("/igreja/paginas/:id", async (req, res) => void res.json(await cmsDe(res).abrir(esquemas.id.parse(req.params.id))));

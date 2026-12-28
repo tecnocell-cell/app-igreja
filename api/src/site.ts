@@ -1,7 +1,7 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import { acessoDe } from "./acessos.js";
-import { lerAparencia, lerMenu, lerNoticias, lerPagina } from "./cms.js";
+import { lerAparencia, lerMenu, lerNoAr, lerNoticias, lerPagina } from "./cms.js";
 import type { Aparencia } from "./esquemasSite.js";
 import type { Vinculo } from "./igrejas.js";
 
@@ -36,6 +36,8 @@ export interface Site extends DadosSite {
   aparencia: Aparencia;
   /** As páginas publicadas que aparecem no menu. */
   menu: { slug: string; titulo: string }[];
+  /** Os endereços de todas as páginas publicadas. */
+  no_ar: string[];
   /** Os trechos da página inicial que têm conteúdo, para o menu. */
   secoes: Secao[];
   noticias: { slug: string; titulo: string; resumo: string; capa: { id: string; descricao: string } | null; publicado_em: string }[];
@@ -61,7 +63,7 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
       ORDER BY p.inicio LIMIT 12`,
     [ig.id],
   );
-  const [menu, noticias, inicio] = await Promise.all([lerMenu(db, ig.id), lerNoticias(db, ig.id, 12), lerPagina(db, ig.id, "inicio", "")]);
+  const [menu, no_ar, noticias, inicio] = await Promise.all([lerMenu(db, ig.id), lerNoAr(db, ig.id), lerNoticias(db, ig.id, 12), lerPagina(db, ig.id, "inicio", "")]);
   const dados = { ...VAZIO, ...ig.site };
   const tem = {
     cultos: ["horarios", dados.horarios.length > 0],
@@ -72,7 +74,7 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
   const secoes = (Object.keys(tem) as Secao[]).filter((s) => tem[s][1] && inicio!.blocos.some((b) => b.tipo === tem[s][0]));
   return {
     ...dados, id: ig.id, nome: ig.nome, logo: ig.logo_em ? String(ig.logo_em.getTime()) : null, eventos,
-    aparencia: lerAparencia(ig.aparencia), menu, secoes, noticias,
+    aparencia: lerAparencia(ig.aparencia), menu, no_ar, secoes, noticias,
   };
 }
 

@@ -5,6 +5,7 @@ import { conteudo } from "../../api/src/esquemasSite";
 import { arrumarLink, linkValido, MODELOS, noticiaVazia, novoBloco, TIPOS_DE_BLOCO } from "../src/modelosDoSite";
 import type { Site } from "../src/api";
 import { semConteudo } from "../src/SiteBlocos";
+import { paginasProntas } from "../../api/src/siteProntas";
 import { separarPartes, separarTrechos } from "../src/SiteTexto";
 
 test("o servidor aceita todo bloco novo e todo modelo, sem mudar nada", () => {
@@ -48,5 +49,11 @@ test("bloco sem conteúdo some do site e volta quando é preenchido", () => {
     const vazio = { ...novoBloco(tipo as TipoDeBloco), titulo: "Só o título", texto: "", itens: [], botoes: [] } as Parameters<typeof semConteudo>[0];
     assert.equal(semConteudo(vazio, site), true, tipo);
     assert.equal(semConteudo({ ...vazio, ...campos } as typeof vazio, site), false, tipo);
+  }
+});
+
+test("as páginas que nascem no ar não têm texto por preencher", () => {
+  for (const p of paginasProntas({}, ["Jovens"]).filter((x) => x.no_ar)) {
+    assert.doesNotMatch(JSON.stringify(p.conteudo), /escreva aqui|conte aqui|explique|diga para|"Nome"/i, p.slug);
   }
 });

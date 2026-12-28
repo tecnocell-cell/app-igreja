@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
-import { CartoesDeNoticias, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
+import { CartoesDeNoticias, horaCurta, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
 import { coresDoSite } from "./temas";
 
 /* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
@@ -77,39 +77,105 @@ export function Marca({ nome, className }: { nome?: string; className?: string }
   );
 }
 
+/** O rodapé repete o que o visitante mais procura: onde fica, quando tem culto e como falar com a igreja. */
+function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: { para: string; nome: string }[] }) {
+  const meios = meiosDeContato(site);
+  const redes = meios.filter((m) => m.rede);
+  const contatos = meios.filter((m) => !m.rede);
+  return (
+    <footer className="s-rodape">
+      <div className="s-largura s-rodape-colunas">
+        <div className="s-rodape-igreja">
+          <Marca />
+          {texto && <p className="s-rodape-texto">{texto}</p>}
+          {redes.length > 0 && (
+            <ul className="s-redes">
+              {redes.map((r) => <li key={r.nome}><a href={r.href} aria-label={r.nome} title={r.nome} target="_blank" rel="noopener noreferrer"><Icone nome={r.icone} /></a></li>)}
+            </ul>
+          )}
+        </div>
+        {site.horarios.length > 0 && (
+          <div>
+            <h2>Cultos</h2>
+            <ul>{site.horarios.slice(0, 6).map((h, i) => <li key={i}>{h.dia}, {horaCurta(h.hora)}{h.nome && <span className="s-rodape-nota">{h.nome}</span>}</li>)}</ul>
+          </div>
+        )}
+        {contatos.length > 0 && (
+          <div>
+            <h2>Contato</h2>
+            <ul>{contatos.map((c) => <li key={c.nome}><a href={c.href} target="_blank" rel="noopener noreferrer">{c.texto}</a></li>)}</ul>
+          </div>
+        )}
+        {paginas.length > 0 && (
+          <nav aria-label="Rodapé">
+            <h2>Neste site</h2>
+            <ul>{paginas.map((p) => <li key={p.para}><Link to={p.para}>{p.nome}</Link></li>)}</ul>
+          </nav>
+        )}
+      </div>
+      <div className="s-largura s-rodape-fim">
+        <p>© {new Date().getFullYear()} {site.nome}</p>
+        <Link to="/entrar">Área de membros</Link>
+      </div>
+    </footer>
+  );
+}
+
 /** A moldura do site: topo com o menu, rodapé, e o tema com as cores da igreja. */
 export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
   const [aberto, setAberto] = useState(false);
   const { pathname } = useLocation();
+  // As páginas primeiro; os trechos da página inicial depois, com o contato no fim.
+  const secoes = aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : [];
   const itens = [
-    ...(aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : []),
     ...site.menu.map((p) => ({ para: `/site/${p.slug}`, nome: p.titulo })),
+    ...secoes.filter((s) => s.para !== "/site#contato"),
     ...(site.noticias.length ? [{ para: "/site/noticias", nome: "Notícias" }] : []),
+    ...secoes.filter((s) => s.para === "/site#contato"),
   ];
+  const topo = useRef<HTMLElement>(null);
+  const nomes = itens.map((i) => i.nome).join("|");
+  // O menu cheio não pode espremer o nome da igreja: saem primeiro os trechos da página inicial, que continuam
+  // no rodapé; se ainda não couber, vira o botão de menu.
+  useLayoutEffect(() => {
+    const el = topo.current;
+    const nav = el?.querySelector("nav");
+    if (!el || !nav) return;
+    const medir = () => {
+      for (const nivel of ["inteiro", "curto", "botao"]) {
+        el.dataset.menu = nivel;
+        if (nav.scrollWidth <= nav.clientWidth + 1) break;
+      }
+    };
+    medir();
+    // Só a largura interessa: a altura muda com o próprio menu, e chamaria a medida sem parar.
+    let largura = 0;
+    const observador = new ResizeObserver(() => {
+      if (el.offsetWidth === largura) return;
+      largura = el.offsetWidth;
+      medir();
+    });
+    observador.observe(el);
+    void document.fonts.ready.then(medir);
+    return () => observador.disconnect();
+  }, [nomes, aparencia.tema]);
   return (
     <div className="site" data-tema={aparencia.tema} style={coresDoSite(aparencia) as CSSProperties}>
       <div className="s-tudo">
-        <header className={aberto ? "s-topo aberto" : "s-topo"}>
+        <header ref={topo} className={aberto ? "s-topo aberto" : "s-topo"}>
           <Link className="s-marca" to="/site"><Marca /></Link>
           {itens.length > 0 && (
             <>
               <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>
               <nav aria-label="Páginas do site">
-                {itens.map((i) => <Link key={i.para} to={i.para} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</Link>)}
+                {itens.map((i) => <Link key={i.para} to={i.para} data-trecho={/#(?!contato)/.test(i.para) ? "" : undefined} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</Link>)}
               </nav>
             </>
           )}
           <Link className="s-botao s-entrar" to="/entrar">Entrar</Link>
         </header>
         <main>{children}</main>
-        <footer className="s-rodape">
-          <div className="s-largura">
-            <Marca />
-            {aparencia.rodape && <p className="s-rodape-texto">{aparencia.rodape}</p>}
-            <p>© {new Date().getFullYear()} {site.nome}</p>
-            <Link to="/entrar">Área de membros</Link>
-          </div>
-        </footer>
+        <Rodape site={site} texto={aparencia.rodape} paginas={itens} />
       </div>
     </div>
   );
@@ -173,7 +239,7 @@ function PaginaAberta({ site, tipo, slug }: { site: Site; tipo: PaginaPublica["t
     else window.scrollTo(0, 0);
   }, [hash, pronta]);
   if (!conteudo) return <Recado titulo={erro ? (erro.status === 404 ? "Página não encontrada" : erro.texto) : ""} />;
-  return <PaginaDoSite conteudo={conteudo} tipo={tipo} data={conteudo.publicado_em} site={site} />;
+  return <PaginaDoSite conteudo={conteudo} tipo={tipo} slug={slug} data={conteudo.publicado_em} site={site} />;
 }
 
 function ListaDeNoticias() {
@@ -184,7 +250,7 @@ function ListaDeNoticias() {
   return (
     <>
       <header className="s-titulo"><div className="s-largura"><h1>Notícias</h1></div></header>
-      <section className="s-secao"><div className="s-largura">{conteudo.length ? <CartoesDeNoticias noticias={conteudo} /> : <p>Ainda não há notícias.</p>}</div></section>
+      <section className="s-secao"><div className="s-largura">{conteudo.length ? <CartoesDeNoticias noticias={conteudo} destacar /> : <p>Ainda não há notícias.</p>}</div></section>
     </>
   );
 }

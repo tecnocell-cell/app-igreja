@@ -42,6 +42,7 @@ api/  Express 5 + TypeScript
   src/mural.ts      avisos e agenda da igreja, por congregação e departamento
   src/site.ts       o site público: apresentação, horários, contatos, logotipo, eventos e o título para links compartilhados
   src/cms.ts        páginas, notícias e imagens do site (rascunho e publicado)
+  src/siteProntas.ts    as páginas com que o site nasce
   src/esquemasSite.ts   os tipos de bloco e o que cada um aceita; nenhum aceita HTML
   src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
   src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
@@ -209,6 +210,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   `/entrar`. Só o pastor presidente edita, no grupo "Site da igreja" do menu:
   - **Páginas e notícias** são listas de blocos (capa, texto, cartões, galeria, vídeo, PIX...). Salvar guarda o rascunho; os
     visitantes só veem o que foi publicado. A página inicial existe sempre e começa com os trechos do site antigo.
+  - **Site pronto:** na primeira vez que o presidente abre o painel, `siteProntas.ts` cria as páginas padrão, uma notícia e
+    cinco fotos. O que depende da igreja (liderança, contribuição, fotos) nasce como rascunho. Nada que ela já escreveu é
+    trocado, e página apagada não volta sozinha; `POST /api/igreja/paginas/prontas` repõe as que faltam.
+  - Quem só visita o site não baixa o app: o `sw.js` é registrado em `Conta.tsx`, para quem entra ou abre a tela de entrar.
   - **Aparência:** 5 temas. A igreja escolhe as cores, e `temas.ts` garante o contraste dos textos.
   - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A que está em uso não pode ser apagada.
   - **Bloco novo:** acrescente em `esquemasSite.ts`, `api.ts`, `modelosDoSite.ts`, `SiteBlocos.tsx` e `CamposDoBloco.tsx`.
