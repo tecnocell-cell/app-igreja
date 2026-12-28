@@ -40,7 +40,9 @@ api/  Express 5 + TypeScript
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
   src/mural.ts      avisos e agenda da igreja, por congregação e departamento
-  src/site.ts       o site público: apresentação, horários, contatos, logotipo e eventos públicos
+  src/site.ts       o site público: apresentação, horários, contatos, logotipo, eventos e o título para links compartilhados
+  src/cms.ts        páginas, notícias e imagens do site (rascunho e publicado)
+  src/esquemasSite.ts   os tipos de bloco e o que cada um aceita; nenhum aceita HTML
   src/igrejas.ts    igrejas, congregações, departamentos, convites e níveis de acesso
   src/criacao.ts    monta o rascunho feito pelo tema, com os versículos da Bíblia do app
   src/app.ts        rotas e tratamento de erros; serve web/dist
@@ -56,7 +58,10 @@ web/  React + Vite + vite-plugin-pwa
   src/ImportarPregacao.tsx, arquivos.ts   tela de importar e leitura de PDF, Word e texto no aparelho
   src/CriarPregacao.tsx                 pedido de rascunho pelo tema
   src/Mural.tsx                         avisos, agenda e a página de cada departamento
-  src/Site.tsx                          o site da igreja, a marca (logotipo e nome) e a edição do site
+  src/Site.tsx, SiteBlocos.tsx, SiteTexto.tsx, site.css   o site da igreja, os blocos e a marca (logotipo e nome)
+  src/temas.ts                          cores de cada tema e o ajuste de contraste
+  src/PainelSite.tsx, EditorPagina.tsx, CamposDoBloco.tsx   o painel do site e o editor com prévia
+  src/modelosDoSite.ts                  blocos novos e modelos de página
   src/Igreja.tsx                        a igreja: convites, aprovação, pessoas, funções, congregações e departamentos
   public/lembretes-sw.js   mostra os lembretes com o app fechado
   src/EditorMensagem.tsx, CartaoTopico.tsx, ListaMensagens.tsx
@@ -124,7 +129,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 | `GET · POST /api/mural` · `DELETE /api/mural/:id` | avisos e eventos que a pessoa vê (`?departamento=`) e onde pode publicar; publicar, apagar |
 | `GET /api/departamentos/:id` | página do departamento; as pessoas só para a liderança |
 | `PUT /api/conta/nome` | mudar o próprio nome |
-| `GET /api/site` · `GET /api/site/logo` | o site da igreja, sem login |
+| `GET /api/site` · `/site/logo` · `/site/inicio` · `/site/paginas/:slug` · `/site/noticias[/:slug]` · `/site/imagens/:id` | o site da igreja, sem login |
+| `/api/igreja/paginas` · `/api/igreja/imagens` · `PUT /api/igreja/aparencia` | o CMS do site (pastor presidente) |
 | `PUT /api/igreja/site` · `PUT /api/igreja/logo` | editar o site e o logotipo (pastor presidente) |
 | `GET /api/recursos` | se a IA está ligada e a chave pública dos lembretes |
 | `GET /api/marcacoes` · `GET /api/marcacoes/:livro/:capitulo` | todos os destaques, os do capítulo |
@@ -199,10 +205,14 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
 - Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa (só nomes) é para o presidente,
   o dirigente e o líder, cada um na sua congregação.
-- **Site da igreja:** quem abre o endereço sem entrar vê o site: apresentação, horários dos cultos, os eventos marcados
-  "Mostrar no site" e os contatos. A área de membros fica em `/entrar`; o site também abre em `/site`. Só o
-  pastor presidente edita (Administração → Site da igreja), inclusive o logotipo (PNG, JPG ou WebP, reduzido no aparelho).
-  Visitantes veem a primeira igreja criada neste servidor.
+- **Site da igreja (CMS):** quem abre o endereço sem entrar vê o site; ele também abre em `/site`, e a área de membros, em
+  `/entrar`. Só o pastor presidente edita, no grupo "Site da igreja" do menu:
+  - **Páginas e notícias** são listas de blocos (capa, texto, cartões, galeria, vídeo, PIX...). Salvar guarda o rascunho; os
+    visitantes só veem o que foi publicado. A página inicial existe sempre e começa com os trechos do site antigo.
+  - **Aparência:** 5 temas. A igreja escolhe as cores, e `temas.ts` garante o contraste dos textos.
+  - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A que está em uso não pode ser apagada.
+  - **Bloco novo:** acrescente em `esquemasSite.ts`, `api.ts`, `modelosDoSite.ts`, `SiteBlocos.tsx` e `CamposDoBloco.tsx`.
+  - Blocos de horários, eventos e contato somem do site enquanto não houver dados; na prévia, dizem o que falta.
 - Quem liga as notificações (em Minha igreja → Avisos e agenda) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o
   presidente só recebem os de departamento quando participam dele. Quem publicou não recebe.
 - O nome é pedido ao criar a conta; quem entrou antes informa no início. O e-mail de quem publica não aparece.

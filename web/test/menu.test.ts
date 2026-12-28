@@ -23,7 +23,8 @@ const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
 const IGREJA = ["/mural", "/departamentos", "/contribuicoes"];
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
 const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/pessoas/relatorios"];
-const ADMINISTRACAO = ["congregacoes", "site", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
+const SITE = ["site", "site/noticias", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
+const ADMINISTRACAO = ["congregacoes", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
 const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;
 
 const ESPERADO: [string, ReturnType<typeof pessoa>, string[]][] = [
@@ -37,7 +38,7 @@ const ESPERADO: [string, ReturnType<typeof pessoa>, string[]][] = [
   ["tesoureiro da congregação", pessoa(["tesoureiro_congregacao"]), [...ESTUDO, ...IGREJA, CAIXAS, CONTRIBUICOES, RELATORIOS]],
   ["tesouraria geral", pessoa(["tesouraria_geral"]), [...ESTUDO, ...IGREJA, CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS]],
   ["dirigente", pessoa(["dirigente"]), [...ESTUDO, ...ENSINO, ...IGREJA, ...SECRETARIA, CAIXAS, CONSOLIDADO, RELATORIOS]],
-  ["presidente", pessoa(["presidente"]), [...ESTUDO, ...ENSINO, ...IGREJA, ...SECRETARIA, CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS, ...ADMINISTRACAO]],
+  ["presidente", pessoa(["presidente"]), [...ESTUDO, ...ENSINO, ...IGREJA, ...SECRETARIA, CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS, ...SITE, ...ADMINISTRACAO]],
 ];
 const TODOS = ESPERADO.at(-1)![2];
 
@@ -52,7 +53,7 @@ for (const [nome, acesso, esperado] of ESPERADO) {
 
 test("as páginas de dentro seguem a regra da página mais próxima", () => {
   const membro = pessoa([]);
-  for (const x of ["/mensagens/1/pregar", "/criar", "/importar", "/escola/licoes/1", "/administracao", "/administracao/site/", "/financas/abc", "/financas/consolidado/prestacao", "/pessoas/qualquer"]) {
+  for (const x of ["/mensagens/1/pregar", "/criar", "/importar", "/escola/licoes/1", "/administracao", "/administracao/site/", "/administracao/site/editar/1", "/financas/abc", "/financas/consolidado/prestacao", "/pessoas/qualquer"]) {
     assert.equal(podeAbrir(membro, x), false, x);
   }
   for (const x of ["/departamentos/1", "/panorama/1", "/endereco-que-nao-existe"]) assert.equal(podeAbrir(membro, x), true, x);
@@ -61,5 +62,6 @@ test("as páginas de dentro seguem a regra da página mais próxima", () => {
   const menu = menuDe(pessoa(["presidente"]));
   assert.equal(ondeEsta(menu, "/pessoas/pedidos").item?.nome, "Pedidos e convites");
   assert.equal(ondeEsta(menu, "/financas/abc").item?.nome, "Caixas");
-  assert.equal(ondeEsta(menu, "/administracao/site").grupo?.id, "administracao");
+  assert.equal(ondeEsta(menu, "/administracao/site/editar/1").grupo?.id, "site");
+  assert.equal(ondeEsta(menu, "/administracao/termo").grupo?.id, "administracao");
 });

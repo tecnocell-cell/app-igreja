@@ -501,7 +501,61 @@ export interface Site extends DadosSite {
   /** Versão do logotipo; null quando não há. */
   logo: string | null;
   eventos: { titulo: string; texto: string; inicio: string; local: string; onde: string }[];
+  aparencia: Aparencia;
+  menu: { slug: string; titulo: string }[];
+  secoes: ("cultos" | "agenda" | "contato" | "contribua")[];
+  noticias: NoticiaResumo[];
 }
+
+// ── CMS do site ─────────────────────────────────────────────────────────────
+export type Tema = "classico" | "tradicao" | "leve" | "juventude" | "noite";
+export interface Aparencia {
+  tema: Tema;
+  /** "#1f3a5f"; vazias, valem as cores do tema. */
+  cor: string;
+  destaque: string;
+  secoes_no_menu: boolean;
+  rodape: string;
+}
+export interface ImagemUsada { id: string; descricao: string }
+export interface BotaoDoSite { texto: string; link: string }
+export interface CartaoDoSite { titulo: string; texto: string; imagem: ImagemUsada | null; link: string }
+interface BaseDoBloco { id: string; rotulo: string; titulo: string; fundo: "claro" | "alternado" | "cor" }
+export type BlocoDoSite = BaseDoBloco & (
+  | { tipo: "capa"; texto: string; imagem: ImagemUsada | null; alinhamento: "esquerda" | "centro"; botoes: BotaoDoSite[] }
+  | { tipo: "texto"; texto: string }
+  | { tipo: "imagem_texto"; texto: string; imagem: ImagemUsada | null; lado: "esquerda" | "direita"; botoes: BotaoDoSite[] }
+  | { tipo: "cartoes"; texto: string; itens: CartaoDoSite[] }
+  | { tipo: "galeria"; imagens: ImagemUsada[] }
+  | { tipo: "video"; texto: string; url: string }
+  | { tipo: "versiculo"; texto: string; referencia: string }
+  | { tipo: "horarios" }
+  | { tipo: "eventos"; quantidade: number }
+  | { tipo: "noticias"; quantidade: number }
+  | { tipo: "chamada"; texto: string; botoes: BotaoDoSite[] }
+  | { tipo: "contato"; mapa: boolean }
+  | { tipo: "contribuicao"; texto: string; chave: string; favorecido: string }
+);
+export type TipoDeBloco = BlocoDoSite["tipo"];
+export type BlocoDo<T extends TipoDeBloco> = Extract<BlocoDoSite, { tipo: T }>;
+export interface ConteudoDoSite { titulo: string; resumo: string; capa: ImagemUsada | null; blocos: BlocoDoSite[] }
+export type TipoDePagina = "inicio" | "pagina" | "noticia";
+export interface PaginaPublica extends ConteudoDoSite { tipo: TipoDePagina; slug: string; publicado_em: string | null }
+export interface NoticiaResumo { slug: string; titulo: string; resumo: string; capa: ImagemUsada | null; publicado_em: string }
+export interface PaginaNaLista {
+  id: string;
+  tipo: TipoDePagina;
+  slug: string;
+  titulo: string;
+  no_menu: boolean;
+  no_ar: boolean;
+  /** Há mudanças salvas que os visitantes ainda não veem. */
+  alterada: boolean;
+  publicado_em: string | null;
+  atualizado_em: string;
+}
+export type PaginaAberta = PaginaNaLista & { rascunho: ConteudoDoSite; publicado: ConteudoDoSite | null };
+export interface ImagemDoSite { id: string; nome: string; tamanho: number; criado_em: string; em_uso: boolean }
 export interface Departamento {
   id: string;
   nome: string;
@@ -649,6 +703,22 @@ export const api = {
   renomearIgreja: (nome: string) => chamar<void>("PATCH", "/igreja", { nome }),
   site: (signal?: AbortSignal) => chamar<Site>("GET", "/site", undefined, { signal }),
   salvarSite: (dados: DadosSite) => chamar<void>("PUT", "/igreja/site", dados),
+  /** O que o visitante vê: a página inicial, uma página ou uma notícia. */
+  paginaDoSite: (tipo: TipoDePagina, slug: string, signal?: AbortSignal) =>
+    chamar<PaginaPublica>("GET", tipo === "inicio" ? "/site/inicio" : `/site/${tipo === "noticia" ? "noticias" : "paginas"}/${encodeURIComponent(slug)}`, undefined, { signal }),
+  noticiasDoSite: (signal?: AbortSignal) => chamar<NoticiaResumo[]>("GET", "/site/noticias", undefined, { signal }),
+  paginas: (signal?: AbortSignal) => chamar<PaginaNaLista[]>("GET", "/igreja/paginas", undefined, { signal }),
+  abrirPagina: (id: string, signal?: AbortSignal) => chamar<PaginaAberta>("GET", `/igreja/paginas/${id}`, undefined, { signal }),
+  novaPagina: (nova: { tipo: "pagina" | "noticia"; conteudo: ConteudoDoSite; no_menu: boolean }) => chamar<{ id: string }>("POST", "/igreja/paginas", nova),
+  salvarPagina: (id: string, dados: { conteudo: ConteudoDoSite; slug?: string; no_menu?: boolean; publicar: boolean }) =>
+    chamar<PaginaAberta>("PUT", `/igreja/paginas/${id}`, dados),
+  tirarPaginaDoAr: (id: string) => chamar<void>("POST", `/igreja/paginas/${id}/tirar-do-ar`),
+  excluirPagina: (id: string) => chamar<void>("DELETE", `/igreja/paginas/${id}`),
+  ordenarPaginas: (ids: string[]) => chamar<void>("PUT", "/igreja/paginas/ordem", { ids }),
+  salvarAparencia: (dados: Aparencia) => chamar<void>("PUT", "/igreja/aparencia", dados),
+  imagensDoSite: (signal?: AbortSignal) => chamar<ImagemDoSite[]>("GET", "/igreja/imagens", undefined, { signal }),
+  enviarImagem: (nome: string, dados: string) => chamar<{ id: string }>("POST", "/igreja/imagens", { nome, dados }, { prazo: 60_000 }),
+  excluirImagem: (id: string) => chamar<void>("DELETE", `/igreja/imagens/${id}`),
   /** Imagem em base64, sem o "data:" do começo; null tira o logotipo. */
   salvarLogo: (dados: string | null) => chamar<void>("PUT", "/igreja/logo", { dados }),
   novaCongregacao: (nome: string) => chamar<{ id: string }>("POST", "/igreja/congregacoes", { nome }),

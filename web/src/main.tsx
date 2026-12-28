@@ -2,6 +2,8 @@ import "@fontsource/atkinson-hyperlegible/latin-400.css";
 import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import "./fontes.css";
 import "./estilo.css";
+import "./site.css";
+import "./painelSite.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from "react-router";
@@ -15,7 +17,7 @@ import { TelaLicaoDaSemana } from "./LicaoDaSemana";
 import { TelaHinario, TelaHino, TelaHinos } from "./Hinos";
 import { Exportar } from "./Exportar";
 import { CriarPregacao } from "./CriarPregacao";
-import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, TelaListas, TelaMural, TelaPedidos, TelaPessoas, TelaSite, TelaTermo } from "./Igreja";
+import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, TelaListas, TelaMural, TelaPedidos, TelaPessoas, TelaTermo } from "./Igreja";
 import { TelaDepartamento } from "./Mural";
 import { PrestacaoConsolidada, PrestacaoDoCaixa, TelaConsolidado } from "./Consolidado";
 import { TelaCaixa, TelaFinancas } from "./Financas";
@@ -36,6 +38,8 @@ import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
 import { SiteIgreja } from "./Site";
+import { TelaAparencia, TelaDadosDoSite, TelaImagens, TelaNoticias, TelaPaginas } from "./PainelSite";
+import { EditorPagina } from "./EditorPagina";
 
 function RotaEditor() {
   const { id } = useParams();
@@ -83,6 +87,11 @@ function RotaLicao() {
   return <TelaLicao key={id} id={id!} />;
 }
 
+function RotaEditorPagina() {
+  const { id } = useParams();
+  return <EditorPagina key={id} id={id!} />;
+}
+
 /** "/biblia?ref=João 3:16" abre direto no texto. Quem abriu pode dizer para onde a pessoa volta. */
 function RotaBiblia() {
   const [parametros] = useSearchParams();
@@ -120,7 +129,11 @@ function AppComConta() {
           <Route path="/pessoas/pedidos" element={<TelaPedidos />} />
           <Route path="/pessoas/relatorios" element={<TelaListas />} />
           <Route path="/administracao/congregacoes" element={<TelaCongregacoes />} />
-          <Route path="/administracao/site" element={<TelaSite />} />
+          <Route path="/administracao/site" element={<TelaPaginas />} />
+          <Route path="/administracao/site/noticias" element={<TelaNoticias />} />
+          <Route path="/administracao/site/imagens" element={<TelaImagens />} />
+          <Route path="/administracao/site/aparencia" element={<TelaAparencia />} />
+          <Route path="/administracao/site/dados" element={<TelaDadosDoSite />} />
           <Route path="/administracao/termo" element={<TelaTermo />} />
           <Route path="/administracao/historico" element={<TelaHistorico />} />
           <Route path="/administracao/igreja" element={<TelaDadosDaIgreja />} />
@@ -141,6 +154,7 @@ function AppComConta() {
         <Route path="/mensagens/:id/exportar" element={<RotaExportar />} />
         <Route path="/escola/importar" element={<ImportarRevista />} />
         <Route path="/escola/licoes/:id" element={<RotaLicao />} />
+        <Route path="/administracao/site/editar/:id" element={<RotaEditorPagina />} />
         <Route path="/criar" element={<CriarPregacao />} />
         <Route path="/importar" element={<ImportarPregacao />} />
         <Route path="/mensagens/:id/pregar" element={<RotaPregacao />} />
@@ -170,7 +184,7 @@ createRoot(document.getElementById("root")!).render(
         {/* Em tela cheia, sem o menu. Pede login e, depois, o código da projeção. */}
         <Route path="/telao" element={<Protecao telao><ExigeConta><Telao /></ExigeConta></Protecao>} />
         {/* O site também abre para quem já entrou, pelo link na tela da igreja. */}
-        <Route path="/site" element={<Protecao><SiteIgreja /></Protecao>} />
+        <Route path="/site/*" element={<Protecao><SiteIgreja /></Protecao>} />
         <Route path="*" element={<Protecao><AppComConta /></Protecao>} />
       </Routes>
     </BrowserRouter>

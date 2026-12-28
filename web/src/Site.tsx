@@ -1,10 +1,11 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
-import { Link } from "react-router";
-import { api, textoDoErro, type DadosSite, type Horario, type Site } from "./api";
-import { Topo } from "./Casca";
-import { Dialogo, Icone } from "./componentes";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Link, useLocation } from "react-router";
+import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
+import { Icone } from "./componentes";
+import { CartoesDeNoticias, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
+import { coresDoSite } from "./temas";
 
-/* O site da igreja: a página que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
+/* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
 
 let atual: Site | undefined;
 let pedido: Promise<void> | undefined;
@@ -76,21 +77,74 @@ export function Marca({ nome, className }: { nome?: string; className?: string }
   );
 }
 
-const hora = (h: string) => h.replace(/^0(\d)/, "$1").replace(/:00$/, "h").replace(":", "h");
-const dia = new Intl.DateTimeFormat("pt-BR", { day: "numeric" });
-const mes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
-const diaPorExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
-const horaDoEvento = (d: Date) => hora(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
-const linkMapa = (endereco: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
-function linkWhatsapp(numero: string) {
-  const digitos = numero.replace(/\D/g, "");
-  return `https://wa.me/${digitos.length <= 11 ? `55${digitos}` : digitos}`;
+/** A moldura do site: topo com o menu, rodapé, e o tema com as cores da igreja. */
+export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
+  const [aberto, setAberto] = useState(false);
+  const { pathname } = useLocation();
+  const itens = [
+    ...(aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : []),
+    ...site.menu.map((p) => ({ para: `/site/${p.slug}`, nome: p.titulo })),
+    ...(site.noticias.length ? [{ para: "/site/noticias", nome: "Notícias" }] : []),
+  ];
+  return (
+    <div className="site" data-tema={aparencia.tema} style={coresDoSite(aparencia) as CSSProperties}>
+      <div className="s-tudo">
+        <header className={aberto ? "s-topo aberto" : "s-topo"}>
+          <Link className="s-marca" to="/site"><Marca /></Link>
+          {itens.length > 0 && (
+            <>
+              <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>
+              <nav aria-label="Páginas do site">
+                {itens.map((i) => <Link key={i.para} to={i.para} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</Link>)}
+              </nav>
+            </>
+          )}
+          <Link className="s-botao s-entrar" to="/entrar">Entrar</Link>
+        </header>
+        <main>{children}</main>
+        <footer className="s-rodape">
+          <div className="s-largura">
+            <Marca />
+            {aparencia.rodape && <p className="s-rodape-texto">{aparencia.rodape}</p>}
+            <p>© {new Date().getFullYear()} {site.nome}</p>
+            <Link to="/entrar">Área de membros</Link>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
 }
 
-/** A página pública: apresentação, cultos, agenda e contato. Cada parte só aparece quando tem conteúdo. */
+/** O que já foi aberto aparece na hora, enquanto a versão atual chega. */
+const vistas = new Map<string, PaginaPublica | NoticiaResumo[]>();
+function useConteudo<T extends PaginaPublica | NoticiaResumo[]>(chave: string, buscarConteudo: (signal: AbortSignal) => Promise<T>) {
+  const [, setVersao] = useState(0);
+  const [erro, setErro] = useState<{ status: number; texto: string }>();
+  useEffect(() => {
+    const controle = new AbortController();
+    buscarConteudo(controle.signal).then(
+      (c) => {
+        vistas.set(chave, c);
+        setErro(undefined);
+        setVersao((n) => n + 1);
+      },
+      (e) => {
+        if (controle.signal.aborted) return;
+        const status = e instanceof ErroApi ? e.status : 0;
+        if (status === 404) vistas.delete(chave);
+        setErro({ status, texto: textoDoErro(e) });
+      },
+    );
+    return () => controle.abort();
+  }, [chave]);
+  return { conteudo: vistas.get(chave) as T | undefined, erro };
+}
+
+/** Todas as páginas públicas: "/" e "/site", "/site/quem-somos", "/site/noticias" e "/site/noticias/batismo". */
 export function SiteIgreja() {
   const site = useSite();
-  useTituloDaIgreja();
+  const { pathname } = useLocation();
+  const [, , parte = "", noticia = ""] = pathname.split("/");
   if (!site) {
     return (
       <main className="pagina vazio">
@@ -99,308 +153,46 @@ export function SiteIgreja() {
       </main>
     );
   }
-
-  const { nome, apresentacao, horarios, eventos, endereco, whatsapp, instagram, youtube, facebook, email } = site;
-  const redes = [
-    whatsapp && { href: linkWhatsapp(whatsapp), icone: "conversa", nome: "WhatsApp", texto: whatsapp },
-    instagram && { href: instagram, icone: "camera", nome: "Instagram", texto: instagram.replace(/^https:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "") },
-    youtube && { href: youtube, icone: "video", nome: "YouTube", texto: "Cultos e mensagens" },
-    facebook && { href: facebook, icone: "facebook", nome: "Facebook", texto: "Página da igreja" },
-    email && { href: `mailto:${email}`, icone: "email", nome: "E-mail", texto: email },
-  ].filter(Boolean) as { href: string; icone: "conversa" | "camera" | "video" | "facebook" | "email"; nome: string; texto: string }[];
-  const temContato = Boolean(endereco || redes.length);
-
   return (
-    <div className="site">
-      <header className="site-topo">
-        <a className="site-marca" href="#inicio"><Marca /></a>
-        <nav aria-label="Seções do site">
-          {horarios.length > 0 && <a href="#cultos">Cultos</a>}
-          {eventos.length > 0 && <a href="#agenda">Agenda</a>}
-          {temContato && <a href="#contato">Contato</a>}
-        </nav>
-        <Link className="botao site-entrar" to="/entrar"><Icone nome="entrar" /> Entrar</Link>
-      </header>
-
-      <main>
-        <section id="inicio" className="site-capa">
-          <div className="site-largura">
-            <p className="site-rotulo">Seja bem-vindo</p>
-            <h1>{nome}</h1>
-            {apresentacao && <p className="site-apresentacao">{apresentacao}</p>}
-            <div className="site-acoes">
-              {horarios.length > 0 && <a className="botao ouro" href="#cultos">Horários dos cultos</a>}
-              {endereco && <a className="botao claro" href={linkMapa(endereco)} target="_blank" rel="noopener noreferrer"><Icone nome="local" /> Como chegar</a>}
-            </div>
-          </div>
-        </section>
-
-        {horarios.length > 0 && (
-          <section id="cultos" className="site-secao">
-            <div className="site-largura">
-              <p className="site-rotulo">Venha nos visitar</p>
-              <h2>Horários dos cultos</h2>
-              <ul className="site-horarios">
-                {horarios.map((h, i) => (
-                  <li key={i}>
-                    <span className="site-dia">{h.dia}</span>
-                    <strong>{hora(h.hora)}</strong>
-                    {h.nome && <span className="discreto">{h.nome}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {eventos.length > 0 && (
-          <section id="agenda" className="site-secao site-secao-alternada">
-            <div className="site-largura">
-              <p className="site-rotulo">Programe-se</p>
-              <h2>Próximos eventos</h2>
-              <ul className="site-eventos">
-                {eventos.map((e, i) => {
-                  const d = new Date(e.inicio);
-                  return (
-                    <li key={i}>
-                      <p className="site-data" aria-hidden="true"><strong>{dia.format(d)}</strong>{mes.format(d).replace(".", "")}</p>
-                      <div>
-                        <h3>{e.titulo}</h3>
-                        <p className="site-quando">
-                          <span className="site-quando-dia">{diaPorExtenso.format(d)}</span>, {horaDoEvento(d)}
-                          {[e.local, e.onde].filter(Boolean).map((x) => ` · ${x}`)}
-                        </p>
-                        {e.texto && <p className="site-texto">{e.texto}</p>}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {temContato && (
-          <section id="contato" className="site-secao">
-            <div className="site-largura">
-              <p className="site-rotulo">Fale conosco</p>
-              <h2>Contato</h2>
-              <ul className="site-contatos">
-                {endereco && (
-                  <li>
-                    <a href={linkMapa(endereco)} target="_blank" rel="noopener noreferrer">
-                      <Icone nome="local" />
-                      <span><strong>Endereço</strong><span>{endereco}</span></span>
-                    </a>
-                  </li>
-                )}
-                {redes.map((r) => (
-                  <li key={r.nome}>
-                    <a href={r.href} target="_blank" rel="noopener noreferrer">
-                      <Icone nome={r.icone} />
-                      <span><strong>{r.nome}</strong><span>{r.texto}</span></span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-      </main>
-
-      <footer className="site-rodape">
-        <div className="site-largura">
-          <Marca />
-          <p>© {new Date().getFullYear()} {nome}</p>
-          <Link to="/entrar">Área de membros</Link>
-        </div>
-      </footer>
-    </div>
+    <MolduraDoSite site={site}>
+      {parte === "noticias" && !noticia
+        ? <ListaDeNoticias />
+        : <PaginaAberta key={pathname} site={site} tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
+    </MolduraDoSite>
   );
 }
 
-/** Na tela da igreja, só para a administração. */
-export function SecaoSite() {
-  const site = useSite();
-  const [editando, setEditando] = useState(false);
+function PaginaAberta({ site, tipo, slug }: { site: Site; tipo: PaginaPublica["tipo"]; slug: string }) {
+  const { conteudo, erro } = useConteudo(`${tipo}/${slug}`, (signal) => api.paginaDoSite(tipo, slug, signal));
+  useTituloDaIgreja(tipo === "inicio" ? "" : (conteudo?.titulo ?? ""));
+  const { hash } = useLocation();
+  const pronta = Boolean(conteudo);
+  useEffect(() => {
+    if (!pronta) return;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash, pronta]);
+  if (!conteudo) return <Recado titulo={erro ? (erro.status === 404 ? "Página não encontrada" : erro.texto) : ""} />;
+  return <PaginaDoSite conteudo={conteudo} tipo={tipo} data={conteudo.publicado_em} site={site} />;
+}
+
+function ListaDeNoticias() {
+  const { conteudo, erro } = useConteudo("noticias", (signal) => api.noticiasDoSite(signal));
+  useTituloDaIgreja("Notícias");
+  useEffect(() => void window.scrollTo(0, 0), []);
+  if (!conteudo) return <Recado titulo={erro?.texto ?? ""} />;
   return (
     <>
-      <Topo
-        titulo="Site da igreja"
-        sobre={'É a primeira página para quem abre o endereço do app sem entrar: apresentação, horários, agenda e contatos. Para um evento aparecer lá, marque "Mostrar no site" ao publicar.'}
-      />
-      <div className="dialogo-acoes inicio">
-        <Link className="botao" to="/site">Ver o site</Link>
-        <button type="button" className="botao principal" disabled={!site} onClick={() => setEditando(true)}>Editar o site</button>
-      </div>
-      {editando && site && <EditarSite site={site} aoFechar={() => setEditando(false)} />}
+      <header className="s-titulo"><div className="s-largura"><h1>Notícias</h1></div></header>
+      <section className="s-secao"><div className="s-largura">{conteudo.length ? <CartoesDeNoticias noticias={conteudo} /> : <p>Ainda não há notícias.</p>}</div></section>
     </>
   );
 }
 
-const DIAS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-
-/** Reduz no aparelho para até 512 px: o logotipo fica leve e cabe no envio. */
-async function reduzirImagem(arquivo: File) {
-  const imagem = await createImageBitmap(arquivo).catch(() => {
-    throw new Error("Não consegui abrir esta imagem. Use PNG, JPG ou WebP.");
-  });
-  const escala = Math.min(1, 512 / Math.max(imagem.width, imagem.height));
-  const tela = document.createElement("canvas");
-  tela.width = Math.round(imagem.width * escala);
-  tela.height = Math.round(imagem.height * escala);
-  tela.getContext("2d")!.drawImage(imagem, 0, 0, tela.width, tela.height);
-  // O Safari não gera WebP; aí vai PNG (mantém o fundo transparente) ou, se pesar demais, JPG.
-  for (const [tipo, qualidade] of [["image/webp", 0.9], ["image/png", undefined], ["image/jpeg", 0.85]] as const) {
-    const url = tela.toDataURL(tipo, qualidade);
-    const base64 = url.slice(url.indexOf(",") + 1);
-    if (url.startsWith(`data:${tipo}`) && base64.length <= 250_000) return base64;
-  }
-  throw new Error("A imagem ficou grande demais. Tente outra.");
-}
-
-function EditarSite({ site, aoFechar }: { site: Site; aoFechar: () => void }) {
-  const id = useId();
-  const [dados, setDados] = useState<DadosSite>(() => ({
-    apresentacao: site.apresentacao,
-    horarios: site.horarios,
-    endereco: site.endereco,
-    whatsapp: site.whatsapp,
-    instagram: site.instagram,
-    youtube: site.youtube,
-    facebook: site.facebook,
-    email: site.email,
-  }));
-  const [erro, setErro] = useState("");
-  const [enviando, setEnviando] = useState(false);
-  const [logo, setLogo] = useState(false);
-  const mudar = (campo: keyof DadosSite) => (e: { target: { value: string } }) => setDados({ ...dados, [campo]: e.target.value });
-  const mudarHorario = (i: number, h: Partial<Horario>) =>
-    setDados({ ...dados, horarios: dados.horarios.map((x, j) => (j === i ? { ...x, ...h } : x)) });
-
-  async function trocarLogo(arquivo: File | null | undefined) {
-    if (!arquivo) return;
-    setLogo(true);
-    setErro("");
-    try {
-      await api.salvarLogo(await reduzirImagem(arquivo));
-      recarregarSite();
-    } catch (e) {
-      setErro(textoDoErro(e));
-    } finally {
-      setLogo(false);
-    }
-  }
-
-  async function salvar(evento: FormEvent) {
-    evento.preventDefault();
-    setEnviando(true);
-    setErro("");
-    try {
-      await api.salvarSite(dados);
-      recarregarSite();
-      aoFechar();
-    } catch (e) {
-      setErro(textoDoErro(e));
-      setEnviando(false);
-    }
-  }
-
+function Recado({ titulo }: { titulo: string }) {
   return (
-    <Dialogo rotulo="Editar o site" classe="dialogo-largo" aoFechar={aoFechar}>
-      <h2>Editar o site</h2>
-      <form className="formulario" onSubmit={(e) => void salvar(e)}>
-        <fieldset className="grupo">
-          <legend>Logotipo</legend>
-          <div className="logo-atual">
-            <Emblema site={site} nome={site.nome} />
-            <div className="dialogo-acoes inicio">
-              <label className="botao arquivo">
-                {logo ? "Enviando…" : site.logo ? "Trocar imagem" : "Enviar imagem"}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={logo} onChange={(e) => void trocarLogo(e.target.files?.[0])} />
-              </label>
-              {site.logo && (
-                <button type="button" className="botao" disabled={logo} onClick={() => void api.salvarLogo(null).then(recarregarSite, (e) => setErro(textoDoErro(e)))}>
-                  Tirar
-                </button>
-              )}
-            </div>
-          </div>
-          <p className="discreto miudo">Sem imagem, aparecem as iniciais do nome. O nome da igreja muda em "Nome da igreja", mais abaixo na tela.</p>
-        </fieldset>
-
-        <div>
-          <label htmlFor={`${id}-apresentacao`}>Apresentação</label>
-          <textarea id={`${id}-apresentacao`} rows={4} maxLength={2000} value={dados.apresentacao} onChange={mudar("apresentacao")}
-            placeholder="Quem somos, em duas ou três frases." />
-        </div>
-
-        <fieldset className="grupo">
-          <legend>Horários dos cultos</legend>
-          <datalist id={`${id}-dias`}>{DIAS.map((d) => <option key={d} value={d} />)}</datalist>
-          {dados.horarios.map((h, i) => (
-            <div key={i} className="linha-horario">
-              <div>
-                <label htmlFor={`${id}-dia-${i}`}>Dia</label>
-                <input id={`${id}-dia-${i}`} list={`${id}-dias`} required maxLength={40} value={h.dia} onChange={(e) => mudarHorario(i, { dia: e.target.value })} />
-              </div>
-              <div>
-                <label htmlFor={`${id}-hora-${i}`}>Hora</label>
-                <input id={`${id}-hora-${i}`} type="time" required value={h.hora} onChange={(e) => mudarHorario(i, { hora: e.target.value })} />
-              </div>
-              <div>
-                <label htmlFor={`${id}-culto-${i}`}>Culto</label>
-                <input id={`${id}-culto-${i}`} maxLength={80} placeholder="Culto da família" value={h.nome} onChange={(e) => mudarHorario(i, { nome: e.target.value })} />
-              </div>
-              <button type="button" className="botao-icone" aria-label={`Tirar o horário ${i + 1}`}
-                onClick={() => setDados({ ...dados, horarios: dados.horarios.filter((_, j) => j !== i) })}>
-                <Icone nome="lixeira" />
-              </button>
-            </div>
-          ))}
-          <button type="button" className="botao" disabled={dados.horarios.length >= 20}
-            onClick={() => setDados({ ...dados, horarios: [...dados.horarios, { dia: "Domingo", hora: "19:00", nome: "" }] })}>
-            <Icone nome="mais" /> Adicionar horário
-          </button>
-        </fieldset>
-
-        <fieldset className="grupo">
-          <legend>Contato</legend>
-          <div>
-            <label htmlFor={`${id}-endereco`}>Endereço</label>
-            <input id={`${id}-endereco`} maxLength={300} autoComplete="off" value={dados.endereco} onChange={mudar("endereco")}
-              placeholder="Rua, número, bairro, cidade" />
-          </div>
-          <div className="formulario-dupla">
-            <div>
-              <label htmlFor={`${id}-whatsapp`}>WhatsApp</label>
-              <input id={`${id}-whatsapp`} type="tel" maxLength={25} value={dados.whatsapp} onChange={mudar("whatsapp")} placeholder="(11) 90000-0000" />
-            </div>
-            <div>
-              <label htmlFor={`${id}-email`}>E-mail</label>
-              <input id={`${id}-email`} type="email" maxLength={200} value={dados.email} onChange={mudar("email")} />
-            </div>
-          </div>
-          <div>
-            <label htmlFor={`${id}-instagram`}>Instagram</label>
-            <input id={`${id}-instagram`} maxLength={300} value={dados.instagram} onChange={mudar("instagram")} placeholder="@suaigreja" />
-          </div>
-          <div>
-            <label htmlFor={`${id}-youtube`}>YouTube</label>
-            <input id={`${id}-youtube`} type="url" maxLength={300} value={dados.youtube} onChange={mudar("youtube")} placeholder="https://www.youtube.com/@suaigreja" />
-          </div>
-          <div>
-            <label htmlFor={`${id}-facebook`}>Facebook</label>
-            <input id={`${id}-facebook`} type="url" maxLength={300} value={dados.facebook} onChange={mudar("facebook")} placeholder="https://www.facebook.com/suaigreja" />
-          </div>
-        </fieldset>
-
-        {erro && <p className="aviso" role="alert">{erro}</p>}
-        <div className="dialogo-acoes">
-          <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
-          <button className="botao principal" disabled={enviando}>Salvar</button>
-        </div>
-      </form>
-    </Dialogo>
+    <section className="s-secao">
+      <div className="s-largura">{titulo ? <><h1>{titulo}</h1><div className="s-botoes"><Link className="s-botao" to="/site">Ir para o início</Link></div></> : <p>Carregando…</p>}</div>
+    </section>
   );
 }

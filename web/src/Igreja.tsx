@@ -14,7 +14,6 @@ import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
 import { usePendencias } from "./Pendencias";
-import { SecaoSite } from "./Site";
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
@@ -226,9 +225,6 @@ export function TelaCongregacoes() {
   );
 }
 
-export function TelaSite() {
-  return <main className="pagina pagina-larga igreja"><SecaoSite /></main>;
-}
 export function TelaTermo() {
   return <main className="pagina pagina-larga igreja"><SecaoTermo /></main>;
 }

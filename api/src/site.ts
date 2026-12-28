@@ -1,6 +1,8 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import { acessoDe } from "./acessos.js";
+import { lerAparencia, lerMenu, lerNoticias, lerPagina } from "./cms.js";
+import type { Aparencia } from "./esquemasSite.js";
 import type { Vinculo } from "./igrejas.js";
 
 export interface Horario {
@@ -31,7 +33,14 @@ export interface Site extends DadosSite {
   /** Muda quando o logotipo muda; null quando não há. */
   logo: string | null;
   eventos: EventoPublico[];
+  aparencia: Aparencia;
+  /** As páginas publicadas que aparecem no menu. */
+  menu: { slug: string; titulo: string }[];
+  /** Os trechos da página inicial que têm conteúdo, para o menu. */
+  secoes: Secao[];
+  noticias: { slug: string; titulo: string; resumo: string; capa: { id: string; descricao: string } | null; publicado_em: string }[];
 }
+export type Secao = "cultos" | "agenda" | "contato" | "contribua";
 
 const VAZIO: DadosSite = { apresentacao: "", horarios: [], endereco: "", whatsapp: "", instagram: "", youtube: "", facebook: "", email: "" };
 
@@ -39,9 +48,9 @@ const VAZIO: DadosSite = { apresentacao: "", horarios: [], endereco: "", whatsap
  * O site mostra a igreja de quem entrou; para visitantes, a primeira igreja deste servidor.
  * Undefined só quando ainda não há igreja nenhuma.
  */
-export async function lerSite(db: Db, igrejaId?: string): Promise<Site | undefined> {
-  const [ig] = await db.query<{ id: string; nome: string; site: Partial<DadosSite>; logo_em: Date | null }>(
-    `SELECT id, nome, site, logo_em FROM igrejas WHERE ($1::uuid IS NULL OR id = $1) ORDER BY criado_em, id LIMIT 1`,
+export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: string }) | undefined> {
+  const [ig] = await db.query<{ id: string; nome: string; site: Partial<DadosSite>; aparencia: unknown; logo_em: Date | null }>(
+    `SELECT id, nome, site, aparencia, logo_em FROM igrejas WHERE ($1::uuid IS NULL OR id = $1) ORDER BY criado_em, id LIMIT 1`,
     [igrejaId ?? null],
   );
   if (!ig) return undefined;
@@ -52,10 +61,46 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<Site | undefin
       ORDER BY p.inicio LIMIT 12`,
     [ig.id],
   );
-  return { ...VAZIO, ...ig.site, nome: ig.nome, logo: ig.logo_em ? String(ig.logo_em.getTime()) : null, eventos };
+  const [menu, noticias, inicio] = await Promise.all([lerMenu(db, ig.id), lerNoticias(db, ig.id, 12), lerPagina(db, ig.id, "inicio", "")]);
+  const dados = { ...VAZIO, ...ig.site };
+  const tem = {
+    cultos: ["horarios", dados.horarios.length > 0],
+    agenda: ["eventos", eventos.length > 0],
+    contribua: ["contribuicao", true],
+    contato: ["contato", Boolean(dados.endereco || dados.whatsapp || dados.instagram || dados.youtube || dados.facebook || dados.email)],
+  } as const;
+  const secoes = (Object.keys(tem) as Secao[]).filter((s) => tem[s][1] && inicio!.blocos.some((b) => b.tipo === tem[s][0]));
+  return {
+    ...dados, id: ig.id, nome: ig.nome, logo: ig.logo_em ? String(ig.logo_em.getTime()) : null, eventos,
+    aparencia: lerAparencia(ig.aparencia), menu, secoes, noticias,
+  };
 }
 
-function soAdmin(vinculo: Vinculo | null | undefined) {
+/** A igreja que um visitante vê: a de quem entrou ou a primeira do servidor. */
+export async function igrejaDoSite(db: Db, igrejaId?: string) {
+  if (igrejaId) return igrejaId;
+  const [ig] = await db.query<{ id: string }>("SELECT id FROM igrejas ORDER BY criado_em, id LIMIT 1");
+  if (!ig) throw new ErroHttp(404, "Este servidor ainda não tem igreja.");
+  return ig.id;
+}
+
+const escapar = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+/** Título, resumo e imagem no HTML: é o que o WhatsApp e os buscadores leem, sem rodar o app. */
+export function comCabecalho(html: string, c: { titulo: string; resumo: string; imagem?: string }) {
+  const resumo = escapar(c.resumo.replace(/\s+/g, " ").trim().slice(0, 200));
+  const marcas = [
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${escapar(c.titulo)}" />`,
+    resumo && `<meta property="og:description" content="${resumo}" />`,
+    c.imagem && `<meta property="og:image" content="${escapar(c.imagem)}" />`,
+  ].filter(Boolean).join("\n    ");
+  // Funções no lugar de textos: "$&" num título não pode virar comando de substituição.
+  return html
+    .replace(/<meta name="description"[^>]*>/, () => (resumo ? `<meta name="description" content="${resumo}" />` : ""))
+    .replace(/<title>[^<]*<\/title>/, () => `${marcas}\n    <title>${escapar(c.titulo)}</title>`);
+}
+
+export function soAdmin(vinculo: Vinculo | null | undefined) {
   // O id não importa aqui: a regra só olha as funções.
   if (!vinculo || !acessoDe("", vinculo).administra) throw new ErroHttp(403, "Só o pastor presidente muda o site.");
   return vinculo.igreja.id;
@@ -66,7 +111,7 @@ export async function salvarSite(db: Db, vinculo: Vinculo | null | undefined, da
 }
 
 /** Confere pelo conteúdo, não pelo que o navegador disse: só PNG, JPEG e WebP. */
-function tipoDaImagem(b: Buffer) {
+export function tipoDaImagem(b: Buffer) {
   if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
   if (b.subarray(0, 4).toString("latin1") === "RIFF" && b.subarray(8, 12).toString("latin1") === "WEBP") return "image/webp";

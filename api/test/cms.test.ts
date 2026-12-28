@@ -1,0 +1,179 @@
+import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import type { Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { after, before, test } from "node:test";
+import { criarApp } from "../src/app.js";
+import { slugDe } from "../src/cms.js";
+import { abrirPglite, migrar, type Db } from "../src/db.js";
+import { preencherFicha } from "./cadastro.js";
+
+let db: Db;
+let servidor: Server;
+let raiz: string;
+let pasta: string;
+let admin = "";
+let membro = "";
+
+async function chamar(metodo: string, rota: string, corpo?: unknown, cookie = admin) {
+  const r = await fetch(`${raiz}/api${rota}`, {
+    method: metodo,
+    headers: { "Content-Type": "application/json", Cookie: cookie },
+    body: corpo === undefined ? undefined : JSON.stringify(corpo),
+  });
+  const json = (r.headers.get("content-type") ?? "").startsWith("application/json");
+  return { status: r.status, corpo: json ? await r.json() : await r.text(), cookie: r.headers.get("set-cookie")?.split(";")[0] ?? "" };
+}
+const visitante = (rota: string) => chamar("GET", rota, undefined, "");
+const texto = (t: string) => ({ id: "a", tipo: "texto", texto: t });
+
+before(async () => {
+  pasta = await mkdtemp(path.join(tmpdir(), "cms-"));
+  await writeFile(path.join(pasta, "index.html"), '<html><head><meta name="description" content="x" /><title>Pregador</title></head><body>app</body></html>');
+  db = await abrirPglite();
+  await migrar(db);
+  await new Promise<void>((pronto) => {
+    servidor = criarApp(db, { pastaWeb: pasta }).listen(0, "127.0.0.1", () => pronto());
+  });
+  raiz = `http://127.0.0.1:${(servidor.address() as AddressInfo).port}`;
+  assert.equal((await visitante("/site/inicio")).status, 404);
+  assert.match(await (await fetch(`${raiz}/`)).text(), /<title>Pregador</);
+  admin = (await chamar("POST", "/conta", { email: "adm@exemplo.com", senha: "12345678", igreja: "Igreja da Paz", nome: "Pr. Paulo" }, "")).cookie;
+  await preencherFicha(`${raiz}/api`, admin);
+  const convite = (await chamar("GET", "/igreja")).corpo.congregacoes[0].convite;
+  const m = await chamar("POST", "/conta", { email: "m@exemplo.com", senha: "12345678", convite, nome: "Maria" }, "");
+  await preencherFicha(`${raiz}/api`, m.cookie);
+  await chamar("PATCH", `/pessoas/${m.corpo.id}`, { situacao: "ativo" });
+  membro = m.cookie;
+});
+after(async () => {
+  servidor.closeAllConnections();
+  servidor.close();
+  await db.close();
+  await rm(pasta, { recursive: true });
+});
+
+test("endereço a partir do título", () => {
+  assert.equal(slugDe("Quem Somos Nós?"), "quem-somos-nos");
+  assert.equal(slugDe("Missões & Ação"), "missoes-acao");
+  assert.equal(slugDe("!!!"), "pagina");
+});
+
+test("o site começa com a página inicial de sempre, e ela não some", async () => {
+  assert.deepEqual((await visitante("/site/inicio")).corpo.blocos.map((b: { tipo: string }) => b.tipo), ["capa", "horarios", "eventos", "contato"]);
+  const lista = (await chamar("GET", "/igreja/paginas")).corpo;
+  assert.deepEqual(lista.map((p: { tipo: string; no_ar: boolean; alterada: boolean }) => [p.tipo, p.no_ar, p.alterada]), [["inicio", true, false]]);
+  assert.equal((await chamar("GET", "/igreja/paginas")).corpo.length, 1);
+  assert.equal((await chamar("DELETE", `/igreja/paginas/${lista[0].id}`)).status, 400);
+  assert.equal((await chamar("POST", `/igreja/paginas/${lista[0].id}/tirar-do-ar`)).status, 400);
+});
+
+test("só o pastor presidente mexe no CMS", async () => {
+  const conteudo = { titulo: "X" };
+  for (const [metodo, rota, corpo] of [
+    ["GET", "/igreja/paginas"], ["POST", "/igreja/paginas", { tipo: "pagina", conteudo }], ["PUT", "/igreja/aparencia", {}],
+    ["GET", "/igreja/imagens"], ["POST", "/igreja/imagens", { nome: "x", dados: "AAAA" }], ["PUT", "/igreja/paginas/ordem", { ids: [] }],
+  ] as const) {
+    assert.equal((await chamar(metodo, rota, corpo, membro)).status, 403, rota);
+    assert.equal((await chamar(metodo, rota, corpo, "")).status, 401, rota);
+  }
+});
+
+test("rascunho não aparece; publicar põe no ar e no menu; mudar depois espera nova publicação", async () => {
+  const criar = async (titulo: string) =>
+    (await chamar("POST", "/igreja/paginas", { tipo: "pagina", no_menu: true, conteudo: { titulo, blocos: [texto("Um")] } })).corpo.id as string;
+  const id = await criar("Quem somos");
+  const outra = await criar("Quem somos");
+  assert.equal((await chamar("GET", `/igreja/paginas/${outra}`)).corpo.slug, "quem-somos-2");
+  assert.equal((await visitante("/site/paginas/quem-somos")).status, 404);
+  assert.deepEqual((await visitante("/site")).corpo.menu, []);
+
+  const salvar = (alvo: string, corpo: object) => chamar("PUT", `/igreja/paginas/${alvo}`, corpo);
+  await salvar(id, { conteudo: { titulo: "Quem somos", blocos: [texto("Um")] }, publicar: true });
+  await salvar(outra, { conteudo: { titulo: "Ministérios" }, slug: "ministerios", publicar: true });
+  assert.equal((await visitante("/site/paginas/quem-somos")).corpo.blocos[0].texto, "Um");
+  assert.deepEqual((await visitante("/site")).corpo.menu.map((m: { slug: string }) => m.slug), ["quem-somos", "ministerios"]);
+
+  const r = await salvar(id, { conteudo: { titulo: "Quem somos", blocos: [texto("Dois")] } });
+  assert.equal(r.corpo.alterada, true);
+  assert.equal((await visitante("/site/paginas/quem-somos")).corpo.blocos[0].texto, "Um");
+
+  assert.equal((await salvar(outra, { conteudo: { titulo: "M" }, slug: "quem-somos" })).status, 409);
+  assert.equal((await salvar(outra, { conteudo: { titulo: "M" }, slug: "noticias" })).status, 400);
+  assert.equal((await salvar(outra, { conteudo: { titulo: "M" }, slug: "Com Espaço" })).status, 400);
+
+  await chamar("PUT", "/igreja/paginas/ordem", { ids: [outra, id] });
+  assert.deepEqual((await visitante("/site")).corpo.menu.map((m: { slug: string }) => m.slug), ["ministerios", "quem-somos"]);
+  await chamar("POST", `/igreja/paginas/${outra}/tirar-do-ar`);
+  assert.equal((await visitante("/site/paginas/ministerios")).status, 404);
+  assert.equal((await chamar("DELETE", `/igreja/paginas/${outra}`)).status, 204);
+});
+
+test("notícias: lista pública só com as publicadas, sem o texto inteiro", async () => {
+  const { id } = (await chamar("POST", "/igreja/paginas", { tipo: "noticia", conteudo: { titulo: "Batismo no domingo", resumo: "Doze irmãos.", blocos: [texto("x")] } })).corpo;
+  assert.deepEqual((await visitante("/site/noticias")).corpo, []);
+  await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: { titulo: "Batismo no domingo", resumo: "Doze irmãos." }, publicar: true });
+  const [n] = (await visitante("/site/noticias")).corpo;
+  assert.deepEqual(Object.keys(n).sort(), ["capa", "publicado_em", "resumo", "slug", "titulo"]);
+  assert.equal((await visitante("/site/noticias/batismo-no-domingo")).status, 200);
+  assert.equal((await visitante("/site/paginas/batismo-no-domingo")).status, 404);
+});
+
+test("links e vídeos perigosos não entram", async () => {
+  const com = (bloco: object) => chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "T", blocos: [{ id: "a", ...bloco }] } });
+  const botao = (link: string) => com({ tipo: "chamada", botoes: [{ texto: "x", link }] });
+  for (const ruim of ["javascript:alert(1)", "http://a.com", "//a.com", "data:text/html,x", 'https://a.com/"x', "/administracao"]) assert.equal((await botao(ruim)).status, 400, ruim);
+  for (const bom of ["", "https://a.com/x?y=1", "/site", "/site/quem-somos", "/site#cultos", "mapa", "whatsapp", "mailto:a@b.com"]) assert.equal((await botao(bom)).status, 201, bom);
+  for (const ruim of ["https://a.com/v", "https://youtube.com.a.com/watch?v=abcdefghijk", "https://www.youtube.com/@igreja"]) assert.equal((await com({ tipo: "video", url: ruim })).status, 400, ruim);
+  for (const bom of ["https://www.youtube.com/watch?v=abcdefghijk&t=3", "https://youtu.be/abcdefghijk?si=x", "https://www.youtube.com/live/abcdefghijk"]) assert.equal((await com({ tipo: "video", url: bom })).status, 201, bom);
+  assert.equal((await com({ tipo: "html", texto: "<script>" })).status, 400);
+});
+
+test("imagens: só de verdade, públicas pelo endereço, e a que está em uso não se apaga", async () => {
+  const enviar = (b: Buffer) => chamar("POST", "/igreja/imagens", { nome: "templo.png", dados: b.toString("base64") });
+  assert.equal((await enviar(Buffer.from("<svg onload=x>"))).status, 400);
+  const { id } = (await enviar(Buffer.from("89504e470d0a1a0a0000000d49484452", "hex"))).corpo;
+  const r = await fetch(`${raiz}/api/site/imagens/${id}`);
+  assert.equal(r.headers.get("content-type"), "image/png");
+  assert.match(r.headers.get("cache-control")!, /immutable/);
+  const pagina = (await chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "Fotos", capa: { id, descricao: "Templo" } } })).corpo.id;
+  assert.equal((await chamar("GET", "/igreja/imagens")).corpo[0].em_uso, true);
+  assert.equal((await chamar("DELETE", `/igreja/imagens/${id}`)).status, 409);
+  await chamar("DELETE", `/igreja/paginas/${pagina}`);
+  assert.equal((await chamar("DELETE", `/igreja/imagens/${id}`)).status, 204);
+  assert.equal((await visitante(`/site/imagens/${id}`)).status, 404);
+});
+
+test("aparência: tema e cores chegam ao visitante", async () => {
+  assert.equal((await visitante("/site")).corpo.aparencia.tema, "classico");
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { tema: "noite", cor: "#112233" })).status, 204);
+  const { aparencia } = (await visitante("/site")).corpo;
+  assert.deepEqual([aparencia.tema, aparencia.cor, aparencia.destaque, aparencia.secoes_no_menu], ["noite", "#112233", "", true]);
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { tema: "outro" })).status, 400);
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { cor: "red;}" })).status, 400);
+});
+
+test("quem compartilha o link vê o título e o resumo da página, sem HTML injetado", async () => {
+  const { id } = (await chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "Visite" } })).corpo;
+  await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: { titulo: 'Visite </title><script>"$&', resumo: "Venha" }, slug: "visite", publicar: true });
+  const html = await (await fetch(`${raiz}/site/visite`)).text();
+  assert.ok(html.includes("<title>Visite &#60;/title&#62;&#60;script&#62;&#34;$&#38; · Igreja da Paz</title>"), html);
+  assert.ok(html.includes('<meta property="og:description" content="Venha" />'));
+  assert.match(await (await fetch(`${raiz}/`)).text(), /<title>Igreja da Paz</);
+  const nada = await fetch(`${raiz}/site/nao-existe`);
+  assert.equal(nada.status, 404);
+  assert.match(await nada.text(), /app/);
+  assert.match(await (await fetch(`${raiz}/biblia`)).text(), /<title>Pregador</);
+});
+
+test("uma igreja não abre nem muda as páginas da outra", async () => {
+  const [outra] = await db.query<{ id: string }>("INSERT INTO igrejas (nome) VALUES ('Outra') RETURNING id");
+  const [p] = await db.query<{ id: string }>(
+    `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, publicado) VALUES ($1, 'pagina', 'secreta', '{"titulo":"S"}', '{"titulo":"S"}') RETURNING id`, [outra!.id]);
+  assert.equal((await visitante("/site/paginas/secreta")).status, 404);
+  assert.equal((await chamar("GET", `/igreja/paginas/${p!.id}`)).status, 404);
+  assert.equal((await chamar("PUT", `/igreja/paginas/${p!.id}`, { conteudo: { titulo: "X" } })).status, 404);
+  assert.equal((await chamar("DELETE", `/igreja/paginas/${p!.id}`)).status, 404);
+});

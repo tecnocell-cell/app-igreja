@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { TipoDeBloco } from "../src/api";
+import { conteudo } from "../../api/src/esquemasSite";
+import { arrumarLink, linkValido, MODELOS, noticiaVazia, novoBloco, TIPOS_DE_BLOCO } from "../src/modelosDoSite";
+import { separarPartes, separarTrechos } from "../src/SiteTexto";
+
+test("o servidor aceita todo bloco novo e todo modelo, sem mudar nada", () => {
+  for (const tipo of Object.keys(TIPOS_DE_BLOCO) as TipoDeBloco[]) {
+    const c = { titulo: "T", resumo: "", capa: null, blocos: [novoBloco(tipo)] };
+    assert.deepEqual(conteudo.parse(c), c, tipo);
+  }
+  for (const m of MODELOS) {
+    const c = m.criar("Título");
+    assert.deepEqual(conteudo.parse(c), c, m.nome);
+    assert.equal(new Set(c.blocos.map((b) => b.id)).size, c.blocos.length);
+  }
+  assert.ok(conteudo.parse(noticiaVazia("N")));
+});
+
+test("um bloco novo não divide listas com o anterior", () => {
+  const [a, b] = [novoBloco("chamada"), novoBloco("chamada")];
+  assert.ok(a.tipo === "chamada" && b.tipo === "chamada" && a.botoes !== b.botoes);
+});
+
+test("texto do site: subtítulo, lista, negrito e link; o resto é texto", () => {
+  assert.deepEqual(separarPartes("## Fé\nUm\nDois\n\nTrês\n- a\n- b").map((p) => [p.tipo, p.linhas.length]), [["subtitulo", 1], ["paragrafo", 2], ["paragrafo", 1], ["lista", 2]]);
+  assert.deepEqual(separarTrechos("a **b** [c](https://d.com)!"), [
+    { tipo: "texto", texto: "a " }, { tipo: "forte", texto: "b" }, { tipo: "texto", texto: " " }, { tipo: "link", texto: "c", link: "https://d.com" }, { tipo: "texto", texto: "!" },
+  ]);
+  for (const t of ["[x](javascript:alert(1))", "<b>oi</b>", "[x](/administracao)"]) assert.ok(separarTrechos(t).every((x) => x.tipo === "texto"), t);
+});
+
+test("links digitados do jeito comum são arrumados", () => {
+  assert.equal(arrumarLink("www.igreja.com.br/x"), "https://www.igreja.com.br/x");
+  assert.equal(arrumarLink("a@b.com"), "mailto:a@b.com");
+  assert.equal(arrumarLink("http://a.com"), "https://a.com");
+  assert.equal(arrumarLink("/site/quem-somos"), "/site/quem-somos");
+  assert.ok(!linkValido(arrumarLink("javascript:alert(1)")) && linkValido("mapa") && linkValido(""));
+});

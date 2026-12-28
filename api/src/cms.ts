@@ -1,0 +1,196 @@
+import type { Db } from "./db.js";
+import { ErroHttp } from "./erros.js";
+import { aparencia, conteudo, RESERVADOS, type Aparencia, type Conteudo } from "./esquemasSite.js";
+import type { z } from "zod";
+import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
+
+/* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
+
+const MAXIMO_DE_IMAGENS = 300;
+const MAXIMO_DE_PAGINAS = 500;
+
+/** O que toda igreja tem antes de mexer: os mesmos quatro trechos do site de sempre. */
+export const INICIO_PADRAO: Conteudo = conteudo.parse({
+  titulo: "Início",
+  blocos: [
+    {
+      // Título e texto vazios: o tema mostra o nome da igreja e a apresentação.
+      id: "capa", tipo: "capa", rotulo: "Seja bem-vindo",
+      botoes: [{ texto: "Horários dos cultos", link: "/site#cultos" }, { texto: "Como chegar", link: "mapa" }],
+    },
+    { id: "cultos", tipo: "horarios", rotulo: "Venha nos visitar", titulo: "Horários dos cultos" },
+    { id: "agenda", tipo: "eventos", rotulo: "Programe-se", titulo: "Próximos eventos", fundo: "alternado", quantidade: 12 },
+    { id: "contato", tipo: "contato", rotulo: "Fale conosco", titulo: "Contato" },
+  ],
+});
+
+export interface PaginaPublica extends Conteudo {
+  tipo: "inicio" | "pagina" | "noticia";
+  slug: string;
+  publicado_em: string | null;
+}
+export interface PaginaNaLista {
+  id: string;
+  tipo: PaginaPublica["tipo"];
+  slug: string;
+  titulo: string;
+  no_menu: boolean;
+  no_ar: boolean;
+  /** Há mudanças salvas que os visitantes ainda não veem. */
+  alterada: boolean;
+  publicado_em: string | null;
+  atualizado_em: string;
+}
+
+export const lerAparencia = (guardada: unknown): Aparencia => aparencia.catch(aparencia.parse({})).parse(guardada ?? {});
+
+export async function lerPagina(db: Db, igreja: string, tipo: PaginaPublica["tipo"], slug: string): Promise<PaginaPublica | undefined> {
+  const [p] = await db.query<{ publicado: Conteudo; publicado_em: string | null }>(
+    "SELECT publicado, publicado_em FROM site_paginas WHERE igreja_id = $1 AND tipo = $2 AND slug = $3 AND publicado IS NOT NULL",
+    [igreja, tipo, slug],
+  );
+  if (p) return { ...p.publicado, tipo, slug, publicado_em: p.publicado_em };
+  return tipo === "inicio" ? { ...INICIO_PADRAO, tipo, slug, publicado_em: null } : undefined;
+}
+
+export const lerMenu = (db: Db, igreja: string) =>
+  db.query<{ slug: string; titulo: string }>(
+    `SELECT slug, publicado->>'titulo' AS titulo FROM site_paginas
+      WHERE igreja_id = $1 AND tipo = 'pagina' AND no_menu AND publicado IS NOT NULL ORDER BY ordem, criado_em`,
+    [igreja],
+  );
+
+export const lerNoticias = (db: Db, igreja: string, limite = 60) =>
+  db.query<{ slug: string; titulo: string; resumo: string; capa: Conteudo["capa"]; publicado_em: string }>(
+    `SELECT slug, publicado->>'titulo' AS titulo, publicado->>'resumo' AS resumo, publicado->'capa' AS capa, publicado_em
+       FROM site_paginas WHERE igreja_id = $1 AND tipo = 'noticia' AND publicado IS NOT NULL
+      ORDER BY publicado_em DESC, id LIMIT $2`,
+    [igreja, limite],
+  );
+
+export async function lerImagem(db: Db, id: string) {
+  const [i] = await db.query<{ dados: Uint8Array; tipo: string }>("SELECT dados, tipo FROM site_imagens WHERE id = $1", [id]);
+  return i && { dados: Buffer.from(i.dados), tipo: i.tipo };
+}
+
+/** "Quem Somos Nós?" vira "quem-somos-nos". */
+export const slugDe = (titulo: string) =>
+  titulo.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 70).replace(/^-+|-+$/g, "") || "pagina";
+
+const LISTA = `id, tipo, slug, rascunho->>'titulo' AS titulo, no_menu, publicado IS NOT NULL AS no_ar,
+  publicado IS NOT NULL AND publicado <> rascunho AS alterada, publicado_em, atualizado_em`;
+const repetido = (e: unknown) => (e as { code?: string }).code === "23505";
+
+export function criarCms(db: Db, igreja: string) {
+  /** A página inicial passa a existir na primeira vez que alguém abre o painel. */
+  const garantirInicio = () =>
+    db.query(
+      `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, publicado, publicado_em) VALUES ($1, 'inicio', '', $2::jsonb, $2::jsonb, now())
+       ON CONFLICT DO NOTHING`,
+      [igreja, JSON.stringify(INICIO_PADRAO)],
+    );
+
+  async function abrir(id: string) {
+    const [p] = await db.query<PaginaNaLista & { rascunho: Conteudo; publicado: Conteudo | null }>(
+      `SELECT ${LISTA}, rascunho, publicado FROM site_paginas WHERE id = $1 AND igreja_id = $2`,
+      [id, igreja],
+    );
+    if (!p) throw new ErroHttp(404, "Página não encontrada.");
+    return p;
+  }
+
+  return {
+    async listar() {
+      await garantirInicio();
+      return db.query<PaginaNaLista>(
+        `SELECT ${LISTA} FROM site_paginas WHERE igreja_id = $1
+          ORDER BY tipo = 'inicio' DESC, CASE WHEN tipo = 'pagina' THEN ordem END, coalesce(publicado_em, criado_em) DESC, id`,
+        [igreja],
+      );
+    },
+    abrir,
+
+    async criar({ tipo, conteudo: dados, no_menu }: z.infer<typeof novaPagina>) {
+      const [{ total } = { total: 0 }] = await db.query<{ total: number }>("SELECT count(*)::int AS total FROM site_paginas WHERE igreja_id = $1", [igreja]);
+      if (total >= MAXIMO_DE_PAGINAS) throw new ErroHttp(400, "O site chegou ao limite de páginas. Apague as antigas.");
+      const partida = slugDe(dados.titulo);
+      // Título repetido ganha um número no endereço.
+      for (let n = RESERVADOS.includes(partida) ? 2 : 1; ; n++) {
+        const [nova] = await db.query<{ id: string }>(
+          `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, no_menu, ordem)
+           VALUES ($1, $2, $3, $4::jsonb, $5, (SELECT coalesce(max(ordem), 0) + 1 FROM site_paginas WHERE igreja_id = $1))
+           ON CONFLICT (igreja_id, tipo, slug) DO NOTHING RETURNING id`,
+          [igreja, tipo, n === 1 ? partida : `${partida}-${n}`, JSON.stringify(dados), no_menu && tipo === "pagina"],
+        );
+        if (nova) return nova;
+      }
+    },
+
+    async salvar(id: string, { conteudo: dados, slug, no_menu, publicar }: z.infer<typeof edicaoPagina>) {
+      const antes = await abrir(id);
+      const inicio = antes.tipo === "inicio";
+      try {
+        await db.query(
+          `UPDATE site_paginas SET rascunho = $3::jsonb, slug = $4, no_menu = $5, atualizado_em = now(),
+                  publicado = CASE WHEN $6 THEN $3::jsonb ELSE publicado END,
+                  publicado_em = CASE WHEN $6 THEN coalesce(publicado_em, now()) ELSE publicado_em END
+            WHERE id = $1 AND igreja_id = $2`,
+          [id, igreja, JSON.stringify(dados), inicio ? "" : (slug ?? antes.slug), antes.tipo === "pagina" && (no_menu ?? antes.no_menu), publicar],
+        );
+      } catch (e) {
+        if (repetido(e)) throw new ErroHttp(409, "Já existe outra página com este endereço.");
+        throw e;
+      }
+      return abrir(id);
+    },
+
+    async tirarDoAr(id: string) {
+      if ((await abrir(id)).tipo === "inicio") throw new ErroHttp(400, "A página inicial fica sempre no ar.");
+      await db.query("UPDATE site_paginas SET publicado = NULL WHERE id = $1 AND igreja_id = $2", [id, igreja]);
+    },
+
+    async excluir(id: string) {
+      if ((await abrir(id)).tipo === "inicio") throw new ErroHttp(400, "A página inicial não pode ser excluída.");
+      await db.query("DELETE FROM site_paginas WHERE id = $1 AND igreja_id = $2", [id, igreja]);
+    },
+
+    /** A ordem das páginas no menu. */
+    ordenar: (ids: string[]) =>
+      db.query(
+        `UPDATE site_paginas p SET ordem = o.n FROM unnest($2::uuid[]) WITH ORDINALITY AS o (id, n)
+          WHERE p.id = o.id AND p.igreja_id = $1 AND p.tipo = 'pagina'`,
+        [igreja, ids],
+      ),
+
+    salvarAparencia: (dados: Aparencia) => db.query("UPDATE igrejas SET aparencia = $2::jsonb WHERE id = $1", [igreja, JSON.stringify(dados)]),
+
+    imagens: () =>
+      db.query<{ id: string; nome: string; tamanho: number; criado_em: string; em_uso: boolean }>(
+        `SELECT i.id, i.nome, i.tamanho, i.criado_em,
+                EXISTS (SELECT 1 FROM site_paginas p WHERE p.igreja_id = i.igreja_id
+                         AND (strpos(p.rascunho::text, i.id::text) > 0 OR strpos(p.publicado::text, i.id::text) > 0)) AS em_uso
+           FROM site_imagens i WHERE i.igreja_id = $1 ORDER BY i.criado_em DESC, i.id`,
+        [igreja],
+      ),
+
+    async novaImagem(nome: string, dados: Buffer, tipo: string) {
+      const [nova] = await db.query<{ id: string }>(
+        `INSERT INTO site_imagens (igreja_id, nome, tipo, dados, tamanho)
+         SELECT $1, $2, $3, $4, $5 WHERE (SELECT count(*) FROM site_imagens WHERE igreja_id = $1) < ${MAXIMO_DE_IMAGENS} RETURNING id`,
+        [igreja, nome || "Imagem", tipo, dados, dados.length],
+      );
+      if (!nova) throw new ErroHttp(400, `O site guarda até ${MAXIMO_DE_IMAGENS} imagens. Apague as que não usa mais.`);
+      return nova;
+    },
+
+    async excluirImagem(id: string) {
+      const apagadas = await db.query(
+        `DELETE FROM site_imagens i WHERE i.id = $1 AND i.igreja_id = $2
+            AND NOT EXISTS (SELECT 1 FROM site_paginas p WHERE p.igreja_id = $2
+                             AND (strpos(p.rascunho::text, $1::text) > 0 OR strpos(p.publicado::text, $1::text) > 0)) RETURNING i.id`,
+        [id, igreja],
+      );
+      if (!apagadas.length) throw new ErroHttp(409, "Esta imagem está em uma página. Troque a imagem lá antes de apagar.");
+    },
+  };
+}

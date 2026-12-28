@@ -1435,69 +1435,6 @@ input.codigo { text-transform: uppercase; letter-spacing: 0.12em; }
 .emblema { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 10px; object-fit: contain; }
 .emblema-letras { display: grid; place-items: center; background: linear-gradient(160deg, #1f3a5f, #12233d); color: #fff; font: 700 0.9375rem/1 var(--titulo); letter-spacing: 0.05em; box-shadow: inset 0 0 0 1.5px rgb(217 180 106 / 0.75); }
 
-/* Site público da igreja */
-.site { display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; }
-.site-largura { width: min(100%, 68rem); margin: 0 auto; padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right)); }
-.site-topo {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: calc(0.6rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 0.6rem max(1.25rem, env(safe-area-inset-left));
-  border-bottom: 1px solid var(--linha);
-  background: color-mix(in srgb, var(--papel) 94%, transparent);
-  backdrop-filter: blur(10px);
-}
-.site-marca { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
-.site-topo nav { display: none; gap: 1.75rem; }
-.site-topo nav a { color: var(--tinta-2); font-weight: 700; text-decoration: none; }
-.site-topo nav a:hover { color: var(--mata); }
-.site-entrar { flex: none; min-height: 2.75rem; padding-inline: 0.9rem; }
-@media (min-width: 52rem) { .site-topo nav { display: flex; } }
-@media (max-width: 26rem) { .site-entrar .icone { display: none; } .site-topo { gap: 0.75rem; } }
-
-.site-capa {
-  padding: clamp(3.5rem, 11vw, 7.5rem) 0 clamp(3rem, 9vw, 6.5rem);
-  color: #fff;
-  background: radial-gradient(80% 80% at 100% 0%, rgb(217 180 106 / 0.24), transparent 60%), linear-gradient(165deg, #1f3a5f, #12233d);
-}
-.site-capa h1 { max-width: 16ch; font-size: clamp(2.375rem, 7.5vw, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; }
-.site-rotulo { margin-bottom: 0.6rem; color: var(--mata); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.site-capa .site-rotulo { color: #e5c88f; }
-.site-apresentacao { max-width: 38rem; margin-top: 1.25rem; color: rgb(255 255 255 / 0.86); font-size: clamp(1.0625rem, 2.3vw, 1.25rem); line-height: 1.6; white-space: pre-line; }
-.site-acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.botao.ouro { border-color: transparent; background: #d9b46a; color: #241a05; }
-.botao.claro { border-color: rgb(255 255 255 / 0.5); background: transparent; color: #fff; }
-.site-acoes .botao { padding-inline: 1.35rem; }
-
-.site-secao { padding: clamp(3rem, 8vw, 5.5rem) 0; }
-.site-secao-alternada { border-block: 1px solid var(--linha); background: var(--papel); }
-.site-secao h2 { margin-bottom: 1.75rem; font-size: clamp(1.625rem, 4vw, 2.375rem); letter-spacing: -0.02em; }
-.site-horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; }
-.site-horarios li { display: grid; align-content: start; gap: 0.3rem; padding: 1.25rem 1.35rem; border: 1px solid var(--linha); border-top: 3px solid #d9b46a; border-radius: 12px; background: var(--papel); }
-.site-dia { color: var(--tinta-2); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.site-horarios strong { color: var(--mata); font: 700 2.125rem/1.1 var(--titulo); letter-spacing: -0.02em; }
-.site-eventos { display: grid; gap: 1rem; }
-.site-eventos li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--fundo); }
-.site-data { display: grid; place-content: center; height: 4.75rem; border-radius: 10px; background: #1f3a5f; color: #fff; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
-.site-data strong { font: 700 1.875rem/1 var(--titulo); letter-spacing: 0; }
-.site-eventos h3 { margin: 0 0 0.3rem; font: 700 1.25rem/1.25 var(--titulo); }
-.site-quando { color: var(--tinta-2); }
-.site-quando-dia { display: inline-block; }
-.site-quando-dia::first-letter { text-transform: uppercase; }
-.site-texto { margin-top: 0.6rem; white-space: pre-line; overflow-wrap: anywhere; }
-.site-contatos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
-.site-contatos a { display: flex; align-items: flex-start; gap: 0.9rem; height: 100%; padding: 1.15rem 1.25rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; text-decoration: none; }
-.site-contatos a:hover { border-color: var(--mata); }
-.site-contatos .icone { width: 1.75rem; height: 1.75rem; color: var(--mata); }
-.site-contatos span span { display: block; color: var(--tinta-2); overflow-wrap: anywhere; }
-.site-rodape { padding: 2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom)); background: #12233d; color: rgb(255 255 255 / 0.78); }
-.site-rodape .site-largura { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
-.site-rodape .marca { margin-right: auto; color: #fff; }
-.site-rodape a { color: #e5c88f; font-weight: 700; }
-
 /* Edição do site */
 dialog.dialogo-largo { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
 /* A ficha tem muitos campos lado a lado: CEP e rua, número e complemento. */

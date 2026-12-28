@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler, type Express, type Request, type Response } from "express";
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ZodError } from "zod";
 import { criarAgenda } from "./agenda.js";
@@ -15,7 +16,9 @@ import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
-import { lerLogo, lerSite, salvarLogo, salvarSite } from "./site.js";
+import { criarCms, lerImagem, lerNoticias, lerPagina } from "./cms.js";
+import * as esquemasSite from "./esquemasSite.js";
+import { comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
 import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -118,6 +121,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.use("/revistas", express.json({ limit: "950kb" }));
   // O lançamento leva junto a foto do recibo.
   api.use(["/caixas", "/contas-a-pagar"], express.json({ limit: "950kb" }));
+  api.use("/igreja/imagens", express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -150,7 +154,27 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/site", async (req, res) => {
     const site = await lerSite(db, await igrejaDaVisita(req));
     if (!site) throw new ErroHttp(404, "Este servidor ainda não tem igreja.");
-    res.json(site);
+    const { id: _, ...publico } = site;
+    res.json(publico);
+  });
+  api.get("/site/inicio", async (req, res) => {
+    res.json(await lerPagina(db, await igrejaDoSite(db, await igrejaDaVisita(req)), "inicio", ""));
+  });
+  api.get("/site/noticias", async (req, res) => {
+    res.json(await lerNoticias(db, await igrejaDoSite(db, await igrejaDaVisita(req))));
+  });
+  for (const [rota, tipo] of [["paginas", "pagina"], ["noticias", "noticia"]] as const) {
+    api.get(`/site/${rota}/:slug`, async (req, res) => {
+      const pagina = await lerPagina(db, await igrejaDoSite(db, await igrejaDaVisita(req)), tipo, String(req.params.slug));
+      if (!pagina) throw new ErroHttp(404, "Página não encontrada.");
+      res.json(pagina);
+    });
+  }
+  api.get("/site/imagens/:id", async (req, res) => {
+    const imagem = await lerImagem(db, esquemas.id.parse(req.params.id));
+    if (!imagem) throw new ErroHttp(404, "Imagem não encontrada.");
+    // Uma imagem nunca muda: trocar é enviar outra, com outro endereço.
+    res.set({ "Content-Type": imagem.tipo, "Cache-Control": "public, max-age=31536000, immutable" }).send(imagem.dados);
   });
   api.get("/site/logo", async (req, res) => {
     const logo = await lerLogo(db, await igrejaDaVisita(req));
@@ -418,6 +442,43 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.put("/igreja/site", async (req, res) => {
     await salvarSite(db, contaDe(res).vinculo, esquemas.site.parse(req.body));
+    res.status(204).end();
+  });
+  // O CMS do site: páginas, notícias, imagens e aparência.
+  const cmsDe = (res: Response) => criarCms(db, soAdmin(contaDe(res).vinculo));
+  api.get("/igreja/paginas", async (_req, res) => void res.json(await cmsDe(res).listar()));
+  api.post("/igreja/paginas", async (req, res) => void res.status(201).json(await cmsDe(res).criar(esquemasSite.novaPagina.parse(req.body))));
+  api.put("/igreja/paginas/ordem", async (req, res) => {
+    await cmsDe(res).ordenar(esquemasSite.ordemPaginas.parse(req.body).ids);
+    res.status(204).end();
+  });
+  api.get("/igreja/paginas/:id", async (req, res) => void res.json(await cmsDe(res).abrir(esquemas.id.parse(req.params.id))));
+  api.put("/igreja/paginas/:id", async (req, res) => {
+    res.json(await cmsDe(res).salvar(esquemas.id.parse(req.params.id), esquemasSite.edicaoPagina.parse(req.body)));
+  });
+  api.post("/igreja/paginas/:id/tirar-do-ar", async (req, res) => {
+    await cmsDe(res).tirarDoAr(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.delete("/igreja/paginas/:id", async (req, res) => {
+    await cmsDe(res).excluir(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.put("/igreja/aparencia", async (req, res) => {
+    await cmsDe(res).salvarAparencia(esquemasSite.aparencia.parse(req.body));
+    res.status(204).end();
+  });
+  api.get("/igreja/imagens", async (_req, res) => void res.json(await cmsDe(res).imagens()));
+  api.post("/igreja/imagens", async (req, res) => {
+    const cms = cmsDe(res);
+    const { nome, dados } = esquemasSite.novaImagem.parse(req.body);
+    const arquivo = Buffer.from(dados, "base64");
+    const tipo = tipoDaImagem(arquivo);
+    if (!tipo) throw new ErroHttp(400, "Use uma imagem PNG, JPG ou WebP.");
+    res.status(201).json(await cms.novaImagem(nome, arquivo, tipo));
+  });
+  api.delete("/igreja/imagens/:id", async (req, res) => {
+    await cmsDe(res).excluirImagem(esquemas.id.parse(req.params.id));
     res.status(204).end();
   });
   api.put("/igreja/logo", async (req, res) => {
@@ -805,6 +866,24 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   if (pastaWeb && existsSync(pastaWeb)) {
     // Só os arquivos com hash no nome podem ficar em cache; index.html e sw.js precisam ser revalidados.
     app.use("/assets", express.static(path.join(pastaWeb, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
+    // As páginas do site saem com o título e o resumo no HTML. O resto do app usa o index.html como está.
+    app.get(["/", "/site", "/site/{*resto}"], async (req, res) => {
+      const html = await readFile(path.join(pastaWeb, "index.html"), "utf8");
+      res.set("Cache-Control", "no-cache").type("html");
+      const site = await lerSite(db, await igrejaDaVisita(req));
+      if (!site) return void res.send(html);
+      const [, , a = "", b = ""] = req.path.split("/");
+      const lista = a === "noticias" && !b;
+      const pagina = lista ? undefined : await (a === "" ? lerPagina(db, site.id, "inicio", "") : a === "noticias" ? lerPagina(db, site.id, "noticia", b) : lerPagina(db, site.id, "pagina", a));
+      if (!lista && !pagina) res.status(404);
+      const capa = pagina?.capa ?? pagina?.blocos.flatMap((x) => (x.tipo === "capa" && x.imagem ? [x.imagem] : []))[0];
+      const nome = lista ? "Notícias" : pagina && pagina.tipo !== "inicio" ? pagina.titulo : "";
+      res.send(comCabecalho(html, {
+        titulo: nome ? `${nome} · ${site.nome}` : site.nome,
+        resumo: pagina?.resumo || site.apresentacao,
+        imagem: capa ? `${req.protocol}://${req.host}/api/site/imagens/${capa.id}` : site.logo ? `${req.protocol}://${req.host}/api/site/logo?v=${site.logo}` : undefined,
+      }));
+    });
     // Sem redirect: /biblia é uma tela do app e também o nome da pasta com os livros.
     app.use(express.static(pastaWeb, { redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "no-cache") }));
     app.get("/{*rota}", (_req, res) => {
