@@ -9,7 +9,7 @@ import { TEMAS } from "./temas";
 /** O site de uma igreja inventada, todo preenchido. A faixa embaixo diz que é exemplo e troca o tema. */
 export function SiteDeExemplo() {
   const { pathname } = useLocation();
-  const [tema, setTema] = useState<Tema>("classico");
+  const [tema, setTema] = useState<Tema>(SITE_DE_EXEMPLO.aparencia.tema);
   const [recado, setRecado] = useState("");
   const [, , parte = "", noticia = ""] = pathname.split("/");
   const lista = parte === "noticias" && !noticia;

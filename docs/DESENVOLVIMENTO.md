@@ -216,7 +216,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   - **Topo** (`TopoDoSite.tsx`): a faixa mostra o próximo culto e os contatos; o menu mostra até seis itens, e o resto vai para "Mais".
   - **Exemplo:** `/exemplo` mostra o site de uma igreja inventada, todo preenchido, sem usar o banco (`exemploDoSite.ts`).
   - Quem só visita o site não baixa o app: o `sw.js` é registrado em `Conta.tsx`, para quem entra ou abre a tela de entrar.
-  - **Aparência:** 5 temas. A igreja escolhe as cores, e `temas.ts` garante o contraste dos textos.
+  - **Aparência:** 7 temas prontos, com o Noite como padrão. A igreja só escolhe o tema; `temas.ts` garante o contraste dos textos.
+  - **Site pronto:** `prepararSites` (`cms.ts`) roda ao ligar o servidor e ao criar a igreja. Mudou `siteProntas.ts`? Aumente `VERSAO_DO_SITE`: só as páginas que ninguém editou são trocadas.
   - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A que está em uso não pode ser apagada.
   - **Bloco novo:** acrescente em `esquemasSite.ts`, `api.ts`, `modelosDoSite.ts`, `SiteBlocos.tsx` e `CamposDoBloco.tsx`.
   - Blocos de horários, eventos e contato somem do site enquanto não houver dados; na prévia, dizem o que falta.

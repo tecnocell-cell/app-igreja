@@ -7,6 +7,8 @@ import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
 
 /* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
 
+/** Aumente quando o site pronto mudar: as páginas que a igreja ainda não editou recebem o desenho novo, uma vez. */
+const VERSAO_DO_SITE = 1;
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
 
@@ -87,13 +89,17 @@ const LISTA = `id, tipo, slug, rascunho->>'titulo' AS titulo, no_menu, publicado
 const repetido = (e: unknown) => (e as { code?: string }).code === "23505";
 
 export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
-  /** Cria as páginas prontas que faltam. O que a igreja já escreveu não muda. */
-  const criarProntas = (soSeVazio = false) =>
+  /**
+   * Cria as páginas prontas que faltam. O que a igreja já escreveu não muda.
+   * Com `soUmaVez`, vale para cada versão do site pronto, e página apagada não volta.
+   */
+  const criarProntas = (soUmaVez = false) =>
     db.tx(async (tx) => {
       // Uma de cada vez: duas telas abertas juntas não criam tudo em dobro.
-      await tx.query("SELECT 1 FROM igrejas WHERE id = $1 FOR UPDATE", [igreja]);
+      const [{ site_versao } = { site_versao: 0 }] = await tx.query<{ site_versao: number }>("SELECT site_versao FROM igrejas WHERE id = $1 FOR UPDATE", [igreja]);
+      if (soUmaVez && site_versao >= VERSAO_DO_SITE) return;
+      await tx.query("UPDATE igrejas SET site_versao = $2 WHERE id = $1", [igreja, VERSAO_DO_SITE]);
       const ja = await tx.query<{ tipo: string; slug: string }>("SELECT tipo, slug FROM site_paginas WHERE igreja_id = $1", [igreja]);
-      if (soSeVazio && ja.length) return;
       const departamentos = await tx.query<{ nome: string }>("SELECT nome FROM departamentos WHERE igreja_id = $1 ORDER BY nome", [igreja]);
       const fotos: Partial<Record<FotoPronta, string>> = {};
       for (const nome of FOTOS_PRONTAS) {
@@ -105,14 +111,18 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
       }
       for (const [i, p] of paginasProntas(fotos, departamentos.map((d) => d.nome)).entries()) {
         const dados = JSON.stringify(p.conteudo);
-        // A página inicial que ninguém editou ainda também recebe a versão pronta.
-        if (p.tipo === "inicio") {
-          await tx.query(
-            "UPDATE site_paginas SET rascunho = $2::jsonb, publicado = $2::jsonb WHERE igreja_id = $1 AND tipo = 'inicio' AND atualizado_em = criado_em",
-            [igreja, dados],
-          );
+        if (ja.some((x) => x.tipo === p.tipo && x.slug === p.slug)) {
+          // As que ninguém editou ainda recebem o desenho novo; rascunho continua rascunho.
+          if (soUmaVez || p.tipo === "inicio") {
+            await tx.query(
+              `UPDATE site_paginas SET rascunho = $4::jsonb, publicado = CASE WHEN publicado IS NOT NULL THEN $4::jsonb END
+                WHERE igreja_id = $1 AND tipo = $2 AND slug = $3 AND atualizado_em = criado_em`,
+              [igreja, p.tipo, p.slug, dados],
+            );
+          }
+          continue;
         }
-        if (ja.some((x) => x.tipo === p.tipo && x.slug === p.slug)) continue;
+        if (soUmaVez && ja.length) continue;
         await tx.query(
           `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, publicado, publicado_em, no_menu, ordem)
            VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, CASE WHEN $5::jsonb IS NOT NULL THEN now() END, $6, $7)
@@ -143,9 +153,7 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
 
   return {
     async listar() {
-      // Na primeira vez que o painel abre, o site inteiro é criado.
-      const [alguma] = await db.query("SELECT 1 FROM site_paginas WHERE igreja_id = $1 LIMIT 1", [igreja]);
-      if (!alguma) await criarProntas(true);
+      await criarProntas(true);
       return db.query<PaginaNaLista>(
         `SELECT ${LISTA} FROM site_paginas WHERE igreja_id = $1
           ORDER BY tipo = 'inicio' DESC, CASE WHEN tipo = 'pagina' THEN ordem END, coalesce(publicado_em, criado_em) DESC, id`,
@@ -154,6 +162,7 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
     },
     abrir,
     criarProntas: () => criarProntas(),
+    preparar: () => criarProntas(true),
 
     async criar({ tipo, conteudo: dados, no_menu }: z.infer<typeof novaPagina>) {
       const [{ total } = { total: 0 }] = await db.query<{ total: number }>("SELECT count(*)::int AS total FROM site_paginas WHERE igreja_id = $1", [igreja]);
@@ -230,4 +239,10 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
       if (!apagadas.length) throw new ErroHttp(409, "Esta imagem está em uma página. Troque a imagem lá antes de apagar.");
     },
   };
+}
+
+/** O site de cada igreja fica pronto sozinho: quando o servidor liga e quando uma igreja é criada. */
+export async function prepararSites(db: Db, pastaWeb: string) {
+  const igrejas = await db.query<{ id: string }>("SELECT id FROM igrejas WHERE site_versao < $1", [VERSAO_DO_SITE]);
+  for (const { id } of igrejas) await criarCms(db, id, pastaWeb).preparar();
 }

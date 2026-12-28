@@ -16,7 +16,7 @@ import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
-import { criarCms, lerImagem, lerNoticias, lerPagina } from "./cms.js";
+import { criarCms, lerImagem, lerNoticias, lerPagina, prepararSites } from "./cms.js";
 import * as esquemasSite from "./esquemasSite.js";
 import { comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
 import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
@@ -187,6 +187,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const dados = esquemas.novaConta.parse(req.body);
     limiteEndereco.contar(req.ip ?? "");
     const { conta, token } = await contas.criar(dados);
+    // Igreja nova: o site já fica pronto. Se falhar, a conta vale do mesmo jeito, e o painel cria depois.
+    if (pastaWeb && dados.igreja) await prepararSites(db, pastaWeb).catch((erro: Error) => console.error("Site pronto:", erro.message));
     enviarCookie(res, token);
     res.status(201).json(conta);
   });

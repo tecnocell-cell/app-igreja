@@ -7,27 +7,31 @@ import { conteudo, type Conteudo } from "./esquemasSite.js";
  * que só a igreja sabe (história, nomes, endereço). O que depende disso nasce como rascunho.
  */
 
-/** Imagens que vêm com o app (web/public/fundos), para o site não nascer sem foto. */
+/** Imagens que vêm com o app (web/public), para o site não nascer sem foto. */
 const FOTOS = {
   alvorada: "O sol nascendo atrás das montanhas",
   trigo: "Um campo de trigo maduro",
   vinho: "Três cruzes no alto de um monte ao entardecer",
   mata: "Raios de luz sobre uma floresta",
   mar: "Luz sobre o mar ao amanhecer",
+  noite: "Céu estrelado sobre as montanhas",
+  pedra: "Luz entre as nuvens sobre as montanhas",
+  biblia: "Uma Bíblia aberta sobre a mesa",
 } as const;
 export type FotoPronta = keyof typeof FOTOS;
 export const FOTOS_PRONTAS = Object.keys(FOTOS) as FotoPronta[];
+export const arquivoDaFoto = (nome: FotoPronta) => (nome === "biblia" ? "gravuras/capa.webp" : `fundos/${nome}.webp`);
 export const lerFoto = (pastaWeb: string | undefined, nome: FotoPronta) =>
-  pastaWeb ? readFile(path.join(pastaWeb, "fundos", `${nome}.webp`)).catch(() => undefined) : Promise.resolve(undefined);
+  pastaWeb ? readFile(path.join(pastaWeb, arquivoDaFoto(nome))).catch(() => undefined) : Promise.resolve(undefined);
 
 /** Para quem é cada departamento. Os que a igreja criou com outro nome ficam só com o nome. */
-const DEPARTAMENTOS: Record<string, string> = {
-  "Infantil": "Para as crianças conhecerem a Bíblia desde cedo.",
-  "Adolescentes": "Amizade, conversa e ensino bíblico para quem está crescendo.",
-  "Jovens": "Comunhão, estudo e serviço para a juventude.",
-  "Círculo de Oração": "Oração pela igreja, pelas famílias e por quem pede.",
-  "Escola Bíblica Dominical": "Estudo da Bíblia em classes, para todas as idades.",
-  "Missões": "Oração e apoio para levar o Evangelho a outros lugares.",
+const DEPARTAMENTOS: Record<string, { texto: string; foto: FotoPronta }> = {
+  "Infantil": { texto: "Para as crianças conhecerem a Bíblia desde cedo.", foto: "trigo" },
+  "Jovens": { texto: "Comunhão, estudo e serviço para a juventude.", foto: "noite" },
+  "Escola Bíblica Dominical": { texto: "Estudo da Bíblia em classes, para todas as idades.", foto: "biblia" },
+  "Círculo de Oração": { texto: "Oração pela igreja, pelas famílias e por quem pede.", foto: "alvorada" },
+  "Adolescentes": { texto: "Amizade, conversa e ensino bíblico para quem está crescendo.", foto: "mar" },
+  "Missões": { texto: "Oração e apoio para levar o Evangelho a outros lugares.", foto: "vinho" },
 };
 
 export interface PaginaPronta { tipo: "inicio" | "pagina" | "noticia"; slug: string; no_menu: boolean; no_ar: boolean; conteudo: Conteudo }
@@ -41,6 +45,9 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
     botoes: [visita, { texto: "Chamar no WhatsApp", link: "whatsapp" }],
   };
   const cartao = (titulo: string, texto: string) => ({ titulo, texto });
+  const departamento = (nome: string, link = "") => ({ titulo: nome.slice(0, 120), texto: DEPARTAMENTOS[nome]?.texto ?? "", imagem: foto(DEPARTAMENTOS[nome]?.foto ?? "mata"), link });
+  // Na página inicial, só três, e só os que têm descrição.
+  const principais = Object.keys(DEPARTAMENTOS).filter((d) => departamentos.includes(d)).slice(0, 3);
   const pronta = (tipo: PaginaPronta["tipo"], slug: string, dados: object, { no_ar = true, no_menu = tipo === "pagina" } = {}): PaginaPronta =>
     ({ tipo, slug, no_menu, no_ar, conteudo: conteudo.parse(dados) });
 
@@ -48,18 +55,19 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
     pronta("inicio", "", {
       titulo: "Início",
       blocos: [
-        // Título e texto vazios: aparecem o nome e a apresentação da igreja.
-        { id: "capa", tipo: "capa", rotulo: "Seja bem-vindo", imagem: foto("alvorada"), botoes: [visita, { texto: "Como chegar", link: "mapa" }] },
+        // Texto vazio: aparece a apresentação da igreja.
+        { id: "capa", tipo: "capa", rotulo: "Seja bem-vindo", titulo: "Uma casa para a sua família", imagem: foto("alvorada"), botoes: [visita, { texto: "Como chegar", link: "mapa" }] },
         { id: "cultos", tipo: "horarios", titulo: "Horários dos cultos", fundo: "alternado" },
         {
-          id: "convite", tipo: "imagem_texto", titulo: "Há um lugar para você", imagem: foto("trigo"), lado: "esquerda",
+          id: "convite", tipo: "imagem_texto", titulo: "Há um lugar para você", imagem: foto("biblia"), lado: "esquerda",
           texto: "Você não precisa ser membro nem conhecer alguém para participar de um culto. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
           botoes: [{ texto: "Conheça a igreja", link: "/site/quem-somos" }],
         },
         { id: "agenda", tipo: "eventos", titulo: "Próximos eventos", fundo: "alternado", quantidade: 6 },
-        { id: "noticias", tipo: "noticias", titulo: "Notícias" },
+        ...(principais.length === 3 ? [{ id: "ministerios", tipo: "cartoes", titulo: "Para cada fase da vida", itens: principais.map((d) => departamento(d, "/site/ministerios")) }] : []),
         { id: "versiculo", tipo: "versiculo", fundo: "cor", texto: "Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.", referencia: "Mateus 18:20, Bíblia Livre" },
-        { id: "contato", tipo: "contato", titulo: "Fale com a gente" },
+        { id: "noticias", tipo: "noticias", titulo: "Notícias" },
+        { id: "contato", tipo: "contato", titulo: "Fale com a gente", fundo: "alternado" },
       ],
     }),
     pronta("pagina", "quem-somos", {
@@ -85,9 +93,9 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
       ],
     }),
     pronta("pagina", "ministerios", {
-      titulo: "Ministérios", resumo: "Os departamentos da igreja, cada um com o seu serviço.",
+      titulo: "Ministérios", resumo: "Os departamentos da igreja, cada um com o seu serviço.", capa: foto("pedra"),
       blocos: [
-        { id: "lista", tipo: "cartoes", itens: departamentos.slice(0, 24).map((d) => cartao(d.slice(0, 120), DEPARTAMENTOS[d] ?? "")) },
+        { id: "lista", tipo: "cartoes", itens: departamentos.slice(0, 24).map((d) => departamento(d)) },
         { ...convite, titulo: "Quer participar?", texto: "Conte para a gente em que você gostaria de servir ou aprender.", botoes: [{ texto: "Chamar no WhatsApp", link: "whatsapp" }] },
       ],
     }, { no_ar: departamentos.length > 0 }),

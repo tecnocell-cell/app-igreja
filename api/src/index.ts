@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { host, porta } from "./ambiente.js";
 import { criarApp } from "./app.js";
+import { prepararSites } from "./cms.js";
 import { criarContas } from "./contas.js";
 import { abrirBanco, migrar } from "./db.js";
 import { criarCriadorComIa, criarApoiadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
@@ -39,8 +41,12 @@ const temChave = Boolean(process.env.ANTHROPIC_API_KEY);
 
 const pastaBiblia = fileURLToPath(new URL("../../web/public", import.meta.url));
 
+const pastaWeb = fileURLToPath(new URL("../../web/dist", import.meta.url));
+// Sem o site montado não há fotos: fica para a próxima vez que ligar.
+if (existsSync(pastaWeb)) await prepararSites(db, pastaWeb).catch((erro: Error) => console.error("Site pronto:", erro.message));
+
 const app = criarApp(db, {
-  pastaWeb: fileURLToPath(new URL("../../web/dist", import.meta.url)),
+  pastaWeb,
   pastaMaterial: process.env.PASTA_MATERIAL ?? fileURLToPath(new URL("../material", import.meta.url)),
   codigoDeInstalacao,
   cookieSeguro: process.env.NODE_ENV === "production",

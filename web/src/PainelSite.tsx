@@ -209,7 +209,7 @@ export function TelaAparencia() {
   const site = useSite();
   return (
     <main className="pagina pagina-larga">
-      <Topo titulo="Aparência" sobre="O tema muda o desenho do site inteiro. Os textos e as fotos continuam os mesmos." />
+      <Topo titulo="Aparência" sobre="Escolha um tema pronto. Ele muda as cores e o desenho do site inteiro; os textos e as fotos continuam os mesmos." />
       {site ? <EditarAparencia inicial={site.aparencia} /> : <p className="discreto">Carregando…</p>}
     </main>
   );
@@ -218,7 +218,7 @@ export function TelaAparencia() {
 function EditarAparencia({ inicial }: { inicial: Aparencia }) {
   const id = useId();
   const site = useSite()!;
-  const [aparencia, setAparencia] = useState(inicial);
+  const [aparencia, setAparencia] = useState({ ...inicial, cor: "", destaque: "" });
   const [inicio, setInicio] = useState<PaginaPublica>();
   const [recado, setRecado] = useState<{ erro: boolean; texto: string }>();
   useEffect(() => {
@@ -240,8 +240,6 @@ function EditarAparencia({ inicial }: { inicial: Aparencia }) {
       setRecado({ erro: true, texto: textoDoErro(e) });
     }
   }
-  const t = TEMAS[aparencia.tema];
-  const cores = [["cor", "Cor principal"], ["destaque", "Cor de destaque"]] as const;
   return (
     <div className="aparencia">
       <form className="formulario" onSubmit={(e) => void salvar(e)}>
@@ -254,17 +252,6 @@ function EditarAparencia({ inicial }: { inicial: Aparencia }) {
               <span><strong>{TEMAS[chave].nome}</strong><span className="discreto">{TEMAS[chave].sobre}</span></span>
             </label>
           ))}
-        </fieldset>
-        <fieldset className="grupo">
-          <legend>Cores da igreja</legend>
-          {cores.map(([campo, nome]) => (
-            <div key={campo} className="campo-cor">
-              <input id={`${id}-${campo}`} type="color" value={aparencia[campo] || t[campo]} onChange={(e) => mudar({ [campo]: e.target.value })} />
-              <label htmlFor={`${id}-${campo}`}>{nome}</label>
-              {aparencia[campo] && <button type="button" className="botao-texto" onClick={() => mudar({ [campo]: "" })}>Usar a do tema</button>}
-            </div>
-          ))}
-          <p className="discreto miudo">Se a cor for clara ou escura demais, o site ajusta os textos para continuarem legíveis.</p>
         </fieldset>
         <label className="marcar"><input type="checkbox" checked={aparencia.secoes_no_menu} onChange={(e) => mudar({ secoes_no_menu: e.target.checked })} /> <span>Mostrar no menu os trechos da página inicial (Cultos, Agenda, Contato)</span></label>
         <div>

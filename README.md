@@ -14,7 +14,7 @@ Cada pessoa entra com a sua conta e vê só o que a função dela permite.
 | **Minha igreja** | Avisos e agenda, departamentos, notificações e as próprias contribuições |
 | **Secretaria** | Cadastro de membros, pedidos de entrada, convites, aniversariantes e listas |
 | **Finanças** | Caixa por departamento, tesouraria, contas a pagar, fechamento com aprovação, relatórios e prestação de contas |
-| **Site da igreja** | CMS do site público: páginas montadas com blocos, notícias, imagens, 5 temas com as cores da igreja, horários e contatos |
+| **Site da igreja** | CMS do site público: páginas montadas com blocos, notícias, imagens, 7 temas prontos, horários e contatos |
 | **Administração** | Congregações, termo de consentimento e histórico de mudanças |
 
 ## Acesso por função

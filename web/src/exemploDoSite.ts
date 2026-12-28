@@ -154,7 +154,7 @@ export const SITE_DE_EXEMPLO: Site = {
     { titulo: "Vigília de oração", texto: "Uma noite para orar pela cidade.", inicio: proximo(5, 2, 22), local: "Templo sede", onde: "" },
     { titulo: "Encontro de jovens", texto: "A primeira das três noites. Entrada gratuita.", inicio: proximo(5, 4, 19, 30), local: "Templo sede", onde: "" },
   ],
-  aparencia: { tema: "classico", cor: "", destaque: "", secoes_no_menu: true, rodape: "Venha nos visitar. Será uma alegria receber você." },
+  aparencia: { tema: "noite", cor: "", destaque: "", secoes_no_menu: true, rodape: "Venha nos visitar. Será uma alegria receber você." },
   menu: paginas.map(({ slug, titulo }) => ({ slug, titulo })),
   no_ar: paginas.map((p) => p.slug),
   secoes: ["cultos", "agenda", "contato"],

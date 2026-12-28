@@ -64,10 +64,10 @@ export const novaPagina = z.strictObject({ tipo: z.enum(["pagina", "noticia"]), 
 export const edicaoPagina = z.strictObject({ conteudo, slug: slug.optional(), no_menu: z.boolean().optional(), publicar: z.boolean().default(false) });
 export const ordemPaginas = z.strictObject({ ids: z.array(z.uuid()).max(200) });
 
-export const TEMAS = ["classico", "tradicao", "leve", "juventude", "noite"] as const;
+export const TEMAS = ["noite", "sol", "oliveira", "classico", "tradicao", "leve", "juventude"] as const;
 const cor = z.union([z.literal(""), z.string().regex(/^#[0-9a-f]{6}$/i, "Cor inválida")]).default("");
 export const aparencia = z.strictObject({
-  tema: z.enum(TEMAS).default("classico"),
+  tema: z.enum(TEMAS).default("noite"),
   /** Vazias, valem as cores do tema. */
   cor,
   destaque: cor,

@@ -305,4 +305,35 @@ dialog.s-ampliada { width: fit-content; max-width: calc(100vw - 2rem); padding: 
 /* ── Noite: fundo escuro ── */
 [data-tema="noite"] { color-scheme: dark; --fundo: #0f131b; --papel: #171c26; --linha: #2c3443; --tinta: #eef0f4; --tinta-2: #aab2c0; }
 
+/* ── Sol e Céu: topo azul, faixa amarela, horários em blocos ── */
+[data-tema="sol"] { --papel: #fff5d6; --linha: #e2d9ba; --tinta: #10213f; --tinta-2: #475672; --s-canto: 14px; --s-canto-botao: 10px; --s-peso: 760; --s-aperto: -0.03em; }
+[data-tema="sol"] .s-faixa { background: var(--s-destaque); color: var(--s-sobre-destaque); }
+[data-tema="sol"] .s-topo {
+  --fundo: var(--s-cor); --tinta: var(--s-sobre-cor); --mata: var(--s-destaque-na-cor); --sobre-mata: var(--s-cor);
+  --linha: color-mix(in srgb, var(--s-sobre-cor) 25%, transparent); --papel: color-mix(in srgb, var(--s-sobre-cor) 14%, transparent);
+  box-shadow: none; color: var(--s-sobre-cor);
+}
+[data-tema="sol"] :is(.s-topo, .s-rodape) .emblema-letras { background: var(--s-destaque); color: var(--s-sobre-destaque); }
+[data-tema="sol"] .s-horarios { gap: 0.9rem; }
+[data-tema="sol"] .s-horarios li { --mata: var(--s-destaque-na-cor); --tinta-2: var(--s-sobre-cor); padding: 1.25rem 1.25rem 1.4rem; border: 0; border-radius: var(--s-canto); background: var(--s-cor); color: var(--s-sobre-cor); }
+[data-tema="sol"] .s-tipo-chamada.s-fundo-cor {
+  --tinta: var(--s-sobre-destaque); --tinta-2: var(--s-sobre-destaque); --mata: var(--s-cor); --sobre-mata: var(--s-sobre-cor);
+  background: var(--s-destaque); color: var(--s-sobre-destaque);
+}
+@container site (min-width: 62rem) {
+  [data-tema="sol"] .s-horarios:not(.s-tres):has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Oliveira: serifa, fotos em arco, capa dividida ── */
+[data-tema="oliveira"] { --fundo: #fbfcf7; --papel: #eef1e2; --linha: #d5dac3; --tinta: #23291a; --tinta-2: #535c45; --s-titulo: "Source Serif 4 Variable", Georgia, serif; --s-peso: 560; --s-aperto: -0.02em; --s-canto: 6px; --s-canto-botao: 999px; }
+[data-tema="oliveira"] .s-dupla img { width: min(100%, 27rem); margin-inline: auto; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--s-canto) var(--s-canto); object-fit: cover; }
+[data-tema="oliveira"] .s-horarios li { border-top-width: 1px; }
+@container site (min-width: 48rem) {
+  [data-tema="oliveira"] :is(.s-capa-esquerda, .s-titulo).com-foto { background: var(--s-cor); color: var(--s-sobre-cor); align-items: center; }
+  [data-tema="oliveira"] :is(.s-capa-esquerda, .s-titulo).com-foto::before { content: none; }
+  [data-tema="oliveira"] :is(.s-capa-esquerda, .s-titulo).com-foto .s-capa-foto { inset: 0 0 0 auto; width: 47%; border-top-left-radius: min(24rem, 40cqi); }
+  [data-tema="oliveira"] :is(.s-capa-esquerda, .s-titulo).com-foto .s-largura > div { max-width: 46%; }
+  [data-tema="oliveira"] .s-capa h1 { font-size: clamp(2.5rem, 5.8cqi, 4.75rem); }
+}
+
 @media (prefers-reduced-motion: no-preference) { html:has(> body .site) { scroll-behavior: smooth; } }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Tema } from "../src/api";
+import { TEMAS as TEMAS_DO_SERVIDOR } from "../../api/src/esquemasSite";
 import { contraste, coresDoSite, TEMAS } from "../src/temas";
 
 test("qualquer cor escolhida pela igreja continua legível, em todos os temas", () => {
@@ -17,4 +18,9 @@ test("qualquer cor escolhida pela igreja continua legível, em todos os temas", 
       assert.ok(contraste(c["--s-destaque-na-cor"]!, c["--s-cor"]!) >= 4.5, `rótulo ${caso}`);
     }
   }
+});
+
+test("os temas do painel são os mesmos que o servidor aceita, e o Noite vem primeiro", () => {
+  assert.deepEqual(Object.keys(TEMAS), [...TEMAS_DO_SERVIDOR]);
+  assert.equal(Object.keys(TEMAS)[0], "noite");
 });

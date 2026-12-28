@@ -510,7 +510,7 @@ export interface Site extends DadosSite {
 }
 
 // ── CMS do site ─────────────────────────────────────────────────────────────
-export type Tema = "classico" | "tradicao" | "leve" | "juventude" | "noite";
+export type Tema = "noite" | "sol" | "oliveira" | "classico" | "tradicao" | "leve" | "juventude";
 export interface Aparencia {
   tema: Tema;
   /** "#1f3a5f"; vazias, valem as cores do tema. */
