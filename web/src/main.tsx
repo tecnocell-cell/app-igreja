@@ -38,6 +38,7 @@ import { Panorama, TelaEtapa } from "./TelaPanorama";
 import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
 import { SiteIgreja } from "./Site";
+import { SiteDeExemplo } from "./SiteDeExemplo";
 import { TelaAparencia, TelaDadosDoSite, TelaImagens, TelaNoticias, TelaPaginas } from "./PainelSite";
 import { EditorPagina } from "./EditorPagina";
 
@@ -185,6 +186,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/telao" element={<Protecao telao><ExigeConta><Telao /></ExigeConta></Protecao>} />
         {/* O site também abre para quem já entrou, pelo link na tela da igreja. */}
         <Route path="/site/*" element={<Protecao><SiteIgreja /></Protecao>} />
+        <Route path="/exemplo/*" element={<Protecao><SiteDeExemplo /></Protecao>} />
         <Route path="*" element={<Protecao><AppComConta /></Protecao>} />
       </Routes>
     </BrowserRouter>

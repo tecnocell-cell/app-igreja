@@ -5,6 +5,8 @@ import { conteudo } from "../../api/src/esquemasSite";
 import { arrumarLink, linkValido, MODELOS, noticiaVazia, novoBloco, TIPOS_DE_BLOCO } from "../src/modelosDoSite";
 import type { Site } from "../src/api";
 import { semConteudo } from "../src/SiteBlocos";
+import { NOTICIAS_DO_EXEMPLO, PAGINAS_DO_EXEMPLO, SITE_DE_EXEMPLO } from "../src/exemploDoSite";
+import { existsSync } from "node:fs";
 import { paginasProntas } from "../../api/src/siteProntas";
 import { separarPartes, separarTrechos } from "../src/SiteTexto";
 
@@ -56,4 +58,16 @@ test("as páginas que nascem no ar não têm texto por preencher", () => {
   for (const p of paginasProntas({}, ["Jovens"]).filter((x) => x.no_ar)) {
     assert.doesNotMatch(JSON.stringify(p.conteudo), /escreva aqui|conte aqui|explique|diga para|"Nome"/i, p.slug);
   }
+});
+
+test("no site de exemplo, todo bloco tem conteúdo, todo link leva a algum lugar e toda foto existe", () => {
+  const todas = [...PAGINAS_DO_EXEMPLO, ...NOTICIAS_DO_EXEMPLO];
+  for (const p of todas) for (const b of p.blocos) assert.equal(semConteudo(b, SITE_DE_EXEMPLO), false, `${p.slug} ${b.tipo}`);
+  const texto = JSON.stringify(todas);
+  for (const [, slug] of texto.matchAll(/"\/site\/([a-z-]+)"/g)) assert.ok(SITE_DE_EXEMPLO.no_ar.includes(slug!), slug);
+  const fotos = new Set([...texto.matchAll(/"id":"(\/[^"]+)"/g)].map((m) => m[1]!));
+  assert.ok(fotos.size > 5);
+  for (const f of fotos) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f);
+  // Os eventos do exemplo nunca estão no passado.
+  for (const e of SITE_DE_EXEMPLO.eventos) assert.ok(new Date(e.inicio) > new Date(), e.titulo);
 });

@@ -64,7 +64,7 @@ export function TelaPaginas() {
       <Topo
         titulo="Páginas"
         sobre="As páginas do site público. A ordem aqui é a ordem no menu do site."
-        acoes={<><Link className="botao" to="/site">Ver o site</Link><button type="button" className="botao principal" onClick={() => setNova(true)}><Icone nome="mais" /> Nova página</button></>}
+        acoes={<><Link className="botao" to="/exemplo">Ver um exemplo</Link><Link className="botao" to="/site">Ver o site</Link><button type="button" className="botao principal" onClick={() => setNova(true)}><Icone nome="mais" /> Nova página</button></>}
       />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!lista ? !erro && <p className="discreto">Carregando…</p> : (

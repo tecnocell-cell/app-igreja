@@ -1,4 +1,4 @@
-import { createContext, use, useState, type ReactNode } from "react";
+import { createContext, use, useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { BlocoDo, BlocoDoSite, BotaoDoSite, ConteudoDoSite, ImagemUsada, NoticiaResumo, Site } from "./api";
 import { Dialogo, Icone } from "./componentes";
@@ -8,6 +8,14 @@ import { SiteTexto } from "./SiteTexto";
 
 /** Na prévia, um bloco ainda sem conteúdo diz o que falta; no site, ele não aparece. */
 export const Previa = createContext(false);
+
+/** Onde o site está: o de exemplo tem as mesmas páginas em outro endereço. */
+export const BaseDoSite = createContext("/site");
+/** Um link do site. O endereço se escreve sempre com "/site". */
+export function LinkDoSite({ to, ...resto }: Omit<ComponentProps<typeof Link>, "to"> & { to: string }) {
+  const base = use(BaseDoSite);
+  return <Link to={to.replace(/^\/site(?=[/#]|$)/, base)} {...resto} />;
+}
 
 export const horaCurta = (h: string) => h.replace(/^0(\d)/, "$1").replace(/:00$/, "h").replace(":", "h");
 const dia = new Intl.DateTimeFormat("pt-BR", { day: "numeric" });
@@ -20,7 +28,8 @@ function linkWhatsapp(numero: string) {
   const digitos = numero.replace(/\D/g, "");
   return `https://wa.me/${digitos.length <= 11 ? `55${digitos}` : digitos}`;
 }
-export const enderecoDaImagem = (id: string) => `/api/site/imagens/${id}`;
+/** As imagens da igreja vêm do banco; as que vêm com o app já têm o endereço. */
+export const enderecoDaImagem = (id: string) => (id.startsWith("/") ? id : `/api/site/imagens/${id}`);
 export const videoDoYoutube = (url: string) => /(?:[?&]v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(url)?.[1];
 
 /** Os trechos que o menu e os botões podem apontar. */
@@ -40,7 +49,7 @@ function destino(link: string, site: Site) {
 }
 function Ir({ para, className, children }: { para: string; className?: string; children: ReactNode }) {
   return para.startsWith("/")
-    ? <Link className={className} to={para}>{children}</Link>
+    ? <LinkDoSite className={className} to={para}>{children}</LinkDoSite>
     : <a className={className} href={para} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 function Botoes({ botoes, site }: { botoes: BotaoDoSite[]; site: Site }) {
@@ -119,14 +128,14 @@ export function CartoesDeNoticias({ noticias, destacar = noticias.length === 1 }
     <ul className={`s-cartoes s-colunas-${colunas(resto)}${destacar ? " s-com-destaque" : ""}`}>
       {noticias.map((n) => (
         <li key={n.slug}>
-          <Link className={n.capa ? "s-cartao com-foto" : "s-cartao"} to={`/site/noticias/${n.slug}`}>
+          <LinkDoSite className={n.capa ? "s-cartao com-foto" : "s-cartao"} to={`/site/noticias/${n.slug}`}>
             {n.capa && <Foto imagem={n.capa} />}
             <span className="s-cartao-textos">
               <span className="s-dia">{dataLonga.format(new Date(n.publicado_em))}</span>
               <strong>{n.titulo}</strong>
               {n.resumo && <span className="s-suave">{n.resumo}</span>}
             </span>
-          </Link>
+          </LinkDoSite>
         </li>
       ))}
     </ul>
@@ -312,7 +321,7 @@ export function Blocos({ blocos, site }: { blocos: BlocoDoSite[]; site: Site }) 
       <section key={b.id} id={ancora} data-bloco={b.id} className={`s-secao s-fundo-${b.fundo} s-tipo-${b.tipo}${b.titulo && AO_LADO.has(b.tipo) ? " s-ao-lado" : ""}`}>
         <div className="s-largura">
           {b.tipo !== "imagem_texto" && (
-            <Cabeca b={b}>{b.tipo === "noticias" && site.noticias.length > 0 && <Link className="s-mais" to="/site/noticias">Todas as notícias</Link>}</Cabeca>
+            <Cabeca b={b}>{b.tipo === "noticias" && site.noticias.length > 0 && <LinkDoSite className="s-mais" to="/site/noticias">Todas as notícias</LinkDoSite>}</Cabeca>
           )}
           <div className="s-miolo"><Miolo b={b} site={site} /></div>
         </div>
@@ -333,7 +342,7 @@ function FimDaNoticia({ titulo, slug, site }: { titulo: string; slug?: string; s
       {outras.length > 0 && (
         <aside className="s-secao s-fundo-alternado s-tipo-noticias">
           <div className="s-largura">
-            <Cabeca b={{ rotulo: "", titulo: "Outras notícias" }}><Link className="s-mais" to="/site/noticias">Todas as notícias</Link></Cabeca>
+            <Cabeca b={{ rotulo: "", titulo: "Outras notícias" }}><LinkDoSite className="s-mais" to="/site/noticias">Todas as notícias</LinkDoSite></Cabeca>
             <CartoesDeNoticias noticias={outras} />
           </div>
         </aside>

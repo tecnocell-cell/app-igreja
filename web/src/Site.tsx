@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { use, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
-import { CartoesDeNoticias, horaCurta, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
+import { BaseDoSite, CartoesDeNoticias, horaCurta, LinkDoSite, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
 import { coresDoSite } from "./temas";
 
 /* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
@@ -66,8 +66,9 @@ export function Emblema({ site, nome }: { site?: Site; nome: string }) {
 }
 
 /** Logotipo e nome da igreja, para o topo das telas. `nome` vale enquanto o site não chega. */
-export function Marca({ nome, className }: { nome?: string; className?: string }) {
-  const site = useSite();
+export function Marca({ nome, className, de }: { nome?: string; className?: string; de?: Site }) {
+  const daIgreja = useSite();
+  const site = de ?? daIgreja;
   const texto = site?.nome ?? nome ?? "";
   return (
     <span className={`marca ${className ?? ""}`}>
@@ -86,7 +87,7 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
     <footer className="s-rodape">
       <div className="s-largura s-rodape-colunas">
         <div className="s-rodape-igreja">
-          <Marca />
+          <Marca de={site} />
           {texto && <p className="s-rodape-texto">{texto}</p>}
           {redes.length > 0 && (
             <ul className="s-redes">
@@ -109,7 +110,7 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
         {paginas.length > 0 && (
           <nav aria-label="Rodapé">
             <h2>Neste site</h2>
-            <ul>{paginas.map((p) => <li key={p.para}><Link to={p.para}>{p.nome}</Link></li>)}</ul>
+            <ul>{paginas.map((p) => <li key={p.para}><LinkDoSite to={p.para}>{p.nome}</LinkDoSite></li>)}</ul>
           </nav>
         )}
       </div>
@@ -124,7 +125,8 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
 /** A moldura do site: topo com o menu, rodapé, e o tema com as cores da igreja. */
 export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
   const [aberto, setAberto] = useState(false);
-  const { pathname } = useLocation();
+  const base = use(BaseDoSite);
+  const pathname = useLocation().pathname.replace(base, "/site");
   // As páginas primeiro; os trechos da página inicial depois, com o contato no fim.
   const secoes = aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : [];
   const itens = [
@@ -163,12 +165,12 @@ export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { 
     <div className="site" data-tema={aparencia.tema} style={coresDoSite(aparencia) as CSSProperties}>
       <div className="s-tudo">
         <header ref={topo} className={aberto ? "s-topo aberto" : "s-topo"}>
-          <Link className="s-marca" to="/site"><Marca /></Link>
+          <LinkDoSite className="s-marca" to="/site"><Marca de={site} /></LinkDoSite>
           {itens.length > 0 && (
             <>
               <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>
               <nav aria-label="Páginas do site">
-                {itens.map((i) => <Link key={i.para} to={i.para} data-trecho={/#(?!contato)/.test(i.para) ? "" : undefined} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</Link>)}
+                {itens.map((i) => <LinkDoSite key={i.para} to={i.para} data-trecho={/#(?!contato)/.test(i.para) ? "" : undefined} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>)}
               </nav>
             </>
           )}
@@ -228,16 +230,20 @@ export function SiteIgreja() {
   );
 }
 
-function PaginaAberta({ site, tipo, slug }: { site: Site; tipo: PaginaPublica["tipo"]; slug: string }) {
-  const { conteudo, erro } = useConteudo(`${tipo}/${slug}`, (signal) => api.paginaDoSite(tipo, slug, signal));
-  useTituloDaIgreja(tipo === "inicio" ? "" : (conteudo?.titulo ?? ""));
+/** Vai ao trecho do endereço ("#contato") ou ao começo, quando a página já está na tela. */
+export function useRolagem(pronta: boolean, pagina = "") {
   const { hash } = useLocation();
-  const pronta = Boolean(conteudo);
   useEffect(() => {
     if (!pronta) return;
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [hash, pronta]);
+  }, [hash, pronta, pagina]);
+}
+
+function PaginaAberta({ site, tipo, slug }: { site: Site; tipo: PaginaPublica["tipo"]; slug: string }) {
+  const { conteudo, erro } = useConteudo(`${tipo}/${slug}`, (signal) => api.paginaDoSite(tipo, slug, signal));
+  useTituloDaIgreja(tipo === "inicio" ? "" : (conteudo?.titulo ?? ""));
+  useRolagem(Boolean(conteudo));
   if (!conteudo) return <Recado titulo={erro ? (erro.status === 404 ? "Página não encontrada" : erro.texto) : ""} />;
   return <PaginaDoSite conteudo={conteudo} tipo={tipo} slug={slug} data={conteudo.publicado_em} site={site} />;
 }
@@ -247,18 +253,22 @@ function ListaDeNoticias() {
   useTituloDaIgreja("Notícias");
   useEffect(() => void window.scrollTo(0, 0), []);
   if (!conteudo) return <Recado titulo={erro?.texto ?? ""} />;
+  return <PaginaDeNoticias noticias={conteudo} />;
+}
+
+export function PaginaDeNoticias({ noticias }: { noticias: NoticiaResumo[] }) {
   return (
     <>
       <header className="s-titulo"><div className="s-largura"><h1>Notícias</h1></div></header>
-      <section className="s-secao"><div className="s-largura">{conteudo.length ? <CartoesDeNoticias noticias={conteudo} destacar /> : <p>Ainda não há notícias.</p>}</div></section>
+      <section className="s-secao"><div className="s-largura">{noticias.length ? <CartoesDeNoticias noticias={noticias} destacar /> : <p>Ainda não há notícias.</p>}</div></section>
     </>
   );
 }
 
-function Recado({ titulo }: { titulo: string }) {
+export function Recado({ titulo }: { titulo: string }) {
   return (
     <section className="s-secao">
-      <div className="s-largura">{titulo ? <><h1>{titulo}</h1><div className="s-botoes"><Link className="s-botao" to="/site">Ir para o início</Link></div></> : <p>Carregando…</p>}</div>
+      <div className="s-largura">{titulo ? <><h1>{titulo}</h1><div className="s-botoes"><LinkDoSite className="s-botao" to="/site">Ir para o início</LinkDoSite></div></> : <p>Carregando…</p>}</div>
     </section>
   );
 }

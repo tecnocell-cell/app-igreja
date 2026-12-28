@@ -888,6 +888,11 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         imagem: capa ? `${req.protocol}://${req.host}/api/site/imagens/${capa.id}` : site.logo ? `${req.protocol}://${req.host}/api/site/logo?v=${site.logo}` : undefined,
       }));
     });
+    // A igreja do exemplo é inventada: não pode aparecer nas buscas.
+    app.use("/exemplo", (_req, res, next) => {
+      res.set("X-Robots-Tag", "noindex");
+      next();
+    });
     // Sem redirect: /biblia é uma tela do app e também o nome da pasta com os livros.
     app.use(express.static(pastaWeb, { redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "no-cache") }));
     app.get("/{*rota}", (_req, res) => {

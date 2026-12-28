@@ -213,6 +213,7 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   - **Site pronto:** na primeira vez que o presidente abre o painel, `siteProntas.ts` cria as páginas padrão, uma notícia e
     cinco fotos. O que depende da igreja (liderança, contribuição, fotos) nasce como rascunho. Nada que ela já escreveu é
     trocado, e página apagada não volta sozinha; `POST /api/igreja/paginas/prontas` repõe as que faltam.
+  - **Exemplo:** `/exemplo` mostra o site de uma igreja inventada, todo preenchido, sem usar o banco (`exemploDoSite.ts`).
   - Quem só visita o site não baixa o app: o `sw.js` é registrado em `Conta.tsx`, para quem entra ou abre a tela de entrar.
   - **Aparência:** 5 temas. A igreja escolhe as cores, e `temas.ts` garante o contraste dos textos.
   - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A que está em uso não pode ser apagada.
