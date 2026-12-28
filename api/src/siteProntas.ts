@@ -117,15 +117,24 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
       ],
     }),
     pronta("pagina", "lideranca", {
-      titulo: "Liderança", blocos: [{ id: "lista", tipo: "cartoes", itens: [cartao("Nome do pastor", "Pastor presidente"), cartao("Nome", "Função"), cartao("Nome", "Função")] }],
-    }, { no_ar: false }),
+      titulo: "Liderança", resumo: "Quem cuida da igreja e serve com ela.", capa: foto("alvorada"),
+      blocos: [
+        // Sem nomes: quem escreve o nome das pessoas é a igreja.
+        { id: "lista", tipo: "cartoes", itens: [
+          cartao("Pastor presidente", "Ensina a Palavra e dirige a igreja."),
+          cartao("Líderes de departamento", "Cuidam de cada ministério e de quem serve nele."),
+          cartao("Secretaria", "Atende os membros e organiza os cadastros e documentos."),
+        ] },
+        { ...convite, titulo: "Quer falar com a liderança?", texto: "Procure um dos líderes depois do culto. Teremos alegria em ouvir você." },
+      ],
+    }),
     pronta("pagina", "contribua", {
       titulo: "Contribua", resumo: "Dízimos e ofertas.", capa: foto("trigo"),
       blocos: [
-        { id: "pix", tipo: "contribuicao", titulo: "Dízimos e ofertas por PIX", texto: "Antes de confirmar, confira no seu banco se o nome que aparece é o da igreja." },
+        { id: "pix", tipo: "contribuicao", titulo: "Dízimos e ofertas por PIX", texto: "A oferta é voluntária, como ensina a Bíblia. Se usar o PIX, confira no seu banco se o nome que aparece é o da igreja." },
         { id: "versiculo", tipo: "versiculo", fundo: "alternado", texto: "Deus ama ao que dá com alegria.", referencia: "2 Coríntios 9:7, Bíblia Livre" },
       ],
-    }, { no_ar: false }),
+    }),
     pronta("pagina", "fotos", { titulo: "Fotos", blocos: [{ id: "fotos", tipo: "galeria" }] }, { no_ar: false }),
     pronta("noticia", "nosso-site-esta-no-ar", {
       titulo: "Nosso site está no ar", resumo: "Horários dos cultos, agenda e novidades da igreja em um só lugar.", capa: foto("vinho"),

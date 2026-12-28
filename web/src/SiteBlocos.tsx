@@ -6,7 +6,7 @@ import { SiteTexto } from "./SiteTexto";
 
 /* Os blocos das páginas do site. O mesmo desenho serve para o visitante e para a prévia do editor. */
 
-/** Na prévia, um bloco ainda sem conteúdo diz o que falta; no site, ele não aparece. */
+/** Na prévia, um bloco ainda sem conteúdo diz o que falta; no site, some ou avisa o visitante. */
 export const Previa = createContext(false);
 
 /** Onde o site está: o de exemplo tem as mesmas páginas em outro endereço. */
@@ -40,8 +40,6 @@ export const NOMES_DAS_SECOES = { cultos: "Cultos", agenda: "Agenda", contribua:
 function destino(link: string, site: Site) {
   if (link === "mapa") return site.endereco ? linkMapa(site.endereco) : undefined;
   if (link === "whatsapp") return site.whatsapp ? linkWhatsapp(site.whatsapp) : undefined;
-  if (link === "/site#cultos" && !site.horarios.length) return undefined;
-  if (link === "/site#agenda" && !site.eventos.length) return undefined;
   if (link === "/site/noticias" && !site.noticias.length) return undefined;
   const pagina = /^\/site\/([a-z0-9-]+)$/.exec(link)?.[1];
   if (pagina && pagina !== "noticias" && !site.no_ar.includes(pagina)) return undefined;
@@ -65,8 +63,10 @@ const colunas = (n: number) => (n <= 2 ? n : n === 4 || n === 7 || n === 8 ? 4 :
 export function Foto({ imagem, className }: { imagem: ImagemUsada; className?: string }) {
   return <img className={className} src={enderecoDaImagem(imagem.id)} alt={imagem.descricao} loading="lazy" />;
 }
-function Falta({ children }: { children: ReactNode }) {
-  return use(Previa) ? <p className="s-falta">{children}</p> : null;
+/** `visitante`: o que o site mostra enquanto a igreja não preenche. Sem ele, não aparece nada. */
+function Falta({ children, visitante }: { children: ReactNode; visitante?: string }) {
+  if (use(Previa)) return <p className="s-falta">{children}</p>;
+  return visitante ? <p className="s-suave">{visitante}</p> : null;
 }
 
 function Capa({ b, site }: { b: BlocoDo<"capa">; site: Site }) {
@@ -90,7 +90,7 @@ function Capa({ b, site }: { b: BlocoDo<"capa">; site: Site }) {
 }
 
 function Horarios({ site }: { site: Site }) {
-  if (!site.horarios.length) return <Falta>Os horários aparecem aqui quando você preencher "Horários e contatos".</Falta>;
+  if (!site.horarios.length) return <Falta visitante="Os horários serão publicados aqui em breve.">Os horários aparecem aqui quando você preencher "Horários e contatos".</Falta>;
   return (
     <ul className={`s-horarios${site.horarios.length > 4 ? " s-tres" : ""}`}>
       {site.horarios.map((h, i) => (
@@ -101,7 +101,7 @@ function Horarios({ site }: { site: Site }) {
 }
 
 function Eventos({ site, quantidade }: { site: Site; quantidade: number }) {
-  if (!site.eventos.length) return <Falta>Os próximos eventos marcados "Mostrar no site" aparecem aqui.</Falta>;
+  if (!site.eventos.length) return <Falta visitante="Nenhum evento marcado por enquanto.">Os próximos eventos marcados "Mostrar no site" aparecem aqui.</Falta>;
   return (
     <ul className="s-eventos">
       {site.eventos.slice(0, quantidade).map((e, i) => {
@@ -157,7 +157,7 @@ export function meiosDeContato({ endereco, whatsapp, instagram, youtube, faceboo
 function Contato({ site, mapa }: { site: Site; mapa: boolean }) {
   const meios = meiosDeContato(site);
   const comMapa = mapa && site.endereco;
-  if (!meios.length) return <Falta>O endereço e as redes aparecem aqui quando você preencher "Horários e contatos".</Falta>;
+  if (!meios.length) return <Falta visitante="O endereço e os contatos serão publicados aqui em breve.">O endereço e as redes aparecem aqui quando você preencher "Horários e contatos".</Falta>;
   return (
     <div className={comMapa ? "s-contato com-mapa" : "s-contato"}>
       <ul className="s-contatos">
@@ -214,7 +214,7 @@ function Contribuicao({ b }: { b: BlocoDo<"contribuicao"> }) {
             </button>
           )}
         </div>
-      ) : <Falta>Preencha a chave PIX.</Falta>}
+      ) : <Falta visitante="A chave PIX será publicada aqui em breve. Por enquanto, entregue a sua oferta no culto.">Preencha a chave PIX.</Falta>}
     </>
   );
 }
@@ -291,13 +291,10 @@ function Cabeca({ b, children }: { b: Pick<BlocoDoSite, "rotulo" | "titulo">; ch
   );
 }
 
-/** O bloco ainda não foi preenchido, ou depende de algo que a igreja não tem: no site, a seção inteira some, com título e tudo. */
+/** O bloco ainda não foi preenchido: no site, a seção inteira some. Cultos, agenda e contato ficam sempre, com um aviso. */
 export function semConteudo(b: BlocoDoSite, s: Site) {
   switch (b.tipo) {
-    case "horarios": return !s.horarios.length;
-    case "eventos": return !s.eventos.length;
     case "noticias": return !s.noticias.length;
-    case "contato": return !(s.endereco || s.whatsapp || s.instagram || s.youtube || s.facebook || s.email);
     case "galeria": return !b.imagens.length;
     case "video": return !videoDoYoutube(b.url);
     case "texto": case "versiculo": return !b.texto;

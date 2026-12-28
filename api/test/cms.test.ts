@@ -71,13 +71,13 @@ test("o site já nasce pronto com a igreja, sem ninguém abrir o painel, e uma v
   const [{ corpo: lista }] = await Promise.all([chamar("GET", "/igreja/paginas"), chamar("GET", "/igreja/paginas")]);
   type Linha = { id: string; tipo: string; slug: string; no_ar: boolean };
   assert.deepEqual(lista.map((p: Linha) => [p.slug, p.no_ar]), [
-    ["", true], ["quem-somos", true], ["ministerios", true], ["sua-primeira-visita", true], ["lideranca", false], ["contribua", false], ["fotos", false], ["nosso-site-esta-no-ar", true],
+    ["", true], ["quem-somos", true], ["ministerios", true], ["sua-primeira-visita", true], ["lideranca", true], ["contribua", true], ["fotos", false], ["nosso-site-esta-no-ar", true],
   ]);
   const fotos = (await chamar("GET", "/igreja/imagens")).corpo;
   assert.equal(fotos.length, FOTOS_PRONTAS.length);
   const site = (await visitante("/site")).corpo;
-  assert.deepEqual(site.menu.map((m: Linha) => m.slug), ["quem-somos", "ministerios", "sua-primeira-visita"]);
-  assert.deepEqual(site.no_ar.toSorted(), ["ministerios", "quem-somos", "sua-primeira-visita"]);
+  assert.deepEqual(site.menu.map((m: Linha) => m.slug), ["quem-somos", "ministerios", "sua-primeira-visita", "lideranca", "contribua"]);
+  assert.deepEqual(site.no_ar.toSorted(), ["contribua", "lideranca", "ministerios", "quem-somos", "sua-primeira-visita"]);
   assert.ok((await visitante("/site/paginas/ministerios")).corpo.blocos[0].itens.some((c: { titulo: string }) => c.titulo === "Missões"));
   // Pedir de novo só repõe o que falta e não mexe no que a igreja escreveu.
   const { rascunho } = (await chamar("GET", `/igreja/paginas/${lista[1].id}`)).corpo;
@@ -94,17 +94,29 @@ test("quando o site pronto muda, só as páginas que ninguém editou recebem o d
   const antes = (await chamar("GET", "/igreja/paginas")).corpo as { id: string; slug: string }[];
   const fotos = antes.find((p) => p.slug === "fotos")!;
   await chamar("DELETE", `/igreja/paginas/${fotos.id}`);
+  await chamar("POST", `/igreja/paginas/${antes.find((p) => p.slug === "lideranca")!.id}/tirar-do-ar`);
   await db.query(`UPDATE site_paginas SET rascunho = jsonb_set(rascunho, '{resumo}', '"antigo"'), publicado = jsonb_set(publicado, '{resumo}', '"antigo"')`);
   await db.query("UPDATE igrejas SET site_versao = 0");
   await prepararSites(db, pasta);
   assert.equal((await visitante("/site/paginas/quem-somos")).corpo.resumo, "antigo", "editada pela igreja");
   assert.notEqual((await visitante("/site/paginas/sua-primeira-visita")).corpo.resumo, "antigo");
-  assert.equal((await visitante("/site/paginas/contribua")).status, 404, "rascunho continua rascunho");
+  assert.equal((await visitante("/site/paginas/lideranca")).status, 404, "a que saiu do ar continua fora");
   assert.equal((await chamar("GET", "/igreja/paginas")).corpo.length, antes.length - 1, "a apagada não volta");
   // Já recebeu esta versão: ligar de novo não mexe em nada.
   await db.query(`UPDATE site_paginas SET publicado = jsonb_set(publicado, '{resumo}', '"fica"') WHERE slug = 'ministerios'`);
   await prepararSites(db, pasta);
   assert.equal((await visitante("/site/paginas/ministerios")).corpo.resumo, "fica");
+});
+
+test("igreja que só tinha a página inicial, da versão antiga, recebe as outras páginas e o menu", async () => {
+  await db.query("CREATE TEMP TABLE guardadas AS SELECT * FROM site_paginas");
+  await db.query("DELETE FROM site_paginas WHERE tipo <> 'inicio'");
+  await db.query("UPDATE igrejas SET site_versao = 1");
+  await prepararSites(db, pasta);
+  assert.deepEqual((await visitante("/site")).corpo.menu.map((m: { slug: string }) => m.slug), ["quem-somos", "ministerios", "sua-primeira-visita", "lideranca", "contribua"]);
+  assert.equal((await visitante("/site/noticias")).corpo.length, 1);
+  await db.query("DELETE FROM site_paginas");
+  await db.query("INSERT INTO site_paginas SELECT * FROM guardadas");
 });
 
 test("a página inicial não some; as outras podem ser apagadas e não voltam sozinhas", async () => {

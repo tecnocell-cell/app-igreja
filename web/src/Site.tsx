@@ -96,18 +96,14 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
             </ul>
           )}
         </div>
-        {site.horarios.length > 0 && (
-          <div>
-            <h2>Cultos</h2>
-            <ul>{site.horarios.slice(0, 6).map((h, i) => <li key={i}>{h.dia}, {horaCurta(h.hora)}{h.nome && <span className="s-rodape-nota">{h.nome}</span>}</li>)}</ul>
-          </div>
-        )}
-        {contatos.length > 0 && (
-          <div>
-            <h2>Contato</h2>
-            <ul>{contatos.map((c) => <li key={c.nome}><a href={c.href} target="_blank" rel="noopener noreferrer">{c.texto}</a></li>)}</ul>
-          </div>
-        )}
+        <div>
+          <h2>Cultos</h2>
+          <ul>{!site.horarios.length && <li>Horários em breve</li>}{site.horarios.slice(0, 6).map((h, i) => <li key={i}>{h.dia}, {horaCurta(h.hora)}{h.nome && <span className="s-rodape-nota">{h.nome}</span>}</li>)}</ul>
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>{!contatos.length && <li>Contatos em breve</li>}{contatos.map((c) => <li key={c.nome}><a href={c.href} target="_blank" rel="noopener noreferrer">{c.texto}</a></li>)}</ul>
+        </div>
         {paginas.length > 0 && (
           <nav aria-label="Rodapé">
             <h2>Neste site</h2>
@@ -126,7 +122,7 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
 /** A moldura do site: topo com o menu, rodapé, e o tema com as cores da igreja. */
 export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
   const base = use(BaseDoSite);
-  const pathname = useLocation().pathname.replace(base, "/site");
+  const pathname = useLocation().pathname.replace(base, "/site").replace(/^\/$/, "/site");
   // Na ordem em que o visitante procura; o que não cabe na linha vai para "Mais".
   const secoes = aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : [];
   const itens = [
@@ -140,7 +136,7 @@ export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { 
       <div className="s-tudo">
         <TopoDoSite site={site} itens={itens} atual={pathname} />
         <main>{children}</main>
-        <Rodape site={site} texto={aparencia.rodape} paginas={itens} />
+        <Rodape site={site} texto={aparencia.rodape || site.apresentacao || "Venha nos visitar. Será uma alegria receber você."} paginas={[{ para: "/site", nome: "Início" }, ...itens]} />
       </div>
     </div>
   );

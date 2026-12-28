@@ -38,7 +38,7 @@ export interface Site extends DadosSite {
   menu: { slug: string; titulo: string }[];
   /** Os endereços de todas as páginas publicadas. */
   no_ar: string[];
-  /** Os trechos da página inicial que têm conteúdo, para o menu. */
+  /** Os trechos da página inicial, para o menu. */
   secoes: Secao[];
   noticias: { slug: string; titulo: string; resumo: string; capa: { id: string; descricao: string } | null; publicado_em: string }[];
 }
@@ -66,10 +66,10 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
   const [menu, no_ar, noticias, inicio] = await Promise.all([lerMenu(db, ig.id), lerNoAr(db, ig.id), lerNoticias(db, ig.id, 12), lerPagina(db, ig.id, "inicio", "")]);
   const dados = { ...VAZIO, ...ig.site };
   const tem = {
-    cultos: ["horarios", dados.horarios.length > 0],
-    agenda: ["eventos", eventos.length > 0],
+    cultos: ["horarios", true],
+    agenda: ["eventos", true],
     contribua: ["contribuicao", inicio!.blocos.some((b) => b.tipo === "contribuicao" && (b.chave || b.texto))],
-    contato: ["contato", Boolean(dados.endereco || dados.whatsapp || dados.instagram || dados.youtube || dados.facebook || dados.email)],
+    contato: ["contato", true],
   } as const;
   const secoes = (Object.keys(tem) as Secao[]).filter((s) => tem[s][1] && inicio!.blocos.some((b) => b.tipo === tem[s][0]));
   return {

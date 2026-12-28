@@ -8,7 +8,7 @@ import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
 /* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
 
 /** Aumente quando o site pronto mudar: as páginas que a igreja ainda não editou recebem o desenho novo, uma vez. */
-const VERSAO_DO_SITE = 1;
+const VERSAO_DO_SITE = 2;
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
 
@@ -109,9 +109,13 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
         const id = guardada?.id ?? (dados && (await novaImagem(titulo, dados, "image/webp", tx)).id);
         if (id) fotos[nome] = id;
       }
-      for (const [i, p] of paginasProntas(fotos, departamentos.map((d) => d.nome)).entries()) {
+      const prontas = paginasProntas(fotos, departamentos.map((d) => d.nome));
+      const existe = (p: { tipo: string; slug: string }) => ja.some((x) => x.tipo === p.tipo && x.slug === p.slug);
+      // Só a página inicial (que já existia antes das prontas) não quer dizer que a igreja apagou as outras: ela nunca as recebeu.
+      const jaRecebeu = prontas.some((p) => p.tipo !== "inicio" && existe(p));
+      for (const [i, p] of prontas.entries()) {
         const dados = JSON.stringify(p.conteudo);
-        if (ja.some((x) => x.tipo === p.tipo && x.slug === p.slug)) {
+        if (existe(p)) {
           // As que ninguém editou ainda recebem o desenho novo; rascunho continua rascunho.
           if (soUmaVez || p.tipo === "inicio") {
             await tx.query(
@@ -122,7 +126,7 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
           }
           continue;
         }
-        if (soUmaVez && ja.length) continue;
+        if (soUmaVez && jaRecebeu) continue;
         await tx.query(
           `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, publicado, publicado_em, no_menu, ordem)
            VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, CASE WHEN $5::jsonb IS NOT NULL THEN now() END, $6, $7)

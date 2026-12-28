@@ -60,6 +60,7 @@
   .s-topo .marca { gap: 0.85rem; font-size: 1.25rem; }
   .s-topo .emblema { width: 3.25rem; height: 3.25rem; }
   .s-marca { flex: 0 1 auto; max-width: 21rem; }
+  .s-entrar { margin-left: auto; }
   .s-nav { position: relative; display: flex; flex: 1 1 0; justify-content: flex-end; min-width: 0; }
   .s-nav > a, .s-nav-mais > button, .s-regua > span {
     position: relative; display: flex; flex: none; align-items: center; gap: 0.3rem; min-height: 5.25rem; padding: 0 0.95rem;

@@ -35,11 +35,10 @@ function Faixa({ site }: { site: Site }) {
   const meios = meiosDeContato(site);
   const conversa = meios.find((m) => m.nome === "WhatsApp");
   const redes = meios.filter((m) => m.rede);
-  if (!culto && !conversa && !redes.length) return null;
   return (
     <div className="s-faixa">
       <div className="s-largura">
-        <p>{culto && <>Próximo culto: <strong>{culto}</strong></>}</p>
+        <p>{culto ? <>Próximo culto: <strong>{culto}</strong></> : "Seja bem-vindo!"}</p>
         {conversa && <a href={conversa.href} target="_blank" rel="noopener noreferrer"><Icone nome={conversa.icone} /> {conversa.texto}</a>}
         {redes.map((r) => <a key={r.nome} href={r.href} aria-label={r.nome} title={r.nome} target="_blank" rel="noopener noreferrer"><Icone nome={r.icone} /></a>)}
       </div>
