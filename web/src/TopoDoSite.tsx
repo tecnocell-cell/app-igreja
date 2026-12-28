@@ -1,0 +1,144 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
+import type { Horario, Site } from "./api";
+import { Icone } from "./componentes";
+import { Marca } from "./Site";
+import { horaCurta, LinkDoSite, meiosDeContato } from "./SiteBlocos";
+
+/* O topo do site: a faixa fina com o próximo culto e os contatos, a marca e o menu. */
+
+export interface ItemDoMenu { para: string; nome: string }
+
+const DIAS = ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"];
+const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** O primeiro culto a partir de agora. Dias escritos de outro jeito ("Todo dia 5") ficam de fora. */
+export function proximoCulto(horarios: Horario[], agora = new Date()) {
+  const minutos = agora.getHours() * 60 + agora.getMinutes();
+  let melhor: { falta: number; dias: number; h: Horario } | undefined;
+  for (const h of horarios) {
+    const dia = DIAS.findIndex((d) => semAcento(h.dia).trim().startsWith(d));
+    const [hora, minuto] = h.hora.split(":").map(Number);
+    if (dia < 0 || hora === undefined || minuto === undefined || Number.isNaN(hora + minuto)) continue;
+    let dias = (dia - agora.getDay() + 7) % 7;
+    if (!dias && hora * 60 + minuto <= minutos) dias = 7;
+    const falta = dias * 1440 + hora * 60 + minuto;
+    if (!melhor || falta < melhor.falta) melhor = { falta, dias, h };
+  }
+  if (!melhor) return undefined;
+  const { dias, h } = melhor;
+  return `${dias === 0 ? "hoje" : dias === 1 ? "amanhã" : h.dia.toLowerCase()}, ${horaCurta(h.hora)}${h.nome ? ` · ${h.nome}` : ""}`;
+}
+
+function Faixa({ site }: { site: Site }) {
+  const culto = proximoCulto(site.horarios);
+  const meios = meiosDeContato(site);
+  const conversa = meios.find((m) => m.nome === "WhatsApp");
+  const redes = meios.filter((m) => m.rede);
+  if (!culto && !conversa && !redes.length) return null;
+  return (
+    <div className="s-faixa">
+      <div className="s-largura">
+        <p>{culto && <>Próximo culto: <strong>{culto}</strong></>}</p>
+        {conversa && <a href={conversa.href} target="_blank" rel="noopener noreferrer"><Icone nome={conversa.icone} /> {conversa.texto}</a>}
+        {redes.map((r) => <a key={r.nome} href={r.href} aria-label={r.nome} title={r.nome} target="_blank" rel="noopener noreferrer"><Icone nome={r.icone} /></a>)}
+      </div>
+    </div>
+  );
+}
+
+/** Mais que isto numa linha só fica difícil de ler; o resto vai para "Mais". */
+const NA_LINHA = 6;
+
+function MenuDeLinha({ itens, atual }: { itens: ItemDoMenu[]; atual: string }) {
+  const nav = useRef<HTMLElement>(null);
+  const regua = useRef<HTMLSpanElement>(null);
+  const [cabem, setCabem] = useState(itens.length);
+  const [aberto, setAberto] = useState(false);
+  const nomes = itens.map((i) => i.nome).join("|");
+
+  // A régua é uma cópia invisível do menu inteiro: por ela se sabe quantos itens cabem ao lado do nome da igreja.
+  useLayoutEffect(() => {
+    const medir = () => {
+      const larguras = [...regua.current!.children].map((x) => x.getBoundingClientRect().width);
+      const mais = larguras.pop()!;
+      const espaco = nav.current!.getBoundingClientRect().width;
+      const soma = (n: number) => larguras.slice(0, n).reduce((a, b) => a + b, 0);
+      if (larguras.length <= NA_LINHA && soma(larguras.length) <= espaco) return setCabem(larguras.length);
+      let n = Math.min(NA_LINHA - 1, larguras.length - 1);
+      while (n > 0 && soma(n) + mais > espaco) n--;
+      setCabem(n);
+    };
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(nav.current!);
+    observador.observe(regua.current!);
+    return () => observador.disconnect();
+  }, [nomes]);
+
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = (e: PointerEvent) => !(e.target as Element).closest(".s-nav-mais") && setAberto(false);
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    document.addEventListener("pointerdown", fora);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fora);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [aberto]);
+
+  const item = (i: ItemDoMenu) => <LinkDoSite key={i.para} to={i.para} aria-current={atual === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>;
+  const resto = itens.slice(cabem);
+  return (
+    <nav ref={nav} className="s-nav" aria-label="Páginas do site">
+      {itens.slice(0, cabem).map(item)}
+      {resto.length > 0 && (
+        <div className="s-nav-mais">
+          <button type="button" aria-expanded={aberto} data-atual={resto.some((i) => i.para === atual) || undefined} onClick={() => setAberto(!aberto)}>{cabem ? "Mais" : "Menu"} <Icone nome="descer" /></button>
+          {aberto && <div className="s-nav-lista">{resto.map(item)}</div>}
+        </div>
+      )}
+      <span ref={regua} className="s-regua" aria-hidden="true">
+        {itens.map((i) => <span key={i.para}>{i.nome}</span>)}
+        <span>Mais <Icone nome="descer" /></span>
+      </span>
+    </nav>
+  );
+}
+
+export function TopoDoSite({ site, itens, atual }: { site: Site; itens: ItemDoMenu[]; atual: string }) {
+  const [aberto, setAberto] = useState(false);
+  const { key } = useLocation();
+  useEffect(() => setAberto(false), [key]);
+  useEffect(() => {
+    if (!aberto) return;
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    document.addEventListener("keydown", tecla);
+    return () => document.removeEventListener("keydown", tecla);
+  }, [aberto]);
+  const acoes = meiosDeContato(site).filter((m) => m.nome === "WhatsApp" || m.nome === "Endereço");
+  return (
+    <>
+      <Faixa site={site} />
+      <header className="s-topo">
+        <div className="s-largura">
+          <LinkDoSite className="s-marca" to="/site"><Marca de={site} /></LinkDoSite>
+          {itens.length > 0 && <MenuDeLinha itens={itens} atual={atual} />}
+          <Link className="s-botao s-botao-forte s-entrar" to="/entrar">Entrar</Link>
+          {itens.length > 0 && <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>}
+        </div>
+        {aberto && (
+          <nav className="s-painel" aria-label="Menu">
+            {itens.map((i) => <LinkDoSite key={i.para} to={i.para} aria-current={atual === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>)}
+            {acoes.length > 0 && (
+              <div className="s-botoes">
+                {acoes.map((m) => <a key={m.nome} className="s-botao" href={m.href} target="_blank" rel="noopener noreferrer"><Icone nome={m.icone} /> {m.nome === "Endereço" ? "Como chegar" : m.nome}</a>)}
+              </div>
+            )}
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}

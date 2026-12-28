@@ -21,7 +21,7 @@ export function PreviaDoSite({ children, aoEscolher }: { children: ReactNode; ao
   function tocar(e: MouseEvent) {
     const alvo = e.target as HTMLElement;
     // O botão do menu continua abrindo, para conferir como fica no celular.
-    if (alvo.closest(".s-menu")) return;
+    if (alvo.closest(".s-menu, .s-nav-mais > button")) return;
     e.preventDefault();
     e.stopPropagation();
     const bloco = alvo.closest<HTMLElement>("[data-bloco]")?.dataset.bloco;

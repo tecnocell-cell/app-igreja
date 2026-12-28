@@ -4,6 +4,7 @@ import type { TipoDeBloco } from "../src/api";
 import { conteudo } from "../../api/src/esquemasSite";
 import { arrumarLink, linkValido, MODELOS, noticiaVazia, novoBloco, TIPOS_DE_BLOCO } from "../src/modelosDoSite";
 import type { Site } from "../src/api";
+import { proximoCulto } from "../src/TopoDoSite";
 import { semConteudo } from "../src/SiteBlocos";
 import { NOTICIAS_DO_EXEMPLO, PAGINAS_DO_EXEMPLO, SITE_DE_EXEMPLO } from "../src/exemploDoSite";
 import { existsSync } from "node:fs";
@@ -70,4 +71,14 @@ test("no site de exemplo, todo bloco tem conteúdo, todo link leva a algum lugar
   for (const f of fotos) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f);
   // Os eventos do exemplo nunca estão no passado.
   for (const e of SITE_DE_EXEMPLO.eventos) assert.ok(new Date(e.inicio) > new Date(), e.titulo);
+});
+
+test("a faixa do topo diz qual é o próximo culto", () => {
+  const h = [{ dia: "Domingo", hora: "18:30", nome: "Culto da família" }, { dia: "Sábado", hora: "19:00", nome: "" }, { dia: "Terça-feira", hora: "15:00", nome: "Oração" }, { dia: "Todo dia 5", hora: "20:00", nome: "" }];
+  // 27/12/2026 é um domingo.
+  assert.equal(proximoCulto(h, new Date(2026, 11, 27, 10, 0)), "hoje, 18h30 · Culto da família");
+  assert.equal(proximoCulto(h, new Date(2026, 11, 27, 18, 30)), "terça-feira, 15h · Oração");
+  assert.equal(proximoCulto(h, new Date(2026, 11, 28, 9, 0)), "amanhã, 15h · Oração");
+  assert.equal(proximoCulto([h[0]!], new Date(2026, 11, 27, 20, 0)), "domingo, 18h30 · Culto da família");
+  assert.equal(proximoCulto([h[3]!]), undefined);
 });

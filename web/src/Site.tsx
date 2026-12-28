@@ -1,9 +1,10 @@
-import { use, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { use, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
 import { BaseDoSite, CartoesDeNoticias, horaCurta, LinkDoSite, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
 import { coresDoSite } from "./temas";
+import { TopoDoSite } from "./TopoDoSite";
 
 /* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
 
@@ -124,58 +125,20 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
 
 /** A moldura do site: topo com o menu, rodapé, e o tema com as cores da igreja. */
 export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
-  const [aberto, setAberto] = useState(false);
   const base = use(BaseDoSite);
   const pathname = useLocation().pathname.replace(base, "/site");
-  // As páginas primeiro; os trechos da página inicial depois, com o contato no fim.
+  // Na ordem em que o visitante procura; o que não cabe na linha vai para "Mais".
   const secoes = aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : [];
   const itens = [
     ...site.menu.map((p) => ({ para: `/site/${p.slug}`, nome: p.titulo })),
-    ...secoes.filter((s) => s.para !== "/site#contato"),
     ...(site.noticias.length ? [{ para: "/site/noticias", nome: "Notícias" }] : []),
     ...secoes.filter((s) => s.para === "/site#contato"),
+    ...secoes.filter((s) => s.para !== "/site#contato"),
   ];
-  const topo = useRef<HTMLElement>(null);
-  const nomes = itens.map((i) => i.nome).join("|");
-  // O menu cheio não pode espremer o nome da igreja: saem primeiro os trechos da página inicial, que continuam
-  // no rodapé; se ainda não couber, vira o botão de menu.
-  useLayoutEffect(() => {
-    const el = topo.current;
-    const nav = el?.querySelector("nav");
-    if (!el || !nav) return;
-    const medir = () => {
-      for (const nivel of ["inteiro", "curto", "botao"]) {
-        el.dataset.menu = nivel;
-        if (nav.scrollWidth <= nav.clientWidth + 1) break;
-      }
-    };
-    medir();
-    // Só a largura interessa: a altura muda com o próprio menu, e chamaria a medida sem parar.
-    let largura = 0;
-    const observador = new ResizeObserver(() => {
-      if (el.offsetWidth === largura) return;
-      largura = el.offsetWidth;
-      medir();
-    });
-    observador.observe(el);
-    void document.fonts.ready.then(medir);
-    return () => observador.disconnect();
-  }, [nomes, aparencia.tema]);
   return (
     <div className="site" data-tema={aparencia.tema} style={coresDoSite(aparencia) as CSSProperties}>
       <div className="s-tudo">
-        <header ref={topo} className={aberto ? "s-topo aberto" : "s-topo"}>
-          <LinkDoSite className="s-marca" to="/site"><Marca de={site} /></LinkDoSite>
-          {itens.length > 0 && (
-            <>
-              <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>
-              <nav aria-label="Páginas do site">
-                {itens.map((i) => <LinkDoSite key={i.para} to={i.para} data-trecho={/#(?!contato)/.test(i.para) ? "" : undefined} aria-current={pathname === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>)}
-              </nav>
-            </>
-          )}
-          <Link className="s-botao s-entrar" to="/entrar">Entrar</Link>
-        </header>
+        <TopoDoSite site={site} itens={itens} atual={pathname} />
         <main>{children}</main>
         <Rodape site={site} texto={aparencia.rodape} paginas={itens} />
       </div>
