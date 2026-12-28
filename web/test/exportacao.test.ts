@@ -7,6 +7,7 @@ import {
   gerarPowerPoint,
   gerarWord,
   nomeDeArquivo,
+  chaveDoFundo,
   slidesParaExportar,
   tamanhoQueCabe,
   textoDosSlides,
@@ -67,6 +68,16 @@ test("o PowerPoint tem uma página por slide e todas as partes que cita", () => 
       assert.ok(partes[caminho], `${nome} aponta para ${caminho}`);
     }
   }
+});
+
+test("a foto do slide vai para o PowerPoint, e a que ocupa a tela não leva texto", () => {
+  const base = { titulo: "Escondido", texto: "", subtitulo: "", fundo: "mata" as const };
+  const slides = [{ ...base, imagem: "f1", imagem_modo: "inteira" as const }, { ...base, titulo: "Visto", imagem: "f1", imagem_modo: "lado" as const }];
+  const desenho = { imagem: new Uint8Array([1]), cor: "FFFFFF", destaque: "F9DF7B" };
+  const partes = unzipSync(gerarPowerPoint("T", slides, new Map(slides.map((s) => [chaveDoFundo(s), desenho])), medir));
+  assert.doesNotMatch(strFromU8(partes["ppt/slides/slide1.xml"]!), /ESCONDIDO/);
+  assert.match(strFromU8(partes["ppt/slides/slide2.xml"]!), /VISTO/);
+  assert.ok(partes["ppt/media/mata-inteira-f1.jpeg"] && partes["ppt/media/mata-lado-f1.jpeg"]);
 });
 
 test("a letra diminui até o slide caber", () => {

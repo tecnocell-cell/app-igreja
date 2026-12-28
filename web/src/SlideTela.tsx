@@ -6,8 +6,18 @@ type SlideVisivel = Exclude<Slide, { tipo: "apagado" }>;
 /** Desenha um slide no telão e nas prévias. A caixa em volta precisa ser .telao ou .previa (ver estilo.css). */
 export function ConteudoDoSlide({ slide }: { slide: SlideVisivel }) {
   if (slide.tipo === "imagem") return <ImagemNoTelao slide={slide} />;
-  return <TextoDoSlide slide={slide} />;
+  if (slide.tipo !== "slide" || !slide.imagem) return <TextoDoSlide slide={slide} />;
+  const modo = slide.imagem_modo ?? "fundo";
+  const temTexto = `${slide.titulo}${slide.texto}${slide.subtitulo}`.trim();
+  return (
+    <>
+      <div className={`foto-do-slide foto-${modo}${temTexto ? "" : " foto-limpa"}`}><img src={enderecoDaFoto(slide.imagem)} alt="" /></div>
+      {modo !== "inteira" && <TextoDoSlide slide={slide} />}
+    </>
+  );
 }
+
+export const enderecoDaFoto = (id: string) => `/api/fotos/${id}`;
 
 /** A página inteira, do maior tamanho que cabe, sem cortar nada. */
 function ImagemNoTelao({ slide }: { slide: Extract<SlideVisivel, { tipo: "imagem" }> }) {
@@ -95,12 +105,12 @@ function TextoDoSlide({ slide }: { slide: Exclude<SlideVisivel, { tipo: "imagem"
 
 /** Miniatura fiel do que o telão mostraria. O texto acessível fica por conta de quem a usa. */
 export function Previa({ slide }: { slide: SlideMensagem }) {
-  const { titulo, subtitulo, texto, fundo } = slide;
+  const { titulo, subtitulo, texto, fundo, imagem, imagem_modo } = slide;
   return (
     <div className={`previa fundo-${fundo}`} aria-hidden="true">
-      <ConteudoDoSlide slide={{ tipo: "slide", titulo, subtitulo, texto, fundo }} />
+      <ConteudoDoSlide slide={{ tipo: "slide", titulo, subtitulo, texto, fundo, imagem, imagem_modo }} />
     </div>
   );
 }
 
-export const nomeDoSlide = (s: SlideMensagem, i: number) => s.titulo.trim() || s.texto.trim().slice(0, 40) || `Slide ${i + 1}`;
+export const nomeDoSlide = (s: SlideMensagem, i: number) => s.titulo.trim() || s.texto.trim().slice(0, 40) || (s.imagem ? "Imagem" : `Slide ${i + 1}`);

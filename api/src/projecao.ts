@@ -24,7 +24,7 @@ export type Slide =
   | { tipo: "apagado" }
   | { tipo: "capa"; titulo: string; texto_base: string }
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
-  | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: string }
+  | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: string; imagem?: string; imagem_modo?: string }
   | { tipo: "versiculo"; referencia: string; versos: Verso[] }
   | Hino
   | Imagem;
@@ -42,7 +42,7 @@ interface Linha {
   titulo: string | null;
   versiculo_base: string | null;
   frase_chave: string | null;
-  slide: { titulo: string; subtitulo: string; texto: string; fundo: string } | null;
+  slide: { titulo: string; subtitulo: string; texto: string; fundo: string; imagem?: string; imagem_modo?: string } | null;
 }
 
 const VALIDADE = "interval '12 hours'";
@@ -52,6 +52,7 @@ const CONSULTA = `
          m.titulo AS capa_titulo, m.texto_base, t.titulo, t.versiculo_base, t.frase_chave,
          CASE WHEN sl.id IS NOT NULL THEN
            jsonb_build_object('titulo', sl.titulo, 'subtitulo', sl.subtitulo, 'texto', sl.texto, 'fundo', sl.fundo)
+             || CASE WHEN sl.imagem IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('imagem', sl.imagem, 'imagem_modo', sl.imagem_modo) END
          END AS slide
     FROM sessoes_projecao s
     LEFT JOIN mensagens m ON m.id = s.mensagem_id

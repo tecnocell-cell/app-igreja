@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { obterMensagem, renovarCopia } from "./acervo";
-import { api, FUNDOS, textoDoErro, type CamposSlide, type Fundo, type MensagemCompleta, type SlideMensagem } from "./api";
+import { api, FUNDOS, textoDoErro, type CamposSlide, type Fundo, type MensagemCompleta, type ModoDaImagem, type SlideMensagem } from "./api";
 import { AreaTexto, Confirmar, Dialogo, Icone } from "./componentes";
+import { reduzirImagem } from "./reduzirImagem";
 import { aguardarSalvamentos, textoDoEstado, useSalvamento } from "./salvamento";
 import { nomeDoSlide, Previa } from "./SlideTela";
+
+const MODOS: Record<ModoDaImagem, string> = {
+  fundo: "Atrás do texto",
+  lado: "Ao lado do texto",
+  inteira: "Só a imagem, sem texto",
+};
 
 export function EditorSlides({ id }: { id: string }) {
   const { fila, estado } = useSalvamento(id);
@@ -15,6 +22,7 @@ export function EditorSlides({ id }: { id: string }) {
   const [temIa, setTemIa] = useState<boolean>();
   const [criando, setCriando] = useState<"ia" | "topicos">();
   const [ocupado, setOcupado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [janela, setJanela] = useState<"refazer" | "excluir">();
   const tira = useRef<HTMLOListElement>(null);
@@ -103,6 +111,19 @@ export function EditorSlides({ id }: { id: string }) {
       setAtualId(novos[0]?.id);
     }, "Os slides não foram criados.");
     setCriando(undefined);
+  }
+
+  async function porImagem(arquivo: File) {
+    // A pessoa pode abrir outro slide enquanto a foto sobe: ela entra no slide em que foi escolhida.
+    const alvo = atual!;
+    setEnviando(true);
+    await executar(async () => {
+      const { id: imagem } = await api.enviarImagemDoSlide(id, await reduzirImagem(arquivo, 1920, 880_000));
+      const campos = { imagem, imagem_modo: alvo.imagem_modo ?? "fundo" };
+      trocarSlides((lista) => lista.map((s) => (s.id === alvo.id ? { ...s, ...campos } : s)));
+      fila.slide(alvo.id, campos);
+    }, "A imagem não entrou no slide.");
+    setEnviando(false);
   }
 
   const adicionar = () =>
@@ -220,6 +241,35 @@ export function EditorSlides({ id }: { id: string }) {
                 <label htmlFor="s-subtitulo">Subtítulo</label>
                 <input id="s-subtitulo" value={atual.subtitulo} maxLength={200} autoComplete="off" placeholder="Ex.: João 3:16" onChange={(e) => editar({ subtitulo: e.target.value })} />
               </div>
+              <fieldset className="imagem-do-slide">
+                <legend>Imagem</legend>
+                <div className="dialogo-acoes">
+                  <label className="botao arquivo">
+                    <Icone nome="imagem" /> {enviando ? "Enviando…" : atual.imagem ? "Trocar imagem" : "Pôr uma imagem"}
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      disabled={ocupado}
+                      onChange={(e) => {
+                        const arquivo = e.target.files?.[0];
+                        e.target.value = "";
+                        if (arquivo) void porImagem(arquivo);
+                      }}
+                    />
+                  </label>
+                  {atual.imagem && <button type="button" className="botao" disabled={ocupado} onClick={() => editar({ imagem: null })}>Tirar</button>}
+                </div>
+                {atual.imagem ? (
+                  <div>
+                    <label htmlFor="s-modo">Onde a imagem aparece</label>
+                    <select id="s-modo" value={atual.imagem_modo ?? "fundo"} onChange={(e) => editar({ imagem_modo: e.target.value as ModoDaImagem })}>
+                      {(Object.entries(MODOS) as [ModoDaImagem, string][]).map(([modo, nome]) => <option key={modo} value={modo}>{nome}</option>)}
+                    </select>
+                  </div>
+                ) : (
+                  <p className="discreto">Uma foto sua, em PNG, JPG ou WebP.</p>
+                )}
+              </fieldset>
               <fieldset className="fundos">
                 <legend>Fundo</legend>
                 {(Object.entries(FUNDOS) as [Fundo, string][]).map(([fundo, nome]) => (

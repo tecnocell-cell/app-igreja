@@ -2,7 +2,7 @@ import { strToU8 } from "fflate";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { obterMensagem } from "./acervo";
-import { textoDoErro, type Fundo, type MensagemCompleta } from "./api";
+import { textoDoErro, type MensagemCompleta } from "./api";
 import { Icone } from "./componentes";
 import {
   gerarPowerPoint,
@@ -11,9 +11,12 @@ import {
   secoesDe,
   slidesParaExportar,
   textoDosSlides,
+  chaveDoFundo,
   type FundoExportado,
+  type SlideExportado,
   type Medir,
 } from "./exportacao";
+import { enderecoDaFoto } from "./SlideTela";
 import { aguardarSalvamentos } from "./salvamento";
 import { TextoFormatado } from "./TextoFormatado";
 
@@ -124,7 +127,7 @@ export function Exportar({ id }: { id: string }) {
                 className="botao"
                 disabled={preparando}
                 onClick={() =>
-                  baixar("pptx", POWERPOINT, async () => gerarPowerPoint(titulo, slides, await fundosDe(slides.map((s) => s.fundo)), medidor()))
+                  baixar("pptx", POWERPOINT, async () => gerarPowerPoint(titulo, slides, await fundosDe(slides), medidor()))
                 }
               >
                 PowerPoint
@@ -186,9 +189,13 @@ function medidor(): Medir {
 }
 
 /** Pinta cada fundo com o véu que o telão usa. As cores vêm do próprio estilo.css (.fundo-*). */
-async function fundosDe(nomes: Fundo[]) {
-  const prontos = new Map<Fundo, FundoExportado>();
-  for (const nome of new Set(nomes)) {
+async function fundosDe(slides: SlideExportado[]) {
+  const prontos = new Map<string, FundoExportado>();
+  for (const s of slides) {
+    const chave = chaveDoFundo(s);
+    if (prontos.has(chave)) continue;
+    const nome = s.fundo;
+    const modo = s.imagem ? (s.imagem_modo ?? "fundo") : undefined;
     const amostra = document.createElement("div");
     amostra.className = `fundo-${nome}`;
     document.body.append(amostra);
@@ -210,6 +217,27 @@ async function fundosDe(nomes: Fundo[]) {
       pincel.fillStyle = veu;
       pincel.fillRect(0, 0, tela.width, tela.height);
     }
+    if (s.imagem) {
+      const foto = new Image();
+      foto.src = enderecoDaFoto(s.imagem);
+      await foto.decode();
+      const [x, largura] = modo === "lado" ? [tela.width * 0.54, tela.width * 0.46] : [0, tela.width];
+      // "inteira" mostra tudo, com sobra preta; as outras enchem o espaço e cortam o que passar.
+      const escala = Math[modo === "inteira" ? "min" : "max"](largura / foto.width, tela.height / foto.height);
+      const [w, h] = [foto.width * escala, foto.height * escala];
+      pincel.save();
+      pincel.beginPath();
+      pincel.rect(x, 0, largura, tela.height);
+      pincel.clip();
+      pincel.fillStyle = "#000";
+      pincel.fillRect(x, 0, largura, tela.height);
+      pincel.drawImage(foto, x + (largura - w) / 2, (tela.height - h) / 2, w, h);
+      if (modo === "fundo" && `${s.titulo}${s.texto}${s.subtitulo}`.trim()) {
+        pincel.fillStyle = "rgb(6 9 14 / 0.6)";
+        pincel.fillRect(0, 0, tela.width, tela.height);
+      }
+      pincel.restore();
+    }
     // toBlob espera o navegador ficar ocioso e chega a levar um segundo por imagem; este caminho é imediato.
     const jpeg = strToU8(atob(tela.toDataURL("image/jpeg", 0.88).split(",")[1]!), true);
     // O próprio canvas devolve qualquer cor sólida como #rrggbb.
@@ -217,7 +245,7 @@ async function fundosDe(nomes: Fundo[]) {
       pincel.fillStyle = valor;
       return String(pincel.fillStyle).slice(1).toUpperCase();
     };
-    prontos.set(nome, { imagem: jpeg, cor: hexa(color), destaque: hexa(destaque) });
+    prontos.set(chave, { imagem: jpeg, cor: hexa(modo === "fundo" ? "#fff" : color), destaque: hexa(modo === "fundo" ? "#f9df7b" : destaque) });
   }
   return prontos;
 }

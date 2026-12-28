@@ -192,6 +192,35 @@ test("o telão mostra o slide e, se ele for excluído, passa ao tópico dele", a
   assert.equal((await noTelao()).tipo, "capa");
 });
 
+test("imagem no slide: envia, aparece no telão sem senha e não passa de uma mensagem para outra", async () => {
+  const { id } = await novaMensagem();
+  const outra = await novaMensagem();
+  const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+  const enviar = (dados: string, cookie = ana) => chamar("POST", `/mensagens/${id}/imagens`, { dados }, cookie);
+  assert.equal((await enviar(Buffer.from("<svg onload=alert(1)>").toString("base64"))).status, 400);
+  assert.equal((await enviar(png, await novaConta("carla@exemplo.com"))).status, 404);
+  const { corpo: foto, status } = await enviar(png);
+  assert.equal(status, 201);
+
+  const { corpo: slide } = await chamar("POST", `/mensagens/${id}/slides`, { titulo: "S" });
+  assert.deepEqual([slide.imagem, slide.imagem_modo], [null, "fundo"]);
+  const { corpo: alheio } = await chamar("POST", `/mensagens/${outra.id}/slides`, {});
+  assert.equal((await chamar("PATCH", `/slides/${alheio.id}`, { imagem: foto.id })).status, 404);
+  assert.equal((await chamar("PATCH", `/slides/${slide.id}`, { imagem_modo: "torto" })).status, 400);
+  assert.equal((await chamar("PATCH", `/slides/${slide.id}`, { imagem: foto.id, imagem_modo: "lado" })).corpo.imagem, foto.id);
+
+  const { corpo: p } = await chamar("POST", "/projecao", { mensagem_id: id });
+  const { corpo: t } = await chamar("POST", "/telao/parear", { codigo: p.codigo });
+  await chamar("PUT", "/projecao", { apagado: false, conteudo: { tipo: "slide", slide_id: slide.id } });
+  const { slide: visto } = (await chamar("GET", `/telao/${t.id}`)).corpo;
+  assert.deepEqual([visto.imagem, visto.imagem_modo], [foto.id, "lado"]);
+  const r = await fetch(`${base}/fotos/${foto.id}`);
+  assert.deepEqual([r.status, r.headers.get("content-type"), Buffer.from(await r.arrayBuffer()).toString("base64")], [200, "image/png", png]);
+
+  await chamar("DELETE", `/mensagens/${id}`);
+  assert.equal((await fetch(`${base}/fotos/${foto.id}`)).status, 404);
+});
+
 const daqui = (minutos: number) => new Date(Date.now() + minutos * 60_000).toISOString();
 const compromisso = (mais: object = {}) => ({
   titulo: "Culto de domingo",

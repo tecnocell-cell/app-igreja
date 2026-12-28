@@ -1,5 +1,5 @@
 import { strToU8, zipSync, type Zippable } from "fflate";
-import type { Fundo, MensagemCompleta, Topico } from "./api";
+import type { Fundo, MensagemCompleta, ModoDaImagem, Topico } from "./api";
 import { separarBlocos } from "./TextoFormatado";
 
 /** Monta os arquivos no próprio aparelho: funciona sem internet e a mensagem não sai dele. */
@@ -151,14 +151,19 @@ export interface SlideExportado {
   texto: string;
   subtitulo: string;
   fundo: Fundo;
+  imagem?: string | null;
+  imagem_modo?: ModoDaImagem;
 }
+
+/** Cada mistura de fundo e foto vira um desenho só, que pode se repetir nos slides. */
+export const chaveDoFundo = (s: SlideExportado) => (s.imagem ? `${s.fundo}-${s.imagem_modo ?? "fundo"}-${s.imagem}` : s.fundo);
 
 /** O que o telão mostraria do começo ao fim. Sem slides prontos, sai um por tópico. */
 export function slidesParaExportar({ titulo, texto_base, topicos, slides }: MensagemCompleta): SlideExportado[] {
   const corpo: SlideExportado[] = slides.length
     ? slides
     : topicos.map((t) => ({ titulo: t.titulo, texto: t.frase_chave, subtitulo: t.versiculo_base, fundo: "mata" }));
-  const visiveis = corpo.filter((s) => `${s.titulo}${s.texto}${s.subtitulo}`.trim());
+  const visiveis = corpo.filter((s) => s.imagem || `${s.titulo}${s.texto}${s.subtitulo}`.trim());
   const igual = (a = "", b = "") => a.trim().toLowerCase() === b.trim().toLowerCase();
   if (igual(visiveis[0]?.titulo, titulo)) return visiveis;
   return [{ titulo, texto: "", subtitulo: texto_base, fundo: visiveis[0]?.fundo ?? "mata" }, ...visiveis];
@@ -168,11 +173,12 @@ export function slidesParaExportar({ titulo, texto_base, topicos, slides }: Mens
 export const textoDosSlides = (slides: SlideExportado[]) =>
   slides
     .map((s) =>
-      [s.titulo, s.texto, s.subtitulo]
+      (s.imagem && s.imagem_modo === "inteira" ? [] : [s.titulo, s.texto, s.subtitulo])
         .map((parte) => parte.trim().replace(/\n\s*\n/g, "\n"))
         .filter(Boolean)
         .join("\n"),
     )
+    .filter(Boolean)
     .join("\n\n");
 
 /** Largura, em pontos, de um texto de uma linha escrito em Arial. */
@@ -204,16 +210,16 @@ const partesDe = (s: SlideExportado): Parte[] =>
     { texto: s.subtitulo.trim(), escala: 0.5, negrito: true, destaque: true },
   ].filter((p) => p.texto);
 
-function contarLinhas(texto: string, pontos: number, negrito: boolean, medir: Medir) {
+function contarLinhas(texto: string, pontos: number, negrito: boolean, medir: Medir, largura: number) {
   let total = 0;
   for (const linha of texto.split("\n")) {
     total++;
     let atual = "";
     for (const palavra of linha.split(/\s+/)) {
       // Uma palavra que não cabe sozinha seria partida no meio.
-      if (medir(palavra, pontos, negrito) > CAIXA.largura) return Infinity;
+      if (medir(palavra, pontos, negrito) > largura) return Infinity;
       const junto = atual ? `${atual} ${palavra}` : palavra;
-      if (medir(junto, pontos, negrito) > CAIXA.largura) {
+      if (medir(junto, pontos, negrito) > largura) {
         total++;
         atual = palavra;
       } else atual = junto;
@@ -223,14 +229,14 @@ function contarLinhas(texto: string, pontos: number, negrito: boolean, medir: Me
 }
 
 /** A maior letra em que o slide inteiro cabe. */
-export function tamanhoQueCabe(partes: Parte[], medir: Medir) {
+export function tamanhoQueCabe(partes: Parte[], medir: Medir, largura = CAIXA.largura) {
   let menor = 8;
   let maior = 87;
   for (let i = 0; i < 9; i++) {
     const meio = (menor + maior) / 2;
     const altura = partes.reduce((soma, p, n) => {
       const letra = meio * p.escala;
-      return soma + (n ? meio * 0.55 : 0) + contarLinhas(p.texto, letra, p.negrito, medir) * letra * ENTRELINHA;
+      return soma + (n ? meio * 0.55 : 0) + contarLinhas(p.texto, letra, p.negrito, medir, largura) * letra * ENTRELINHA;
     }, 0);
     if (altura <= CAIXA.altura) menor = meio;
     else maior = meio;
@@ -243,8 +249,11 @@ const GRUPO =
   '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
 
 function paginaDe(s: SlideExportado, { cor, destaque }: FundoExportado, medir: Medir) {
-  const partes = partesDe(s);
-  const letra = tamanhoQueCabe(partes, medir);
+  const modo = s.imagem ? (s.imagem_modo ?? "fundo") : undefined;
+  const partes = modo === "inteira" ? [] : partesDe(s);
+  // Com a foto ao lado, o texto fica na metade esquerda, como no telão.
+  const largura = modo === "lado" ? TELA.largura / 2 - CAIXA.x : CAIXA.largura;
+  const letra = tamanhoQueCabe(partes, medir, largura);
   const alinhar = s.texto.trim() ? "l" : "ctr";
   const paragrafos = partes
     .flatMap((p, n) =>
@@ -260,11 +269,11 @@ function paginaDe(s: SlideExportado, { cor, destaque }: FundoExportado, medir: M
       }),
     )
     .join("");
-  const { x, y, largura, altura } = CAIXA;
+  const { x, y, altura } = CAIXA;
   return (
     `${XML}<p:sld ${P}><p:cSld><p:bg><p:bgPr><a:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></a:blipFill><a:effectLst/></p:bgPr></p:bg><p:spTree>${GRUPO}` +
     `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Texto"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x * EMU}" y="${y * EMU}"/><a:ext cx="${largura * EMU}" cy="${altura * EMU}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
-    `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paragrafos}</p:txBody></p:sp>` +
+    `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paragrafos || "<a:p/>"}</p:txBody></p:sp>` +
     `</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`
   );
 }
@@ -286,7 +295,8 @@ const TEMA =
 export function gerarPowerPoint(
   titulo: string,
   slides: SlideExportado[],
-  fundos: Map<Fundo, FundoExportado>,
+  /** Pela chaveDoFundo. */
+  fundos: Map<string, FundoExportado>,
   medir: Medir,
 ) {
   const tipo = "application/vnd.openxmlformats-officedocument.presentationml";
@@ -317,10 +327,10 @@ export function gerarPowerPoint(
   };
   for (const [nome, { imagem }] of fundos) partes[`ppt/media/${nome}.jpeg`] = imagem;
   slides.forEach((s, i) => {
-    partes[`ppt/slides/slide${i + 1}.xml`] = paginaDe(s, fundos.get(s.fundo)!, medir);
+    partes[`ppt/slides/slide${i + 1}.xml`] = paginaDe(s, fundos.get(chaveDoFundo(s))!, medir);
     partes[`ppt/slides/_rels/slide${i + 1}.xml.rels`] = relacoes([
       ["slideLayout", "../slideLayouts/slideLayout1.xml"],
-      ["image", `../media/${s.fundo}.jpeg`],
+      ["image", `../media/${chaveDoFundo(s)}.jpeg`],
     ]);
   });
   return empacotar(partes);

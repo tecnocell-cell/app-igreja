@@ -3,7 +3,7 @@ import { renderSVG } from "uqr";
 import { api, aparelho, ErroApi, textoDoErro, type Conteudo, type Controle, type EstadoTelao, type SlideMensagem, type Verso } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { ouvirFluxo } from "./fluxo";
-import { nomeDoSlide, Previa } from "./SlideTela";
+import { enderecoDaFoto, nomeDoSlide, Previa } from "./SlideTela";
 
 const NOVA_TENTATIVA = 1500;
 
@@ -40,6 +40,11 @@ export function useTelao(mensagemId: string | null, slides: SlideMensagem[]) {
     setPedido(undefined);
     setControle(undefined);
   }, []);
+
+  // As fotos já ficam no aparelho quando a mensagem abre, para as prévias não esperarem na hora de pregar.
+  useEffect(() => {
+    for (const s of slides) if (s.imagem) new Image().src = enderecoDaFoto(s.imagem);
+  }, [slides]);
 
   useEffect(() => {
     montado.current = true;

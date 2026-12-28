@@ -34,7 +34,12 @@ export interface SlideMensagem {
   subtitulo: string;
   texto: string;
   fundo: Fundo;
+  /** Ausentes nas cópias guardadas no aparelho antes de existirem fotos nos slides. */
+  imagem?: string | null;
+  imagem_modo?: ModoDaImagem;
 }
+/** "inteira" mostra só a imagem, sem o texto. */
+export type ModoDaImagem = "fundo" | "lado" | "inteira";
 export type CamposSlide = Omit<SlideMensagem, "id" | "mensagem_id" | "ordem">;
 
 export interface Compromisso {
@@ -601,7 +606,7 @@ export type Slide =
   | { tipo: "apagado" }
   | { tipo: "capa"; titulo: string; texto_base: string }
   | { tipo: "topico"; titulo: string; versiculo_base: string; frase_chave: string }
-  | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: Fundo }
+  | { tipo: "slide"; titulo: string; subtitulo: string; texto: string; fundo: Fundo; imagem?: string | null; imagem_modo?: ModoDaImagem }
   | SlideVersiculo
   | SlideHino
   | SlideImagem;
@@ -797,6 +802,8 @@ export const api = {
   excluirTopico: (id: string) => chamar<void>("DELETE", `/topicos/${id}`),
   reordenar: (mensagemId: string, ids: string[]) =>
     chamar<Topico[]>("PUT", `/mensagens/${mensagemId}/topicos/ordem`, { ids }),
+  enviarImagemDoSlide: (mensagemId: string, dados: string) =>
+    chamar<{ id: string }>("POST", `/mensagens/${mensagemId}/imagens`, { dados }, { prazo: 60_000 }),
   criarSlide: (mensagemId: string, campos: Partial<CamposSlide>) =>
     chamar<SlideMensagem>("POST", `/mensagens/${mensagemId}/slides`, campos),
   editarSlide: (id: string, campos: Partial<CamposSlide>, opcoes?: Opcoes) =>

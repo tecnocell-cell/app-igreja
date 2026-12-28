@@ -13,6 +13,7 @@ export function ImportarPregacao() {
   const [temIa, setTemIa] = useState<boolean>();
   const [fazendo, setFazendo] = useState<"lendo" | "ia" | "separando">();
   const [erro, setErro] = useState("");
+  const [semServidor, setSemServidor] = useState(false);
   const arquivo = useRef<HTMLInputElement>(null);
   const naTela = useRef(true);
 
@@ -20,9 +21,7 @@ export function ImportarPregacao() {
     naTela.current = true;
     api.recursos().then(
       (r) => setTemIa(r.ia),
-      () => {
-        // Sem servidor não dá para importar; o botão mostra o erro se for usado.
-      },
+      (e) => setSemServidor(e instanceof ErroApi && e.status === 0),
     );
     return () => void (naTela.current = false);
   }, []);
@@ -70,6 +69,12 @@ export function ImportarPregacao() {
       </header>
       <main className="pagina">
         <h1>Importar pregação</h1>
+        {semServidor && (
+          <p className="aviso" role="alert">
+            O app está aberto pela cópia deste aparelho, sem falar com o servidor, e assim não dá para importar. Se o Pregador roda neste
+            computador, abra o “Abrir Pregador” e deixe a janela dele aberta. Depois recarregue esta página.
+          </p>
+        )}
         {erro && <p className="aviso" role="alert">{erro}</p>}
         {fazendo === "ia" || fazendo === "separando" ? (
           <p className="criando" role="status">

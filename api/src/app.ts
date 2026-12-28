@@ -24,7 +24,7 @@ import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
 import { Limite } from "./limite.js";
 import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
-import { criarRepositorio } from "./repositorio.js";
+import { criarRepositorio, lerImagemDoSlide } from "./repositorio.js";
 import { escrever, Transmissao } from "./transmissao.js";
 
 export interface Opcoes {
@@ -121,7 +121,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.use("/revistas", express.json({ limit: "950kb" }));
   // O lançamento leva junto a foto do recibo.
   api.use(["/caixas", "/contas-a-pagar"], express.json({ limit: "950kb" }));
-  api.use("/igreja/imagens", express.json({ limit: "950kb" }));
+  api.use(["/igreja/imagens", "/mensagens/:id/imagens"], express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -170,6 +170,11 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       res.json(pagina);
     });
   }
+  api.get("/fotos/:id", async (req, res) => {
+    const foto = await lerImagemDoSlide(db, esquemas.id.parse(req.params.id));
+    if (!foto) throw new ErroHttp(404, "Imagem não encontrada.");
+    res.set({ "Content-Type": foto.tipo, "Cache-Control": "private, max-age=31536000, immutable" }).send(foto.dados);
+  });
   api.get("/site/imagens/:id", async (req, res) => {
     const imagem = await lerImagem(db, esquemas.id.parse(req.params.id));
     if (!imagem) throw new ErroHttp(404, "Imagem não encontrada.");
@@ -607,6 +612,12 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.put("/mensagens/:id/topicos/ordem", async (req, res) => {
     const { ids } = esquemas.ordemTopicos.parse(req.body);
     res.json(await repoDe(res).reordenarTopicos(esquemas.id.parse(req.params.id), ids));
+  });
+  api.post("/mensagens/:id/imagens", async (req, res) => {
+    const arquivo = Buffer.from(esquemas.imagemDoSlide.parse(req.body).dados, "base64");
+    const tipo = tipoDaImagem(arquivo);
+    if (!tipo) throw new ErroHttp(400, "Use uma imagem PNG, JPG ou WebP.");
+    res.status(201).json(await repoDe(res).novaImagem(esquemas.id.parse(req.params.id), arquivo, tipo));
   });
   api.post("/mensagens/:id/slides", async (req, res) => {
     const campos = esquemas.novoSlide.parse(req.body ?? {});

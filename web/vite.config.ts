@@ -31,9 +31,8 @@ export default defineConfig({
       },
       workbox: {
         // A Bíblia inteira (4 MB) entra junto: ninguém sabe de antemão que livro vai abrir no púlpito.
-        globPatterns: ["**/*.{js,css,html,svg,woff2}", "fundos/*.webp", "gravuras/*.webp", "biblia/*.{json,txt}"],
-        // O leitor de PDF é grande e só serve para importar, o que já exige conexão.
-        globIgnores: ["assets/pdf*"],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,woff2}", "fundos/*.webp", "gravuras/*.webp", "biblia/*.{json,txt}"],
+        // O leitor de PDF (2 MB) entra junto: buscado só na hora, ele sumia quando o servidor recebia uma versão nova.
         // Na primeira visita, o uso offline já vale sem recarregar. Versões novas continuam esperando.
         clientsClaim: true,
         importScripts: ["lembretes-sw.js"],
@@ -44,6 +43,12 @@ export default defineConfig({
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/mapas/") && !url.pathname.endsWith(".pdf"),
             handler: "StaleWhileRevalidate",
             options: { cacheName: "mapas" },
+          },
+          // Uma foto nunca muda de conteúdo: a que já foi vista abre sem internet, no púlpito também.
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/fotos/"),
+            handler: "CacheFirst",
+            options: { cacheName: "fotos", expiration: { maxEntries: 150 }, cacheableResponse: { statuses: [200] } },
           },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/estudo/"),

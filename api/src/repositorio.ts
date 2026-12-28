@@ -37,6 +37,8 @@ export interface Slide {
   subtitulo: string;
   texto: string;
   fundo: string;
+  imagem: string | null;
+  imagem_modo: string;
   criado_em: Date;
   atualizado_em: Date;
 }
@@ -45,6 +47,8 @@ export type MensagemCompleta = Mensagem & { texto_original: string; topicos: Top
 /** Tópicos e slides são listas ordenadas dentro da mensagem, com as mesmas regras. */
 type Lista = "topicos" | "slides";
 type Item = Topico | Slide;
+
+const MAXIMO_DE_IMAGENS = 100;
 
 const mensagemNaoEncontrada = () => new ErroHttp(404, "Mensagem não encontrada");
 const itemNaoEncontrado = (lista: Lista) =>
@@ -94,12 +98,25 @@ async function conferirTopico(ex: Executor, topicoId: unknown, mensagemId: strin
   if (!topico) throw itemNaoEncontrado("topicos");
 }
 
+async function conferirImagem(ex: Executor, imagemId: unknown, mensagemId: string) {
+  if (!imagemId) return;
+  const [imagem] = await ex.query("SELECT id FROM mensagem_imagens WHERE id = $1 AND mensagem_id = $2", [imagemId, mensagemId]);
+  if (!imagem) throw new ErroHttp(404, "Imagem não encontrada. Envie de novo.");
+}
+
+/** O telão não entra com senha: o identificador, que ninguém adivinha, é o que dá acesso à foto. */
+export async function lerImagemDoSlide(db: Db, id: string) {
+  const [i] = await db.query<{ dados: Uint8Array; tipo: string }>("SELECT dados, tipo FROM mensagem_imagens WHERE id = $1", [id]);
+  return i && { dados: Buffer.from(i.dados), tipo: i.tipo };
+}
+
 /** Dados de um só usuário: o que é de outra pessoa se comporta como se não existisse. */
 export function criarRepositorio(db: Db, usuarioId: string) {
   function criarItem<T extends Item>(lista: Lista, mensagemId: string, campos: Campos) {
     return db.tx(async (tx) => {
       await travarMensagem(tx, mensagemId, usuarioId);
       await conferirTopico(tx, campos.topico_id, mensagemId);
+      await conferirImagem(tx, campos.imagem, mensagemId);
       const [ultimo] = await tx.query<{ ordem: number }>(
         `SELECT coalesce(max(ordem), 0)::int AS ordem FROM ${lista} WHERE mensagem_id = $1`,
         [mensagemId],
@@ -113,6 +130,12 @@ export function criarRepositorio(db: Db, usuarioId: string) {
 
   function editarItem<T extends Item>(lista: Lista, id: string, campos: Campos) {
     return db.tx(async (tx) => {
+      if (campos.imagem) {
+        // Antes de gravar: uma imagem que não existe quebraria a gravação com um erro sem explicação.
+        const [alvo] = await tx.query<Item>(`SELECT * FROM ${lista} WHERE id = $1 AND mensagem_id IN (SELECT id FROM mensagens WHERE usuario_id = $2)`, [id, usuarioId]);
+        if (!alvo) throw itemNaoEncontrado(lista);
+        await conferirImagem(tx, campos.imagem, alvo.mensagem_id);
+      }
       const { sql, valores } = atribuicoes(campos, 3);
       const [item] = await tx.query<T>(
         `UPDATE ${lista} SET ${sql}, atualizado_em = now()
@@ -236,6 +259,25 @@ export function criarRepositorio(db: Db, usuarioId: string) {
     editarSlide: (id: string, campos: Campos) => editarItem<Slide>("slides", id, campos),
     excluirSlide: (id: string) => excluirItem("slides", id),
     reordenarSlides: (mensagemId: string, ids: string[]) => reordenar<Slide>("slides", mensagemId, ids),
+
+    novaImagem(mensagemId: string, dados: Buffer, tipo: string) {
+      return db.tx(async (tx) => {
+        await travarMensagem(tx, mensagemId, usuarioId);
+        // As que saíram dos slides há mais de um dia não voltam: abrem espaço para as novas.
+        await tx.query(
+          `DELETE FROM mensagem_imagens i WHERE i.mensagem_id = $1 AND i.criado_em < now() - interval '1 day'
+              AND NOT EXISTS (SELECT 1 FROM slides s WHERE s.imagem = i.id)`,
+          [mensagemId],
+        );
+        const [nova] = await tx.query<{ id: string }>(
+          `INSERT INTO mensagem_imagens (mensagem_id, dados, tipo)
+           SELECT $1, $2, $3 WHERE (SELECT count(*) FROM mensagem_imagens WHERE mensagem_id = $1) < ${MAXIMO_DE_IMAGENS} RETURNING id`,
+          [mensagemId, dados, tipo],
+        );
+        if (!nova) throw new ErroHttp(400, `Cada mensagem guarda até ${MAXIMO_DE_IMAGENS} imagens.`);
+        return nova;
+      });
+    },
 
     /** Troca todos os slides de uma vez: ou entram todos os novos, ou ficam os antigos. */
     substituirSlides(mensagemId: string, novos: RascunhoDeSlide[]) {

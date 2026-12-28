@@ -668,6 +668,18 @@ dialog p.aviso { margin-top: 0.5rem; }
 .fundo-pedra { background: linear-gradient(rgb(12 15 18 / 0.55), rgb(12 15 18 / 0.55)), #15181c url("/fundos/pedra.webp") center / cover; color: #fff; --destaque: #f9df7b; }
 .fundo-papel { background: #f8f6f0 url("/fundos/papel.webp") center / cover; color: #1b211e; --destaque: #14573f; }
 
+/* A foto que a pessoa pôs no slide: atrás do texto (com véu, para ler de longe), ao lado dele, ou sozinha. */
+.foto-do-slide { position: relative; grid-area: 1 / 1; min-width: 0; min-height: 0; overflow: hidden; }
+.foto-do-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto-fundo::after { content: ""; position: absolute; inset: 0; background: rgb(6 9 14 / 0.6); }
+.foto-limpa::after { content: none; }
+.foto-lado { justify-self: end; width: 46cqw; }
+.foto-inteira { background: #000; }
+.foto-inteira img { object-fit: contain; }
+.foto-do-slide + .slide { position: relative; grid-area: 1 / 1; }
+.foto-fundo + .slide { color: #fff; --destaque: #f9df7b; }
+.foto-lado + .slide { margin-right: 50cqw; }
+
 .previa {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -723,6 +735,10 @@ dialog .opcoes-rascunho { margin-bottom: 1.25rem; }
 .fundos legend { padding: 0 0 0.25rem; font-weight: 700; font-size: 0.9375rem; }
 .fundos label { position: relative; margin: 0; font-weight: 400; font-size: 0.875rem; text-align: center; cursor: pointer; }
 .fundos input { position: absolute; inset: 0; min-height: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.imagem-do-slide { display: grid; gap: 0.75rem; margin: 0; padding: 0; border: 0; }
+.imagem-do-slide legend { padding: 0 0 0.25rem; font-weight: 700; font-size: 0.9375rem; }
+.imagem-do-slide .dialogo-acoes { margin: 0; justify-content: flex-start; }
+.imagem-do-slide p { margin: 0; }
 .amostra { display: grid; place-items: center; height: 3rem; margin-bottom: 0.2rem; border-radius: 6px; font-weight: 700; }
 .fundos :checked + .amostra { box-shadow: 0 0 0 2px var(--fundo), 0 0 0 5px var(--mata); }
 .fundos :focus-visible + .amostra { outline: 3px solid var(--tinta); outline-offset: 6px; }
