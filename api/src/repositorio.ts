@@ -239,6 +239,22 @@ export function criarRepositorio(db: Db, usuarioId: string) {
       );
     },
 
+    async anotacoesDoPulpito() {
+      const linhas = await db.query<{ chave: string; dados: object }>("SELECT chave, dados FROM pulpito_anotacoes WHERE usuario_id = $1", [usuarioId]);
+      return Object.fromEntries(linhas.map((l) => [l.chave, l.dados]));
+    },
+
+    /** Muda só os campos enviados, para dois aparelhos não apagarem um o que o outro anotou. */
+    async anotarNoPulpito(chave: string, campos: object) {
+      const [linha] = await db.query<{ dados: object }>(
+        `INSERT INTO pulpito_anotacoes (usuario_id, chave, dados) VALUES ($1, $2, jsonb_strip_nulls($3::jsonb))
+         ON CONFLICT (usuario_id, chave) DO UPDATE SET dados = jsonb_strip_nulls(pulpito_anotacoes.dados || $3::jsonb)
+         RETURNING dados`,
+        [usuarioId, chave, JSON.stringify(campos)],
+      );
+      return linha!.dados;
+    },
+
     async editarMensagem(id: string, campos: Campos) {
       const { sql, valores } = atribuicoes(campos, 3);
       const [mensagem] = await db.query<Mensagem>(

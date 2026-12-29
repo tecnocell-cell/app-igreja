@@ -47,7 +47,7 @@ test("a coleção abre só para o e-mail do dono, e não para o presidente", asy
   try {
     const presidente = await cadastrar(db, base, "presidente@exemplo.com");
     const dono = await cadastrar(db, base, "dono@exemplo.com");
-    for (const [rota, metodo] of [["/pulpito", "GET"], ["/pulpito/usados", "GET"], ["/pulpito/0007/usar", "POST"], ["/PULPITO", "GET"], ["/pulpito/", "GET"]] as const) {
+    for (const [rota, metodo] of [["/pulpito", "GET"], ["/pulpito/usados", "GET"], ["/pulpito/0007/usar", "POST"], ["/pulpito/anotacoes", "GET"], ["/pulpito/anotacoes/e0007", "PATCH"], ["/PULPITO", "GET"], ["/pulpito/", "GET"]] as const) {
       assert.equal((await pedir(rota, "", metodo)).status, 401, rota);
       assert.equal((await pedir(rota, presidente.cookie, metodo)).status, 404, rota);
       assert.equal((await pedir(rota, dono.cookie, metodo, sem.base)).status, 404, `${rota} sem dono configurado`);
@@ -59,6 +59,17 @@ test("a coleção abre só para o e-mail do dono, e não para o presidente", asy
     const colecao = await pedir("/pulpito", dono.cookie);
     assert.equal(colecao.headers.get("cache-control"), "private, no-store");
     assert.deepEqual(await colecao.json(), { esbocos: [esboco] });
+
+    const anotar = async (chave: string, campos: object) => {
+      const r = await fetch(`${base}/pulpito/anotacoes/${chave}`, { method: "PATCH", headers: { Cookie: dono.cookie, "Content-Type": "application/json" }, body: JSON.stringify(campos) });
+      return [r.status, await r.json()];
+    };
+    assert.deepEqual(await anotar("s2027-01-03", { culto_em: "2027-01-03", obs: "Na sede" }), [200, { culto_em: "2027-01-03", obs: "Na sede" }]);
+    assert.deepEqual(await anotar("s2027-01-03", { culto: "0007", obs: null }), [200, { culto_em: "2027-01-03", culto: "0007" }], "muda só o que veio");
+    assert.equal((await anotar("s2027-01-03", { culto: "9999" }))[0], 404);
+    assert.equal((await anotar("s2027-01-03", { culto_em: "ontem" }))[0], 400);
+    assert.equal((await anotar("outra", { obs: "x" }))[0], 400);
+    assert.deepEqual(await (await pedir("/pulpito/anotacoes", dono.cookie)).json(), { "s2027-01-03": { culto_em: "2027-01-03", culto: "0007" } });
 
     // Sem função de pregador, lê a coleção, mas não cria mensagem.
     await db.query("DELETE FROM funcoes WHERE usuario_id = $1", [dono.corpo.id]);

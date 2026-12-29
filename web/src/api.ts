@@ -1,4 +1,4 @@
-import type { ColecaoDeEsbocos, EsbocoUsado } from "./pulpito";
+import type { Anotacao, Anotacoes, ColecaoDeEsbocos, EsbocoUsado, MudancaDeAnotacao } from "./pulpito";
 export interface Topico {
   id: string;
   mensagem_id: string;
@@ -834,6 +834,8 @@ export const api = {
   excluirLicao: (id: string) => chamar<void>("DELETE", `/licoes/${id}`),
   pulpito: () => chamar<ColecaoDeEsbocos>("GET", "/pulpito", undefined, { prazo: 60_000 }),
   esbocosUsados: (signal?: AbortSignal) => chamar<EsbocoUsado[]>("GET", "/pulpito/usados", undefined, { signal }),
+  anotacoesDoPulpito: (signal?: AbortSignal) => chamar<Anotacoes>("GET", "/pulpito/anotacoes", undefined, { signal }),
+  anotarNoPulpito: (chave: string, campos: MudancaDeAnotacao) => chamar<Anotacao>("PATCH", `/pulpito/anotacoes/${chave}`, campos),
   usarEsboco: (n: string) => chamar<MensagemCompleta>("POST", `/pulpito/${n}/usar`),
   recursos: () => chamar<Recursos>("GET", "/recursos"),
   hinarios: (signal?: AbortSignal) => chamar<{ hinarios: Hinario[]; pode_editar: boolean }>("GET", "/hinarios", undefined, { signal }),

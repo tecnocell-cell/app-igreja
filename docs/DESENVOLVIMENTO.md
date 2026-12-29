@@ -438,7 +438,8 @@ Coleção particular de esboços, em `/pulpito`. Fica em `api/material/pulpito/p
 cujo e-mail está em `PULPITO_DONO`, no `.env` do servidor. É a conta que decide, e não a função: para os outros, inclusive o presidente,
 o menu não aparece e a API responde 404. Sem o arquivo ou sem o e-mail, a coleção não existe para ninguém. O aparelho guarda uma cópia
 para abrir sem internet, que sai junto com a conta. "Usar este esboço" (`api/src/pulpito.ts`) cria uma mensagem comum, com o texto como
-está, e anota em `mensagens.esboco` de onde ela veio. Os testes usam texto inventado: nunca copie esboços para o repositório.
+está, e anota em `mensagens.esboco` de onde ela veio. O que a pessoa marca, troca e escreve no plano, no mês
+e em cada esboço fica em `pulpito_anotacoes`, uma linha por chave (`s2027-01-03`, `m2027-01`, `e0001`), e cada envio muda só os seus campos. Os testes usam texto inventado: nunca copie esboços para o repositório.
 
 ### Estudo aprofundado
 

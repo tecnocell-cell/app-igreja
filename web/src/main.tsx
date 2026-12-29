@@ -11,7 +11,7 @@ import { Agenda } from "./Agenda";
 import { Casca, SoComAcesso } from "./Casca";
 import { ExigeConta } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
-import { TelaChamado, TelaEsboco, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
+import { TelaChamado, TelaEsboco, TelaGuia, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
 import { EditorSlides } from "./EditorSlides";
 import { Escola, TelaRevista } from "./Escola";
 import { TelaLicaoDaSemana } from "./LicaoDaSemana";
@@ -116,6 +116,7 @@ function AppComConta() {
           <Route path="/pulpito" element={<TelaPulpito />} />
           <Route path="/pulpito/plano" element={<TelaPlanoDoPulpito />} />
           <Route path="/pulpito/chamado" element={<TelaChamado />} />
+          <Route path="/pulpito/guia" element={<TelaGuia />} />
           <Route path="/pulpito/esboco/:n" element={<RotaEsboco />} />
           <Route path="/biblia" element={<RotaBiblia />} />
           <Route path="/panorama" element={<Panorama />} />

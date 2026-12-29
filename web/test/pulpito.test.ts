@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { acessoDe } from "../src/acessos";
 import type { Conta } from "../src/api";
 import { menuDe, podeAbrir } from "../src/menu";
-import { buscarEsbocos, semanaAtual, type Esboco, type SemanaDoPlano } from "../src/pulpito";
+import { buscarEsbocos, datasEspeciais, diaDeFeito, mudarAnotacao, planilhaDoPlano, semanaAtual, volumesDaBusca, type ColecaoDeEsbocos, type Esboco, type SemanaDoPlano } from "../src/pulpito";
 
 const esboco = (n: string, titulo: string, ref: string, texto = "", sub = "") =>
   ({ n, vol: 1, sub, titulo, ref, contexto: "", introducao: texto, pontos: [{ titulo: "", ref: "Salmo 23:1", texto: "" }], frase: "", aplicacao: [], apelo: "", oracao: "" }) as unknown as Esboco;
@@ -36,6 +36,25 @@ test("o plano abre no próximo domingo", () => {
   assert.equal(semanaAtual(semanas, "2026-12-29")?.data, "2027-01-03");
   assert.equal(semanaAtual(semanas, "2027-01-10")?.data, "2027-01-10");
   assert.equal(semanaAtual(semanas, "2027-01-11"), undefined);
+});
+
+test("a planilha sai com o que a pessoa trocou e anotou", () => {
+  const colecao = {
+    volumes: [{ n: 1, nome: "Vida" }], esbocos: lista,
+    plano: { semanas: [{ semana: 1, data: "2027-01-03", ocasiao: "Ano Novo", domingo: "0001", celula: "0002", ebd: "0003" }] },
+  } as unknown as ColecaoDeEsbocos;
+  const linha = planilhaDoPlano(colecao, { "s2027-01-03": { culto: "0316", culto_em: "2027-01-10", obs: '=1+1; "sede"' } }).split("\r\n")[1]!;
+  assert.equal(linha, '"1";"03/01/2027";"Ano Novo";"0316";"Perdão";"1 João 3:1";"Vida";"10/01/2027";"0002";"Firmes na fé";"";"0003";"O amor do noivo";"";"\'=1+1; ""sede"""');
+});
+
+test("anotações, datas especiais e temas da busca", () => {
+  assert.deepEqual(mudarAnotacao({ obs: "a", culto: "0001" }, { obs: null, ebd_em: "2027-01-03", celula: "" }), { culto: "0001", ebd_em: "2027-01-03" });
+  const semana = (ocasiao: string) => ({ ocasiao, data: "2027-01-10" }) as SemanaDoPlano;
+  assert.deepEqual(datasEspeciais(["Ano Novo", "Santa Ceia", "Fé que move a vida (1/3)", "Páscoa"].map(semana)).map((s) => s.ocasiao), ["Ano Novo", "Páscoa"]);
+  assert.deepEqual([diaDeFeito(semana(""), "2027-01-12"), diaDeFeito(semana(""), "2027-01-09")], ["2027-01-10", "2027-01-09"]);
+  const volumes = [{ n: 1, nome: "Culto no Lar", ocasiao: "Culto no lar, aniversário" }, { n: 2, nome: "Datas", ocasiao: "Páscoa, aniversário da igreja" }].map((v) => ({ ...v, subs: [] }));
+  assert.deepEqual(volumesDaBusca(volumes, "aniversario").map((v) => v.n), [1, 2]);
+  assert.deepEqual(volumesDaBusca(volumes, "João 3"), []);
 });
 
 test("o Púlpito Pronto só aparece na conta marcada pelo servidor", () => {

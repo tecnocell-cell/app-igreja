@@ -2006,17 +2006,83 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .plano-mes summary span { color: var(--tinta-2); }
 .plano-mes > p { margin: 0; padding: 0 1rem 0.9rem; }
 .plano-mes ul { margin: 0; padding: 0; list-style: none; }
-.plano-semana { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.6rem 1rem; padding: 1rem; border-top: 1px solid var(--linha); }
-.plano-semana > .botao { grid-column: 2; justify-self: start; }
-.plano-semana p, .plano-semana h3 { margin: 0; }
-.plano-semana h3 { font-size: 1.125rem; line-height: 1.35; }
+.plano-mes summary small { margin-left: auto; color: var(--tinta-2); font-size: 0.9375rem; }
+.plano-topo { display: grid; gap: 0.9rem; }
+.plano-topo p { margin: 0; }
+.plano-contas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; }
+.plano-contas dt { color: var(--tinta-2); font-size: 0.9375rem; line-height: 1.3; }
+.plano-contas dd { margin: 0; }
+.plano-contas strong { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.plano-contas progress { display: block; width: 100%; height: 0.5rem; accent-color: var(--mata); }
+.plano-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.plano-barra .abas { flex: 1 1 15rem; max-width: 22rem; }
+.plano-datas ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; padding: 0 1rem 0.75rem; }
+.plano-datas button { width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--mata); font: inherit; text-align: left; cursor: pointer; }
+.plano-datas button strong { margin-right: 0.4rem; font-variant-numeric: tabular-nums; }
+.plano-semana { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.6rem 1rem; padding: 1rem; border-top: 1px solid var(--linha); scroll-margin: 5rem; }
+.plano-semana p { margin: 0; }
 .plano-ocasiao { color: var(--tinta-2); font-size: 0.9375rem; font-weight: 700; }
-.plano-semana a:not(.botao) { color: var(--mata); }
-.plano-semana h3 a { text-decoration: none; }
-.plano-semana h3 a:hover { text-decoration: underline; }
 .plano-semana.atual { background: var(--relevo); }
-.plano-licoes { display: grid; gap: 0.15rem; margin-top: 0.5rem; }
-.plano-licoes span { display: inline-block; min-width: 3.4rem; color: var(--tinta-2); }
+.plano-partes > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+.plano-partes > li + li { border-top: 1px solid var(--linha); }
+.plano-partes input, .planilha-licao input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--mata); }
+.plano-partes > li > div { display: grid; line-height: 1.35; }
+.plano-partes small, .plano-partes span { color: var(--tinta-2); font-size: 0.9375rem; }
+.plano-partes a:not(.botao) { color: var(--mata); font-weight: 700; text-decoration: none; }
+.plano-partes a:not(.botao):hover { text-decoration: underline; }
+.plano-partes .culto a:not(.botao) { font-size: 1.125rem; }
+.plano-obs { margin: 0.4rem 0 !important; padding: 0.6rem 0.8rem; border-radius: 8px; background: var(--relevo); white-space: pre-line; }
+.atual .plano-obs { background: var(--papel); }
+.plano-notas { padding: 1rem; border-top: 1px solid var(--linha); }
+.plano-notas label, .esboco-notas label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+@media (max-width: 40rem) {
+  .plano-semana { grid-template-columns: minmax(0, 1fr); padding-inline: 0.75rem; }
+  .plano-semana .data-bloco { display: flex; gap: 0.35rem; align-items: baseline; justify-self: start; width: auto; height: auto; min-height: 0; padding: 0; }
+  .colecao-capa { padding-inline: 1rem; }
+  .colecao-capa nav { gap: 0; }
+  .colecao-capa nav a { padding-inline: 0.45rem; font-size: 0.9063rem; }
+  .plano-partes > li { grid-template-columns: auto minmax(0, 1fr); }
+  .plano-partes .botao { grid-column: 2; justify-self: start; }
+}
+
+/* A planilha do plano, para ver o ano de uma vez e anotar na própria linha. */
+.planilha-rolagem { max-height: 85dvh; margin-top: 1rem; overflow: auto; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); }
+.planilha { width: 100%; min-width: 64rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 0.9688rem; line-height: 1.35; }
+.planilha th, .planilha td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.planilha thead th { position: sticky; top: 0; z-index: 2; background: #12312c; color: #ffffff; white-space: nowrap; }
+.planilha-mes th { background: var(--relevo); }
+.planilha-mes span { position: sticky; left: 0.65rem; }
+.planilha tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--papel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.planilha tbody th button { min-width: 2.4rem; min-height: 2.4rem; margin-right: 0.5rem; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--mata); font: inherit; cursor: pointer; }
+.planilha .atual > * { background: var(--relevo) !important; }
+.planilha small { display: block; color: var(--tinta-2); font-size: 0.875rem; }
+.planilha a { color: var(--mata); font-weight: 700; text-decoration: none; }
+.planilha a:hover { text-decoration: underline; }
+.planilha-licao { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.55rem; }
+.planilha input[type="date"] { width: 9.5rem; min-height: 2.4rem; padding: 0.3rem 0.45rem; font-size: 0.9688rem; }
+.planilha thead th:nth-child(1) { width: 7.2rem; }
+.planilha thead th:nth-child(2) { width: 24%; }
+.planilha thead th:nth-child(3) { width: 10.8rem; }
+.planilha-obs textarea { min-height: 2.4rem; padding: 0.4rem 0.5rem; font-size: 0.9688rem; line-height: 1.35; }
+
+.editar-semana fieldset { margin: 0; padding: 0.75rem 0 0; border: 0; border-top: 1px solid var(--linha); }
+.editar-semana legend { float: left; width: 100%; padding: 0; color: var(--tinta-2); font-size: 0.9375rem; font-weight: 700; }
+.editar-semana fieldset p { clear: both; margin: 0 0 0.5rem; }
+.editar-acoes { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.editar-acoes label { margin: 0 0 0 auto; }
+.editar-troca ul { max-height: 16rem; margin: 0.4rem 0 0; padding: 0; overflow: auto; list-style: none; }
+.editar-troca { margin-top: 0.5rem; }
+.editar-troca li button { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.25rem; border: 0; border-bottom: 1px solid var(--linha); background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.editar-troca li button:hover { background: var(--relevo); }
+
+.colecao-temas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; }
+.guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; gap: 1rem; }
+.guia section { padding: 1.25rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.guia h2 { margin: 0 0 0.5rem; font-size: 1.3125rem; }
+.guia p { margin: 0 0 0.75rem; }
+.guia ul, .guia ol { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.4rem; list-style: disc; }
+.guia ol { list-style: decimal; }
+.guia li::marker { color: var(--mata); font-weight: 700; }
 
 .chamado-situacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.6rem; }
 .chamado-situacoes a { display: grid; place-items: center; min-height: 3.5rem; padding: 0.6rem 1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; font-weight: 700; text-align: center; text-decoration: none; }
@@ -2033,11 +2099,23 @@ label.botao.arquivo:focus-within { outline: 3px solid var(--mata); outline-offse
 .chamado-roteiro li p { margin: 0.1rem 0 0; }
 .chamado-roteiro small { margin-left: 0.5rem; color: var(--tinta-2); font-size: 0.9375rem; }
 @media (min-width: 62rem) {
-  .plano-semana { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
-  .plano-semana > .botao { grid-column: 3; }
   .chamado-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 @media print {
+  @page planilha { size: A4 landscape; margin: 1cm; }
+  .colecao-capa, .plano-topo { display: none !important; }
+  .planilha-rolagem { page: planilha; max-height: none; margin: 0; overflow: visible; border: 0; }
+  .planilha { min-width: 0; font-size: 8pt; }
+  .planilha thead th:nth-child(1) { width: 1.7cm; }
+  .planilha thead th:nth-child(3) { width: 2.4cm; }
+  .planilha small { font-size: 7pt; }
+  .planilha th, .planilha td { position: static !important; padding: 0.2rem 0.3rem; }
+  .planilha thead { display: table-header-group; }
+  .planilha tr { break-inside: avoid; }
+  .planilha input.vazio { color: transparent; }
+  .planilha ::-webkit-calendar-picker-indicator { display: none; }
+  .planilha tbody th button { min-width: 0; min-height: 0; padding: 0; border: 0; }
+  .planilha input[type="date"], .planilha textarea { width: 100%; min-width: 5rem; min-height: 0; padding: 0; border: 0; background: none; font-size: 8pt; }
   .colecao > .voltar, .esboco-acoes, .esboco-vizinhos { display: none !important; }
   .pagina.colecao { display: block; width: auto; max-width: none; padding: 0; }
   .esboco { padding: 0; border: 0; font-size: 10.5pt; line-height: 1.45; }

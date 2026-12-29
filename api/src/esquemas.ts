@@ -211,6 +211,18 @@ const camposSlide = {
 export const imagemDoSlide = z.strictObject({ dados: z.string().max(900_000, "A imagem ficou grande demais").regex(/^[A-Za-z0-9+/=]+$/) });
 /** O número de um esboço da coleção particular. */
 export const numeroDoEsboco = z.string().regex(/^\d{4}$/);
+export const chaveDeAnotacao = z.string().regex(/^(s\d{4}-\d{2}-\d{2}|m\d{4}-\d{2}|e\d{4})$/);
+const dataDeAnotacao = z.iso.date("Informe uma data válida").nullable();
+/** Só o que mudou; nulo apaga o campo. */
+export const anotacaoDoPulpito = z.strictObject({
+  culto: numeroDoEsboco.nullable(),
+  celula: numeroDoEsboco.nullable(),
+  ebd: numeroDoEsboco.nullable(),
+  culto_em: dataDeAnotacao,
+  celula_em: dataDeAnotacao,
+  ebd_em: dataDeAnotacao,
+  obs: texto(4000).nullable(),
+}).partial();
 export const novoSlide = z.strictObject(camposSlide).partial();
 export const edicaoSlide = z.strictObject(camposSlide).partial().refine(naoVazio, semCampos);
 export const pedidoImportacao = z.strictObject({

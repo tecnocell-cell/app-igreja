@@ -164,7 +164,7 @@ export function Exportar({ id }: { id: string }) {
 }
 
 /** No celular e no tablet, abre as opções de compartilhar; no computador, baixa. */
-async function entregar(arquivo: File) {
+export async function entregar(arquivo: File) {
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [arquivo] })) {
     try {
       return await navigator.share({ files: [arquivo] });

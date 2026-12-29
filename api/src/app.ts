@@ -335,6 +335,12 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     else res.end(pulpito!.texto);
   });
   api.get("/pulpito/usados", async (_req, res) => void res.json(await repoDe(res).esbocosUsados()));
+  api.get("/pulpito/anotacoes", async (_req, res) => void res.json(await repoDe(res).anotacoesDoPulpito()));
+  api.patch("/pulpito/anotacoes/:chave", async (req, res) => {
+    const campos = esquemas.anotacaoDoPulpito.parse(req.body);
+    for (const n of [campos.culto, campos.celula, campos.ebd]) if (n && !pulpito!.porNumero.has(n)) throw new ErroHttp(404, "Esboço não encontrado.");
+    res.json(await repoDe(res).anotarNoPulpito(esquemas.chaveDeAnotacao.parse(req.params.chave), campos));
+  });
   api.post("/pulpito/:n/usar", async (req, res) => {
     const { id, vinculo } = contaDe(res);
     if (!acessoDe(id, vinculo!).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
