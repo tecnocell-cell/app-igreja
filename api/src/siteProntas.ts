@@ -11,7 +11,7 @@ import { conteudo, type Conteudo } from "./esquemasSite.js";
 const FOTOS = {
   alvorada: "O sol nascendo atrás das montanhas",
   trigo: "Um campo de trigo maduro",
-  vinho: "Três cruzes no alto de um monte ao entardecer",
+  acolhida: "Famílias chegando a um templo de portas abertas",
   mata: "Raios de luz sobre uma floresta",
   mar: "Luz sobre o mar ao amanhecer",
   noite: "Céu estrelado sobre as montanhas",
@@ -31,7 +31,7 @@ const DEPARTAMENTOS: Record<string, { texto: string; foto: FotoPronta }> = {
   "Escola Bíblica Dominical": { texto: "Estudo da Bíblia em classes, para todas as idades.", foto: "biblia" },
   "Círculo de Oração": { texto: "Oração pela igreja, pelas famílias e por quem pede.", foto: "alvorada" },
   "Adolescentes": { texto: "Amizade, conversa e ensino bíblico para quem está crescendo.", foto: "mar" },
-  "Missões": { texto: "Oração e apoio para levar o Evangelho a outros lugares.", foto: "vinho" },
+  "Missões": { texto: "Oração e apoio para levar o Evangelho a outros lugares.", foto: "mata" },
 };
 
 export interface PaginaPronta { tipo: "inicio" | "pagina" | "noticia"; slug: string; no_menu: boolean; no_ar: boolean; conteudo: Conteudo }
@@ -59,7 +59,7 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
         { id: "capa", tipo: "capa", rotulo: "A paz do Senhor", titulo: "Uma *casa de oração* para a sua família", imagem: foto("biblia"), botoes: [visita, { texto: "Como chegar", link: "mapa" }] },
         { id: "cultos", tipo: "horarios", rotulo: "Venha adorar a Deus", titulo: "Horários dos cultos", fundo: "alternado" },
         {
-          id: "convite", tipo: "imagem_texto", rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: foto("vinho"), lado: "esquerda",
+          id: "convite", tipo: "imagem_texto", rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: foto("acolhida"), lado: "esquerda",
           texto: "Somos uma igreja Assembleia de Deus, ligada à CIADSETA. Oramos, louvamos com a Harpa Cristã, estudamos a Bíblia e anunciamos o Evangelho.\n\nVocê não precisa ser membro nem conhecer alguém para participar de um culto. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
           botoes: [{ texto: "Conheça a igreja", link: "/site/quem-somos" }],
         },
@@ -146,7 +146,7 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
     }),
     pronta("pagina", "fotos", { titulo: "Fotos", blocos: [{ id: "fotos", tipo: "galeria" }] }, { no_ar: false }),
     pronta("noticia", "nosso-site-esta-no-ar", {
-      titulo: "Nosso site está no ar", resumo: "Horários dos cultos, agenda e novidades da igreja em um só lugar.", capa: foto("vinho"),
+      titulo: "Nosso site está no ar", resumo: "Horários dos cultos, agenda e novidades da igreja em um só lugar.", capa: foto("acolhida"),
       blocos: [{
         id: "texto", tipo: "texto",
         texto: "A igreja agora tem um site. Aqui você encontra os horários dos cultos, a agenda e o endereço.\n\nAs próximas novidades também vão aparecer nesta página. Guarde o endereço e envie para quem você quer convidar.",

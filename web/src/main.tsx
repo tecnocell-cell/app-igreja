@@ -40,6 +40,7 @@ import { Protecao } from "./Protecao";
 import { Telao } from "./Telao";
 import { SiteIgreja } from "./Site";
 import { SiteDeExemplo } from "./SiteDeExemplo";
+import { TelaCabecalho, TelaRodape } from "./PainelMoldura";
 import { TelaAparencia, TelaDadosDoSite, TelaImagens, TelaNoticias, TelaPaginas } from "./PainelSite";
 import { EditorPagina } from "./EditorPagina";
 
@@ -142,6 +143,8 @@ function AppComConta() {
           <Route path="/pessoas/relatorios" element={<TelaListas />} />
           <Route path="/administracao/congregacoes" element={<TelaCongregacoes />} />
           <Route path="/administracao/site" element={<TelaPaginas />} />
+          <Route path="/administracao/site/cabecalho" element={<TelaCabecalho />} />
+          <Route path="/administracao/site/rodape" element={<TelaRodape />} />
           <Route path="/administracao/site/noticias" element={<TelaNoticias />} />
           <Route path="/administracao/site/imagens" element={<TelaImagens />} />
           <Route path="/administracao/site/aparencia" element={<TelaAparencia />} />

@@ -22,6 +22,8 @@
 .biblioteca li { display: grid; align-content: start; justify-items: start; gap: 0.5rem; min-width: 0; }
 .biblioteca img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--relevo); object-fit: cover; }
 .biblioteca p { display: grid; width: 100%; margin: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.biblioteca-acoes { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.biblioteca-acoes .botao { min-height: 2.5rem; padding: 0.2rem 0.75rem; font-size: 0.9375rem; }
 .biblioteca-escolha { margin-block: 1rem; }
 .biblioteca-escolha button { width: 100%; padding: 0; border: 3px solid transparent; border-radius: 13px; background: none; cursor: pointer; }
 .biblioteca-escolha button:is(:hover, [aria-pressed="true"]) { border-color: var(--mata); }
@@ -106,3 +108,34 @@
 .exemplo-faixa a { padding: 0.6rem 0; color: inherit; font-weight: 700; }
 @media (min-width: 48rem) { .exemplo { padding-bottom: 4rem; } }
 @media print { .exemplo-faixa { position: static; } }
+
+/* Cabeçalho, menu e rodapé: o botão de salvar acompanha a rolagem. */
+.moldura .topico-topo { display: flex; align-items: center; padding-right: 0.35rem; }
+.moldura .topico-resumo { flex: 1; min-width: 0; padding-left: 0.85rem; }
+.moldura .topico-topo > .botao-icone { flex: none; }
+.moldura-submenu { display: grid; gap: 0.5rem; }
+.moldura-submenu .rotulo { font-size: 0.9375rem; font-weight: 700; }
+.moldura-salvar { position: sticky; bottom: var(--menu); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-inline: -0.25rem; padding: 0.75rem 0.25rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--fundo); }
+@media (min-width: 56rem) { .moldura-salvar { bottom: 0; } }
+.moldura-salvar p { margin: 0; font-size: 0.9375rem; }
+
+/* "O que você quer mudar?", no alto das páginas */
+.onde-mudar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem; margin-block: 0 1.75rem; }
+.onde-mudar a { display: flex; gap: 0.75rem; height: 100%; padding: 0.85rem; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: inherit; text-decoration: none; line-height: 1.35; }
+.onde-mudar a:hover { border-color: var(--mata); }
+.onde-mudar .icone { flex: none; margin-top: 0.1rem; color: var(--mata); }
+.onde-mudar .discreto { display: block; font-size: 0.9375rem; }
+
+/* A barra que só quem administra vê no site. */
+.barra-edicao {
+  position: sticky; bottom: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.35rem;
+  padding: 0.4rem 1rem calc(0.4rem + env(safe-area-inset-bottom)); background: #14161c; color: #fff; font: 600 0.9375rem/1.3 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+}
+.barra-edicao p { flex: 1 1 auto; margin: 0; font-weight: 400; }
+.barra-edicao :is(a, button) { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.8rem; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.barra-edicao :is(a, button):hover { background: rgb(255 255 255 / 0.14); }
+.barra-edicao .forte { background: #fff; color: #14161c; }
+.barra-edicao .forte:hover { background: #e4e7ee; }
+.barra-edicao svg { width: 1.15rem; height: 1.15rem; }
+@media print { .barra-edicao { display: none; } }
+@media (max-width: 40rem) { .barra-edicao p { flex-basis: 100%; font-size: 0.875rem; } }

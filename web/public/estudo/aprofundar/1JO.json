@@ -171,7 +171,7 @@
       "objetivo": "Conhecer o amor que veio primeiro.",
       "blocos": [
         {"tipo": "verso", "ref": "1 João 4:7-12"},
-        {"tipo": "cena", "de": "1JO-amor", "legenda": "Deus enviou o seu Filho. O berço já aponta para a cruz.", "ref": "4:9-10"},
+        {"tipo": "cena", "de": "1JO-amor", "legenda": "Deus enviou o seu Filho ao mundo.", "ref": "4:9-10"},
         {"tipo": "texto", "titulo": "O que a frase quer dizer", "paragrafos": ["Deus não só tem amor. Ele é amor (4:8). Tudo o que ele faz é assim, até quando corrige."]},
         {"tipo": "texto", "titulo": "O que ela não quer dizer", "paragrafos": ["O amor não é Deus. Nem tudo o que chamamos de amor vem dele. João mostra o que é amor de verdade: Deus enviou o Filho (4:10)."]},
         {"tipo": "texto", "titulo": "Deus fica visível", "paragrafos": ["Ninguém jamais viu Deus. Mas, quando nos amamos, as pessoas percebem que ele está em nós (4:12)."]},
@@ -189,7 +189,7 @@
         {"tipo": "verso", "ref": "1 João 5:1-5"},
         {"tipo": "texto", "titulo": "A vitória", "paragrafos": ["O que vence o mundo é a nossa fé (5:4). Não é força nem número. É crer que Jesus é o Filho de Deus (5:5)."]},
         {"tipo": "verso", "ref": "1 João 5:6-12"},
-        {"tipo": "cena", "de": "1JO-agua", "legenda": "O batismo e a cruz: o começo e o fim do caminho.", "ref": "5:6"},
+        {"tipo": "cena", "de": "1JO-agua", "legenda": "O batismo de Jesus e o monte onde ele morreu: o começo e o fim do caminho.", "ref": "5:6"},
         {"tipo": "texto", "titulo": "O que são a água e o sangue?", "paragrafos": ["Muitos entendem que a água é o batismo de Jesus e que o sangue é a cruz. Outros lembram que, na cruz, saíram sangue e água do lado dele (João 19:34)."]},
         {"tipo": "texto", "titulo": "Não só pela água", "paragrafos": ["Alguns aceitavam Jesus no batismo, mas não na cruz. João insiste: ele veio “pela água e pelo sangue”. O Filho de Deus morreu de verdade."]},
         {"tipo": "nota", "marca": "debate", "titulo": "As palavras de 5:7", "texto": "A frase sobre o Pai, a Palavra e o Espírito Santo no céu não está nos manuscritos gregos mais antigos. Ela aparece em textos latinos desde o século 4. Por isso, muitas Bíblias atuais a deixam fora ou põem uma nota. Erasmo não a colocou nas duas primeiras edições do Novo Testamento grego. Depois, ela entrou.", "fontes": [5]},

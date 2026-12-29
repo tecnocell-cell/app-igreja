@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { BlocoDo, BlocoDoSite, BotaoDoSite, ConteudoDoSite, ImagemUsada, NoticiaResumo, Site } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { useEntradas } from "./entradas";
+import { destino, linkMapa, linkWhatsapp } from "./molduraDoSite";
 import { SiteTexto } from "./SiteTexto";
 
 /* Os blocos das páginas do site. O mesmo desenho serve para o visitante e para a prévia do editor. */
@@ -24,32 +25,15 @@ const mes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
 const diaPorExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 export const dataLonga = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 const horaDoEvento = (d: Date) => horaCurta(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
-const linkMapa = (endereco: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
-function linkWhatsapp(numero: string) {
-  const digitos = numero.replace(/\D/g, "");
-  return `https://wa.me/${digitos.length <= 11 ? `55${digitos}` : digitos}`;
-}
 /** As imagens da igreja vêm do banco; as que vêm com o app já têm o endereço. */
 export const enderecoDaImagem = (id: string) => (id.startsWith("/") ? id : `/api/site/imagens/${id}`);
 export const videoDoYoutube = (url: string) => /(?:[?&]v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(url)?.[1];
 
 /** Os trechos que o menu e os botões podem apontar. */
 const ANCORAS = { horarios: "cultos", eventos: "agenda", contato: "contato", contribuicao: "contribua" } as const;
-export const NOMES_DAS_SECOES = { cultos: "Cultos", agenda: "Agenda", contribua: "Contribua", contato: "Contato" } as const;
-
-/** Para onde o link leva; undefined quando falta o dado (sem endereço, "Como chegar" some) ou a página não está no ar. */
-function destino(link: string, site: Site) {
-  if (link === "mapa") return site.endereco ? linkMapa(site.endereco) : undefined;
-  if (link === "whatsapp") return site.whatsapp ? linkWhatsapp(site.whatsapp) : undefined;
-  if (link === "/site/noticias" && !site.noticias.length) return undefined;
-  const pagina = /^\/site\/([a-z0-9-]+)$/.exec(link)?.[1];
-  if (pagina && pagina !== "noticias" && !site.no_ar.includes(pagina)) return undefined;
-  return link || undefined;
-}
-function Ir({ para, className, children }: { para: string; className?: string; children: ReactNode }) {
-  return para.startsWith("/")
-    ? <LinkDoSite className={className} to={para}>{children}</LinkDoSite>
-    : <a className={className} href={para} target="_blank" rel="noopener noreferrer">{children}</a>;
+/** Um link que pode ser do site ou de fora. */
+export function Ir({ para, ...resto }: Omit<ComponentProps<"a">, "href"> & { para: string }) {
+  return para.startsWith("/") ? <LinkDoSite to={para} {...resto} /> : <a href={para} target="_blank" rel="noopener noreferrer" {...resto} />;
 }
 function Botoes({ botoes, site }: { botoes: BotaoDoSite[]; site: Site }) {
   const prontos = botoes.flatMap((b) => {

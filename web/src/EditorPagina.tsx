@@ -2,13 +2,13 @@ import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, us
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { api, textoDoErro, type BlocoDoSite, type ConteudoDoSite, type PaginaAberta, type PaginaNaLista, type TipoDeBloco } from "./api";
 import { CamposDoBloco, PaginasDoSite } from "./CamposDoBloco";
 import { AreaTexto, Dialogo, Icone } from "./componentes";
 import { Confirmar } from "./Igreja";
 import { CampoImagem } from "./ImagensSite";
-import { novoBloco, TIPOS_DE_BLOCO } from "./modelosDoSite";
+import { novoBloco, porImagem, TIPOS_DE_BLOCO, type ImagemParaPor } from "./modelosDoSite";
 import { enderecoDaPagina } from "./PainelSite";
 import { PreviaDoSite } from "./PreviaDoSite";
 import { MolduraDoSite, recarregarSite, useSite } from "./Site";
@@ -20,6 +20,7 @@ const edicaoDe = (p: PaginaAberta): Edicao => ({ conteudo: p.rascunho, slug: p.s
 /** O editor de uma página do site: os blocos de um lado, a prévia do outro. */
 export function EditorPagina({ id }: { id: string }) {
   const ir = useNavigate();
+  const { state } = useLocation();
   const site = useSite();
   const [pagina, setPagina] = useState<PaginaAberta>();
   const [paginas, setPaginas] = useState<PaginaNaLista[]>([]);
@@ -37,7 +38,17 @@ export function EditorPagina({ id }: { id: string }) {
   useEffect(() => {
     const controle = new AbortController();
     api.abrirPagina(id, controle.signal).then(
-      (p) => { setPagina(p); setEdicao(edicaoDe(p)); },
+      (p) => {
+        setPagina(p);
+        const pedida = (state as { imagem?: ImagemParaPor } | null)?.imagem;
+        if (!pedida) return setEdicao(edicaoDe(p));
+        const { conteudo, bloco } = porImagem(p.rascunho, p.tipo === "inicio", pedida);
+        setEdicao({ ...edicaoDe(p), conteudo });
+        if (bloco) setAberto(bloco);
+        else setParte("pagina");
+        // Recarregar a página não pode pôr a foto outra vez.
+        void ir(".", { replace: true, state: null });
+      },
       (e) => !controle.signal.aborted && setErro(textoDoErro(e)),
     );
     api.paginas(controle.signal).then(setPaginas, () => {
@@ -55,6 +66,8 @@ export function EditorPagina({ id }: { id: string }) {
   }, [mudou]);
   useEffect(() => {
     if (aberto) painel.current?.querySelector(`[data-editar="${aberto}"]`)?.scrollIntoView({ block: "nearest" });
+    // A prévia acompanha o bloco aberto. No celular ela está escondida, e nada rola.
+    if (aberto) document.querySelector(`.previa-folha [data-bloco="${aberto}"]`)?.scrollIntoView({ block: "nearest" });
   }, [aberto]);
 
   const sensores = useSensors(
@@ -159,6 +172,7 @@ export function EditorPagina({ id }: { id: string }) {
                   </SortableContext>
                 </DndContext>
                 <button type="button" className="botao" disabled={conteudo.blocos.length >= 40} onClick={() => setAdicionando(true)}><Icone nome="mais" /> Adicionar bloco</button>
+                <p className="discreto miudo">O topo e o fim são iguais em todas as páginas. Mude em <Link to="/administracao/site/cabecalho" target="_blank">Cabeçalho e menu</Link> ou <Link to="/administracao/site/rodape" target="_blank">Rodapé</Link>.</p>
               </>
             ) : (
               <div className="formulario">
@@ -183,7 +197,8 @@ export function EditorPagina({ id }: { id: string }) {
                   <p className="discreto miudo">Aparece {pagina.tipo !== "inicio" && "embaixo do título e "}quando alguém compartilha o link no WhatsApp.</p>
                 </div>
                 <CampoImagem rotulo={pagina.tipo === "inicio" ? "Imagem ao compartilhar o link" : pagina.tipo === "pagina" ? "Foto atrás do título" : "Imagem do topo"} valor={conteudo.capa} aoMudar={(capa) => mudarConteudo({ capa })} />
-                {pagina.tipo === "pagina" && (
+                {pagina.tipo === "pagina" && site.aparencia.menu && <p className="discreto miudo">O menu foi montado à mão. Para pôr ou tirar esta página, abra <Link to="/administracao/site/cabecalho" target="_blank">Cabeçalho e menu</Link>.</p>}
+                {pagina.tipo === "pagina" && !site.aparencia.menu && (
                   <label className="marcar"><input type="checkbox" checked={edicao.no_menu} onChange={(e) => setEdicao({ ...edicao, no_menu: e.target.checked })} /> <span>Mostrar no menu do site</span></label>
                 )}
                 {pagina.publicado && (pagina.alterada || mudou) && (

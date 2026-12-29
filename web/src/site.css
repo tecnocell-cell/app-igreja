@@ -31,6 +31,9 @@
 .s-faixa a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; color: inherit; text-decoration: none; }
 .s-faixa a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .s-faixa svg { width: 1.15rem; height: 1.15rem; }
+.s-faixa.com-aviso { display: block; }
+.s-faixa.com-aviso .s-largura > a { display: none; }
+.s-faixa.com-aviso p a { gap: 0.3rem; }
 .site .s-faixa a:focus-visible { outline-color: currentColor; outline-offset: -3px; }
 
 .s-topo { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); background: var(--fundo); box-shadow: 0 1px 0 var(--linha); }
@@ -49,12 +52,15 @@
   border-top: 1px solid var(--linha); background: var(--fundo); box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 0.18);
 }
 .s-painel > a { padding: 0.95rem 0; border-bottom: 1px solid var(--linha); color: var(--tinta); font: 600 1.1875rem/1.3 var(--s-titulo); text-decoration: none; }
+.s-painel > strong { padding: 0.95rem 0 0.3rem; font: 600 1.1875rem/1.3 var(--s-titulo); }
+.s-painel > a.s-sub { padding-left: 1.25rem; font-size: 1.0625rem; font-weight: 500; }
 .s-painel > a[aria-current] { color: var(--mata); box-shadow: inset 3px 0 0 var(--mata); padding-left: 0.9rem; }
 .s-painel .s-botoes { margin-top: 1.5rem; }
 .s-painel .s-botao { flex: 1 1 auto; padding-inline: 1rem; white-space: nowrap; }
 
 @container site (min-width: 62rem) {
   .s-faixa { display: block; }
+  .s-faixa.com-aviso .s-largura > a { display: inline-flex; }
   .s-menu, .s-painel { display: none; }
   .s-topo > .s-largura { gap: 1.5rem; min-height: 5.25rem; }
   .s-topo .marca { gap: 0.85rem; font-size: 1.25rem; }
@@ -75,6 +81,8 @@
   .s-nav-mais > button[aria-expanded="true"] svg { rotate: 180deg; }
   .s-nav-lista { position: absolute; top: calc(100% - 0.5rem); right: 0; display: grid; min-width: 14rem; padding: 0.5rem; border: 1px solid var(--linha); border-radius: min(var(--s-canto), 14px); background: var(--fundo); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.16); }
   .s-nav-lista a { padding: 0.75rem 0.9rem; border-radius: min(var(--s-canto-botao), 9px); color: var(--tinta); font: 550 1.0313rem/1.3 var(--s-titulo); text-decoration: none; }
+  .s-nav-lista a.s-sub { padding-left: 1.75rem; }
+  .s-nav-lista strong { padding: 0.75rem 0.9rem 0.35rem; font: 650 1.0313rem/1.3 var(--s-titulo); }
   .s-nav-lista a:is(:hover, [aria-current]) { background: var(--papel); }
   .s-regua { position: absolute; top: 0; left: 0; display: flex; height: 0; overflow: clip; visibility: hidden; pointer-events: none; }
   .site section[id] { scroll-margin-top: 6.25rem; }
@@ -259,22 +267,43 @@ dialog.s-ampliada { width: fit-content; max-width: calc(100vw - 2rem); padding: 
 .s-compartilhar { padding-bottom: var(--s-respiro); }
 
 /* Rodapé */
-.s-rodape { padding-top: clamp(2.75rem, 6cqi, 4.5rem); background: var(--s-cor-fim); color: var(--s-sobre-cor); line-height: 1.5; }
-.s-rodape-colunas { display: grid; gap: 2.25rem clamp(2rem, 5cqi, 4.5rem); }
-@container site (min-width: 40rem) { .s-rodape-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container site (min-width: 62rem) { .s-rodape-colunas { grid-template-columns: minmax(0, 1.6fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
-.s-rodape h2 { margin-bottom: 0.9rem; font-size: 1.125rem; letter-spacing: 0; }
-.s-rodape ul { display: grid; gap: 0.6rem; }
+.s-rodape { --fio: color-mix(in srgb, var(--s-sobre-cor) 16%, transparent); padding-top: clamp(2.75rem, 5cqi, 4.25rem); background: var(--s-cor-fim); color: var(--s-sobre-cor); line-height: 1.5; }
 .s-rodape a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-.s-rodape a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.s-rodape a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .s-rodape a:focus-visible { outline-color: currentColor; }
-.s-rodape-nota { display: block; font-size: 1rem; opacity: 0.85; }
-.s-rodape-texto { max-width: 30rem; margin-top: 1.1rem; white-space: pre-line; }
-.site .s-redes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
-.s-redes a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--s-canto-botao); }
+.s-rodape-topo { display: grid; gap: 1.75rem; padding-bottom: clamp(2rem, 4cqi, 3rem); border-bottom: 1px solid var(--fio); }
+.s-rodape-marca { display: inline-block; }
+.s-rodape a.s-rodape-marca:hover { text-decoration: none; }
+.s-rodape-marca .marca { gap: 1rem; font-size: 1.5rem; }
+.s-rodape-marca .emblema { width: 3.75rem; height: 3.75rem; }
+.s-rodape-texto { max-width: 34rem; margin-top: 1.1rem; opacity: 0.86; white-space: pre-line; }
+.s-rodape blockquote { max-width: 24rem; margin: 0; font: italic 500 1.25rem/1.45 "Source Serif 4 Variable", Georgia, serif; text-wrap: balance; }
+.s-rodape cite { display: block; margin-top: 0.4rem; font: 700 0.9375rem/1.4 var(--texto, inherit); opacity: 0.86; }
+.s-rodape-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; padding-block: clamp(2rem, 4cqi, 3rem); }
+.s-rodape h2 { margin-bottom: 1rem; font-size: 1.125rem; letter-spacing: 0; }
+.s-rodape-colunas ul { display: grid; gap: 0.7rem; }
+.s-rodape-colunas > div { grid-column: 1 / -1; }
+.s-rodape-horarios li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--fio); }
+.s-rodape-horarios li:last-child { padding-bottom: 0; border: 0; }
+.s-rodape small { display: block; font-size: 0.9375rem; opacity: 0.8; }
+.s-rodape-livre { white-space: pre-line; overflow-wrap: anywhere; }
+.s-rodape-horarios strong { white-space: nowrap; }
+.s-rodape-contatos a { display: flex; align-items: flex-start; gap: 0.7rem; }
+.s-rodape-contatos svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15em; }
+@container site (min-width: 44rem) {
+  .s-rodape-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; }
+  .s-rodape blockquote { text-align: right; }
+  .s-rodape-colunas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4cqi, 4rem); }
+  .s-rodape-colunas > div { grid-column: auto; }
+}
+@container site (min-width: 62rem) { .s-rodape-colunas { display: flex; } .s-rodape-colunas > * { flex: 1; min-width: 0; } .s-rodape-colunas > div { flex-grow: 1.7; } }
+.s-rodape-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.3rem calc(1.3rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--fio); font-size: 1rem; }
+.s-rodape-fim p { opacity: 0.86; }
+.s-rodape-membros { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 700; }
+.s-rodape-membros svg { width: 1.25rem; height: 1.25rem; }
+.site .s-redes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.s-redes a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--s-canto-botao); }
 .s-redes a:hover { border-color: currentColor; }
-.s-rodape-fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(2.25rem, 5cqi, 3.5rem); padding-block: 1.4rem calc(1.4rem + env(safe-area-inset-bottom)); }
-.s-rodape-fim a { font-weight: 700; }
 
 /* ── Assembleia: marinho, dourado e creme; as seções entram com suavidade (entradas.ts) ── */
 [data-tema="assembleia"] {
@@ -365,7 +394,10 @@ dialog.s-ampliada { width: fit-content; max-width: calc(100vw - 2rem); padding: 
 [data-tema="assembleia"] .s-tipo-versiculo.s-fundo-cor cite { color: var(--s-destaque-na-cor); }
 [data-tema="assembleia"] .s-rodape { border-top: 4px solid var(--s-destaque); background: var(--s-cor); }
 [data-tema="assembleia"] .s-rodape h2 { color: var(--s-destaque-na-cor); }
-[data-tema="assembleia"] .s-rodape-fim { border-top: 1px solid color-mix(in srgb, var(--s-sobre-cor) 18%, transparent); }
+[data-tema="assembleia"] :is(.s-rodape cite, .s-rodape-contatos svg, .s-rodape-horarios strong) { color: var(--s-destaque-na-cor); opacity: 1; }
+[data-tema="assembleia"] .s-rodape-colunas a { transition: color 0.2s; }
+[data-tema="assembleia"] .s-rodape-colunas a:hover { color: var(--s-destaque-na-cor); text-decoration: none; }
+[data-tema="assembleia"] .s-redes a { border-color: var(--s-destaque); color: var(--s-destaque-na-cor); }
 
 /* As entradas. Sem JavaScript, na impressão e para quem pede menos movimento, tudo já está no lugar. */
 @media screen and (prefers-reduced-motion: no-preference) {

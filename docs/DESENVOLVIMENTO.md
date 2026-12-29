@@ -214,11 +214,14 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
     cinco fotos. O que depende da igreja (liderança, contribuição, fotos) nasce como rascunho. Nada que ela já escreveu é
     trocado, e página apagada não volta sozinha; `POST /api/igreja/paginas/prontas` repõe as que faltam.
   - **Topo** (`TopoDoSite.tsx`): a faixa mostra o próximo culto e os contatos; o menu mostra até seis itens, e o resto vai para "Mais".
+  - **Cabeçalho, menu e rodapé** (`PainelMoldura.tsx`) ficam em `igrejas.aparencia`. `menu` e `colunas` nulos querem dizer "monte sozinho"
+    (`molduraDoSite.ts`). Cada tela envia só os seus campos, e o que ela salva vai ao ar na hora.
+  - **Barra de edição** (`BarraDeEdicao.tsx`): só o presidente vê, no próprio site; leva ao editor do que está na tela.
   - **Exemplo:** `/exemplo` mostra o site de uma igreja inventada, todo preenchido, sem usar o banco (`exemploDoSite.ts`).
   - Quem só visita o site não baixa o app: o `sw.js` é registrado em `Conta.tsx`, para quem entra ou abre a tela de entrar.
   - **Aparência:** 8 temas prontos, com o Assembleia como padrão. As entradas suaves dele estão em `entradas.ts`. A igreja só escolhe o tema; `temas.ts` garante o contraste dos textos.
   - **Site pronto:** `prepararSites` (`cms.ts`) roda ao ligar o servidor e ao criar a igreja. Mudou `siteProntas.ts`? Aumente `VERSAO_DO_SITE`: só as páginas que ninguém editou são trocadas.
-  - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A que está em uso não pode ser apagada.
+  - **Imagens** são reduzidas no aparelho (até 1920 px) e ficam no banco. A tela diz em que páginas cada uma aparece e leva a foto até o editor. A que está em uso não pode ser apagada.
   - **Bloco novo:** acrescente em `esquemasSite.ts`, `api.ts`, `modelosDoSite.ts`, `SiteBlocos.tsx` e `CamposDoBloco.tsx`.
   - Blocos de horários, eventos e contato somem do site enquanto não houver dados; na prévia, dizem o que falta.
 - Quem liga as notificações (em Minha igreja → Avisos e agenda) recebe no aparelho cada aviso ou evento novo do seu lugar. Dirigentes e o

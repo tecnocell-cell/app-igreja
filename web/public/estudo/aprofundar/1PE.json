@@ -103,7 +103,7 @@
         {"tipo": "nota", "marca": "historia", "titulo": "Quem eram os servos?", "texto": "Muitos eram escravos. Para a lei romana, o escravo era propriedade do dono.", "fontes": [6]},
         {"tipo": "texto", "titulo": "Deus aprovava a escravidão?", "paragrafos": ["Pedro fala com pessoas que não podiam sair daquela situação. Ele não diz que o senhor cruel está certo: chama aquilo de sofrer “injustamente” (2:19). E dá a elas a maior honra: são parecidas com Jesus."]},
         {"tipo": "texto", "titulo": "Cuidado ao usar este texto", "paragrafos": ["Ele não obriga ninguém a continuar apanhando. Hoje há leis e pessoas que protegem. Quem sofre violência em casa ou no trabalho deve buscar ajuda e sair do perigo."]},
-        {"tipo": "cena", "de": "1PE-cruz", "legenda": "Pedro diante da cruz, com as pegadas que devemos seguir.", "ref": "2:21"},
+        {"tipo": "cena", "de": "1PE-cruz", "legenda": "Pedro e as pegadas de Cristo, que devemos seguir.", "ref": "2:21"},
         {"tipo": "tabela", "titulo": "Pedro lembra Isaías 53", "colunas": ["Na carta", "Em Isaías"], "linhas": [["Não cometeu pecado (2:22)", "Isaías 53:9"], ["Não insultava de volta (2:23)", "Isaías 53:7"], ["Levou nossos pecados (2:24)", "Isaías 53:4"], ["Pela ferida dele fostes sarados (2:24)", "Isaías 53:5"], ["Ovelhas desviadas (2:25)", "Isaías 53:6"]]},
         {"tipo": "texto", "titulo": "Exemplo e Salvador", "paragrafos": ["Jesus é o exemplo que seguimos (2:21). Mas é mais que isso: ele levou os nossos pecados (2:24). Ninguém pode imitar essa parte. Só receber."]},
         {"tipo": "cena", "de": "1PE-pastor", "legenda": "As ovelhas voltaram para o Pastor.", "ref": "2:25"},

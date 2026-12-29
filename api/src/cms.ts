@@ -8,7 +8,8 @@ import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
 /* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
 
 /** Aumente quando o site pronto mudar: as páginas que a igreja ainda não editou recebem o desenho novo, uma vez. */
-const VERSAO_DO_SITE = 3;
+const VERSAO_DO_SITE = 5;
+const ACOLHIDA = "Templo com famílias chegando";
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
 
@@ -102,8 +103,9 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
       const ja = await tx.query<{ tipo: string; slug: string }>("SELECT tipo, slug FROM site_paginas WHERE igreja_id = $1", [igreja]);
       const departamentos = await tx.query<{ nome: string }>("SELECT nome FROM departamentos WHERE igreja_id = $1 ORDER BY nome", [igreja]);
       const fotos: Partial<Record<FotoPronta, string>> = {};
+      await trocarFotosAntigas(tx);
       for (const nome of FOTOS_PRONTAS) {
-        const titulo = `Fundo ${nome}`;
+        const titulo = nome === "acolhida" ? ACOLHIDA : `Fundo ${nome}`;
         const [guardada] = await tx.query<{ id: string }>("SELECT id FROM site_imagens WHERE igreja_id = $1 AND nome = $2 LIMIT 1", [igreja, titulo]);
         const dados = guardada ? undefined : await lerFoto(pastaWeb, nome);
         const id = guardada?.id ?? (dados && (await novaImagem(titulo, dados, "image/webp", tx)).id);
@@ -135,6 +137,18 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
         );
       }
     });
+
+  /** Duas fotos que o app já trouxe: a das cruzes e a do entardecer escuro. Saem de todas as páginas, até das editadas; o endereço novo evita a cópia guardada no aparelho. */
+  async function trocarFotosAntigas(tx: Executor) {
+    const antigas = await tx.query<{ id: string }>("SELECT id FROM site_imagens WHERE igreja_id = $1 AND nome IN ('Fundo vinho', 'Fundo entardecer')", [igreja]);
+    const dados = antigas.length ? await lerFoto(pastaWeb, "acolhida") : undefined;
+    if (!dados) return;
+    for (const { id } of antigas) {
+      const [nova] = await tx.query<{ id: string }>("UPDATE site_imagens SET id = gen_random_uuid(), nome = $2, dados = $3, tamanho = $4 WHERE id = $1 RETURNING id", [id, ACOLHIDA, dados, dados.length]);
+      const trocar = (coluna: string) => `replace(replace(replace(${coluna}::text, $2, $3), 'Três cruzes no alto de um monte ao entardecer', $4), 'O sol se pondo atrás de um monte', $4)::jsonb`;
+      await tx.query(`UPDATE site_paginas SET rascunho = ${trocar("rascunho")}, publicado = ${trocar("publicado")} WHERE igreja_id = $1`, [igreja, id, nova!.id, "Famílias chegando a um templo de portas abertas"]);
+    }
+  }
 
   async function novaImagem(nome: string, dados: Buffer, tipo: string, ex: Executor = db) {
     const [nova] = await ex.query<{ id: string }>(
@@ -199,6 +213,10 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
         if (repetido(e)) throw new ErroHttp(409, "Já existe outra página com este endereço.");
         throw e;
       }
+      // O menu e o rodapé montados à mão acompanham o endereço novo.
+      if (antes.tipo === "pagina" && slug && slug !== antes.slug) {
+        await db.query("UPDATE igrejas SET aparencia = replace(aparencia::text, $2, $3)::jsonb WHERE id = $1", [igreja, `"/site/${antes.slug}"`, `"/site/${slug}"`]);
+      }
       return abrir(id);
     },
 
@@ -220,18 +238,28 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
         [igreja, ids],
       ),
 
-    salvarAparencia: (dados: Aparencia) => db.query("UPDATE igrejas SET aparencia = $2::jsonb WHERE id = $1", [igreja, JSON.stringify(dados)]),
+    /** Só muda o que veio: cabeçalho, rodapé e tema são telas diferentes. */
+    salvarAparencia: (campos: object) =>
+      db.tx(async (tx) => {
+        const [ig] = await tx.query<{ aparencia: unknown }>("SELECT aparencia FROM igrejas WHERE id = $1 FOR UPDATE", [igreja]);
+        await tx.query("UPDATE igrejas SET aparencia = $2::jsonb WHERE id = $1", [igreja, JSON.stringify(aparencia.parse({ ...lerAparencia(ig?.aparencia), ...campos }))]);
+      }),
 
     imagens: () =>
-      db.query<{ id: string; nome: string; tamanho: number; criado_em: string; em_uso: boolean }>(
+      db.query<{ id: string; nome: string; tamanho: number; criado_em: string; paginas: { id: string; titulo: string }[] }>(
         `SELECT i.id, i.nome, i.tamanho, i.criado_em,
-                EXISTS (SELECT 1 FROM site_paginas p WHERE p.igreja_id = i.igreja_id
-                         AND (strpos(p.rascunho::text, i.id::text) > 0 OR strpos(p.publicado::text, i.id::text) > 0)) AS em_uso
+                (SELECT coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'titulo', CASE WHEN p.tipo = 'inicio' THEN 'Página inicial' ELSE p.rascunho->>'titulo' END) ORDER BY p.tipo = 'inicio' DESC, p.ordem), '[]')
+                   FROM site_paginas p WHERE p.igreja_id = i.igreja_id
+                    AND (strpos(p.rascunho::text, i.id::text) > 0 OR strpos(p.publicado::text, i.id::text) > 0)) AS paginas
            FROM site_imagens i WHERE i.igreja_id = $1 ORDER BY i.criado_em DESC, i.id`,
         [igreja],
       ),
 
     novaImagem: (nome: string, dados: Buffer, tipo: string) => novaImagem(nome, dados, tipo),
+    async renomearImagem(id: string, nome: string) {
+      const [i] = await db.query("UPDATE site_imagens SET nome = $3 WHERE id = $1 AND igreja_id = $2 RETURNING id", [id, igreja, nome]);
+      if (!i) throw new ErroHttp(404, "Imagem não encontrada.");
+    },
 
     async excluirImagem(id: string) {
       const apagadas = await db.query(

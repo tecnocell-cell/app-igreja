@@ -11,11 +11,11 @@ import { enderecoDaImagem, videoDoYoutube } from "./SiteBlocos";
 /** As páginas do site, para os botões apontarem sem ninguém digitar endereço. */
 export const PaginasDoSite = createContext<PaginaNaLista[]>([]);
 
-function Linha({ rotulo, valor, max, dica, aoMudar, aoSair }: { rotulo: string; valor: string; max: number; dica?: string; aoMudar: (v: string) => void; aoSair?: () => void }) {
+export function Linha({ rotulo, valor, max, dica, aoMudar, aoSair }: { rotulo: string; valor: string; max: number; dica?: string; aoMudar: (v: string) => void; aoSair?: () => void }) {
   const id = useId();
   return <div><label htmlFor={id}>{rotulo}</label><input id={id} maxLength={max} autoComplete="off" placeholder={dica} value={valor} onChange={(e) => aoMudar(e.target.value)} onBlur={aoSair} /></div>;
 }
-function Texto({ rotulo, valor, max, dica, linhas = 3, aoMudar }: { rotulo: string; valor: string; max: number; dica?: string; linhas?: number; aoMudar: (v: string) => void }) {
+export function Texto({ rotulo, valor, max, dica, linhas = 3, aoMudar }: { rotulo: string; valor: string; max: number; dica?: string; linhas?: number; aoMudar: (v: string) => void }) {
   const id = useId();
   return <div><label htmlFor={id}>{rotulo}</label><textarea id={id} className="com-rolagem" rows={linhas} maxLength={max} placeholder={dica} value={valor} onChange={(e) => aoMudar(e.target.value)} /></div>;
 }
@@ -68,8 +68,8 @@ function TextoRico({ rotulo, valor, max, linhas = 6, aoMudar }: { rotulo: string
   );
 }
 
-const DESTINOS = { "/site#cultos": "Horários dos cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias", mapa: "Como chegar (mapa)", whatsapp: "WhatsApp da igreja", "/entrar": "Área de membros" };
-function CampoLink({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => void }) {
+const DESTINOS = { "/site": "Página inicial", "/site#cultos": "Horários dos cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias", mapa: "Como chegar (mapa)", whatsapp: "WhatsApp da igreja", "/entrar": "Área de membros" };
+export function CampoLink({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => void }) {
   const id = useId();
   const paginas = use(PaginasDoSite).filter((p) => p.tipo === "pagina");
   const daLista = valor in DESTINOS || paginas.some((p) => valor === `/site/${p.slug}`);
@@ -94,7 +94,7 @@ function CampoLink({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => 
 }
 
 /** Uma lista de itens iguais: botões ou cartões. */
-function Itens<T>({ nome, itens, max, novo, children, aoMudar }: { nome: string; itens: T[]; max: number; novo: T; children: (item: T, mudar: (campos: Partial<T>) => void) => ReactNode; aoMudar: (itens: T[]) => void }) {
+export function Itens<T>({ nome, itens, max, novo, children, aoMudar }: { nome: string; itens: T[]; max: number; novo: T; children: (item: T, mudar: (campos: Partial<T>) => void) => ReactNode; aoMudar: (itens: T[]) => void }) {
   return (
     <div className="itens-do-bloco">
       {itens.map((item, i) => (

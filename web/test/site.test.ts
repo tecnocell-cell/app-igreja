@@ -9,6 +9,9 @@ import { semConteudo } from "../src/SiteBlocos";
 import { NOTICIAS_DO_EXEMPLO, PAGINAS_DO_EXEMPLO, SITE_DE_EXEMPLO } from "../src/exemploDoSite";
 import { existsSync } from "node:fs";
 import { paginasProntas } from "../../api/src/siteProntas";
+import { colunasAutomaticas, completar, linksDaColuna, menuDoSite } from "../src/molduraDoSite";
+import { porImagem } from "../src/modelosDoSite";
+import { aparencia as esquemaDaAparencia } from "../../api/src/esquemasSite";
 import { separarPartes, separarPerguntas, separarTrechos } from "../src/SiteTexto";
 
 test("o servidor aceita todo bloco novo e todo modelo, sem mudar nada", () => {
@@ -87,4 +90,38 @@ test("a faixa do topo diz qual é o próximo culto", () => {
   assert.equal(proximoCulto(h, new Date(2026, 11, 28, 9, 0)), "amanhã, 15h · Oração");
   assert.equal(proximoCulto([h[0]!], new Date(2026, 11, 27, 20, 0)), "domingo, 18h30 · Culto da família");
   assert.equal(proximoCulto([h[3]!]), undefined);
+});
+
+test("o padrão do cabeçalho e do rodapé é o mesmo no site e no servidor", () => {
+  const { tema, cor, destaque, secoes_no_menu, ...resto } = esquemaDaAparencia.parse({});
+  assert.deepEqual(completar({ tema, cor, destaque, secoes_no_menu }), { tema, cor, destaque, secoes_no_menu, ...resto });
+});
+
+test("menu e rodapé: automáticos com as páginas; montados à mão, só com o que abre", () => {
+  const site = SITE_DE_EXEMPLO;
+  const automatico = menuDoSite(site, site.aparencia);
+  assert.ok(automatico.some((i) => i.para === `/site/${site.menu[0]!.slug}`) && automatico.some((i) => i.para === "/site#cultos"));
+  assert.deepEqual(colunasAutomaticas(site, site.aparencia).map((c) => c.titulo), ["A igreja", "Participe", "Visite-nos", "Horários", "Contato"]);
+  const links = colunasAutomaticas(site, site.aparencia).flatMap((c) => (c.tipo === "links" ? linksDaColuna(c.itens, site) : []));
+  assert.equal(links.length, automatico.length + 1);
+  const slug = site.menu[0]!.slug;
+  const menu = [
+    { texto: "Igreja", link: "", itens: [{ texto: "Quem somos", link: `/site/${slug}` }, { texto: "Rascunho", link: "/site/nao-publicada" }] },
+    { texto: "Vazio", link: "", itens: [] },
+    { texto: "Rádio", link: "https://exemplo.com", itens: [] },
+  ];
+  assert.deepEqual(menuDoSite(site, { ...site.aparencia, menu }), [{ nome: "Igreja", itens: [{ nome: "Quem somos", para: `/site/${slug}` }] }, { nome: "Rádio", para: "https://exemplo.com" }]);
+});
+
+test("a foto escolhida em Imagens entra no lugar pedido", () => {
+  const pagina = { titulo: "T", resumo: "", capa: null, blocos: [novoBloco("texto")] };
+  const id = "b6f1c1de-0000-4000-8000-000000000000";
+  const lado = porImagem(pagina, false, { id, lugar: "imagem_texto" });
+  assert.equal(lado.conteudo.blocos.at(-1)!.id, lado.bloco);
+  assert.equal(porImagem(pagina, false, { id, lugar: "capa" }).conteudo.capa?.id, id);
+  assert.equal(porImagem(pagina, true, { id, lugar: "capa" }).conteudo.blocos[0]!.tipo, "capa");
+  const uma = porImagem(pagina, false, { id, lugar: "galeria" }).conteudo;
+  const duas = porImagem(uma, false, { id, lugar: "galeria" }).conteudo;
+  assert.deepEqual([duas.blocos.length, duas.blocos[1]!.tipo === "galeria" && duas.blocos[1]!.imagens.length], [2, 2]);
+  for (const c of [lado.conteudo, duas]) assert.ok(conteudo.parse(c));
 });

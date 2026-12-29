@@ -9,7 +9,6 @@ interface Dados {
 
 /** Gravuras em domínio público e imagens geradas por IA (origem de cada uma em public/gravuras/FONTES.md). A chave é um livro ou o id de um quadro. */
 export const gravuras: Record<string, Dados> = {
-  criacao: { arquivo: "luz", legenda: "Deus cria a luz", largura: 639, altura: 800 },
   nacoes: { arquivo: "babel", legenda: "A torre de Babel", largura: 517, altura: 650 },
   jose: { arquivo: "jose", legenda: "José se revela aos irmãos", largura: 900, altura: 1188 },
   deserto: { arquivo: "rocha", legenda: "Moisés tira água da rocha", largura: 519, altura: 646 },
@@ -22,7 +21,6 @@ export const gravuras: Record<string, Dados> = {
   JON: { arquivo: "jonas", legenda: "Jonas prega em Nínive", largura: 900, altura: 1131 },
   sermao: { arquivo: "sermao", legenda: "O Sermão do Monte", largura: 900, altura: 1189 },
   milagres: { arquivo: "cana", legenda: "As bodas de Caná", largura: 771, altura: 1000 },
-  sinais: { arquivo: "cristo", legenda: "Jesus descido da cruz", largura: 619, altura: 755 },
 };
 
 export function Gravura({ de }: { de: string }) {

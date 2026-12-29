@@ -18,7 +18,7 @@ import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
 import { criarCms, lerImagem, lerNoticias, lerPagina, prepararSites } from "./cms.js";
 import * as esquemasSite from "./esquemasSite.js";
-import { comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
+import { cuidaDoSite, comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
 import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
@@ -154,15 +154,17 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.json({ conta: sessao ? paraTela(sessao.conta) : null, ...(await contas.situacao()) });
   });
   // Público: o site da igreja. Quem entrou vê o da sua igreja; visitantes, o da primeira deste servidor.
-  const igrejaDaVisita = async (req: Request) => {
+  const vinculoDaVisita = async (req: Request) => {
     const token = tokenDe(req);
-    return (token ? await contas.daSessao(token) : undefined)?.conta.vinculo?.igreja.id;
+    return (token ? await contas.daSessao(token) : undefined)?.conta.vinculo;
   };
+  const igrejaDaVisita = async (req: Request) => (await vinculoDaVisita(req))?.igreja.id;
   api.get("/site", async (req, res) => {
-    const site = await lerSite(db, await igrejaDaVisita(req));
+    const vinculo = await vinculoDaVisita(req);
+    const site = await lerSite(db, vinculo?.igreja.id);
     if (!site) throw new ErroHttp(404, "Este servidor ainda não tem igreja.");
     const { id: _, ...publico } = site;
-    res.json(publico);
+    res.json({ ...publico, edita: cuidaDoSite(vinculo) });
   });
   api.get("/site/inicio", async (req, res) => {
     res.json(await lerPagina(db, await igrejaDoSite(db, await igrejaDaVisita(req)), "inicio", ""));
@@ -509,7 +511,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
   api.put("/igreja/aparencia", async (req, res) => {
-    await cmsDe(res).salvarAparencia(esquemasSite.aparencia.parse(req.body));
+    await cmsDe(res).salvarAparencia(esquemasSite.mudancaDeAparencia.parse(req.body));
     res.status(204).end();
   });
   api.get("/igreja/imagens", async (_req, res) => void res.json(await cmsDe(res).imagens()));
@@ -520,6 +522,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const tipo = tipoDaImagem(arquivo);
     if (!tipo) throw new ErroHttp(400, "Use uma imagem PNG, JPG ou WebP.");
     res.status(201).json(await cms.novaImagem(nome, arquivo, tipo));
+  });
+  api.put("/igreja/imagens/:id", async (req, res) => {
+    await cmsDe(res).renomearImagem(esquemas.id.parse(req.params.id), esquemasSite.nomeDaImagem.parse(req.body).nome);
+    res.status(204).end();
   });
   api.delete("/igreja/imagens/:id", async (req, res) => {
     await cmsDe(res).excluirImagem(esquemas.id.parse(req.params.id));

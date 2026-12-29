@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
-import type { Horario, Site } from "./api";
+import { useLocation } from "react-router";
+import type { Aparencia, Horario, Site } from "./api";
 import { Icone } from "./componentes";
 import { Marca } from "./Site";
-import { horaCurta, LinkDoSite, meiosDeContato } from "./SiteBlocos";
+import { destino, type ItemDoMenu } from "./molduraDoSite";
+import { horaCurta, Ir, LinkDoSite, meiosDeContato } from "./SiteBlocos";
 
 /* O topo do site: a faixa fina com o próximo culto e os contatos, a marca e o menu. */
 
-export interface ItemDoMenu { para: string; nome: string }
+type Cabecalho = Aparencia["cabecalho"];
 
 const DIAS = ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"];
 const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -30,15 +31,18 @@ export function proximoCulto(horarios: Horario[], agora = new Date()) {
   return `${dias === 0 ? "hoje" : dias === 1 ? "amanhã" : h.dia.toLowerCase()}, ${horaCurta(h.hora)}${h.nome ? ` · ${h.nome}` : ""}`;
 }
 
-function Faixa({ site }: { site: Site }) {
+/** A faixa fina: o aviso escrito pelo administrador ou, sem ele, o próximo culto. */
+function Faixa({ site, cabecalho }: { site: Site; cabecalho: Cabecalho }) {
   const culto = proximoCulto(site.horarios);
   const meios = meiosDeContato(site);
   const conversa = meios.find((m) => m.nome === "WhatsApp");
   const redes = meios.filter((m) => m.rede);
+  const { aviso } = cabecalho;
+  const para = destino(cabecalho.aviso_link, site);
   return (
-    <div className="s-faixa">
+    <div className={aviso ? "s-faixa com-aviso" : "s-faixa"}>
       <div className="s-largura">
-        <p>{culto ? <>Próximo culto: <strong>{culto}</strong></> : "Seja bem-vindo!"}</p>
+        <p>{aviso ? (para ? <Ir para={para}><strong>{aviso}</strong> <Icone nome="avancar" /></Ir> : <strong>{aviso}</strong>) : culto ? <>Próximo culto: <strong>{culto}</strong></> : "Seja bem-vindo!"}</p>
         {conversa && <a href={conversa.href} target="_blank" rel="noopener noreferrer"><Icone nome={conversa.icone} /> {conversa.texto}</a>}
         {redes.map((r) => <a key={r.nome} href={r.href} aria-label={r.nome} title={r.nome} target="_blank" rel="noopener noreferrer"><Icone nome={r.icone} /></a>)}
       </div>
@@ -49,12 +53,22 @@ function Faixa({ site }: { site: Site }) {
 /** Mais que isto numa linha só fica difícil de ler; o resto vai para "Mais". */
 const NA_LINHA = 6;
 
+/** Os itens um embaixo do outro, com os do submenu recuados. */
+function ItensDoMenu({ itens, atual, aoIr }: { itens: ItemDoMenu[]; atual: string; aoIr: () => void }) {
+  const elo = (i: { para: string; nome: string }, chave: string, className?: string) =>
+    <Ir key={chave} className={className} para={i.para} aria-current={atual === i.para ? "page" : undefined} onClick={aoIr}>{i.nome}</Ir>;
+  return itens.map((i, n) => [
+    i.para ? elo({ para: i.para, nome: i.nome }, `${n}`) : <strong key={n}>{i.nome}</strong>,
+    i.itens?.map((x, m) => elo(x, `${n}-${m}`, "s-sub")),
+  ]);
+}
+
 function MenuDeLinha({ itens, atual }: { itens: ItemDoMenu[]; atual: string }) {
   const nav = useRef<HTMLElement>(null);
   const regua = useRef<HTMLSpanElement>(null);
   const [cabem, setCabem] = useState(itens.length);
-  const [aberto, setAberto] = useState(false);
-  const nomes = itens.map((i) => i.nome).join("|");
+  const [aberto, setAberto] = useState<string>();
+  const nomes = itens.map((i) => (i.itens ? `${i.nome} v` : i.nome)).join("|");
 
   // A régua é uma cópia invisível do menu inteiro: por ela se sabe quantos itens cabem ao lado do nome da igreja.
   useLayoutEffect(() => {
@@ -77,8 +91,8 @@ function MenuDeLinha({ itens, atual }: { itens: ItemDoMenu[]; atual: string }) {
 
   useEffect(() => {
     if (!aberto) return;
-    const fora = (e: PointerEvent) => !(e.target as Element).closest(".s-nav-mais") && setAberto(false);
-    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    const fora = (e: PointerEvent) => !(e.target as Element).closest(".s-nav-mais") && setAberto(undefined);
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAberto(undefined);
     document.addEventListener("pointerdown", fora);
     document.addEventListener("keydown", tecla);
     return () => {
@@ -87,26 +101,29 @@ function MenuDeLinha({ itens, atual }: { itens: ItemDoMenu[]; atual: string }) {
     };
   }, [aberto]);
 
-  const item = (i: ItemDoMenu) => <LinkDoSite key={i.para} to={i.para} aria-current={atual === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>;
+  const lista = (chave: string, nome: string, dentro: ItemDoMenu[]) => (
+    <div key={chave} className="s-nav-mais">
+      <button type="button" aria-expanded={aberto === chave} data-atual={dentro.some((i) => i.para === atual || i.itens?.some((x) => x.para === atual)) || undefined} onClick={() => setAberto(aberto === chave ? undefined : chave)}>{nome} <Icone nome="descer" /></button>
+      {aberto === chave && <div className="s-nav-lista"><ItensDoMenu itens={dentro} atual={atual} aoIr={() => setAberto(undefined)} /></div>}
+    </div>
+  );
+  // Um item com submenu abre a lista; se ele também leva a uma página, ela é a primeira da lista.
+  const item = (i: ItemDoMenu, n: number) =>
+    i.itens ? lista(`i${n}`, i.nome, [...(i.para ? [{ nome: i.nome, para: i.para }] : []), ...i.itens]) : <Ir key={n} para={i.para!} aria-current={atual === i.para ? "page" : undefined}>{i.nome}</Ir>;
   const resto = itens.slice(cabem);
   return (
     <nav ref={nav} className="s-nav" aria-label="Páginas do site">
       {itens.slice(0, cabem).map(item)}
-      {resto.length > 0 && (
-        <div className="s-nav-mais">
-          <button type="button" aria-expanded={aberto} data-atual={resto.some((i) => i.para === atual) || undefined} onClick={() => setAberto(!aberto)}>{cabem ? "Mais" : "Menu"} <Icone nome="descer" /></button>
-          {aberto && <div className="s-nav-lista">{resto.map(item)}</div>}
-        </div>
-      )}
+      {resto.length > 0 && lista("mais", cabem ? "Mais" : "Menu", resto)}
       <span ref={regua} className="s-regua" aria-hidden="true">
-        {itens.map((i) => <span key={i.para}>{i.nome}</span>)}
+        {itens.map((i, n) => <span key={n}>{i.nome}{i.itens && <Icone nome="descer" />}</span>)}
         <span>Mais <Icone nome="descer" /></span>
       </span>
     </nav>
   );
 }
 
-export function TopoDoSite({ site, itens, atual }: { site: Site; itens: ItemDoMenu[]; atual: string }) {
+export function TopoDoSite({ site, cabecalho, itens, atual }: { site: Site; cabecalho: Cabecalho; itens: ItemDoMenu[]; atual: string }) {
   const [aberto, setAberto] = useState(false);
   const { key } = useLocation();
   useEffect(() => setAberto(false), [key]);
@@ -116,20 +133,21 @@ export function TopoDoSite({ site, itens, atual }: { site: Site; itens: ItemDoMe
     document.addEventListener("keydown", tecla);
     return () => document.removeEventListener("keydown", tecla);
   }, [aberto]);
+  const botao = cabecalho.botao.texto && destino(cabecalho.botao.link, site);
   const acoes = meiosDeContato(site).filter((m) => m.nome === "WhatsApp" || m.nome === "Endereço");
   return (
     <>
-      <Faixa site={site} />
+      {cabecalho.faixa && <Faixa site={site} cabecalho={cabecalho} />}
       <header className="s-topo">
         <div className="s-largura">
           <LinkDoSite className="s-marca" to="/site"><Marca de={site} /></LinkDoSite>
           {itens.length > 0 && <MenuDeLinha itens={itens} atual={atual} />}
-          <Link className="s-botao s-botao-forte s-entrar" to="/entrar">Entrar</Link>
+          {botao && <Ir className="s-botao s-botao-forte s-entrar" para={botao}>{cabecalho.botao.texto}</Ir>}
           {itens.length > 0 && <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>}
         </div>
         {aberto && (
           <nav className="s-painel" aria-label="Menu">
-            {itens.map((i) => <LinkDoSite key={i.para} to={i.para} aria-current={atual === i.para ? "page" : undefined} onClick={() => setAberto(false)}>{i.nome}</LinkDoSite>)}
+            <ItensDoMenu itens={itens} atual={atual} aoIr={() => setAberto(false)} />
             {acoes.length > 0 && (
               <div className="s-botoes">
                 {acoes.map((m) => <a key={m.nome} className="s-botao" href={m.href} target="_blank" rel="noopener noreferrer"><Icone nome={m.icone} /> {m.nome === "Endereço" ? "Como chegar" : m.nome}</a>)}

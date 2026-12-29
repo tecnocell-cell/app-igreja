@@ -93,7 +93,7 @@ const REGRAS_DOS_SLIDES = `O slide apoia a fala, não a substitui: poucas palavr
 - A observação, a aplicação e a ilustração são rascunho do pregador. Não exponha nomes de pessoas nem casos particulares que apareçam nelas.
 
 Escolha o fundo pelo clima do slide, e mude só quando o clima mudar:
-mata (verde profundo, neutro), noite (azul escuro, oração e silêncio), alvorada (laranja e rosa, esperança e ressurreição), trigo (dourado claro, colheita e provisão), mar (azul esverdeado, confiança e travessia), vinho (vermelho escuro, cruz e ceia), pedra (cinza escuro, sofrimento e firmeza), papel (claro, ensino e listas).`;
+mata (verde profundo, neutro), noite (azul escuro, oração e silêncio), alvorada (laranja e rosa, esperança e ressurreição), trigo (dourado claro, colheita e provisão), mar (azul esverdeado, confiança e travessia), vinho (vermelho escuro, sacrifício e ceia), pedra (cinza escuro, sofrimento e firmeza), papel (claro, ensino e listas).`;
 
 const INSTRUCOES = `Você prepara os slides que a igreja vê no telão enquanto um pregador fala. Escreva em português do Brasil.
 

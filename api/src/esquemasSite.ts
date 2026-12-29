@@ -66,15 +66,44 @@ export const ordemPaginas = z.strictObject({ ids: z.array(z.uuid()).max(200) });
 
 export const TEMAS = ["assembleia", "noite", "sol", "oliveira", "classico", "tradicao", "leve", "juventude"] as const;
 const cor = z.union([z.literal(""), z.string().regex(/^#[0-9a-f]{6}$/i, "Cor inválida")]).default("");
+const itemDeMenu = z.strictObject({ texto: linha(40), link });
+/** Os blocos do rodapé. */
+const coluna = z.discriminatedUnion("tipo", [
+  z.strictObject({ tipo: z.literal("links"), titulo: linha(40), itens: z.array(itemDeMenu).max(14).default([]) }),
+  z.strictObject({ tipo: z.literal("texto"), titulo: linha(40), texto: texto(600) }),
+  z.strictObject({ tipo: z.literal("horarios"), titulo: linha(40) }),
+  z.strictObject({ tipo: z.literal("contato"), titulo: linha(40) }),
+  z.strictObject({ tipo: z.literal("noticias"), titulo: linha(40) }),
+  z.strictObject({ tipo: z.literal("eventos"), titulo: linha(40) }),
+]);
 export const aparencia = z.strictObject({
   tema: z.enum(TEMAS).default("assembleia"),
   /** Vazias, valem as cores do tema. */
   cor,
   destaque: cor,
+  /** Só vale no menu automático. */
   secoes_no_menu: z.boolean().default(true),
+  cabecalho: z.strictObject({
+    faixa: z.boolean().default(true),
+    /** Vazio, a faixa mostra o próximo culto. */
+    aviso: linha(120),
+    aviso_link: link,
+    botao: z.strictObject({ texto: linha(24), link }).default({ texto: "Entrar", link: "/entrar" }),
+  }).prefault({}),
+  /** null: o menu se monta sozinho, com as páginas marcadas "Mostrar no menu". */
+  menu: z.array(z.strictObject({ texto: linha(40), link, itens: z.array(itemDeMenu).max(12, "Use até 12 itens em cada submenu").default([]) })).max(14, "Use até 14 itens no menu").nullable().default(null),
+  /** O texto embaixo do nome da igreja. */
   rodape: texto(300),
+  frase: z.strictObject({ texto: linha(300), referencia: linha(80) }).default({ texto: "Alegrei-me quando me disseram: Vamos à casa do SENHOR.", referencia: "Salmos 122:1" }),
+  /** null: as colunas se montam sozinhas, com as páginas do menu, os horários e os contatos. */
+  colunas: z.array(coluna).max(6, "Use até 6 blocos no rodapé").nullable().default(null),
+  redes_no_rodape: z.boolean().default(true),
+  direitos: linha(160),
 });
 export type Aparencia = z.infer<typeof aparencia>;
+/** Um pedaço da aparência; o que chega é conferido junto com o que já estava guardado. */
+export const mudancaDeAparencia = z.record(z.string(), z.unknown());
 
 /** Já reduzida no aparelho. */
+export const nomeDaImagem = z.strictObject({ nome: z.string().trim().min(1, "Escreva um nome").max(120) });
 export const novaImagem = z.strictObject({ nome: linha(120), dados: z.string().max(900_000, "A imagem ficou grande demais").regex(/^[A-Za-z0-9+/=]+$/) });

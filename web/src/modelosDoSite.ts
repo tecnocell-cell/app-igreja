@@ -95,3 +95,24 @@ export function arrumarLink(digitado: string) {
 }
 export const linkValido = (v: string) =>
   v === "" || /^(?:https:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:\+?[\d-]+|\/site(?:\/[a-z0-9-]+){0,2}(?:#[a-z]+)?|\/entrar|mapa|whatsapp)$/i.test(v);
+
+export type LugarDaImagem = "imagem_texto" | "galeria" | "capa";
+export interface ImagemParaPor { id: string; lugar: LugarDaImagem }
+/** Põe na página a foto escolhida na tela de imagens. Devolve também o bloco que mudou, para o editor abrir nele. */
+export function porImagem(c: ConteudoDoSite, inicio: boolean, { id, lugar }: ImagemParaPor): { conteudo: ConteudoDoSite; bloco?: string } {
+  const foto = { id, descricao: "" };
+  const trocar = (b: BlocoDoSite) => ({ conteudo: { ...c, blocos: c.blocos.map((x) => (x.id === b.id ? b : x)) }, bloco: b.id });
+  if (lugar === "capa") {
+    const capa = c.blocos.find((b) => b.tipo === "capa");
+    if (capa) return trocar({ ...capa, imagem: foto });
+    if (!inicio) return { conteudo: { ...c, capa: foto } };
+    const nova = { ...novoBloco("capa"), imagem: foto } as BlocoDoSite;
+    return { conteudo: { ...c, blocos: [nova, ...c.blocos] }, bloco: nova.id };
+  }
+  if (lugar === "galeria") {
+    const galeria = c.blocos.find((b) => b.tipo === "galeria" && b.imagens.length < 40);
+    if (galeria?.tipo === "galeria") return trocar({ ...galeria, imagens: [...galeria.imagens, foto] });
+  }
+  const novo = { ...novoBloco(lugar), ...(lugar === "galeria" ? { imagens: [foto] } : { imagem: foto }) } as BlocoDoSite;
+  return { conteudo: { ...c, blocos: [...c.blocos, novo] }, bloco: novo.id };
+}

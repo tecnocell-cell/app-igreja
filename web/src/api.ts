@@ -515,6 +515,8 @@ export interface Site extends DadosSite {
   no_ar: string[];
   secoes: ("cultos" | "agenda" | "contato" | "contribua")[];
   noticias: NoticiaResumo[];
+  /** Quem abriu pode editar o site. */
+  edita?: boolean;
 }
 
 // ── CMS do site ─────────────────────────────────────────────────────────────
@@ -525,8 +527,22 @@ export interface Aparencia {
   cor: string;
   destaque: string;
   secoes_no_menu: boolean;
+  cabecalho: { faixa: boolean; aviso: string; aviso_link: string; botao: BotaoDoSite };
+  /** null: o menu se monta sozinho. */
+  menu: ItemDoMenuDoSite[] | null;
   rodape: string;
+  frase: { texto: string; referencia: string };
+  /** null: o rodapé se monta sozinho. */
+  colunas: ColunaDoRodape[] | null;
+  redes_no_rodape: boolean;
+  direitos: string;
 }
+export interface ItemDoMenuDoSite extends BotaoDoSite { itens: BotaoDoSite[] }
+export type ColunaDoRodape = { titulo: string } & (
+  | { tipo: "links"; itens: BotaoDoSite[] }
+  | { tipo: "texto"; texto: string }
+  | { tipo: "horarios" | "contato" | "noticias" | "eventos" }
+);
 export interface ImagemUsada { id: string; descricao: string }
 export interface BotaoDoSite { texto: string; link: string }
 export interface CartaoDoSite { titulo: string; texto: string; imagem: ImagemUsada | null; link: string }
@@ -565,7 +581,7 @@ export interface PaginaNaLista {
   atualizado_em: string;
 }
 export type PaginaAberta = PaginaNaLista & { rascunho: ConteudoDoSite; publicado: ConteudoDoSite | null };
-export interface ImagemDoSite { id: string; nome: string; tamanho: number; criado_em: string; em_uso: boolean }
+export interface ImagemDoSite { id: string; nome: string; tamanho: number; criado_em: string; paginas: { id: string; titulo: string }[] }
 export interface Departamento {
   id: string;
   nome: string;
@@ -727,7 +743,8 @@ export const api = {
   tirarPaginaDoAr: (id: string) => chamar<void>("POST", `/igreja/paginas/${id}/tirar-do-ar`),
   excluirPagina: (id: string) => chamar<void>("DELETE", `/igreja/paginas/${id}`),
   ordenarPaginas: (ids: string[]) => chamar<void>("PUT", "/igreja/paginas/ordem", { ids }),
-  salvarAparencia: (dados: Aparencia) => chamar<void>("PUT", "/igreja/aparencia", dados),
+  salvarAparencia: (dados: Partial<Aparencia>) => chamar<void>("PUT", "/igreja/aparencia", dados),
+  renomearImagem: (id: string, nome: string) => chamar<void>("PUT", `/igreja/imagens/${id}`, { nome }),
   imagensDoSite: (signal?: AbortSignal) => chamar<ImagemDoSite[]>("GET", "/igreja/imagens", undefined, { signal }),
   enviarImagem: (nome: string, dados: string) => chamar<{ id: string }>("POST", "/igreja/imagens", { nome, dados }, { prazo: 60_000 }),
   excluirImagem: (id: string) => chamar<void>("DELETE", `/igreja/imagens/${id}`),

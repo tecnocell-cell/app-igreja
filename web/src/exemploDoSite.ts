@@ -1,3 +1,4 @@
+import { completar } from "./molduraDoSite";
 import type { BlocoDo, BotaoDoSite, CartaoDoSite, ImagemUsada, PaginaPublica, Site, TipoDeBloco, TipoDePagina } from "./api";
 
 /*
@@ -13,7 +14,7 @@ const F = {
   noite: foto("fundos/noite", "Céu estrelado sobre as montanhas"),
   pedra: foto("fundos/pedra", "Luz entre as nuvens sobre as montanhas"),
   trigo: foto("fundos/trigo", "Um campo de trigo maduro"),
-  vinho: foto("fundos/vinho", "Três cruzes no alto de um monte ao entardecer"),
+  acolhida: foto("fundos/acolhida", "Famílias chegando a um templo de portas abertas"),
   biblia: foto("gravuras/capa", "Uma Bíblia aberta sobre a mesa"),
 };
 
@@ -56,7 +57,7 @@ export const PAGINAS_DO_EXEMPLO = [
     bloco("capa", { rotulo: "A paz do Senhor", titulo: "Uma *casa de oração* para a sua família", texto: "", imagem: F.biblia, alinhamento: "esquerda", botoes: [VISITA, { texto: "Como chegar", link: "mapa" }] }),
     bloco("horarios", { rotulo: "Venha adorar a Deus", titulo: "Horários dos cultos", fundo: "alternado" }),
     bloco("imagem_texto", {
-      rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: F.vinho, lado: "esquerda",
+      rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: F.acolhida, lado: "esquerda",
       texto: "Oramos, louvamos com a Harpa Cristã, estudamos a Bíblia e anunciamos o Evangelho.\n\nVocê não precisa ser membro nem conhecer alguém para participar. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
       botoes: [{ texto: "Conheça a igreja", link: "/site/quem-somos" }],
     }),
@@ -102,7 +103,7 @@ export const PAGINAS_DO_EXEMPLO = [
         cartao("Jovens", "Sábados, às 19h. Louvor, estudo e comunhão.", F.noite),
         cartao("Círculo de Oração", "Terças, às 15h. Oração pelas famílias e por quem pede.", F.alvorada),
         cartao("Escola Bíblica", "Domingos, às 9h. Classes para todas as idades.", F.biblia),
-        cartao("Missões", "Apoio a missionários e visitas todo mês.", F.vinho),
+        cartao("Missões", "Apoio a missionários e visitas todo mês.", F.mata),
       ],
     }),
     bloco("chamada", { titulo: "Quer participar?", fundo: "cor", texto: "Conte para a gente em que você gostaria de servir ou aprender.", botoes: [WHATSAPP] }),
@@ -135,7 +136,7 @@ export const PAGINAS_DO_EXEMPLO = [
     bloco("texto", { titulo: "Para onde vai a oferta", texto: "- Manutenção do templo\n- Cestas de alimentos para as famílias do bairro\n- Apoio a missionários" }),
   ]),
   pagina("pagina", "fotos", "Fotos", "Aqui entram as fotos dos cultos, dos batismos e dos encontros.", null, [
-    bloco("galeria", { imagens: [F.alvorada, F.biblia, F.vinho, F.mar, F.mata] }),
+    bloco("galeria", { imagens: [F.alvorada, F.biblia, F.acolhida, F.mar, F.mata] }),
   ]),
 ];
 
@@ -163,7 +164,7 @@ export const SITE_DE_EXEMPLO: Site = {
     { titulo: "Vigília de oração", texto: "Uma noite para orar pela cidade.", inicio: proximo(5, 2, 22), local: "Templo sede", onde: "" },
     { titulo: "Encontro de jovens", texto: "A primeira das três noites. Entrada gratuita.", inicio: proximo(5, 4, 19, 30), local: "Templo sede", onde: "" },
   ],
-  aparencia: { tema: "assembleia", cor: "", destaque: "", secoes_no_menu: true, rodape: "Venha nos visitar. Será uma alegria receber você." },
+  aparencia: completar({ tema: "assembleia", cor: "", destaque: "", secoes_no_menu: true }),
   menu: paginas.map(({ slug, titulo }) => ({ slug, titulo })),
   no_ar: paginas.map((p) => p.slug),
   secoes: ["cultos", "agenda", "contato"],

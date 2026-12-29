@@ -67,9 +67,11 @@ const GRUPOS: GrupoDoMenu[] = [
   {
     id: "site", titulo: "Site da igreja", icone: "computador", itens: [
       { para: "/administracao/site", nome: "Páginas", icone: "lista", pode: presidente },
+      { para: "/administracao/site/cabecalho", nome: "Cabeçalho e menu", icone: "menu", pode: presidente },
+      { para: "/administracao/site/rodape", nome: "Rodapé", icone: "ajustes", pode: presidente },
       { para: "/administracao/site/noticias", nome: "Notícias", icone: "noticia", pode: presidente },
       { para: "/administracao/site/imagens", nome: "Imagens", icone: "imagem", pode: presidente },
-      { para: "/administracao/site/aparencia", nome: "Aparência", icone: "pincel", pode: presidente },
+      { para: "/administracao/site/aparencia", nome: "Tema e cores", icone: "pincel", pode: presidente },
       { para: "/administracao/site/dados", nome: "Horários e contatos", icone: "relogio", pode: presidente },
     ],
   },

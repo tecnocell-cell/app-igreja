@@ -102,9 +102,10 @@ export function comCabecalho(html: string, c: { titulo: string; resumo: string; 
     .replace(/<title>[^<]*<\/title>/, () => `${marcas}\n    <title>${escapar(c.titulo)}</title>`);
 }
 
+// O id não importa aqui: a regra só olha as funções.
+export const cuidaDoSite = (vinculo: Vinculo | null | undefined) => !!vinculo && acessoDe("", vinculo).administra;
 export function soAdmin(vinculo: Vinculo | null | undefined) {
-  // O id não importa aqui: a regra só olha as funções.
-  if (!vinculo || !acessoDe("", vinculo).administra) throw new ErroHttp(403, "Só o pastor presidente muda o site.");
+  if (!vinculo || !cuidaDoSite(vinculo)) throw new ErroHttp(403, "Só o pastor presidente muda o site.");
   return vinculo.igreja.id;
 }
 

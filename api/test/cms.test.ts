@@ -119,6 +119,19 @@ test("igreja que só tinha a página inicial, da versão antiga, recebe as outra
   await db.query("INSERT INTO site_paginas SELECT * FROM guardadas");
 });
 
+test("a foto antiga com cruzes sai de todas as páginas, até das que a igreja editou", async () => {
+  const [{ id }] = await db.query<{ id: string }>("SELECT id FROM site_imagens WHERE nome = 'Templo com famílias chegando'") as [{ id: string }];
+  await db.query("UPDATE site_imagens SET nome = 'Fundo vinho' WHERE id = $1", [id]);
+  await db.query(`UPDATE site_paginas SET rascunho = jsonb_set(rascunho, '{capa}', $1::jsonb), atualizado_em = now() + interval '1 hour' WHERE slug = 'quem-somos'`, [JSON.stringify({ id, descricao: "Três cruzes no alto de um monte ao entardecer" })]);
+  await db.query("UPDATE igrejas SET site_versao = 4");
+  await prepararSites(db, pasta);
+  const [{ n }] = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM site_paginas WHERE strpos(coalesce(rascunho::text, '') || coalesce(publicado::text, ''), $1) > 0 OR rascunho::text LIKE '%Três cruzes%'", [id]) as [{ n: number }];
+  assert.equal(n, 0);
+  const [{ capa }] = await db.query<{ capa: { id: string; descricao: string } }>("SELECT rascunho->'capa' AS capa FROM site_paginas WHERE slug = 'quem-somos'") as [{ capa: { id: string; descricao: string } }];
+  const fotos = await db.query<{ id: string }>("SELECT id FROM site_imagens WHERE nome IN ('Templo com famílias chegando', 'Fundo entardecer', 'Fundo vinho')");
+  assert.deepEqual([fotos.length, fotos[0]!.id, capa.descricao], [1, capa.id, "Famílias chegando a um templo de portas abertas"]);
+});
+
 test("a página inicial não some; as outras podem ser apagadas e não voltam sozinhas", async () => {
   const lista = (await chamar("GET", "/igreja/paginas")).corpo;
   assert.equal((await chamar("DELETE", `/igreja/paginas/${lista[0].id}`)).status, 400);
@@ -201,7 +214,9 @@ test("imagens: só de verdade, públicas pelo endereço, e a que está em uso n�
   assert.equal(r.headers.get("content-type"), "image/png");
   assert.match(r.headers.get("cache-control")!, /immutable/);
   const pagina = (await chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "Fotos", capa: { id, descricao: "Templo" } } })).corpo.id;
-  assert.equal((await chamar("GET", "/igreja/imagens")).corpo[0].em_uso, true);
+  assert.deepEqual((await chamar("GET", "/igreja/imagens")).corpo[0].paginas, [{ id: pagina, titulo: "Fotos" }]);
+  assert.equal((await chamar("PUT", `/igreja/imagens/${id}`, { nome: " Fachada " })).status, 204);
+  assert.equal((await chamar("GET", "/igreja/imagens")).corpo[0].nome, "Fachada");
   assert.equal((await chamar("DELETE", `/igreja/imagens/${id}`)).status, 409);
   await chamar("DELETE", `/igreja/paginas/${pagina}`);
   assert.equal((await chamar("DELETE", `/igreja/imagens/${id}`)).status, 204);
@@ -228,6 +243,24 @@ test("aparência: tema e cores chegam ao visitante", async () => {
   assert.deepEqual([aparencia.tema, aparencia.cor, aparencia.destaque, aparencia.secoes_no_menu], ["sol", "#112233", "", true]);
   assert.equal((await chamar("PUT", "/igreja/aparencia", { tema: "outro" })).status, 400);
   assert.equal((await chamar("PUT", "/igreja/aparencia", { cor: "red;}" })).status, 400);
+});
+
+test("cabeçalho, menu e rodapé: cada tela salva a sua parte, e o endereço novo de uma página vai junto", async () => {
+  const { id } = (await chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "Coral" } })).corpo;
+  const menu = [{ texto: "A igreja", link: "", itens: [{ texto: "Coral", link: "/site/coral" }] }];
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { menu, cabecalho: { aviso: "Congresso", botao: { texto: "Contribua", link: "/site/contribua" } } })).status, 204);
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { colunas: [{ tipo: "texto", titulo: "Sede", texto: "Centro" }, { tipo: "links", titulo: "Links", itens: [{ texto: "Coral", link: "/site/coral" }] }] })).status, 204);
+  await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: { titulo: "Coral" }, slug: "coral-jovem", publicar: true });
+  const { aparencia, edita } = (await visitante("/site")).corpo;
+  assert.deepEqual([aparencia.tema, aparencia.cabecalho.faixa, aparencia.cabecalho.aviso, aparencia.cabecalho.botao.texto], ["sol", true, "Congresso", "Contribua"]);
+  assert.equal(aparencia.menu[0].itens[0].link, "/site/coral-jovem");
+  assert.equal(aparencia.colunas[1].itens[0].link, "/site/coral-jovem");
+  assert.deepEqual([edita, (await chamar("GET", "/site")).corpo.edita, (await chamar("GET", "/site", undefined, membro)).corpo.edita], [false, true, false]);
+  for (const errada of [{ menu: [{ texto: "x", link: "javascript:alert(1)" }] }, { colunas: [{ tipo: "html", titulo: "" }] }, { outra: 1 }]) {
+    assert.equal((await chamar("PUT", "/igreja/aparencia", errada)).status, 400);
+  }
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { menu: null }, membro)).status, 403);
+  assert.equal((await chamar("PUT", "/igreja/aparencia", { menu: null, colunas: null, cabecalho: {} })).status, 204);
 });
 
 test("quem compartilha o link vê o título e o resumo da página, sem HTML injetado", async () => {

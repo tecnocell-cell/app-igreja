@@ -6,6 +6,47 @@ import { Emblema, recarregarSite } from "./Site";
 
 const DIAS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 
+/** O logotipo vale para o site e para o app. É salvo assim que a imagem é escolhida. */
+export function CampoLogo({ site }: { site: Site }) {
+  const [logo, setLogo] = useState(false);
+  const [erro, setErro] = useState("");
+  async function trocarLogo(arquivo: File | null | undefined) {
+    if (!arquivo) return;
+    setLogo(true);
+    setErro("");
+    try {
+      await api.salvarLogo(await reduzirImagem(arquivo, 512, 250_000));
+      recarregarSite();
+    } catch (e) {
+      setErro(textoDoErro(e));
+    } finally {
+      setLogo(false);
+    }
+  }
+
+  return (
+    <fieldset className="grupo">
+      <legend>Logotipo</legend>
+      <div className="logo-atual">
+        <Emblema site={site} nome={site.nome} />
+        <div className="dialogo-acoes inicio">
+          <label className="botao arquivo">
+            {logo ? "Enviando…" : site.logo ? "Trocar imagem" : "Enviar imagem"}
+            <input type="file" accept="image/png,image/jpeg,image/webp" disabled={logo} onChange={(e) => void trocarLogo(e.target.files?.[0])} />
+          </label>
+          {site.logo && (
+            <button type="button" className="botao" disabled={logo} onClick={() => void api.salvarLogo(null).then(recarregarSite, (e) => setErro(textoDoErro(e)))}>
+              Tirar
+            </button>
+          )}
+        </div>
+      </div>
+      <p className="discreto miudo">Sem imagem, aparecem as iniciais do nome. Trocar já muda o site. O nome da igreja muda em Administração, Dados da igreja.</p>
+      {erro && <p className="estado-erro" role="alert">{erro}</p>}
+    </fieldset>
+  );
+}
+
 /** Logotipo, apresentação, horários e contatos: valem para todas as páginas e temas. */
 export function FormularioDados({ site }: { site: Site }) {
   const id = useId();
@@ -22,24 +63,9 @@ export function FormularioDados({ site }: { site: Site }) {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [salvo, setSalvo] = useState(false);
-  const [logo, setLogo] = useState(false);
   const mudar = (campo: keyof DadosSite) => (e: { target: { value: string } }) => setDados({ ...dados, [campo]: e.target.value });
   const mudarHorario = (i: number, h: Partial<Horario>) =>
     setDados({ ...dados, horarios: dados.horarios.map((x, j) => (j === i ? { ...x, ...h } : x)) });
-
-  async function trocarLogo(arquivo: File | null | undefined) {
-    if (!arquivo) return;
-    setLogo(true);
-    setErro("");
-    try {
-      await api.salvarLogo(await reduzirImagem(arquivo, 512, 250_000));
-      recarregarSite();
-    } catch (e) {
-      setErro(textoDoErro(e));
-    } finally {
-      setLogo(false);
-    }
-  }
 
   async function salvar(evento: FormEvent) {
     evento.preventDefault();
@@ -59,24 +85,7 @@ export function FormularioDados({ site }: { site: Site }) {
 
   return (
       <form className="formulario formulario-site" onChange={() => setSalvo(false)} onSubmit={(e) => void salvar(e)}>
-        <fieldset className="grupo">
-          <legend>Logotipo</legend>
-          <div className="logo-atual">
-            <Emblema site={site} nome={site.nome} />
-            <div className="dialogo-acoes inicio">
-              <label className="botao arquivo">
-                {logo ? "Enviando…" : site.logo ? "Trocar imagem" : "Enviar imagem"}
-                <input type="file" accept="image/png,image/jpeg,image/webp" disabled={logo} onChange={(e) => void trocarLogo(e.target.files?.[0])} />
-              </label>
-              {site.logo && (
-                <button type="button" className="botao" disabled={logo} onClick={() => void api.salvarLogo(null).then(recarregarSite, (e) => setErro(textoDoErro(e)))}>
-                  Tirar
-                </button>
-              )}
-            </div>
-          </div>
-          <p className="discreto miudo">Sem imagem, aparecem as iniciais do nome. O nome da igreja muda em Administração, Dados da igreja.</p>
-        </fieldset>
+        <CampoLogo site={site} />
 
         <div>
           <label htmlFor={`${id}-apresentacao`}>Apresentação</label>

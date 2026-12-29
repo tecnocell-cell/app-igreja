@@ -2,6 +2,7 @@
 
 Uso: python scripts/gerar-cenarios.py   (precisa de numpy, scipy e pillow)
 """
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -157,18 +158,13 @@ def mar(r):
 
 
 def vinho(r):
-    i = degrade((0, "#22050d"), (0.45, "#6a1526"), (0.66, "#c24a35"), (1, "#240509"))
-    i = nuvens(i, r, "#1b040a", 0.4, 0.75, (7, 4), 1 - suave(0.45, 0.7, Y))
+    i = degrade((0, "#3d0b1c"), (0.4, "#8a1f35"), (0.66, "#e0704a"), (1, "#5a1420"))
+    i = nuvens(i, r, "#5c1228", 0.45, 0.5, (7, 4), 1 - suave(0.4, 0.66, Y))
     i = nuvens(i, r, "#e0704a", 0.6, 0.4, (14, 3), np.exp(-((Y - 0.56) / 0.1) ** 2))
     i = brilho(i, 0.5, 0.68, 0.22, "#ffb98a", 0.75)
     i = serra(i, r, 0.74, 0.07, 3, "#4d1018", "#8c2a28", 0.4)
-    colina = 0.8 + 0.6 * (X - 0.5) ** 2
-    i = misturar(i, cor("#160306"), np.clip((Y - colina) * A / 1.5, 0, 1))
-    for cx, h, g in ((0.5, 0.21, 5), (0.435, 0.14, 3.6), (0.565, 0.14, 3.6)):
-        pe = 0.805 + 0.6 * (cx - 0.5) ** 2
-        haste = (np.abs(xx - cx * L) < g) & (Y > pe - h) & (Y < pe)
-        braco = (np.abs(yy - (pe - h * 0.7) * A) < g) & (np.abs(xx - cx * L) < h * A * 0.27)
-        i = misturar(i, cor("#160306"), gaussian_filter((haste | braco).astype(float), 0.7))
+    i = serra(i, r, 0.84, 0.1, 3, "#3d0d17", "#6f1f24", 0.4)
+    i = serra(i, r, 0.95, 0.1, 4, "#26070e", "#4a141b", 0.3)
     return i
 
 
@@ -188,7 +184,10 @@ def papel(r):
 
 
 DESTINO.mkdir(parents=True, exist_ok=True)
+so = set(sys.argv[1:])  # "gerar-cenarios.py vinho" refaz só um
 for semente, desenho in enumerate((mata, noite, alvorada, trigo, mar, vinho, pedra, papel), 11):
+    if so and desenho.__name__ not in so:
+        continue
     rng = np.random.default_rng(semente)
     imagem = desenho(rng)
     # O grão esconde as faixas que o degradê mostraria num projetor.

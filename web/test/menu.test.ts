@@ -23,7 +23,7 @@ const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
 const IGREJA = ["/mural", "/departamentos", "/contribuicoes"];
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
 const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/pessoas/relatorios"];
-const SITE = ["site", "site/noticias", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
+const SITE = ["site", "site/cabecalho", "site/rodape", "site/noticias", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
 const ADMINISTRACAO = ["congregacoes", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
 const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;
 

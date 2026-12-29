@@ -1,9 +1,11 @@
 import { use, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
+import { api, ErroApi, textoDoErro, type Aparencia, type ColunaDoRodape, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
-import { BaseDoSite, CartoesDeNoticias, horaCurta, LinkDoSite, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite, Trilha } from "./SiteBlocos";
+import { BaseDoSite, CartoesDeNoticias, dataLonga, horaCurta, Ir, LinkDoSite, meiosDeContato, PaginaDoSite, Trilha } from "./SiteBlocos";
 import { useEntradas } from "./entradas";
+import { BarraDeEdicao } from "./BarraDeEdicao";
+import { colunasAutomaticas, completar, linksDaColuna, menuDoSite } from "./molduraDoSite";
 import { coresDoSite } from "./temas";
 import { TopoDoSite } from "./TopoDoSite";
 
@@ -16,7 +18,7 @@ const ouvintes = new Set<() => void>();
 function buscar() {
   pedido ??= api.site().then(
     (s) => {
-      atual = s;
+      atual = { ...s, aparencia: completar(s.aparencia) };
       ouvintes.forEach((avisar) => avisar());
     },
     () => {
@@ -80,41 +82,68 @@ export function Marca({ nome, className, de }: { nome?: string; className?: stri
   );
 }
 
-/** O rodapé repete o que o visitante mais procura: onde fica, quando tem culto e como falar com a igreja. */
-function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: { para: string; nome: string }[] }) {
-  const meios = meiosDeContato(site);
-  const redes = meios.filter((m) => m.rede);
-  const contatos = meios.filter((m) => !m.rede);
+/** Um bloco do rodapé. Os de horários, contatos, notícias e eventos somem enquanto não há o que mostrar. */
+function Coluna({ c, site }: { c: ColunaDoRodape; site: Site }) {
+  switch (c.tipo) {
+    case "links": {
+      const links = linksDaColuna(c.itens, site);
+      return links.length ? <nav aria-label={`Rodapé: ${c.titulo || "links"}`}>{c.titulo && <h2>{c.titulo}</h2>}<ul>{links.map((l, i) => <li key={i}><Ir para={l.para}>{l.nome}</Ir></li>)}</ul></nav> : null;
+    }
+    case "texto": return c.titulo || c.texto ? <div>{c.titulo && <h2>{c.titulo}</h2>}<p className="s-rodape-livre">{c.texto}</p></div> : null;
+    case "horarios": return site.horarios.length ? (
+      <div>
+        {c.titulo && <h2>{c.titulo}</h2>}
+        <ul className="s-rodape-horarios">{site.horarios.slice(0, 6).map((h, i) => <li key={i}><span>{h.dia}{h.nome && <small>{h.nome}</small>}</span><strong>{horaCurta(h.hora)}</strong></li>)}</ul>
+      </div>
+    ) : null;
+    case "contato": {
+      const contatos = meiosDeContato(site).filter((m) => !m.rede);
+      return contatos.length ? (
+        <div>
+          {c.titulo && <h2>{c.titulo}</h2>}
+          <ul className="s-rodape-contatos">{contatos.map((m) => <li key={m.nome}><a href={m.href} target="_blank" rel="noopener noreferrer"><Icone nome={m.icone} />{m.texto}</a></li>)}</ul>
+        </div>
+      ) : null;
+    }
+    case "noticias": return site.noticias.length ? (
+      <div>
+        {c.titulo && <h2>{c.titulo}</h2>}
+        <ul>{site.noticias.slice(0, 3).map((n) => <li key={n.slug}><LinkDoSite to={`/site/noticias/${n.slug}`}>{n.titulo}</LinkDoSite><small>{dataLonga.format(new Date(n.publicado_em))}</small></li>)}</ul>
+      </div>
+    ) : null;
+    case "eventos": return site.eventos.length ? (
+      <div>
+        {c.titulo && <h2>{c.titulo}</h2>}
+        <ul>{site.eventos.slice(0, 3).map((e, i) => <li key={i}>{e.titulo}<small>{dataLonga.format(new Date(e.inicio))}</small></li>)}</ul>
+      </div>
+    ) : null;
+  }
+}
+
+/** O rodapé: a marca e uma frase em cima, os blocos no meio e, embaixo, as redes e a entrada dos membros. */
+function Rodape({ site, aparencia: a }: { site: Site; aparencia: Aparencia }) {
+  const texto = a.rodape || site.apresentacao || "Venha nos visitar. Será uma alegria receber você.";
+  const redes = a.redes_no_rodape ? meiosDeContato(site).filter((m) => m.rede) : [];
   return (
     <footer className="s-rodape">
-      <div className="s-largura s-rodape-colunas">
-        <div className="s-rodape-igreja">
-          <Marca de={site} />
-          {texto && <p className="s-rodape-texto">{texto}</p>}
+      <div className="s-largura">
+        <div className="s-rodape-topo">
+          <div>
+            <LinkDoSite className="s-rodape-marca" to="/site"><Marca de={site} /></LinkDoSite>
+            <p className="s-rodape-texto">{texto}</p>
+          </div>
+          {a.frase.texto && <blockquote>“{a.frase.texto}”{a.frase.referencia && <cite>{a.frase.referencia}</cite>}</blockquote>}
+        </div>
+        <div className="s-rodape-colunas">{(a.colunas ?? colunasAutomaticas(site, a)).map((c, i) => <Coluna key={i} c={c} site={site} />)}</div>
+        <div className="s-rodape-fim">
+          <p>© {new Date().getFullYear()} {site.nome}. {a.direitos || "Todos os direitos reservados."}</p>
           {redes.length > 0 && (
             <ul className="s-redes">
               {redes.map((r) => <li key={r.nome}><a href={r.href} aria-label={r.nome} title={r.nome} target="_blank" rel="noopener noreferrer"><Icone nome={r.icone} /></a></li>)}
             </ul>
           )}
+          <Link className="s-rodape-membros" to="/entrar"><Icone nome="pessoas" /> Área de membros</Link>
         </div>
-        <div>
-          <h2>Cultos</h2>
-          <ul>{!site.horarios.length && <li>Horários em breve</li>}{site.horarios.slice(0, 6).map((h, i) => <li key={i}>{h.dia}, {horaCurta(h.hora)}{h.nome && <span className="s-rodape-nota">{h.nome}</span>}</li>)}</ul>
-        </div>
-        <div>
-          <h2>Contato</h2>
-          <ul>{!contatos.length && <li>Contatos em breve</li>}{contatos.map((c) => <li key={c.nome}><a href={c.href} target="_blank" rel="noopener noreferrer">{c.texto}</a></li>)}</ul>
-        </div>
-        {paginas.length > 0 && (
-          <nav aria-label="Rodapé">
-            <h2>Neste site</h2>
-            <ul>{paginas.map((p) => <li key={p.para}><LinkDoSite to={p.para}>{p.nome}</LinkDoSite></li>)}</ul>
-          </nav>
-        )}
-      </div>
-      <div className="s-largura s-rodape-fim">
-        <p>© {new Date().getFullYear()} {site.nome}</p>
-        <Link to="/entrar">Área de membros</Link>
       </div>
     </footer>
   );
@@ -124,20 +153,12 @@ function Rodape({ site, texto, paginas }: { site: Site; texto: string; paginas: 
 export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { site: Site; aparencia?: Aparencia; children: ReactNode }) {
   const base = use(BaseDoSite);
   const pathname = useLocation().pathname.replace(base, "/site").replace(/^\/$/, "/site");
-  // Na ordem em que o visitante procura; o que não cabe na linha vai para "Mais".
-  const secoes = aparencia.secoes_no_menu ? site.secoes.map((s) => ({ para: `/site#${s}`, nome: NOMES_DAS_SECOES[s] as string })) : [];
-  const itens = [
-    ...site.menu.map((p) => ({ para: `/site/${p.slug}`, nome: p.titulo })),
-    ...(site.noticias.length ? [{ para: "/site/noticias", nome: "Notícias" }] : []),
-    ...secoes.filter((s) => s.para === "/site#contato"),
-    ...secoes.filter((s) => s.para !== "/site#contato"),
-  ];
   return (
     <div className="site" data-tema={aparencia.tema} style={coresDoSite(aparencia) as CSSProperties}>
       <div className="s-tudo">
-        <TopoDoSite site={site} itens={itens} atual={pathname} />
+        <TopoDoSite site={site} cabecalho={aparencia.cabecalho} itens={menuDoSite(site, aparencia)} atual={pathname} />
         <main>{children}</main>
-        <Rodape site={site} texto={aparencia.rodape || site.apresentacao || "Venha nos visitar. Será uma alegria receber você."} paginas={[{ para: "/site", nome: "Início" }, ...itens]} />
+        <Rodape site={site} aparencia={aparencia} />
       </div>
     </div>
   );
@@ -182,11 +203,14 @@ export function SiteIgreja() {
     );
   }
   return (
+    <>
     <MolduraDoSite site={site}>
       {parte === "noticias" && !noticia
         ? <ListaDeNoticias />
         : <PaginaAberta key={pathname} site={site} tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
     </MolduraDoSite>
+    {site.edita && <BarraDeEdicao tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
+    </>
   );
 }
 
