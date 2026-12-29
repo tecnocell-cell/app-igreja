@@ -66,7 +66,7 @@ test("endereço a partir do título", () => {
 
 test("o site já nasce pronto com a igreja, sem ninguém abrir o painel, e uma vez só", async () => {
   assert.deepEqual((await visitante("/site/inicio")).corpo.blocos.map((b: { tipo: string }) => b.tipo),
-    ["capa", "horarios", "imagem_texto", "eventos", "cartoes", "versiculo", "noticias", "contato"]);
+    ["capa", "horarios", "imagem_texto", "cartoes", "eventos", "cartoes", "versiculo", "noticias", "contato"]);
   // Duas telas abertas juntas não criam nada em dobro.
   const [{ corpo: lista }] = await Promise.all([chamar("GET", "/igreja/paginas"), chamar("GET", "/igreja/paginas")]);
   type Linha = { id: string; tipo: string; slug: string; no_ar: boolean };
@@ -222,7 +222,7 @@ test("contribuição só entra no menu do site depois de preenchida", async () =
 });
 
 test("aparência: tema e cores chegam ao visitante", async () => {
-  assert.equal((await visitante("/site")).corpo.aparencia.tema, "noite");
+  assert.equal((await visitante("/site")).corpo.aparencia.tema, "assembleia");
   assert.equal((await chamar("PUT", "/igreja/aparencia", { tema: "sol", cor: "#112233" })).status, 204);
   const { aparencia } = (await visitante("/site")).corpo;
   assert.deepEqual([aparencia.tema, aparencia.cor, aparencia.destaque, aparencia.secoes_no_menu], ["sol", "#112233", "", true]);

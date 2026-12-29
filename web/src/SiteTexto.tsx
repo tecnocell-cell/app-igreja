@@ -52,14 +52,39 @@ const mostrar = (trechos: Trecho[]): ReactNode =>
         : semQuebra(t.texto),
   );
 
+/** Três ou mais subtítulos, todos perguntas: cada resposta abre ao tocar. */
+export function separarPerguntas(partes: Parte[]) {
+  const perguntas: { pergunta: Parte; resposta: Parte[] }[] = [];
+  for (const p of partes) {
+    if (p.tipo === "subtitulo") perguntas.push({ pergunta: p, resposta: [] });
+    else if (perguntas.length) perguntas.at(-1)!.resposta.push(p);
+    else return undefined;
+  }
+  const certas = perguntas.every((x) => x.resposta.length && x.pergunta.linhas[0]!.at(-1)?.texto.trim().endsWith("?"));
+  return perguntas.length >= 3 && certas ? perguntas : undefined;
+}
+
 export function SiteTexto({ texto }: { texto: string }) {
+  const partes = separarPartes(texto);
+  const perguntas = separarPerguntas(partes);
+  if (perguntas) {
+    return (
+      <div className="s-texto s-perguntas">
+        {perguntas.map((x, i) => <details key={i} open={!i}><summary>{mostrar(x.pergunta.linhas[0]!)}</summary><Partes partes={x.resposta} /></details>)}
+      </div>
+    );
+  }
+  return <div className="s-texto"><Partes partes={partes} /></div>;
+}
+
+function Partes({ partes }: { partes: Parte[] }) {
   return (
-    <div className="s-texto">
-      {separarPartes(texto).map((p, i) =>
+    <>
+      {partes.map((p, i) =>
         p.tipo === "subtitulo" ? <h3 key={i}>{mostrar(p.linhas[0]!)}</h3>
           : p.tipo === "lista" ? <ul key={i}>{p.linhas.map((l, j) => <li key={j}>{mostrar(l)}</li>)}</ul>
             : <p key={i}>{p.linhas.map((l, j) => <span key={j}>{j > 0 && <br />}{mostrar(l)}</span>)}</p>,
       )}
-    </div>
+    </>
   );
 }

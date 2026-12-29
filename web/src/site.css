@@ -151,6 +151,16 @@
 .s-texto ul { display: grid; gap: 0.75em; padding-left: 1.2em; list-style: disc; }
 .s-texto li::marker { color: var(--mata); }
 .s-texto a { color: var(--mata); font-weight: 700; text-underline-offset: 0.2em; }
+.s-perguntas { gap: 0; }
+.s-perguntas details { border-top: 1px solid var(--linha); }
+.s-perguntas details:last-child { border-bottom: 1px solid var(--linha); }
+.s-perguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font: var(--s-peso) 1.1875rem/1.35 var(--s-titulo); cursor: pointer; list-style: none; }
+.s-perguntas summary::-webkit-details-marker { display: none; }
+.s-perguntas summary::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.25s; }
+.s-perguntas [open] > summary::after { margin-top: 0.3rem; rotate: 225deg; }
+.s-perguntas summary:focus-visible { outline: 3px solid var(--mata); outline-offset: 3px; }
+.s-perguntas details > :not(summary) { padding-bottom: 1.1rem; }
+.s-trilha { display: none; }
 .s-dupla { display: grid; gap: 2rem; align-items: center; }
 .s-dupla .s-cabeca { margin-bottom: 1.25rem; }
 .s-dupla > img { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--s-canto); object-fit: cover; }
@@ -265,6 +275,113 @@ dialog.s-ampliada { width: fit-content; max-width: calc(100vw - 2rem); padding: 
 .s-redes a:hover { border-color: currentColor; }
 .s-rodape-fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(2.25rem, 5cqi, 3.5rem); padding-block: 1.4rem calc(1.4rem + env(safe-area-inset-bottom)); }
 .s-rodape-fim a { font-weight: 700; }
+
+/* ── Assembleia: marinho, dourado e creme; as seções entram com suavidade (entradas.ts) ── */
+[data-tema="assembleia"] {
+  --fundo: #ffffff; --papel: #fff9e9; --linha: #e6e0cf; --tinta: #131f39; --tinta-2: #565e66;
+  --s-titulo: "Source Serif 4 Variable", Georgia, serif; --s-peso: 600; --s-aperto: -0.028em; --s-canto: 8px; --s-canto-botao: 8px;
+  --s-chama: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.6 1c.7 4.3 6.9 7 6.9 13.4A7.5 7.5 0 0 1 12 22a7.5 7.5 0 0 1-7.5-7.6c0-3.4 2-5.6 3.5-7.4.3 1.6.9 2.7 1.9 3.4C10.300 7 10.900 4 12.600 1Zm-.4 11.200c-1.500 1.700-2.700 2.900-2.700 4.700a2.600 2.600 0 0 0 5.200 0c0-1.800-1.500-2.700-2.500-4.700Z'/%3E%3C/svg%3E");
+}
+[data-tema="assembleia"] .s-tudo { overflow-x: clip; }
+[data-tema="assembleia"] :is(.s-botao-forte, .s-capa .s-botao-forte) { border-color: var(--s-destaque); background: var(--s-destaque); color: var(--s-sobre-destaque); }
+[data-tema="assembleia"] .s-botao { transition: translate 0.3s, box-shadow 0.3s; }
+@media (hover: hover) { [data-tema="assembleia"] .s-botao:hover { text-decoration: none; translate: 0 -2px; box-shadow: 0 0.6rem 1.2rem rgb(0 0 0 / 0.18); } }
+/* O topo, a lista "Mais" e o menu do celular ficam no azul da capa. */
+[data-tema="assembleia"] .s-topo {
+  --fundo: var(--s-cor); --tinta: var(--s-sobre-cor); --mata: var(--s-destaque-na-cor); --sobre-mata: var(--s-cor);
+  --linha: color-mix(in srgb, var(--s-sobre-cor) 18%, transparent); --papel: color-mix(in srgb, var(--s-sobre-cor) 10%, transparent);
+  color: var(--s-sobre-cor);
+}
+[data-tema="assembleia"] :is(.s-topo, .s-rodape) .emblema-letras { background: var(--s-destaque); color: var(--s-sobre-destaque); }
+/* O rótulo: a chama e letras espaçadas. */
+[data-tema="assembleia"] .s-rotulo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase; }
+[data-tema="assembleia"] :is(.s-rotulo, .s-cartao:not(.com-foto) .s-cartao-textos)::before { content: ""; flex: none; width: 1.15rem; height: 1.15rem; background: var(--s-destaque); mask: var(--s-chama) center / contain no-repeat; }
+/* Capa: o texto no azul, a foto do outro lado. */
+[data-tema="assembleia"] .s-capa h1 { font-size: clamp(2.6rem, 6.4cqi, 5.25rem); line-height: 1.04; }
+[data-tema="assembleia"] .s-capa em { color: var(--s-destaque-na-cor); font-style: italic; }
+@container site (min-width: 54rem) {
+  [data-tema="assembleia"] .s-capa-esquerda.com-foto { --s-destaque-na-cor: var(--s-destaque); align-items: center; min-height: min(46rem, 40cqi + 12rem); background: var(--s-cor); color: var(--s-sobre-cor); }
+  [data-tema="assembleia"] .s-capa-esquerda.com-foto::before { content: none; }
+  [data-tema="assembleia"] .s-capa-esquerda.com-foto .s-capa-foto { inset: 0 0 0 auto; width: 46%; }
+  [data-tema="assembleia"] .s-capa-esquerda.com-foto .s-largura > div { max-width: 50%; }
+}
+/* Título das páginas: no centro, com o caminho embaixo. */
+[data-tema="assembleia"] .s-titulo:not(.s-pagina-noticia *) { padding-block: clamp(3.5rem, 8cqi, 7rem); text-align: center; }
+[data-tema="assembleia"] .s-titulo.com-foto { --s-destaque-na-cor: var(--s-destaque); align-items: center; }
+[data-tema="assembleia"] .s-titulo.com-foto::before { background: color-mix(in srgb, var(--s-cor) 76%, transparent); }
+[data-tema="assembleia"] .s-titulo:not(.s-pagina-noticia *) :is(h1, .s-capa-texto) { margin-inline: auto; }
+[data-tema="assembleia"] .s-trilha { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem; margin-top: 1.5rem; font-weight: 700; }
+[data-tema="assembleia"] .s-trilha a { color: inherit; text-decoration: none; }
+[data-tema="assembleia"] .s-trilha a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+[data-tema="assembleia"] .s-trilha a::after { content: ""; display: inline-block; width: 1rem; height: 1rem; margin-left: 0.7rem; vertical-align: -0.1em; background: var(--s-destaque); mask: var(--s-chama) center / contain no-repeat; }
+[data-tema="assembleia"] .s-trilha span { color: var(--s-destaque-na-cor); }
+/* Cabeças no centro nas seções de cartões. */
+[data-tema="assembleia"] :is(.s-tipo-cartoes, .s-tipo-eventos, .s-tipo-horarios) .s-cabeca { justify-content: center; text-align: center; }
+[data-tema="assembleia"] :is(.s-tipo-cartoes, .s-tipo-eventos, .s-tipo-horarios) :is(h2, .s-cabeca) { margin-inline: auto; }
+[data-tema="assembleia"] :is(.s-tipo-cartoes, .s-tipo-eventos, .s-tipo-horarios) .s-rotulo { justify-content: center; }
+[data-tema="assembleia"] .s-tipo-cartoes .s-texto { margin-inline: auto; text-align: center; }
+[data-tema="assembleia"] :is(.s-tipo-eventos, .s-tipo-horarios).s-ao-lado .s-largura { display: block; }
+[data-tema="assembleia"] :is(.s-tipo-eventos, .s-tipo-horarios).s-ao-lado .s-cabeca { margin-bottom: clamp(1.75rem, 3cqi, 2.75rem); }
+/* Cartões azuis; com foto, ela ocupa o cartão e o texto fica por cima. */
+[data-tema="assembleia"] :is(.s-tipo-cartoes .s-cartao, .s-eventos li) {
+  --tinta: var(--s-sobre-cor); --tinta-2: color-mix(in srgb, var(--s-sobre-cor) 84%, var(--s-cor)); --mata: var(--s-destaque-na-cor); --linha: color-mix(in srgb, var(--s-sobre-cor) 20%, transparent);
+  border: 1px solid var(--linha); border-radius: var(--s-canto); background: var(--s-cor); color: var(--s-sobre-cor);
+}
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao { position: relative; isolation: isolate; overflow: hidden; padding: 1.75rem; transition: translate 0.4s, box-shadow 0.4s; }
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao.com-foto { --tinta-2: #ffffff; min-height: 21rem; justify-content: flex-end; background: #0b1222; color: #ffffff; }
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao img { position: absolute; inset: 0; z-index: -2; height: 100%; aspect-ratio: auto; border-radius: 0; transition: scale 0.8s; }
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao.com-foto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 18 34 / 0.94) 22%, rgb(11 18 34 / 0.72) 48%, rgb(11 18 34 / 0.12) 85%); }
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao:not(.com-foto) .s-cartao-textos::before { width: 1.75rem; height: 1.75rem; margin-bottom: 0.9rem; }
+[data-tema="assembleia"] .s-tipo-cartoes .s-cartao strong { font-size: 1.5rem; }
+@media (hover: hover) {
+  [data-tema="assembleia"] .s-tipo-cartoes .s-cartao:hover { translate: 0 -5px; box-shadow: 0 1.2rem 2.2rem rgb(11 18 34 / 0.28); }
+  [data-tema="assembleia"] .s-tipo-cartoes .s-cartao:hover img { scale: 1.06; }
+}
+@container site (min-width: 62rem) {
+  /* A última linha, quando sobra espaço, fica no centro. */
+  [data-tema="assembleia"] .s-tipo-cartoes .s-colunas-3 { --vao: clamp(1.25rem, 2.5cqi, 2.25rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vao); }
+  [data-tema="assembleia"] .s-tipo-cartoes .s-colunas-3 > li { flex: 0 0 calc((100% - 2 * var(--vao)) / 3); }
+}
+/* Horários e agenda */
+[data-tema="assembleia"] .s-horarios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 1.1rem; }
+[data-tema="assembleia"] .s-horarios li { padding: 1.5rem; border: 1px solid var(--linha); border-top: 4px solid var(--s-destaque); border-radius: var(--s-canto); background: #ffffff; text-align: center; }
+[data-tema="assembleia"] .s-eventos { display: grid; gap: 1.1rem; }
+[data-tema="assembleia"] :is(.s-tipo-eventos, .s-tipo-horarios) .s-miolo > .s-suave { text-align: center; }
+[data-tema="assembleia"] .s-eventos li { align-items: center; padding: clamp(1.1rem, 2.4cqi, 1.75rem); }
+[data-tema="assembleia"] .s-data { place-items: center; align-content: center; min-height: 5.25rem; border-radius: var(--s-canto); background: var(--s-destaque); color: var(--s-sobre-destaque); }
+@container site (min-width: 48rem) { [data-tema="assembleia"] .s-eventos li { grid-template-columns: 6rem minmax(0, 1fr); } }
+/* Perguntas: barras azuis que abrem. */
+[data-tema="assembleia"] .s-perguntas { gap: 0.7rem; }
+[data-tema="assembleia"] .s-perguntas details { overflow: hidden; border: 1px solid var(--linha); border-radius: var(--s-canto); }
+[data-tema="assembleia"] .s-perguntas summary { padding: 1rem 1.3rem; background: var(--s-cor); color: var(--s-sobre-cor); }
+[data-tema="assembleia"] .s-perguntas summary:focus-visible { outline-color: var(--s-destaque); outline-offset: -4px; }
+[data-tema="assembleia"] .s-perguntas details > :not(summary) { padding: 1.1rem 1.3rem; }
+/* O convite é um quadro azul dentro da página, para não se misturar com o rodapé. */
+[data-tema="assembleia"] .s-tipo-chamada.s-fundo-cor { background: #fff9e9; }
+[data-tema="assembleia"] .s-tipo-chamada.s-fundo-cor .s-largura { width: min(100% - 2 * var(--s-margem), 78rem); padding: clamp(2rem, 5cqi, 4rem); border-radius: calc(var(--s-canto) * 2); background: var(--s-cor); }
+[data-tema="assembleia"] .s-tipo-versiculo.s-fundo-cor .s-versiculo::before { content: ""; display: block; width: 2.6rem; height: 2.6rem; margin: 0 auto 1.5rem; background: var(--s-destaque); mask: var(--s-chama) center / contain no-repeat; }
+[data-tema="assembleia"] .s-versiculo p { font-style: italic; }
+[data-tema="assembleia"] .s-versiculo cite { color: var(--mata); }
+[data-tema="assembleia"] .s-tipo-versiculo.s-fundo-cor cite { color: var(--s-destaque-na-cor); }
+[data-tema="assembleia"] .s-rodape { border-top: 4px solid var(--s-destaque); background: var(--s-cor); }
+[data-tema="assembleia"] .s-rodape h2 { color: var(--s-destaque-na-cor); }
+[data-tema="assembleia"] .s-rodape-fim { border-top: 1px solid color-mix(in srgb, var(--s-sobre-cor) 18%, transparent); }
+
+/* As entradas. Sem JavaScript, na impressão e para quem pede menos movimento, tudo já está no lugar. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-tema="assembleia"] main > * { animation: s-surge 0.7s ease both; }
+  [data-tema="assembleia"] :is(.s-capa, .s-titulo) .s-largura > div:first-child, [data-tema="assembleia"] .s-titulo .s-largura > * { animation: s-da-esquerda 1.1s ease both; }
+  [data-tema="assembleia"] .s-titulo .s-largura > * { animation-name: s-de-baixo; }
+  [data-tema="assembleia"] .s-capa-esquerda .s-capa-foto { animation: s-da-direita 1.3s ease both; }
+  [data-tema="assembleia"] [data-espera] { opacity: 0; }
+  [data-tema="assembleia"] [data-entra="esquerda"] { animation: s-da-esquerda 1.1s ease both; }
+  [data-tema="assembleia"] [data-entra="direita"] { animation: s-da-direita 1.1s ease both; }
+  [data-tema="assembleia"] [data-entra="baixo"] { animation: s-de-baixo 1s ease calc(var(--s-vez, 0) * 0.12s) both; }
+}
+@keyframes s-surge { from { opacity: 0; } }
+@keyframes s-da-esquerda { from { opacity: 0; transform: translateX(-4rem); } }
+@keyframes s-da-direita { from { opacity: 0; transform: translateX(4rem); } }
+@keyframes s-de-baixo { from { opacity: 0; transform: translateY(2.5rem); } }
 
 /* ── Tradição: serifa, centralizado, linhas em vez de caixas ── */
 [data-tema="tradicao"] { --fundo: #fffdf9; --papel: #f7f2e9; --linha: #dcd3c4; --tinta: #2a2320; --tinta-2: #625750; --s-titulo: "Source Serif 4 Variable", Georgia, serif; --s-peso: 600; --s-aperto: -0.015em; --s-canto: 2px; --s-canto-botao: 2px; }

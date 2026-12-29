@@ -2,7 +2,8 @@ import { use, useEffect, useState, type CSSProperties, type ReactNode } from "re
 import { Link, useLocation } from "react-router";
 import { api, ErroApi, textoDoErro, type Aparencia, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
-import { BaseDoSite, CartoesDeNoticias, horaCurta, LinkDoSite, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite } from "./SiteBlocos";
+import { BaseDoSite, CartoesDeNoticias, horaCurta, LinkDoSite, meiosDeContato, NOMES_DAS_SECOES, PaginaDoSite, Trilha } from "./SiteBlocos";
+import { useEntradas } from "./entradas";
 import { coresDoSite } from "./temas";
 import { TopoDoSite } from "./TopoDoSite";
 
@@ -51,9 +52,9 @@ export function useSite() {
 }
 
 const PEQUENAS = new Set(["de", "da", "do", "das", "dos", "e", "em", "a", "o"]);
-/** As duas últimas palavras dizem qual é a igreja: "Igreja Batista Central" vira BC. */
+/** As duas últimas palavras dizem qual é a igreja: "Igreja Batista Central" vira BC. Assembleia de Deus é sempre AD. */
 const iniciais = (nome: string) =>
-  nome
+  /assembl[eé]ia de deus/i.test(nome) ? "AD" : nome
     .split(/\s+/)
     .filter((p) => p && !PEQUENAS.has(p.toLowerCase()))
     .slice(-2)
@@ -216,11 +217,12 @@ function ListaDeNoticias() {
 }
 
 export function PaginaDeNoticias({ noticias }: { noticias: NoticiaResumo[] }) {
+  const raiz = useEntradas();
   return (
-    <>
-      <header className="s-titulo"><div className="s-largura"><h1>Notícias</h1></div></header>
+    <div ref={raiz}>
+      <header className="s-titulo"><div className="s-largura"><h1>Notícias</h1><Trilha titulo="Notícias" /></div></header>
       <section className="s-secao"><div className="s-largura">{noticias.length ? <CartoesDeNoticias noticias={noticias} destacar /> : <p>Ainda não há notícias.</p>}</div></section>
-    </>
+    </div>
   );
 }
 

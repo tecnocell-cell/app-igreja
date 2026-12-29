@@ -8,7 +8,7 @@ import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
 /* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
 
 /** Aumente quando o site pronto mudar: as páginas que a igreja ainda não editou recebem o desenho novo, uma vez. */
-const VERSAO_DO_SITE = 2;
+const VERSAO_DO_SITE = 3;
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
 

@@ -4,7 +4,8 @@ import type { Aparencia, Tema } from "./api";
 
 interface DadosDoTema { nome: string; sobre: string; cor: string; destaque: string; papel: string; escuro?: boolean }
 export const TEMAS: Record<Tema, DadosDoTema> = {
-  noite: { nome: "Noite", sobre: "Fundo escuro, bom para fotos e vídeos. É o tema padrão.", cor: "#2b4c7e", destaque: "#e8b75a", papel: "#171c26", escuro: true },
+  assembleia: { nome: "Assembleia", sobre: "Azul-marinho, dourado e creme, letras clássicas e seções que entram com suavidade. É o tema padrão.", cor: "#131f39", destaque: "#f5be4c", papel: "#fff9e9" },
+  noite: { nome: "Noite", sobre: "Fundo escuro, bom para fotos e vídeos.", cor: "#2b4c7e", destaque: "#e8b75a", papel: "#171c26", escuro: true },
   sol: { nome: "Sol e Céu", sobre: "Azul forte com amarelo vivo, alegre e fácil de ler.", cor: "#0b3d91", destaque: "#ffc929", papel: "#ffffff" },
   oliveira: { nome: "Oliveira", sobre: "Verde-oliva com damasco, letras clássicas e fotos em arco.", cor: "#4b5a22", destaque: "#f2b680", papel: "#fbfcf7" },
   classico: { nome: "Clássico", sobre: "Sóbrio, com linhas finas e bastante espaço.", cor: "#1f3a5f", destaque: "#d9b46a", papel: "#ffffff" },

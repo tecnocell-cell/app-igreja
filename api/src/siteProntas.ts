@@ -4,7 +4,7 @@ import { conteudo, type Conteudo } from "./esquemasSite.js";
 
 /*
  * O site que toda igreja recebe pronto. Os textos servem para ir ao ar como estão: não afirmam nada
- * que só a igreja sabe (história, nomes, endereço). O que depende disso nasce como rascunho.
+ * que só a igreja sabe (história, nomes, endereço). A fé é a das Assembleias de Deus, sempre com o texto bíblico. O que depende disso nasce como rascunho.
  */
 
 /** Imagens que vêm com o app (web/public), para o site não nascer sem foto. */
@@ -56,26 +56,32 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
       titulo: "Início",
       blocos: [
         // Texto vazio: aparece a apresentação da igreja.
-        { id: "capa", tipo: "capa", rotulo: "Seja bem-vindo", titulo: "Uma casa para a sua família", imagem: foto("alvorada"), botoes: [visita, { texto: "Como chegar", link: "mapa" }] },
-        { id: "cultos", tipo: "horarios", titulo: "Horários dos cultos", fundo: "alternado" },
+        { id: "capa", tipo: "capa", rotulo: "A paz do Senhor", titulo: "Uma *casa de oração* para a sua família", imagem: foto("biblia"), botoes: [visita, { texto: "Como chegar", link: "mapa" }] },
+        { id: "cultos", tipo: "horarios", rotulo: "Venha adorar a Deus", titulo: "Horários dos cultos", fundo: "alternado" },
         {
-          id: "convite", tipo: "imagem_texto", titulo: "Há um lugar para você", imagem: foto("biblia"), lado: "esquerda",
-          texto: "Você não precisa ser membro nem conhecer alguém para participar de um culto. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
+          id: "convite", tipo: "imagem_texto", rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: foto("vinho"), lado: "esquerda",
+          texto: "Somos uma igreja Assembleia de Deus, ligada à CIADSETA. Oramos, louvamos com a Harpa Cristã, estudamos a Bíblia e anunciamos o Evangelho.\n\nVocê não precisa ser membro nem conhecer alguém para participar de um culto. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
           botoes: [{ texto: "Conheça a igreja", link: "/site/quem-somos" }],
         },
-        { id: "agenda", tipo: "eventos", titulo: "Próximos eventos", fundo: "alternado", quantidade: 6 },
-        ...(principais.length === 3 ? [{ id: "ministerios", tipo: "cartoes", titulo: "Para cada fase da vida", itens: principais.map((d) => departamento(d, "/site/ministerios")) }] : []),
-        { id: "versiculo", tipo: "versiculo", fundo: "cor", texto: "Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.", referencia: "Mateus 18:20, Bíblia Livre" },
-        { id: "noticias", tipo: "noticias", titulo: "Notícias" },
-        { id: "contato", tipo: "contato", titulo: "Fale com a gente", fundo: "alternado" },
+        { id: "pregamos", tipo: "cartoes", rotulo: "O que pregamos", titulo: "Jesus salva, cura, batiza e voltará", fundo: "cor", itens: [
+          cartao("Jesus salva", "Em nenhum outro há salvação (Atos 4:12)."),
+          cartao("Jesus cura", "A igreja ora pelos doentes, em nome do Senhor (Tiago 5:14-15)."),
+          cartao("Jesus batiza", "Ele batiza com o Espírito Santo, como prometeu (Atos 1:5)."),
+          cartao("Jesus voltará", "Ele virá assim como subiu ao céu (Atos 1:11)."),
+        ] },
+        { id: "agenda", tipo: "eventos", rotulo: "Agenda", titulo: "Próximos eventos", fundo: "alternado", quantidade: 6 },
+        ...(principais.length === 3 ? [{ id: "ministerios", tipo: "cartoes", rotulo: "Departamentos", titulo: "Um lugar para cada idade", itens: principais.map((d) => departamento(d, "/site/ministerios")) }] : []),
+        { id: "versiculo", tipo: "versiculo", fundo: "cor", texto: "Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até os confins da terra.", referencia: "Atos 1:8, Bíblia Livre" },
+        { id: "noticias", tipo: "noticias", rotulo: "O que acontece na igreja", titulo: "Notícias" },
+        { id: "contato", tipo: "contato", rotulo: "Contato", titulo: "Fale com a gente", fundo: "alternado" },
       ],
     }),
     pronta("pagina", "quem-somos", {
-      titulo: "Quem somos", resumo: "Uma igreja cristã que se reúne para adorar a Deus, ouvir a Palavra e cuidar uns dos outros.", capa: foto("mata"),
+      titulo: "Quem somos", resumo: "Uma igreja Assembleia de Deus, ligada à CIADSETA.", capa: foto("mata"),
       blocos: [
         {
           id: "vida", tipo: "texto", titulo: "Como vivemos",
-          texto: "O livro de Atos conta como era a primeira igreja. Os irmãos continuavam firmes no ensino dos apóstolos, na comunhão, no partir do pão e nas orações (Atos 2:42).\n\nQueremos seguir esse exemplo. Por isso nos reunimos para orar, cantar, estudar a Bíblia e servir.",
+          texto: "O livro de Atos conta como era a primeira igreja. Os irmãos continuavam firmes no ensino dos apóstolos, na comunhão, no partir do pão e nas orações (Atos 2:42).\n\nQueremos seguir esse exemplo. Por isso nos reunimos para orar, cantar os hinos da Harpa Cristã, estudar na Escola Bíblica Dominical, celebrar a Santa Ceia e servir.",
         },
         {
           id: "fe", tipo: "texto", titulo: "No que cremos", fundo: "alternado",
@@ -84,9 +90,12 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
             "- **Há um só Deus**, que é Pai, Filho e Espírito Santo (Mateus 28:19).",
             "- **Jesus Cristo** morreu pelos nossos pecados e ressuscitou ao terceiro dia (1 Coríntios 15:3-4).",
             "- **A salvação** é pela graça, por meio da fé, e não por obras (Efésios 2:8-9).",
-            "- **O arrependimento e o batismo** fazem parte da vida de quem crê (Atos 2:38).",
-            "- **O Espírito Santo** dá poder à igreja para testemunhar de Jesus (Atos 1:8).",
-            "- **Jesus vai voltar** (1 Tessalonicenses 4:16-17).",
+            "- **O batismo nas águas** é para quem se arrepende e crê (Mateus 28:19; Atos 2:38).",
+            "- **O batismo no Espírito Santo** é promessa para a igreja, com o falar em outras línguas (Atos 2:4; Atos 10:44-46).",
+            "- **Os dons do Espírito** continuam servindo à igreja (1 Coríntios 12:7-11).",
+            "- **Deus cura**, e a igreja ora pelos doentes (Tiago 5:14-15).",
+            "- **Devemos viver em santidade** (Hebreus 12:14).",
+            "- **Jesus vai voltar** para buscar a sua igreja (1 Tessalonicenses 4:16-17).",
           ].join("\n"),
         },
         convite,

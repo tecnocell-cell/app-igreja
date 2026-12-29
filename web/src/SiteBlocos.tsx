@@ -2,6 +2,7 @@ import { createContext, use, useState, type ComponentProps, type ReactNode } fro
 import { Link } from "react-router";
 import type { BlocoDo, BlocoDoSite, BotaoDoSite, ConteudoDoSite, ImagemUsada, NoticiaResumo, Site } from "./api";
 import { Dialogo, Icone } from "./componentes";
+import { useEntradas } from "./entradas";
 import { SiteTexto } from "./SiteTexto";
 
 /* Os blocos das páginas do site. O mesmo desenho serve para o visitante e para a prévia do editor. */
@@ -79,7 +80,7 @@ function Capa({ b, site }: { b: BlocoDo<"capa">; site: Site }) {
       <div className="s-largura">
         <div>
           {b.rotulo && <p className="s-rotulo">{b.rotulo}</p>}
-          <h1>{b.titulo || site.nome}</h1>
+          <h1>{(b.titulo || site.nome).split(/\*([^*]+)\*/).map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</h1>
           {texto && <p className="s-capa-texto">{texto}</p>}
           <Botoes botoes={b.botoes} site={site} />
         </div>
@@ -348,13 +349,19 @@ function FimDaNoticia({ titulo, slug, site }: { titulo: string; slug?: string; s
   );
 }
 
+/** "Início · Quem somos", embaixo do título. Só aparece nos temas que usam. */
+export function Trilha({ titulo }: { titulo: string }) {
+  return <nav className="s-trilha" aria-label="Você está em"><LinkDoSite to="/site">Início</LinkDoSite><span aria-current="page">{titulo}</span></nav>;
+}
+
 /** Uma página inteira: o título em cima, a não ser que ela comece com uma capa. */
 export function PaginaDoSite({ conteudo, tipo, slug, data, site }: { conteudo: ConteudoDoSite; tipo: "inicio" | "pagina" | "noticia"; slug?: string; data?: string | null; site: Site }) {
   const comTitulo = tipo !== "inicio" && conteudo.blocos[0]?.tipo !== "capa";
   // Nas páginas, a foto fica atrás do título; nas notícias, embaixo, inteira.
   const fundo = tipo === "pagina" ? conteudo.capa : null;
+  const raiz = useEntradas();
   return (
-    <div className={`s-pagina-${tipo}`}>
+    <div ref={raiz} className={`s-pagina-${tipo}`}>
       {comTitulo && (
         <header className={fundo ? "s-titulo com-foto" : "s-titulo"} data-bloco="">
           {fundo && <img className="s-capa-foto" src={enderecoDaImagem(fundo.id)} alt={fundo.descricao} />}
@@ -362,6 +369,7 @@ export function PaginaDoSite({ conteudo, tipo, slug, data, site }: { conteudo: C
             {tipo === "noticia" && <p className="s-rotulo">{data ? dataLonga.format(new Date(data)) : "Notícia"}</p>}
             <h1>{conteudo.titulo || "Sem título"}</h1>
             {conteudo.resumo && <p className="s-capa-texto">{conteudo.resumo}</p>}
+            {tipo === "pagina" && <Trilha titulo={conteudo.titulo} />}
           </div>
         </header>
       )}

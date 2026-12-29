@@ -9,7 +9,7 @@ import { semConteudo } from "../src/SiteBlocos";
 import { NOTICIAS_DO_EXEMPLO, PAGINAS_DO_EXEMPLO, SITE_DE_EXEMPLO } from "../src/exemploDoSite";
 import { existsSync } from "node:fs";
 import { paginasProntas } from "../../api/src/siteProntas";
-import { separarPartes, separarTrechos } from "../src/SiteTexto";
+import { separarPartes, separarPerguntas, separarTrechos } from "../src/SiteTexto";
 
 test("o servidor aceita todo bloco novo e todo modelo, sem mudar nada", () => {
   for (const tipo of Object.keys(TIPOS_DE_BLOCO) as TipoDeBloco[]) {
@@ -35,6 +35,12 @@ test("texto do site: subtítulo, lista, negrito e link; o resto é texto", () =>
     { tipo: "texto", texto: "a " }, { tipo: "forte", texto: "b" }, { tipo: "texto", texto: " " }, { tipo: "link", texto: "c", link: "https://d.com" }, { tipo: "texto", texto: "!" },
   ]);
   for (const t of ["[x](javascript:alert(1))", "<b>oi</b>", "[x](/administracao)"]) assert.ok(separarTrechos(t).every((x) => x.tipo === "texto"), t);
+});
+
+test("três perguntas com resposta viram uma lista que abre; outros subtítulos continuam como texto", () => {
+  const ler = (t: string) => separarPerguntas(separarPartes(t));
+  assert.equal(ler("## A?\nUm\n## B?\nDois\n\nMais\n## C?\n- x")?.length, 3);
+  for (const t of ["## A?\nUm\n## B?\nDois", "Antes\n## A?\nUm\n## B?\nDois\n## C?\nTrês", "## A?\nUm\n## B\nDois\n## C?\nTrês", "## A?\n## B?\nDois\n## C?\nTrês"]) assert.equal(ler(t), undefined, t);
 });
 
 test("links digitados do jeito comum são arrumados", () => {

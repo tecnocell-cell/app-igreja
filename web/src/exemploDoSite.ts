@@ -53,25 +53,34 @@ export const NOTICIAS_DO_EXEMPLO = [
 
 export const PAGINAS_DO_EXEMPLO = [
   pagina("inicio", "", "Início", "", null, [
-    bloco("capa", { rotulo: "Seja bem-vindo", titulo: "Uma casa para a sua família", texto: "", imagem: F.alvorada, alinhamento: "esquerda", botoes: [VISITA, { texto: "Como chegar", link: "mapa" }] }),
-    bloco("horarios", { titulo: "Horários dos cultos", fundo: "alternado" }),
+    bloco("capa", { rotulo: "A paz do Senhor", titulo: "Uma *casa de oração* para a sua família", texto: "", imagem: F.biblia, alinhamento: "esquerda", botoes: [VISITA, { texto: "Como chegar", link: "mapa" }] }),
+    bloco("horarios", { rotulo: "Venha adorar a Deus", titulo: "Horários dos cultos", fundo: "alternado" }),
     bloco("imagem_texto", {
-      titulo: "Há um lugar para você", imagem: F.biblia, lado: "esquerda",
-      texto: "Você não precisa ser membro nem conhecer alguém para participar. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
+      rotulo: "Quem somos", titulo: "Há um lugar para você", imagem: F.vinho, lado: "esquerda",
+      texto: "Oramos, louvamos com a Harpa Cristã, estudamos a Bíblia e anunciamos o Evangelho.\n\nVocê não precisa ser membro nem conhecer alguém para participar. Venha com a família, sente-se onde quiser e fique à vontade para perguntar.",
       botoes: [{ texto: "Conheça a igreja", link: "/site/quem-somos" }],
     }),
-    bloco("eventos", { titulo: "Próximos eventos", fundo: "alternado", quantidade: 4 }),
     bloco("cartoes", {
-      titulo: "Para cada fase da vida", texto: "",
+      rotulo: "O que pregamos", titulo: "Jesus salva, cura, batiza e voltará", fundo: "cor", texto: "",
+      itens: [
+        cartao("Jesus salva", "Em nenhum outro há salvação (Atos 4:12)."),
+        cartao("Jesus cura", "A igreja ora pelos doentes, em nome do Senhor (Tiago 5:14-15)."),
+        cartao("Jesus batiza", "Ele batiza com o Espírito Santo, como prometeu (Atos 1:5)."),
+        cartao("Jesus voltará", "Ele virá assim como subiu ao céu (Atos 1:11)."),
+      ],
+    }),
+    bloco("eventos", { rotulo: "Agenda", titulo: "Próximos eventos", fundo: "alternado", quantidade: 4 }),
+    bloco("cartoes", {
+      rotulo: "Departamentos", titulo: "Um lugar para cada idade", texto: "",
       itens: [
         cartao("Crianças", "Histórias da Bíblia, música e cuidado durante o culto.", F.trigo, "/site/ministerios"),
         cartao("Jovens", "Encontros aos sábados, com estudo e amizade.", F.noite, "/site/ministerios"),
         cartao("Famílias", "Apoio para casais, pais e filhos.", F.mata, "/site/ministerios"),
       ],
     }),
-    bloco("versiculo", { fundo: "cor", texto: "Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.", referencia: "Mateus 18:20, Bíblia Livre" }),
-    bloco("noticias", { titulo: "Notícias", quantidade: 3 }),
-    bloco("contato", { titulo: "Fale com a gente", fundo: "alternado", mapa: false }),
+    bloco("versiculo", { fundo: "cor", texto: "Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até os confins da terra.", referencia: "Atos 1:8, Bíblia Livre" }),
+    bloco("noticias", { rotulo: "O que acontece na igreja", titulo: "Notícias", quantidade: 3 }),
+    bloco("contato", { rotulo: "Contato", titulo: "Fale com a gente", fundo: "alternado", mapa: false }),
   ]),
   pagina("pagina", "quem-somos", "Quem somos", "Uma igreja de bairro que ora, estuda a Bíblia e cuida das pessoas.", F.mata, [
     bloco("texto", {
@@ -80,7 +89,7 @@ export const PAGINAS_DO_EXEMPLO = [
     }),
     bloco("texto", {
       titulo: "No que cremos", fundo: "alternado",
-      texto: "- **A Bíblia** é a Palavra de Deus e orienta a nossa vida (2 Timóteo 3:16-17).\n- **Jesus Cristo** morreu pelos nossos pecados e ressuscitou ao terceiro dia (1 Coríntios 15:3-4).\n- **A salvação** é pela graça, por meio da fé, e não por obras (Efésios 2:8-9).\n- **Jesus vai voltar** (1 Tessalonicenses 4:16-17).",
+      texto: "- **A Bíblia** é a Palavra de Deus e orienta a nossa fé e a nossa vida (2 Timóteo 3:16-17).\n- **Há um só Deus**, que é Pai, Filho e Espírito Santo (Mateus 28:19).\n- **Jesus Cristo** morreu pelos nossos pecados e ressuscitou ao terceiro dia (1 Coríntios 15:3-4).\n- **A salvação** é pela graça, por meio da fé, e não por obras (Efésios 2:8-9).\n- **O batismo nas águas** é para quem se arrepende e crê (Mateus 28:19; Atos 2:38).\n- **O batismo no Espírito Santo** é promessa para a igreja, com o falar em outras línguas (Atos 2:4; Atos 10:44-46).\n- **Os dons do Espírito** continuam servindo à igreja (1 Coríntios 12:7-11).\n- **Deus cura**, e a igreja ora pelos doentes (Tiago 5:14-15).\n- **Devemos viver em santidade** (Hebreus 12:14).\n- **Jesus vai voltar** para buscar a sua igreja (1 Tessalonicenses 4:16-17).",
     }),
     bloco("chamada", { titulo: "Será uma alegria receber você", fundo: "cor", texto: "Venha a um dos cultos. Se tiver alguma dúvida, fale com a gente antes.", botoes: [VISITA, WHATSAPP] }),
   ]),
@@ -133,13 +142,13 @@ export const PAGINAS_DO_EXEMPLO = [
 const paginas = PAGINAS_DO_EXEMPLO.filter((p) => p.tipo === "pagina");
 
 export const SITE_DE_EXEMPLO: Site = {
-  nome: "Igreja Exemplo",
+  nome: "Assembleia de Deus Exemplo",
   logo: null,
   apresentacao: "Uma igreja que ora, estuda a Bíblia e cuida das pessoas.",
   horarios: [
-    { dia: "Domingo", hora: "09:00", nome: "Escola Bíblica" },
+    { dia: "Domingo", hora: "09:00", nome: "Escola Bíblica Dominical" },
     { dia: "Domingo", hora: "18:30", nome: "Culto da família" },
-    { dia: "Quarta-feira", hora: "19:30", nome: "Estudo e oração" },
+    { dia: "Quarta-feira", hora: "19:30", nome: "Culto de doutrina" },
     { dia: "Sábado", hora: "19:00", nome: "Culto de jovens" },
   ],
   endereco: "Rua do Exemplo, 100, Centro",
@@ -154,7 +163,7 @@ export const SITE_DE_EXEMPLO: Site = {
     { titulo: "Vigília de oração", texto: "Uma noite para orar pela cidade.", inicio: proximo(5, 2, 22), local: "Templo sede", onde: "" },
     { titulo: "Encontro de jovens", texto: "A primeira das três noites. Entrada gratuita.", inicio: proximo(5, 4, 19, 30), local: "Templo sede", onde: "" },
   ],
-  aparencia: { tema: "noite", cor: "", destaque: "", secoes_no_menu: true, rodape: "Venha nos visitar. Será uma alegria receber você." },
+  aparencia: { tema: "assembleia", cor: "", destaque: "", secoes_no_menu: true, rodape: "Venha nos visitar. Será uma alegria receber você." },
   menu: paginas.map(({ slug, titulo }) => ({ slug, titulo })),
   no_ar: paginas.map((p) => p.slug),
   secoes: ["cultos", "agenda", "contato"],

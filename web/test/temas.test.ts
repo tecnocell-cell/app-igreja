@@ -20,7 +20,7 @@ test("qualquer cor escolhida pela igreja continua legível, em todos os temas", 
   }
 });
 
-test("os temas do painel são os mesmos que o servidor aceita, e o Noite vem primeiro", () => {
+test("os temas do painel são os mesmos que o servidor aceita, e o Assembleia vem primeiro", () => {
   assert.deepEqual(Object.keys(TEMAS), [...TEMAS_DO_SERVIDOR]);
-  assert.equal(Object.keys(TEMAS)[0], "noite");
+  assert.equal(Object.keys(TEMAS)[0], "assembleia");
 });

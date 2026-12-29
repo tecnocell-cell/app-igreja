@@ -122,7 +122,7 @@ export function CamposDoBloco({ b, aoMudar }: { b: BlocoDoSite; aoMudar: (b: Blo
   const dados = <Link to="/administracao/site/dados" target="_blank">Horários e contatos</Link>;
   return (
     <>
-      <Linha rotulo="Título" valor={b.titulo} max={160} dica={b.tipo === "capa" ? "Vazio, mostra o nome da igreja" : undefined} aoMudar={(titulo) => mudar({ titulo })} />
+      <Linha rotulo="Título" valor={b.titulo} max={160} dica={b.tipo === "capa" ? "Vazio, mostra o nome da igreja. Para destacar uma palavra: *assim*" : undefined} aoMudar={(titulo) => mudar({ titulo })} />
       <Linha rotulo="Frase pequena acima do título" valor={b.rotulo} max={60} aoMudar={(rotulo) => mudar({ rotulo })} />
       <Proprios b={b} mudar={mudar} dados={dados} />
       {b.tipo !== "capa" && <Escolha rotulo="Fundo" valor={b.fundo} opcoes={{ claro: "Padrão", alternado: "Alternado", cor: "Cor da igreja" }} aoMudar={(fundo) => mudar({ fundo })} />}
