@@ -26,7 +26,7 @@ async function redefinir() {
   } finally {
     await db.close();
   }
-  console.log(`Nova senha de ${lido.data}: ${senha}\nEntre com ela e troque em "Conta". Os aparelhos conectados foram desconectados.`);
+  console.log(`Nova senha de ${lido.data}: ${senha}\nEntre com ela e troque em "Conta". Os aparelhos conectados foram desconectados, e a entrada em duas etapas, se havia, foi desligada.`);
   return undefined;
 }
 

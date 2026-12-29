@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ZodError } from "zod";
 import { criarAgenda } from "./agenda.js";
+import { nomeDoAparelho } from "./aparelhos.js";
+import { arquivosCompactados, jsonCompactado } from "./compactar.js";
 import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
 import { ultimaCopia } from "./copias.js";
 import type { Db } from "./db.js";
@@ -60,6 +62,24 @@ export interface Opcoes {
 const COOKIE = "pregador_sessao";
 const QUINZE_MINUTOS = 15 * 60_000;
 
+/**
+ * O que a página pode carregar: tudo do próprio servidor, mais o mapa do Google e os vídeos do YouTube, em quadros.
+ * Um texto malicioso que escapasse para dentro de uma tela não teria como rodar nada nem mandar dados para fora.
+ */
+const POLITICA = [
+  "default-src 'self'",
+  // O leitor de PDF usa WebAssembly para algumas imagens.
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "worker-src 'self' blob:",
+  "frame-src https://www.google.com https://www.youtube-nocookie.com",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
@@ -69,6 +89,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
   const limiteEndereco = new Limite(60, QUINZE_MINUTOS);
+  // Por conta: quem já sabe a senha não pode ir testando números, nem trocando de endereço.
+  const limiteEtapa = new Limite(10, QUINZE_MINUTOS);
   const limiteConvite = new Limite(60, QUINZE_MINUTOS);
 
   // Seis dígitos são fáceis de testar um a um; este limite torna a busca inviável. Acertar não zera a
@@ -110,6 +132,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     return criarAdministracao(db, { id, vinculo: vinculo! });
   };
 
+  const aparelhoDe = (req: Request) => nomeDoAparelho(req.get("User-Agent"));
   const opcoesCookie = { httpOnly: true, sameSite: "lax", path: "/" } as const;
   const enviarCookie = (res: Response, token: string) =>
     res.cookie(COOKIE, token, { ...opcoesCookie, secure: cookieSeguro || res.req.secure, maxAge: DIAS_DE_SESSAO * 24 * 60 * 60_000 });
@@ -117,16 +140,21 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", proxies);
-  app.use((_req, res, next) => {
+  app.use((req, res, next) => {
     res.set({
       "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "frame-ancestors 'none'",
+      "Content-Security-Policy": POLITICA,
       "Referrer-Policy": "same-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      // Só quando a pessoa já chegou pelo endereço com cadeado: dali em diante o navegador não aceita mais o sem.
+      ...(req.secure && { "Strict-Transport-Security": "max-age=31536000" }),
     });
     next();
   });
 
   const api = express.Router();
+  api.use(jsonCompactado);
   // Uma revista inteira vai de uma vez. Abaixo de 1 MB, que é o limite comum dos proxies.
   api.use("/revistas", express.json({ limit: "950kb" }));
   // O lançamento leva junto a foto do recibo.
@@ -203,7 +231,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/conta", async (req, res) => {
     const dados = esquemas.novaConta.parse(req.body);
     limiteEndereco.contar(req.ip ?? "");
-    const { conta, token } = await contas.criar(dados);
+    const { conta, token } = await contas.criar(dados, aparelhoDe(req));
     // Igreja nova: o site já fica pronto. Se falhar, a conta vale do mesmo jeito, e o painel cria depois.
     if (pastaWeb && dados.igreja) await prepararSites(db, pastaWeb).catch((erro: Error) => console.error("Site pronto:", erro.message));
     enviarCookie(res, token);
@@ -220,8 +248,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const chave = `${req.ip} ${dados.email}`;
     limiteEndereco.contar(req.ip ?? "");
     limiteConta.contar(chave);
-    const { conta, token } = await contas.entrar(dados);
+    const { conta, token } = await contas.entrar(dados, aparelhoDe(req), (id) => limiteEtapa.contar(id));
     limiteConta.zerar(chave);
+    limiteEtapa.zerar(conta.id);
     enviarCookie(res, token);
     res.json(paraTela(conta));
   });
@@ -234,8 +263,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/conta/senha-pelo-link", async (req, res) => {
     const { codigo, senha } = esquemas.senhaPeloLink.parse(req.body);
     limiteConvite.contar(req.ip ?? "");
-    const { conta, token } = await contas.senhaPeloLink(codigo, senha);
-    enviarCookie(res, token);
+    const { conta, token } = await contas.senhaPeloLink(codigo, senha, aparelhoDe(req));
+    // Com duas etapas, quem entra é a tela de entrar. A conta que estava aberta neste aparelho sai do mesmo jeito.
+    if (token) enviarCookie(res, token);
+    else res.clearCookie(COOKIE, opcoesCookie);
     res.json(paraTela(conta));
   });
   api.post("/conta/sair", async (req, res) => {
@@ -260,6 +291,44 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     limiteConta.contar(id);
     await contas.trocarSenha(id, atual, nova, tokenDe(req)!);
     limiteConta.zerar(id);
+    res.status(204).end();
+  });
+
+  // A segurança da própria conta: aparelhos conectados e entrada em duas etapas.
+  api.get("/conta/seguranca", async (req, res) => {
+    const { id } = contaDe(res);
+    const [aparelhos, duasEtapas] = await Promise.all([contas.aparelhos(id, tokenDe(req)!), contas.duasEtapas(id)]);
+    res.json({ aparelhos, duas_etapas: duasEtapas });
+  });
+  api.delete("/conta/aparelhos", async (req, res) => {
+    await contas.desconectar(contaDe(res).id, tokenDe(req)!, null);
+    res.status(204).end();
+  });
+  api.delete("/conta/aparelhos/:id", async (req, res) => {
+    await contas.desconectar(contaDe(res).id, tokenDe(req)!, esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
+  api.post("/conta/duas-etapas", async (req, res) => {
+    const { senha } = esquemas.soSenha.parse(req.body);
+    const { id, email, vinculo } = contaDe(res);
+    limiteConta.contar(id);
+    const segredo = await contas.prepararDuasEtapas(id, senha);
+    limiteConta.zerar(id);
+    // O endereço que os aplicativos autenticadores leem no QR Code.
+    const emissor = encodeURIComponent((vinculo?.igreja.nome ?? "Igreja").replaceAll(":", " "));
+    res.json({ segredo, endereco: `otpauth://totp/${emissor}:${encodeURIComponent(email)}?secret=${segredo}&issuer=${emissor}` });
+  });
+  api.post("/conta/duas-etapas/ligar", async (req, res) => {
+    const { codigo } = esquemas.soCodigo.parse(req.body);
+    limiteEtapa.contar(contaDe(res).id);
+    res.json({ reservas: await contas.ligarDuasEtapas(contaDe(res).id, codigo) });
+    limiteEtapa.zerar(contaDe(res).id);
+  });
+  api.post("/conta/duas-etapas/desligar", async (req, res) => {
+    const { senha } = esquemas.soSenha.parse(req.body);
+    limiteConta.contar(contaDe(res).id);
+    await contas.desligarDuasEtapas(contaDe(res).id, senha);
+    limiteConta.zerar(contaDe(res).id);
     res.status(204).end();
   });
 
@@ -503,7 +572,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.status(204).end();
   });
   // O CMS do site: páginas, notícias, imagens e aparência.
-  const cmsDe = (res: Response) => criarCms(db, soAdmin(contaDe(res).vinculo), pastaWeb);
+  const cmsDe = (res: Response) => criarCms(db, soAdmin(contaDe(res).vinculo), pastaWeb, contaDe(res).id);
   api.get("/igreja/paginas", async (_req, res) => void res.json(await cmsDe(res).listar()));
   api.post("/igreja/paginas", async (req, res) => void res.status(201).json(await cmsDe(res).criar(esquemasSite.novaPagina.parse(req.body))));
   api.put("/igreja/paginas/ordem", async (req, res) => {
@@ -521,6 +590,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/igreja/paginas/:id/tirar-do-ar", async (req, res) => {
     await cmsDe(res).tirarDoAr(esquemas.id.parse(req.params.id));
     res.status(204).end();
+  });
+  api.get("/igreja/paginas/:id/versoes", async (req, res) => void res.json(await cmsDe(res).versoes(esquemas.id.parse(req.params.id))));
+  api.get("/igreja/paginas/:id/versoes/:versao", async (req, res) => {
+    res.json(await cmsDe(res).versao(esquemas.id.parse(req.params.id), esquemas.id.parse(req.params.versao)));
   });
   api.delete("/igreja/paginas/:id", async (req, res) => {
     await cmsDe(res).excluir(esquemas.id.parse(req.params.id));
@@ -596,6 +669,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.post("/pessoas/:id/link-de-senha", async (req, res) => {
     res.status(201).json(await igrejaDe(res).linkDeSenha(esquemas.id.parse(req.params.id), donoDoPulpito));
+  });
+  api.delete("/pessoas/:id/duas-etapas", async (req, res) => {
+    await igrejaDe(res).desligarDuasEtapas(esquemas.id.parse(req.params.id), donoDoPulpito);
+    res.status(204).end();
   });
   api.get("/igreja/copia", async (_req, res) => {
     const { id, vinculo } = contaDe(res);
@@ -945,6 +1022,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   if (pastaWeb && existsSync(pastaWeb)) {
     // Só os arquivos com hash no nome podem ficar em cache; index.html e sw.js precisam ser revalidados.
+    app.use(arquivosCompactados(pastaWeb));
     app.use("/assets", express.static(path.join(pastaWeb, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
     // As páginas do site saem com o título e o resumo no HTML. O resto do app usa o index.html como está.
     app.get(["/", "/site", "/site/{*resto}"], async (req, res) => {

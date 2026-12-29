@@ -20,7 +20,7 @@ Abra http://localhost:5190 e crie sua conta. Sem configurar nada, os dados ficam
 | `npm run build` | Compila tudo |
 | `npm start` | Serve API e app compilado em http://localhost:3400 (é aqui que o PWA é instalável) |
 | `Abrir Pregador.cmd` | No Windows, com dois cliques: liga o app e abre no navegador. Fechar a janela desliga |
-| `npm run senha -- pessoa@exemplo.com` | Cria uma senha nova para quem esqueceu a sua (com o banco embutido, feche o app antes) |
+| `npm run senha -- pessoa@exemplo.com` | Cria uma senha nova para quem esqueceu a sua e desliga as duas etapas (com o banco embutido, feche o app antes) |
 
 Para usar um PostgreSQL de verdade, copie `api/.env.example` para `api/.env` e preencha `DATABASE_URL`.
 As migrações rodam sozinhas ao iniciar. Com `NODE_ENV=production`, `DATABASE_URL` é obrigatória.
@@ -489,6 +489,28 @@ foi pregada, o formulário avisa.
 - Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
 - Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
 - O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
+
+## Segurança da conta e do site
+
+- **Entrada em duas etapas** (`api/src/duasEtapas.ts`, tela `/conta/seguranca`): o número de seis dígitos dos aplicativos
+  autenticadores (RFC 6238), sem serviço de fora. Cada número vale uma vez. Há 8 códigos de reserva, guardados só como resumo.
+  O relógio do servidor precisa estar certo.
+- `POST /conta/entrar` responde **428** quando a senha está certa e falta o código. São no máximo 10 códigos por conta a cada 15 minutos.
+- O link de senha nova não desliga as duas etapas. Quem perdeu o celular e os códigos pede ao pastor presidente (Pessoas);
+  o próprio presidente usa `npm run senha` no servidor. Tudo fica no histórico.
+- **Aparelhos conectados**: guarda só o nome ("Chrome no Windows") e as datas, sem o endereço de rede.
+- **Versões do site** (`site_versoes`): cada publicação guarda uma cópia, até 30 por página. Abrir uma versão só a põe no
+  editor. Imagem apagada depois sai da versão antiga.
+- **Cabeçalhos** (`POLITICA`, em `api/src/app.ts`): a página só carrega o que vem do próprio servidor, mais os quadros do
+  Google Maps e do YouTube. Um serviço novo de fora precisa entrar ali, senão o navegador barra.
+
+## Velocidade
+
+- `web/compactar.mjs` roda no fim da montagem e deixa um `.gz` ao lado de cada arquivo de texto; `api/src/compactar.ts` entrega
+  essa cópia e compacta as respostas grandes da API.
+- O visitante do site baixa só o site. O app (`web/src/AppComConta.tsx`) é um pedaço à parte, que vem depois do login: tela nova
+  de quem entrou é importada lá, e não em `main.tsx`.
+- O GitHub confere tipos, testes e montagem a cada envio (`.github/workflows/conferir.yml`).
 
 ## Cópia de segurança
 

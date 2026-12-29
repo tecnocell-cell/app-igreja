@@ -170,7 +170,11 @@ export const novaFuncao = z.strictObject({
   departamento_id: id.nullable().default(null),
 });
 export const presidencia = z.strictObject({ usuario_id: id });
-export const entrada = z.strictObject({ email, senha: senhaAtual });
+const codigoDaEtapa = z.string().trim().min(6, "Informe o código").max(20, "Código incorreto");
+/** `codigo`: a segunda etapa, para quem a ligou. */
+export const entrada = z.strictObject({ email, senha: senhaAtual, codigo: codigoDaEtapa.optional() });
+export const soSenha = z.strictObject({ senha: senhaAtual });
+export const soCodigo = z.strictObject({ codigo: codigoDaEtapa });
 /** O código do link de senha nova (ver contas.ts). */
 export const linkDeSenha = z.strictObject({ codigo: z.string().regex(/^[\w-]{43}$/, "Este link não vale mais. Peça outro à secretaria.") });
 export const senhaPeloLink = z.strictObject({ ...linkDeSenha.shape, senha: senhaNova });

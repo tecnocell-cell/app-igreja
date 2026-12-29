@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { guardadoNoAparelho } from "./acervo";
 import { acessoDe, descreverFuncao } from "./acessos";
 import { ACEITE, FormularioFicha, JanelaMinhaFicha, TelaFicha, Termo } from "./Ficha";
-import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
+import { aoPerderSessao, api, definirConta, ErroApi, FALTA_CODIGO, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
 import { Dialogo, Icone } from "./componentes";
 import { local } from "./local";
 import { avisarAbas, CHAVE_ABAS, sairDaConta } from "./sair";
@@ -392,9 +392,35 @@ function TelaCadastro({ primeira, aoEntrar, aoVoltar }: { primeira: boolean; aoE
 function Formulario({ emailFixo, aoEntrar }: { emailFixo?: string; aoEntrar: (conta: Conta) => Promise<void> }) {
   const [email, setEmail] = useState(emailFixo ?? "");
   const [senha, setSenha] = useState("");
+  /** Só existe depois que o servidor aceita a senha e pede a segunda etapa. */
+  const [codigo, setCodigo] = useState<string>();
   const { enviando, erro, enviar } = useEnvio();
+  const id = useId();
+  async function entrar() {
+    try {
+      await aoEntrar(await api.entrar(email, senha, codigo));
+    } catch (e) {
+      if (!(e instanceof ErroApi) || e.status !== FALTA_CODIGO) throw e;
+      setCodigo("");
+    }
+  }
+  if (codigo !== undefined) {
+    return (
+      <form className="formulario" onSubmit={(e) => enviar(e, entrar)}>
+        <div>
+          <label htmlFor={id}>Código do aplicativo autenticador</label>
+          <input id={id} className="codigo" autoFocus autoComplete="one-time-code" autoCapitalize="characters" spellCheck={false} minLength={6} maxLength={12} required
+            aria-describedby={`${id}-dica`} value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+          <p id={`${id}-dica`} className="discreto dica">São os 6 números que o aplicativo mostra agora no seu celular. Sem o celular, use um dos seus códigos de reserva.</p>
+        </div>
+        {erro && <p className="aviso" role="alert">{erro}</p>}
+        <button className="botao principal" disabled={enviando}>Entrar</button>
+        <button type="button" className="botao-texto" onClick={() => { setCodigo(undefined); setSenha(""); }}>Voltar</button>
+      </form>
+    );
+  }
   return (
-    <form className="formulario" onSubmit={(e) => enviar(e, async () => aoEntrar(await api.entrar(email, senha)))}>
+    <form className="formulario" onSubmit={(e) => enviar(e, entrar)}>
       <CampoEmail valor={email} fixo={emailFixo !== undefined} aoMudar={setEmail} />
       <CampoSenha rotulo="Senha" nova={false} valor={senha} aoMudar={setSenha} />
       {erro && <p className="aviso" role="alert">{erro}</p>}
@@ -424,7 +450,7 @@ function CampoEmail({ valor, fixo = false, aoMudar }: { valor: string; fixo?: bo
   );
 }
 
-function CampoSenha({ rotulo, nova, valor, aoMudar }: {
+export function CampoSenha({ rotulo, nova, valor, aoMudar }: {
   rotulo: string;
   nova: boolean;
   valor: string;
@@ -459,7 +485,7 @@ function CampoSenha({ rotulo, nova, valor, aoMudar }: {
   );
 }
 
-function useEnvio() {
+export function useEnvio() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   async function enviar(evento: FormEvent | undefined, acao: () => Promise<void>) {
@@ -543,6 +569,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
           <div className="dialogo-acoes">
             <button type="button" className="botao" onClick={aoFechar}>Fechar</button>
             {v && <button type="button" className="botao" onClick={() => setFicha(true)}>Minha ficha</button>}
+            <Link className="botao" to="/conta/seguranca" onClick={aoFechar}>Segurança</Link>
             <button
               type="button"
               className="botao"

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db, Executor } from "./db.js";
+import { CODIGO_ERRADO, conferirSegundaEtapa, desligarDuasEtapas, ligarDuasEtapas, prepararDuasEtapas, situacaoDasDuasEtapas, temDuasEtapas } from "./duasEtapas.js";
 import { ErroHttp } from "./erros.js";
 import { salvarPropria, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 import { codigoLimpo, lerConvite, vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
@@ -16,6 +17,15 @@ export interface Conta {
 export interface Credenciais {
   email: string;
   senha: string;
+}
+export interface Aparelho {
+  id: string;
+  /** "Chrome no Windows". Vazio em quem entrou antes de o app guardar. */
+  aparelho: string;
+  criado_em: string;
+  usado_em: string;
+  /** É o aparelho que fez a pergunta. */
+  atual: boolean;
 }
 export interface Cadastro extends Credenciais {
   /** Código da congregação, o de administração de uma igreja nova ou, na primeira conta, o de instalação. */
@@ -46,12 +56,13 @@ export async function criarLinkDeSenha(ex: Executor, usuarioId: string) {
   return codigo;
 }
 
-async function abrirSessao(ex: Executor, usuarioId: string) {
+async function abrirSessao(ex: Executor, usuarioId: string, aparelho: string) {
   const token = randomBytes(32).toString("base64url");
   await ex.query("DELETE FROM sessoes_login WHERE expira_em < now()");
-  await ex.query(`INSERT INTO sessoes_login (token_hash, usuario_id, expira_em) VALUES ($1, $2, now() + ${VALIDADE})`, [
+  await ex.query(`INSERT INTO sessoes_login (token_hash, usuario_id, expira_em, aparelho) VALUES ($1, $2, now() + ${VALIDADE}, $3)`, [
     resumo(token),
     usuarioId,
+    aparelho,
   ]);
   return token;
 }
@@ -67,6 +78,13 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
     }
   };
 
+  const conferirSenhaDe = async (usuarioId: string, senha: string, recado = "Senha incorreta.") => {
+    const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
+    if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, recado);
+  };
+  const registrar = (ex: Executor, usuarioId: string, acao: string) =>
+    ex.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao) SELECT igreja_id, usuario_id, usuario_id, $2 FROM membros WHERE usuario_id = $1", [usuarioId, acao]);
+
   return {
     /** Confere o código antes do cadastro. Na primeira conta ainda não há igreja, e vale o termo padrão. */
     async convite(codigo: string): Promise<{ igreja: string | null; congregacao: string | null; termo: string }> {
@@ -80,7 +98,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       return { primeira: !(await haContas(db)) };
     },
 
-    async criar({ email, senha, convite, igreja, ficha, nome = ficha?.nome_completo.slice(0, 100) ?? "" }: Cadastro) {
+    async criar({ email, senha, convite, igreja, ficha, nome = ficha?.nome_completo.slice(0, 100) ?? "" }: Cadastro, aparelho = "") {
       const hash = await gerarHash(senha);
       return db.tx(async (tx) => {
         // Uma criação por vez: só uma conta pode ser a primeira.
@@ -99,24 +117,31 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
           await tx.query("UPDATE mensagens SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
           await tx.query("UPDATE marcacoes SET usuario_id = $1 WHERE usuario_id IS NULL", [conta.id]);
         }
-        return { conta, token: await abrirSessao(tx, conta.id) };
+        return { conta, token: await abrirSessao(tx, conta.id, aparelho) };
       });
     },
 
-    async entrar({ email, senha }: Credenciais) {
+    /** `antesDoCodigo` conta as tentativas de adivinhar o número de uma conta, venham de onde vierem. */
+    async entrar({ email, senha, codigo }: Credenciais & { codigo?: string }, aparelho = "", antesDoCodigo = (_usuarioId: string) => {}) {
       const [usuario] = await db.query<{ id: string; email: string; nome: string; senha_hash: string }>(
         "SELECT id, email, nome, senha_hash FROM usuarios WHERE email = $1",
         [email],
       );
       if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, "E-mail ou senha incorretos.");
+      if (await temDuasEtapas(db, usuario!.id)) {
+        // 428: a senha está certa e falta o código. É o sinal para a tela pedir a segunda etapa.
+        if (!codigo) throw new ErroHttp(428, "Digite o código do aplicativo autenticador.");
+        antesDoCodigo(usuario!.id);
+        if (!(await conferirSegundaEtapa(db, usuario!.id, codigo))) throw new ErroHttp(403, CODIGO_ERRADO);
+      }
       const conta: Conta = { id: usuario!.id, email: usuario!.email, nome: usuario!.nome, vinculo: await vinculoDe(db, usuario!.id) };
-      return { conta, token: await abrirSessao(db, conta.id) };
+      return { conta, token: await abrirSessao(db, conta.id, aparelho) };
     },
 
     /** Diz de quem é o token. `renovada` avisa que a validade foi estendida (no máximo uma vez por dia). */
     async daSessao(token: string) {
-      const [linha] = await db.query<{ id: string; email: string; nome: string; renovar: boolean }>(
-        `SELECT u.id, u.email, u.nome, s.expira_em < now() + ${VALIDADE} - interval '1 day' AS renovar
+      const [linha] = await db.query<{ id: string; email: string; nome: string; renovar: boolean; anotar: boolean }>(
+        `SELECT u.id, u.email, u.nome, s.usado_em < now() - interval '15 minutes' AS anotar, s.expira_em < now() + ${VALIDADE} - interval '1 day' AS renovar
            FROM sessoes_login s JOIN usuarios u ON u.id = s.usuario_id
           WHERE s.token_hash = $1 AND s.expira_em > now()`,
         [resumo(token)],
@@ -125,6 +150,8 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       if (linha.renovar) {
         await db.query(`UPDATE sessoes_login SET expira_em = now() + ${VALIDADE} WHERE token_hash = $1`, [resumo(token)]);
       }
+      // De tempos em tempos basta: é para a lista de aparelhos, e não vale uma gravação por clique.
+      if (linha.anotar) await db.query("UPDATE sessoes_login SET usado_em = now() WHERE token_hash = $1", [resumo(token)]);
       const conta: Conta = { id: linha.id, email: linha.email, nome: linha.nome, vinculo: await vinculoDe(db, linha.id) };
       return { conta, renovada: linha.renovar };
     },
@@ -139,8 +166,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
 
     /** Troca a senha e desconecta os outros aparelhos. */
     async trocarSenha(usuarioId: string, atual: string, nova: string, token: string) {
-      const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
-      if (!(await conferirSenha(atual, usuario?.senha_hash))) throw new ErroHttp(403, "A senha atual está incorreta.");
+      await conferirSenhaDe(usuarioId, atual, "A senha atual está incorreta.");
       const hash = await gerarHash(nova);
       await db.tx(async (tx) => {
         await tx.query("UPDATE usuarios SET senha_hash = $2 WHERE id = $1", [usuarioId, hash]);
@@ -154,8 +180,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
      * Os avisos que publicou ficam, sem autor. O pastor presidente passa a presidência antes.
      */
     async excluir(usuarioId: string, senha: string) {
-      const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
-      if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, "Senha incorreta.");
+      await conferirSenhaDe(usuarioId, senha);
       await db.tx(async (tx) => {
         const [presidente] = await tx.query("SELECT 1 FROM funcoes WHERE usuario_id = $1 AND funcao = 'presidente'", [usuarioId]);
         if (presidente) throw new ErroHttp(409, "Passe a presidência para outra pessoa antes de excluir a sua conta.");
@@ -163,6 +188,33 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
         if (m) await tx.query("INSERT INTO auditoria (igreja_id, autor_id, acao) VALUES ($1, NULL, 'exclusao')", [m.igreja_id]);
         await tx.query("DELETE FROM usuarios WHERE id = $1", [usuarioId]);
       });
+    },
+
+    aparelhos: (usuarioId: string, token: string) =>
+      db.query<Aparelho>(
+        `SELECT id, aparelho, criado_em, usado_em, token_hash = $2 AS atual FROM sessoes_login
+          WHERE usuario_id = $1 AND expira_em > now() ORDER BY token_hash = $2 DESC, usado_em DESC`,
+        [usuarioId, resumo(token)],
+      ),
+    /** Desconecta um aparelho ou, sem dizer qual, todos os outros. */
+    async desconectar(usuarioId: string, token: string, id: string | null) {
+      await db.query("DELETE FROM sessoes_login WHERE usuario_id = $1 AND token_hash <> $2 AND ($3::uuid IS NULL OR id = $3)", [usuarioId, resumo(token), id]);
+    },
+
+    duasEtapas: (usuarioId: string) => situacaoDasDuasEtapas(db, usuarioId),
+    /** A senha outra vez: um aparelho esquecido aberto não basta para mexer na segurança da conta. */
+    async prepararDuasEtapas(usuarioId: string, senha: string) {
+      await conferirSenhaDe(usuarioId, senha);
+      return prepararDuasEtapas(db, usuarioId);
+    },
+    async ligarDuasEtapas(usuarioId: string, codigo: string) {
+      const reservas = await ligarDuasEtapas(db, usuarioId, codigo);
+      await registrar(db, usuarioId, "duas_etapas_ligadas");
+      return reservas;
+    },
+    async desligarDuasEtapas(usuarioId: string, senha: string) {
+      await conferirSenhaDe(usuarioId, senha);
+      if (await desligarDuasEtapas(db, usuarioId)) await registrar(db, usuarioId, "duas_etapas_desligadas");
     },
 
     /** De quem é o link, para a pessoa conferir antes de criar a senha. */
@@ -175,8 +227,11 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       return dono;
     },
 
-    /** Cria a senha nova pelo link, que vale uma vez só. Desconecta os outros aparelhos e já entra neste. */
-    async senhaPeloLink(codigo: string, nova: string) {
+    /**
+     * Cria a senha nova pelo link, que vale uma vez só. Desconecta os outros aparelhos e já entra neste. Com duas
+     * etapas não entra (`token` vazio): quem gerou o link não pode, com ele, passar por cima do celular da pessoa.
+     */
+    async senhaPeloLink(codigo: string, nova: string, aparelho = "") {
       const hash = await gerarHash(nova);
       return db.tx(async (tx) => {
         const [link] = await tx.query<{ usuario_id: string }>(
@@ -193,11 +248,11 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
         if (conta.vinculo) {
           await tx.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao) VALUES ($1, $2, $2, 'senha_pelo_link')", [conta.vinculo.igreja.id, conta.id]);
         }
-        return { conta, token: await abrirSessao(tx, conta.id) };
+        return { conta, token: (await temDuasEtapas(tx, conta.id)) ? undefined : await abrirSessao(tx, conta.id, aparelho) };
       });
     },
 
-    /** Para quem esqueceu a senha (senha.ts). Desconecta todos os aparelhos. */
+    /** Para quem esqueceu a senha ou perdeu o celular (senha.ts). Desliga as duas etapas e desconecta todos os aparelhos. */
     async redefinirSenha(email: string, nova: string) {
       const hash = await gerarHash(nova);
       return db.tx(async (tx) => {
@@ -208,6 +263,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
         if (usuario) {
           await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [usuario.id]);
           await tx.query("DELETE FROM links_de_senha WHERE usuario_id = $1", [usuario.id]);
+          await desligarDuasEtapas(tx, usuario.id);
         }
         return usuario !== undefined;
       });

@@ -12,6 +12,8 @@ const VERSAO_DO_SITE = 5;
 const ACOLHIDA = "Templo com famílias chegando";
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
+/** Por página. As mais antigas saem. */
+const MAXIMO_DE_VERSOES = 30;
 
 /** O que o visitante vê antes de alguém abrir o painel pela primeira vez. */
 export const INICIO_PADRAO: Conteudo = conteudo.parse({
@@ -44,6 +46,15 @@ export interface PaginaNaLista {
   alterada: boolean;
   publicado_em: string | null;
   atualizado_em: string;
+}
+
+export interface VersaoDaPagina {
+  id: string;
+  em: string;
+  /** Nulo no que já estava no ar antes de o app guardar versões. */
+  autor: string | null;
+  blocos: number;
+  no_ar: boolean;
 }
 
 export const lerAparencia = (guardada: unknown): Aparencia => aparencia.catch(aparencia.parse({})).parse(guardada ?? {});
@@ -89,7 +100,26 @@ const LISTA = `id, tipo, slug, rascunho->>'titulo' AS titulo, no_menu, publicado
   publicado IS NOT NULL AND publicado <> rascunho AS alterada, publicado_em, atualizado_em`;
 const repetido = (e: unknown) => (e as { code?: string }).code === "23505";
 
-export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
+/** `autor`: quem está mexendo, para o histórico. Vazio quando é o próprio servidor. */
+export function criarCms(db: Db, igreja: string, pastaWeb?: string, autor?: string) {
+  const registrar = (ex: Executor, acao: string, detalhes: object = {}) =>
+    ex.query("INSERT INTO auditoria (igreja_id, autor_id, acao, detalhes) VALUES ($1, $2, $3, $4::jsonb)", [igreja, autor ?? null, acao, JSON.stringify(detalhes)]);
+  const nomeDe = (p: { tipo: string; titulo: string }) => (p.tipo === "inicio" ? "Página inicial" : p.titulo);
+
+  /** Guarda o que foi ao ar. Na primeira vez, guarda também o que estava antes. */
+  async function guardarVersao(tx: Executor, id: string, antes: Conteudo | null, dados: Conteudo) {
+    const nova = (c: Conteudo, quem: string | null) =>
+      tx.query(
+        `INSERT INTO site_versoes (pagina_id, conteudo, autor_id)
+         SELECT $1, $2::jsonb, $3 WHERE $2::jsonb IS DISTINCT FROM (SELECT conteudo FROM site_versoes WHERE pagina_id = $1 ORDER BY em DESC LIMIT 1)`,
+        [id, JSON.stringify(c), quem],
+      );
+    const [alguma] = await tx.query("SELECT 1 FROM site_versoes WHERE pagina_id = $1 LIMIT 1", [id]);
+    if (antes && !alguma) await nova(antes, null);
+    await nova(dados, autor ?? null);
+    await tx.query("DELETE FROM site_versoes WHERE pagina_id = $1 AND id NOT IN (SELECT id FROM site_versoes WHERE pagina_id = $1 ORDER BY em DESC LIMIT $2)", [id, MAXIMO_DE_VERSOES]);
+  }
+
   /**
    * Cria as páginas prontas que faltam. O que a igreja já escreveu não muda.
    * Com `soUmaVez`, vale para cada versão do site pronto, e página apagada não volta.
@@ -202,13 +232,18 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
       const antes = await abrir(id);
       const inicio = antes.tipo === "inicio";
       try {
-        await db.query(
-          `UPDATE site_paginas SET rascunho = $3::jsonb, slug = $4, no_menu = $5, atualizado_em = now(),
-                  publicado = CASE WHEN $6 THEN $3::jsonb ELSE publicado END,
-                  publicado_em = CASE WHEN $6 THEN coalesce(publicado_em, now()) ELSE publicado_em END
-            WHERE id = $1 AND igreja_id = $2`,
-          [id, igreja, JSON.stringify(dados), inicio ? "" : (slug ?? antes.slug), antes.tipo === "pagina" && (no_menu ?? antes.no_menu), publicar],
-        );
+        await db.tx(async (tx) => {
+          await tx.query(
+            `UPDATE site_paginas SET rascunho = $3::jsonb, slug = $4, no_menu = $5, atualizado_em = now(),
+                    publicado = CASE WHEN $6 THEN $3::jsonb ELSE publicado END,
+                    publicado_em = CASE WHEN $6 THEN coalesce(publicado_em, now()) ELSE publicado_em END
+              WHERE id = $1 AND igreja_id = $2`,
+            [id, igreja, JSON.stringify(dados), inicio ? "" : (slug ?? antes.slug), antes.tipo === "pagina" && (no_menu ?? antes.no_menu), publicar],
+          );
+          if (!publicar) return;
+          await guardarVersao(tx, id, antes.publicado, dados);
+          await registrar(tx, "site_publicou", { pagina: nomeDe({ tipo: antes.tipo, titulo: dados.titulo }) });
+        });
       } catch (e) {
         if (repetido(e)) throw new ErroHttp(409, "Já existe outra página com este endereço.");
         throw e;
@@ -221,13 +256,46 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
     },
 
     async tirarDoAr(id: string) {
-      if ((await abrir(id)).tipo === "inicio") throw new ErroHttp(400, "A página inicial fica sempre no ar.");
+      const p = await abrir(id);
+      if (p.tipo === "inicio") throw new ErroHttp(400, "A página inicial fica sempre no ar.");
       await db.query("UPDATE site_paginas SET publicado = NULL WHERE id = $1 AND igreja_id = $2", [id, igreja]);
+      await registrar(db, "site_tirou_do_ar", { pagina: nomeDe(p) });
     },
 
     async excluir(id: string) {
-      if ((await abrir(id)).tipo === "inicio") throw new ErroHttp(400, "A página inicial não pode ser excluída.");
+      const p = await abrir(id);
+      if (p.tipo === "inicio") throw new ErroHttp(400, "A página inicial não pode ser excluída.");
       await db.query("DELETE FROM site_paginas WHERE id = $1 AND igreja_id = $2", [id, igreja]);
+      await registrar(db, "site_excluiu", { pagina: nomeDe(p) });
+    },
+
+    /** O que já foi publicado nesta página, do mais novo para o mais antigo. */
+    async versoes(id: string) {
+      await abrir(id);
+      return db.query<VersaoDaPagina>(
+        `SELECT v.id, v.em, coalesce(nullif(u.nome, ''), u.email) AS autor, jsonb_array_length(v.conteudo->'blocos') AS blocos,
+                p.publicado IS NOT NULL AND v.em = max(v.em) OVER () AS no_ar
+           FROM site_versoes v JOIN site_paginas p ON p.id = v.pagina_id LEFT JOIN usuarios u ON u.id = v.autor_id
+          WHERE v.pagina_id = $1 ORDER BY v.em DESC`,
+        [id],
+      );
+    },
+    /** O conteúdo guardado. As imagens apagadas desde então saem, para a página não ficar com um buraco. */
+    async versao(id: string, versao: string): Promise<Conteudo> {
+      await abrir(id);
+      const [v] = await db.query<{ conteudo: unknown }>("SELECT conteudo FROM site_versoes WHERE id = $1 AND pagina_id = $2", [versao, id]);
+      if (!v) throw new ErroHttp(404, "Esta versão não está mais guardada.");
+      const ha = new Set((await db.query<{ id: string }>("SELECT id FROM site_imagens WHERE igreja_id = $1", [igreja])).map((i) => i.id));
+      const c = conteudo.parse(v.conteudo);
+      const ver = <T extends { id: string } | null>(i: T) => (i && ha.has(i.id) ? i : null);
+      return {
+        ...c,
+        capa: ver(c.capa),
+        blocos: c.blocos.map((b) =>
+          b.tipo === "capa" || b.tipo === "imagem_texto" ? { ...b, imagem: ver(b.imagem) }
+            : b.tipo === "cartoes" ? { ...b, itens: b.itens.map((i) => ({ ...i, imagem: ver(i.imagem) })) }
+              : b.tipo === "galeria" ? { ...b, imagens: b.imagens.filter((i) => ha.has(i.id)) } : b),
+      };
     },
 
     /** A ordem das páginas no menu. */
@@ -243,6 +311,7 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string) {
       db.tx(async (tx) => {
         const [ig] = await tx.query<{ aparencia: unknown }>("SELECT aparencia FROM igrejas WHERE id = $1 FOR UPDATE", [igreja]);
         await tx.query("UPDATE igrejas SET aparencia = $2::jsonb WHERE id = $1", [igreja, JSON.stringify(aparencia.parse({ ...lerAparencia(ig?.aparencia), ...campos }))]);
+        await registrar(tx, "site_aparencia", { partes: Object.keys(campos) });
       }),
 
     imagens: () =>

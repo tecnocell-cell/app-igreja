@@ -286,3 +286,53 @@ test("uma igreja não abre nem muda as páginas da outra", async () => {
   assert.equal((await chamar("PUT", `/igreja/paginas/${p!.id}`, { conteudo: { titulo: "X" } })).status, 404);
   assert.equal((await chamar("DELETE", `/igreja/paginas/${p!.id}`)).status, 404);
 });
+
+test("cada publicação guarda uma versão, que pode voltar, e entra no histórico", async () => {
+  const { corpo: nova } = await chamar("POST", "/igreja/paginas", { tipo: "pagina", conteudo: { titulo: "Com versões", blocos: [texto("um")] }, no_menu: false });
+  const rota = `/igreja/paginas/${nova.id}`;
+  const salvar = (t: string, publicar: boolean, blocos: object[] = [texto(t)]) => chamar("PUT", rota, { conteudo: { titulo: "Com versões", blocos }, publicar });
+  type Versao = { id: string; autor: string; no_ar: boolean };
+  const versoes = async () => (await chamar("GET", `${rota}/versoes`)).corpo as Versao[];
+  await salvar("rascunho", false);
+  assert.deepEqual(await versoes(), []);
+  await salvar("um", true);
+  await salvar("um", true);
+  await salvar("dois", true);
+  const lista = await versoes();
+  assert.deepEqual(lista.map((v) => [v.autor, v.no_ar]), [["Pr. Paulo", true], ["Pr. Paulo", false]]);
+  const antiga = await chamar("GET", `${rota}/versoes/${lista[1]!.id}`);
+  assert.equal(antiga.corpo.blocos[0].texto, "um");
+  // Publicar de novo a antiga: só a última conta como no ar, mesmo com outra igual na lista.
+  await salvar("um", true);
+  assert.deepEqual((await versoes()).map((v) => v.no_ar), [true, false, false]);
+  await salvar("dois", true);
+  // Abrir uma versão não muda o site.
+  assert.equal((await visitante("/site/paginas/com-versoes")).corpo.blocos[0].texto, "dois");
+
+  // A imagem apagada depois sai da versão antiga.
+  const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), Buffer.alloc(20)]).toString("base64");
+  const { corpo: imagem } = await chamar("POST", "/igreja/imagens", { nome: "Foto", dados: png });
+  await salvar("", true, [{ id: "g", tipo: "galeria", imagens: [{ id: imagem.id, descricao: "" }] }]);
+  await salvar("fim", true);
+  assert.equal((await chamar("DELETE", `/igreja/imagens/${imagem.id}`)).status, 204);
+  assert.deepEqual((await chamar("GET", `${rota}/versoes/${(await versoes())[1]!.id}`)).corpo.blocos[0].imagens, []);
+
+  // Só as 30 últimas ficam, e quem não cuida do site não vê nenhuma.
+  for (let i = 0; i < 32; i++) await salvar(`v${i}`, true);
+  assert.equal((await versoes()).length, 30);
+  assert.equal((await chamar("GET", `${rota}/versoes`, undefined, membro)).status, 403);
+  await chamar("DELETE", rota);
+  const historico = (await chamar("GET", "/igreja/auditoria")).corpo as { acao: string; detalhes: { pagina?: string } }[];
+  assert.deepEqual([historico[0]!.acao, historico[0]!.detalhes.pagina], ["site_excluiu", "Com versões"]);
+  assert.ok(historico.some((h) => h.acao === "site_publicou"));
+});
+
+test("a página que já estava no ar guarda também como estava antes", async () => {
+  const lista = (await chamar("GET", "/igreja/paginas")).corpo as { id: string; slug: string }[];
+  const { id } = lista.find((p) => p.slug === "")!;
+  await db.query("DELETE FROM site_versoes WHERE pagina_id = $1", [id]);
+  const { rascunho } = (await chamar("GET", `/igreja/paginas/${id}`)).corpo;
+  await chamar("PUT", `/igreja/paginas/${id}`, { conteudo: { ...rascunho, resumo: "Mudou" }, publicar: true });
+  const versoes = (await chamar("GET", `/igreja/paginas/${id}/versoes`)).corpo as { autor: string | null }[];
+  assert.deepEqual(versoes.map((v) => v.autor), ["Pr. Paulo", null]);
+});

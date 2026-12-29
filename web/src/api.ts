@@ -449,7 +449,14 @@ export interface Pessoa {
   ficha: (DadosFicha & { atualizado_em: string }) | null;
   saida_motivo: MotivoSaida | null;
   saida_em: string | null;
+  /** Só vem para o pastor presidente. */
+  duas_etapas?: boolean;
 }
+export interface SegurancaDaConta {
+  aparelhos: { id: string; aparelho: string; criado_em: string; usado_em: string; atual: boolean }[];
+  duas_etapas: { ligada: boolean; reservas: number };
+}
+export interface VersaoDaPagina { id: string; em: string; autor: string | null; blocos: number; no_ar: boolean }
 export interface NovaFuncao {
   funcao: Exclude<Funcao, "presidente">;
   congregacao_id: string | null;
@@ -668,6 +675,9 @@ export interface Opcoes {
   prazo?: number;
 }
 
+/** A senha está certa e falta o número do celular (ver contas.ts, na API). */
+export const FALTA_CODIGO = 428;
+
 async function chamar<T>(metodo: string, rota: string, corpo?: unknown, opcoes: Opcoes = {}): Promise<T> {
   const { signal, keepalive, prazo = PRAZO_PADRAO } = opcoes;
   const controle = new AbortController();
@@ -753,6 +763,8 @@ export const api = {
   novaPagina: (nova: { tipo: "pagina" | "noticia"; conteudo: ConteudoDoSite; no_menu: boolean }) => chamar<{ id: string }>("POST", "/igreja/paginas", nova),
   salvarPagina: (id: string, dados: { conteudo: ConteudoDoSite; slug?: string; no_menu?: boolean; publicar: boolean }) =>
     chamar<PaginaAberta>("PUT", `/igreja/paginas/${id}`, dados),
+  versoesDaPagina: (id: string, signal?: AbortSignal) => chamar<VersaoDaPagina[]>("GET", `/igreja/paginas/${id}/versoes`, undefined, { signal }),
+  versaoDaPagina: (id: string, versao: string) => chamar<ConteudoDoSite>("GET", `/igreja/paginas/${id}/versoes/${versao}`),
   /** Cria as páginas padrão que ainda não existem. */
   criarPaginasProntas: () => chamar<void>("POST", "/igreja/paginas/prontas"),
   tirarPaginaDoAr: (id: string) => chamar<void>("POST", `/igreja/paginas/${id}/tirar-do-ar`),
@@ -813,7 +825,15 @@ export const api = {
   retirarFuncao: (id: string) => chamar<void>("DELETE", `/funcoes/${id}`),
   passarPresidencia: (usuario_id: string) => chamar<void>("POST", "/igreja/presidencia", { usuario_id }),
   auditoria: (signal?: AbortSignal) => chamar<Registro[]>("GET", "/igreja/auditoria", undefined, { signal }),
-  entrar: (email: string, senha: string) => chamar<Conta>("POST", "/conta/entrar", { email, senha }),
+  /** Sem o código, uma conta com duas etapas responde FALTA_CODIGO. */
+  entrar: (email: string, senha: string, codigo?: string) => chamar<Conta>("POST", "/conta/entrar", { email, senha, codigo }),
+  seguranca: () => chamar<SegurancaDaConta>("GET", "/conta/seguranca"),
+  desconectar: (id: string) => chamar<void>("DELETE", `/conta/aparelhos/${id}`),
+  desconectarOutros: () => chamar<void>("DELETE", "/conta/aparelhos"),
+  prepararDuasEtapas: (senha: string) => chamar<{ segredo: string; endereco: string }>("POST", "/conta/duas-etapas", { senha }),
+  ligarDuasEtapas: (codigo: string) => chamar<{ reservas: string[] }>("POST", "/conta/duas-etapas/ligar", { codigo }),
+  desligarDuasEtapas: (senha: string) => chamar<void>("POST", "/conta/duas-etapas/desligar", { senha }),
+  tirarDuasEtapasDe: (id: string) => chamar<void>("DELETE", `/pessoas/${id}/duas-etapas`),
   sair: () => chamar<void>("POST", "/conta/sair"),
   trocarSenha: (atual: string, nova: string) => chamar<void>("PUT", "/conta/senha", { atual, nova }),
   listar: (busca: string, signal?: AbortSignal, prazo?: number) =>

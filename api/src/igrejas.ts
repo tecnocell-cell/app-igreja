@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { criarLinkDeSenha } from "./contas.js";
+import { desligarDuasEtapas } from "./duasEtapas.js";
 import { ErroHttp } from "./erros.js";
 import { temLancamentos } from "./financas.js";
 import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
@@ -143,6 +144,8 @@ export interface Pessoa {
   ficha: (DadosFicha & { atualizado_em: string }) | null;
   saida_motivo: EdicaoPessoa["motivo_saida"] | null;
   saida_em: string | null;
+  /** Usa a entrada em duas etapas. Só o pastor presidente fica sabendo. */
+  duas_etapas?: boolean;
 }
 export interface EdicaoPessoa {
   cargo?: Cargo;
@@ -307,8 +310,12 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
            JOIN membros m ON m.usuario_id = f.usuario_id WHERE ${filtro} ORDER BY f.criado_em`,
         parametros,
       );
+      const comEtapas = pode.administra
+        ? new Set((await db.query<{ id: string }>("SELECT d.usuario_id AS id FROM duas_etapas d JOIN membros m ON m.usuario_id = d.usuario_id WHERE m.igreja_id = $1 AND d.ativa_em IS NOT NULL", [igreja.id])).map((d) => d.id))
+        : undefined;
       return pessoas.map((p) => ({
         ...p,
+        ...(comEtapas && { duas_etapas: comEtapas.has(p.id) }),
         departamentos: ligacoes.filter((l) => l.usuario_id === p.id).map((l) => l.id),
         funcoes: funcoes.filter((f) => f.usuario_id === p.id).map(({ usuario_id: _, ...f }) => f),
       }));
@@ -475,6 +482,20 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A senha desta conta só é trocada no servidor.");
         await registrar(tx, "link_de_senha", id);
         return { codigo: await criarLinkDeSenha(tx, id) };
+      });
+    },
+
+    /** Para quem perdeu o celular e os códigos de reserva. Só o pastor presidente, e fica no histórico. */
+    async desligarDuasEtapas(id: string, donoDoPulpito?: string) {
+      exigirPresidente();
+      if (id === quem.id) throw new ErroHttp(409, "As suas duas etapas você muda na tela Conta.");
+      await db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo) throw naoAchou("Pessoa");
+        const [u] = await tx.query<{ email: string }>("SELECT email FROM usuarios WHERE id = $1", [id]);
+        if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A segurança desta conta só é mudada no servidor.");
+        if (!(await desligarDuasEtapas(tx, id))) throw new ErroHttp(409, "Esta pessoa não usa a entrada em duas etapas.");
+        await registrar(tx, "duas_etapas_tiradas", id);
       });
     },
 

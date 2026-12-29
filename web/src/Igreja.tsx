@@ -239,7 +239,7 @@ export function TelaTermo() {
 export function TelaHistorico() {
   const d = useIgreja();
   return (
-    <Pagina d={d} titulo="Histórico de mudanças" sobre="Quem aprovou, nomeou, transferiu ou suspendeu, e quando.">
+    <Pagina d={d} titulo="Histórico de mudanças" sobre="Quem aprovou, nomeou, suspendeu ou mudou o site, e quando.">
       {(igreja) => <Historico igreja={igreja} />}
     </Pagina>
   );
@@ -718,6 +718,7 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
         </div>
       </form>
       {!propria && pessoa.funcoes.every((f) => pode.nomeia(f.funcao, f.congregacao_id, pessoa.id)) && <LinkDeSenha pessoa={pessoa} />}
+      {!propria && pode.presidente && pessoa.duas_etapas && <EtapasDaPessoa pessoa={pessoa} />}
       <Funcoes pessoa={pessoa} igreja={igreja} pode={pode} ocupado={ocupado} fazer={fazer} />
     </Dialogo>
   );
@@ -747,6 +748,24 @@ function LinkDeSenha({ pessoa }: { pessoa: Pessoa }) {
         <>
           <p className="discreto">Gere um link para a pessoa criar outra senha. Fica no histórico quem gerou.</p>
           <button type="button" className="botao" onClick={() => void api.linkDeSenha(pessoa.id).then(({ codigo }) => { setLink(`${location.origin}/senha-nova#${codigo}`); setErro(""); }, (e) => setErro(textoDoErro(e)))}>Gerar link de senha nova</button>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Para quem perdeu o celular e os códigos de reserva. Só o pastor presidente vê. */
+function EtapasDaPessoa({ pessoa }: { pessoa: Pessoa }) {
+  const [feito, setFeito] = useState(false);
+  const [erro, setErro] = useState("");
+  return (
+    <section className="ficha-pessoa">
+      <h3>Entrada em duas etapas</h3>
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {feito ? <p role="status">Desligada. Agora a pessoa entra só com a senha e pode ligar de novo na tela Conta.</p> : (
+        <>
+          <p className="discreto">Esta pessoa entra com a senha e um número do celular. Desligue só se ela perdeu o celular e os códigos de reserva, e confirme com ela antes.</p>
+          <Confirmar rotulo="Desligar as duas etapas" pergunta="Desligar as duas etapas desta pessoa? A conta dela fica protegida só pela senha." aoConfirmar={() => void api.tirarDuasEtapasDe(pessoa.id).then(() => { setFeito(true); setErro(""); }, (e) => setErro(textoDoErro(e)))} />
         </>
       )}
     </section>
@@ -888,6 +907,13 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
       case "link_de_senha": return `gerou um link de senha nova para ${quem}`;
       case "senha_pelo_link": return "criou uma senha nova pelo link";
+      case "duas_etapas_ligadas": return "ligou a entrada em duas etapas";
+      case "duas_etapas_desligadas": return "desligou a própria entrada em duas etapas";
+      case "duas_etapas_tiradas": return `desligou a entrada em duas etapas de ${quem}`;
+      case "site_publicou": return `publicou no site: ${String(d.pagina)}`;
+      case "site_tirou_do_ar": return `tirou do ar no site: ${String(d.pagina)}`;
+      case "site_excluiu": return `excluiu do site: ${String(d.pagina)}`;
+      case "site_aparencia": return "mudou a aparência, o cabeçalho ou o rodapé do site";
       case "termo": return "trocou o termo de consentimento";
       case "caixa_fechado": return `fechou o caixa de ${nomeDoMes(String(d.mes))} (${dinheiro(Number(d.saldo_final))})`;
       case "caixa_aprovado": return `aprovou o fechamento de ${nomeDoMes(String(d.mes))}`;

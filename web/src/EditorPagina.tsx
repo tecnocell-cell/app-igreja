@@ -11,6 +11,7 @@ import { CampoImagem } from "./ImagensSite";
 import { novoBloco, porImagem, TIPOS_DE_BLOCO, type ImagemParaPor } from "./modelosDoSite";
 import { enderecoDaPagina } from "./PainelSite";
 import { PreviaDoSite } from "./PreviaDoSite";
+import { VersoesDaPagina } from "./VersoesDaPagina";
 import { MolduraDoSite, recarregarSite, useSite } from "./Site";
 import { PaginaDoSite } from "./SiteBlocos";
 
@@ -28,9 +29,11 @@ export function EditorPagina({ id }: { id: string }) {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
   const [recado, setRecado] = useState("");
-  const [parte, setParte] = useState<"blocos" | "pagina">("blocos");
+  const [parte, setParte] = useState<"blocos" | "pagina" | "versoes">("blocos");
   const [aberto, setAberto] = useState<string>();
   const [vendo, setVendo] = useState(false);
+  /** A versão antiga que está no editor, até salvar. */
+  const [versaoAberta, setVersaoAberta] = useState("");
   const [adicionando, setAdicionando] = useState(false);
   const [saindo, setSaindo] = useState(false);
   const painel = useRef<HTMLDivElement>(null);
@@ -100,6 +103,7 @@ export function EditorPagina({ id }: { id: string }) {
       setPagina(nova);
       setEdicao(edicaoDe(nova));
       setRecado(publicar ? "Publicado" : "Rascunho salvo");
+      setVersaoAberta("");
       recarregarSite();
     } catch (e) {
       setErro(textoDoErro(e));
@@ -143,6 +147,7 @@ export function EditorPagina({ id }: { id: string }) {
         <button type="button" className="botao principal" disabled={salvando || (pagina.no_ar && !pagina.alterada && !mudou)} onClick={() => void salvar(true)}>Publicar</button>
       </header>
       {erro && <p className="aviso" role="alert">{erro}</p>}
+      {versaoAberta && mudou && <p className="aviso versao-aberta" role="status">Você está vendo a versão de {versaoAberta}. Toque em Publicar para ela voltar ao ar.</p>}
       <div className="editor-alternar abas">
         <button type="button" aria-pressed={!vendo} onClick={() => setVendo(false)}>Editar</button>
         <button type="button" aria-pressed={vendo} onClick={() => setVendo(true)}>Ver como fica</button>
@@ -153,9 +158,13 @@ export function EditorPagina({ id }: { id: string }) {
           <div className="abas-pagina" role="group" aria-label="O que editar">
             <button type="button" aria-current={parte === "blocos" ? "true" : undefined} onClick={() => setParte("blocos")}>Blocos</button>
             <button type="button" aria-current={parte === "pagina" ? "true" : undefined} onClick={() => setParte("pagina")}>{pagina.tipo === "noticia" ? "Notícia" : "Página"}</button>
+            <button type="button" aria-current={parte === "versoes" ? "true" : undefined} onClick={() => setParte("versoes")}>Versões</button>
           </div>
           <PaginasDoSite value={paginas}>
-            {parte === "blocos" ? (
+            {parte === "versoes" ? (
+              <VersoesDaPagina id={id} versaoAtual={pagina.atualizado_em} mudou={mudou}
+                aoAbrir={(versao, nome) => { mudarConteudo(versao); setAberto(undefined); setErro(""); setRecado(""); setVersaoAberta(nome); }} />
+            ) : parte === "blocos" ? (
               <>
                 <DndContext sensors={sensores} collisionDetection={closestCenter} onDragEnd={soltar}
                   accessibility={{ screenReaderInstructions: { draggable: "Pressione espaço para pegar o bloco, setas para mover, espaço para soltar e Esc para cancelar." } }}>

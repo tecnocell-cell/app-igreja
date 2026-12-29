@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { acessoDe } from "./acessos";
-import { api, copiaAtrasada, type CaixaNaLista } from "./api";
+import { api, copiaAtrasada, type CaixaNaLista, type Funcao } from "./api";
 import { Icone } from "./componentes";
 import { useConta } from "./Conta";
 
-interface Estado { semCopia: boolean; pedidos: number; caixas: CaixaNaLista[]; atualizar: () => void }
-const Contexto = createContext<Estado>({ semCopia: false, pedidos: 0, caixas: [], atualizar: () => {} });
+interface Estado { semCopia: boolean; semEtapas: boolean; pedidos: number; caixas: CaixaNaLista[]; atualizar: () => void }
+const Contexto = createContext<Estado>({ semCopia: false, semEtapas: false, pedidos: 0, caixas: [], atualizar: () => {} });
+/** Quem vê dados das pessoas ou o dinheiro da igreja: o lembrete das duas etapas é só para eles. */
+const SENSIVEIS = new Set<Funcao>(["presidente", "secretaria_geral", "tesouraria_geral", "secretario", "tesoureiro_congregacao", "tesoureiro"]);
 export const usePendencias = () => useContext(Contexto);
 
 /** O que espera por esta pessoa: pedidos de entrada, fechamentos e contas. Alimenta os números do menu e o Início. */
@@ -21,6 +23,11 @@ export function ComPendencias({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (presidente) api.copiaDeSeguranca().then((c) => setSemCopia(copiaAtrasada(c)), () => {});
   }, [presidente]);
+  const [semEtapas, setSemEtapas] = useState(false);
+  const sensivel = conta.vinculo?.funcoes.some((f) => SENSIVEIS.has(f.funcao)) ?? false;
+  useEffect(() => {
+    if (sensivel) api.seguranca().then((s) => setSemEtapas(!s.duas_etapas.ligada), () => {});
+  }, [sensivel, versao]);
   useEffect(() => {
     const controle = new AbortController();
     // Sem conexão, os números só deixam de aparecer: a página mostra o próprio erro.
@@ -29,7 +36,7 @@ export function ComPendencias({ children }: { children: ReactNode }) {
     return () => controle.abort();
   }, [cuidaDePessoas, veCaixas, caminho, versao]);
   const atualizar = useCallback(() => setVersao((v) => v + 1), []);
-  return <Contexto value={{ semCopia, pedidos, caixas, atualizar }}>{children}</Contexto>;
+  return <Contexto value={{ semCopia, semEtapas, pedidos, caixas, atualizar }}>{children}</Contexto>;
 }
 
 const vencidasDo = (c: CaixaNaLista) => (c.papel === "tesoureiro" ? c.contas_vencidas : 0);
@@ -39,9 +46,10 @@ export function contar({ pedidos, caixas }: Pick<Estado, "pedidos" | "caixas">) 
 
 /** No Início: só aparece quando há algo esperando. */
 export function PrecisaDeVoce() {
-  const { semCopia, pedidos, caixas } = usePendencias();
+  const { semCopia, semEtapas, pedidos, caixas } = usePendencias();
   const linhas: { chave: string; para: string; texto: string; onde: string }[] = [];
   if (semCopia) linhas.push({ chave: "copia", para: "/administracao/igreja", texto: "Cópia de segurança atrasada", onde: "Dados da igreja" });
+  if (semEtapas) linhas.push({ chave: "etapas", para: "/conta/seguranca", texto: "Proteja a sua conta com duas etapas", onde: "Segurança da conta" });
   if (pedidos) linhas.push({ chave: "pedidos", para: "/pessoas/pedidos", texto: pedidos === 1 ? "1 pedido de entrada" : `${pedidos} pedidos de entrada`, onde: "Secretaria" });
   for (const c of caixas) {
     const onde = `${c.departamento} · ${c.congregacao}`;
