@@ -714,12 +714,25 @@ export interface PedidoDeCriacao {
   minutos: number;
 }
 
+export interface CopiaDeSeguranca {
+  /** Falso com o banco embutido, onde não há cópia automática. */
+  automatica: boolean;
+  ultima: { em: string; tamanho: number } | null;
+}
+/** Há mais de dois dias sem cópia, ou nenhuma ainda. */
+export const copiaAtrasada = (c: CopiaDeSeguranca, agora = Date.now()) =>
+  c.automatica && (!c.ultima || agora - Date.parse(c.ultima.em) > 2 * 86_400_000);
+
 export const api = {
   situacaoConta: () => chamar<SituacaoConta>("GET", "/conta", undefined, { prazo: 4000 }),
   /** `convite` é o código da congregação (na primeira conta, o de instalação); `igreja`, o nome, só para a primeira conta do sistema. */
   criarConta: (email: string, senha: string, extras: { convite: string; igreja?: string; ficha: DadosFicha }) =>
     chamar<Conta>("POST", "/conta", { email, senha, ...extras, ficha: { ...extras.ficha, termo: true } }),
   /** Para onde o código leva (nada, na primeira conta) e o termo a aceitar. */
+  donoDoLink: (codigo: string) => chamar<{ nome: string; email: string }>("POST", "/conta/link-de-senha", { codigo }),
+  senhaPeloLink: (codigo: string, senha: string) => chamar<Conta>("POST", "/conta/senha-pelo-link", { codigo, senha }),
+  linkDeSenha: (id: string) => chamar<{ codigo: string }>("POST", `/pessoas/${id}/link-de-senha`),
+  copiaDeSeguranca: (signal?: AbortSignal) => chamar<CopiaDeSeguranca>("GET", "/igreja/copia", undefined, { signal }),
   lerConvite: (codigo: string) => chamar<{ igreja: string | null; congregacao: string | null; termo: string }>("POST", "/conta/convite", { codigo }),
   mudarNome: (nome: string) => chamar<void>("PUT", "/conta/nome", { nome }),
   mural: (departamento?: string, signal?: AbortSignal) =>

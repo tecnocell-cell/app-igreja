@@ -236,7 +236,10 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
 - A senha é guardada com scrypt e a sessão num cookie que a página não consegue ler; o banco guarda só o resumo do token.
 - Dez senhas erradas em 15 minutos travam aquele e-mail naquele endereço. A contagem fica na memória de um processo só.
 - A primeira conta criada assume o que foi feito antes de existir login e cria a igreja.
-- O e-mail não é confirmado, e não há envio de e-mail: senha esquecida se resolve com `npm run senha`.
+- O e-mail não é confirmado, e não há envio de e-mail. Quem esqueceu a senha pede um link à secretaria (Pessoas, Abrir, "Esqueceu a
+  senha"): vale 24 horas, uma vez, e fica no histórico. Só gera quem poderia dar todas as funções que a pessoa já tem, senão um
+  secretário entraria na conta de um pastor. A senha do presidente e a do dono do Púlpito só mudam no servidor, com `npm run senha`.
+- O código de convite é da congregação, e não de uma pessoa. O link já o leva (`/?convite=`), e o pedido espera aprovação.
 
 ## Telão
 
@@ -486,6 +489,30 @@ foi pregada, o formulário avisa.
 - Atrás de nginx ou de uma hospedagem, defina `PROXIES` (em geral `1`) para o limite de tentativas distinguir os endereços.
 - Por padrão a API só escuta em `127.0.0.1`; mude com `HOST`.
 - O proxy não pode segurar `/api/telao/:id/eventos` e `/api/projecao/eventos`, nem fechá-los antes de 30 s sem dados.
+
+## Cópia de segurança
+
+No servidor, uma vez, como root: `bash /opt/app-igreja/servidor/instalar.sh`. Ele liga a cópia diária das 3h e cria dois comandos:
+
+- `atualizar-igreja`: copia o banco, baixa a versão nova, monta e reinicia. Para no primeiro erro, sem reiniciar.
+- `restaurar-igreja [arquivo]`: põe uma cópia num banco **novo** e mostra as contagens. O banco em uso não é tocado.
+
+As cópias ficam em `/var/backups/app-igreja`: as 14 mais novas e uma por mês, por 12 meses (`copias.ts`). Cada uma é lida de volta antes
+de valer (`copia.ts`). Sem cópia há mais de dois dias, o Início do presidente avisa. **Elas ficam no mesmo disco:** use a cópia do
+Proxmox em outro disco ou `COPIA_EXTRA` no `.env`. O banco não inclui `api/.env` nem `api/material`: guarde os dois à parte.
+
+## Endereço com cadeado (HTTPS)
+
+Com um túnel da Cloudflare já existente, acrescente ao `config.yml` dele, antes da última regra, e reinicie o `cloudflared`:
+
+```yaml
+  - hostname: igreja.exemplo.com
+    service: http://ENDEREÇO-DO-APP:3400
+```
+
+Crie o endereço no DNS com `cloudflared tunnel route dns NOME-DO-TÚNEL igreja.exemplo.com`. Em `api/.env`, `PROXIES` diz quem fica na
+frente: `loopback` se o túnel roda no mesmo servidor, ou o endereço do servidor do túnel. O cookie de login passa a ser só de HTTPS para
+quem entra por ele, e o endereço da rede interna continua funcionando.
 
 ## Testar a Fase 5
 

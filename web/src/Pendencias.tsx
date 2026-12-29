@@ -1,22 +1,26 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { acessoDe } from "./acessos";
-import { api, type CaixaNaLista } from "./api";
+import { api, copiaAtrasada, type CaixaNaLista } from "./api";
 import { Icone } from "./componentes";
 import { useConta } from "./Conta";
 
-interface Estado { pedidos: number; caixas: CaixaNaLista[]; atualizar: () => void }
-const Contexto = createContext<Estado>({ pedidos: 0, caixas: [], atualizar: () => {} });
+interface Estado { semCopia: boolean; pedidos: number; caixas: CaixaNaLista[]; atualizar: () => void }
+const Contexto = createContext<Estado>({ semCopia: false, pedidos: 0, caixas: [], atualizar: () => {} });
 export const usePendencias = () => useContext(Contexto);
 
 /** O que espera por esta pessoa: pedidos de entrada, fechamentos e contas. Alimenta os números do menu e o Início. */
 export function ComPendencias({ children }: { children: ReactNode }) {
   const conta = useConta();
-  const { cuidaDePessoas, veCaixas } = acessoDe(conta);
+  const { cuidaDePessoas, veCaixas, presidente } = acessoDe(conta);
   const caminho = useLocation().pathname;
   const [pedidos, setPedidos] = useState(0);
   const [caixas, setCaixas] = useState<CaixaNaLista[]>([]);
   const [versao, setVersao] = useState(0);
+  const [semCopia, setSemCopia] = useState(false);
+  useEffect(() => {
+    if (presidente) api.copiaDeSeguranca().then((c) => setSemCopia(copiaAtrasada(c)), () => {});
+  }, [presidente]);
   useEffect(() => {
     const controle = new AbortController();
     // Sem conexão, os números só deixam de aparecer: a página mostra o próprio erro.
@@ -25,7 +29,7 @@ export function ComPendencias({ children }: { children: ReactNode }) {
     return () => controle.abort();
   }, [cuidaDePessoas, veCaixas, caminho, versao]);
   const atualizar = useCallback(() => setVersao((v) => v + 1), []);
-  return <Contexto value={{ pedidos, caixas, atualizar }}>{children}</Contexto>;
+  return <Contexto value={{ semCopia, pedidos, caixas, atualizar }}>{children}</Contexto>;
 }
 
 const vencidasDo = (c: CaixaNaLista) => (c.papel === "tesoureiro" ? c.contas_vencidas : 0);
@@ -35,8 +39,9 @@ export function contar({ pedidos, caixas }: Pick<Estado, "pedidos" | "caixas">) 
 
 /** No Início: só aparece quando há algo esperando. */
 export function PrecisaDeVoce() {
-  const { pedidos, caixas } = usePendencias();
+  const { semCopia, pedidos, caixas } = usePendencias();
   const linhas: { chave: string; para: string; texto: string; onde: string }[] = [];
+  if (semCopia) linhas.push({ chave: "copia", para: "/administracao/igreja", texto: "Cópia de segurança atrasada", onde: "Dados da igreja" });
   if (pedidos) linhas.push({ chave: "pedidos", para: "/pessoas/pedidos", texto: pedidos === 1 ? "1 pedido de entrada" : `${pedidos} pedidos de entrada`, onde: "Secretaria" });
   for (const c of caixas) {
     const onde = `${c.departamento} · ${c.congregacao}`;

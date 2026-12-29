@@ -1,10 +1,11 @@
 import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
-import { host, porta } from "./ambiente.js";
+import { host, porta, proxies } from "./ambiente.js";
 import { criarApp } from "./app.js";
 import { prepararSites } from "./cms.js";
 import { criarContas } from "./contas.js";
+import { pastaDasCopias } from "./copias.js";
 import { abrirBanco, migrar } from "./db.js";
 import { criarCriadorComIa, criarApoiadorComIa, criarExplicadorComIa, criarGeradorComIa, criarImportadorComIa } from "./ia.js";
 import { codigoLimpo, novoCodigo } from "./igrejas.js";
@@ -51,7 +52,9 @@ const app = criarApp(db, {
   donoDoPulpito: process.env.PULPITO_DONO,
   codigoDeInstalacao,
   cookieSeguro: process.env.NODE_ENV === "production",
-  proxies: Number(process.env.PROXIES ?? 0),
+  proxies,
+  // Com o banco embutido não há cópia automática: ela depende dos programas do PostgreSQL.
+  pastaCopias: process.env.DATABASE_URL ? pastaDasCopias() : undefined,
   gerarComIa: temChave ? criarGeradorComIa(process.env.IA_MODELO) : undefined,
   importarComIa: temChave ? criarImportadorComIa(process.env.IA_MODELO) : undefined,
   criarComIa: temChave ? criarCriadorComIa(pastaBiblia, process.env.IA_MODELO) : undefined,

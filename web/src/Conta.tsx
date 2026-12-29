@@ -148,6 +148,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   // A ficha faz parte do pedido de entrada. Quem já foi aceito entra direto, e o início lembra da ficha.
   if (v?.situacao === "pendente" && !v.ficha_completa) return <TelaFicha conta={conta} aoSair={() => void sairParaEntrar().catch((e) => alert(textoDoErro(e)))} />;
   if (v?.situacao !== "ativo") return <TelaEspera conta={conta} />;
+  if (caminho === "/" && conviteDoLink()) return <ConviteComContaAberta conta={conta} />;
 
   return (
     <ContaAtual value={conta}>
@@ -164,6 +165,23 @@ export function ExigeConta({ children }: { children: ReactNode }) {
         </Dialogo>
       )}
     </ContaAtual>
+  );
+}
+
+/** O link do convite aberto por quem já tem conta: sem explicação, parecia que o convite não funcionava. */
+function ConviteComContaAberta({ conta }: { conta: Conta }) {
+  const saida = useEnvio();
+  return (
+    <main className="pagina entrada">
+      <p className="entrada-marca"><Marca nome={conta.vinculo?.igreja.nome} /></p>
+      <h1>Este link é para quem ainda não tem cadastro</h1>
+      <p>Neste aparelho já está aberta a conta de <strong>{conta.nome || conta.email}</strong>. Para ver o que a pessoa convidada vê, abra o link numa janela anônima.</p>
+      {saida.erro && <p className="aviso" role="alert">{saida.erro}</p>}
+      <div className="dialogo-acoes">
+        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, async () => { await sairDaConta(); location.reload(); })}>Sair e fazer outro cadastro</button>
+        <Link className="botao principal" to="/" replace>Continuar na minha conta</Link>
+      </div>
+    </main>
   );
 }
 
@@ -227,7 +245,7 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       <button type="button" className="botao-texto" aria-expanded={ajuda} onClick={() => setAjuda(!ajuda)}>
         Esqueci a senha
       </button>
-      {ajuda && <p className="discreto">Peça uma senha nova a quem cuida do sistema. Suas mensagens continuam guardadas.</p>}
+      {ajuda && <p className="discreto">Peça à secretaria ou ao dirigente da sua congregação um link para criar outra senha. Tudo o que é seu continua guardado.</p>}
       {!situacao.primeira && (
         <div className="entrada-rodape">
           <Link to="/"><Icone nome="voltar" /> Voltar ao site</Link>
@@ -236,6 +254,50 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
       <VersaoNova />
     </main>
     </div>
+  );
+}
+
+/** O link que a secretaria manda a quem esqueceu a senha. O código vem depois do #, e assim não passa pelo servidor nem fica nos registros. */
+export function TelaSenhaNova() {
+  const [codigo] = useState(() => location.hash.slice(1));
+  const [dono, setDono] = useState<{ nome: string; email: string }>();
+  const [recusado, setRecusado] = useState("");
+  const [senha, setSenha] = useState("");
+  const { enviando, erro, enviar } = useEnvio();
+  useTituloDaIgreja();
+  useEffect(() => {
+    api.donoDoLink(codigo).then(setDono, (e) => setRecusado(textoDoErro(e)));
+  }, [codigo]);
+  return (
+    <main className="pagina entrada">
+      <p className="entrada-marca"><Marca /></p>
+      <h1>Criar senha nova</h1>
+      {recusado && (
+        <>
+          <p className="aviso" role="alert">{recusado}</p>
+          <Link className="botao" to="/entrar">Ir para a tela de entrar</Link>
+        </>
+      )}
+      {dono && (
+        <>
+          <p className="discreto">{dono.nome ? `Para a conta de ${dono.nome}.` : "Para a sua conta."} Os outros aparelhos vão pedir a senha nova.</p>
+          <form
+            className="formulario"
+            onSubmit={(e) => enviar(e, async () => {
+              await api.senhaPeloLink(codigo, senha);
+              // Recarregar troca de conta por inteiro, se outra estava aberta neste aparelho.
+              location.replace("/entrar");
+            })}
+          >
+            <CampoEmail valor={dono.email} fixo aoMudar={() => {}} />
+            <CampoSenha rotulo="Senha nova" nova valor={senha} aoMudar={setSenha} />
+            {erro && <p className="aviso" role="alert">{erro}</p>}
+            <button className="botao principal" disabled={enviando}>Salvar e entrar</button>
+          </form>
+        </>
+      )}
+      {!dono && !recusado && <p className="discreto">Conferindo o link…</p>}
+    </main>
   );
 }
 

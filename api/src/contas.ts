@@ -28,9 +28,23 @@ export interface Cadastro extends Credenciais {
 }
 
 export const DIAS_DE_SESSAO = 90;
+/** Para quem esqueceu a senha: o link que a secretaria gera. */
+export const HORAS_DO_LINK = 24;
+const LINK_VENCIDO = "Este link não vale mais. Peça outro à secretaria.";
 const VALIDADE = `interval '${DIAS_DE_SESSAO} days'`;
 
 const resumo = (token: string) => createHash("sha256").update(token).digest();
+
+/** Um link por pessoa: gerar outro desfaz o anterior. Só o resumo do código fica no banco. Quem pode pedir: ver igrejas.ts. */
+export async function criarLinkDeSenha(ex: Executor, usuarioId: string) {
+  const codigo = randomBytes(32).toString("base64url");
+  await ex.query(
+    `INSERT INTO links_de_senha (usuario_id, codigo_hash, expira_em) VALUES ($1, $2, now() + interval '${HORAS_DO_LINK} hours')
+     ON CONFLICT (usuario_id) DO UPDATE SET codigo_hash = excluded.codigo_hash, expira_em = excluded.expira_em`,
+    [usuarioId, resumo(codigo)],
+  );
+  return codigo;
+}
 
 async function abrirSessao(ex: Executor, usuarioId: string) {
   const token = randomBytes(32).toString("base64url");
@@ -130,6 +144,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       const hash = await gerarHash(nova);
       await db.tx(async (tx) => {
         await tx.query("UPDATE usuarios SET senha_hash = $2 WHERE id = $1", [usuarioId, hash]);
+        await tx.query("DELETE FROM links_de_senha WHERE usuario_id = $1", [usuarioId]);
         await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1 AND token_hash <> $2", [usuarioId, resumo(token)]);
       });
     },
@@ -150,6 +165,38 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       });
     },
 
+    /** De quem é o link, para a pessoa conferir antes de criar a senha. */
+    async donoDoLink(codigo: string) {
+      const [dono] = await db.query<{ nome: string; email: string }>(
+        "SELECT u.nome, u.email FROM links_de_senha l JOIN usuarios u ON u.id = l.usuario_id WHERE l.codigo_hash = $1 AND l.expira_em > now()",
+        [resumo(codigo)],
+      );
+      if (!dono) throw new ErroHttp(404, LINK_VENCIDO);
+      return dono;
+    },
+
+    /** Cria a senha nova pelo link, que vale uma vez só. Desconecta os outros aparelhos e já entra neste. */
+    async senhaPeloLink(codigo: string, nova: string) {
+      const hash = await gerarHash(nova);
+      return db.tx(async (tx) => {
+        const [link] = await tx.query<{ usuario_id: string }>(
+          "DELETE FROM links_de_senha WHERE codigo_hash = $1 AND expira_em > now() RETURNING usuario_id",
+          [resumo(codigo)],
+        );
+        if (!link) throw new ErroHttp(404, LINK_VENCIDO);
+        const [usuario] = await tx.query<Omit<Conta, "vinculo">>(
+          "UPDATE usuarios SET senha_hash = $2 WHERE id = $1 RETURNING id, email, nome",
+          [link.usuario_id, hash],
+        );
+        await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [link.usuario_id]);
+        const conta: Conta = { ...usuario!, vinculo: await vinculoDe(tx, link.usuario_id) };
+        if (conta.vinculo) {
+          await tx.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao) VALUES ($1, $2, $2, 'senha_pelo_link')", [conta.vinculo.igreja.id, conta.id]);
+        }
+        return { conta, token: await abrirSessao(tx, conta.id) };
+      });
+    },
+
     /** Para quem esqueceu a senha (senha.ts). Desconecta todos os aparelhos. */
     async redefinirSenha(email: string, nova: string) {
       const hash = await gerarHash(nova);
@@ -158,7 +205,10 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
           "UPDATE usuarios SET senha_hash = $2 WHERE email = $1 RETURNING id, email",
           [email, hash],
         );
-        if (usuario) await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [usuario.id]);
+        if (usuario) {
+          await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [usuario.id]);
+          await tx.query("DELETE FROM links_de_senha WHERE usuario_id = $1", [usuario.id]);
+        }
         return usuario !== undefined;
       });
     },

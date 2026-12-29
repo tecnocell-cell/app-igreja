@@ -171,6 +171,9 @@ export const novaFuncao = z.strictObject({
 });
 export const presidencia = z.strictObject({ usuario_id: id });
 export const entrada = z.strictObject({ email, senha: senhaAtual });
+/** O código do link de senha nova (ver contas.ts). */
+export const linkDeSenha = z.strictObject({ codigo: z.string().regex(/^[\w-]{43}$/, "Este link não vale mais. Peça outro à secretaria.") });
+export const senhaPeloLink = z.strictObject({ ...linkDeSenha.shape, senha: senhaNova });
 export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
 
 /** Sem mensagem, o telão serve aos hinos. */

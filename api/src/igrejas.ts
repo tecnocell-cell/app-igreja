@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
+import { criarLinkDeSenha } from "./contas.js";
 import { ErroHttp } from "./erros.js";
 import { temLancamentos } from "./financas.js";
 import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
@@ -453,6 +454,27 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         const mudou = await corrigir(tx, id, dados);
         if (!mudou) throw new ErroHttp(409, "A pessoa ainda não preencheu a ficha.");
         if (mudou.length) await registrar(tx, "ficha", id, { campos: mudou });
+      });
+    },
+
+    /**
+     * Um link para quem esqueceu a senha. Com ele se entra na conta, então só gera quem poderia dar todas as funções
+     * que a pessoa já tem: assim ninguém ganha, pela conta de outro, um acesso que não tem.
+     */
+    async linkDeSenha(id: string, donoDoPulpito?: string) {
+      if (id === quem.id) throw new ErroHttp(409, "A sua própria senha você troca na tela Conta.");
+      return db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Pessoa");
+        const funcoes = await tx.query<{ funcao: Funcao; congregacao_id: string | null }>("SELECT funcao, congregacao_id FROM funcoes WHERE usuario_id = $1", [id]);
+        if (!funcoes.every((f) => pode.nomeia(f.funcao, f.congregacao_id, id))) {
+          throw new ErroHttp(403, "Esta pessoa tem uma função na igreja. Peça o link a quem dirige a congregação ou ao pastor presidente.");
+        }
+        const [u] = await tx.query<{ email: string }>("SELECT email FROM usuarios WHERE id = $1", [id]);
+        // A coleção particular é de uma pessoa só, e nem a presidência abre a conta dela.
+        if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A senha desta conta só é trocada no servidor.");
+        await registrar(tx, "link_de_senha", id);
+        return { codigo: await criarLinkDeSenha(tx, id) };
       });
     },
 

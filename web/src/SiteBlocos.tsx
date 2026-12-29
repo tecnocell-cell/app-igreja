@@ -2,6 +2,7 @@ import { createContext, use, useState, type ComponentProps, type ReactNode } fro
 import { Link } from "react-router";
 import type { BlocoDo, BlocoDoSite, BotaoDoSite, ConteudoDoSite, ImagemUsada, NoticiaResumo, Site } from "./api";
 import { Dialogo, Icone } from "./componentes";
+import { copiar } from "./copiar";
 import { useEntradas } from "./entradas";
 import { destino, linkMapa, linkWhatsapp } from "./molduraDoSite";
 import { SiteTexto } from "./SiteTexto";
@@ -193,11 +194,9 @@ function Contribuicao({ b }: { b: BlocoDo<"contribuicao"> }) {
         <div className="s-pix">
           <p><span className="s-dia">Chave PIX</span><strong>{b.chave}</strong>{b.favorecido && <span className="s-suave">{b.favorecido}</span>}</p>
           {/* Sem HTTPS o navegador não deixa copiar; a chave continua à vista. */}
-          {"clipboard" in navigator && (
-            <button type="button" className="s-botao" onClick={() => void navigator.clipboard.writeText(b.chave).then(() => setCopiado(true), () => {})}>
-              <Icone nome={copiado ? "feito" : "copiar"} /> {copiado ? "Copiada" : "Copiar"}
-            </button>
-          )}
+          <button type="button" className="s-botao" onClick={() => void copiar(b.chave).then(setCopiado)}>
+            <Icone nome={copiado ? "feito" : "copiar"} /> {copiado ? "Copiada" : "Copiar"}
+          </button>
         </div>
       ) : <Falta visitante="A chave PIX será publicada aqui em breve. Por enquanto, entregue a sua oferta no culto.">Preencha a chave PIX.</Falta>}
     </>

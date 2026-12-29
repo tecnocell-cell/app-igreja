@@ -9,7 +9,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from "react-router";
 import { Agenda } from "./Agenda";
 import { Casca, SoComAcesso } from "./Casca";
-import { ExigeConta } from "./Conta";
+import { ExigeConta, TelaSenhaNova } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
 import { TelaChamado, TelaEsboco, TelaGuia, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
 import { EditorSlides } from "./EditorSlides";
@@ -199,6 +199,7 @@ createRoot(document.getElementById("root")!).render(
         {/* Em tela cheia, sem o menu. Pede login e, depois, o código da projeção. */}
         <Route path="/telao" element={<Protecao telao><ExigeConta><Telao /></ExigeConta></Protecao>} />
         {/* O site também abre para quem já entrou, pelo link na tela da igreja. */}
+        <Route path="/senha-nova" element={<Protecao><TelaSenhaNova /></Protecao>} />
         <Route path="/site/*" element={<Protecao><SiteIgreja /></Protecao>} />
         <Route path="/exemplo/*" element={<Protecao><SiteDeExemplo /></Protecao>} />
         <Route path="*" element={<Protecao><AppComConta /></Protecao>} />

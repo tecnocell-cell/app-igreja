@@ -5,6 +5,7 @@ import path from "node:path";
 import { ZodError } from "zod";
 import { criarAgenda } from "./agenda.js";
 import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
+import { ultimaCopia } from "./copias.js";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import { criarHinos } from "./hinos.js";
@@ -36,10 +37,12 @@ export interface Opcoes {
   donoDoPulpito?: string;
   /** O que a primeira conta, a da presidência, precisa informar. */
   codigoDeInstalacao?: string;
-  /** Só envia o cookie de login por HTTPS. */
+  /** Só envia o cookie de login por HTTPS. Sem isto, vale o jeito como a pessoa abriu o app. */
   cookieSeguro?: boolean;
-  /** Quantos proxies confiáveis ficam na frente da API. */
-  proxies?: number;
+  /** Quem fica na frente da API: quantos proxies, ou os endereços deles ("loopback"). */
+  proxies?: number | string;
+  /** Onde ficam as cópias de segurança. Sem ela, o app não fala de cópias. */
+  pastaCopias?: string;
   /** Sem ele, os slides só podem ser criados a partir dos tópicos. */
   gerarComIa?: GeradorDeSlides;
   /** Sem ele, a pregação importada é separada só pela forma do texto. */
@@ -61,7 +64,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, pastaMaterial, donoDoPulpito, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, pastaMaterial, donoDoPulpito, codigoDeInstalacao, cookieSeguro = false, proxies = 0, pastaCopias, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -107,9 +110,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     return criarAdministracao(db, { id, vinculo: vinculo! });
   };
 
-  const opcoesCookie = { httpOnly: true, sameSite: "lax", secure: cookieSeguro, path: "/" } as const;
+  const opcoesCookie = { httpOnly: true, sameSite: "lax", path: "/" } as const;
   const enviarCookie = (res: Response, token: string) =>
-    res.cookie(COOKIE, token, { ...opcoesCookie, maxAge: DIAS_DE_SESSAO * 24 * 60 * 60_000 });
+    res.cookie(COOKIE, token, { ...opcoesCookie, secure: cookieSeguro || res.req.secure, maxAge: DIAS_DE_SESSAO * 24 * 60 * 60_000 });
 
   const app = express();
   app.disable("x-powered-by");
@@ -219,6 +222,19 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     limiteConta.contar(chave);
     const { conta, token } = await contas.entrar(dados);
     limiteConta.zerar(chave);
+    enviarCookie(res, token);
+    res.json(paraTela(conta));
+  });
+  // Público: quem esqueceu a senha abre o link que a secretaria gerou.
+  api.post("/conta/link-de-senha", async (req, res) => {
+    const { codigo } = esquemas.linkDeSenha.parse(req.body);
+    limiteConvite.contar(req.ip ?? "");
+    res.json(await contas.donoDoLink(codigo));
+  });
+  api.post("/conta/senha-pelo-link", async (req, res) => {
+    const { codigo, senha } = esquemas.senhaPeloLink.parse(req.body);
+    limiteConvite.contar(req.ip ?? "");
+    const { conta, token } = await contas.senhaPeloLink(codigo, senha);
     enviarCookie(res, token);
     res.json(paraTela(conta));
   });
@@ -577,6 +593,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.put("/pessoas/:id/ficha", async (req, res) => {
     await igrejaDe(res).editarFicha(esquemas.id.parse(req.params.id), esquemas.fichaDeOutro.parse(req.body));
     res.status(204).end();
+  });
+  api.post("/pessoas/:id/link-de-senha", async (req, res) => {
+    res.status(201).json(await igrejaDe(res).linkDeSenha(esquemas.id.parse(req.params.id), donoDoPulpito));
+  });
+  api.get("/igreja/copia", async (_req, res) => {
+    const { id, vinculo } = contaDe(res);
+    if (!acessoDe(id, vinculo!).presidente) throw new ErroHttp(403, "Só o pastor presidente vê isto.");
+    res.json({ automatica: !!pastaCopias, ultima: pastaCopias ? await ultimaCopia(pastaCopias) : null });
   });
   api.put("/igreja/termo", async (req, res) => {
     await igrejaDe(res).salvarTermo(esquemas.termo.parse(req.body).texto);

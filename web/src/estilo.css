@@ -1404,6 +1404,12 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 }
 .convite .codigo { flex: 1 1 auto; font: 700 1.5rem/1.2 var(--titulo); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
 .convite > .discreto { flex: 1 0 100%; }
+.convite-aviso { flex: 1 0 100%; margin: 0; overflow-wrap: anywhere; }
+.convite-aviso:empty { display: none; }
+.convite-passos li + li { margin-top: 0.35rem; }
+.convite-qr { display: grid; flex: 1 0 100%; justify-items: center; gap: 0.5rem; text-align: center; }
+.convite-qr .qr { width: min(16rem, 100%); }
+.convite-passos { list-style: decimal; margin: 0 0 0.75rem; padding-left: 1.4rem; }
 .pessoas > li > div:first-child { display: grid; flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
 .pessoas-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .itens-igreja > li > span:first-child, div.itens-igreja > span:first-child { flex: 1 1 12rem; }

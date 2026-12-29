@@ -9,6 +9,7 @@
     "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "senha": "tsx src/senha.ts",
+    "copia": "tsx src/copia.ts",
     "igreja": "tsx src/igreja.ts"
   },
   "dependencies": {

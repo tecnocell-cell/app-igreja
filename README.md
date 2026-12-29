@@ -73,6 +73,9 @@ DATABASE_URL=postgres://usuario:senha@localhost:5432/banco
 O app precisa ficar atrás de **HTTPS**: sem isso, o login em produção, as notificações e a instalação no celular não
 funcionam. As migrações do banco rodam sozinhas ao iniciar. A primeira conta só é criada com o código de instalação.
 
+Para a cópia de segurança diária e os comandos de atualizar e restaurar, veja
+[Cópia de segurança](docs/DESENVOLVIMENTO.md#cópia-de-segurança).
+
 **Nunca envie para o repositório** o arquivo `.env`, a pasta `api/.dados` nem cópias do banco: eles têm senhas e dados de membros.
 
 ## Documentação

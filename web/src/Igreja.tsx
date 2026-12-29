@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router";
+import { renderSVG } from "uqr";
 import { acessoDe, descreverFuncao } from "./acessos";
 import {
-  api, CARGOS, FUNCOES, FUNCOES_DE_DEPARTAMENTO, FUNCOES_GERAIS, NOMES_DAS_FUNCOES, SOBRE_AS_FUNCOES, textoDoErro,
-  type Cargo, type Conta, type EdicaoPessoa, type Funcao, type Igreja, type MotivoSaida, type NovaFuncao, type Pessoa, type Registro,
+  api, CARGOS, copiaAtrasada, FUNCOES, FUNCOES_DE_DEPARTAMENTO, FUNCOES_GERAIS, NOMES_DAS_FUNCOES, SOBRE_AS_FUNCOES, textoDoErro,
+  type Cargo, type Conta, type CopiaDeSeguranca, type EdicaoPessoa, type Funcao, type Igreja, type MotivoSaida, type NovaFuncao, type Pessoa, type Registro,
   ESTADOS_CIVIS, FORMAS_DE_RECEPCAO, MOTIVOS_DE_SAIDA,
 } from "./api";
 import { Secao, Topo } from "./Casca";
 import { Dialogo } from "./componentes";
+import { copiar, soNaRede } from "./copiar";
 import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
 import { dinheiro, nomeDoMes } from "./Financas";
 import { useConta } from "./Conta";
@@ -175,7 +177,13 @@ export function TelaPedidos() {
             )}
           </Secao>
           <Secao titulo="Convidar pessoas">
-            <p className="discreto">Passe o código ou o link para quem vai entrar. A pessoa cria a conta, e o pedido aparece aqui para o dirigente aprovar.</p>
+            <ol className="convite-passos">
+              <li><strong>Você envia o link</strong> da congregação da pessoa. O código já vai dentro dele.</li>
+              <li><strong>A pessoa abre e se cadastra:</strong> preenche os dados e cria a própria senha.</li>
+              <li><strong>O pedido aparece nesta tela,</strong> com o nome dela, e a liderança aprova.</li>
+            </ol>
+            <p className="discreto">Cada código é de uma congregação, e não de uma pessoa: use o mesmo para todos de lá.</p>
+            {soNaRede(location.hostname) && <p className="aviso">O app ainda está num endereço interno. O link só abre em aparelhos ligados ao Wi-Fi desta rede.</p>}
             <ul className="convites">
               {igreja.congregacoes.filter((c) => c.convite).map((c) => (
                 <Convite key={c.id} nome={c.nome} codigo={c.convite!} aoTrocar={() => d.fazer(() => api.novoConvite(c.id))} />
@@ -248,6 +256,7 @@ export function TelaDadosDaIgreja() {
               <Renomear atual={igreja.igreja.nome} aoSalvar={(nome) => d.fazer(() => api.renomearIgreja(nome))} />
             </div>
           </Secao>
+          <SecaoCopia />
           <PassarPresidencia pessoas={d.pessoas} eu={d.conta.id} />
         </>
       )}
@@ -255,27 +264,30 @@ export function TelaDadosDaIgreja() {
   );
 }
 
+/** O código é da congregação, e não de uma pessoa: o mesmo serve para todos os que vão entrar nela. */
 function Convite({ nome, codigo, aoTrocar }: { nome: string; codigo: string; aoTrocar: () => void }) {
   const link = `${location.origin}/?convite=${codigo}`;
-  const [copiou, setCopiou] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [comQr, setComQr] = useState(false);
+  const qr = useMemo(() => (comQr ? renderSVG(link, { border: 2 }) : ""), [comQr, link]);
+  const mensagem = `A paz do Senhor! Para fazer o seu cadastro na igreja (${nome}), abra este link e preencha os seus dados: ${link}`;
   return (
     <li className="convite">
       <span className="discreto">{nome}</span>
       <strong className="codigo">{codigo}</strong>
       <div className="pessoas-acoes">
-        <button
-          type="button"
-          className="botao"
-          onClick={() => {
-            const mensagem = `Para entrar no app da igreja (${nome}), abra ${link} e crie a sua conta.`;
-            if (navigator.share) void navigator.share({ text: mensagem }).catch(() => {});
-            else void navigator.clipboard?.writeText(link).then(() => setCopiou(true));
-          }}
-        >
-          {copiou ? "Link copiado" : "Enviar link"}
-        </button>
+        <a className="botao principal" href={`https://wa.me/?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a>
+        <button type="button" className="botao" onClick={() => void copiar(link).then((deu) => setAviso(deu ? "Link copiado. Agora é só colar na conversa." : `Copie este link: ${link}`))}>Copiar link</button>
+        <button type="button" className="botao" aria-expanded={comQr} onClick={() => setComQr(!comQr)}>QR Code</button>
         <Confirmar rotulo="Trocar código" pergunta="Trocar o código? O atual deixa de valer, e quem ainda não usou precisa receber o novo." aoConfirmar={aoTrocar} />
       </div>
+      <p className="convite-aviso" role="status">{aviso}</p>
+      {comQr && (
+        <div className="convite-qr">
+          <div className="qr" role="img" aria-label={`QR Code do cadastro em ${nome}`} dangerouslySetInnerHTML={{ __html: qr }} />
+          <p className="discreto">A pessoa aponta a câmera do celular, e o cadastro abre com o código já preenchido.</p>
+        </div>
+      )}
     </li>
   );
 }
@@ -705,8 +717,59 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
           <button className="botao principal" disabled={ocupado}>Salvar</button>
         </div>
       </form>
+      {!propria && pessoa.funcoes.every((f) => pode.nomeia(f.funcao, f.congregacao_id, pessoa.id)) && <LinkDeSenha pessoa={pessoa} />}
       <Funcoes pessoa={pessoa} igreja={igreja} pode={pode} ocupado={ocupado} fazer={fazer} />
     </Dialogo>
+  );
+}
+
+/** Para quem esqueceu a senha. O link abre a conta: só vai para a própria pessoa. */
+function LinkDeSenha({ pessoa }: { pessoa: Pessoa }) {
+  const [link, setLink] = useState("");
+  const [erro, setErro] = useState("");
+  const [copiou, setCopiou] = useState(false);
+  const mensagem = `A paz do Senhor! Para criar a sua senha nova no app da igreja, abra este link: ${link} Ele vale por 24 horas e só pode ser usado uma vez.`;
+  return (
+    <section className="ficha-pessoa">
+      <h3>Esqueceu a senha</h3>
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {link ? (
+        <>
+          {soNaRede(location.hostname) && <p className="aviso">O link só abre em aparelhos ligados ao Wi-Fi desta rede.</p>}
+          <p>Mande este link só para a própria pessoa. Vale por 24 horas, uma vez só.</p>
+          <input aria-label="Link de senha nova" readOnly value={link} onFocus={(e) => e.target.select()} />
+          <div className="pessoas-acoes">
+            {pessoa.ficha && <a className="botao principal" href={`https://wa.me/55${pessoa.ficha.celular}?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a>}
+            <button type="button" className="botao" onClick={() => void copiar(link).then(setCopiou)}>{copiou ? "Link copiado" : "Copiar link"}</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="discreto">Gere um link para a pessoa criar outra senha. Fica no histórico quem gerou.</p>
+          <button type="button" className="botao" onClick={() => void api.linkDeSenha(pessoa.id).then(({ codigo }) => { setLink(`${location.origin}/senha-nova#${codigo}`); setErro(""); }, (e) => setErro(textoDoErro(e)))}>Gerar link de senha nova</button>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Quando foi a última cópia de segurança. Só aparece onde há cópia automática. */
+function SecaoCopia() {
+  const [copia, setCopia] = useState<CopiaDeSeguranca>();
+  useEffect(() => {
+    const controle = new AbortController();
+    api.copiaDeSeguranca(controle.signal).then(setCopia, () => {});
+    return () => controle.abort();
+  }, []);
+  if (!copia?.automatica) return null;
+  const { ultima } = copia;
+  return (
+    <Secao titulo="Cópia de segurança">
+      {ultima && <p>Última cópia: <strong>{dataHora.format(new Date(ultima.em))}</strong> ({(ultima.tamanho / 1_048_576).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB)</p>}
+      {copiaAtrasada(copia)
+        ? <p className="aviso">{ultima ? "A cópia está atrasada." : "Ainda não há nenhuma cópia."} Avise quem cuida do servidor.</p>
+        : <p className="discreto">O servidor copia tudo sozinho, todo dia: cadastro, finanças, pregações e site.</p>}
+    </Secao>
   );
 }
 
@@ -823,6 +886,8 @@ function Historico({ igreja }: { igreja: Igreja }) {
         if (d.para === "ativo") return d.de === "pendente" ? `aprovou a entrada de ${quem}` : d.de === "desativado" ? `reativou a membresia de ${quem}` : `devolveu o acesso de ${quem}`;
         return `suspendeu ${quem}`;
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
+      case "link_de_senha": return `gerou um link de senha nova para ${quem}`;
+      case "senha_pelo_link": return "criou uma senha nova pelo link";
       case "termo": return "trocou o termo de consentimento";
       case "caixa_fechado": return `fechou o caixa de ${nomeDoMes(String(d.mes))} (${dinheiro(Number(d.saldo_final))})`;
       case "caixa_aprovado": return `aprovou o fechamento de ${nomeDoMes(String(d.mes))}`;
