@@ -209,7 +209,7 @@ export function SiteIgreja() {
         ? <ListaDeNoticias />
         : <PaginaAberta key={pathname} site={site} tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
     </MolduraDoSite>
-    {site.edita && <BarraDeEdicao tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
+    {site.edita && <BarraDeEdicao tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} conta={site.conta} />}
     </>
   );
 }

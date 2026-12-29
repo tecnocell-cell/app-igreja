@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import type { Aparencia, Horario, Site } from "./api";
 import { Icone } from "./componentes";
 import { Marca } from "./Site";
 import { destino, type ItemDoMenu } from "./molduraDoSite";
-import { horaCurta, Ir, LinkDoSite, meiosDeContato } from "./SiteBlocos";
+import { horaCurta, Ir, LinkDoSite, meiosDeContato, Previa } from "./SiteBlocos";
 
 /* O topo do site: a faixa fina com o próximo culto e os contatos, a marca e o menu. */
 
@@ -133,6 +133,8 @@ export function TopoDoSite({ site, cabecalho, itens, atual }: { site: Site; cabe
     document.addEventListener("keydown", tecla);
     return () => document.removeEventListener("keydown", tecla);
   }, [aberto]);
+  // Quem já entrou não precisa entrar de novo. A prévia mostra o que o visitante vê.
+  const dentro = !use(Previa) && site.conta != null && cabecalho.botao.link === "/entrar";
   const botao = cabecalho.botao.texto && destino(cabecalho.botao.link, site);
   const acoes = meiosDeContato(site).filter((m) => m.nome === "WhatsApp" || m.nome === "Endereço");
   return (
@@ -142,7 +144,7 @@ export function TopoDoSite({ site, cabecalho, itens, atual }: { site: Site; cabe
         <div className="s-largura">
           <LinkDoSite className="s-marca" to="/site"><Marca de={site} /></LinkDoSite>
           {itens.length > 0 && <MenuDeLinha itens={itens} atual={atual} />}
-          {botao && <Ir className="s-botao s-botao-forte s-entrar" para={botao}>{cabecalho.botao.texto}</Ir>}
+          {botao && <Ir className="s-botao s-botao-forte s-entrar" para={botao}>{dentro ? "Abrir o app" : cabecalho.botao.texto}</Ir>}
           {itens.length > 0 && <button type="button" className="s-menu" aria-expanded={aberto} aria-label="Menu" onClick={() => setAberto(!aberto)}><Icone nome={aberto ? "fechar" : "menu"} /></button>}
         </div>
         {aberto && (

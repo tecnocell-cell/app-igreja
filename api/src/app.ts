@@ -154,17 +154,17 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.json({ conta: sessao ? paraTela(sessao.conta) : null, ...(await contas.situacao()) });
   });
   // Público: o site da igreja. Quem entrou vê o da sua igreja; visitantes, o da primeira deste servidor.
-  const vinculoDaVisita = async (req: Request) => {
+  const contaDaVisita = async (req: Request) => {
     const token = tokenDe(req);
-    return (token ? await contas.daSessao(token) : undefined)?.conta.vinculo;
+    return (token ? await contas.daSessao(token) : undefined)?.conta;
   };
-  const igrejaDaVisita = async (req: Request) => (await vinculoDaVisita(req))?.igreja.id;
+  const igrejaDaVisita = async (req: Request) => (await contaDaVisita(req))?.vinculo?.igreja.id;
   api.get("/site", async (req, res) => {
-    const vinculo = await vinculoDaVisita(req);
-    const site = await lerSite(db, vinculo?.igreja.id);
+    const conta = await contaDaVisita(req);
+    const site = await lerSite(db, conta?.vinculo?.igreja.id);
     if (!site) throw new ErroHttp(404, "Este servidor ainda não tem igreja.");
     const { id: _, ...publico } = site;
-    res.json({ ...publico, edita: cuidaDoSite(vinculo) });
+    res.json({ ...publico, edita: cuidaDoSite(conta?.vinculo), conta: conta?.nome ?? null });
   });
   api.get("/site/inicio", async (req, res) => {
     res.json(await lerPagina(db, await igrejaDoSite(db, await igrejaDaVisita(req)), "inicio", ""));

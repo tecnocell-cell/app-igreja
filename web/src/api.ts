@@ -517,6 +517,8 @@ export interface Site extends DadosSite {
   noticias: NoticiaResumo[];
   /** Quem abriu pode editar o site. */
   edita?: boolean;
+  /** O nome de quem está com a conta aberta neste aparelho; null para visitantes. */
+  conta?: string | null;
 }
 
 // ── CMS do site ─────────────────────────────────────────────────────────────

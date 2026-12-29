@@ -255,6 +255,7 @@ test("cabeçalho, menu e rodapé: cada tela salva a sua parte, e o endereço nov
   assert.deepEqual([aparencia.tema, aparencia.cabecalho.faixa, aparencia.cabecalho.aviso, aparencia.cabecalho.botao.texto], ["sol", true, "Congresso", "Contribua"]);
   assert.equal(aparencia.menu[0].itens[0].link, "/site/coral-jovem");
   assert.equal(aparencia.colunas[1].itens[0].link, "/site/coral-jovem");
+  assert.deepEqual([(await visitante("/site")).corpo.conta, (await chamar("GET", "/site")).corpo.conta], [null, "Pr. Paulo"]);
   assert.deepEqual([edita, (await chamar("GET", "/site")).corpo.edita, (await chamar("GET", "/site", undefined, membro)).corpo.edita], [false, true, false]);
   for (const errada of [{ menu: [{ texto: "x", link: "javascript:alert(1)" }] }, { colunas: [{ tipo: "html", titulo: "" }] }, { outra: 1 }]) {
     assert.equal((await chamar("PUT", "/igreja/aparencia", errada)).status, 400);

@@ -5,13 +5,12 @@ import { acessoDe, descreverFuncao } from "./acessos";
 import { ACEITE, FormularioFicha, JanelaMinhaFicha, TelaFicha, Termo } from "./Ficha";
 import { aoPerderSessao, api, definirConta, semServidor, textoDoErro, type Conta, type SituacaoConta } from "./api";
 import { Dialogo, Icone } from "./componentes";
-import { desligarLembretes } from "./lembretes";
 import { local } from "./local";
-import { aguardarSalvamentos, enviarGuardados } from "./salvamento";
+import { avisarAbas, CHAVE_ABAS, sairDaConta } from "./sair";
+import { enviarGuardados } from "./salvamento";
 import { Marca, recarregarSite, SiteIgreja, useTituloDaIgreja } from "./Site";
 import { VersaoNova } from "./VersaoNova";
 
-const CHAVE_ABAS = "pregador:conta";
 const ContaAtual = createContext<Conta | undefined>(undefined);
 
 /** Quem está conectado. Só dentro de ExigeConta, onde a conta já está ativa. */
@@ -25,15 +24,6 @@ export const cuidaDePessoas = (conta: Conta) => acessoDe(conta).cuidaDePessoas;
 
 /** O código pode vir no link de convite: /?convite=ABCD2345. */
 const conviteDoLink = () => new URLSearchParams(location.search).get("convite") ?? "";
-
-/** Avisa as outras abas de quem está conectado (ver o ouvinte de "storage"). */
-function avisarAbas(id: string) {
-  try {
-    localStorage.setItem(CHAVE_ABAS, id);
-  } catch {
-    // Sem armazenamento, as outras abas descobrem na próxima chamada ao servidor.
-  }
-}
 
 const CONTA_GUARDADA = "conta";
 
@@ -156,7 +146,7 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   if (!conta) return <TelaEntrar situacao={situacao} aoEntrar={entrou} />;
   const v = conta.vinculo;
   // A ficha faz parte do pedido de entrada. Quem já foi aceito entra direto, e o início lembra da ficha.
-  if (v?.situacao === "pendente" && !v.ficha_completa) return <TelaFicha conta={conta} aoSair={() => void sairDaConta().catch((e) => alert(textoDoErro(e)))} />;
+  if (v?.situacao === "pendente" && !v.ficha_completa) return <TelaFicha conta={conta} aoSair={() => void sairParaEntrar().catch((e) => alert(textoDoErro(e)))} />;
   if (v?.situacao !== "ativo") return <TelaEspera conta={conta} />;
 
   return (
@@ -177,10 +167,8 @@ export function ExigeConta({ children }: { children: ReactNode }) {
   );
 }
 
-async function sairDaConta() {
-  await api.sair();
-  await local.limpar();
-  avisarAbas("");
+async function sairParaEntrar() {
+  await sairDaConta();
   location.assign("/entrar");
 }
 
@@ -212,7 +200,7 @@ function TelaEspera({ conta }: { conta: Conta }) {
       )}
       {saida.erro && <p className="aviso" role="alert">{saida.erro}</p>}
       <div className="dialogo-acoes">
-        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, sairDaConta)}>Sair</button>
+        <button type="button" className="botao" disabled={saida.enviando} onClick={() => saida.enviar(undefined, sairParaEntrar)}>Sair</button>
         <button type="button" className="botao principal" onClick={() => location.reload()}>Já fui aprovado</button>
       </div>
     </main>
@@ -511,13 +499,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
               disabled={saida.enviando}
               onClick={() =>
                 saida.enviar(undefined, async () => {
-                  await aguardarSalvamentos();
-                  // Quem sair não recebe mais, neste aparelho, os lembretes desta conta.
-                  await desligarLembretes().catch(() => {});
-                  await api.sair();
-                  await local.limpar();
-                  avisarAbas("");
-                  // Recarregar tira da memória os dados de quem saiu.
+                  await sairDaConta();
                   location.assign("/");
                 })
               }
