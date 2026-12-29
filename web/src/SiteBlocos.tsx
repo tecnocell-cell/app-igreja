@@ -4,6 +4,7 @@ import type { BlocoDo, BlocoDoSite, BotaoDoSite, ConteudoDoSite, ImagemUsada, No
 import { Dialogo, Icone } from "./componentes";
 import { copiar } from "./copiar";
 import { useEntradas } from "./entradas";
+import { FormularioDoSite } from "./FormularioDoSite";
 import { destino, linkMapa, linkWhatsapp } from "./molduraDoSite";
 import { SiteTexto } from "./SiteTexto";
 
@@ -258,12 +259,13 @@ function Miolo({ b, site }: { b: Exclude<BlocoDoSite, { tipo: "capa" }>; site: S
     case "noticias": return site.noticias.length ? <CartoesDeNoticias noticias={site.noticias.slice(0, b.quantidade)} /> : <Falta>As notícias publicadas aparecem aqui.</Falta>;
     case "chamada": return <>{b.texto && <SiteTexto texto={b.texto} />}<Botoes botoes={b.botoes} site={site} /></>;
     case "contato": return <Contato site={site} mapa={b.mapa} />;
+    case "formulario": return <>{b.texto && <SiteTexto texto={b.texto} />}<FormularioDoSite qual={b.qual} /></>;
     case "contribuicao": return <Contribuicao b={b} />;
   }
 }
 
 /** Nestes blocos, em telas largas, o título fica numa coluna e o conteúdo na outra. */
-const AO_LADO = new Set<BlocoDoSite["tipo"]>(["texto", "horarios", "eventos", "contato", "contribuicao", "chamada"]);
+const AO_LADO = new Set<BlocoDoSite["tipo"]>(["texto", "horarios", "eventos", "contato", "contribuicao", "chamada", "formulario"]);
 
 function Cabeca({ b, children }: { b: Pick<BlocoDoSite, "rotulo" | "titulo">; children?: ReactNode }) {
   if (!b.rotulo && !b.titulo && !children) return null;

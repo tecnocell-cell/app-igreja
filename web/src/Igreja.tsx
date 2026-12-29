@@ -914,6 +914,7 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "site_tirou_do_ar": return `tirou do ar no site: ${String(d.pagina)}`;
       case "site_excluiu": return `excluiu do site: ${String(d.pagina)}`;
       case "site_aparencia": return "mudou a aparência, o cabeçalho ou o rodapé do site";
+      case "visitante_excluido": return `apagou o cadastro de um visitante${lugar(d) ? ` (${lugar(d)})` : ""}`;
       case "termo": return "trocou o termo de consentimento";
       case "caixa_fechado": return `fechou o caixa de ${nomeDoMes(String(d.mes))} (${dinheiro(Number(d.saldo_final))})`;
       case "caixa_aprovado": return `aprovou o fechamento de ${nomeDoMes(String(d.mes))}`;

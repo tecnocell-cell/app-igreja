@@ -10,6 +10,8 @@ import { criarContas, DIAS_DE_SESSAO, type Conta } from "./contas.js";
 import { ultimaCopia } from "./copias.js";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { avisoDaEscala, avisoDeRecusa, criarEscalas } from "./escalas.js";
+import * as convivencia from "./esquemasConvivencia.js";
 import { criarHinos } from "./hinos.js";
 import { criarEscola, licoesDaCongregacao } from "./escola.js";
 import * as esquemas from "./esquemas.js";
@@ -24,7 +26,11 @@ import * as esquemasSite from "./esquemasSite.js";
 import { cuidaDoSite, comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
 import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
-import type { Lembretes } from "./lembretes.js";
+import type { Aviso, Lembretes } from "./lembretes.js";
+import { equipeDe } from "./lugares.js";
+import { criarOracao, pedidoChegou } from "./oracao.js";
+import { criarPresenca } from "./presenca.js";
+import { congregacoesDoSite, criarVisitantes, visitanteChegou } from "./visitantes.js";
 import { Limite } from "./limite.js";
 import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
 import { abrirPulpito, mensagemDoEsboco } from "./pulpito.js";
@@ -96,6 +102,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   // Seis dígitos são fáceis de testar um a um; este limite torna a busca inviável. Acertar não zera a
   // contagem, senão bastaria intercalar um código próprio.
   const limiteCodigo = new Limite(30, QUINZE_MINUTOS);
+
+  // No dia do culto, todos os celulares saem pelo mesmo endereço do Wi-Fi da igreja: o limite precisa caber isso.
+  const limiteFormulario = new Limite(60, QUINZE_MINUTOS);
 
   // Cada rascunho custa dinheiro a quem mantém o sistema.
   const limiteIa = new Limite(20, 60 * 60_000);
@@ -226,6 +235,29 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (!logo) throw new ErroHttp(404, "Sem logotipo.");
     // O endereço leva a versão (?v=), então pode ficar guardado; "private" porque varia com quem entrou.
     res.set({ "Content-Type": logo.tipo, "Cache-Control": "private, max-age=604800" }).send(logo.dados);
+  });
+
+  api.get("/site/congregacoes", async (req, res) => {
+    res.json(await congregacoesDoSite(db, await igrejaDoSite(db, await igrejaDaVisita(req))));
+  });
+  // Os formulários do site. A resposta é sempre a mesma: não conta se a pessoa já estava no cadastro.
+  api.post("/site/visitantes", async (req, res) => {
+    const dados = convivencia.visitanteDoSite.parse(req.body);
+    limiteFormulario.contar(req.ip ?? "");
+    const igreja = await igrejaDoSite(db, await igrejaDaVisita(req));
+    const chegou = dados.empresa ? undefined : await visitanteChegou(db, igreja, dados);
+    res.status(201).json({ ok: true });
+    if (chegou?.novo) {
+      void avisar(() => equipeDe(db, igreja, chegou.congregacao.id, ["dirigente", "secretario", "recepcao"]), { titulo: "Novo visitante", corpo: `Preencheu o formulário do site · ${chegou.congregacao.nome}`, url: "/visitantes" });
+    }
+  });
+  api.post("/site/oracoes", async (req, res) => {
+    const dados = convivencia.pedidoDoSite.parse(req.body);
+    limiteFormulario.contar(req.ip ?? "");
+    const igreja = await igrejaDoSite(db, await igrejaDaVisita(req));
+    const congregacao = dados.empresa ? undefined : await pedidoChegou(db, igreja, dados);
+    res.status(201).json({ ok: true });
+    if (congregacao) avisarDoPedido(igreja, congregacao);
   });
 
   api.post("/conta", async (req, res) => {
@@ -379,6 +411,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         ficha: await lerFicha(db, id),
         publicacoes,
         contribuicoes: await financasDe(res).todasAsMinhasContribuicoes(),
+        pedidos_de_oracao: await db.query("SELECT texto, quem_ve, anonimo, situacao, testemunho, criado_em FROM pedidos_oracao WHERE autor_id = $1 ORDER BY criado_em", [id]),
+        escalas: await db.query("SELECT e.titulo, e.inicio, p.tarefa, p.resposta, p.motivo FROM escala_pessoas p JOIN escalas e ON e.id = p.escala_id WHERE p.usuario_id = $1 ORDER BY e.inicio", [id]),
+        presencas: await db.query("SELECT r.titulo, to_char(r.data, 'YYYY-MM-DD') AS data FROM reuniao_presentes p JOIN reunioes r ON r.id = p.reuniao_id WHERE p.usuario_id = $1 ORDER BY r.data", [id]),
       });
   });
   api.delete("/conta", async (req, res) => {
@@ -485,6 +520,126 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/departamentos/:id", async (req, res) => {
     res.json(await muralDe(res).departamento(esquemas.id.parse(req.params.id)));
   });
+
+  // ── Visitantes, oração, escalas e presença ──
+  const quemDe = (res: Response) => {
+    const { id, vinculo } = contaDe(res);
+    return { id, vinculo: vinculo! };
+  };
+  const idDe = (req: Request, nome = "id") => esquemas.id.parse(req.params[nome]);
+  const visitantesDe = (res: Response) => criarVisitantes(db, quemDe(res));
+  api.get("/visitantes", async (_req, res) => void res.json(await visitantesDe(res).listar()));
+  api.post("/visitantes", async (req, res) => void res.status(201).json(await visitantesDe(res).criar(convivencia.novoVisitante.parse(req.body))));
+  api.patch("/visitantes/:id", async (req, res) => {
+    await visitantesDe(res).editar(idDe(req), convivencia.edicaoVisitante.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/visitantes/:id", async (req, res) => {
+    await visitantesDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  api.post("/visitantes/:id/visitas", async (req, res) => {
+    await visitantesDe(res).voltou(idDe(req), convivencia.novaVisita.parse(req.body).data);
+    res.status(204).end();
+  });
+  api.get("/visitantes/:id/contatos", async (req, res) => void res.json(await visitantesDe(res).contatos(idDe(req))));
+  api.post("/visitantes/:id/contatos", async (req, res) => {
+    await visitantesDe(res).novoContato(idDe(req), convivencia.novoContato.parse(req.body).texto);
+    res.status(204).end();
+  });
+
+  const oracaoDe = (res: Response) => criarOracao(db, quemDe(res));
+  api.get("/oracoes", async (_req, res) => void res.json(await oracaoDe(res).listar()));
+  api.post("/oracoes", async (req, res) => {
+    const pedido = convivencia.novoPedido.parse(req.body);
+    res.status(201).json(await oracaoDe(res).pedir(pedido));
+    const { id, vinculo } = quemDe(res);
+    avisarDoPedido(vinculo.igreja.id, vinculo.congregacao, id);
+  });
+  for (const sim of [true, false]) {
+    api[sim ? "put" : "delete"]("/oracoes/:id/orando", async (req, res) => {
+      await oracaoDe(res).orar(idDe(req), sim);
+      res.status(204).end();
+    });
+  }
+  api.patch("/oracoes/:id", async (req, res) => {
+    await oracaoDe(res).mudar(idDe(req), convivencia.mudancaDoPedido.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/oracoes/:id", async (req, res) => {
+    await oracaoDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+
+  const escalasDe = (res: Response) => criarEscalas(db, quemDe(res));
+  const lugarDe = (req: Request) => {
+    const { congregacao, departamento } = convivencia.lugar.parse(req.query);
+    return [congregacao, departamento ?? null] as const;
+  };
+  api.get("/escalas", async (req, res) => {
+    const escalas = escalasDe(res);
+    res.json({ escalas: await escalas.listar(req.query.passadas === "1"), lugares: await escalas.lugares() });
+  });
+  api.get("/escalas/pessoas", async (req, res) => void res.json(await escalasDe(res).pessoas(...lugarDe(req))));
+  api.post("/escalas", async (req, res) => {
+    const { avisar: para, ...feita } = await escalasDe(res).criar(convivencia.escala.parse(req.body));
+    res.status(201).json(feita);
+    void avisar(async () => para, () => avisoDaEscala(db, feita.id));
+  });
+  api.put("/escalas/:id", async (req, res) => {
+    const { avisar: para, ...feita } = await escalasDe(res).editar(idDe(req), convivencia.escala.parse(req.body));
+    res.json(feita);
+    void avisar(async () => para, () => avisoDaEscala(db, feita.id));
+  });
+  api.delete("/escalas/:id", async (req, res) => {
+    await escalasDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  api.put("/escalas/:id/resposta", async (req, res) => {
+    const { aceita, motivo } = convivencia.respostaDaEscala.parse(req.body);
+    await escalasDe(res).responder(idDe(req), aceita, motivo);
+    res.status(204).end();
+    if (aceita || !lembretes) return;
+    const recusa = await avisoDeRecusa(db, idDe(req), contaDe(res).id).catch(() => undefined);
+    if (recusa) void avisar(async () => [recusa.para], recusa.aviso);
+  });
+
+  const presencaDe = (res: Response) => criarPresenca(db, quemDe(res));
+  api.get("/reunioes", async (_req, res) => void res.json(await presencaDe(res).listar()));
+  api.get("/reunioes/ausentes", async (req, res) => void res.json(await presencaDe(res).ausentes(...lugarDe(req))));
+  api.post("/reunioes", async (req, res) => void res.status(201).json(await presencaDe(res).criar(convivencia.novaReuniao.parse(req.body))));
+  api.get("/reunioes/:id", async (req, res) => void res.json(await presencaDe(res).abrir(idDe(req))));
+  api.patch("/reunioes/:id", async (req, res) => {
+    await presencaDe(res).editar(idDe(req), convivencia.edicaoReuniao.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/reunioes/:id", async (req, res) => {
+    await presencaDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  for (const veio of [true, false]) {
+    api[veio ? "put" : "delete"]("/reunioes/:id/presentes/:usuario", async (req, res) => {
+      await presencaDe(res).marcar(idDe(req), idDe(req, "usuario"), veio);
+      res.status(204).end();
+    });
+  }
+
+  /** Os números do menu: visitantes ainda sem contato, pedidos reservados por quem ninguém ora ainda e escalas sem resposta. */
+  api.get("/pendencias", async (_req, res) => {
+    const { id, vinculo } = quemDe(res);
+    const pode = acessoDe(id, vinculo);
+    const congregacoes = (await congregacoesDoSite(db, vinculo.igreja.id)).map((c) => c.id);
+    const [n] = await db.query<{ visitantes: number; oracoes: number; escalas: number }>(
+      `SELECT (SELECT count(*)::int FROM visitantes WHERE congregacao_id = ANY($2::uuid[]) AND situacao = 'novo') AS visitantes,
+              (SELECT count(*)::int FROM pedidos_oracao p WHERE p.congregacao_id = ANY($3::uuid[]) AND p.quem_ve = 'equipe' AND p.situacao = 'aberto'
+                 AND p.autor_id IS DISTINCT FROM $1::uuid AND NOT EXISTS (SELECT 1 FROM pedidos_orando o WHERE o.pedido_id = p.id)) AS oracoes,
+              (SELECT count(DISTINCT e.id)::int FROM escala_pessoas p JOIN escalas e ON e.id = p.escala_id
+                WHERE p.usuario_id = $1 AND p.resposta = 'pendente' AND e.inicio > now()) AS escalas`,
+      [id, congregacoes.filter(pode.recebe), congregacoes.filter(pode.cuidaDaOracao)],
+    );
+    res.json(n);
+  });
+
   api.get("/financas", async (_req, res) => {
     res.json(await financasDe(res).listar());
   });
@@ -907,6 +1062,22 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     await escolaDe(res).guardarPlano(esquemas.planoEstudo.parse(req.body));
     res.status(204).end();
   });
+
+  /** Avisa depois de responder: quem fez a mudança não espera a entrega a cada aparelho. */
+  async function avisar(para: () => Promise<string[]>, aviso: Aviso | (() => Promise<Aviso | undefined>)) {
+    if (!lembretes) return;
+    try {
+      const pessoas = await para();
+      const pronto = pessoas.length ? (typeof aviso === "function" ? await aviso() : aviso) : undefined;
+      if (pronto) for (const pessoa of pessoas) await lembretes.avisar(pessoa, pronto);
+    } catch (erro) {
+      console.error("Notificação:", (erro as Error).message);
+    }
+  }
+  /** O aviso não leva o texto: ele aparece na tela bloqueada do celular, e um pedido pode ser íntimo. */
+  function avisarDoPedido(igreja: string, congregacao: { id: string; nome: string }, menos?: string) {
+    void avisar(() => equipeDe(db, igreja, congregacao.id, ["dirigente", "intercessao"], menos), { titulo: "Novo pedido de oração", corpo: congregacao.nome, url: "/oracao" });
+  }
 
   async function notificar(lembretes: Lembretes, id: string) {
     try {

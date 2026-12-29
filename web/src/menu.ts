@@ -12,7 +12,7 @@ export interface ItemDoMenu {
   icone: Parameters<typeof Icone>[0]["nome"];
   pode?: (a: Acesso) => boolean;
   /** Qual número de pendências aparece ao lado. */
-  conta?: "pedidos" | "financas";
+  conta?: "pedidos" | "financas" | "visitantes" | "oracoes" | "escalas";
 }
 export interface GrupoDoMenu { id: string; titulo: string; icone: ItemDoMenu["icone"]; itens: ItemDoMenu[] }
 
@@ -43,6 +43,8 @@ const GRUPOS: GrupoDoMenu[] = [
   {
     id: "igreja", titulo: "Minha igreja", icone: "igreja", itens: [
       { para: "/mural", nome: "Avisos e agenda", icone: "conversa" },
+      { para: "/oracao", nome: "Pedidos de oração", icone: "oracao", conta: "oracoes" },
+      { para: "/escalas", nome: "Escalas", icone: "escala", conta: "escalas" },
       { para: "/departamentos", nome: "Departamentos", icone: "pessoas" },
       { para: "/contribuicoes", nome: "Minhas contribuições", icone: "recibo" },
       // Quem só participa de um departamento vê o resumo dos meses aprovados, sem o grupo Finanças.
@@ -53,6 +55,8 @@ const GRUPOS: GrupoDoMenu[] = [
     id: "secretaria", titulo: "Secretaria", icone: "pessoas", itens: [
       { para: "/pessoas", nome: "Pessoas", icone: "pessoas", pode: cadastro },
       { para: "/pessoas/pedidos", nome: "Pedidos e convites", icone: "email", pode: cadastro, conta: "pedidos" },
+      { para: "/visitantes", nome: "Visitantes", icone: "visitante", pode: (a) => a.recebe, conta: "visitantes" },
+      { para: "/presenca", nome: "Presença", icone: "presenca", pode: (a) => a.marcaPresenca },
       { para: "/pessoas/relatorios", nome: "Listas e aniversários", icone: "lista", pode: cadastro },
     ],
   },

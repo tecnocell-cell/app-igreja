@@ -73,6 +73,10 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
         ...(principais.length === 3 ? [{ id: "ministerios", tipo: "cartoes", rotulo: "Departamentos", titulo: "Um lugar para cada idade", itens: principais.map((d) => departamento(d, "/site/ministerios")) }] : []),
         { id: "versiculo", tipo: "versiculo", fundo: "cor", texto: "Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até os confins da terra.", referencia: "Atos 1:8, Bíblia Livre" },
         { id: "noticias", tipo: "noticias", rotulo: "O que acontece na igreja", titulo: "Notícias" },
+        {
+          id: "oracao", tipo: "chamada", rotulo: "Estamos aqui", titulo: "Precisa de oração?", texto: "Conte o seu pedido. Só o pastor e a equipe de oração vão ler.",
+          botoes: [{ texto: "Pedir oração", link: "/site/oracao" }, { texto: "Vou visitar a igreja", link: "/site/visitante" }],
+        },
         { id: "contato", tipo: "contato", rotulo: "Contato", titulo: "Fale com a gente", fundo: "alternado" },
       ],
     }),
@@ -118,7 +122,7 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
             "## Preciso avisar antes?\nNão precisa. Se preferir, fale com a gente e alguém recebe você na entrada.",
             "## Posso levar crianças?\nPode. A família toda é bem-vinda.",
             "## Vou ter que dar oferta?\nNão. A oferta é voluntária, como ensina a Bíblia (2 Coríntios 9:7).",
-            "## Posso pedir uma oração?\nPode. Procure qualquer irmão da igreja depois do culto.",
+            "## Posso pedir uma oração?\nPode. Escreva na página [Pedir oração](/site/oracao) ou procure qualquer irmão da igreja depois do culto.",
           ].join("\n\n"),
         },
         { id: "cultos", tipo: "horarios", titulo: "Horários dos cultos", fundo: "alternado" },
@@ -144,6 +148,20 @@ export function paginasProntas(fotos: Partial<Record<FotoPronta, string>>, depar
         { id: "versiculo", tipo: "versiculo", fundo: "alternado", texto: "Deus ama ao que dá com alegria.", referencia: "2 Coríntios 9:7, Bíblia Livre" },
       ],
     }),
+    pronta("pagina", "visitante", {
+      titulo: "Seja bem-vindo", resumo: "Que alegria ter você com a gente. Deixe o seu nome para a igreja conhecer você.", capa: foto("acolhida"),
+      blocos: [
+        { id: "formulario", tipo: "formulario", qual: "visitante", titulo: "Conte quem você é", texto: "Leva menos de um minuto. Só o nome é obrigatório." },
+        { id: "cultos", tipo: "horarios", titulo: "Horários dos cultos", fundo: "alternado" },
+      ],
+    }, { no_menu: false }),
+    pronta("pagina", "oracao", {
+      titulo: "Pedir oração", resumo: "A igreja quer orar por você e pela sua família.", capa: foto("alvorada"),
+      blocos: [
+        { id: "formulario", tipo: "formulario", qual: "oracao", titulo: "Escreva o seu pedido", texto: "Só o pastor e a equipe de oração vão ler. Se preferir, não diga o seu nome." },
+        { id: "versiculo", tipo: "versiculo", fundo: "alternado", texto: "Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.", referencia: "1 Pedro 5:7, Bíblia Livre" },
+      ],
+    }, { no_menu: false }),
     pronta("pagina", "fotos", { titulo: "Fotos", blocos: [{ id: "fotos", tipo: "galeria" }] }, { no_ar: false }),
     pronta("noticia", "nosso-site-esta-no-ar", {
       titulo: "Nosso site está no ar", resumo: "Horários dos cultos, agenda e novidades da igreja em um só lugar.", capa: foto("acolhida"),

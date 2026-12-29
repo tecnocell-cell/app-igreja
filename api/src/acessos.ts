@@ -5,14 +5,15 @@
  * cada uma com o seu alcance:
  * - igreja toda: pastor presidente, secretaria geral, tesouraria geral;
  * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador,
- *   tesoureiro da congregação (dízimos, ofertas e despesas), operador de mídia (hinos e telão);
+ *   tesoureiro da congregação (dízimos, ofertas e despesas), operador de mídia (hinos e telão),
+ *   recepção (visitantes e presença), equipe de oração (pedidos reservados);
  * - um departamento numa congregação: líder, tesoureiro.
  */
 
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
-export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia"];
+export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao"];
 export const DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
 
 /** A igreja pode ter outros; esta é a lista de partida. */
@@ -48,6 +49,9 @@ export function acesso(quem: QuemPede) {
   const dirige = (c: string | null | undefined) => presidente || (!!c && tem("dirigente", c));
   /** Congregações em que a pessoa vê tudo: a que ela dirige. O presidente vê todas (tratado à parte). */
   const dirigidas = quem.funcoes.filter((f) => f.funcao === "dirigente").map((f) => f.congregacao!.id);
+  const cuidaCadastro = (c: string) => presidente || secretariaGeral || dirige(c) || tem("secretario", c);
+  const lidera = (c: string, d: string) => dirige(c) || tem("lider", c, d);
+  const recebe = (c: string) => cuidaCadastro(c) || tem("recepcao", c);
   const lanca = (c: string, d: string | null, sede: boolean) =>
     d ? tem("tesoureiro", c, d) : tem("tesoureiro_congregacao", c) || (sede && tem("tesouraria_geral"));
 
@@ -59,14 +63,23 @@ export function acesso(quem: QuemPede) {
     dirige,
     dirigidas,
     /** Ficha das pessoas desta congregação: ver, convidar, mudar cargo e departamentos. */
-    cuidaCadastro: (c: string) => presidente || secretariaGeral || dirige(c) || tem("secretario", c),
+    cuidaCadastro,
     /** Congregações cujo cadastro a pessoa cuida, além das gerais. */
     congregacoesDoCadastro: [...new Set(quem.funcoes.filter((f) => f.funcao === "dirigente" || f.funcao === "secretario").map((f) => f.congregacao!.id))],
     /** Aprovar a entrada, suspender e devolver o acesso. */
     aprova: (c: string) => presidente || secretariaGeral || dirige(c),
     /** Trocar alguém de congregação. */
     transfere: presidente || secretariaGeral,
-    lidera: (c: string, d: string) => dirige(c) || tem("lider", c, d),
+    lidera,
+    /** Cadastrar e acompanhar os visitantes. */
+    recebe,
+    /** Ler os pedidos de oração reservados e os que chegam pelo site. */
+    cuidaDaOracao: (c: string) => dirige(c) || tem("intercessao", c),
+    congregacoesDaOracao: [...new Set(quem.funcoes.filter((f) => f.funcao === "dirigente" || f.funcao === "intercessao").map((f) => f.congregacao!.id))],
+    /** Montar a escala: a da congregação é da secretaria e de quem dirige; a do departamento, de quem lidera. */
+    escala: (c: string, d: string | null) => (d ? lidera(c, d) : cuidaCadastro(c)),
+    /** Marcar quem veio. */
+    marcaPresenca: (c: string, d: string | null) => (d ? lidera(c, d) || cuidaCadastro(c) : recebe(c)),
     /** As ferramentas de preparo: mensagens, Escola, telão. */
     prepara: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "pregador"),
     /** Ligar o telão e mostrar nele hinos, a Bíblia e os estudos. As mensagens continuam de quem prepara. */
@@ -114,5 +127,7 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   lider: "Líder",
   tesoureiro_congregacao: "Tesoureiro da congregação",
   midia: "Operador de mídia",
+  recepcao: "Recepção",
+  intercessao: "Equipe de oração",
   tesoureiro: "Tesoureiro",
 };

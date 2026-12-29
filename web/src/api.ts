@@ -147,7 +147,7 @@ export interface Explicacao {
 }
 
 /** As mesmas de api/src/acessos.ts. O servidor decide; aqui só se escolhe o que mostrar. */
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   presidente: "Pastor presidente",
@@ -158,6 +158,8 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   pregador: "Pregador / professor",
   tesoureiro_congregacao: "Tesoureiro(a) da congregação",
   midia: "Operador(a) de mídia",
+  recepcao: "Recepção",
+  intercessao: "Equipe de oração",
   lider: "Líder",
   tesoureiro: "Tesoureiro(a)",
 };
@@ -166,12 +168,14 @@ export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
   presidente: "Cuida da igreja toda: congregações, departamentos, site e nomeações.",
   secretaria_geral: "Vê e cuida do cadastro de todas as congregações; aprova entradas e transfere pessoas.",
   tesouraria_geral: "Cuida da tesouraria da sede e acompanha as finanças de todas as congregações.",
-  dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural.",
-  secretario: "Cuida do cadastro da congregação e dos convites, sem aprovar entradas.",
+  dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural. Também cuida de visitantes, oração, escalas e presença.",
+  secretario: "Cuida do cadastro, dos convites, dos visitantes, das escalas e da presença da congregação, sem aprovar entradas.",
   pregador: "Usa as ferramentas de preparo: mensagens, Escola Bíblica e telão.",
   midia: "Cadastra os hinos e louvores e cuida do telão: hinos, leitura da Bíblia e estudos. Não vê pregações, cadastro nem finanças.",
+  recepcao: "Cadastra e acompanha os visitantes e marca a presença nos cultos. Não vê a ficha dos membros nem as finanças.",
+  intercessao: "Lê os pedidos de oração reservados e os que chegam pelo site. Não vê o nome de quem pediu para não aparecer.",
   tesoureiro_congregacao: "Cuida da tesouraria da congregação: dízimos, ofertas, despesas e contas a pagar.",
-  lider: "Publica no mural do departamento e vê quem participa dele, na própria congregação.",
+  lider: "Publica no mural do departamento, vê quem participa dele, monta a escala e marca a presença, na própria congregação.",
   tesoureiro: "Cuida do caixa do departamento, na própria congregação.",
 };
 export const FUNCOES_GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
@@ -456,6 +460,79 @@ export interface SegurancaDaConta {
   aparelhos: { id: string; aparelho: string; criado_em: string; usado_em: string; atual: boolean }[];
   duas_etapas: { ligada: boolean; reservas: number };
 }
+// ── Visitantes, oração, escalas e presença. Os nomes repetem os do servidor. ──
+export const COMO_CONHECEU = { convite: "Alguém convidou", perto: "Mora ou passou perto", redes: "Redes sociais", site: "Site da igreja", evento: "Um evento", outro: "Outro" } as const;
+export const SITUACOES_DO_VISITANTE = { novo: "Novo", em_contato: "Em contato", frequentando: "Frequentando", membro: "Virou membro", encerrado: "Encerrado" } as const;
+export type SituacaoDoVisitante = keyof typeof SITUACOES_DO_VISITANTE;
+interface CamposDoVisitante { nome: string; celular: string; bairro: string; como_conheceu: "" | keyof typeof COMO_CONHECEU }
+export interface Visitante extends CamposDoVisitante {
+  id: string;
+  congregacao_id: string;
+  convidado_por: string;
+  observacao: string;
+  situacao: SituacaoDoVisitante;
+  responsavel_id: string | null;
+  responsavel: string | null;
+  primeira_visita: string;
+  ultima_visita: string;
+  visitas: number;
+  do_site: boolean;
+  ultimo_contato: string | null;
+}
+export type NovoVisitante = CamposDoVisitante & Pick<Visitante, "congregacao_id" | "convidado_por" | "observacao"> & { visita: string };
+export type EdicaoVisitante = Partial<Omit<NovoVisitante, "congregacao_id" | "visita">> & { situacao?: SituacaoDoVisitante; cuido?: boolean };
+export interface ContatoComVisitante { id: string; texto: string; em: string; autor: string | null }
+interface DoFormulario { congregacao_id: string | null; aceite: boolean; empresa: string }
+export type VisitanteDoSite = CamposDoVisitante & DoFormulario & { recado: string; visita: string };
+export type PedidoDoSite = DoFormulario & { nome: string; celular: string; texto: string };
+export interface PedidoDeOracao {
+  id: string;
+  texto: string;
+  /** Vazio quando a pessoa pediu para não aparecer. */
+  nome: string;
+  anonimo: boolean;
+  celular: string;
+  meu: boolean;
+  do_site: boolean;
+  quem_ve: "congregacao" | "equipe";
+  situacao: "aberto" | "respondido" | "encerrado";
+  testemunho: string;
+  congregacao: string;
+  criado_em: string;
+  orando: number;
+  eu_oro: boolean;
+  cuido: boolean;
+}
+/** Uma congregação em que a pessoa cuida do assunto; `geral`, sem escolher departamento. */
+export interface Lugar { id: string; nome: string; geral: boolean; departamentos: { id: string; nome: string }[] }
+export interface PessoaEscalada { usuario_id: string | null; nome: string; tarefa: string; resposta: "pendente" | "aceita" | "recusada"; motivo: string }
+export interface Escala {
+  id: string;
+  titulo: string;
+  inicio: string;
+  observacao: string;
+  congregacao_id: string;
+  departamento_id: string | null;
+  onde: string;
+  pode_editar: boolean;
+  pessoas: PessoaEscalada[];
+}
+export type DadosEscala = Pick<Escala, "titulo" | "inicio" | "observacao" | "congregacao_id" | "departamento_id"> & { fuso: string; pessoas: Pick<PessoaEscalada, "usuario_id" | "nome" | "tarefa">[] };
+export interface Reuniao {
+  id: string;
+  titulo: string;
+  data: string;
+  congregacao_id: string;
+  departamento_id: string | null;
+  onde: string;
+  presentes: number;
+  visitantes: number;
+  outros: number;
+}
+export interface ReuniaoAberta { reuniao: Reuniao; pessoas: { id: string; nome: string; presente: boolean }[]; visitantes_cadastrados: number }
+export interface Ausentes { reunioes: number; precisa: number; pessoas: { id: string; nome: string; celular: string | null; ultima: string | null }[] }
+export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number }
+
 export interface VersaoDaPagina { id: string; em: string; autor: string | null; blocos: number; no_ar: boolean }
 export interface NovaFuncao {
   funcao: Exclude<Funcao, "presidente">;
@@ -569,6 +646,7 @@ export type BlocoDoSite = BaseDoBloco & (
   | { tipo: "noticias"; quantidade: number }
   | { tipo: "chamada"; texto: string; botoes: BotaoDoSite[] }
   | { tipo: "contato"; mapa: boolean }
+  | { tipo: "formulario"; qual: "visitante" | "oracao"; texto: string }
   | { tipo: "contribuicao"; texto: string; chave: string; favorecido: string }
 );
 export type TipoDeBloco = BlocoDoSite["tipo"];
@@ -787,6 +865,36 @@ export const api = {
   pessoas: (signal?: AbortSignal) => chamar<Pessoa[]>("GET", "/pessoas", undefined, { signal }),
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),
+  pendencias: (signal?: AbortSignal) => chamar<NumerosDaConvivencia>("GET", "/pendencias", undefined, { signal }),
+  congregacoesDoSite: (signal?: AbortSignal) => chamar<{ id: string; nome: string }[]>("GET", "/site/congregacoes", undefined, { signal }),
+  avisarVisita: (v: VisitanteDoSite) => chamar<void>("POST", "/site/visitantes", v),
+  pedirOracaoPeloSite: (p: PedidoDoSite) => chamar<void>("POST", "/site/oracoes", p),
+  visitantes: (signal?: AbortSignal) => chamar<{ visitantes: Visitante[]; congregacoes: { id: string; nome: string }[] }>("GET", "/visitantes", undefined, { signal }),
+  novoVisitante: (v: NovoVisitante) => chamar<{ id: string }>("POST", "/visitantes", v),
+  editarVisitante: (id: string, v: EdicaoVisitante) => chamar<void>("PATCH", `/visitantes/${id}`, v),
+  visitanteVoltou: (id: string, data: string) => chamar<void>("POST", `/visitantes/${id}/visitas`, { data }),
+  excluirVisitante: (id: string) => chamar<void>("DELETE", `/visitantes/${id}`),
+  contatosDoVisitante: (id: string, signal?: AbortSignal) => chamar<ContatoComVisitante[]>("GET", `/visitantes/${id}/contatos`, undefined, { signal }),
+  anotarContato: (id: string, texto: string) => chamar<void>("POST", `/visitantes/${id}/contatos`, { texto }),
+  oracoes: (signal?: AbortSignal) => chamar<PedidoDeOracao[]>("GET", "/oracoes", undefined, { signal }),
+  pedirOracao: (p: Pick<PedidoDeOracao, "texto" | "quem_ve" | "anonimo">) => chamar<{ id: string }>("POST", "/oracoes", p),
+  orar: (id: string, sim: boolean) => chamar<void>(sim ? "PUT" : "DELETE", `/oracoes/${id}/orando`),
+  mudarPedido: (id: string, situacao: PedidoDeOracao["situacao"], testemunho = "") => chamar<void>("PATCH", `/oracoes/${id}`, { situacao, testemunho }),
+  excluirPedido: (id: string) => chamar<void>("DELETE", `/oracoes/${id}`),
+  escalas: (passadas: boolean, signal?: AbortSignal) => chamar<{ escalas: Escala[]; lugares: Lugar[] }>("GET", `/escalas${passadas ? "?passadas=1" : ""}`, undefined, { signal }),
+  pessoasParaEscala: (congregacao: string, departamento: string | null, signal?: AbortSignal) =>
+    chamar<{ id: string; nome: string }[]>("GET", `/escalas/pessoas?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
+  salvarEscala: (id: string | undefined, e: DadosEscala) => chamar<{ id: string; repetidos: string[] }>(id ? "PUT" : "POST", id ? `/escalas/${id}` : "/escalas", e),
+  excluirEscala: (id: string) => chamar<void>("DELETE", `/escalas/${id}`),
+  responderEscala: (id: string, aceita: boolean, motivo = "") => chamar<void>("PUT", `/escalas/${id}/resposta`, { aceita, motivo }),
+  reunioes: (signal?: AbortSignal) => chamar<{ lugares: Lugar[]; reunioes: Reuniao[] }>("GET", "/reunioes", undefined, { signal }),
+  novaReuniao: (r: Pick<Reuniao, "congregacao_id" | "departamento_id" | "titulo" | "data">) => chamar<{ id: string }>("POST", "/reunioes", r),
+  abrirReuniao: (id: string, signal?: AbortSignal) => chamar<ReuniaoAberta>("GET", `/reunioes/${id}`, undefined, { signal }),
+  editarReuniao: (id: string, r: Partial<Pick<Reuniao, "titulo" | "data" | "visitantes" | "outros">>) => chamar<void>("PATCH", `/reunioes/${id}`, r),
+  excluirReuniao: (id: string) => chamar<void>("DELETE", `/reunioes/${id}`),
+  marcarPresenca: (reuniao: string, pessoa: string, veio: boolean) => chamar<void>(veio ? "PUT" : "DELETE", `/reunioes/${reuniao}/presentes/${pessoa}`),
+  ausentes: (congregacao: string, departamento: string | null, signal?: AbortSignal) =>
+    chamar<Ausentes>("GET", `/reunioes/ausentes?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
   financas: (signal?: AbortSignal) => chamar<CaixaNaLista[]>("GET", "/financas", undefined, { signal }),
   consolidado: (mes: string, congregacao: string, signal?: AbortSignal) =>
     chamar<Consolidado>("GET", `/financas/consolidado?mes=${mes}${congregacao && `&congregacao=${congregacao}`}`, undefined, { signal }),

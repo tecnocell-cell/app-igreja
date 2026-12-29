@@ -39,6 +39,7 @@ api/  Express 5 + TypeScript
   src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/visitantes.ts, oracao.ts, escalas.ts, presenca.ts   recepção, pedidos de oração, escalas e presença; o que há em comum está em lugares.ts
   src/mural.ts      avisos e agenda da igreja, por congregação e departamento
   src/site.ts       o site público: apresentação, horários, contatos, logotipo, eventos e o título para links compartilhados
   src/cms.ts        páginas, notícias e imagens do site (rascunho e publicado)
@@ -147,7 +148,8 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
     (cadastro de todas as congregações: aprova, transfere), **tesouraria geral** (lança na tesouraria da sede e confere todos os caixas);
   - uma congregação: **dirigente** (o pastor congregacional ou o responsável pelo templo sede: aprova entradas, nomeia a
     liderança dela, publica), **secretário** (cadastro e convites, sem aprovar), **pregador** (mensagens, slides, telão,
-    Escola Bíblica e explicações por IA), **tesoureiro da congregação** (dízimos, ofertas, despesas e contas a pagar);
+    Escola Bíblica e explicações por IA), **tesoureiro da congregação** (dízimos, ofertas, despesas e contas a pagar), **recepção** (visitantes e presença),
+    **equipe de oração** (pedidos reservados);
   - um departamento numa congregação: **líder** (publica no departamento e vê quem participa) e **tesoureiro**.
   - Sem função, a pessoa usa a Bíblia, o panorama, o estudo, os destaques e a igreja.
 - Ninguém muda o próprio cargo nem as próprias funções. Quem dirige ou tem função geral só o pastor presidente muda. A
@@ -206,6 +208,18 @@ scripts/gerar-estudo.py                 gera public/estudo (Python com numpy; as
   publicou ou a liderança do lugar. Eventos somem da lista seis horas depois de começar.
 - Cada departamento tem uma página com os avisos e a agenda dele; a lista de quem participa (só nomes) é para o presidente,
   o dirigente e o líder, cada um na sua congregação.
+- **Visitantes, oração, escalas e presença** (testes em `api/test/convivencia.test.ts`; tudo é por congregação):
+  - **Visitantes:** secretaria, dirigente e recepção cadastram, dizem quem cuida e anotam as conversas. Só secretaria e dirigente apagam,
+    e o histórico não guarda o nome de quem foi apagado.
+  - **Pedidos de oração:** o da congregação, todos dela leem; o reservado e o que chega pelo site, só dirigente, presidente e equipe de
+    oração. O nome de quem pediu para não aparecer não sai do servidor, nem para o presidente. O aviso no celular não leva o texto.
+  - **Escalas:** a da congregação é da secretaria e do dirigente; a do departamento, do líder. Cada pessoa confirma ou avisa que não pode, e
+    quem montou fica sabendo. O lembrete sai 24 horas antes. Mudou o horário, todos confirmam de novo. Transferido ou suspenso sai das próximas.
+  - **Presença:** marca-se um nome por vez, para duas pessoas poderem marcar juntas. "Quem faltou" usa as últimas quatro reuniões com lista
+    marcada, e o celular só aparece para a secretaria, o dirigente e o líder.
+  - **Formulários do site:** o bloco `formulario` (visitante ou oração) está nas páginas `/site/visitante` e `/site/oracao`; `?em=` escolhe a
+    congregação. Pedem autorização, têm um campo escondido contra robôs e limite por endereço e por dia. Quem repete o celular não muda o
+    cadastro que já existe.
 - **Site da igreja (CMS):** quem abre o endereço sem entrar vê o site; ele também abre em `/site`, e a área de membros, em
   `/entrar`. Só o pastor presidente edita, no grupo "Site da igreja" do menu:
   - **Páginas e notícias** são listas de blocos (capa, texto, cartões, galeria, vídeo, PIX...). Salvar guarda o rascunho; os

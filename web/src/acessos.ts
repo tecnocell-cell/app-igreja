@@ -27,6 +27,10 @@ export function acessoDe(conta: Conta) {
     projeta: presidente || tem("dirigente") || tem("pregador") || tem("midia"),
     /** Cadastrar e corrigir os hinos da igreja. */
     cuidaDosHinos: presidente || tem("dirigente") || tem("midia"),
+    /** Cadastra e acompanha os visitantes. */
+    recebe: cadastroGeral || tem("dirigente") || tem("secretario") || tem("recepcao"),
+    /** Marca a presença em algum lugar. */
+    marcaPresenca: cadastroGeral || ["dirigente", "secretario", "recepcao", "lider"].some((f) => tem(f as Funcao)),
     /** Participa de algum departamento: vê o resumo aprovado do caixa dele. */
     participa: (v?.departamentos.length ?? 0) > 0,
     /** Acompanha os lançamentos de algum caixa. */

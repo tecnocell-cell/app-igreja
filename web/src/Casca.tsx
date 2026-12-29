@@ -21,7 +21,7 @@ function MenuCompleto({ aoIr }: { aoIr?: () => void }) {
   const caminho = useLocation().pathname;
   const numeros = contar(usePendencias());
   const atual = ondeEsta(menu, caminho);
-  const tudoAberto = menu.reduce((t, g) => t + g.itens.length, 0) <= 10;
+  const tudoAberto = menu.reduce((t, g) => t + g.itens.length, 0) <= 12;
   const [aberto, setAberto] = useState(atual.grupo?.id);
   // Ao mudar de área, por um link da página, o submenu acompanha.
   useEffect(() => setAberto(atual.grupo?.id), [atual.grupo?.id]);
@@ -96,7 +96,7 @@ function Moldura() {
           <Link key={i.para} to={i.para} aria-current={atual === i.para ? "page" : undefined}><Icone nome={i.icone} /> {i.curto}</Link>
         ))}
         <button type="button" aria-current={barra.some((i) => i.para === atual) ? undefined : "page"} onClick={() => setJanela("menu")}>
-          <span className="com-numero"><Icone nome="menu" /><Numero n={numeros.pedidos + numeros.financas} /></span> Menu
+          <span className="com-numero"><Icone nome="menu" /><Numero n={Object.values(numeros).reduce((t, n) => t + n, 0)} /></span> Menu
         </button>
       </nav>
       <div className="casca-tela">{podeAbrir(acesso, caminho) ? <Outlet /> : <SemAcesso />}</div>

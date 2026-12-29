@@ -16,6 +16,7 @@ export const TIPOS_DE_BLOCO: Record<TipoDeBloco, { nome: string; sobre: string; 
   eventos: { nome: "Próximos eventos", sobre: "Vêm da agenda da igreja", icone: "agenda" },
   noticias: { nome: "Últimas notícias", sobre: "As mais recentes do site", icone: "noticia" },
   chamada: { nome: "Chamada", sobre: "Uma frase e um botão", icone: "conversa" },
+  formulario: { nome: "Formulário", sobre: "Visitante ou pedido de oração", icone: "criar" },
   contribuicao: { nome: "Contribuição", sobre: "Chave PIX para copiar", icone: "recibo" },
   contato: { nome: "Contato", sobre: "Endereço, redes e mapa", icone: "local" },
 };
@@ -36,6 +37,7 @@ const PARTIDA: { [T in TipoDeBloco]: Omit<BlocoDo<T>, "id" | "rotulo" | "titulo"
   noticias: { titulo: "Notícias", quantidade: 3 },
   chamada: { texto: "", botoes: [{ texto: "", link: "" }], fundo: "cor" },
   contato: { titulo: "Contato", mapa: false },
+  formulario: { titulo: "Deixe o seu nome", qual: "visitante", texto: "" },
   contribuicao: { titulo: "Contribua", texto: "", chave: "", favorecido: "" },
 };
 export const novoBloco = <T extends TipoDeBloco>(tipo: T, campos: Partial<BlocoDo<T>> = {}): BlocoDoSite =>

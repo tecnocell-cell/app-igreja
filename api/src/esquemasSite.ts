@@ -44,6 +44,7 @@ const bloco = z.discriminatedUnion("tipo", [
   z.strictObject({ ...base, tipo: z.literal("noticias"), quantidade: z.int().min(1).max(12).default(3) }),
   z.strictObject({ ...base, tipo: z.literal("chamada"), texto: texto(600), botoes }),
   z.strictObject({ ...base, tipo: z.literal("contato"), mapa: z.boolean().default(false) }),
+  z.strictObject({ ...base, tipo: z.literal("formulario"), qual: z.enum(["visitante", "oracao"]).default("visitante"), texto: texto(600) }),
   z.strictObject({ ...base, tipo: z.literal("contribuicao"), texto: texto(1_000), chave: linha(140), favorecido: linha(120) }),
 ]);
 export type Bloco = z.infer<typeof bloco>;

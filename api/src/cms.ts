@@ -8,7 +8,9 @@ import type { edicaoPagina, novaPagina } from "./esquemasSite.js";
 /* As páginas, as notícias e as imagens do site. Quem chama já conferiu que a pessoa cuida do site. */
 
 /** Aumente quando o site pronto mudar: as páginas que a igreja ainda não editou recebem o desenho novo, uma vez. */
-const VERSAO_DO_SITE = 5;
+const VERSAO_DO_SITE = 6;
+/** Páginas que nasceram numa versão: chegam também a quem já tinha o site pronto, uma vez. */
+const NASCEU_NA_VERSAO: Record<string, number> = { visitante: 6, oracao: 6 };
 const ACOLHIDA = "Templo com famílias chegando";
 const MAXIMO_DE_IMAGENS = 300;
 const MAXIMO_DE_PAGINAS = 500;
@@ -158,7 +160,7 @@ export function criarCms(db: Db, igreja: string, pastaWeb?: string, autor?: stri
           }
           continue;
         }
-        if (soUmaVez && jaRecebeu) continue;
+        if (soUmaVez && jaRecebeu && !((NASCEU_NA_VERSAO[p.slug] ?? 0) > site_versao)) continue;
         await tx.query(
           `INSERT INTO site_paginas (igreja_id, tipo, slug, rascunho, publicado, publicado_em, no_menu, ordem)
            VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, CASE WHEN $5::jsonb IS NOT NULL THEN now() END, $6, $7)

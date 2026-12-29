@@ -141,6 +141,13 @@ function Proprios({ b, mudar, dados }: { b: BlocoDoSite; mudar: (campos: object)
       </>
     );
     case "texto": return <TextoRico rotulo="Texto" valor={b.texto} max={20_000} linhas={12} aoMudar={(texto) => mudar({ texto })} />;
+    case "formulario": return (
+      <>
+        <Escolha rotulo="O que a pessoa envia" valor={b.qual} opcoes={{ visitante: "Cadastro de visitante", oracao: "Pedido de oração" }} aoMudar={(qual) => mudar({ qual })} />
+        <Texto rotulo="Explicação" valor={b.texto} max={600} aoMudar={(texto) => mudar({ texto })} />
+        <p className="discreto">{b.qual === "visitante" ? "O que chega aparece em Secretaria, Visitantes." : "O que chega aparece em Pedidos de oração, só para o pastor e a equipe de oração."}</p>
+      </>
+    );
     case "imagem_texto": return (
       <>
         <TextoRico rotulo="Texto" valor={b.texto} max={5_000} aoMudar={(texto) => mudar({ texto })} />

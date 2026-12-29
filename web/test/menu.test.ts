@@ -20,9 +20,9 @@ const pessoa = (funcoes: Funcao[], departamentos: object[] = []) =>
   } as unknown as Conta);
 
 const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
-const IGREJA = ["/mural", "/departamentos", "/contribuicoes"];
+const IGREJA = ["/mural", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
-const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/pessoas/relatorios"];
+const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/visitantes", "/presenca", "/pessoas/relatorios"];
 const SITE = ["site", "site/cabecalho", "site/rodape", "site/noticias", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
 const ADMINISTRACAO = ["congregacoes", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
 const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;
@@ -33,7 +33,9 @@ const ESPERADO: [string, ReturnType<typeof pessoa>, string[]][] = [
   ["pregador", pessoa(["pregador"]), [...ESTUDO, ...ENSINO, ...IGREJA]],
   ["secretário", pessoa(["secretario"]), [...ESTUDO, ...IGREJA, ...SECRETARIA]],
   ["secretaria geral", pessoa(["secretaria_geral"]), [...ESTUDO, ...IGREJA, ...SECRETARIA]],
-  ["líder", pessoa(["lider"], [jovens]), [...ESTUDO, ...IGREJA, CAIXAS, RELATORIOS]],
+  ["recepção", pessoa(["recepcao"]), [...ESTUDO, ...IGREJA, "/visitantes", "/presenca"]],
+  ["equipe de oração", pessoa(["intercessao"]), [...ESTUDO, ...IGREJA]],
+  ["líder", pessoa(["lider"], [jovens]), [...ESTUDO, ...IGREJA, "/presenca", CAIXAS, RELATORIOS]],
   ["tesoureiro de departamento", pessoa(["tesoureiro"], [jovens]), [...ESTUDO, ...IGREJA, CAIXAS, CONTRIBUICOES, RELATORIOS]],
   ["tesoureiro da congregação", pessoa(["tesoureiro_congregacao"]), [...ESTUDO, ...IGREJA, CAIXAS, CONTRIBUICOES, RELATORIOS]],
   ["tesouraria geral", pessoa(["tesouraria_geral"]), [...ESTUDO, ...IGREJA, CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS]],

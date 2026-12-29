@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { acessoDe } from "./acessos";
-import { api, copiaAtrasada, type CaixaNaLista, type Funcao } from "./api";
+import { api, copiaAtrasada, type CaixaNaLista, type Funcao, type NumerosDaConvivencia } from "./api";
 import { Icone } from "./componentes";
 import { useConta } from "./Conta";
 
-interface Estado { semCopia: boolean; semEtapas: boolean; pedidos: number; caixas: CaixaNaLista[]; atualizar: () => void }
-const Contexto = createContext<Estado>({ semCopia: false, semEtapas: false, pedidos: 0, caixas: [], atualizar: () => {} });
+const NADA: NumerosDaConvivencia = { visitantes: 0, oracoes: 0, escalas: 0 };
+interface Estado { semCopia: boolean; semEtapas: boolean; pedidos: number; convivencia: NumerosDaConvivencia; caixas: CaixaNaLista[]; atualizar: () => void }
+const Contexto = createContext<Estado>({ semCopia: false, semEtapas: false, pedidos: 0, convivencia: NADA, caixas: [], atualizar: () => {} });
 /** Quem vê dados das pessoas ou o dinheiro da igreja: o lembrete das duas etapas é só para eles. */
 const SENSIVEIS = new Set<Funcao>(["presidente", "secretaria_geral", "tesouraria_geral", "secretario", "tesoureiro_congregacao", "tesoureiro"]);
 export const usePendencias = () => useContext(Contexto);
@@ -18,6 +19,7 @@ export function ComPendencias({ children }: { children: ReactNode }) {
   const caminho = useLocation().pathname;
   const [pedidos, setPedidos] = useState(0);
   const [caixas, setCaixas] = useState<CaixaNaLista[]>([]);
+  const [convivencia, setConvivencia] = useState(NADA);
   const [versao, setVersao] = useState(0);
   const [semCopia, setSemCopia] = useState(false);
   useEffect(() => {
@@ -32,25 +34,29 @@ export function ComPendencias({ children }: { children: ReactNode }) {
     const controle = new AbortController();
     // Sem conexão, os números só deixam de aparecer: a página mostra o próprio erro.
     if (cuidaDePessoas) api.pessoas(controle.signal).then((p) => setPedidos(p.filter((x) => x.situacao === "pendente").length), () => {});
+    api.pendencias(controle.signal).then(setConvivencia, () => {});
     if (veCaixas) api.financas(controle.signal).then(setCaixas, () => {});
     return () => controle.abort();
   }, [cuidaDePessoas, veCaixas, caminho, versao]);
   const atualizar = useCallback(() => setVersao((v) => v + 1), []);
-  return <Contexto value={{ semCopia, semEtapas, pedidos, caixas, atualizar }}>{children}</Contexto>;
+  return <Contexto value={{ semCopia, semEtapas, pedidos, convivencia, caixas, atualizar }}>{children}</Contexto>;
 }
 
 const vencidasDo = (c: CaixaNaLista) => (c.papel === "tesoureiro" ? c.contas_vencidas : 0);
-export function contar({ pedidos, caixas }: Pick<Estado, "pedidos" | "caixas">) {
-  return { pedidos, financas: caixas.reduce((t, c) => t + Number(c.pode_aprovar) + c.contas_a_decidir + vencidasDo(c), 0) };
+export function contar({ pedidos, caixas, convivencia }: Pick<Estado, "pedidos" | "caixas" | "convivencia">) {
+  return { pedidos, ...convivencia, financas: caixas.reduce((t, c) => t + Number(c.pode_aprovar) + c.contas_a_decidir + vencidasDo(c), 0) };
 }
 
 /** No Início: só aparece quando há algo esperando. */
 export function PrecisaDeVoce() {
-  const { semCopia, semEtapas, pedidos, caixas } = usePendencias();
+  const { semCopia, semEtapas, pedidos, convivencia: { visitantes, oracoes, escalas }, caixas } = usePendencias();
   const linhas: { chave: string; para: string; texto: string; onde: string }[] = [];
   if (semCopia) linhas.push({ chave: "copia", para: "/administracao/igreja", texto: "Cópia de segurança atrasada", onde: "Dados da igreja" });
   if (semEtapas) linhas.push({ chave: "etapas", para: "/conta/seguranca", texto: "Proteja a sua conta com duas etapas", onde: "Segurança da conta" });
   if (pedidos) linhas.push({ chave: "pedidos", para: "/pessoas/pedidos", texto: pedidos === 1 ? "1 pedido de entrada" : `${pedidos} pedidos de entrada`, onde: "Secretaria" });
+  if (escalas) linhas.push({ chave: "escalas", para: "/escalas", texto: escalas === 1 ? "Você foi escalado: confirme se pode" : `Você está em ${escalas} escalas: confirme se pode`, onde: "Escalas" });
+  if (visitantes) linhas.push({ chave: "visitantes", para: "/visitantes", texto: visitantes === 1 ? "1 visitante esperando um contato" : `${visitantes} visitantes esperando um contato`, onde: "Secretaria" });
+  if (oracoes) linhas.push({ chave: "oracoes", para: "/oracao?aba=equipe", texto: oracoes === 1 ? "1 pedido de oração reservado, ainda sem ninguém orando" : `${oracoes} pedidos de oração reservados, ainda sem ninguém orando`, onde: "Pedidos de oração" });
   for (const c of caixas) {
     const onde = `${c.departamento} · ${c.congregacao}`;
     if (c.pode_aprovar) linhas.push({ chave: `${c.id}f`, para: `/financas/${c.id}?mes=${c.aguardando}`, texto: "Fechamento do mês para aprovar", onde });

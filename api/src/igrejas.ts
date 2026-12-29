@@ -2,6 +2,7 @@ import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { criarLinkDeSenha } from "./contas.js";
 import { desligarDuasEtapas } from "./duasEtapas.js";
+import { tirarDasProximasEscalas } from "./escalas.js";
 import { ErroHttp } from "./erros.js";
 import { temLancamentos } from "./financas.js";
 import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
@@ -366,6 +367,8 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
             WHERE usuario_id = $1`,
           [id, mudanca.cargo ?? null, mudanca.situacao ?? null, mudanca.congregacao_id ?? null, mudanca.motivo_saida ?? null],
         );
+        const mudouDeLugar = mudanca.congregacao_id && mudanca.congregacao_id !== alvo.congregacao_id;
+        if (mudouDeLugar || (mudanca.situacao && mudanca.situacao !== "ativo")) await tirarDasProximasEscalas(tx, id);
         if (mudanca.cargo && mudanca.cargo !== alvo.cargo) await registrar(tx, "cargo", id, { de: alvo.cargo, para: mudanca.cargo });
         if (mudanca.situacao && mudanca.situacao !== alvo.situacao) {
           await registrar(tx, "situacao", id, { de: alvo.situacao, para: mudanca.situacao, motivo: mudanca.motivo_saida ?? null });

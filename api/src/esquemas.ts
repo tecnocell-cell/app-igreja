@@ -46,7 +46,7 @@ export const corMarcacao = z.strictObject({ cor: z.enum(["amarelo", "verde", "ro
 export const email = z.string().trim().toLowerCase().max(254).pipe(z.email("E-mail inválido"));
 const senhaNova = z.string().min(8, "A senha precisa ter pelo menos 8 caracteres").max(200);
 const senhaAtual = z.string().min(1, "Informe a senha").max(200);
-function fusoValido(fuso: string) {
+export function fusoValido(fuso: string) {
   try {
     new Intl.DateTimeFormat("pt-BR", { timeZone: fuso });
     return true;
@@ -63,7 +63,7 @@ export const FORMAS_DE_RECEPCAO = ["batismo", "carta", "aclamacao", "outro"] as 
 export const MOTIVOS_DE_SAIDA = ["transferido", "desligado", "falecido", "a_pedido", "outro"] as const;
 const so = (v: string) => v.replace(/\D/g, "");
 /** DDD e número, com ou sem o 55 do Brasil; guardado só com os dígitos. */
-const celular = z
+export const celular = z
   .string()
   .max(30)
   .transform((v) => so(v).replace(/^55(?=\d{10,11}$)/, ""))

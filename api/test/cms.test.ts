@@ -66,18 +66,18 @@ test("endereço a partir do título", () => {
 
 test("o site já nasce pronto com a igreja, sem ninguém abrir o painel, e uma vez só", async () => {
   assert.deepEqual((await visitante("/site/inicio")).corpo.blocos.map((b: { tipo: string }) => b.tipo),
-    ["capa", "horarios", "imagem_texto", "cartoes", "eventos", "cartoes", "versiculo", "noticias", "contato"]);
+    ["capa", "horarios", "imagem_texto", "cartoes", "eventos", "cartoes", "versiculo", "noticias", "chamada", "contato"]);
   // Duas telas abertas juntas não criam nada em dobro.
   const [{ corpo: lista }] = await Promise.all([chamar("GET", "/igreja/paginas"), chamar("GET", "/igreja/paginas")]);
   type Linha = { id: string; tipo: string; slug: string; no_ar: boolean };
   assert.deepEqual(lista.map((p: Linha) => [p.slug, p.no_ar]), [
-    ["", true], ["quem-somos", true], ["ministerios", true], ["sua-primeira-visita", true], ["lideranca", true], ["contribua", true], ["fotos", false], ["nosso-site-esta-no-ar", true],
+    ["", true], ["quem-somos", true], ["ministerios", true], ["sua-primeira-visita", true], ["lideranca", true], ["contribua", true], ["visitante", true], ["oracao", true], ["fotos", false], ["nosso-site-esta-no-ar", true],
   ]);
   const fotos = (await chamar("GET", "/igreja/imagens")).corpo;
   assert.equal(fotos.length, FOTOS_PRONTAS.length);
   const site = (await visitante("/site")).corpo;
   assert.deepEqual(site.menu.map((m: Linha) => m.slug), ["quem-somos", "ministerios", "sua-primeira-visita", "lideranca", "contribua"]);
-  assert.deepEqual(site.no_ar.toSorted(), ["contribua", "lideranca", "ministerios", "quem-somos", "sua-primeira-visita"]);
+  assert.deepEqual(site.no_ar.toSorted(), ["contribua", "lideranca", "ministerios", "oracao", "quem-somos", "sua-primeira-visita", "visitante"]);
   assert.ok((await visitante("/site/paginas/ministerios")).corpo.blocos[0].itens.some((c: { titulo: string }) => c.titulo === "Missões"));
   // Pedir de novo só repõe o que falta e não mexe no que a igreja escreveu.
   const { rascunho } = (await chamar("GET", `/igreja/paginas/${lista[1].id}`)).corpo;
@@ -86,8 +86,18 @@ test("o site já nasce pronto com a igreja, sem ninguém abrir o painel, e uma v
   assert.equal((await chamar("POST", "/igreja/paginas/prontas", {})).status, 204);
   assert.equal((await visitante("/site/paginas/quem-somos")).corpo.resumo, "Nosso texto");
   assert.equal((await visitante("/site/paginas/ministerios")).status, 200);
-  assert.equal((await chamar("GET", "/igreja/paginas")).corpo.length, 8);
+  assert.equal((await chamar("GET", "/igreja/paginas")).corpo.length, 10);
   assert.equal((await chamar("GET", "/igreja/imagens")).corpo.length, FOTOS_PRONTAS.length);
+});
+
+test("as páginas que nasceram depois chegam a quem já tinha o site pronto, uma vez só", async () => {
+  const paginas = async () => (await chamar("GET", "/igreja/paginas")).corpo as { id: string; slug: string }[];
+  for (const p of await paginas()) if (["visitante", "oracao", "fotos"].includes(p.slug)) await chamar("DELETE", `/igreja/paginas/${p.id}`);
+  await db.query("UPDATE igrejas SET site_versao = 5");
+  await prepararSites(db, pasta);
+  const slugs = (await paginas()).map((p) => p.slug);
+  assert.ok(slugs.includes("visitante") && slugs.includes("oracao") && !slugs.includes("fotos"), "a que a igreja apagou não volta");
+  await chamar("POST", "/igreja/paginas/prontas", {});
 });
 
 test("quando o site pronto muda, só as páginas que ninguém editou recebem o desenho novo", async () => {
