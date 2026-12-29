@@ -216,7 +216,7 @@ export function criarRepositorio(db: Db, usuarioId: string) {
     },
 
     /** Grava a pregação importada inteira, ou nada. */
-    async importarMensagem({ topicos, ...campos }: Importada, slides: RascunhoDeSlide[], texto_original: string) {
+    async importarMensagem({ topicos, ...campos }: Importada & { duracao_minutos?: number; esboco?: string }, slides: RascunhoDeSlide[], texto_original: string) {
       const id = await db.tx(async (tx) => {
         const nova = insercao("mensagens", { ...campos, texto_original, usuario_id: usuarioId }, "id");
         const [{ id } = { id: "" }] = await tx.query<{ id: string }>(nova.sql, nova.valores);
@@ -229,6 +229,14 @@ export function criarRepositorio(db: Db, usuarioId: string) {
         return id;
       });
       return this.obterMensagem(id);
+    },
+
+    /** As mensagens que nasceram de esboços da coleção particular. */
+    esbocosUsados() {
+      return db.query<{ esboco: string; id: string; titulo: string }>(
+        "SELECT esboco, id, titulo FROM mensagens WHERE usuario_id = $1 AND esboco IS NOT NULL ORDER BY criado_em",
+        [usuarioId],
+      );
     },
 
     async editarMensagem(id: string, campos: Campos) {

@@ -209,6 +209,8 @@ const camposSlide = {
 };
 /** Já reduzida no aparelho. */
 export const imagemDoSlide = z.strictObject({ dados: z.string().max(900_000, "A imagem ficou grande demais").regex(/^[A-Za-z0-9+/=]+$/) });
+/** O número de um esboço da coleção particular. */
+export const numeroDoEsboco = z.string().regex(/^\d{4}$/);
 export const novoSlide = z.strictObject(camposSlide).partial();
 export const edicaoSlide = z.strictObject(camposSlide).partial().refine(naoVazio, semCampos);
 export const pedidoImportacao = z.strictObject({

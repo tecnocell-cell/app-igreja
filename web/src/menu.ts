@@ -33,6 +33,7 @@ const GRUPOS: GrupoDoMenu[] = [
   {
     id: "ensino", titulo: "Pregação e ensino", icone: "escola", itens: [
       { para: "/mensagens", nome: "Mensagens", icone: "lista", pode: prepara },
+      { para: "/pulpito", nome: "Púlpito Pronto", icone: "pulpito", pode: (a) => a.pulpito },
       { para: "/escola", nome: "Escola Bíblica", icone: "escola", pode: prepara },
       { para: "/agenda", nome: "Minha agenda", icone: "agenda", pode: prepara },
       // O endereço abre para qualquer pessoa que entrou: quem cuida do projetor pode não pregar.

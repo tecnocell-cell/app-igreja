@@ -13,6 +13,8 @@ export function acessoDe(conta: Conta) {
   const dirige = (c: string) => presidente || tem("dirigente", c);
   return {
     presidente,
+    /** A coleção particular de esboços: vem da conta, e não da função. */
+    pulpito: Boolean(conta.pulpito),
     cadastroGeral,
     dirige,
     cuidaCadastro: (c: string) => cadastroGeral || dirige(c) || tem("secretario", c),

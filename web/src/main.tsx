@@ -11,6 +11,7 @@ import { Agenda } from "./Agenda";
 import { Casca, SoComAcesso } from "./Casca";
 import { ExigeConta } from "./Conta";
 import { EditorMensagem } from "./EditorMensagem";
+import { TelaChamado, TelaEsboco, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
 import { EditorSlides } from "./EditorSlides";
 import { Escola, TelaRevista } from "./Escola";
 import { TelaLicaoDaSemana } from "./LicaoDaSemana";
@@ -78,6 +79,11 @@ function RotaAprofundar() {
   return <TelaAprofundar key={id} id={id!} />;
 }
 
+function RotaEsboco() {
+  const { n } = useParams();
+  return <TelaEsboco key={n} n={n!} />;
+}
+
 function RotaRevista() {
   const { id } = useParams();
   return <TelaRevista key={id} id={id!} />;
@@ -107,6 +113,10 @@ function AppComConta() {
         <Route element={<Casca />}>
           <Route path="/" element={<Inicio />} />
           <Route path="/mensagens" element={<ListaMensagens />} />
+          <Route path="/pulpito" element={<TelaPulpito />} />
+          <Route path="/pulpito/plano" element={<TelaPlanoDoPulpito />} />
+          <Route path="/pulpito/chamado" element={<TelaChamado />} />
+          <Route path="/pulpito/esboco/:n" element={<RotaEsboco />} />
           <Route path="/biblia" element={<RotaBiblia />} />
           <Route path="/panorama" element={<Panorama />} />
           <Route path="/panorama/mapas" element={<TelaMapas />} />

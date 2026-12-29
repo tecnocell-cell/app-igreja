@@ -45,6 +45,7 @@ const desenhos = {
   computador: "M3 5h18v11H3zM9 20h6M12 16v4",
   celular: "M7 3h10v18H7zM11 18h2",
   copiar: "M8 8h12v12H8zM16 8V4H4v12h4",
+  pulpito: "M5 5h14l-2 8H7zM12 13v7M8 20h8M12 7v4M10.500 8.500h3",
   hinos: "M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v14M16.5 7.5v6M16.5 7.5l2.5 1M16.5 13.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z",
 };
 

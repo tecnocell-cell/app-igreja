@@ -1,0 +1,104 @@
+import { api } from "./api";
+import { semAcento } from "./historico";
+import { local } from "./local";
+import { separarPassagens } from "./referencias";
+
+/** Coleção particular de esboços. O conteúdo vem do servidor, só para a conta do dono. */
+export interface Esboco {
+  n: string;
+  vol: number;
+  sub: string;
+  titulo: string;
+  ref: string;
+  tempo: string;
+  formato: string;
+  contexto: string;
+  introducao: string;
+  pontos: { titulo: string; ref: string; texto: string }[];
+  frase: string;
+  aplicacao: string[];
+  perguntas?: string[];
+  atividade?: string[];
+  apelo: string;
+  oracao: string;
+}
+export interface Volume { n: number; nome: string; subs: string[]; ocasiao: string }
+export interface SemanaDoPlano { semana: number; data: string; ocasiao: string; domingo: string; celula: string; ebd: string }
+export interface Roteiro {
+  volumes: number[];
+  titulo: string;
+  intro: string;
+  passos: { titulo: string; tempo: string; texto: string }[];
+  cuidados: string[];
+}
+export interface ColecaoDeEsbocos {
+  volumes: Volume[];
+  esbocos: Esboco[];
+  plano: { ano: number; meses: { mes: number; serie: string; texto: string }[]; semanas: SemanaDoPlano[] };
+  roteiros: Roteiro[];
+}
+export interface EsbocoUsado { esboco: string; id: string; titulo: string }
+
+let aberta: { versao: string; dados: Promise<ColecaoDeEsbocos> } | undefined;
+/** Baixa uma vez e guarda no aparelho, para abrir sem internet. A cópia sai quando a conta sai. */
+export function abrirColecao(versao: string): Promise<ColecaoDeEsbocos> {
+  if (aberta?.versao !== versao) {
+    const dados = (async () => {
+      const guardada = await local.lerValor<{ versao: string; dados: ColecaoDeEsbocos }>("pulpito");
+      if (guardada?.versao === versao) return guardada.dados;
+      const nova = await api.pulpito();
+      await local.guardarValor("pulpito", { versao, dados: nova });
+      return nova;
+    })();
+    aberta = { versao, dados };
+    dados.catch(() => (aberta = undefined));
+  }
+  return aberta!.dados;
+}
+
+/** A coleção escreve Cantares e Salmo; a Bíblia do app, Cânticos e Salmos. As formas têm de se achar. */
+const nomes = (s: string) => semAcento(s).replace(/\bcantares\b/g, "canticos").replace(/\bsalmos\b/g, "salmo");
+type Preparado = { e: Esboco; titulo: string; tema: string; refs: string; corpo: string };
+const preparados = new WeakMap<Esboco[], Preparado[]>();
+function preparar(esbocos: Esboco[]) {
+  let lista = preparados.get(esbocos);
+  if (!lista) {
+    lista = esbocos.map((e) => ({
+      e,
+      titulo: ` ${nomes(e.titulo)}`,
+      tema: ` ${nomes(e.sub)} ${nomes(e.ref)}`,
+      refs: ` ${nomes(e.pontos.map((p) => `${p.titulo} ${p.ref}`).join(" "))}`,
+      corpo: ` ${nomes([e.contexto, e.introducao, ...e.pontos.map((p) => p.texto), e.frase, ...e.aplicacao, e.apelo, e.oracao, ...(e.perguntas ?? []), ...(e.atividade ?? [])].join(" ")).replace(/[^\p{L}\p{N}]+/gu, " ")}`,
+    }));
+    preparados.set(esbocos, lista);
+  }
+  return lista;
+}
+
+/** Por número, passagem ("Jo 3.16"), título, tema ou palavras do texto. O que bate no título vem primeiro. */
+export function buscarEsbocos(esbocos: Esboco[], busca: string): Esboco[] {
+  const pedido = busca.trim();
+  if (!pedido) return esbocos;
+  if (/^\d{1,4}$/.test(pedido)) return esbocos.filter((e) => Number(e.n) === Number(pedido));
+  const [passagem, resto] = separarPassagens(pedido.replace(/^\p{L}/u, (l) => l.toUpperCase()).replace(/^(\d\s*)(\p{L})/u, (_, n: string, l: string) => n + l.toUpperCase()));
+  if (passagem?.referencia && !resto) {
+    const alvo = nomes(passagem.referencia).replace(/-.*/, "");
+    // "João 3" acha João 3:16, e não João 30; "João 3:1" não acha João 3:16.
+    const achou = (ref: string) => new RegExp(`^${alvo}(?!\\d)`).test(nomes(ref));
+    return [...esbocos.filter((e) => achou(e.ref)), ...esbocos.filter((e) => !achou(e.ref) && e.pontos.some((p) => achou(p.ref)))];
+  }
+  const termos = nomes(pedido).split(/[^\p{L}\p{N}:]+/u).filter(Boolean);
+  if (!termos.length) return [];
+  const contem = (texto: string) => termos.every((t) => texto.includes(` ${t}`));
+  return preparar(esbocos)
+    .map((p) => ({
+      e: p.e,
+      peso: contem(p.titulo) ? 4 : contem(p.titulo + p.tema) ? 3 : contem(p.titulo + p.tema + p.refs) ? 2 : contem(p.titulo + p.tema + p.refs + p.corpo) ? 1 : 0,
+    }))
+    .filter((p) => p.peso)
+    .sort((a, b) => b.peso - a.peso)
+    .map((p) => p.e);
+}
+
+/** O domingo de hoje ou o próximo; antes do plano começar, o primeiro. */
+export const semanaAtual = (semanas: SemanaDoPlano[], hoje: string) => semanas.find((s) => s.data >= hoje);

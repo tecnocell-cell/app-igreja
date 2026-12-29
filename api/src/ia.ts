@@ -49,7 +49,7 @@ export interface Apoio {
 export type Apoiador = (material: MaterialDaLicao) => Promise<Apoio>;
 
 /** Sem IA: uma capa e um slide por tópico, com o que já está escrito. */
-const CENARIOS_ESCUROS: Fundo[] = ["mata", "noite", "alvorada", "mar", "pedra", "vinho"];
+export const CENARIOS_ESCUROS: Fundo[] = ["mata", "noite", "alvorada", "mar", "pedra", "vinho"];
 
 export function slidesDosTopicos(mensagem: Pick<MensagemCompleta, "titulo" | "texto_base"> & { topicos: ItemDeTopico[] }): RascunhoDeSlide[] {
   // Um cenário só por mensagem, mas não o mesmo em todas, para cada uma ser reconhecida na lista.

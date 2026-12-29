@@ -432,6 +432,14 @@ O material foi comprado pela igreja e **não vai para o repositório**. Fica em 
 `mapas.json` com o texto, uma figura por livro e `mapas.pdf`, o original. O servidor só entrega a quem entrou e foi aprovado, em
 `/api/mapas/`. Sem a pasta, o app funciona igual, sem os mapas. Em outro servidor, copie a pasta à mão.
 
+### Púlpito Pronto
+
+Coleção particular de esboços, em `/pulpito`. Fica em `api/material/pulpito/pulpito.json`, **fora do repositório**, e abre só para a conta
+cujo e-mail está em `PULPITO_DONO`, no `.env` do servidor. É a conta que decide, e não a função: para os outros, inclusive o presidente,
+o menu não aparece e a API responde 404. Sem o arquivo ou sem o e-mail, a coleção não existe para ninguém. O aparelho guarda uma cópia
+para abrir sem internet, que sai junto com a conta. "Usar este esboço" (`api/src/pulpito.ts`) cria uma mensagem comum, com o texto como
+está, e anota em `mensagens.esboco` de onde ela veio. Os testes usam texto inventado: nunca copie esboços para o repositório.
+
 ### Estudo aprofundado
 
 Cinco páginas por livro, em `/panorama/aprofundar/GEN`, com o convite no fim do mapa do livro. O texto é próprio do app e vai no

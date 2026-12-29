@@ -48,6 +48,7 @@ if (existsSync(pastaWeb)) await prepararSites(db, pastaWeb).catch((erro: Error) 
 const app = criarApp(db, {
   pastaWeb,
   pastaMaterial: process.env.PASTA_MATERIAL ?? fileURLToPath(new URL("../material", import.meta.url)),
+  donoDoPulpito: process.env.PULPITO_DONO,
   codigoDeInstalacao,
   cookieSeguro: process.env.NODE_ENV === "production",
   proxies: Number(process.env.PROXIES ?? 0),

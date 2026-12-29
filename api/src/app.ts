@@ -24,6 +24,7 @@ import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Lembretes } from "./lembretes.js";
 import { Limite } from "./limite.js";
 import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
+import { abrirPulpito, mensagemDoEsboco } from "./pulpito.js";
 import { criarRepositorio, lerImagemDoSlide } from "./repositorio.js";
 import { escrever, Transmissao } from "./transmissao.js";
 
@@ -31,6 +32,8 @@ export interface Opcoes {
   pastaWeb?: string;
   /** Material comprado, que não vai para o repositório. Só abre para quem entrou. */
   pastaMaterial?: string;
+  /** E-mail da conta que abre a coleção particular de esboços (material/pulpito). */
+  donoDoPulpito?: string;
   /** O que a primeira conta, a da presidência, precisa informar. */
   codigoDeInstalacao?: string;
   /** Só envia o cookie de login por HTTPS. */
@@ -58,7 +61,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, pastaMaterial, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, pastaMaterial, donoDoPulpito, codigoDeInstalacao, cookieSeguro = false, proxies = 0, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -84,6 +87,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   const transmissao: Transmissao = new Transmissao((id) =>
     transmissao.enviar(id, "controle", "telas", { telas: transmissao.telas(id) }),
   );
+
+  const pulpito = abrirPulpito(pastaMaterial, donoDoPulpito);
+  /** Só a conta do dono fica sabendo que a coleção existe. */
+  const paraTela = (conta: Conta) => (pulpito?.ehDono(conta) ? { ...conta, pulpito: pulpito.versao } : conta);
 
   const contaDe = (res: Response) => res.locals.conta as Conta;
   const repoDe = (res: Response) => criarRepositorio(db, contaDe(res).id);
@@ -144,7 +151,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const token = tokenDe(req);
     const sessao = token ? await contas.daSessao(token) : undefined;
     if (sessao?.renovada) enviarCookie(res, token!);
-    res.json({ conta: sessao?.conta ?? null, ...(await contas.situacao()) });
+    res.json({ conta: sessao ? paraTela(sessao.conta) : null, ...(await contas.situacao()) });
   });
   // Público: o site da igreja. Quem entrou vê o da sua igreja; visitantes, o da primeira deste servidor.
   const igrejaDaVisita = async (req: Request) => {
@@ -195,7 +202,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     // Igreja nova: o site já fica pronto. Se falhar, a conta vale do mesmo jeito, e o painel cria depois.
     if (pastaWeb && dados.igreja) await prepararSites(db, pastaWeb).catch((erro: Error) => console.error("Site pronto:", erro.message));
     enviarCookie(res, token);
-    res.status(201).json(conta);
+    res.status(201).json(paraTela(conta));
   });
   // Público: o código diz em que congregação a pessoa vai entrar e mostra o termo, antes de criar a conta.
   api.post("/conta/convite", async (req, res) => {
@@ -211,7 +218,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const { conta, token } = await contas.entrar(dados);
     limiteConta.zerar(chave);
     enviarCookie(res, token);
-    res.json(conta);
+    res.json(paraTela(conta));
   });
   api.post("/conta/sair", async (req, res) => {
     const token = tokenDe(req);
@@ -316,6 +323,26 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     api.use("/mapas", material("mapas"));
     api.use("/panorama-pdf", material("panorama"));
   }
+
+  api.use("/pulpito", (_req, res, next) => {
+    if (!pulpito?.ehDono(contaDe(res))) throw new ErroHttp(404, "Rota não encontrada");
+    next();
+  });
+  api.get("/pulpito", (req, res) => {
+    // Sem cópia no navegador: a que vale é a do app, que sai do aparelho junto com a conta.
+    res.set({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store", Vary: "Accept-Encoding" });
+    if (req.acceptsEncodings("gzip")) res.set("Content-Encoding", "gzip").end(pulpito!.comprimido);
+    else res.end(pulpito!.texto);
+  });
+  api.get("/pulpito/usados", async (_req, res) => void res.json(await repoDe(res).esbocosUsados()));
+  api.post("/pulpito/:n/usar", async (req, res) => {
+    const { id, vinculo } = contaDe(res);
+    if (!acessoDe(id, vinculo!).prepara) throw new ErroHttp(403, "Esta parte é para pregadores e professores.");
+    const esboco = pulpito!.porNumero.get(esquemas.numeroDoEsboco.parse(req.params.n));
+    if (!esboco) throw new ErroHttp(404, "Esboço não encontrado.");
+    const { mensagem, slides } = mensagemDoEsboco(esboco);
+    res.status(201).json(await repoDe(res).importarMensagem(mensagem, slides, ""));
+  });
 
   // O telão é de quem já entrou, com qualquer função: o código dá acesso ao identificador da projeção, que só serve para ver os slides.
   const projecaoPublica = async (req: Request) => {

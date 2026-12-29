@@ -1,3 +1,4 @@
+import type { ColecaoDeEsbocos, EsbocoUsado } from "./pulpito";
 export interface Topico {
   id: string;
   mensagem_id: string;
@@ -422,6 +423,8 @@ export interface Conta {
   /** Como aparece para a igreja. Vazio em quem entrou antes de existir. */
   nome: string;
   vinculo: Vinculo | null;
+  /** Só vem para a conta que tem a coleção particular de esboços; é a versão dela. */
+  pulpito?: string;
 }
 export interface SituacaoConta {
   conta: Conta | null;
@@ -829,6 +832,9 @@ export const api = {
   escreverApoio: (id: string) => chamar<Licao>("POST", `/licoes/${id}/apoio`, undefined, { prazo: 260_000 }),
   licoesDaSemana: (signal?: AbortSignal) => chamar<RevistaDaClasse[]>("GET", "/licoes-da-semana", undefined, { signal }),
   excluirLicao: (id: string) => chamar<void>("DELETE", `/licoes/${id}`),
+  pulpito: () => chamar<ColecaoDeEsbocos>("GET", "/pulpito", undefined, { prazo: 60_000 }),
+  esbocosUsados: (signal?: AbortSignal) => chamar<EsbocoUsado[]>("GET", "/pulpito/usados", undefined, { signal }),
+  usarEsboco: (n: string) => chamar<MensagemCompleta>("POST", `/pulpito/${n}/usar`),
   recursos: () => chamar<Recursos>("GET", "/recursos"),
   hinarios: (signal?: AbortSignal) => chamar<{ hinarios: Hinario[]; pode_editar: boolean }>("GET", "/hinarios", undefined, { signal }),
   hinario: (id: string, signal?: AbortSignal) => chamar<HinarioCompleto>("GET", `/hinarios/${id}`, undefined, { signal }),
