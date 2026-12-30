@@ -39,6 +39,7 @@ api/  Express 5 + TypeScript
   src/escola.ts     revistas e lições da Escola Bíblica e o cronograma do panorama
   src/ia.ts         rascunho de slides e separação de pregações com a API da Anthropic
   src/importacao.ts   separa um texto pronto em tópicos; funciona sem IA
+  src/familias.ts, documentos.ts, eventos.ts   famílias, documentos numerados e inscrição em eventos; o que entra está em esquemasSecretaria.ts
   src/visitantes.ts, oracao.ts, escalas.ts, presenca.ts   recepção, pedidos de oração, escalas e presença; o que há em comum está em lugares.ts
   src/mural.ts      avisos e agenda da igreja, por congregação e departamento
   src/site.ts       o site público: apresentação, horários, contatos, logotipo, eventos e o título para links compartilhados
@@ -612,6 +613,19 @@ $env:HOST = "0.0.0.0"; npm start
 Descubra o IP deste computador com `ipconfig` e abra `http://IP:3400` nos dois. O Windows pode pedir para liberar o
 Node.js no firewall. Use o IP também neste computador: o QR Code repete o endereço em que o app foi aberto, e `localhost`
 não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apagar sozinha.
+
+## Famílias, documentos e inscrição em eventos
+
+- **Famílias** (`web/src/Familias.tsx`): cada pessoa fica numa só. Crianças entram pelo nome, sem conta. A família muda de
+  congregação quando o último cadastrado muda, e é apagada quando não sobra ninguém com cadastro (o nome da criança não fica).
+- **Documentos** (`web/src/Documentos.tsx`, `FolhaDoDocumento.tsx`): os textos prontos estão em `modelosDeDocumento.ts` e podem ser
+  mudados antes de emitir. O servidor guarda o que saiu impresso e dá o número (`documentos_numeros`), que nunca se repete no ano.
+  Um documento errado é cancelado, não apagado. A foto da carteirinha é escolhida na hora de imprimir e nunca sai do aparelho.
+  As medidas da folha são em `cqw` (largura do papel): a prévia e a impressão são o mesmo desenho. Os versículos são comparados
+  com a Bíblia do app em `web/test/secretaria.test.ts`.
+- **Eventos** (`web/src/Eventos.tsx`): o evento é uma publicação do mural com uma linha em `eventos_inscricao`. As vagas contam pessoas,
+  não inscrições. Quando alguém desiste, quem está na espera entra sozinho (`chamarDaEspera`) e é avisado; o lembrete sai um dia antes.
+  Com `no_site`, a página pública é `/site/eventos/<id>`: ela não mostra quem se inscreveu nem quantos são.
 
 ## Testar o login
 

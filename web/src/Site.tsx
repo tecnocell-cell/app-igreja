@@ -8,6 +8,7 @@ import { BarraDeEdicao } from "./BarraDeEdicao";
 import { colunasAutomaticas, completar, linksDaColuna, menuDoSite } from "./molduraDoSite";
 import { coresDoSite } from "./temas";
 import { TopoDoSite } from "./TopoDoSite";
+import { InscricaoNoSite } from "./InscricaoNoSite";
 
 /* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
 
@@ -207,9 +208,10 @@ export function SiteIgreja() {
     <MolduraDoSite site={site}>
       {parte === "noticias" && !noticia
         ? <ListaDeNoticias />
+        : parte === "eventos" && noticia ? <InscricaoNoSite key={noticia} id={noticia} />
         : <PaginaAberta key={pathname} site={site} tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
     </MolduraDoSite>
-    {site.edita && <BarraDeEdicao tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} conta={site.conta} />}
+    {site.edita && !(parte === "eventos" && noticia) && <BarraDeEdicao tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} conta={site.conta} />}
     </>
   );
 }

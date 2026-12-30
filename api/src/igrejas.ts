@@ -4,6 +4,8 @@ import { criarLinkDeSenha } from "./contas.js";
 import { desligarDuasEtapas } from "./duasEtapas.js";
 import { tirarDasProximasEscalas } from "./escalas.js";
 import { ErroHttp } from "./erros.js";
+import { tirarDosProximosEventos } from "./eventos.js";
+import { levarFamilia } from "./familias.js";
 import { temLancamentos } from "./financas.js";
 import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 
@@ -369,6 +371,8 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         );
         const mudouDeLugar = mudanca.congregacao_id && mudanca.congregacao_id !== alvo.congregacao_id;
         if (mudouDeLugar || (mudanca.situacao && mudanca.situacao !== "ativo")) await tirarDasProximasEscalas(tx, id);
+        if (mudanca.situacao && mudanca.situacao !== "ativo") await tirarDosProximosEventos(tx, id);
+        if (mudouDeLugar) await levarFamilia(tx, id, mudanca.congregacao_id!);
         if (mudanca.cargo && mudanca.cargo !== alvo.cargo) await registrar(tx, "cargo", id, { de: alvo.cargo, para: mudanca.cargo });
         if (mudanca.situacao && mudanca.situacao !== alvo.situacao) {
           await registrar(tx, "situacao", id, { de: alvo.situacao, para: mudanca.situacao, motivo: mudanca.motivo_saida ?? null });

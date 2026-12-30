@@ -34,6 +34,9 @@ import { TelaSeguranca } from "./Seguranca";
 import { TelaVisitantes } from "./Visitantes";
 import { TelaOracao } from "./Oracao";
 import { TelaEscalas } from "./Escalas";
+import { TelaDocumentos, TelaFolhas, TelaNovoDocumento } from "./Documentos";
+import { TelaEvento, TelaEventos } from "./Eventos";
+import { TelaFamilias } from "./Familias";
 import { TelaPresenca, TelaReuniao } from "./Presenca";
 
 function RotaEditor() {
@@ -92,6 +95,16 @@ function RotaReuniao() {
   return <TelaReuniao key={id} id={id!} />;
 }
 
+function RotaEvento() {
+  const { id } = useParams();
+  return <TelaEvento key={id} id={id!} />;
+}
+
+function RotaNovoDocumento() {
+  const { tipo } = useParams();
+  return <TelaNovoDocumento key={tipo} tipo={tipo!} />;
+}
+
 function RotaEditorPagina() {
   const { id } = useParams();
   return <EditorPagina key={id} id={id!} />;
@@ -134,6 +147,12 @@ export default function AppComConta() {
           <Route path="/hinos/:hinario" element={<TelaHinario />} />
           <Route path="/hinos/:hinario/:hino" element={<TelaHino />} />
           <Route path="/mural" element={<TelaMural />} />
+          <Route path="/eventos" element={<TelaEventos />} />
+          <Route path="/eventos/:id" element={<RotaEvento />} />
+          <Route path="/familias" element={<TelaFamilias />} />
+          <Route path="/documentos" element={<TelaDocumentos />} />
+          <Route path="/documentos/imprimir" element={<TelaFolhas />} />
+          <Route path="/documentos/novo/:tipo" element={<RotaNovoDocumento />} />
           <Route path="/oracao" element={<TelaOracao />} />
           <Route path="/escalas" element={<TelaEscalas />} />
           <Route path="/visitantes" element={<TelaVisitantes />} />

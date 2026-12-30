@@ -20,9 +20,9 @@ const pessoa = (funcoes: Funcao[], departamentos: object[] = []) =>
   } as unknown as Conta);
 
 const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
-const IGREJA = ["/mural", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
+const IGREJA = ["/mural", "/eventos", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
-const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/visitantes", "/presenca", "/pessoas/relatorios"];
+const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/familias", "/visitantes", "/presenca", "/documentos", "/pessoas/relatorios"];
 const SITE = ["site", "site/cabecalho", "site/rodape", "site/noticias", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
 const ADMINISTRACAO = ["congregacoes", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
 const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;

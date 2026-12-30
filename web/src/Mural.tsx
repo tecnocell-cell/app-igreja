@@ -4,6 +4,7 @@ import { api, textoDoErro, type Departamento, type Escopo, type Publicacao } fro
 import { formatarCelular } from "./Ficha";
 import { Secao, Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
+import { CamposDaInscricao, lerRegras, regrasEmBranco } from "./CamposDaInscricao";
 import { useConta } from "./Conta";
 import { Confirmar } from "./Igreja";
 
@@ -99,9 +100,10 @@ function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; 
       )}
       <h3>{p.titulo}</h3>
       {p.texto && !resumo && <p className="mural-texto">{p.texto}</p>}
+      {p.inscricao && <Link className="botao" to={`/eventos/${p.id}`}>{p.pode_apagar && !resumo ? "Ver as inscrições" : "Inscrever-se"}</Link>}
       <p className="discreto miudo">{[p.onde, p.autor].filter(Boolean).join(" · ")}</p>
       {p.pode_apagar && !resumo && (
-        <Confirmar rotulo="Apagar" pergunta={`Apagar "${p.titulo}"? Ninguém mais vai ver.`} aoConfirmar={aoApagar} />
+        <Confirmar rotulo="Apagar" pergunta={p.inscricao ? `Apagar "${p.titulo}"? A lista de inscritos é apagada junto, e não dá para desfazer.` : `Apagar "${p.titulo}"? Ninguém mais vai ver.`} aoConfirmar={aoApagar} />
       )}
     </li>
   );
@@ -110,14 +112,16 @@ function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; 
 /** Data e hora do campo do navegador, no fuso do aparelho. */
 const paraIso = (local: string) => new Date(local).toISOString();
 
-function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
+export function NovaPublicacao({ escopos, departamento, soEvento = false, aoFechar, aoPublicar }: {
   escopos: Escopo[];
   departamento?: string;
+  /** Na página de eventos: já começa como evento com inscrição. */
+  soEvento?: boolean;
   aoFechar: () => void;
-  aoPublicar: () => void;
+  aoPublicar: (id: string) => void;
 }) {
   const opcoes = departamento ? escopos.filter((e) => e.departamento_id === departamento) : escopos;
-  const [tipo, setTipo] = useState<"aviso" | "evento">("aviso");
+  const [tipo, setTipo] = useState<"aviso" | "evento">(soEvento ? "evento" : "aviso");
   const [onde, setOnde] = useState(0);
   const [titulo, setTitulo] = useState("");
   const [texto, setTexto] = useState("");
@@ -125,6 +129,8 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
   const [local, setLocal] = useState("");
   const [fixado, setFixado] = useState(false);
   const [publica, setPublica] = useState(false);
+  const [comInscricao, setComInscricao] = useState(soEvento);
+  const [regras, setRegras] = useState(regrasEmBranco);
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const escopo = opcoes[onde] ?? opcoes[0];
@@ -135,7 +141,7 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
     setEnviando(true);
     setErro("");
     try {
-      await api.publicar({
+      const { id } = await api.publicar({
         tipo,
         titulo,
         texto,
@@ -143,11 +149,12 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
         local: tipo === "evento" ? local : "",
         fixado: tipo === "aviso" && fixado,
         publica: tipo === "evento" && publica,
+        inscricao: tipo === "evento" && comInscricao ? lerRegras({ ...regras, no_site: regras.no_site && publica }) : null,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
         congregacao_id: escopo.congregacao_id,
         departamento_id: escopo.departamento_id,
       });
-      aoPublicar();
+      aoPublicar(id);
     } catch (e) {
       setErro(textoDoErro(e));
       setEnviando(false);
@@ -155,14 +162,14 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
   }
 
   return (
-    <Dialogo rotulo="Publicar" aoFechar={aoFechar}>
-      <h2>Publicar</h2>
+    <Dialogo rotulo={soEvento ? "Novo evento" : "Publicar"} aoFechar={aoFechar}>
+      <h2>{soEvento ? "Novo evento" : "Publicar"}</h2>
       <form className="formulario" onSubmit={(e) => void enviar(e)}>
-        <fieldset className="escolha-tipo">
+        {!soEvento && <fieldset className="escolha-tipo">
           <legend>O que é</legend>
           <label><input type="radio" name="tipo" checked={tipo === "aviso"} onChange={() => setTipo("aviso")} /> Aviso</label>
           <label><input type="radio" name="tipo" checked={tipo === "evento"} onChange={() => setTipo("evento")} /> Evento com data</label>
-        </fieldset>
+        </fieldset>}
         {opcoes.length > 1 && (
           <div>
             <label htmlFor="pub-onde">Para quem</label>
@@ -202,6 +209,12 @@ function NovaPublicacao({ escopos, departamento, aoFechar, aoPublicar }: {
             <input type="checkbox" checked={publica} onChange={(e) => setPublica(e.target.checked)} /> Mostrar também no site, para visitantes
           </label>
         )}
+        {tipo === "evento" && !soEvento && (
+          <label className="marcar">
+            <input type="checkbox" checked={comInscricao} onChange={(e) => setComInscricao(e.target.checked)} /> As pessoas precisam se inscrever
+          </label>
+        )}
+        {tipo === "evento" && comInscricao && <CamposDaInscricao r={regras} mudar={(m) => setRegras({ ...regras, ...m })} noSite={publica} />}
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes">
           <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>

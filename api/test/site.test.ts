@@ -93,7 +93,8 @@ test("só os eventos marcados para o site aparecem para visitantes", async () =>
   assert.equal((await chamar("POST", "/mural", { tipo: "aviso", titulo: "x", publica: true, congregacao_id: null, departamento_id: null })).status, 400);
   const site = (await chamar("GET", "/site", undefined, "")).corpo;
   assert.deepEqual(site.eventos.map((e: { titulo: string }) => e.titulo), ["Conferência"]);
-  assert.equal(Object.keys(site.eventos[0]).sort().join(), "inicio,local,onde,texto,titulo");
+  assert.equal(Object.keys(site.eventos[0]).sort().join(), "inicio,inscricao,local,onde,texto,titulo");
+  assert.equal(site.eventos[0].inscricao, null, "sem inscrição pelo site, nem o id aparece");
   const doMembro = (await chamar("GET", "/mural", undefined, membro)).corpo.publicacoes;
   assert.deepEqual(doMembro.map((p: { titulo: string; publica: boolean }) => `${p.titulo}:${p.publica}`).sort(), ["Conferência:true", "Reunião interna:false"]);
 });

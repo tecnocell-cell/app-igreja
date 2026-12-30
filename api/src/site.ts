@@ -22,6 +22,8 @@ export interface DadosSite {
   email: string;
 }
 export interface EventoPublico {
+  /** Só vem quando dá para se inscrever pelo site. */
+  inscricao: string | null;
   titulo: string;
   texto: string;
   inicio: string;
@@ -57,8 +59,9 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
   );
   if (!ig) return undefined;
   const eventos = await db.query<EventoPublico>(
-    `SELECT p.titulo, p.texto, p.inicio, p.local, coalesce(c.nome, '') AS onde
-       FROM publicacoes p LEFT JOIN congregacoes c ON c.id = p.congregacao_id
+    `SELECT p.titulo, p.texto, p.inicio, p.local, coalesce(c.nome, '') AS onde,
+            CASE WHEN e.no_site AND NOT e.encerrada AND p.inicio > now() AND (e.ate IS NULL OR e.ate > now()) THEN p.id END AS inscricao
+       FROM publicacoes p LEFT JOIN congregacoes c ON c.id = p.congregacao_id LEFT JOIN eventos_inscricao e ON e.publicacao_id = p.id
       WHERE p.igreja_id = $1 AND p.publica AND p.tipo = 'evento' AND p.inicio > now() - interval '6 hours'
       ORDER BY p.inicio LIMIT 12`,
     [ig.id],

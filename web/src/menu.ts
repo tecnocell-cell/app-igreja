@@ -43,6 +43,7 @@ const GRUPOS: GrupoDoMenu[] = [
   {
     id: "igreja", titulo: "Minha igreja", icone: "igreja", itens: [
       { para: "/mural", nome: "Avisos e agenda", icone: "conversa" },
+      { para: "/eventos", nome: "Eventos e inscrições", icone: "evento" },
       { para: "/oracao", nome: "Pedidos de oração", icone: "oracao", conta: "oracoes" },
       { para: "/escalas", nome: "Escalas", icone: "escala", conta: "escalas" },
       { para: "/departamentos", nome: "Departamentos", icone: "pessoas" },
@@ -55,8 +56,10 @@ const GRUPOS: GrupoDoMenu[] = [
     id: "secretaria", titulo: "Secretaria", icone: "pessoas", itens: [
       { para: "/pessoas", nome: "Pessoas", icone: "pessoas", pode: cadastro },
       { para: "/pessoas/pedidos", nome: "Pedidos e convites", icone: "email", pode: cadastro, conta: "pedidos" },
+      { para: "/familias", nome: "Famílias", icone: "familia", pode: cadastro },
       { para: "/visitantes", nome: "Visitantes", icone: "visitante", pode: (a) => a.recebe, conta: "visitantes" },
       { para: "/presenca", nome: "Presença", icone: "presenca", pode: (a) => a.marcaPresenca },
+      { para: "/documentos", nome: "Documentos", icone: "documento", pode: cadastro },
       { para: "/pessoas/relatorios", nome: "Listas e aniversários", icone: "lista", pode: cadastro },
     ],
   },

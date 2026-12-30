@@ -24,9 +24,9 @@ export function LinkDoSite({ to, ...resto }: Omit<ComponentProps<typeof Link>, "
 export const horaCurta = (h: string) => h.replace(/^0(\d)/, "$1").replace(/:00$/, "h").replace(":", "h");
 const dia = new Intl.DateTimeFormat("pt-BR", { day: "numeric" });
 const mes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
-const diaPorExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+export const diaPorExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 export const dataLonga = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-const horaDoEvento = (d: Date) => horaCurta(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
+export const horaDoEvento = (d: Date) => horaCurta(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
 /** As imagens da igreja vêm do banco; as que vêm com o app já têm o endereço. */
 export const enderecoDaImagem = (id: string) => (id.startsWith("/") ? id : `/api/site/imagens/${id}`);
 export const videoDoYoutube = (url: string) => /(?:[?&]v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(url)?.[1];
@@ -100,6 +100,7 @@ function Eventos({ site, quantidade }: { site: Site; quantidade: number }) {
               <h3>{e.titulo}</h3>
               <p className="s-quando"><span>{diaPorExtenso.format(d)}</span>, {horaDoEvento(d)}{[e.local, e.onde].filter(Boolean).map((x) => ` · ${x}`)}</p>
               {e.texto && <p className="s-evento-texto">{e.texto}</p>}
+              {e.inscricao && <LinkDoSite to={`/site/eventos/${e.inscricao}`} className="s-botao s-evento-inscricao">Fazer inscrição</LinkDoSite>}
             </div>
           </li>
         );

@@ -2225,3 +2225,149 @@ dialog .formulario p { margin: 0; }
 .chamada-marca .icone { width: 1rem; height: 1rem; stroke-width: 3.5; }
 .chamada [aria-pressed="true"] { border-color: var(--mata); background: color-mix(in srgb, var(--mata) 12%, var(--papel)); font-weight: 700; }
 .chamada [aria-pressed="true"] .chamada-marca { border-color: var(--mata); background: var(--mata); color: var(--sobre-mata); }
+
+/* Famílias */
+.familias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.familias button { display: grid; align-content: start; gap: 0.2rem; width: 100%; height: 100%; padding: 0.9rem 1.1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.familias strong { font: 700 1.125rem/1.3 var(--titulo); }
+.familia-linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 2.75rem; align-items: center; gap: 0.5rem; }
+.familia-fora { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-column: 1 / -1; gap: 0.5rem; margin-bottom: 0.6rem; padding: 0.6rem 0.8rem 0.8rem; border-radius: 10px; background: var(--relevo); }
+.dialogo-acoes.inicio { justify-content: flex-start; }
+.dialogo-acoes.afastadas { justify-content: space-between; margin-top: 1.25rem; }
+@media (max-width: 30rem) {
+  .familia-linha { grid-template-columns: minmax(0, 1fr) 2.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--linha); }
+  .familia-linha > .botao-icone { grid-area: 1 / 2; }
+  .familia-linha > select:nth-of-type(2) { grid-row: 2; }
+  .familia-fora { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Eventos com inscrição */
+.eventos { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.eventos a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem 1.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); color: inherit; text-decoration: none; }
+.eventos h2 { margin: 0; font: 700 1.25rem/1.3 var(--titulo); }
+.eventos p { margin: 0.15rem 0 0; }
+.evento-quando { display: inline-block; color: var(--mata); font-weight: 700; }
+.evento-quando::first-letter { text-transform: uppercase; }
+.evento-situacao { display: grid; justify-items: end; gap: 0.3rem; }
+.evento-situacao .etiqueta { margin: 0; }
+.minha-inscricao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem; border: 2px solid var(--mata); border-radius: 14px; background: var(--papel); }
+.minha-inscricao > form { flex: 1 1 100%; }
+.minha-inscricao h2, .minha-inscricao p { margin: 0; }
+.minha-inscricao.feita { border-color: #2e7d4f; background: color-mix(in srgb, #2e7d4f 10%, var(--papel)); }
+.regras-inscricao { display: grid; gap: 0.9rem; min-width: 0; margin: 0; padding: 1rem; border: 1px solid var(--linha); border-radius: 12px; }
+.regras-inscricao legend { padding: 0 0.4rem; font-weight: 700; }
+.regras-inscricao p { margin: 0; }
+.caixinha { width: 1.5rem; min-height: 0; height: 1.5rem; margin: 0.5rem; accent-color: var(--mata); cursor: pointer; }
+@media (max-width: 40rem) {
+  .eventos a { grid-template-columns: minmax(0, 1fr) auto; }
+  .eventos a > .icone { grid-area: 1 / 2; }
+  .evento-situacao { grid-column: 1 / -1; justify-items: start; }
+}
+
+/* Documentos: escolher, conferir e imprimir */
+.tipos-documento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tipos-documento a { display: flex; align-items: center; gap: 0.9rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; text-decoration: none; }
+.tipos-documento .icone { flex: none; width: 1.75rem; height: 1.75rem; color: var(--mata); }
+.tipos-documento a > span { display: grid; }
+@media (hover: hover) { :is(.familias button, .eventos a, .tipos-documento a):hover { border-color: var(--mata); } }
+.emissao { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.emissao > .formulario { min-width: 0; }
+.emissao section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.emissao section > * { margin: 0; }
+.emissao section > .botao { justify-self: start; }
+.emissao-previa { min-width: 0; }
+@media (min-width: 75rem) {
+  .emissao { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .emissao-previa { position: sticky; top: 1.5rem; }
+}
+.escolhidos, .candidatos, .fotos-cartao { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.candidatos { margin-block: 0.6rem; }
+.candidatos button { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.35rem 0.9rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.candidatos .icone { flex: none; width: 1rem; height: 1rem; }
+.escolhidos li { display: flex; align-items: center; border-radius: 12px; background: var(--relevo); }
+.escolhidos li > button:first-child { min-height: 2.75rem; padding: 0.35rem 0.25rem 0.35rem 1rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.escolhidos li:has([aria-pressed="true"]) { background: var(--mata); color: var(--sobre-mata); }
+.escolhidos li .botao-icone { background: none; color: inherit; }
+.com-botao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.assinatura-linha { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: end; gap: 0.75rem; }
+@media (max-width: 30rem) { .assinatura-linha { grid-template-columns: minmax(0, 1fr); } .assinatura-linha .botao-icone { justify-self: end; } }
+
+/* A folha. Tudo em cqw, a largura do papel: a prévia no celular é igual ao que sai na impressora. 210 mm = 100cqw na carta. */
+.d-tela { container-type: inline-size; width: 100%; max-width: 60rem; margin-inline: auto; }
+.d-tela:has(.d-carta) { max-width: 46rem; }
+.d-folha, .d-cartao { position: relative; box-sizing: border-box; background: #ffffff; color: #1b2230; font-family: Georgia, "Times New Roman", serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.d-folha { overflow: hidden; box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); }
+.d-folha p, .d-folha h2, .d-folha blockquote, .d-cartao p, .d-cartao dl, .d-cartao dd { margin: 0; }
+.d-carta { aspect-ratio: 210 / 297; padding: 8cqw 10cqw 6cqw; border-top: 2cqw solid var(--d-cor); font-size: 2.05cqw; line-height: 1.6; }
+.d-dentro { display: flex; flex-direction: column; height: 100%; }
+.d-folha header { display: flex; align-items: center; gap: 2.4cqw; line-height: 1.3; }
+.d-carta header { padding-bottom: 2.4cqw; border-bottom: 0.25cqw solid var(--d-destaque); }
+.d-carta .d-logo { max-width: 16cqw; max-height: 10cqw; object-fit: contain; }
+.d-igreja { color: var(--d-titulo); font-size: 2.9cqw; font-weight: 700; }
+.d-carta h2 { margin: 6cqw 0 5cqw; color: var(--d-titulo); font: 700 3.6cqw/1.2 Georgia, serif; text-align: center; }
+.d-texto { overflow-wrap: anywhere; white-space: pre-line; font-size: calc(var(--d-letra) * var(--d-escala, 1)); }
+.d-texto p + p { margin-top: calc(1.8cqw * var(--d-escala, 1)); }
+.d-carta { --d-letra: 2.05cqw; }
+.d-certificado { --d-letra: 1.85cqw; }
+.d-certificado :is(.d-texto, blockquote, .d-nome) { text-wrap: balance; }
+/* O papel impresso é um fio mais baixo que a prévia. */
+.d-dentro { padding-bottom: 0.5cqw; }
+.d-carta blockquote { margin-top: 4cqw; padding: 0 0 0 2cqw; border: 0; border-left: 0.4cqw solid var(--d-destaque); background: none; color: inherit; font-size: calc(1.9cqw * var(--d-escala, 1)); font-style: italic; }
+.d-folha cite { display: block; font-style: normal; font-weight: 700; }
+.d-carta .d-data { margin-top: 5cqw; }
+.d-assinaturas { display: flex; flex-wrap: wrap; justify-content: center; gap: 2cqw 6cqw; margin-top: auto; padding-top: 7cqw; }
+.d-assinaturas p { display: grid; min-width: 32cqw; padding-top: 0.8cqw; border-top: 0.12cqw solid currentColor; text-align: center; line-height: 1.35; }
+.d-folha footer { margin-top: 4cqw; color: #596172; font-size: 1.55cqw; text-align: center; }
+
+.d-certificado { aspect-ratio: 297 / 210; padding: 2.4cqw; border: 1.1cqw solid var(--d-cor); font-size: 1.65cqw; line-height: 1.5; text-align: center; }
+.d-certificado .d-dentro { align-items: center; padding: 2cqw 7cqw 1.2cqw; border: 0.2cqw solid var(--d-destaque); }
+.d-certificado header { flex-direction: column; gap: 0.6cqw; }
+.d-certificado .d-logo { max-width: 16cqw; max-height: 7cqw; object-fit: contain; }
+.d-certificado .d-igreja { font-size: 1.9cqw; }
+.d-certificado h2 { margin: 1.6cqw 0 1.4cqw; color: var(--d-titulo); font: 700 4.1cqw/1.15 Georgia, serif; }
+.d-nome { max-width: 100%; margin-block: 0.4cqw 1cqw !important; padding: 0 3cqw 0.5cqw; border-bottom: 0.15cqw solid var(--d-destaque); font-size: 3.1cqw; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.d-certificado blockquote { max-width: 62cqw; margin-top: 1.4cqw; padding: 0; border: 0; background: none; color: inherit; font-size: calc(1.5cqw * var(--d-escala, 1)); font-style: italic; }
+.d-certificado .d-data { margin-top: 1.4cqw; }
+.d-certificado .d-assinaturas { padding-top: 3.6cqw; }
+.d-certificado .d-assinaturas p { min-width: 20cqw; padding-top: 0.4cqw; }
+.d-certificado footer { margin-top: 1cqw; font-size: 1.1cqw; }
+.d-cancelado { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(168 40 30 / 0.45); font: 700 12cqw/1 Georgia, serif; text-transform: uppercase; transform: rotate(-24deg); pointer-events: none; }
+
+/* A carteirinha aberta tem 171,2 mm (100cqw na prévia): frente e verso de 85,6 × 54 mm. */
+.d-cartao { display: grid; grid-template-columns: 1fr 1fr; width: 100%; aspect-ratio: 171.2 / 54; overflow: hidden; outline: 1px dashed #8a909b; font-family: Arial, Helvetica, sans-serif; line-height: 1.25; }
+.d-cartao > div { min-width: 0; overflow: hidden; }
+.d-frente { display: grid; grid-template-rows: auto minmax(0, 1fr); border-right: 1px dashed #b8bcc4; }
+.d-frente header { display: flex; align-items: center; gap: 1.4cqw; min-height: 8.4cqw; padding: 0.9cqw 2cqw; border-bottom: 0.6cqw solid var(--d-destaque); background: var(--d-cor); color: var(--d-sobre); font-size: 1.95cqw; font-weight: 700; }
+.d-frente .d-logo { width: auto; max-width: 9cqw; height: 6.4cqw; padding: 0.4cqw; border-radius: 0.7cqw; background: #ffffff; object-fit: contain; }
+.d-frente > div { display: grid; grid-template-columns: 13cqw minmax(0, 1fr); align-items: center; gap: 2.2cqw; padding: 1.4cqw 2cqw; }
+.d-foto { display: grid; place-items: center; width: 13cqw; height: 17cqw; overflow: hidden; border: 0.15cqw solid #b8bcc4; border-radius: 0.8cqw; color: #8a909b; font-size: 1.6cqw; }
+.d-foto img { width: 100%; height: 100%; object-fit: cover; }
+.d-rotulo { color: #596172; font-size: 1.55cqw; }
+.d-cartao-nome { margin-block: 0.5cqw 1cqw !important; font-size: 2.35cqw; font-weight: 700; overflow-wrap: anywhere; }
+.d-verso { display: flex; flex-direction: column; justify-content: space-between; padding: 2cqw 2.4cqw 1.6cqw; border-top: 0.8cqw solid var(--d-cor); }
+.d-verso dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8cqw 1.6cqw; }
+.d-verso dt { color: #596172; font-size: 1.3cqw; }
+.d-verso dd { font-size: 1.7cqw; font-weight: 700; overflow-wrap: anywhere; }
+.d-assina { display: grid; width: 72%; margin-inline: auto !important; padding-top: 0.4cqw; border-top: 0.12cqw solid currentColor; font-size: 1.4cqw; text-align: center; }
+.d-cartao .d-cancelado { font-size: 8cqw; transform: rotate(-10deg); }
+
+.folhas-documento .d-tela + .d-tela { margin-top: 1.5rem; }
+.d-cartela { display: grid; gap: 0.75rem; }
+@media print {
+  /* Só nesta tela: as outras impressões do app seguem com as margens delas. */
+  .nao-imprime { display: none !important; }
+  .pagina.folhas-documento { display: block; width: auto; max-width: none; margin: 0; padding: 0; }
+  .casca-tela:has(.folhas-documento) { width: auto; max-width: none; margin: 0; padding: 0; }
+  .folhas-documento .d-tela { max-width: none; margin: 0 !important; break-inside: avoid; }
+  .folhas-documento .d-tela + .d-tela { break-before: page; }
+  .folhas-documento .d-tela:has(.d-carta) { width: 210mm; }
+  .folhas-documento .d-tela:has(.d-certificado) { width: 297mm; }
+  /* Um fio a menos que a folha: arredondar para cima criaria uma página em branco. */
+  .folhas-documento .d-carta { height: 296.5mm; aspect-ratio: auto; box-shadow: none; }
+  .folhas-documento .d-certificado { height: 209.5mm; aspect-ratio: auto; box-shadow: none; }
+  .folhas-documento .d-cartela { width: 171.2mm; padding-top: 8mm; margin-inline: auto !important; gap: 2mm; }
+  .folhas-documento .d-cartao { height: 54mm; aspect-ratio: auto; }
+}
+
+/* O aviso flutuante não pode sair por cima do que se imprime. */
+@media print { .versao-nova { display: none !important; } }

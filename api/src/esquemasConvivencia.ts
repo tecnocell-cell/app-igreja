@@ -3,12 +3,12 @@ import { celular, fusoValido, id } from "./esquemas.js";
 
 /* O que entra em visitantes, pedidos de oração, escalas e presença. */
 
-const linha = (max: number) => z.string().trim().max(max, `Use até ${max} caracteres`);
-const longo = (max: number) => z.string().trim().max(max, `Use até ${max} caracteres`).default("");
-const celularOuNada = z.union([z.literal(""), celular], "Celular inválido. Use o DDD e o número, como (11) 98765-4321").default("");
+export const linha = (max: number) => z.string().trim().max(max, `Use até ${max} caracteres`);
+export const longo = (max: number) => z.string().trim().max(max, `Use até ${max} caracteres`).default("");
+export const celularOuNada = z.union([z.literal(""), celular], "Celular inválido. Use o DDD e o número, como (11) 98765-4321").default("");
 /** Um dia de folga: o servidor pode já ter virado a data, ou ainda não. */
 const amanha = () => new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-const dia = z.iso.date("Data inválida").refine((v) => v >= "2000-01-01" && v <= amanha(), "A data não pode estar no futuro");
+export const dia = z.iso.date("Data inválida").refine((v) => v >= "2000-01-01" && v <= amanha(), "A data não pode estar no futuro");
 const COMO_CONHECEU = ["", "convite", "perto", "redes", "site", "evento", "outro"] as const;
 
 const dadosDoVisitante = {

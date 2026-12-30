@@ -168,8 +168,8 @@ export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
   presidente: "Cuida da igreja toda: congregações, departamentos, site e nomeações.",
   secretaria_geral: "Vê e cuida do cadastro de todas as congregações; aprova entradas e transfere pessoas.",
   tesouraria_geral: "Cuida da tesouraria da sede e acompanha as finanças de todas as congregações.",
-  dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural. Também cuida de visitantes, oração, escalas e presença.",
-  secretario: "Cuida do cadastro, dos convites, dos visitantes, das escalas e da presença da congregação, sem aprovar entradas.",
+  dirigente: "Responsável pela congregação: aprova entradas, nomeia a liderança dela e publica no mural. Também cuida de famílias, documentos, visitantes, oração, escalas e presença.",
+  secretario: "Cuida do cadastro, dos convites, dos visitantes, das famílias, dos documentos, das escalas e da presença da congregação, sem aprovar entradas.",
   pregador: "Usa as ferramentas de preparo: mensagens, Escola Bíblica e telão.",
   midia: "Cadastra os hinos e louvores e cuida do telão: hinos, leitura da Bíblia e estudos. Não vê pregações, cadastro nem finanças.",
   recepcao: "Cadastra e acompanha os visitantes e marca a presença nos cultos. Não vê a ficha dos membros nem as finanças.",
@@ -533,6 +533,54 @@ export interface ReuniaoAberta { reuniao: Reuniao; pessoas: { id: string; nome: 
 export interface Ausentes { reunioes: number; precisa: number; pessoas: { id: string; nome: string; celular: string | null; ultima: string | null }[] }
 export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number }
 
+// ── Famílias, documentos e inscrição em eventos ──
+export const PARENTESCOS = { responsavel: "Responsável", conjuge: "Marido ou esposa", filho: "Filho(a)", pai: "Pai ou mãe", irmao: "Irmão ou irmã", neto: "Neto(a)", avo: "Avô ou avó", outro: "Outro parente" } as const;
+export type Parentesco = keyof typeof PARENTESCOS;
+/** `usuario_id` null: criança ou quem não tem cadastro no app. */
+export interface PessoaDaFamilia { usuario_id: string | null; nome: string; nascimento: string | null; parentesco: Parentesco; celular: string; situacao: Situacao | null; falecido: boolean }
+export interface Familia { id: string; congregacao_id: string; nome: string; observacao: string; pessoas: PessoaDaFamilia[] }
+export interface Familias { congregacoes: { id: string; nome: string }[]; membros: { id: string; nome: string; congregacao_id: string; familia_id: string | null }[]; familias: Familia[] }
+export type DadosFamilia = Omit<Familia, "id" | "pessoas"> & { pessoas: Pick<PessoaDaFamilia, "usuario_id" | "nome" | "nascimento" | "parentesco">[] };
+
+export const TIPOS_DE_DOCUMENTO = {
+  carteirinha: "Carteira de membro", membro: "Declaração de membro", recomendacao: "Carta de recomendação", mudanca: "Carta de mudança",
+  batismo: "Certificado de batismo", apresentacao: "Certificado de apresentação de criança",
+} as const;
+export type TipoDeDocumento = keyof typeof TIPOS_DE_DOCUMENTO;
+export interface Assinatura { nome: string; cargo: string }
+export interface ItemDoDocumento {
+  usuario_id: string | null;
+  nome: string;
+  titulo: string;
+  texto: string;
+  versiculo: { texto: string; referencia: string } | null;
+  campos: { rotulo: string; valor: string }[];
+}
+export interface DocumentoNaLista { id: string; tipo: TipoDeDocumento; ano: number; numero: number; nome: string; congregacao_id: string; data: string; validade: string | null; cancelado_em: string | null; motivo: string; autor: string | null }
+export interface Folha extends DocumentoNaLista { congregacao: string; conteudo: Omit<ItemDoDocumento, "usuario_id" | "nome"> & { cidade: string; assinaturas: Assinatura[] } }
+export interface NovosDocumentos { congregacao_id: string; tipo: TipoDeDocumento; data: string; validade: string | null; cidade: string; assinaturas: Assinatura[]; itens: ItemDoDocumento[] }
+
+export interface RegrasDeInscricao { vagas: number | null; ate: string | null; /** Em centavos. */ valor: number | null; no_site: boolean; encerrada: boolean }
+export interface Evento extends RegrasDeInscricao {
+  id: string;
+  titulo: string;
+  texto: string;
+  inicio: string;
+  local: string;
+  onde: string;
+  publica: boolean;
+  confirmados: number;
+  espera: number;
+  minha: { id: string; pessoas: number; observacao: string; situacao: "confirmada" | "espera"; pago: boolean } | null;
+  /** Vê os inscritos e muda as regras. */
+  cuido: boolean;
+  passou: boolean;
+}
+export interface Inscrito { id: string; usuario_id: string | null; nome: string; celular: string; pessoas: number; observacao: string; situacao: "confirmada" | "espera"; pago: boolean; presente: boolean; do_site: boolean; criado_em: string }
+export interface EventoSemInscricao { id: string; titulo: string; inicio: string; onde: string; publica: boolean }
+export interface EventoDoSite { id: string; titulo: string; texto: string; inicio: string; local: string; onde: string; valor: number | null; ate: string | null; /** Por que não dá mais; vazio quando dá. */ fechada: string; lotado: boolean }
+export type InscricaoDoSite = { nome: string; celular: string; pessoas: number; observacao: string; aceite: boolean; empresa: string };
+
 export interface VersaoDaPagina { id: string; em: string; autor: string | null; blocos: number; no_ar: boolean }
 export interface NovaFuncao {
   funcao: Exclude<Funcao, "presidente">;
@@ -562,6 +610,8 @@ export interface Publicacao {
   onde: string;
   autor: string;
   pode_apagar: boolean;
+  /** O evento recebe inscrições. */
+  inscricao: boolean;
 }
 export interface Escopo {
   congregacao_id: string | null;
@@ -569,6 +619,7 @@ export interface Escopo {
   nome: string;
 }
 export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "inicio" | "local" | "fixado" | "publica" | "congregacao_id" | "departamento_id"> & {
+  inscricao: RegrasDeInscricao | null;
   /** Para a notificação dizer a hora do evento no fuso de quem publicou. */
   fuso?: string;
 };
@@ -592,7 +643,7 @@ export interface Site extends DadosSite {
   nome: string;
   /** Versão do logotipo; null quando não há. */
   logo: string | null;
-  eventos: { titulo: string; texto: string; inicio: string; local: string; onde: string }[];
+  eventos: { titulo: string; texto: string; inicio: string; local: string; onde: string; /** O id, quando dá para se inscrever pelo site. */ inscricao: string | null }[];
   aparencia: Aparencia;
   menu: { slug: string; titulo: string }[];
   /** Os endereços de todas as páginas publicadas. */
@@ -895,6 +946,22 @@ export const api = {
   marcarPresenca: (reuniao: string, pessoa: string, veio: boolean) => chamar<void>(veio ? "PUT" : "DELETE", `/reunioes/${reuniao}/presentes/${pessoa}`),
   ausentes: (congregacao: string, departamento: string | null, signal?: AbortSignal) =>
     chamar<Ausentes>("GET", `/reunioes/ausentes?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
+  familias: (signal?: AbortSignal) => chamar<Familias>("GET", "/familias", undefined, { signal }),
+  salvarFamilia: (id: string | undefined, f: DadosFamilia) => chamar<{ id: string }>(id ? "PUT" : "POST", id ? `/familias/${id}` : "/familias", f),
+  excluirFamilia: (id: string) => chamar<void>("DELETE", `/familias/${id}`),
+  documentos: (signal?: AbortSignal) => chamar<{ documentos: DocumentoNaLista[]; congregacoes: { id: string; nome: string }[]; ultimo: { cidade: string; assinaturas: Assinatura[] } | null }>("GET", "/documentos", undefined, { signal }),
+  folhas: (ids: string, signal?: AbortSignal) => chamar<Folha[]>("GET", `/documentos/folhas?ids=${encodeURIComponent(ids)}`, undefined, { signal }),
+  emitirDocumentos: (d: NovosDocumentos) => chamar<{ ids: string[] }>("POST", "/documentos", d),
+  cancelarDocumento: (id: string, motivo: string) => chamar<void>("POST", `/documentos/${id}/cancelamento`, { motivo }),
+  eventos: (signal?: AbortSignal) => chamar<{ eventos: Evento[]; sem_inscricao: EventoSemInscricao[] }>("GET", "/eventos", undefined, { signal }),
+  evento: (id: string, signal?: AbortSignal) => chamar<{ evento: Evento; inscritos: Inscrito[] | null }>("GET", `/eventos/${id}`, undefined, { signal }),
+  regrasDoEvento: (id: string, r: RegrasDeInscricao) => chamar<void>("PUT", `/eventos/${id}`, r),
+  inscreverSe: (id: string, i: { pessoas: number; observacao: string }) => chamar<{ situacao: Inscrito["situacao"] }>("POST", `/eventos/${id}/inscricoes`, i),
+  inscreverOutro: (id: string, i: Pick<Inscrito, "nome" | "celular" | "pessoas" | "observacao">) => chamar<{ situacao: Inscrito["situacao"] }>("POST", `/eventos/${id}/inscritos`, i),
+  mudarInscricao: (id: string, m: Partial<Pick<Inscrito, "pago" | "presente">> & { situacao?: "confirmada" }) => chamar<void>("PATCH", `/inscricoes/${id}`, m),
+  cancelarInscricao: (id: string) => chamar<void>("DELETE", `/inscricoes/${id}`),
+  eventoDoSite: (id: string, signal?: AbortSignal) => chamar<EventoDoSite>("GET", `/site/eventos/${encodeURIComponent(id)}`, undefined, { signal }),
+  inscreverPeloSite: (id: string, i: InscricaoDoSite) => chamar<{ situacao: Inscrito["situacao"] }>("POST", `/site/eventos/${id}/inscricoes`, i),
   financas: (signal?: AbortSignal) => chamar<CaixaNaLista[]>("GET", "/financas", undefined, { signal }),
   consolidado: (mes: string, congregacao: string, signal?: AbortSignal) =>
     chamar<Consolidado>("GET", `/financas/consolidado?mes=${mes}${congregacao && `&congregacao=${congregacao}`}`, undefined, { signal }),

@@ -110,6 +110,14 @@ export const convite = z.strictObject({ codigo: z.string().trim().min(1, "Inform
 export const fichaDeOutro = z.strictObject(camposFicha);
 export const termo = z.strictObject({ texto: texto(10_000).trim().min(50, "O termo está curto demais") });
 export const exclusao = z.strictObject({ senha: senhaAtual });
+/** Como o evento recebe inscrições. */
+export const inscricaoDoEvento = z.strictObject({
+  vagas: z.int().min(1, "Use pelo menos 1 vaga").max(100_000).nullable().default(null),
+  ate: z.iso.datetime({ offset: true, error: "Confira a data final das inscrições" }).nullable().default(null),
+  valor: z.int().min(1, "Valor inválido").max(100_000_00).nullable().default(null),
+  no_site: z.boolean().default(false),
+  encerrada: z.boolean().default(false),
+});
 export const novaPublicacao = z
   .strictObject({
     tipo: z.enum(["aviso", "evento"]),
@@ -122,7 +130,10 @@ export const novaPublicacao = z
     fuso: z.string().max(60).refine(fusoValido, "Fuso horário inválido").default("America/Sao_Paulo"),
     congregacao_id: id.nullable(),
     departamento_id: id.nullable(),
+    inscricao: inscricaoDoEvento.nullable().default(null),
   })
+  .refine((p) => p.tipo === "evento" || !p.inscricao, { message: "Só eventos recebem inscrições", path: ["inscricao"] })
+  .refine((p) => !p.inscricao?.ate || !p.inicio || new Date(p.inscricao.ate) <= new Date(p.inicio), { message: "As inscrições precisam acabar antes de o evento começar", path: ["inscricao"] })
   .refine((p) => p.tipo === "aviso" || p.inicio, { message: "Informe a data do evento", path: ["inicio"] })
   .refine((p) => p.tipo === "evento" || !p.publica, { message: "Só eventos aparecem no site", path: ["publica"] });
 

@@ -457,9 +457,19 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
     .sort((a, b) => (a.ficha?.nome_completo || a.nome || a.email).localeCompare(b.ficha?.nome_completo || b.nome || b.email, "pt-BR"));
   const nome = (p: Pessoa) => p.ficha?.nome_completo || p.nome || p.email;
   const variasCongregacoes = new Set(membros.map((p) => p.congregacao_id)).size > 1;
-  const aniversariantes = membros
-    .filter((p) => p.ficha?.nascimento && Number(p.ficha.nascimento.slice(5, 7)) === mes + 1)
-    .sort((a, b) => a.ficha!.nascimento!.slice(8).localeCompare(b.ficha!.nascimento!.slice(8)));
+  // As crianças não têm ficha: a data delas está na família.
+  const [semFicha, setSemFicha] = useState<{ id: string; nome: string; nascimento: string; celular: string }[]>([]);
+  useEffect(() => {
+    const controle = new AbortController();
+    api.familias(controle.signal).then(
+      ({ familias }) => setSemFicha(familias.flatMap((f) => f.pessoas.flatMap((p, i) => (!p.usuario_id && p.nascimento ? [{ id: `${f.id}-${i}`, nome: `${p.nome} (${f.nome})`, nascimento: p.nascimento, celular: "" }] : [])))),
+      () => undefined,
+    );
+    return () => controle.abort();
+  }, []);
+  const aniversariantes = [...membros.map((p) => ({ id: p.id, nome: nome(p), nascimento: p.ficha?.nascimento ?? "", celular: p.ficha?.celular ?? "" })), ...semFicha]
+    .filter((p) => Number(p.nascimento.slice(5, 7)) === mes + 1)
+    .sort((a, b) => a.nascimento.slice(8).localeCompare(b.nascimento.slice(8)));
   const onde = variasCongregacoes ? "Todas as congregações que você acompanha" : nomeDaCongregacao(igreja, membros[0]?.congregacao_id ?? null);
   const hoje = dataLonga.format(new Date());
   const linhaMembro = (p: Pessoa) => [
@@ -480,7 +490,7 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
               type="button"
               className="botao"
               onClick={() => imprimir(`Aniversariantes de ${MESES[mes]}`, onde, ["Dia", "Nome", "Celular"],
-                aniversariantes.map((p) => [p.ficha!.nascimento!.slice(8), nome(p), formatarCelular(p.ficha!.celular)]))}
+                aniversariantes.map((p) => [p.nascimento.slice(8), p.nome, formatarCelular(p.celular)]))}
             >
               Imprimir
             </button>
@@ -490,8 +500,8 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
           <ul className="aniversariantes">
             {aniversariantes.map((p) => (
               <li key={p.id}>
-                <strong>{Number(p.ficha!.nascimento!.slice(8))}</strong> {nome(p)}
-                {" · "}<a href={`https://wa.me/55${p.ficha!.celular}`} target="_blank" rel="noreferrer">{formatarCelular(p.ficha!.celular)}</a>
+                <strong>{Number(p.nascimento.slice(8))}</strong> {p.nome}
+                {p.celular && <>{" · "}<a href={`https://wa.me/55${p.celular}`} target="_blank" rel="noreferrer">{formatarCelular(p.celular)}</a></>}
               </li>
             ))}
           </ul>
@@ -628,6 +638,12 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
       <p className="discreto">{pessoa.email}</p>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       <FichaDaPessoa pessoa={pessoa} podeCorrigir={mudaCadastro} recarregar={recarregar} />
+      {pessoa.situacao !== "desativado" && (
+        <div className="pessoas-acoes">
+          <Link className="botao" to={`/familias?pessoa=${pessoa.id}`}>Família</Link>
+          <Link className="botao" to={`/documentos?pessoa=${pessoa.id}`}>Fazer um documento</Link>
+        </div>
+      )}
       {encerrando && (
         <form
           className="formulario encerrar"
@@ -915,6 +931,7 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "site_excluiu": return `excluiu do site: ${String(d.pagina)}`;
       case "site_aparencia": return "mudou a aparência, o cabeçalho ou o rodapé do site";
       case "visitante_excluido": return `apagou o cadastro de um visitante${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "documento_cancelado": return `cancelou o documento nº ${String(d.numero)}${lugar(d) ? ` (${lugar(d)})` : ""}`;
       case "termo": return "trocou o termo de consentimento";
       case "caixa_fechado": return `fechou o caixa de ${nomeDoMes(String(d.mes))} (${dinheiro(Number(d.saldo_final))})`;
       case "caixa_aprovado": return `aprovou o fechamento de ${nomeDoMes(String(d.mes))}`;

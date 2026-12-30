@@ -1,6 +1,7 @@
 import * as webpush from "web-push";
 import type { Db } from "./db.js";
 import { lembrarEscalas } from "./escalas.js";
+import { avisarInscritos } from "./eventos.js";
 
 export interface Inscricao {
   endpoint: string;
@@ -113,7 +114,7 @@ export async function criarLembretes(db: Db, contato: string, enviarFalso?: Envi
         // Ninguém recebeu por falha passageira: tenta de novo na próxima volta.
         if (!enviados && falharam) await db.query("UPDATE compromissos SET lembrete_enviado_em = NULL WHERE id = $1", [c.id]);
       }
-      return devidos.length + (await lembrarEscalas(db, avisar));
+      return devidos.length + (await lembrarEscalas(db, avisar)) + (await avisarInscritos(db, avisar));
     },
   };
 }

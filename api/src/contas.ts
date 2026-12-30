@@ -2,6 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { CODIGO_ERRADO, conferirSegundaEtapa, desligarDuasEtapas, ligarDuasEtapas, prepararDuasEtapas, situacaoDasDuasEtapas, temDuasEtapas } from "./duasEtapas.js";
 import { ErroHttp } from "./erros.js";
+import { tirarDosProximosEventos } from "./eventos.js";
+import { apagarFamiliaDe } from "./familias.js";
 import { salvarPropria, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 import { codigoLimpo, lerConvite, vincularNovaConta, vinculoDe, type Vinculo } from "./igrejas.js";
 import { conferirSenha, gerarHash } from "./senhas.js";
@@ -186,6 +188,8 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
         if (presidente) throw new ErroHttp(409, "Passe a presidência para outra pessoa antes de excluir a sua conta.");
         const [m] = await tx.query<{ igreja_id: string }>("SELECT igreja_id FROM membros WHERE usuario_id = $1", [usuarioId]);
         if (m) await tx.query("INSERT INTO auditoria (igreja_id, autor_id, acao) VALUES ($1, NULL, 'exclusao')", [m.igreja_id]);
+        await tirarDosProximosEventos(tx, usuarioId);
+        await apagarFamiliaDe(tx, usuarioId);
         await tx.query("DELETE FROM usuarios WHERE id = $1", [usuarioId]);
       });
     },

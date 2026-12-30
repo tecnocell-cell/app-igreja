@@ -30,6 +30,10 @@ import type { Aviso, Lembretes } from "./lembretes.js";
 import { equipeDe } from "./lugares.js";
 import { criarOracao, pedidoChegou } from "./oracao.js";
 import { criarPresenca } from "./presenca.js";
+import { criarDocumentos } from "./documentos.js";
+import * as secretaria from "./esquemasSecretaria.js";
+import { criarEventos, eventoDoSite, inscreverPeloSite } from "./eventos.js";
+import { criarFamilias } from "./familias.js";
 import { congregacoesDoSite, criarVisitantes, visitanteChegou } from "./visitantes.js";
 import { Limite } from "./limite.js";
 import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
@@ -260,6 +264,19 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (congregacao) avisarDoPedido(igreja, congregacao);
   });
 
+  api.get("/site/eventos/:id", async (req, res) => {
+    const evento = await eventoDoSite(db, await igrejaDoSite(db, await igrejaDaVisita(req)), esquemas.id.parse(req.params.id));
+    if (!evento) throw new ErroHttp(404, "Evento não encontrado.");
+    res.json(evento);
+  });
+  api.post("/site/eventos/:id/inscricoes", async (req, res) => {
+    const id = esquemas.id.parse(req.params.id);
+    const dados = secretaria.inscricaoDoSite.parse(req.body);
+    limiteFormulario.contar(req.ip ?? "");
+    const igreja = await igrejaDoSite(db, await igrejaDaVisita(req));
+    res.status(201).json({ situacao: dados.empresa ? "confirmada" : await inscreverPeloSite(db, igreja, id, dados) });
+  });
+
   api.post("/conta", async (req, res) => {
     const dados = esquemas.novaConta.parse(req.body);
     limiteEndereco.contar(req.ip ?? "");
@@ -414,6 +431,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         pedidos_de_oracao: await db.query("SELECT texto, quem_ve, anonimo, situacao, testemunho, criado_em FROM pedidos_oracao WHERE autor_id = $1 ORDER BY criado_em", [id]),
         escalas: await db.query("SELECT e.titulo, e.inicio, p.tarefa, p.resposta, p.motivo FROM escala_pessoas p JOIN escalas e ON e.id = p.escala_id WHERE p.usuario_id = $1 ORDER BY e.inicio", [id]),
         presencas: await db.query("SELECT r.titulo, to_char(r.data, 'YYYY-MM-DD') AS data FROM reuniao_presentes p JOIN reunioes r ON r.id = p.reuniao_id WHERE p.usuario_id = $1 ORDER BY r.data", [id]),
+        familia: await db.query("SELECT f.nome, f.observacao, p.parentesco FROM familia_pessoas p JOIN familias f ON f.id = p.familia_id WHERE p.usuario_id = $1", [id]),
+        documentos: await db.query("SELECT tipo, numero, ano, nome, to_char(data, 'YYYY-MM-DD') AS data, conteudo, cancelado_em FROM documentos WHERE usuario_id = $1 ORDER BY criado_em", [id]),
+        inscricoes: await db.query("SELECT p.titulo, p.inicio, i.pessoas, i.observacao, i.situacao, i.pago, i.presente FROM inscricoes i JOIN publicacoes p ON p.id = i.publicacao_id WHERE i.usuario_id = $1 ORDER BY p.inicio", [id]),
       });
   });
   api.delete("/conta", async (req, res) => {
@@ -623,6 +643,43 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       res.status(204).end();
     });
   }
+
+  // ── Famílias, documentos e eventos ──
+  const familiasDe = (res: Response) => criarFamilias(db, quemDe(res));
+  api.get("/familias", async (_req, res) => void res.json(await familiasDe(res).listar()));
+  api.post("/familias", async (req, res) => void res.status(201).json(await familiasDe(res).salvar(null, secretaria.familia.parse(req.body))));
+  api.put("/familias/:id", async (req, res) => void res.json(await familiasDe(res).salvar(idDe(req), secretaria.familia.parse(req.body))));
+  api.delete("/familias/:id", async (req, res) => {
+    await familiasDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+
+  const documentosDe = (res: Response) => criarDocumentos(db, quemDe(res));
+  api.get("/documentos", async (_req, res) => void res.json(await documentosDe(res).listar()));
+  api.get("/documentos/folhas", async (req, res) => void res.json(await documentosDe(res).folhas(secretaria.idsDeDocumentos.parse(req.query.ids))));
+  api.post("/documentos", async (req, res) => void res.status(201).json(await documentosDe(res).emitir(secretaria.novosDocumentos.parse(req.body))));
+  api.post("/documentos/:id/cancelamento", async (req, res) => {
+    await documentosDe(res).cancelar(idDe(req), secretaria.cancelamento.parse(req.body).motivo);
+    res.status(204).end();
+  });
+
+  const eventosDe = (res: Response) => criarEventos(db, quemDe(res));
+  api.get("/eventos", async (_req, res) => void res.json(await eventosDe(res).listar()));
+  api.get("/eventos/:id", async (req, res) => void res.json(await eventosDe(res).abrir(idDe(req))));
+  api.put("/eventos/:id", async (req, res) => {
+    await eventosDe(res).configurar(idDe(req), esquemas.inscricaoDoEvento.parse(req.body));
+    res.status(204).end();
+  });
+  api.post("/eventos/:id/inscricoes", async (req, res) => void res.status(201).json(await eventosDe(res).inscrever(idDe(req), secretaria.minhaInscricao.parse(req.body))));
+  api.post("/eventos/:id/inscritos", async (req, res) => void res.status(201).json(await eventosDe(res).inscreverOutro(idDe(req), secretaria.inscricaoDeOutro.parse(req.body))));
+  api.patch("/inscricoes/:id", async (req, res) => {
+    await eventosDe(res).mudar(idDe(req), secretaria.edicaoInscricao.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/inscricoes/:id", async (req, res) => {
+    await eventosDe(res).cancelar(idDe(req));
+    res.status(204).end();
+  });
 
   /** Os números do menu: visitantes ainda sem contato, pedidos reservados por quem ninguém ora ainda e escalas sem resposta. */
   api.get("/pendencias", async (_req, res) => {
@@ -1204,12 +1261,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       const [, , a = "", b = ""] = req.path.split("/");
       const lista = a === "noticias" && !b;
       const pagina = lista ? undefined : await (a === "" ? lerPagina(db, site.id, "inicio", "") : a === "noticias" ? lerPagina(db, site.id, "noticia", b) : lerPagina(db, site.id, "pagina", a));
-      if (!lista && !pagina) res.status(404);
+      // A página de inscrição de um evento: "/site/eventos/<id>".
+      const evento = a === "eventos" && esquemas.id.safeParse(b).success ? await eventoDoSite(db, site.id, b) : undefined;
+      if (!lista && !pagina && !evento) res.status(404);
       const capa = pagina?.capa ?? pagina?.blocos.flatMap((x) => (x.tipo === "capa" && x.imagem ? [x.imagem] : []))[0];
-      const nome = lista ? "Notícias" : pagina && pagina.tipo !== "inicio" ? pagina.titulo : "";
+      const nome = evento ? evento.titulo : lista ? "Notícias" : pagina && pagina.tipo !== "inicio" ? pagina.titulo : "";
       res.send(comCabecalho(html, {
         titulo: nome ? `${nome} · ${site.nome}` : site.nome,
-        resumo: pagina?.resumo || site.apresentacao,
+        resumo: evento?.texto || pagina?.resumo || site.apresentacao,
         imagem: capa ? `${req.protocol}://${req.host}/api/site/imagens/${capa.id}` : site.logo ? `${req.protocol}://${req.host}/api/site/logo?v=${site.logo}` : undefined,
       }));
     });

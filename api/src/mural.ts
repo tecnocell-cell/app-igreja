@@ -1,7 +1,10 @@
+import type { z } from "zod";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import { acessoDe } from "./acessos.js";
 import type { Vinculo } from "./igrejas.js";
+import type { inscricaoDoEvento } from "./esquemas.js";
+import { guardarRegras } from "./eventos.js";
 import { quando, type Aviso } from "./lembretes.js";
 
 export interface Publicacao {
@@ -20,6 +23,8 @@ export interface Publicacao {
   onde: string;
   autor: string;
   pode_apagar: boolean;
+  /** O evento recebe inscrições. */
+  inscricao: boolean;
 }
 export interface Escopo {
   congregacao_id: string | null;
@@ -37,10 +42,11 @@ export interface NovaPublicacao {
   fuso: string;
   congregacao_id: string | null;
   departamento_id: string | null;
+  inscricao: z.output<typeof inscricaoDoEvento> | null;
 }
 
 /** Um evento continua na lista até seis horas depois de começar. */
-const AINDA_VALE = "now() - interval '6 hours'";
+export const AINDA_VALE = "now() - interval '6 hours'";
 
 /**
  * Quem vê: a igreja toda vê o que não tem congregação; a congregação, o que é dela; o departamento,
@@ -48,8 +54,8 @@ const AINDA_VALE = "now() - interval '6 hours'";
  * Quem publica: o presidente em qualquer lugar; o dirigente na congregação dele e nos departamentos dela;
  * o líder no departamento dele, na congregação dele.
  */
-export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
-  const { igreja, congregacao, departamentos, funcoes } = quem.vinculo;
+export function visaoDoMural(quem: { id: string; vinculo: Vinculo }) {
+  const { igreja, congregacao, departamentos } = quem.vinculo;
   const pode = acessoDe(quem.id, quem.vinculo);
   const meus = departamentos.map((d) => d.id);
 
@@ -68,7 +74,14 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
     : `p.igreja_id = $1 AND (p.congregacao_id IS NULL OR p.congregacao_id = $2 OR p.congregacao_id = ANY($4::uuid[]))
        AND (p.departamento_id IS NULL OR p.departamento_id = ANY($3::uuid[])
             OR (cardinality($4::uuid[]) > 0 AND (p.congregacao_id IS NULL OR p.congregacao_id = ANY($4::uuid[]))))`);
-  const parametros = [igreja.id, congregacao.id, meus, pode.dirigidas];
+  return { visivel, parametros: [igreja.id, congregacao.id, meus, pode.dirigidas], podePublicar };
+}
+
+export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
+  const { igreja, departamentos, funcoes } = quem.vinculo;
+  const pode = acessoDe(quem.id, quem.vinculo);
+  const meus = departamentos.map((d) => d.id);
+  const { visivel, parametros, podePublicar } = visaoDoMural(quem);
 
   async function exigirDepartamento(id: string) {
     const [d] = await db.query<{ id: string; nome: string }>("SELECT id, nome FROM departamentos WHERE id = $1 AND igreja_id = $2", [id, igreja.id]);
@@ -106,7 +119,8 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
       if (departamentoId) await exigirDepartamento(departamentoId);
       const linhas = await db.query<Omit<Publicacao, "onde" | "autor" | "pode_apagar"> & { cn: string | null; dn: string | null; autor_id: string | null; autor: string | null }>(
         `SELECT p.id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fixado, p.publica, p.criado_em, p.congregacao_id, p.departamento_id,
-                c.nome AS cn, d.nome AS dn, p.autor_id, u.nome AS autor
+                c.nome AS cn, d.nome AS dn, p.autor_id, u.nome AS autor,
+                EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao
            FROM publicacoes p
            LEFT JOIN congregacoes c ON c.id = p.congregacao_id
            LEFT JOIN departamentos d ON d.id = p.departamento_id
@@ -137,13 +151,16 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
         const [d] = await db.query("SELECT 1 FROM departamentos WHERE id = $1 AND igreja_id = $2", [nova.departamento_id, igreja.id]);
         if (!d) throw new ErroHttp(404, "Departamento não encontrado.");
       }
-      const [p] = await db.query<{ id: string }>(
+      return db.tx(async (tx) => {
+      const [p] = await tx.query<{ id: string }>(
         `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso, publica)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
         [igreja.id, nova.congregacao_id, nova.departamento_id, quem.id, nova.tipo, nova.titulo, nova.texto,
           nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado, nova.fuso, nova.tipo === "evento" && nova.publica],
       );
+      if (nova.tipo === "evento" && nova.inscricao) await guardarRegras(tx, p!.id, nova.inscricao);
       return p!;
+      });
     },
 
     async apagar(id: string) {
@@ -194,10 +211,10 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
 export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[]; aviso: Aviso } | undefined> {
   const [p] = await db.query<{
     igreja_id: string; congregacao_id: string | null; departamento_id: string | null; autor_id: string | null;
-    tipo: string; titulo: string; texto: string; inicio: Date | null; local: string; fuso: string; onde: string | null;
+    tipo: string; titulo: string; texto: string; inicio: Date | null; local: string; fuso: string; onde: string | null; inscricao: boolean;
   }>(
     `SELECT p.igreja_id, p.congregacao_id, p.departamento_id, p.autor_id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fuso,
-            d.nome AS onde
+            d.nome AS onde, EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao
        FROM publicacoes p LEFT JOIN departamentos d ON d.id = p.departamento_id WHERE p.id = $1`,
     [id],
   );
@@ -212,14 +229,14 @@ export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[
   );
   const resumo = p.texto.replace(/\s+/g, " ").trim();
   const corpo = p.tipo === "evento"
-    ? [quando(new Date(p.inicio!), p.fuso), p.local].filter(Boolean).join(" · ")
+    ? [quando(new Date(p.inicio!), p.fuso), p.local, p.inscricao && "Inscrições abertas"].filter(Boolean).join(" · ")
     : resumo.length > 140 ? `${resumo.slice(0, 139)}…` : resumo;
   return {
     para: para.map((m) => m.usuario_id),
     aviso: {
       titulo: p.onde ? `${p.onde}: ${p.titulo}` : p.titulo,
       corpo: corpo || (p.tipo === "evento" ? "Novo evento" : "Novo aviso"),
-      url: p.departamento_id ? `/departamentos/${p.departamento_id}` : "/mural",
+      url: p.inscricao ? `/eventos/${id}` : p.departamento_id ? `/departamentos/${p.departamento_id}` : "/mural",
     },
   };
 }
