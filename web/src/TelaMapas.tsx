@@ -43,7 +43,7 @@ export function TelaMapas() {
       <Topo
         titulo="Mapas da Bíblia"
         voltar={{ para: "/panorama", nome: "Panorama" }}
-        acoes={mapas && <a className="botao" href={pdfDosMapas()} target="_blank" rel="noreferrer"><Icone nome="exportar" /> PDF completo</a>}
+        acoes={mapas && <a className="botao" href={pdfDosMapas()} target="_blank" rel="noreferrer"><Icone nome="imprimir" /> PDF completo</a>}
       />
       {mapas === undefined && <p className="discreto">Carregando…</p>}
       {mapas === null && <Faltando />}

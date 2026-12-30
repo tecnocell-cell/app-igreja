@@ -72,7 +72,7 @@ export function TelaPresenca() {
                   ))}
                 </ul>
                 <div className="pessoas-acoes">
-                  <button type="button" className="botao" onClick={() => baixarCsv("presenca.csv", ["Data", "Reunião", "Lugar", "Da igreja", "Visitantes", "Sem cadastro", "Total"], reunioes.map((r) => [r.data, r.titulo, r.onde, String(r.presentes), String(r.visitantes), String(r.outros), String(totalDa(r))]))}>Baixar esta lista para planilha</button>
+                  <button type="button" className="botao" onClick={() => baixarCsv("presenca.csv", ["Data", "Reunião", "Lugar", "Da igreja", "Visitantes", "Sem cadastro", "Total"], reunioes.map((r) => [r.data, r.titulo, r.onde, String(r.presentes), String(r.visitantes), String(r.outros), String(totalDa(r))]))}>Baixar planilha</button>
                 </div>
               </>
             )}

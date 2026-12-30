@@ -11,6 +11,7 @@ import { AvisoFicha } from "./Ficha";
 import { ConviteDaLicao } from "./LicaoDaSemana";
 import { Mural, PedirNome } from "./Mural";
 import { PrecisaDeVoce } from "./Pendencias";
+import { ResumoDoPastor } from "./ResumoDoPastor";
 import { jaPassou } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
 
@@ -112,6 +113,7 @@ function InicioDePregador() {
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
       <PrecisaDeVoce />
+      <ResumoDoPastor />
 
       {erro && (
         <div className="aviso" role="alert">
@@ -170,7 +172,7 @@ function InicioDePregador() {
               <ul className="cartoes">{outras.map((m) => <CartaoMensagem key={m.id} mensagem={m} />)}</ul>
             </Secao>
           )}
-          <Secao titulo="Próximos compromissos" acao={<Link to="/agenda">Ver agenda</Link>}>
+          <Secao titulo="Próximos compromissos" acao={<Link to="/agenda">Ver todos</Link>}>
             {proximos.length ? (
               <ul className="cartoes compromissos">{proximos.slice(0, 3).map((c) => <ItemDaAgenda key={c.id} compromisso={c} />)}</ul>
             ) : (

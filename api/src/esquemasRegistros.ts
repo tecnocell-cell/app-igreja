@@ -36,3 +36,8 @@ export const pregacaoDoSite = z.strictObject({
   titulo: nome(160, "Dê um título à pregação"), pregador: linha(120), data: diaPassado, referencia: linha(80), resumo: linha(600),
   url: z.string().trim().max(400).regex(/^https:\/\/[^\s"'<>]+$/i, "Use o endereço completo do vídeo ou do áudio, começando com https://"), no_ar: z.boolean().default(true),
 });
+
+/** A agenda única pede um mês por vez, com as pontas da semana. */
+export const intervalo = z.object({ de: z.iso.datetime({ offset: true }), ate: z.iso.datetime({ offset: true }) })
+  .refine((p) => Date.parse(p.ate) > Date.parse(p.de) && Date.parse(p.ate) - Date.parse(p.de) <= 100 * 86_400_000, "Peça até três meses por vez");
+export const busca = z.object({ q: z.string().trim().min(2, "Escreva pelo menos 2 letras").max(80) });

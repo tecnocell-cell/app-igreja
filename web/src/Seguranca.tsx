@@ -23,7 +23,7 @@ export function TelaSeguranca() {
   const outros = dados?.aparelhos.filter((a) => !a.atual) ?? [];
   return (
     <main className="pagina pagina-larga">
-      <Topo titulo="Segurança da conta" sobre="Proteja a sua entrada e veja onde a sua conta está aberta." />
+      <Topo voltar={{ para: "/", nome: "Início" }} titulo="Segurança da conta" sobre="Proteja a sua entrada e veja onde a sua conta está aberta." />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {!dados ? !erro && <p className="discreto">Carregando…</p> : (
         <>

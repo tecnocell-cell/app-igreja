@@ -83,7 +83,7 @@ export function TelaLicao({ id }: { id: string }) {
   return (
     <>
       <header className="barra">
-        <button type="button" className="voltar voltar-botao" onClick={() => void sair(daRevista)}><Icone nome="voltar" /> {licao ? "Lições da revista" : "Escola Bíblica"}</button>
+        <button type="button" className="voltar voltar-botao" onClick={() => void sair(daRevista)}><Icone nome="voltar" /> {licao ? "Lições da revista" : "Revistas e lições"}</button>
         {licao && !editando && <button type="button" className="botao" onClick={() => setEditando(true)}>Editar</button>}
       </header>
       <main className="pagina licao">

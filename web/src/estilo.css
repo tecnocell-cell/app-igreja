@@ -113,6 +113,8 @@ h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .pagina > h1, .lista-topo, .entrada-marca { padding-top: env(safe-area-inset-top); }
 .vazio { justify-items: start; padding-top: 4rem; }
 .discreto { color: var(--tinta-2); }
+/* Link no meio do texto: a cor do app no lugar do azul do navegador. Não pesa nada, e qualquer outra regra ganha. */
+:where(.casca, .pagina) :where(a:not([class])) { color: var(--mata); }
 
 /* Campos com 16px ou mais, para o iOS não dar zoom ao focar */
 input, textarea {
@@ -886,7 +888,7 @@ label.botao { margin: 0; width: fit-content; cursor: pointer; }
 .menu-pessoa .icone { width: 1.15rem; height: 1.15rem; color: var(--lateral-2); }
 .menu-inicial { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #d9b46a; color: #241a05; font-weight: 700; }
 dialog.menu-gaveta { width: min(20rem, 88vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: env(safe-area-inset-top) 0.5rem env(safe-area-inset-bottom); border-radius: 0; }
-dialog.menu-gaveta[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+dialog.menu-gaveta[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
 .menu-gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 0.25rem 0.75rem 0.75rem; }
 .menu-gaveta-topo .botao-icone { color: #ffffff; }
 .menu-gaveta .menu-grupos :is(li > a, button) { min-height: 2.9rem; }
@@ -941,7 +943,7 @@ td > strong + .etiqueta { margin-left: 0.5rem; }
 @media (min-width: 56rem) {
   .casca { --menu: 0px; display: grid; grid-template-columns: 16rem minmax(0, 1fr); }
   .barra-celular { display: none; }
-  .lateral { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; }
+  .lateral { position: sticky; top: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100dvh; }
   .lateral .menu-marca { display: block; padding: 1.1rem 1.1rem 0.6rem; color: #ffffff; text-decoration: none; }
   .lateral .menu-grupos { padding: 0 0.5rem 1rem; }
   .lateral .menu-pessoa { padding: 0.85rem 1.1rem; }
@@ -2460,3 +2462,72 @@ dialog .formulario p { margin: 0; }
   .acoes-em-linha { flex-wrap: wrap; justify-content: flex-start; }
 }
 .dialogo-ficha .pessoas-acoes + .formulario { margin-top: 1rem; }
+.tabela .inteiro { white-space: nowrap; }
+.nome-com-foto a { color: var(--mata); font-weight: 700; text-decoration: none; }
+.nome-com-foto a:hover { text-decoration: underline; }
+
+/* Agenda da igreja: o mês ao lado da lista de dias */
+.agenda-geral .calendario-dias .marcado { position: relative; background: none; color: inherit; font-weight: 700; }
+.agenda-geral .calendario-dias .marcado::after { content: ""; position: absolute; left: 50%; bottom: 0.28rem; width: 0.38rem; height: 0.38rem; border-radius: 50%; background: var(--marca); transform: translateX(-50%); }
+.agenda-geral .calendario-dias [aria-pressed="true"] { background: var(--mata); color: var(--sobre-mata); }
+.agenda-geral .secao h2::first-letter { text-transform: uppercase; }
+.agenda-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.agenda-filtros button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.agenda-filtros [aria-pressed="false"] { background: none; color: var(--tinta-2); text-decoration: line-through; }
+.agenda-filtros [aria-pressed="false"] .ponto { opacity: 0.35; }
+.ponto { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--tinta-2); }
+.ponto-culto { background: var(--mata); }
+.ponto-evento { background: #c98a1b; }
+.ponto-escala { background: #2e8b57; }
+.ponto-pregacao { background: #8e5bb5; }
+.agenda-dia, .linhas.em-cartao { border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.agenda-dia li + li { border-top: 1px solid var(--linha); }
+.agenda-dia li > * { display: grid; grid-template-columns: 3.1rem auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.6rem 1rem; color: inherit; text-decoration: none; }
+.agenda-dia li > a:hover { background: var(--relevo); }
+.agenda-dia time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.agenda-dia li > * > span:last-of-type { display: grid; line-height: 1.35; overflow-wrap: anywhere; }
+.agenda-dia li > * > span:last-of-type > .discreto { font-size: 0.9375rem; }
+.agenda-dia .icone { width: 1rem; height: 1rem; color: var(--tinta-2); }
+
+/* Busca geral */
+.menu-busca { display: flex; align-items: center; gap: 0.7rem; width: calc(100% - 1rem); min-height: 2.75rem; margin: 0 0.5rem 0.75rem; padding: 0 0.75rem; border: 1px solid var(--lateral-linha); border-radius: 8px; background: rgb(255 255 255 / 0.07); color: #dde4ee; font: inherit; font-size: 0.9688rem; text-align: left; cursor: pointer; }
+.menu-busca:hover { background: rgb(255 255 255 / 0.13); }
+.menu-busca .icone { flex: none; width: 1.15rem; height: 1.15rem; color: var(--lateral-2); }
+.menu-busca kbd { margin-left: auto; color: var(--lateral-2); font: inherit; font-size: 0.75rem; }
+dialog.busca-geral { width: min(40rem, calc(100vw - 1.5rem)); max-height: min(38rem, calc(100dvh - 2rem)); margin-top: min(12dvh, 6rem); padding: 0; overflow: hidden; }
+dialog.busca-geral[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.busca-geral-campo { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem 0.6rem 1.1rem; border-bottom: 1px solid var(--linha); }
+.busca-geral-campo > .icone { flex: none; width: 1.3rem; height: 1.3rem; color: var(--tinta-2); }
+.busca-geral-campo input { flex: 1; min-width: 0; padding: 0.4rem 0; border: 0; background: none; font-size: 1.125rem; outline: none; }
+.busca-geral-campo input::-webkit-search-cancel-button { display: none; }
+.busca-geral-lista { overflow-y: auto; overscroll-behavior: contain; }
+.busca-geral-lista:not(:empty) { padding: 0.5rem; }
+.busca-geral-lista p { margin: 0; padding: 0.6rem 0.7rem 0.25rem; color: var(--tinta-2); font-size: 0.875rem; font-weight: 700; }
+.busca-geral-lista button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.85rem; width: 100%; min-height: 3.1rem; padding: 0.4rem 0.7rem; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.busca-geral-lista button > span { display: grid; overflow-wrap: anywhere; }
+.busca-geral-lista .discreto { font-size: 0.9063rem; }
+.busca-geral-lista .icone { width: 1.25rem; height: 1.25rem; color: var(--tinta-2); }
+.busca-geral-lista [aria-selected="true"] { background: var(--relevo); }
+dialog .busca-geral-nota { margin: 0; padding: 0.9rem 1.1rem; }
+.busca-geral-nota:empty { display: none; }
+
+/* A página de uma pessoa */
+.linhas > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; padding: 0.6rem 0; }
+.linhas > li + li { border-top: 1px solid var(--linha); }
+.linhas a { font-weight: 700; text-decoration: none; }
+.linhas a:hover { text-decoration: underline; }
+.linhas.em-cartao > li { padding-inline: 1rem; }
+.pessoa-colunas, .pessoa-dados, .pessoa-historia { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; }
+.pessoa-dados > * { margin: 0; }
+.pessoa-dados > p { overflow-wrap: anywhere; }
+.pessoa-historia .secao { gap: 0.25rem; padding: 1rem 1.15rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.pessoa-historia h2 { font-size: 1.125rem; }
+.pessoa-historia .secao p { margin: 0.25rem 0; }
+@media (min-width: 64rem) { .pessoa-colunas { grid-template-columns: 20rem minmax(0, 1fr); gap: 1.75rem; } }
+
+/* O resumo de quem dirige, no Início */
+.resumo-pastor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.75rem; }
+.resumo-pastor a { display: grid; align-content: start; gap: 0.1rem; padding: 0.9rem 1.1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: inherit; text-decoration: none; }
+.resumo-pastor a:hover { border-color: var(--mata); }
+.resumo-pastor strong { font: 700 1.625rem/1.2 var(--titulo); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.resumo-pastor small { color: var(--tinta-2); font-size: 0.9063rem; line-height: 1.35; }

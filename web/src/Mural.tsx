@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { api, textoDoErro, type Departamento, type Escopo, type Publicacao } from "./api";
 import { formatarCelular } from "./Ficha";
 import { Secao, Topo } from "./Casca";
@@ -32,7 +32,11 @@ function useMural(departamento?: string) {
 /** Avisos e agenda da igreja, de uma congregação ou de um departamento. */
 export function Mural({ departamento, resumo = false }: { departamento?: string; resumo?: boolean }) {
   const { dados, erro, recarregar } = useMural(departamento);
-  const [escrevendo, setEscrevendo] = useState(false);
+  // A agenda manda para cá quem quer marcar um evento.
+  const [parametros, setParametros] = useSearchParams();
+  const pedido = !resumo && parametros.get("publicar") === "evento";
+  const [escrevendo, setEscrevendo] = useState(pedido);
+  const fechar = () => { setEscrevendo(false); if (pedido) setParametros({}, { replace: true }); };
   const [falha, setFalha] = useState("");
   if (!dados) return erro ? <p className="aviso" role="alert">{erro}</p> : <p className="discreto">Carregando…</p>;
 
@@ -51,12 +55,11 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
   const publicar = dados.escopos.length > 0 && !resumo && (
     <button type="button" className="botao" onClick={() => setEscrevendo(true)}><Icone nome="mais" /> Publicar</button>
   );
-  const verTudo = resumo && <Link to="/mural">Ver tudo</Link>;
 
   return (
     <>
       {falha && <p className="aviso" role="alert">{falha}</p>}
-      <Secao titulo="Avisos" acao={publicar || verTudo || undefined}>
+      <Secao titulo={resumo || departamento ? "Avisos" : "Publicados"} acao={publicar || (resumo && <Link to="/mural">Ver todos</Link>) || undefined}>
         {avisos.length ? (
           <ul className="mural">
             {avisos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={() => void apagar(p.id)} />)}
@@ -65,7 +68,7 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
           <p className="discreto">Nenhum aviso por enquanto.</p>
         )}
       </Secao>
-      <Secao titulo={departamento ? "Agenda do departamento" : "Agenda da igreja"} acao={verTudo || undefined}>
+      <Secao titulo={departamento ? "Eventos do departamento" : "Próximos eventos"} acao={!departamento && <Link to="/calendario">Ver a agenda</Link>}>
         {eventos.length ? (
           <ul className="mural">
             {eventos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={() => void apagar(p.id)} />)}
@@ -74,13 +77,14 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
           <p className="discreto">Nada marcado por enquanto.</p>
         )}
       </Secao>
-      {escrevendo && (
+      {escrevendo && dados.escopos.length > 0 && (
         <NovaPublicacao
           escopos={dados.escopos}
           departamento={departamento}
-          aoFechar={() => setEscrevendo(false)}
+          comecar={pedido ? "evento" : "aviso"}
+          aoFechar={fechar}
           aoPublicar={() => {
-            setEscrevendo(false);
+            fechar();
             recarregar();
           }}
         />
@@ -112,16 +116,17 @@ function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; 
 /** Data e hora do campo do navegador, no fuso do aparelho. */
 const paraIso = (local: string) => new Date(local).toISOString();
 
-export function NovaPublicacao({ escopos, departamento, soEvento = false, aoFechar, aoPublicar }: {
+export function NovaPublicacao({ escopos, departamento, soEvento = false, comecar = "aviso", aoFechar, aoPublicar }: {
   escopos: Escopo[];
   departamento?: string;
   /** Na página de eventos: já começa como evento com inscrição. */
   soEvento?: boolean;
+  comecar?: "aviso" | "evento";
   aoFechar: () => void;
   aoPublicar: (id: string) => void;
 }) {
   const opcoes = departamento ? escopos.filter((e) => e.departamento_id === departamento) : escopos;
-  const [tipo, setTipo] = useState<"aviso" | "evento">(soEvento ? "evento" : "aviso");
+  const [tipo, setTipo] = useState<"aviso" | "evento">(soEvento ? "evento" : comecar);
   const [onde, setOnde] = useState(0);
   const [titulo, setTitulo] = useState("");
   const [texto, setTexto] = useState("");

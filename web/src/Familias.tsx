@@ -7,6 +7,7 @@ import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { baixarCsv, Confirmar } from "./Igreja";
 import { dataEmTexto, hoje, useDados } from "./useDados";
+import { useBusca } from "./useBusca";
 
 const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Anos completos no dia. */
@@ -28,7 +29,7 @@ export function TelaFamilias() {
   const [parametros, setParametros] = useSearchParams();
   const [aberta, setAberta] = useState<string>();
   const [montando, setMontando] = useState(false);
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBusca();
   const [onde, setOnde] = useState("");
   // Veio do cadastro de uma pessoa: abre a família dela ou começa uma com ela.
   const pedida = parametros.get("pessoa");
@@ -71,7 +72,7 @@ export function TelaFamilias() {
                   ))}
                 </ul>
               )}
-              {vistas.length > 0 && <div className="pessoas-acoes"><button type="button" className="botao" onClick={() => baixarCsv("familias.csv", ["Família", "Nome", "Parentesco", "Nascimento", "Celular", "Congregação"], vistas.flatMap((f) => f.pessoas.map((p) => [f.nome, p.nome, PARENTESCOS[p.parentesco], p.nascimento ?? "", formatarCelular(p.celular), nomeDe(f.congregacao_id)])))}>Baixar esta lista para planilha</button></div>}
+              {vistas.length > 0 && <div className="pessoas-acoes"><button type="button" className="botao" onClick={() => baixarCsv("familias.csv", ["Família", "Nome", "Parentesco", "Nascimento", "Celular", "Congregação"], vistas.flatMap((f) => f.pessoas.map((p) => [f.nome, p.nome, PARENTESCOS[p.parentesco], p.nascimento ?? "", formatarCelular(p.celular), nomeDe(f.congregacao_id)])))}>Baixar planilha</button></div>}
             </>
           )}
           {familia && <JanelaDaFamilia key={familia.id} f={familia} dados={dados} aoFechar={fechar} recarregar={recarregar} />}

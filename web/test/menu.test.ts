@@ -20,7 +20,7 @@ const pessoa = (funcoes: Funcao[], departamentos: object[] = []) =>
   } as unknown as Conta);
 
 const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
-const IGREJA = ["/mural", "/eventos", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
+const IGREJA = ["/calendario", "/mural", "/eventos", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
 const TURMAS = "/ebd";
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
 const ENSINO_COM_TURMAS = ["/mensagens", "/escola", TURMAS, "/agenda", "/telao"];

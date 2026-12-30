@@ -95,7 +95,7 @@ export function TelaAta({ id }: { id: string }) {
   return (
     <main className="pagina pagina-larga igreja">
       <Topo voltar={{ para: "/atas", nome: "Todas as atas" }} titulo={`Ata nº ${ata.numero}`} sobre={`${ata.titulo} · ${dataEmTexto(ata.data)} · ${ata.congregacao}`}
-        acoes={<>{ata.pode_reabrir && <Confirmar rotulo="Reabrir" pergunta="Reabrir esta ata para corrigir? Se ela já foi assinada, o certo é registrar a correção numa ata nova. A reabertura fica no histórico." aoConfirmar={() => void fazer(() => api.reabrirAta(id))} />}<Link className="botao principal" to={`/atas/${id}/imprimir`}>Imprimir ou salvar em PDF</Link></>} />
+        acoes={<>{ata.pode_reabrir && <Confirmar rotulo="Reabrir" pergunta="Reabrir esta ata para corrigir? Se ela já foi assinada, o certo é registrar a correção numa ata nova. A reabertura fica no histórico." aoConfirmar={() => void fazer(() => api.reabrirAta(id))} />}<Link className="botao principal" to={`/atas/${id}/imprimir`}>Imprimir</Link></>} />
       {erro && <p className="aviso" role="alert">{erro}</p>}
       <TextoDaAta ata={ata} />
     </main>
@@ -212,7 +212,7 @@ export function TelaImprimirAta({ id }: { id: string }) {
   return (
     <main className="pagina pagina-larga igreja ata-pagina">
       <div className="nao-imprime">
-        <Topo voltar={{ para: `/atas/${id}`, nome: "Voltar para a ata" }} titulo="Imprimir a ata" acoes={dados && <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou salvar em PDF</button>} />
+        <Topo voltar={{ para: `/atas/${id}`, nome: "Voltar para a ata" }} titulo="Imprimir a ata" sobre="Na janela da impressão também dá para salvar em PDF." acoes={dados && <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir</button>} />
         {erro && <p className="aviso" role="alert">{erro}</p>}
         {!dados && !erro && <p className="discreto">Carregando…</p>}
         {dados && <Secao titulo="Opções"><label className="marcar"><input type="checkbox" checked={lista} onChange={(e) => setLista(e.target.checked)} /> <span>Juntar uma folha para os presentes assinarem</span></label></Secao>}

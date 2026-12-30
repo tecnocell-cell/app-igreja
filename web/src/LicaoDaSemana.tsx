@@ -51,7 +51,7 @@ export function TelaLicaoDaSemana() {
       {!classes && !erro && <p className="discreto">Carregando…</p>}
       {classes?.length === 0 && (
         ensina
-          ? <p className="discreto">Nenhuma classe por aqui ainda. Para a sua aparecer, abra a revista em <Link to="/escola">Escola Bíblica</Link>, marque “Mostrar para a congregação” e confira se as lições têm data.</p>
+          ? <p className="discreto">Nenhuma classe por aqui ainda. Para a sua aparecer, abra a revista em <Link to="/escola">Revistas e lições</Link>, marque “Mostrar para a congregação” e confira se as lições têm data.</p>
           : <p className="discreto">Nenhuma classe por aqui ainda. Quando o professor mostrar a revista da classe, a lição aparece nesta página.</p>
       )}
       {classes?.map(({ revista: r, licao: l }) => (

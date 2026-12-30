@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { renderSVG } from "uqr";
 import { acessoDe, descreverFuncao } from "./acessos";
 import {
@@ -24,7 +24,7 @@ const nomeDe = (p: Pick<Pessoa, "nome" | "email">) => p.nome || p.email || "Sem 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
 /** A igreja e, para quem cuida do cadastro, as pessoas. Depois de cada mudança, lê de novo. */
-function useIgreja() {
+export function useIgreja() {
   const conta = useConta();
   const pode = acessoDe(conta);
   const cuida = pode.cuidaDePessoas;
@@ -84,7 +84,7 @@ export function TelaMural() {
   const { igreja, congregacao } = useConta().vinculo!;
   return (
     <main className="pagina pagina-larga igreja">
-      <Topo titulo="Avisos e agenda" sobre={`${congregacao.nome} · ${igreja.nome}`} />
+      <Topo titulo="Avisos" sobre={`${congregacao.nome} · ${igreja.nome}`} />
       <PedirNome />
       <Mural />
       <Notificacoes />
@@ -142,7 +142,7 @@ export function TelaDepartamentos() {
 export function TelaPessoas() {
   const d = useIgreja();
   const [janela, setJanela] = useState<"cadastrar" | "importar">();
-  const [aberta, setAberta] = useState<string>();
+  const ir = useNavigate();
   const lugares = d.igreja?.congregacoes.filter((c) => d.pode.cuidaCadastro(c.id)) ?? [];
   const minha = d.conta.vinculo!.congregacao.id;
   return (
@@ -155,8 +155,8 @@ export function TelaPessoas() {
     )}>
       {(igreja) => (
         <>
-          <ListaDePessoas pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} eu={d.conta} recarregar={d.recarregar} aberta={aberta} setAberta={setAberta} />
-          {janela === "cadastrar" && <CadastrarPessoa lugares={lugares} minha={minha} aoFechar={() => setJanela(undefined)} aoCadastrar={(id) => { setJanela(undefined); d.recarregar(); setAberta(id); }} />}
+          <ListaDePessoas pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} />
+          {janela === "cadastrar" && <CadastrarPessoa lugares={lugares} minha={minha} aoFechar={() => setJanela(undefined)} aoCadastrar={(id) => void ir(`/pessoas/${id}`)} />}
           {janela === "importar" && <ImportarPessoas lugares={lugares} minha={minha} aoFechar={() => setJanela(undefined)} aoImportar={d.recarregar} />}
         </>
       )}
@@ -315,15 +315,7 @@ function Convite({ nome, codigo, aoTrocar }: { nome: string; codigo: string; aoT
   );
 }
 
-function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: {
-  aberta: string | undefined;
-  setAberta: (id: string | undefined) => void;
-  pessoas: Pessoa[];
-  igreja: Igreja;
-  eu: Conta;
-  recarregar: () => void;
-}) {
-  const pode = acessoDe(eu);
+function ListaDePessoas({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) {
   const [filtro, setFiltro] = useState("");
   const [busca, setBusca] = useState("");
   const [encerradas, setEncerradas] = useState(false);
@@ -339,7 +331,6 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: 
         (digitos.length >= 3 && (p.ficha?.celular ?? "").includes(digitos))),
   );
   const quantasEncerradas = pessoas.filter((p) => p.situacao === "desativado").length;
-  const pessoa = pessoas.find((p) => p.id === aberta);
   return (
     <>
       <div className="busca-pessoas">
@@ -367,7 +358,7 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: 
               const funcoes = p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false));
               return (
                 <tr key={p.id}>
-                  <td><span className="nome-com-foto"><Retrato src={enderecoDaFoto(p)} nome={nomeDe(p)} /><strong>{nomeDe(p)}</strong></span></td>
+                  <td><span className="nome-com-foto"><Retrato src={enderecoDaFoto(p)} nome={nomeDe(p)} /><Link to={`/pessoas/${p.id}`}>{nomeDe(p)}</Link></span></td>
                   <td>{[p.cargo, ...funcoes].join(" · ")}</td>
                   {congregacoes.length > 1 && <td>{nomeDaCongregacao(igreja, p.congregacao_id)}</td>}
                   <td>
@@ -375,22 +366,12 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: 
                       : p.saida_motivo ? `Saiu: ${MOTIVOS_DE_SAIDA[p.saida_motivo].toLowerCase()}${p.saida_em ? ` em ${dataCurta.format(new Date(`${p.saida_em}T12:00`))}` : ""}`
                         : !p.email ? <span className="etiqueta">Sem conta no app</span> : !p.ficha ? <span className="etiqueta alerta">Sem ficha</span> : <span className="etiqueta">Ativo</span>}
                   </td>
-                  <td className="tabela-acoes"><button type="button" className="botao" aria-label={`Abrir ${nomeDe(p)}`} onClick={() => setAberta(p.id)}>Abrir</button></td>
+                  <td className="tabela-acoes"><Link className="botao" aria-label={`Abrir ${nomeDe(p)}`} to={`/pessoas/${p.id}`}>Abrir</Link></td>
                 </tr>
               );
             })}
           </tbody>
         </table>
-      )}
-      {pessoa && (
-        <EditarPessoa
-          pessoa={pessoa}
-          igreja={igreja}
-          eu={eu}
-          pode={pode}
-          aoFechar={() => setAberta(undefined)}
-          recarregar={recarregar}
-        />
       )}
     </>
   );
@@ -399,7 +380,7 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: 
 const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /** A ficha na janela da pessoa: contatos para quem cuida do cadastro, e a correção. */
-function FichaDaPessoa({ pessoa, podeCorrigir, recarregar }: { pessoa: Pessoa; podeCorrigir: boolean; recarregar: () => void }) {
+export function FichaDaPessoa({ pessoa, podeCorrigir, recarregar }: { pessoa: Pessoa; podeCorrigir: boolean; recarregar: () => void }) {
   const [corrigindo, setCorrigindo] = useState(false);
   const f = pessoa.ficha;
   if (!f) return <p className="aviso">A pessoa ainda não preencheu a ficha. Ela preenche ao entrar no app.</p>;
@@ -538,7 +519,7 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
         <p><strong>Rol de membros</strong> <span className="discreto">· {membros.length} {membros.length === 1 ? "pessoa" : "pessoas"}</span></p>
         <div className="pessoas-acoes">
           <button type="button" className="botao" onClick={() => imprimir("Rol de membros", `${onde} · ${hoje}`, cabecalhoMembros, membros.map(linhaMembro))}>
-            Imprimir a lista
+            Imprimir
           </button>
           <button type="button" className="botao" onClick={() => baixarCsv("rol-de-membros.csv", [...cabecalhoMembros, "E-mail", "Situação"],
             membros.map((p) => [...linhaMembro(p), p.email ?? "", p.situacao === "bloqueado" ? "suspenso" : "ativo"]))}>
@@ -605,13 +586,13 @@ function SecaoTermo() {
 
 const nomeDaCongregacao = (igreja: Igreja, id: string | null) => igreja.congregacoes.find((c) => c.id === id)?.nome ?? "";
 /** A função como vem na lista de pessoas, com os nomes no lugar dos códigos. */
-function funcaoComNomes(igreja: Igreja, f: Pessoa["funcoes"][number]) {
+export function funcaoComNomes(igreja: Igreja, f: Pessoa["funcoes"][number]) {
   const c = igreja.congregacoes.find((x) => x.id === f.congregacao_id);
   const d = igreja.departamentos.find((x) => x.id === f.departamento_id);
   return { funcao: f.funcao, congregacao: c ? { id: c.id, nome: c.nome } : null, departamento: d ? { id: d.id, nome: d.nome } : null };
 }
 
-function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
+export function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
   pessoa: Pessoa;
   igreja: Igreja;
   eu: Conta;
@@ -665,12 +646,6 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
       {erro && <p className="aviso" role="alert">{erro}</p>}
       <FotoNoCadastro src={enderecoDaFoto(pessoa)} nome={nomeDe(pessoa)} aoMudar={(propria || mudaCadastro) && pessoa.situacao !== "desativado" ? async (dados) => { await api.mudarFoto(pessoa.id, dados); recarregar(); } : undefined} deOutro={!propria} />
       <FichaDaPessoa pessoa={pessoa} podeCorrigir={mudaCadastro} recarregar={recarregar} />
-      {pessoa.situacao !== "desativado" && (
-        <div className="pessoas-acoes">
-          <Link className="botao" to={`/familias?pessoa=${pessoa.id}`}>Família</Link>
-          <Link className="botao" to={`/documentos?pessoa=${pessoa.id}`}>Fazer um documento</Link>
-        </div>
-      )}
       {encerrando && (
         <form
           className="formulario encerrar"
@@ -959,6 +934,7 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "foto": return `colocou a foto de ${quem}`;
       case "foto_tirada": return `tirou a foto de ${quem}`;
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
+      case "link_de_conta": return `gerou um link para criar a conta de ${quem}`;
       case "link_de_senha": return `gerou um link de senha nova para ${quem}`;
       case "senha_pelo_link": return "criou uma senha nova pelo link";
       case "conta_criada": return "criou a conta pelo link da secretaria";

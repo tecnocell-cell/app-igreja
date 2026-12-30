@@ -303,7 +303,7 @@ export function TelaSenhaNova() {
 }
 
 const MarcaDaEntrada = ({ primeira }: { primeira: boolean }) =>
-  primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> Pregador</span> : <Marca />;
+  primeira ? <span className="marca"><img className="emblema" src="/icone.svg" alt="" /> App da igreja</span> : <Marca />;
 
 type Convite = Awaited<ReturnType<typeof api.lerConvite>>;
 

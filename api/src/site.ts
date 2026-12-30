@@ -108,6 +108,24 @@ export function comCabecalho(html: string, c: { titulo: string; resumo: string; 
     .replace(/<title>[^<]*<\/title>/, () => `${marcas}\n    <title>${escapar(c.titulo)}</title>`);
 }
 
+/** O nome que aparece na aba, nos avisos do aparelho e embaixo do ícone. Vazio enquanto não há igreja. */
+export async function nomeDaIgreja(db: Db, igrejaId?: string) {
+  const [ig] = await db.query<{ nome: string }>("SELECT nome FROM igrejas WHERE ($1::uuid IS NULL OR id = $1) ORDER BY criado_em, id LIMIT 1", [igrejaId ?? null]);
+  return ig?.nome ?? "";
+}
+/** Embaixo do ícone cabem poucas letras: corta no fim de uma palavra. */
+export function nomeCurto(nome: string) {
+  if (nome.length <= 14) return nome;
+  const inteiras = nome.slice(0, 15).replace(/\s+\S*$/, "").trim();
+  return inteiras.length <= 14 ? inteiras : nome.slice(0, 14).trim();
+}
+export function manifestoCom(texto: string, nome: string) {
+  return nome ? JSON.stringify({ ...JSON.parse(texto), name: nome, short_name: nomeCurto(nome) }) : texto;
+}
+export const comNomeDoApp = (html: string, nome: string) => (nome
+  ? html.replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*/, (_, antes: string) => antes + escapar(nomeCurto(nome))).replace(/<title>[^<]*<\/title>/, () => `<title>${escapar(nome)}</title>`)
+  : html);
+
 // O id não importa aqui: a regra só olha as funções.
 export const cuidaDoSite = (vinculo: Vinculo | null | undefined) => !!vinculo && acessoDe("", vinculo).cuidaDoSite;
 export function soAdmin(vinculo: Vinculo | null | undefined) {

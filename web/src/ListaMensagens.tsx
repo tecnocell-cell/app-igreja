@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { lerAgenda, listarMensagens } from "./acervo";
 import { textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { CartaoMensagem, NovaMensagem } from "./CartaoMensagem";
+import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import { mesmaSerie, ordenarSerie, semRepetir } from "./historico";
 import { aguardarSalvamentos } from "./salvamento";
@@ -63,13 +64,14 @@ export function ListaMensagens() {
 
   return (
     <main className="pagina pagina-larga">
-      <header className="lista-topo">
-        <h1>Mensagens</h1>
-        <div className="lista-acoes">
+      <Topo
+        titulo="Mensagens"
+        sobre="As suas pregações, prontas para abrir no púlpito."
+        acoes={<>
           <Link className="botao" to="/importar"><Icone nome="importar" /> Importar</Link>
-          <button type="button" className="botao principal" onClick={() => setCriando(true)}><Icone nome="mais" /> Nova</button>
-        </div>
-      </header>
+          <button type="button" className="botao principal" onClick={() => setCriando(true)}><Icone nome="mais" /> Nova mensagem</button>
+        </>}
+      />
 
       <input
         className="busca"
@@ -113,7 +115,7 @@ export function ListaMensagens() {
             ? `Nada encontrado para “${busca}”.`
             : serie
             ? "Nenhuma mensagem nesta série."
-            : "Você ainda não tem mensagens. Toque em Nova para começar, ou em Importar se já tem uma escrita."}
+            : "Você ainda não tem mensagens. Toque em Nova mensagem para começar, ou em Importar se já tem uma escrita."}
         </p>
       )}
 

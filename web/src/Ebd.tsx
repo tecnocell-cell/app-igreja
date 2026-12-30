@@ -378,7 +378,7 @@ function Numeros({ congregacao, de, ate, nome }: { congregacao: string; de: stri
           <tbody>{dados.map(linha)}</tbody>
         </table>
       </Secao>
-      <Secao titulo="Por aluno" acao={<button type="button" className="botao nao-imprime" onClick={planilha}>Baixar para planilha</button>}>
+      <Secao titulo="Por aluno" acao={<button type="button" className="botao nao-imprime" onClick={planilha}>Baixar planilha</button>}>
         <div className="alunos-por-turma">
           {dados.filter((t) => t.alunos.length).map((t) => (
             <section key={t.id}>

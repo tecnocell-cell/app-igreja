@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { api, ErroApi, textoDoErro, type Topico } from "./api";
 import { lerArquivo, TIPOS_ACEITOS } from "./arquivos";
+import { Topo } from "./Casca";
 import { AreaTexto, Icone } from "./componentes";
 
 const MAXIMO = 80_000;
@@ -61,77 +62,70 @@ export function ImportarPregacao() {
   const pronto = /\p{L}/u.test(texto) && sobra <= 0 && !fazendo;
 
   return (
-    <>
-      <header className="barra">
-        <Link className="voltar" to="/mensagens">
-          <Icone nome="voltar" /> Mensagens
-        </Link>
-      </header>
-      <main className="pagina">
-        <h1>Importar pregação</h1>
-        {semServidor && (
-          <p className="aviso" role="alert">
-            O app está aberto pela cópia deste aparelho, sem falar com o servidor, e assim não dá para importar. Se o Pregador roda neste
-            computador, abra o “Abrir Pregador” e deixe a janela dele aberta. Depois recarregue esta página.
-          </p>
-        )}
-        {erro && <p className="aviso" role="alert">{erro}</p>}
-        {fazendo === "ia" || fazendo === "separando" ? (
-          <p className="criando" role="status">
-            {fazendo === "ia"
-              ? "A IA está lendo a pregação e separando os tópicos. Pode levar alguns minutos se o texto for longo. Deixe esta tela aberta."
-              : "Separando os tópicos…"}
-          </p>
-        ) : (
-          <div className="importar">
-            <p>Cole a pregação ou escolha um arquivo. O app separa os tópicos e prepara os slides, e você revisa antes de pregar.</p>
-            <div>
-              <input
-                ref={arquivo}
-                id="arquivo"
-                className="so-leitor"
-                type="file"
-                accept={TIPOS_ACEITOS}
-                disabled={Boolean(fazendo)}
-                onChange={(e) => void escolher(e.target.files?.[0])}
-              />
-              <label className="botao" htmlFor="arquivo">{fazendo === "lendo" ? "Lendo o arquivo…" : "Escolher arquivo"}</label>
-              <p className="discreto">PDF, Word (.docx) ou texto.</p>
-            </div>
-            <div>
-              <label htmlFor="pregacao">Texto da pregação</label>
-              <AreaTexto id="pregacao" valor={texto} placeholder="Cole aqui" aoMudar={setTexto} />
-              {sobra > 0 && (
-                <p className="aviso" role="alert">
-                  O texto passou do limite em {numero.format(sobra)} letras. Importe em duas partes.
-                </p>
-              )}
-            </div>
-            <div className="opcoes-rascunho">
-              {temIa && (
-                <div>
-                  <button type="button" className="botao principal" disabled={!pronto} onClick={() => void importar(true)}>Preparar com IA</button>
-                  <p className="discreto">
-                    O texto inteiro é enviado à Anthropic, a empresa da IA. Tire antes nomes e casos particulares. A IA escolhe onde
-                    cada trecho entra, sem mudar o que você escreveu, e sugere frases-chave e slides.
-                  </p>
-                </div>
-              )}
+    <main className="pagina pagina-larga">
+      <Topo voltar={{ para: "/mensagens", nome: "Mensagens" }} titulo="Importar pregação" />
+      {semServidor && (
+        <p className="aviso" role="alert">
+          O app está aberto pela cópia deste aparelho, sem falar com o servidor, e assim não dá para importar. Se ele roda neste
+          computador, abra o “Abrir Pregador” e deixe a janela dele aberta. Depois recarregue esta página.
+        </p>
+      )}
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {fazendo === "ia" || fazendo === "separando" ? (
+        <p className="criando" role="status">
+          {fazendo === "ia"
+            ? "A IA está lendo a pregação e separando os tópicos. Pode levar alguns minutos se o texto for longo. Deixe esta tela aberta."
+            : "Separando os tópicos…"}
+        </p>
+      ) : (
+        <div className="importar">
+          <p>Cole a pregação ou escolha um arquivo. O app separa os tópicos e prepara os slides, e você revisa antes de pregar.</p>
+          <div>
+            <input
+              ref={arquivo}
+              id="arquivo"
+              className="so-leitor"
+              type="file"
+              accept={TIPOS_ACEITOS}
+              disabled={Boolean(fazendo)}
+              onChange={(e) => void escolher(e.target.files?.[0])}
+            />
+            <label className="botao" htmlFor="arquivo">{fazendo === "lendo" ? "Lendo o arquivo…" : "Escolher arquivo"}</label>
+            <p className="discreto">PDF, Word (.docx) ou texto.</p>
+          </div>
+          <div>
+            <label htmlFor="pregacao">Texto da pregação</label>
+            <AreaTexto id="pregacao" valor={texto} placeholder="Cole aqui" aoMudar={setTexto} />
+            {sobra > 0 && (
+              <p className="aviso" role="alert">
+                O texto passou do limite em {numero.format(sobra)} letras. Importe em duas partes.
+              </p>
+            )}
+          </div>
+          <div className="opcoes-rascunho">
+            {temIa && (
               <div>
-                <button type="button" className={temIa ? "botao" : "botao principal"} disabled={!pronto} onClick={() => void importar(false)}>
-                  {temIa ? "Separar sem IA" : "Preparar pregação"}
-                </button>
+                <button type="button" className="botao principal" disabled={!pronto} onClick={() => void importar(true)}>Preparar com IA</button>
                 <p className="discreto">
-                  Separa pelos títulos do texto, como “Introdução” e “1. Primeiro ponto”, e reconhece linhas que começam com
-                  “Aplicação:” e “Ilustração:”.
+                  O texto inteiro é enviado à Anthropic, a empresa da IA. Tire antes nomes e casos particulares. A IA escolhe onde
+                  cada trecho entra, sem mudar o que você escreveu, e sugere frases-chave e slides.
                 </p>
               </div>
-              {temIa === false && <p className="discreto">A IA não está ligada neste servidor.</p>}
+            )}
+            <div>
+              <button type="button" className={temIa ? "botao" : "botao principal"} disabled={!pronto} onClick={() => void importar(false)}>
+                {temIa ? "Separar sem IA" : "Preparar pregação"}
+              </button>
+              <p className="discreto">
+                Separa pelos títulos do texto, como “Introdução” e “1. Primeiro ponto”, e reconhece linhas que começam com
+                “Aplicação:” e “Ilustração:”.
+              </p>
             </div>
+            {temIa === false && <p className="discreto">A IA não está ligada neste servidor.</p>}
           </div>
-        )}
-      </main>
-    </>
+        </div>
+      )}
+    </main>
   );
 }
 

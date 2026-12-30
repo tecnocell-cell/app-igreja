@@ -86,7 +86,7 @@ export function Escola() {
   const { revistas, avisos } = useRevistas();
   return (
     <main className="pagina pagina-larga">
-      <Topo titulo="Escola Bíblica" acoes={<Link className="botao principal" to="/escola/importar"><Icone nome="importar" /> Importar revista</Link>} />
+      <Topo titulo="Revistas e lições" sobre="As revistas da Escola Bíblica que você usa, lição por lição." acoes={<Link className="botao principal" to="/escola/importar"><Icone nome="importar" /> Importar revista</Link>} />
       {avisos}
       {revistas?.length === 0 && (
         <p className="discreto">
@@ -143,7 +143,7 @@ export function TelaRevista({ id }: { id: string }) {
       <Topo
         titulo={revista?.titulo ?? "Revista"}
         sobre={revista?.tema}
-        voltar={{ para: "/escola", nome: "Escola Bíblica" }}
+        voltar={{ para: "/escola", nome: "Revistas e lições" }}
         acoes={revista && (
           <>
             <button type="button" className="botao" onClick={() => setJanela("editar")}>Editar</button>

@@ -232,7 +232,7 @@ function ListaDeInscritos({ e, inscritos, fazer }: { e: Evento; inscritos: Inscr
         </tbody>
       </table>
       <div className="pessoas-acoes">
-        <button type="button" className="botao" onClick={() => imprimir(e.titulo, `${quando.format(new Date(e.inicio))} · ${lotacao(e)}`, ["Nome", "Pessoas", ...(e.valor ? ["Pagou"] : []), "Assinatura"], inscritos.filter((i) => i.situacao === "confirmada").map((i) => [i.nome, String(i.pessoas), ...(e.valor ? [sim(i.pago)] : []), ""]))}>Imprimir a lista</button>
+        <button type="button" className="botao" onClick={() => imprimir(e.titulo, `${quando.format(new Date(e.inicio))} · ${lotacao(e)}`, ["Nome", "Pessoas", ...(e.valor ? ["Pagou"] : []), "Assinatura"], inscritos.filter((i) => i.situacao === "confirmada").map((i) => [i.nome, String(i.pessoas), ...(e.valor ? [sim(i.pago)] : []), ""]))}>Imprimir</button>
         <button type="button" className="botao" onClick={() => baixarCsv("inscritos.csv", ["Nome", "Celular", "Pessoas", "Situação", "Pagou", "Chegou", "Observação"], inscritos.map((i) => [i.nome, formatarCelular(i.celular), String(i.pessoas), i.situacao === "confirmada" ? "Confirmado" : "Na espera", sim(i.pago), sim(i.presente), i.observacao]))}>Baixar planilha</button>
       </div>
     </>

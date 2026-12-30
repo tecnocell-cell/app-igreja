@@ -5,7 +5,7 @@ import { desligarLembretes, ligarLembretes, situacaoLembretes, type SituacaoLemb
 const explicacoes: Record<SituacaoLembretes, string> = {
   ligado: "Este aparelho recebe as notificações, mesmo com o app fechado.",
   desligado: "Receba aqui os avisos e os eventos da igreja assim que forem publicados.",
-  bloqueado: "As notificações do Pregador estão bloqueadas. Libere nas configurações do navegador ou do aparelho.",
+  bloqueado: "As notificações do app estão bloqueadas. Libere nas configurações do navegador ou do aparelho.",
   instalar: "No iPhone e no iPad, as notificações só funcionam com o app instalado: no Safari, toque em Compartilhar e em Adicionar à Tela de Início.",
   "sem-suporte": "Este navegador não recebe notificações. Ative em outro aparelho.",
 };

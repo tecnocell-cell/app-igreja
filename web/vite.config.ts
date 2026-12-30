@@ -11,24 +11,9 @@ export default defineConfig({
       registerType: "prompt",
       // Quem registra é Conta.tsx: o visitante do site não pode baixar os 21 MB do app.
       injectRegister: false,
-      includeAssets: ["icone.svg", "apple-touch-icon.png"],
-      manifest: {
-        id: "/",
-        name: "Pregador",
-        short_name: "Pregador",
-        description: "Mensagens em tópicos, prontas para o púlpito",
-        lang: "pt-BR",
-        start_url: "/",
-        scope: "/",
-        display: "standalone",
-        background_color: "#f6f4ef",
-        theme_color: "#1f3a5f",
-        icons: [
-          { src: "icone-192.png", sizes: "192x192", type: "image/png" },
-          { src: "icone-512.png", sizes: "512x512", type: "image/png" },
-          { src: "icone-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-        ],
-      },
+      includeAssets: ["icone.svg", "apple-touch-icon.png", "icone-192.png", "icone-512.png", "icone-maskable-512.png"],
+      // O arquivo fica em public/: o servidor troca o nome pelo da igreja, e a cópia do aparelho não pode guardar o nome antigo.
+      manifest: false,
       workbox: {
         // A Bíblia inteira (4 MB) entra junto: ninguém sabe de antemão que livro vai abrir no púlpito.
         globPatterns: ["**/*.{js,mjs,css,html,svg,woff2}", "fundos/*.webp", "gravuras/*.webp", "biblia/*.{json,txt}"],

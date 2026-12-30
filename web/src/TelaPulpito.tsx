@@ -369,7 +369,7 @@ function Plano({ colecao }: { colecao: ColecaoDeEsbocos }) {
             <button type="button" aria-pressed={!planilha} onClick={() => setParametros({}, { replace: true })}>Por mês</button>
             <button type="button" aria-pressed={planilha} onClick={() => setParametros({ ver: "planilha" }, { replace: true })}>Planilha</button>
           </div>
-          <button type="button" className="botao" onClick={() => void baixar()}>Baixar para o Excel</button>
+          <button type="button" className="botao" onClick={() => void baixar()}>Baixar planilha</button>
           {planilha && <button type="button" className="botao" onClick={() => window.print()}>Imprimir</button>}
         </div>
         {(erro || falha) && <p className="aviso" role="alert">{erro || falha}</p>}

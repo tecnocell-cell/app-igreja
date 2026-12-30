@@ -22,13 +22,14 @@ import { criarEbd } from "./ebd.js";
 import * as registros from "./esquemasRegistros.js";
 import { criarPregacoes, lerPregacoes } from "./pregacoesDoSite.js";
 import { criarRegistros } from "./registros.js";
+import { criarVisaoGeral } from "./visaoGeral.js";
 import { lerFoto, salvarFoto, versaoDaFoto } from "./fotosDosMembros.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
 import { criarCms, lerImagem, lerNoticias, lerPagina, prepararSites } from "./cms.js";
 import * as esquemasSite from "./esquemasSite.js";
-import { cuidaDoSite, comCabecalho, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
+import { cuidaDoSite, comCabecalho, comNomeDoApp, manifestoCom, nomeDaIgreja, igrejaDoSite, lerLogo, lerSite, salvarLogo, salvarSite, soAdmin, tipoDaImagem } from "./site.js";
 import { slidesDosTopicos, type Criador, type Apoiador, type Explicador, type GeradorDeSlides, type Importador } from "./ia.js";
 import { dividir, montar, separarSemIa } from "./importacao.js";
 import type { Aviso, Lembretes } from "./lembretes.js";
@@ -687,6 +688,13 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     });
   }
 
+  // A agenda única, a busca, a história da pessoa e o resumo de quem dirige.
+  const visaoGeralDe = (res: Response) => criarVisaoGeral(db, quemDe(res));
+  api.get("/agenda-geral", async (req, res) => void res.json(await visaoGeralDe(res).agenda(registros.intervalo.parse(req.query))));
+  api.get("/busca", async (req, res) => void res.json(await visaoGeralDe(res).buscar(registros.busca.parse(req.query).q)));
+  api.get("/resumo", async (_req, res) => void res.json(await visaoGeralDe(res).resumo()));
+  api.get("/pessoas/:id/historia", async (req, res) => void res.json(await visaoGeralDe(res).historia(idDe(req))));
+
   // O livro de atas e o patrimônio.
   const registrosDe = (res: Response) => criarRegistros(db, quemDe(res));
   api.get("/atas", async (_req, res) => void res.json(await registrosDe(res).atas.listar()));
@@ -1292,7 +1300,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.post("/lembretes/teste", async (_req, res) => {
     const { id } = contaDe(res);
     limiteTeste.contar(id);
-    const aviso = { titulo: "Notificações ativadas", corpo: "É assim que o Pregador vai avisar você.", url: "/" };
+    const aviso = { titulo: "Notificações ativadas", corpo: "É assim que o app vai avisar você.", url: "/" };
     const { enviados } = await exigirLembretes().avisar(id, aviso);
     if (!enviados) throw new ErroHttp(502, "O serviço de notificações não aceitou o teste. Tente de novo.");
     res.status(204).end();
@@ -1382,13 +1390,19 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   if (pastaWeb && existsSync(pastaWeb)) {
     // Só os arquivos com hash no nome podem ficar em cache; index.html e sw.js precisam ser revalidados.
+    // O app instalado no celular leva o nome da igreja, e não o do programa.
+    app.get("/manifest.webmanifest", async (req, res) => {
+      const texto = await readFile(path.join(pastaWeb, "manifest.webmanifest"), "utf8");
+      res.set("Cache-Control", "no-cache").type("application/manifest+json").send(manifestoCom(texto, await nomeDaIgreja(db, await igrejaDaVisita(req))));
+    });
     app.use(arquivosCompactados(pastaWeb));
     app.use("/assets", express.static(path.join(pastaWeb, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
     // As páginas do site saem com o título e o resumo no HTML. O resto do app usa o index.html como está.
     app.get(["/", "/site", "/site/{*resto}"], async (req, res) => {
-      const html = await readFile(path.join(pastaWeb, "index.html"), "utf8");
+      const igreja = await igrejaDaVisita(req);
+      const html = comNomeDoApp(await readFile(path.join(pastaWeb, "index.html"), "utf8"), await nomeDaIgreja(db, igreja));
       res.set("Cache-Control", "no-cache").type("html");
-      const site = await lerSite(db, await igrejaDaVisita(req));
+      const site = await lerSite(db, igreja);
       if (!site) return void res.send(html);
       const [, , a = "", b = ""] = req.path.split("/");
       const lista = (a === "noticias" || a === "pregacoes") && !b;
@@ -1411,8 +1425,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     });
     // Sem redirect: /biblia é uma tela do app e também o nome da pasta com os livros.
     app.use(express.static(pastaWeb, { redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "no-cache") }));
-    app.get("/{*rota}", (_req, res) => {
-      res.set("Cache-Control", "no-cache").sendFile("index.html", { root: pastaWeb });
+    app.get("/{*rota}", async (req, res) => {
+      const html = await readFile(path.join(pastaWeb, "index.html"), "utf8");
+      res.set("Cache-Control", "no-cache").type("html").send(comNomeDoApp(html, await nomeDaIgreja(db, await igrejaDaVisita(req))));
     });
   }
   return app;

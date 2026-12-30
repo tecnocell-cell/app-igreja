@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { lerAgenda, listarMensagens } from "./acervo";
 import { api, textoDoErro, type Compromisso, type MensagemResumo } from "./api";
+import { Topo } from "./Casca";
 import { Confirmar, Dialogo, Icone } from "./componentes";
 import { jaPassou, jaPregadaEm, montarHistorico, pregacoesDe, semRepetir } from "./historico";
 import { Notificacoes } from "./Notificacoes";
@@ -64,18 +65,27 @@ export function Agenda() {
     if (mudou) recarregar();
   }
 
+  const [mes, setMes] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const marcados = new Map<string, number>();
+  for (const c of compromissos ?? []) {
+    const dia = paraData(new Date(c.inicio));
+    marcados.set(dia, (marcados.get(dia) ?? 0) + 1);
+  }
   const proximos = compromissos?.filter((c) => !jaPassou(c)) ?? [];
   const pregadas = compromissos?.filter((c) => jaPassou(c)).length ?? 0;
 
   return (
     <>
       <main className="pagina pagina-larga">
-        <header className="lista-topo">
-          <h1>Agenda</h1>
-          <button type="button" className="botao principal" onClick={() => setFormulario(vendoHistorico ? { dia: ultimoDomingo() } : {})}>
-            <Icone nome="mais" /> {vendoHistorico ? "Registrar" : "Marcar"}
-          </button>
-        </header>
+        <Topo
+          titulo="Minhas pregações"
+          sobre="Onde e quando você vai pregar, com lembrete, e o histórico do que já pregou."
+          acoes={(
+            <button type="button" className="botao principal" onClick={() => setFormulario(vendoHistorico ? { dia: ultimoDomingo() } : {})}>
+              <Icone nome="mais" /> {vendoHistorico ? "Registrar" : "Marcar"}
+            </button>
+          )}
+        />
 
         {erro && (
           <div className="aviso" role="alert">
@@ -91,7 +101,7 @@ export function Agenda() {
         )}
         {!compromissos && !erro && <p className="discreto">Carregando…</p>}
         <div className="agenda-colunas">
-        <Calendario compromissos={compromissos ?? []} aoEscolher={(dia) => setFormulario({ dia })} />
+        <Calendario mes={mes} marcados={marcados} rotulo="Marcar em" aoMudarMes={setMes} aoEscolher={(dia) => setFormulario({ dia })} />
         <div className="agenda-lista">
         <div className="abas" role="group" aria-label="O que mostrar">
           <button type="button" aria-pressed={!vendoHistorico} onClick={() => setVendoHistorico(false)}>Próximos</button>
@@ -193,18 +203,19 @@ export function ItemDaAgenda({ compromisso: c, aoEditar }: { compromisso: Compro
 const mesEAno = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" });
 const diaInteiro = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" });
 
-/** Mês com os dias marcados. Tocar num dia abre um compromisso novo nele. */
-function Calendario({ compromissos, aoEscolher }: { compromissos: Compromisso[]; aoEscolher: (dia: Date) => void }) {
-  const [mes, setMes] = useState(() => {
-    const d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-  const andar = (passo: number) => setMes(new Date(mes.getFullYear(), mes.getMonth() + passo, 1));
-  const marcados = new Map<string, number>();
-  for (const c of compromissos) {
-    const dia = paraData(new Date(c.inicio));
-    marcados.set(dia, (marcados.get(dia) ?? 0) + 1);
-  }
+/** Mês com os dias marcados: serve a "Minhas pregações" e à agenda da igreja. */
+export function Calendario({ mes, marcados, escolhido, rotulo, aoMudarMes, aoEscolher }: {
+  /** O primeiro dia do mês. */
+  mes: Date;
+  /** Quantos itens há em cada dia. */
+  marcados: Map<string, number>;
+  escolhido?: string;
+  /** O que tocar num dia faz, para o leitor de tela. */
+  rotulo: string;
+  aoMudarMes: (mes: Date) => void;
+  aoEscolher: (dia: Date) => void;
+}) {
+  const andar = (passo: number) => aoMudarMes(new Date(mes.getFullYear(), mes.getMonth() + passo, 1));
   const hoje = paraData(new Date());
   const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
   return (
@@ -227,7 +238,8 @@ function Calendario({ compromissos, aoEscolher }: { compromissos: Compromisso[];
               className={total ? "marcado" : undefined}
               style={i === 0 ? { gridColumnStart: mes.getDay() + 1 } : undefined}
               aria-current={chave === hoje ? "date" : undefined}
-              aria-label={`Marcar em ${diaInteiro.format(dia)}${total ? `, ${total} já ${total === 1 ? "marcado" : "marcados"}` : ""}`}
+              aria-pressed={escolhido === undefined ? undefined : escolhido === chave}
+              aria-label={`${rotulo} ${diaInteiro.format(dia)}${total ? `, ${total} já ${total === 1 ? "marcado" : "marcados"}` : ""}`}
               onClick={() => aoEscolher(dia)}
             >
               {i + 1}
@@ -240,7 +252,7 @@ function Calendario({ compromissos, aoEscolher }: { compromissos: Compromisso[];
 }
 
 const dois = (n: number) => String(n).padStart(2, "0");
-const paraData = (d: Date) => `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+export const paraData = (d: Date) => `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
 const paraHora = (d: Date) => `${dois(d.getHours())}:${dois(d.getMinutes())}`;
 
 /** O próximo domingo às 19h é o palpite mais provável. */

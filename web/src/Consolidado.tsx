@@ -179,7 +179,7 @@ export function Documento({ titulo = "Prestação de contas", sobre, voltar, rot
             <section>
               {opcoes}
               <div className="exportar-botoes">
-                <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou salvar em PDF</button>
+                <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir</button>
                 {botoes}
               </div>
               <p className="discreto">Para o PDF, escolha “Salvar como PDF” na janela de impressão.</p>

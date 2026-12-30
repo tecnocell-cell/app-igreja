@@ -35,16 +35,17 @@ const GRUPOS: GrupoDoMenu[] = [
     id: "ensino", titulo: "Pregação e ensino", icone: "escola", itens: [
       { para: "/mensagens", nome: "Mensagens", icone: "lista", pode: prepara },
       { para: "/pulpito", nome: "Púlpito Pronto", icone: "pulpito", pode: (a) => a.pulpito },
-      { para: "/escola", nome: "Escola Bíblica", icone: "escola", pode: prepara },
+      { para: "/escola", nome: "Revistas e lições", icone: "escola", pode: prepara },
       { para: "/ebd", nome: "Turmas e chamada", icone: "presenca", pode: (a) => a.temTurmas },
-      { para: "/agenda", nome: "Minha agenda", icone: "agenda", pode: prepara },
+      { para: "/agenda", nome: "Minhas pregações", icone: "relogio", pode: prepara },
       // O endereço abre para qualquer pessoa que entrou: quem cuida do projetor pode não pregar.
       { para: "/telao", nome: "Telão", icone: "telao", pode: (a) => a.projeta },
     ],
   },
   {
     id: "igreja", titulo: "Minha igreja", icone: "igreja", itens: [
-      { para: "/mural", nome: "Avisos e agenda", icone: "conversa" },
+      { para: "/calendario", nome: "Agenda", icone: "agenda" },
+      { para: "/mural", nome: "Avisos", icone: "conversa" },
       { para: "/eventos", nome: "Eventos e inscrições", icone: "evento" },
       { para: "/oracao", nome: "Pedidos de oração", icone: "oracao", conta: "oracoes" },
       { para: "/escalas", nome: "Escalas", icone: "escala", conta: "escalas" },
@@ -132,7 +133,7 @@ export function ondeEsta(menu: GrupoDoMenu[], caminho: string) {
 export function barraDoCelular(a: Acesso): (ItemDoMenu & { curto: string })[] {
   const itens = menuDe(a).flatMap((g) => g.itens);
   const ordem: [string, string][] = [
-    ["/", "Início"], ["/biblia", "Bíblia"], ["/mensagens", "Mensagens"], ["/financas", "Finanças"], ["/pessoas", "Pessoas"], ["/mural", "Avisos"], ["/panorama", "Panorama"],
+    ["/", "Início"], ["/biblia", "Bíblia"], ["/mensagens", "Mensagens"], ["/financas", "Finanças"], ["/pessoas", "Pessoas"], ["/mural", "Avisos"], ["/calendario", "Agenda"], ["/panorama", "Panorama"],
   ];
   return ordem.flatMap(([para, curto]) => {
     const item = itens.find((i) => i.para === para && !(para === "/financas" && !a.veCaixas));

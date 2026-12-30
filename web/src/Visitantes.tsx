@@ -11,6 +11,7 @@ import { baixarCsv, Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
 import { useSite } from "./Site";
 import { dataEmTexto, hoje, useDados } from "./useDados";
+import { useBusca } from "./useBusca";
 
 type Congregacao = { id: string; nome: string };
 const semAcento = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -24,7 +25,7 @@ export function TelaVisitantes() {
   const [aberto, setAberto] = useState<string>();
   const [filtro, setFiltro] = useState<"" | "todos" | SituacaoDoVisitante>("");
   const [onde, setOnde] = useState("");
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBusca();
   const mudou = useCallback(() => { recarregar(); atualizar(); }, [recarregar, atualizar]);
 
   const varias = (dados?.congregacoes.length ?? 0) > 1;
@@ -99,7 +100,7 @@ export function TelaVisitantes() {
                     "visitantes.csv",
                     ["Nome", "Celular", "Bairro", "Primeira visita", "Última visita", "Visitas", "Situação", "Como conheceu", "Congregação"],
                     vistos.map((v) => [v.nome, formatarCelular(v.celular), v.bairro, v.primeira_visita, v.ultima_visita, String(v.visitas), SITUACOES_DO_VISITANTE[v.situacao], v.como_conheceu && COMO_CONHECEU[v.como_conheceu], nomeDe(v.congregacao_id)]),
-                  )}>Baixar esta lista para planilha</button>
+                  )}>Baixar planilha</button>
                 </div>
               )}
             </>
@@ -295,7 +296,7 @@ export function FormularioPublico({ congregacoes, pagina = "visitante", aoFechar
         <p role="status" className="discreto">{aviso}</p>
         <div className="dialogo-acoes">
           <button type="button" className="botao" onClick={() => void copiar(link).then((deu) => setAviso(deu ? "Link copiado." : `Copie este link: ${link}`))}>Copiar link</button>
-          <button type="button" className="botao" onClick={imprimir}>Imprimir cartaz</button>
+          <button type="button" className="botao" onClick={imprimir}>Imprimir</button>
           <button type="button" className="botao principal" onClick={aoFechar}>Fechar</button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { acessoDe } from "./acessos";
+import { Busca } from "./Busca";
 import { Dialogo, Icone } from "./componentes";
 import { JanelaConta, useConta } from "./Conta";
 import { barraDoCelular, menuDe, ondeEsta, podeAbrir, type GrupoDoMenu } from "./menu";
@@ -69,13 +70,17 @@ function BotaoConta({ aoAbrir }: { aoAbrir: () => void }) {
   );
 }
 
+const BotaoBusca = ({ aoAbrir, atalho }: { aoAbrir: () => void; atalho?: boolean }) => (
+  <button type="button" className="menu-busca" onClick={aoAbrir}><Icone nome="buscar" /> <span>Buscar no app</span>{atalho && <kbd aria-hidden="true">Ctrl K</kbd>}</button>
+);
+
 /** Moldura das telas: menu ao lado nas telas largas; no celular, uma barra embaixo e o menu completo em uma gaveta. */
 export function Casca() {
   return <ComPendencias><Moldura /></ComPendencias>;
 }
 
 function Moldura() {
-  const [janela, setJanela] = useState<"conta" | "menu">();
+  const [janela, setJanela] = useState<"conta" | "menu" | "busca">();
   const conta = useConta();
   const acesso = acessoDe(conta);
   const caminho = useLocation().pathname;
@@ -84,10 +89,21 @@ function Moldura() {
   // Acende na barra só a página em que a pessoa está; as que não estão na barra acendem o Menu.
   const atual = ondeEsta(menuDe(acesso), caminho).item?.para;
   useTituloDaIgreja();
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k") return;
+      e.preventDefault();
+      // Uma janela aberta pode ter algo escrito: a busca espera ela fechar.
+      if (!document.querySelector("dialog[open]")) setJanela("busca");
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, []);
   return (
     <div className="casca">
       <nav className="lateral" aria-label="Principal">
         <Link className="menu-marca" to="/"><Marca nome={conta.vinculo?.igreja.nome} /></Link>
+        <BotaoBusca atalho aoAbrir={() => setJanela("busca")} />
         <MenuCompleto />
         <BotaoConta aoAbrir={() => setJanela("conta")} />
       </nav>
@@ -107,10 +123,12 @@ function Moldura() {
             <Marca nome={conta.vinculo?.igreja.nome} />
             <button type="button" className="botao-icone" aria-label="Fechar o menu" onClick={() => setJanela(undefined)}><Icone nome="fechar" /></button>
           </div>
+          <BotaoBusca aoAbrir={() => setJanela("busca")} />
           <MenuCompleto aoIr={() => setJanela(undefined)} />
           <BotaoConta aoAbrir={() => setJanela("conta")} />
         </Dialogo>
       )}
+      {janela === "busca" && <Busca aoFechar={() => setJanela(undefined)} />}
       {janela === "conta" && <JanelaConta aoFechar={() => setJanela(undefined)} />}
     </div>
   );

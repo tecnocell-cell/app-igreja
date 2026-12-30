@@ -467,6 +467,33 @@ export interface Pessoa {
   /** Só vem para o pastor presidente. */
   duas_etapas?: boolean;
 }
+/** O que a pessoa viveu na igreja: só para quem cuida do cadastro. */
+export interface HistoriaDaPessoa {
+  familia: { id: string; nome: string; usuario_id: string | null; parentesco: Parentesco; pessoa: string }[];
+  presenca: { reunioes: number; veio: number };
+  ultimas: { id: string; titulo: string; data: string; departamento: string }[];
+  turmas: { id: string; nome: string; atual: boolean; aulas: number; presencas: number }[];
+  escalas: { id: string; titulo: string; inicio: string; tarefa: string; resposta: "pendente" | "aceita" | "recusada"; departamento: string }[];
+  documentos: { id: string; tipo: TipoDeDocumento; numero: number; ano: number; data: string; cancelado: boolean }[];
+}
+export interface ItemDaAgendaGeral {
+  tipo: "evento" | "escala" | "pregacao"; id: string; titulo: string; inicio: string; local: string; onde: string;
+  /** Na escala, a tarefa de quem está olhando; na pregação, a mensagem. */
+  detalhe: string;
+  inscricao: boolean;
+}
+export interface Achado {
+  tipo: "pessoa" | "visitante" | "familia" | "documento" | "ata" | "bem" | "turma" | "evento" | "mensagem" | "hino";
+  id: string; titulo: string; detalhe: string;
+  /** O que falta para montar o endereço: o hinário do hino, o dia do evento, o tipo do documento. */
+  extra: string;
+}
+export interface ResumoDaIgreja {
+  lugar: string; membros: number; novos: number; visitantes: number; sem_contato: number;
+  reunioes: number; media: number | null; media_antes: number | null;
+  aniversarios: { id: string; nome: string; data: string }[];
+  caixa: { mes: string; entradas: number; saidas: number; saldo: number };
+}
 export interface SegurancaDaConta {
   aparelhos: { id: string; aparelho: string; criado_em: string; usado_em: string; atual: boolean }[];
   duas_etapas: { ligada: boolean; reservas: number };
@@ -960,6 +987,10 @@ export const api = {
   novoDepartamento: (nome: string) => chamar<{ id: string }>("POST", "/igreja/departamentos", { nome }),
   renomearDepartamento: (id: string, nome: string) => chamar<void>("PATCH", `/departamentos/${id}`, { nome }),
   excluirDepartamento: (id: string) => chamar<void>("DELETE", `/departamentos/${id}`),
+  agendaGeral: (de: string, ate: string, signal?: AbortSignal) => chamar<{ itens: ItemDaAgendaGeral[]; cultos: Horario[]; publica: boolean }>("GET", `/agenda-geral?de=${de}&ate=${ate}`, undefined, { signal }),
+  buscar: (q: string, signal?: AbortSignal) => chamar<Achado[]>("GET", `/busca?q=${encodeURIComponent(q)}`, undefined, { signal }),
+  resumo: (signal?: AbortSignal) => chamar<ResumoDaIgreja>("GET", "/resumo", undefined, { signal }),
+  historiaDaPessoa: (id: string, signal?: AbortSignal) => chamar<HistoriaDaPessoa>("GET", `/pessoas/${id}/historia`, undefined, { signal }),
   pessoas: (signal?: AbortSignal) => chamar<Pessoa[]>("GET", "/pessoas", undefined, { signal }),
   editarPessoa: (id: string, mudanca: EdicaoPessoa) => chamar<void>("PATCH", `/pessoas/${id}`, mudanca),
   recusarPessoa: (id: string) => chamar<void>("DELETE", `/pessoas/${id}`),

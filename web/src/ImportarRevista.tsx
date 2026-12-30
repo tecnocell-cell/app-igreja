@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { lerRevistas } from "./acervo";
 import { api, ErroApi, textoDoErro, type CamposRevista, type Revista } from "./api";
 import { lerArquivo, TIPOS_ACEITOS } from "./arquivos";
+import { Topo } from "./Casca";
 import { AreaTexto, Icone } from "./componentes";
 import { dataCurta, proximoDomingo, somarDias, trimestreDe } from "./cronograma";
 import { CamposDaRevista } from "./Escola";
@@ -103,111 +104,106 @@ export function ImportarRevista() {
       const semResposta = e instanceof ErroApi && e.status === 0;
       setErro(
         `As lições não foram salvas. ${textoDoErro(e)}` +
-          (semResposta ? " Antes de tentar de novo, veja se elas já aparecem na Escola Bíblica." : ""),
+          (semResposta ? " Antes de tentar de novo, veja se elas já aparecem em Revistas e lições." : ""),
       );
       setFazendo(undefined);
     }
   }
 
   return (
-    <>
-      <header className="barra">
-        <Link className="voltar" to={parametros.get("revista") ? `/escola/revistas/${parametros.get("revista")}` : "/escola"}><Icone nome="voltar" /> {parametros.get("revista") ? "Revista" : "Escola Bíblica"}</Link>
-      </header>
-      <main className="pagina">
-        <h1>Importar revista</h1>
-        {erro && <p className="aviso" role="alert">{erro}</p>}
-        {!licoes ? (
-          <div className="importar">
-            <p>Escolha a revista que a sua classe usa. O app separa as lições, e você marca quais quer trazer.</p>
-            <div>
-              <input
-                ref={arquivo}
-                id="revista-arquivo"
-                className="so-leitor"
-                type="file"
-                multiple
-                accept={TIPOS_ACEITOS}
-                disabled={Boolean(fazendo)}
-                onChange={(e) => void escolher(e.target.files)}
-              />
-              <label className="botao" htmlFor="revista-arquivo">{fazendo === "lendo" ? "Lendo o arquivo…" : "Escolher arquivo"}</label>
-              <p className="discreto">
-                PDF, Word (.docx) ou texto. Pode ser a revista inteira ou um arquivo para cada lição. Só o texto é trazido, sem as
-                imagens. Fotos e páginas escaneadas não podem ser lidas.
-              </p>
-            </div>
-            <div>
-              <label htmlFor="revista-texto">Ou cole o texto</label>
-              <AreaTexto id="revista-texto" valor={colado} placeholder="Cole aqui uma ou mais lições" aoMudar={setColado} />
-            </div>
-            <div>
-              <button
-                type="button"
-                className="botao principal"
-                disabled={!/\p{L}/u.test(colado) || Boolean(fazendo)}
-                onClick={() => setLicoes(preparar(colado, "Lição"))}
-              >
-                Separar as lições
-              </button>
-            </div>
-            <p className="discreto">As lições ficam só na sua conta. Use as revistas que você comprou ou tem permissão para usar.</p>
+    <main className="pagina pagina-larga">
+      <Topo voltar={parametros.get("revista") ? { para: `/escola/revistas/${parametros.get("revista")}`, nome: "Revista" } : { para: "/escola", nome: "Revistas e lições" }} titulo="Importar revista" />
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {!licoes ? (
+        <div className="importar">
+          <p>Escolha a revista que a sua classe usa. O app separa as lições, e você marca quais quer trazer.</p>
+          <div>
+            <input
+              ref={arquivo}
+              id="revista-arquivo"
+              className="so-leitor"
+              type="file"
+              multiple
+              accept={TIPOS_ACEITOS}
+              disabled={Boolean(fazendo)}
+              onChange={(e) => void escolher(e.target.files)}
+            />
+            <label className="botao" htmlFor="revista-arquivo">{fazendo === "lendo" ? "Lendo o arquivo…" : "Escolher arquivo"}</label>
+            <p className="discreto">
+              PDF, Word (.docx) ou texto. Pode ser a revista inteira ou um arquivo para cada lição. Só o texto é trazido, sem as
+              imagens. Fotos e páginas escaneadas não podem ser lidas.
+            </p>
           </div>
-        ) : (
-          <div className="importar">
-            <div className="formulario">
-              {revistas.length > 0 && (
-                <div>
-                  <label htmlFor="revista-destino">Guardar em</label>
-                  <select id="revista-destino" value={destino} onChange={(e) => setDestino(e.target.value)}>
-                    <option value="">Revista nova</option>
-                    {revistas.map((r) => <option key={r.id} value={r.id}>{r.titulo}</option>)}
-                  </select>
-                </div>
-              )}
-              {!destino && <CamposDaRevista campos={campos} aoMudar={setCampos} />}
-              <label className="escolha">
-                <input type="checkbox" checked={comDatas} onChange={(e) => setComDatas(e.target.checked)} /> Marcar uma lição por semana
-              </label>
-              {comDatas && (
-                <div>
-                  <label htmlFor="revista-data">Data da primeira lição marcada</label>
-                  <input id="revista-data" type="date" value={primeira} onChange={(e) => setPrimeira(e.target.value)} />
-                </div>
-              )}
-            </div>
-            <section>
-              <h2>{licoes.length === 1 ? "1 parte encontrada" : `${licoes.length} partes encontradas`}</h2>
-              <p className="discreto">Desmarque o que não quer trazer e corrija os títulos, se precisar.</p>
-              <ul className="licoes-achadas">
-                {licoes.map((l, i) => (
-                  <li key={i}>
-                    <input
-                      type="checkbox"
-                      checked={l.entra}
-                      disabled={!l.texto}
-                      onChange={(e) => mudar(i, { entra: e.target.checked })}
-                      aria-label={`Trazer ${l.titulo}`}
-                    />
-                    <div>
-                      <input value={l.titulo} onChange={(e) => mudar(i, { titulo: e.target.value })} maxLength={200} aria-label="Título da lição" />
-                      <p className="discreto">{resumo(l)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            {grande && <p className="aviso" role="alert">“{grande.titulo}” é longa demais para uma lição só. Divida o texto e importe em partes.</p>}
-            {!destino && !campos.titulo.trim() && <p className="discreto">Falta o nome da revista.</p>}
-            <div className="dialogo-acoes">
-              <button type="button" className="botao" disabled={Boolean(fazendo)} onClick={() => setLicoes(undefined)}>Voltar</button>
-              <button type="button" className="botao principal" disabled={!pronta} onClick={() => void salvar()}>
-                {fazendo === "salvando" ? "Salvando…" : marcadas.length === 1 ? "Salvar 1 lição" : `Salvar ${marcadas.length} lições`}
-              </button>
-            </div>
+          <div>
+            <label htmlFor="revista-texto">Ou cole o texto</label>
+            <AreaTexto id="revista-texto" valor={colado} placeholder="Cole aqui uma ou mais lições" aoMudar={setColado} />
           </div>
-        )}
-      </main>
-    </>
+          <div>
+            <button
+              type="button"
+              className="botao principal"
+              disabled={!/\p{L}/u.test(colado) || Boolean(fazendo)}
+              onClick={() => setLicoes(preparar(colado, "Lição"))}
+            >
+              Separar as lições
+            </button>
+          </div>
+          <p className="discreto">As lições ficam só na sua conta. Use as revistas que você comprou ou tem permissão para usar.</p>
+        </div>
+      ) : (
+        <div className="importar">
+          <div className="formulario">
+            {revistas.length > 0 && (
+              <div>
+                <label htmlFor="revista-destino">Guardar em</label>
+                <select id="revista-destino" value={destino} onChange={(e) => setDestino(e.target.value)}>
+                  <option value="">Revista nova</option>
+                  {revistas.map((r) => <option key={r.id} value={r.id}>{r.titulo}</option>)}
+                </select>
+              </div>
+            )}
+            {!destino && <CamposDaRevista campos={campos} aoMudar={setCampos} />}
+            <label className="escolha">
+              <input type="checkbox" checked={comDatas} onChange={(e) => setComDatas(e.target.checked)} /> Marcar uma lição por semana
+            </label>
+            {comDatas && (
+              <div>
+                <label htmlFor="revista-data">Data da primeira lição marcada</label>
+                <input id="revista-data" type="date" value={primeira} onChange={(e) => setPrimeira(e.target.value)} />
+              </div>
+            )}
+          </div>
+          <section>
+            <h2>{licoes.length === 1 ? "1 parte encontrada" : `${licoes.length} partes encontradas`}</h2>
+            <p className="discreto">Desmarque o que não quer trazer e corrija os títulos, se precisar.</p>
+            <ul className="licoes-achadas">
+              {licoes.map((l, i) => (
+                <li key={i}>
+                  <input
+                    type="checkbox"
+                    checked={l.entra}
+                    disabled={!l.texto}
+                    onChange={(e) => mudar(i, { entra: e.target.checked })}
+                    aria-label={`Trazer ${l.titulo}`}
+                  />
+                  <div>
+                    <input value={l.titulo} onChange={(e) => mudar(i, { titulo: e.target.value })} maxLength={200} aria-label="Título da lição" />
+                    <p className="discreto">{resumo(l)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {grande && <p className="aviso" role="alert">“{grande.titulo}” é longa demais para uma lição só. Divida o texto e importe em partes.</p>}
+          {!destino && !campos.titulo.trim() && <p className="discreto">Falta o nome da revista.</p>}
+          <div className="dialogo-acoes">
+            <button type="button" className="botao" disabled={Boolean(fazendo)} onClick={() => setLicoes(undefined)}>Voltar</button>
+            <button type="button" className="botao principal" disabled={!pronta} onClick={() => void salvar()}>
+              {fazendo === "salvando" ? "Salvando…" : marcadas.length === 1 ? "Salvar 1 lição" : `Salvar ${marcadas.length} lições`}
+            </button>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

@@ -1,6 +1,7 @@
 import { use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import type { Aparencia, Horario, Site } from "./api";
+import { diaDoCulto } from "./calendario";
 import { Icone } from "./componentes";
 import { Marca } from "./Site";
 import { destino, type ItemDoMenu } from "./molduraDoSite";
@@ -10,17 +11,14 @@ import { horaCurta, Ir, LinkDoSite, meiosDeContato, Previa } from "./SiteBlocos"
 
 type Cabecalho = Aparencia["cabecalho"];
 
-const DIAS = ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"];
-const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
 /** O primeiro culto a partir de agora. Dias escritos de outro jeito ("Todo dia 5") ficam de fora. */
 export function proximoCulto(horarios: Horario[], agora = new Date()) {
   const minutos = agora.getHours() * 60 + agora.getMinutes();
   let melhor: { falta: number; dias: number; h: Horario } | undefined;
   for (const h of horarios) {
-    const dia = DIAS.findIndex((d) => semAcento(h.dia).trim().startsWith(d));
-    const [hora, minuto] = h.hora.split(":").map(Number);
-    if (dia < 0 || hora === undefined || minuto === undefined || Number.isNaN(hora + minuto)) continue;
+    const culto = diaDoCulto(h);
+    if (!culto) continue;
+    const { dia, hora, minuto } = culto;
     let dias = (dia - agora.getDay() + 7) % 7;
     if (!dias && hora * 60 + minuto <= minutos) dias = 7;
     const falta = dias * 1440 + hora * 60 + minuto;

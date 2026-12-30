@@ -54,6 +54,7 @@ export function Telao() {
   }, [trocar]);
 
   useEffect(() => {
+    const antes = document.title;
     document.title = "Telão";
     if (location.hash) history.replaceState(history.state, "", "/telao");
     // Com o telão já aberto, um novo código no endereço só troca o que vem depois do #, e o navegador não recarrega.
@@ -61,7 +62,7 @@ export function Telao() {
     window.addEventListener("hashchange", aoTrocarCodigo);
     return () => {
       window.removeEventListener("hashchange", aoTrocarCodigo);
-      document.title = "Pregador";
+      document.title = antes;
     };
   }, []);
 

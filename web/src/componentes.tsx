@@ -13,6 +13,8 @@ const desenhos = {
   igreja: "M7.5 21V9L12 4.5 16.5 9v12M7.5 12.5L3 15v6h18v-6l-4.5-2.5M10.5 21v-4.5h3V21M12 9.5V12",
   criar: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M6 4v4M4 6h4",
   importar: "M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19h16",
+  imprimir: "M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z",
+  buscar: "M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l4.500 4.500",
   exportar: "M12 15V4M7.5 8.5L12 4l4.5 4.5M4 19h16",
   voltar: "M15 5l-7 7 7 7",
   subir: "M6 15l6-6 6 6",

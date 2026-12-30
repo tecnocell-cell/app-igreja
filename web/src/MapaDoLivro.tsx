@@ -22,7 +22,7 @@ function BotaoImprimir({ pagina, nome }: { pagina: number; nome: string }) {
   return (
     <div>
       <button type="button" className="botao" disabled={preparando} onClick={() => void imprimir()}>
-        <Icone nome="exportar" /> {preparando ? "Preparando a página…" : "Imprimir esta página"}
+        <Icone nome="imprimir" /> {preparando ? "Preparando a página…" : "Imprimir esta página"}
       </button>
       {erro && <p className="erro" role="alert">Não consegui preparar a página. Confira a conexão e tente de novo.</p>}
     </div>

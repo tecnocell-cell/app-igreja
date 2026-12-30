@@ -51,7 +51,7 @@ export function VersaoNova() {
 
   return (
     <div className="versao-nova" role="status">
-      <span>Há uma versão nova do Pregador.</span>
+      <span>Há uma versão nova do app.</span>
       <button type="button" className="botao principal" disabled={atualizando} onClick={atualizar}>
         {atualizando ? "Atualizando…" : "Atualizar"}
       </button>

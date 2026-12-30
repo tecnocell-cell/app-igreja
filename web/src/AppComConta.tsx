@@ -1,5 +1,6 @@
 import { Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from "react-router";
 import { Agenda } from "./Agenda";
+import { TelaAgendaGeral } from "./AgendaGeral";
 import { Casca, SoComAcesso } from "./Casca";
 import { EditorMensagem } from "./EditorMensagem";
 import { TelaChamado, TelaEsboco, TelaGuia, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
@@ -41,6 +42,7 @@ import { TelaAula, TelaRelatorioDaEscola, TelaTurma, TelaTurmas } from "./Ebd";
 import { TelaAta, TelaAtas, TelaImprimirAta } from "./Atas";
 import { TelaPatrimonio } from "./Patrimonio";
 import { TelaPregacoesDoSite } from "./PainelPregacoes";
+import { TelaPessoa } from "./PaginaDaPessoa";
 import { TelaPresenca, TelaReuniao } from "./Presenca";
 
 function RotaEditor() {
@@ -119,6 +121,18 @@ function RotaAula() {
   return <TelaAula key={id} id={id!} />;
 }
 
+function RotaPessoa() {
+  const { id } = useParams();
+  return <TelaPessoa key={id} id={id!} />;
+}
+
+/** "/calendario?dia=2027-01-10" abre naquele dia. */
+function RotaCalendario() {
+  const pedido = useSearchParams()[0].get("dia") ?? "";
+  const dia = /^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(pedido) ? pedido : undefined;
+  return <TelaAgendaGeral key={dia} inicial={dia} />;
+}
+
 function RotaRelatorioDaEscola() {
   const [parametros] = useSearchParams();
   return <TelaRelatorioDaEscola inicial={parametros.get("congregacao") ?? undefined} />;
@@ -168,10 +182,14 @@ export default function AppComConta() {
           <Route path="/panorama/genealogia" element={<TelaGenealogia />} />
           <Route path="/panorama/:etapa" element={<RotaEtapa />} />
           <Route path="/licao-da-semana" element={<TelaLicaoDaSemana />} />
+          <Route path="/criar" element={<CriarPregacao />} />
+          <Route path="/importar" element={<ImportarPregacao />} />
+          <Route path="/escola/importar" element={<ImportarRevista />} />
           <Route path="/escola" element={<Escola />} />
           <Route path="/escola/revistas/:id" element={<RotaRevista />} />
           <Route path="/conta/seguranca" element={<TelaSeguranca />} />
           <Route path="/agenda" element={<Agenda />} />
+          <Route path="/calendario" element={<RotaCalendario />} />
           <Route path="/hinos" element={<TelaHinos />} />
           <Route path="/hinos/:hinario" element={<TelaHinario />} />
           <Route path="/hinos/:hinario/:hino" element={<TelaHino />} />
@@ -200,6 +218,7 @@ export default function AppComConta() {
           <Route path="/pessoas" element={<TelaPessoas />} />
           <Route path="/pessoas/pedidos" element={<TelaPedidos />} />
           <Route path="/pessoas/relatorios" element={<TelaListas />} />
+          <Route path="/pessoas/:id" element={<RotaPessoa />} />
           <Route path="/administracao/congregacoes" element={<TelaCongregacoes />} />
           <Route path="/administracao/site" element={<TelaPaginas />} />
           <Route path="/administracao/site/cabecalho" element={<TelaCabecalho />} />
@@ -227,11 +246,8 @@ export default function AppComConta() {
         <Route path="/mensagens/:id" element={<RotaEditor />} />
         <Route path="/mensagens/:id/slides" element={<RotaSlides />} />
         <Route path="/mensagens/:id/exportar" element={<RotaExportar />} />
-        <Route path="/escola/importar" element={<ImportarRevista />} />
         <Route path="/escola/licoes/:id" element={<RotaLicao />} />
         <Route path="/administracao/site/editar/:id" element={<RotaEditorPagina />} />
-        <Route path="/criar" element={<CriarPregacao />} />
-        <Route path="/importar" element={<ImportarPregacao />} />
         <Route path="/mensagens/:id/pregar" element={<RotaPregacao />} />
         </Route>
         <Route path="/entrar" element={<Navigate to="/" replace />} />

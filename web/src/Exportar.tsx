@@ -45,8 +45,9 @@ export function Exportar({ id }: { id: string }) {
   // O navegador usa o título da página como nome do PDF.
   useEffect(() => {
     if (!mensagem) return;
+    const antes = document.title;
     document.title = mensagem.titulo;
-    return () => void (document.title = "Pregador");
+    return () => void (document.title = antes);
   }, [mensagem]);
 
   if (!mensagem) {
@@ -109,7 +110,7 @@ export function Exportar({ id }: { id: string }) {
               </label>
             )}
             <div className="exportar-botoes">
-              <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou salvar em PDF</button>
+              <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou PDF</button>
               <button type="button" className="botao" disabled={preparando} onClick={() => baixar("docx", WORD, () => gerarWord(mensagem, comNotas))}>
                 Word
               </button>

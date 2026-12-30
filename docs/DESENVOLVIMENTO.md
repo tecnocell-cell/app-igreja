@@ -657,6 +657,22 @@ não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apa
 
 Testes: `api/test/registros.test.ts` e `web/test/planilha.test.ts`.
 
+## Agenda única, busca, página da pessoa e resumo
+
+As quatro rotas ficam em `api/src/visaoGeral.ts`. Nada ali abre dados novos: cada parte entra com a regra da página dela.
+
+- **Agenda da igreja** (`/calendario`, `GET /api/agenda-geral?de&ate`): eventos que a pessoa vê no mural, as escalas em que ela está (menos as recusadas), as pregações dela
+  e os cultos da semana. Os cultos vêm de "Horários e contatos" do site e são repetidos no aparelho (`calendario.ts`). Um evento ou uma escala com o mesmo nome e hora toma o lugar do culto.
+  `/agenda` continua sendo só de quem prega: marcar, lembrete e histórico.
+- **Busca** (`Busca.tsx`, `GET /api/busca?q=`): Ctrl K ou o botão no menu. Até 6 de cada tipo, sem diferença de acento. O Púlpito Pronto fica de fora de propósito.
+- **Página da pessoa** (`/pessoas/:id`, `PaginaDaPessoa.tsx`): família, presença de 90 dias, turmas, escalas e documentos, para quem cuida do cadastro.
+  Contribuições e pedidos de oração não entram: têm regra mais fechada. A edição continua na janela `EditarPessoa`.
+- **Resumo** no Início: só pastor presidente (igreja toda) e dirigente (a congregação dele).
+- **Nome do app**: `web/public/manifest.webmanifest` traz um nome neutro, e o servidor troca pelo da igreja (`manifestoCom` e `comNomeDoApp`, em `site.ts`).
+  O manifesto não entra na cópia do aparelho, para o nome antigo não ficar preso.
+
+Testes: `api/test/visaoGeral.test.ts` e `web/test/calendario.test.ts`.
+
 ## Testar o login
 
 1. Crie a primeira conta, com o código de instalação que aparece no terminal: as mensagens que você já tinha aparecem nela.
@@ -671,7 +687,7 @@ Testes: `api/test/registros.test.ts` e `web/test/planilha.test.ts`.
 1. Crie uma mensagem, preencha texto base e duração; o topo deve mostrar "Salvo".
 2. Adicione três tópicos e mude a ordem pela alça e pelas setas. Recarregue: a ordem continua.
 3. Pare a API, edite um campo ("Salvo só neste aparelho"), ligue a API de novo: o texto é salvo sozinho.
-4. Rode `npm run build` e `npm start`, abra http://localhost:3400 no Chrome e use "Instalar Pregador".
+4. Rode `npm run build` e `npm start`, abra http://localhost:3400 no Chrome e use "Instalar" (aparece o nome da igreja).
 
 ## Testar a Fase 2
 

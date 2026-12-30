@@ -7,6 +7,7 @@ import { CampoValor, dinheiro, paraCentavos, valorParaCampo } from "./Financas";
 import { baixarCsv, Confirmar, imprimir } from "./Igreja";
 import { numeroDePlanilha } from "./relatorios";
 import { dataEmTexto, hoje, useDados } from "./useDados";
+import { useBusca } from "./useBusca";
 
 /* Os bens da igreja, com número, lugar e estado. Quem sai recebe baixa, com o motivo, e continua no registro. */
 
@@ -15,7 +16,7 @@ const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, 
 export function TelaPatrimonio() {
   const minha = useConta().vinculo!.congregacao.id;
   const { dados, erro, recarregar } = useDados(api.patrimonio);
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBusca();
   const [lugar, setLugar] = useState("");
   const [categoria, setCategoria] = useState("");
   const [baixados, setBaixados] = useState(false);
@@ -64,8 +65,8 @@ export function TelaPatrimonio() {
                 </tbody>
               </table>
               <div className="pessoas-acoes">
-                <button type="button" className="botao" onClick={() => imprimir(baixados ? "Bens com baixa" : "Patrimônio", `${lugar ? nomeDoLugar(lugar) : varias ? "Todas as congregações" : dados.congregacoes[0]!.nome} · ${dataEmTexto(hoje())} · ${dinheiro(valor)}`, ["Nº", "Bem", "Onde está", "Estado", "Valor"], vistos.map((b) => [String(b.numero), `${b.quantidade > 1 ? `${b.quantidade} × ` : ""}${b.nome}`, [b.local, varias && nomeDoLugar(b.congregacao_id)].filter(Boolean).join(" · "), b.baixa_em ? `Baixa: ${b.baixa_motivo}` : ESTADOS_DO_BEM[b.estado], b.valor === null ? "" : dinheiro(b.valor)]))}>Imprimir a lista</button>
-                <button type="button" className="botao" onClick={() => baixarCsv("patrimonio.csv", ["Nº", "Bem", "Categoria", "Quantidade", "Estado", "Congregação", "Local", "Responsável", "Origem", "Data", "Valor", "Observação", "Baixa em", "Motivo"], vistos.map((b) => [String(b.numero), b.nome, b.categoria, String(b.quantidade), ESTADOS_DO_BEM[b.estado], nomeDoLugar(b.congregacao_id), b.local, b.responsavel, ORIGENS_DO_BEM[b.origem], b.adquirido_em ?? "", b.valor === null ? "" : numeroDePlanilha(b.valor), b.observacao, b.baixa_em ?? "", b.baixa_motivo]))}>Baixar para planilha</button>
+                <button type="button" className="botao" onClick={() => imprimir(baixados ? "Bens com baixa" : "Patrimônio", `${lugar ? nomeDoLugar(lugar) : varias ? "Todas as congregações" : dados.congregacoes[0]!.nome} · ${dataEmTexto(hoje())} · ${dinheiro(valor)}`, ["Nº", "Bem", "Onde está", "Estado", "Valor"], vistos.map((b) => [String(b.numero), `${b.quantidade > 1 ? `${b.quantidade} × ` : ""}${b.nome}`, [b.local, varias && nomeDoLugar(b.congregacao_id)].filter(Boolean).join(" · "), b.baixa_em ? `Baixa: ${b.baixa_motivo}` : ESTADOS_DO_BEM[b.estado], b.valor === null ? "" : dinheiro(b.valor)]))}>Imprimir</button>
+                <button type="button" className="botao" onClick={() => baixarCsv("patrimonio.csv", ["Nº", "Bem", "Categoria", "Quantidade", "Estado", "Congregação", "Local", "Responsável", "Origem", "Data", "Valor", "Observação", "Baixa em", "Motivo"], vistos.map((b) => [String(b.numero), b.nome, b.categoria, String(b.quantidade), ESTADOS_DO_BEM[b.estado], nomeDoLugar(b.congregacao_id), b.local, b.responsavel, ORIGENS_DO_BEM[b.origem], b.adquirido_em ?? "", b.valor === null ? "" : numeroDePlanilha(b.valor), b.observacao, b.baixa_em ?? "", b.baixa_motivo]))}>Baixar planilha</button>
               </div>
             </>
           )}

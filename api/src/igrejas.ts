@@ -577,7 +577,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         const [u] = await tx.query<{ email: string | null }>("SELECT email FROM usuarios WHERE id = $1", [id]);
         // A coleção particular é de uma pessoa só, e nem a presidência abre a conta dela.
         if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A senha desta conta só é trocada no servidor.");
-        await registrar(tx, "link_de_senha", id);
+        await registrar(tx, u!.email ? "link_de_senha" : "link_de_conta", id);
         return { codigo: await criarLinkDeSenha(tx, id) };
       });
     },

@@ -284,7 +284,8 @@ test("quem compartilha o link vê o título e o resumo da página, sem HTML inje
   const nada = await fetch(`${raiz}/site/nao-existe`);
   assert.equal(nada.status, 404);
   assert.match(await nada.text(), /app/);
-  assert.match(await (await fetch(`${raiz}/biblia`)).text(), /<title>Pregador</);
+  // As páginas do app só dizem o nome da igreja.
+  assert.match(await (await fetch(`${raiz}/biblia`)).text(), /<title>Igreja da Paz</);
 });
 
 test("uma igreja não abre nem muda as páginas da outra", async () => {

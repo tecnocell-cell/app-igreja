@@ -51,10 +51,10 @@ export function TelaDocumentos() {
                     <tbody>
                       {vistos.map((d) => (
                         <tr key={d.id}>
-                          <td data-rotulo="Número">{d.numero}/{d.ano}</td>
+                          <td className="inteiro" data-rotulo="Número">{d.numero}/{d.ano}</td>
                           <td><strong>{d.nome}</strong>{d.cancelado_em ? <> <span className="etiqueta alerta">Cancelado</span><br /><span className="discreto">{d.motivo}</span></> : d.validade && d.validade < hoje() && <> <span className="etiqueta">Vencido</span></>}</td>
                           <td data-rotulo="Documento">{TIPOS_DE_DOCUMENTO[d.tipo]}{d.autor && <><br /><span className="discreto miudo">Feito por {d.autor}</span></>}</td>
-                          <td data-rotulo="Data">{emNumeros(d.data)}</td>
+                          <td className="inteiro" data-rotulo="Data">{emNumeros(d.data)}</td>
                           <td className="tabela-acoes">
                             <Link className="botao" to={`/documentos/imprimir?ids=${d.id}`} aria-label={`Abrir o documento ${d.numero}/${d.ano}`}>Abrir</Link>
                             {!d.cancelado_em && <button type="button" className="botao" aria-label={`Cancelar o documento ${d.numero}/${d.ano}`} onClick={() => setCancelando(d)}>Cancelar</button>}
@@ -287,7 +287,7 @@ export function TelaFolhas() {
   return (
     <main className="pagina pagina-larga igreja folhas-documento">
       <div className="nao-imprime">
-        <Topo voltar={{ para: "/documentos", nome: "Documentos" }} titulo={folhas.length === 1 ? folhas[0]!.conteudo.titulo : "Imprimir documentos"} sobre={folhas.length === 1 ? folhas[0]!.nome : folhas.length > 1 && `${folhas.length} documentos`} acoes={folhas.length > 0 && <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir ou salvar em PDF</button>} />
+        <Topo voltar={{ para: "/documentos", nome: "Documentos" }} titulo={folhas.length === 1 ? folhas[0]!.conteudo.titulo : "Imprimir documentos"} sobre={folhas.length > 0 && `${folhas.length === 1 ? folhas[0]!.nome : `${folhas.length} documentos`} · Na janela da impressão também dá para salvar em PDF.`} acoes={folhas.length > 0 && <button type="button" className="botao principal" onClick={() => window.print()}>Imprimir</button>} />
         {erro && <p className="aviso" role="alert">{erro}</p>}
         {!dados && !erro && <p className="discreto">Carregando…</p>}
         {cartoes.length > 0 && (

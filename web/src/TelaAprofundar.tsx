@@ -181,8 +181,8 @@ function imprimir(soEstaPagina: boolean) {
 }
 export const BotoesDeImprimir = () => (
   <>
-    <button type="button" className="botao" onClick={() => imprimir(false)}><Icone nome="exportar" /> Imprimir tudo</button>
-    <button type="button" className="botao" onClick={() => imprimir(true)}><Icone nome="exportar" /> Imprimir esta página</button>
+    <button type="button" className="botao" onClick={() => imprimir(false)}><Icone nome="imprimir" /> Imprimir tudo</button>
+    <button type="button" className="botao" onClick={() => imprimir(true)}><Icone nome="imprimir" /> Imprimir esta página</button>
   </>
 );
 
