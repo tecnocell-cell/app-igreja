@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
 import { renderSVG } from "uqr";
 import { acessoDe } from "./acessos";
 import { api, COMO_CONHECEU, SITUACOES_DO_VISITANTE, textoDoErro, type ContatoComVisitante, type NovoVisitante, type SituacaoDoVisitante, type Visitante } from "./api";
@@ -217,6 +218,7 @@ function JanelaDoVisitante({ v, onde, aoMudar, aoFechar }: { v: Visitante; onde:
       <div className="pessoas-acoes">
         {v.celular && <a className="botao principal" href={`https://wa.me/55${v.celular}?text=${encodeURIComponent(recado)}`} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>}
         {v.celular && <a className="botao" href={`tel:+55${v.celular}`}>{formatarCelular(v.celular)}</a>}
+        {pode.cuidaCadastro(v.congregacao_id) && v.situacao !== "membro" && <Link className="botao" to={`/convertidos?visitante=${v.id}`}>Decidiu seguir a Jesus</Link>}
         {v.ultima_visita < hoje() && <button type="button" className="botao" onClick={() => void fazer(() => api.visitanteVoltou(v.id, hoje()))}>Veio de novo hoje</button>}
       </div>
       <dl className="ficha-curta">

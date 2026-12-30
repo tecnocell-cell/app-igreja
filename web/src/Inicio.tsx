@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { lerAgenda, listarMensagens } from "./acervo";
 import { ItemDaAgenda } from "./Agenda";
+import { ConviteDaAjuda } from "./Ajuda";
 import { textoDoErro, type Compromisso, type MensagemResumo } from "./api";
 import { CartaoMensagem, capaDe, NovaMensagem, resumoDe } from "./CartaoMensagem";
 import { Secao } from "./Casca";
@@ -36,6 +37,7 @@ function InicioDeMembro() {
         <h1>{saudacao()}</h1>
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
+      <ConviteDaAjuda />
       <PrecisaDeVoce />
       <section className="destaque fundo-noite">
         <p>{v.congregacao.nome} · {v.igreja.nome}</p>
@@ -112,6 +114,7 @@ function InicioDePregador() {
         <h1>{saudacao()}</h1>
         <p className="discreto">{hoje.format(new Date())}</p>
       </header>
+      <ConviteDaAjuda />
       <PrecisaDeVoce />
       <ResumoDoPastor />
 

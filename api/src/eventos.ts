@@ -73,7 +73,7 @@ export function criarEventos(db: Db, quem: { id: string; vinculo: Vinculo }) {
          LEFT JOIN congregacoes c ON c.id = p.congregacao_id LEFT JOIN departamentos d ON d.id = p.departamento_id
         WHERE p.tipo = 'evento' AND ($6::uuid IS NULL OR p.id = $6)
           AND ((${visivel}) OR EXISTS (SELECT 1 FROM inscricoes i WHERE i.publicacao_id = p.id AND i.usuario_id = $5))
-          AND p.inicio > now() - interval '90 days'
+          AND p.inicio > now() - interval '90 days' AND (p.serie IS NULL OR e.publicacao_id IS NOT NULL)
         ORDER BY p.inicio LIMIT 300`,
       [...parametros, quem.id, id],
     );

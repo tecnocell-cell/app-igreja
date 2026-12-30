@@ -5,7 +5,7 @@ import { ErroHttp } from "./erros.js";
 import type { intervalo } from "./esquemasRegistros.js";
 import { criarFinancas, hoje } from "./financas.js";
 import type { Vinculo } from "./igrejas.js";
-import { visaoDoMural } from "./mural.js";
+import { SO_A_PROXIMA, visaoDoMural } from "./mural.js";
 import type { Horario } from "./site.js";
 
 /*
@@ -114,7 +114,7 @@ export function criarVisaoGeral(db: Db, quem: { id: string; vinculo: Vinculo }) 
         procurar("evento",
           `SELECT p.id, p.titulo, to_char(p.inicio AT TIME ZONE p.fuso, 'DD/MM/YYYY') AS detalhe,
                   CASE WHEN EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) THEN 'inscricao' ELSE to_char(p.inicio AT TIME ZONE p.fuso, 'YYYY-MM-DD') END AS extra
-             FROM publicacoes p WHERE ${visivel} AND p.tipo = 'evento' AND position($5 in ${liso("p.titulo")}) > 0 ORDER BY p.inicio DESC LIMIT ${POR_TIPO}`, [...parametros, termo]),
+             FROM publicacoes p WHERE ${visivel} AND p.tipo = 'evento' AND ${SO_A_PROXIMA} AND position($5 in ${liso("p.titulo")}) > 0 ORDER BY p.inicio DESC LIMIT ${POR_TIPO}`, [...parametros, termo]),
         pode.prepara ? procurar("mensagem",
           `SELECT id, titulo, texto_base AS detalhe, '' AS extra FROM mensagens WHERE usuario_id = $1 AND position($2 in ${liso("concat_ws(' ', titulo, texto_base)")}) > 0
             ORDER BY atualizado_em DESC LIMIT ${POR_TIPO}`, [quem.id, termo]) : [],

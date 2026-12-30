@@ -12,7 +12,7 @@ export interface ItemDoMenu {
   icone: Parameters<typeof Icone>[0]["nome"];
   pode?: (a: Acesso) => boolean;
   /** Qual número de pendências aparece ao lado. */
-  conta?: "pedidos" | "financas" | "visitantes" | "oracoes" | "escalas";
+  conta?: "pedidos" | "financas" | "visitantes" | "oracoes" | "escalas" | "visitas" | "convertidos";
 }
 export interface GrupoDoMenu { id: string; titulo: string; icone: ItemDoMenu["icone"]; itens: ItemDoMenu[] }
 
@@ -22,7 +22,7 @@ const presidente = (a: Acesso) => a.presidente;
 const site = (a: Acesso) => a.cuidaDoSite;
 
 const GRUPOS: GrupoDoMenu[] = [
-  { id: "inicio", titulo: "", icone: "inicio", itens: [{ para: "/", nome: "Início", icone: "inicio" }] },
+  { id: "inicio", titulo: "", icone: "inicio", itens: [{ para: "/", nome: "Início", icone: "inicio" }, { para: "/ajuda", nome: "Primeiros passos", icone: "ajuda" }] },
   {
     id: "estudo", titulo: "Estudo", icone: "biblia", itens: [
       { para: "/biblia", nome: "Bíblia", icone: "biblia" },
@@ -56,6 +56,12 @@ const GRUPOS: GrupoDoMenu[] = [
     ],
   },
   {
+    id: "cuidado", titulo: "Cuidado pastoral", icone: "broto", itens: [
+      { para: "/convertidos", nome: "Novos convertidos", icone: "broto", pode: (a) => a.acompanha, conta: "convertidos" },
+      { para: "/visitas-pastorais", nome: "Visitas pastorais", icone: "pastoral", pode: (a) => a.dirigeAlguma, conta: "visitas" },
+    ],
+  },
+  {
     id: "secretaria", titulo: "Secretaria", icone: "pessoas", itens: [
       { para: "/pessoas", nome: "Pessoas", icone: "pessoas", pode: cadastro },
       { para: "/pessoas/pedidos", nome: "Pedidos e convites", icone: "email", pode: cadastro, conta: "pedidos" },
@@ -72,6 +78,7 @@ const GRUPOS: GrupoDoMenu[] = [
     id: "financas", titulo: "Finanças", icone: "caixa", itens: [
       { para: "/financas", nome: "Caixas", icone: "caixa", pode: (a) => a.veCaixas, conta: "financas" },
       { para: "/financas/consolidado", nome: "Consolidado", icone: "grafico", pode: (a) => a.veConsolidado },
+      { para: "/financas/orcamento", nome: "Orçamento do ano", icone: "meta", pode: (a) => a.veCaixas },
       { para: "/financas/contribuicoes", nome: "Contribuições", icone: "recibo", pode: (a) => a.veNomes },
       { para: "/financas/relatorios", nome: "Relatórios", icone: "exportar", pode: (a) => a.veCaixas },
     ],
@@ -103,6 +110,8 @@ const FORA_DO_MENU: Pick<ItemDoMenu, "para" | "pode">[] = [
   { para: "/criar", pode: prepara },
   { para: "/importar", pode: prepara },
   { para: "/administracao", pode: presidente },
+  // O aviso de que a pessoa vai acompanhar alguém chega antes de o menu dela mudar. A lista de quem não acompanha é vazia.
+  { para: "/convertidos" },
 ];
 
 /** O menu desta pessoa: some o que ela não pode abrir, e o grupo que ficou vazio. */

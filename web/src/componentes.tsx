@@ -1,6 +1,10 @@
 import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 
 const desenhos = {
+  pastoral: "M4 11l8-7 8 7v9H4zM9 14l2.200 2.200L15.500 12",
+  broto: "M12 20v-8M12 12c0-4-3-6.500-7.500-6.500C4.500 9.500 7.500 12 12 12zM12 14c0-3 2.500-5 7.500-5 0 3.500-3 5-7.500 5zM8 20h8",
+  meta: "M4 20h16M5 15l4-4 3.500 3L19 7.500M15 7h4.500v4.500",
+  ajuda: "M12 21a9 9 0 100-18 9 9 0 000 18zM9.500 9.800a2.500 2.500 0 114 2c-1 .700-1.500 1.200-1.500 2.200M12 16.800h.01",
   patrimonio: "M4 8.500l8-4.500 8 4.500v7L12 20l-8-4.500zM4 8.500l8 4.500 8-4.500M12 13v7",
   caixa: "M3 7h15a3 3 0 013 3v7a3 3 0 01-3 3H3zM3 7l11-3v3M16.5 13.5h.01",
   grafico: "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",

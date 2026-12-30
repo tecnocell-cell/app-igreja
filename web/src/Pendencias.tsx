@@ -5,7 +5,7 @@ import { api, copiaAtrasada, type CaixaNaLista, type Funcao, type NumerosDaConvi
 import { Icone } from "./componentes";
 import { useConta } from "./Conta";
 
-const NADA: NumerosDaConvivencia = { visitantes: 0, oracoes: 0, escalas: 0 };
+const NADA: NumerosDaConvivencia = { visitantes: 0, oracoes: 0, escalas: 0, visitas: 0, convertidos: 0 };
 interface Estado { semCopia: boolean; semEtapas: boolean; pedidos: number; convivencia: NumerosDaConvivencia; caixas: CaixaNaLista[]; atualizar: () => void }
 const Contexto = createContext<Estado>({ semCopia: false, semEtapas: false, pedidos: 0, convivencia: NADA, caixas: [], atualizar: () => {} });
 /** Quem vê dados das pessoas ou o dinheiro da igreja: o lembrete das duas etapas é só para eles. */
@@ -49,13 +49,15 @@ export function contar({ pedidos, caixas, convivencia }: Pick<Estado, "pedidos" 
 
 /** No Início: só aparece quando há algo esperando. */
 export function PrecisaDeVoce() {
-  const { semCopia, semEtapas, pedidos, convivencia: { visitantes, oracoes, escalas }, caixas } = usePendencias();
+  const { semCopia, semEtapas, pedidos, convivencia: { visitantes, oracoes, escalas, visitas, convertidos }, caixas } = usePendencias();
   const linhas: { chave: string; para: string; texto: string; onde: string }[] = [];
   if (semCopia) linhas.push({ chave: "copia", para: "/administracao/igreja", texto: "Cópia de segurança atrasada", onde: "Dados da igreja" });
   if (semEtapas) linhas.push({ chave: "etapas", para: "/conta/seguranca", texto: "Proteja a sua conta com duas etapas", onde: "Segurança da conta" });
   if (pedidos) linhas.push({ chave: "pedidos", para: "/pessoas/pedidos", texto: pedidos === 1 ? "1 pedido de entrada" : `${pedidos} pedidos de entrada`, onde: "Secretaria" });
   if (escalas) linhas.push({ chave: "escalas", para: "/escalas", texto: escalas === 1 ? "Você foi escalado: confirme se pode" : `Você está em ${escalas} escalas: confirme se pode`, onde: "Escalas" });
   if (visitantes) linhas.push({ chave: "visitantes", para: "/visitantes", texto: visitantes === 1 ? "1 visitante esperando um contato" : `${visitantes} visitantes esperando um contato`, onde: "Secretaria" });
+  if (visitas) linhas.push({ chave: "visitas", para: "/visitas-pastorais", texto: visitas === 1 ? "1 pessoa esperando a sua visita" : `${visitas} pessoas esperando a sua visita`, onde: "Visitas pastorais" });
+  if (convertidos) linhas.push({ chave: "convertidos", para: "/convertidos", texto: convertidos === 1 ? "1 novo convertido precisa de atenção" : `${convertidos} novos convertidos precisam de atenção`, onde: "Novos convertidos" });
   if (oracoes) linhas.push({ chave: "oracoes", para: "/oracao?aba=equipe", texto: oracoes === 1 ? "1 pedido de oração reservado, ainda sem ninguém orando" : `${oracoes} pedidos de oração reservados, ainda sem ninguém orando`, onde: "Pedidos de oração" });
   for (const c of caixas) {
     const onde = `${c.departamento} · ${c.congregacao}`;

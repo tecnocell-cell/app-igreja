@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import type { Db, Executor } from "./db.js";
 import { criarLinkDeSenha } from "./contas.js";
+import { deixarAcompanhamentos } from "./cuidado.js";
 import { desligarDuasEtapas } from "./duasEtapas.js";
 import { tirarDasProximasEscalas } from "./escalas.js";
 import { ErroHttp } from "./erros.js";
@@ -29,6 +30,8 @@ export interface Vinculo {
   ficha_completa: boolean;
   /** Dá aula em alguma turma da Escola Bíblica. */
   ensina: boolean;
+  /** Acompanha algum novo convertido. */
+  acompanha: boolean;
   funcoes: FuncaoAtiva[];
   /** Os departamentos de que a pessoa participa; `lider` quando lidera o da própria congregação. */
   departamentos: { id: string; nome: string; lider: boolean }[];
@@ -42,10 +45,11 @@ export function novoCodigo() {
 export const codigoLimpo = (codigo: string) => codigo.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 export async function vinculoDe(ex: Executor, usuarioId: string): Promise<Vinculo | null> {
-  const [m] = await ex.query<{ cargo: Cargo; situacao: Situacao; ig: string; ign: string; co: string; con: string; ficha: boolean; ensina: boolean }>(
+  const [m] = await ex.query<{ cargo: Cargo; situacao: Situacao; ig: string; ign: string; co: string; con: string; ficha: boolean; ensina: boolean; acompanha: boolean }>(
     `SELECT m.cargo, m.situacao, i.id AS ig, i.nome AS ign, c.id AS co, c.nome AS con,
             EXISTS (SELECT 1 FROM fichas f WHERE f.usuario_id = m.usuario_id AND f.termo_aceito_em >= i.termo_em) AS ficha,
-            EXISTS (SELECT 1 FROM ebd_professores p JOIN ebd_turmas t ON t.id = p.turma_id AND t.ativa WHERE p.usuario_id = m.usuario_id) AS ensina
+            EXISTS (SELECT 1 FROM ebd_professores p JOIN ebd_turmas t ON t.id = p.turma_id AND t.ativa WHERE p.usuario_id = m.usuario_id) AS ensina,
+            EXISTS (SELECT 1 FROM convertidos x WHERE x.responsavel_id = m.usuario_id AND x.etapa IN ('decisao', 'discipulado', 'batismo')) AS acompanha
        FROM membros m JOIN igrejas i ON i.id = m.igreja_id JOIN congregacoes c ON c.id = m.congregacao_id
       WHERE m.usuario_id = $1`,
     [usuarioId],
@@ -75,7 +79,7 @@ export async function vinculoDe(ex: Executor, usuarioId: string): Promise<Vincul
     .filter((f) => f.funcao === "lider" && f.congregacao?.id === m.co && !participa.some((d) => d.id === f.departamento!.id))
     .map((f) => f.departamento!);
   const departamentos = [...participa, ...extras].map((d) => ({ ...d, lider: lidera(d.id) })).sort((a, b) => a.nome.localeCompare(b.nome));
-  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, cargo: m.cargo, situacao: m.situacao, ficha_completa: m.ficha, ensina: m.ensina, funcoes, departamentos };
+  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, cargo: m.cargo, situacao: m.situacao, ficha_completa: m.ficha, ensina: m.ensina, acompanha: m.acompanha, funcoes, departamentos };
 }
 
 /** Cria a igreja com a sede e os departamentos de sempre. */
@@ -444,6 +448,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         );
         const mudouDeLugar = mudanca.congregacao_id && mudanca.congregacao_id !== alvo.congregacao_id;
         if (mudouDeLugar || (mudanca.situacao && mudanca.situacao !== "ativo")) await tirarDasProximasEscalas(tx, id);
+        if (mudouDeLugar || (mudanca.situacao && mudanca.situacao !== "ativo")) await deixarAcompanhamentos(tx, id, mudouDeLugar ? mudanca.congregacao_id! : null);
         if (mudanca.situacao && mudanca.situacao !== "ativo") await tirarDosProximosEventos(tx, id);
         if (mudouDeLugar) await levarFamilia(tx, id, mudanca.congregacao_id!);
         if (mudanca.cargo && mudanca.cargo !== alvo.cargo) await registrar(tx, "cargo", id, { de: alvo.cargo, para: mudanca.cargo });

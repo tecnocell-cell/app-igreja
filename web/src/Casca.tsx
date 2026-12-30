@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { acessoDe } from "./acessos";
+import { BotaoAjuda } from "./Ajuda";
 import { Busca } from "./Busca";
 import { Dialogo, Icone } from "./componentes";
 import { JanelaConta, useConta } from "./Conta";
@@ -158,7 +159,7 @@ export function Topo({ titulo, sobre, acoes, voltar }: { titulo: string; sobre?:
         {voltar
           ? <Link className="voltar" to={voltar.para}><Icone nome="voltar" /> {voltar.nome}</Link>
           : grupo?.titulo && <p className="topo-grupo">{grupo.titulo}</p>}
-        <h1>{titulo}</h1>
+        <div className="topo-titulo"><h1>{titulo}</h1><BotaoAjuda /></div>
         {sobre && <p className="discreto">{sobre}</p>}
       </div>
       {acoes && <div className="topo-acoes">{acoes}</div>}

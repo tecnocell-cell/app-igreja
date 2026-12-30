@@ -7,6 +7,8 @@ import { Dialogo, Icone } from "./componentes";
 import { CamposDaInscricao, lerRegras, regrasEmBranco } from "./CamposDaInscricao";
 import { useConta } from "./Conta";
 import { Confirmar } from "./Igreja";
+import { datasQueRepetem, LIMITE_DE_DATAS, opcoesDeRepeticao, type Repeticao } from "./repeticao";
+import { diaDe } from "./useDados";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const diaDoAviso = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
@@ -43,9 +45,9 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
   const avisos = dados.publicacoes.filter((p) => p.tipo === "aviso");
   const eventos = dados.publicacoes.filter((p) => p.tipo === "evento");
   const limite = resumo ? 3 : Infinity;
-  const apagar = async (id: string) => {
+  const apagar = async (ids: string[], asOutras = false) => {
     try {
-      await api.apagarPublicacao(id);
+      for (const id of ids) await api.apagarPublicacao(id, asOutras);
       setFalha("");
     } catch (e) {
       setFalha(textoDoErro(e));
@@ -62,7 +64,7 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
       <Secao titulo={resumo || departamento ? "Avisos" : "Publicados"} acao={publicar || (resumo && <Link to="/mural">Ver todos</Link>) || undefined}>
         {avisos.length ? (
           <ul className="mural">
-            {avisos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={() => void apagar(p.id)} />)}
+            {avisos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={apagar} />)}
           </ul>
         ) : (
           <p className="discreto">Nenhum aviso por enquanto.</p>
@@ -71,7 +73,7 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
       <Secao titulo={departamento ? "Eventos do departamento" : "Próximos eventos"} acao={!departamento && <Link to="/calendario">Ver a agenda</Link>}>
         {eventos.length ? (
           <ul className="mural">
-            {eventos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={() => void apagar(p.id)} />)}
+            {eventos.slice(0, limite).map((p) => <ItemDoMural key={p.id} p={p} resumo={resumo} aoApagar={apagar} />)}
           </ul>
         ) : (
           <p className="discreto">Nada marcado por enquanto.</p>
@@ -93,8 +95,10 @@ export function Mural({ departamento, resumo = false }: { departamento?: string;
   );
 }
 
-function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; aoApagar: () => void }) {
+function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; aoApagar: (ids: string[], asOutras?: boolean) => Promise<void> }) {
   const evento = p.tipo === "evento";
+  const [escolhendo, setEscolhendo] = useState(false);
+  const outras = p.outras_datas;
   return (
     <li className={p.fixado ? "fixado" : undefined}>
       {evento ? (
@@ -103,13 +107,37 @@ function ItemDoMural({ p, resumo, aoApagar }: { p: Publicacao; resumo: boolean; 
         <p className="mural-data">{p.fixado ? "Fixado · " : ""}{diaDoAviso.format(new Date(p.criado_em))}</p>
       )}
       <h3>{p.titulo}</h3>
+      {outras.length > 0 && <p className="discreto miudo">Repete em {outras.slice(0, 3).map((x) => diaDoAviso.format(new Date(x.inicio))).join(", ")}{outras.length > 3 && ` e mais ${outras.length - 3} ${outras.length === 4 ? "data" : "datas"}`}</p>}
       {p.texto && !resumo && <p className="mural-texto">{p.texto}</p>}
       {p.inscricao && <Link className="botao" to={`/eventos/${p.id}`}>{p.pode_apagar && !resumo ? "Ver as inscrições" : "Inscrever-se"}</Link>}
       <p className="discreto miudo">{[p.onde, p.autor].filter(Boolean).join(" · ")}</p>
-      {p.pode_apagar && !resumo && (
-        <Confirmar rotulo="Apagar" pergunta={p.inscricao ? `Apagar "${p.titulo}"? A lista de inscritos é apagada junto, e não dá para desfazer.` : `Apagar "${p.titulo}"? Ninguém mais vai ver.`} aoConfirmar={aoApagar} />
+      {p.pode_apagar && !resumo && outras.length > 0 && <button type="button" className="botao" onClick={() => setEscolhendo(true)}>Apagar datas</button>}
+      {escolhendo && <ApagarDatas p={p} aoFechar={() => setEscolhendo(false)} aoApagar={(ids, todas) => { setEscolhendo(false); void aoApagar(ids, todas); }} />}
+      {p.pode_apagar && !resumo && !outras.length && (
+        <Confirmar rotulo="Apagar" pergunta={p.inscricao ? `Apagar "${p.titulo}"? A lista de inscritos é apagada junto, e não dá para desfazer.` : `Apagar "${p.titulo}"? Ninguém mais vai ver.`} aoConfirmar={() => void aoApagar([p.id])} />
       )}
     </li>
+  );
+}
+
+/** De um evento que se repete, a pessoa escolhe quais datas saem. */
+function ApagarDatas({ p, aoFechar, aoApagar }: { p: Publicacao; aoFechar: () => void; aoApagar: (ids: string[], todas: boolean) => void }) {
+  const datas = [{ id: p.id, inicio: p.inicio! }, ...p.outras_datas];
+  const [marcadas, setMarcadas] = useState<ReadonlySet<string>>(new Set());
+  const todas = marcadas.size === datas.length;
+  const alternar = (id: string) => setMarcadas((antes) => { const novo = new Set(antes); if (!novo.delete(id)) novo.add(id); return novo; });
+  return (
+    <Dialogo rotulo="Apagar datas" aoFechar={aoFechar}>
+      <h2>Apagar datas</h2>
+      <form className="formulario" onSubmit={(e) => { e.preventDefault(); aoApagar(todas ? [p.id] : [...marcadas], todas); }}>
+        <p>Marque as datas de “{p.titulo}” que não vão acontecer. As outras continuam na agenda.</p>
+        <label className="marcar"><input type="checkbox" checked={todas} onChange={() => setMarcadas(new Set(todas ? [] : datas.map((d) => d.id)))} /> <strong>Todas as datas</strong></label>
+        <div className="datas-da-serie">
+          {datas.map((d) => <label key={d.id} className="marcar"><input type="checkbox" checked={marcadas.has(d.id)} onChange={() => alternar(d.id)} /> {quando.format(new Date(d.inicio))}</label>)}
+        </div>
+        <div className="dialogo-acoes"><button type="button" className="botao" onClick={aoFechar}>Cancelar</button><button className="botao principal" disabled={!marcadas.size}>Apagar{marcadas.size > 0 && ` ${marcadas.size} ${marcadas.size === 1 ? "data" : "datas"}`}</button></div>
+      </form>
+    </Dialogo>
   );
 }
 
@@ -136,6 +164,15 @@ export function NovaPublicacao({ escopos, departamento, soEvento = false, comeca
   const [publica, setPublica] = useState(false);
   const [comInscricao, setComInscricao] = useState(soEvento);
   const [regras, setRegras] = useState(regrasEmBranco);
+  const [lembrar, setLembrar] = useState(true);
+  const [modo, setModo] = useState<"" | Repeticao>("");
+  const [ate, setAte] = useState("");
+  const dia = tipo === "evento" && inicio && !Number.isNaN(Date.parse(inicio)) ? new Date(inicio) : undefined;
+  const opcoesDaData = dia ? opcoesDeRepeticao(dia) : [];
+  // Ao trocar a data, "todo primeiro domingo" pode deixar de existir.
+  const repete = !comInscricao && opcoesDaData.some((o) => o.valor === modo) ? (modo as Repeticao) : "";
+  const fim = ate || (dia ? diaDe(new Date(dia.getFullYear(), dia.getMonth() + 6, dia.getDate())) : "");
+  const datas = dia && repete ? datasQueRepetem(dia, repete, fim) : [];
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const escopo = opcoes[onde] ?? opcoes[0];
@@ -156,6 +193,8 @@ export function NovaPublicacao({ escopos, departamento, soEvento = false, comeca
         publica: tipo === "evento" && publica,
         inscricao: tipo === "evento" && comInscricao ? lerRegras({ ...regras, no_site: regras.no_site && publica }) : null,
         fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        lembrar: tipo === "evento" && !comInscricao && lembrar,
+        repetir: tipo === "evento" ? datas.map((d) => d.toISOString()) : [],
         congregacao_id: escopo.congregacao_id,
         departamento_id: escopo.departamento_id,
       });
@@ -219,11 +258,37 @@ export function NovaPublicacao({ escopos, departamento, soEvento = false, comeca
             <input type="checkbox" checked={comInscricao} onChange={(e) => setComInscricao(e.target.checked)} /> As pessoas precisam se inscrever
           </label>
         )}
+        {tipo === "evento" && comInscricao && <p className="discreto">Os inscritos recebem o lembrete na véspera.</p>}
+        {tipo === "evento" && !comInscricao && (
+          <>
+            <label className="marcar">
+              <input type="checkbox" checked={lembrar} onChange={(e) => setLembrar(e.target.checked)} /> Lembrar todos na véspera
+            </label>
+            {dia && (
+              <div className="formulario-dupla">
+                <div>
+                  <label htmlFor="pub-repete">Repetir</label>
+                  <select id="pub-repete" value={repete} onChange={(e) => setModo(e.target.value as typeof modo)}>
+                    <option value="">Não repete</option>
+                    {opcoesDaData.map((o) => <option key={o.valor} value={o.valor}>{o.nome}</option>)}
+                  </select>
+                </div>
+                {repete && <div><label htmlFor="pub-ate">Repetir até</label><input id="pub-ate" type="date" required min={diaDe(dia)} value={fim} onChange={(e) => setAte(e.target.value)} /></div>}
+              </div>
+            )}
+            {repete && (
+              <p className={datas.length > LIMITE_DE_DATAS ? "aviso" : "nota"} role="status">
+                {datas.length > LIMITE_DE_DATAS ? `São datas demais de uma vez. Escolha um dia mais perto: cabem ${LIMITE_DE_DATAS}.`
+                  : datas.length === 0 ? "Até este dia não há outra data." : `Marca ${datas.length + 1} datas: ${[dia!, ...datas].slice(0, 4).map((d) => diaDoAviso.format(d)).join(", ")}${datas.length > 3 ? `, … ${diaDoAviso.format(datas.at(-1)!)}` : ""} As pessoas recebem um aviso só.`}
+              </p>
+            )}
+          </>
+        )}
         {tipo === "evento" && comInscricao && <CamposDaInscricao r={regras} mudar={(m) => setRegras({ ...regras, ...m })} noSite={publica} />}
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes">
           <button type="button" className="botao" onClick={aoFechar}>Cancelar</button>
-          <button className="botao principal" disabled={enviando || !titulo.trim()}>Publicar</button>
+          <button className="botao principal" disabled={enviando || !titulo.trim() || datas.length > LIMITE_DE_DATAS}>Publicar</button>
         </div>
       </form>
     </Dialogo>

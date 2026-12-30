@@ -84,7 +84,11 @@ const dizimo = (extra: object = {}) =>
   ({ tipo: "entrada", data: DIA, valor: 10_000, categoria: "dizimos", forma: "pix", descricao: "Dízimo do culto", contribuinte: id.maria, comprovante: PNG, ...extra });
 const lancar = (corpo: object, quem: Quem = "tesIgrejaVila", caixa = caixaVila) => de(quem, "POST", `/caixas/${caixa}/lancamentos`, corpo);
 const MARIA = "maria da Silva";
-const minhas = async (quem: Quem, ano = ANO) => (await de(quem, "GET", `/financas/minhas-contribuicoes?ano=${ano}`)).corpo;
+/** Sem o número de cada lançamento, que muda a cada execução; é ele que abre o recibo (cuidado.test.ts). */
+const minhas = async (quem: Quem, ano = ANO) => {
+  const { corpo } = await de(quem, "GET", `/financas/minhas-contribuicoes?ano=${ano}`);
+  return { ...corpo, contribuicoes: corpo.contribuicoes.map(({ id: _, ...c }: { id: string }) => c) };
+};
 
 test("escolher a pessoa: só o tesoureiro, só da congregação, e só o nome", async () => {
   const lista = (await de("tesIgrejaVila", "GET", `/caixas/${caixaVila}/contribuintes`)).corpo as { id: string; nome: string }[];

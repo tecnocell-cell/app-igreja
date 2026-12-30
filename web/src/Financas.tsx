@@ -304,6 +304,7 @@ function Extrato({ extrato: e, aba: pedida, irPara: ir, recarregar }: { extrato:
               <LinhaLancamento
                 key={l.id}
                 l={l}
+                recibo={e.caixa.id}
                 podeEstornar={tesoureiro && !l.estornado && !l.estorno_de && ((!l.repasse_com && l.categoria !== "deposito") || l.tipo === "saida") && e.mes <= atual}
                 aoEstornar={() => setJanela({ tipo: "estorno", lancamento: l })}
               />
@@ -419,7 +420,7 @@ function Extrato({ extrato: e, aba: pedida, irPara: ir, recarregar }: { extrato:
   );
 }
 
-function LinhaLancamento({ l, podeEstornar, aoEstornar }: { l: Lancamento; podeEstornar: boolean; aoEstornar: () => void }) {
+function LinhaLancamento({ l, recibo, podeEstornar, aoEstornar }: { l: Lancamento; /** O caixa para onde o recibo volta. */ recibo?: string; podeEstornar: boolean; aoEstornar: () => void }) {
   const tipoDaCategoria = l.estorno_de ? (l.tipo === "entrada" ? "saida" : "entrada") : l.tipo;
   return (
     <li className={l.estornado ? "estornado" : undefined}>
@@ -442,6 +443,7 @@ function LinhaLancamento({ l, podeEstornar, aoEstornar }: { l: Lancamento; podeE
         {l.comprovante_tipo && (
           <a className="botao-texto" href={`/api/lancamentos/${l.id}/comprovante`} target="_blank" rel="noreferrer">Comprovante</a>
         )}
+        {recibo && l.contribuinte && !l.estornado && !l.estorno_de && <Link className="botao-texto" to={`/contribuicoes/recibo/${l.id}?caixa=${recibo}`}>Recibo</Link>}
         {podeEstornar && <button type="button" className="botao-texto" onClick={aoEstornar}>Estornar</button>}
       </span>
     </li>
@@ -460,6 +462,7 @@ function fraseDoCaixa(h: ExtratoDoMes["historico"][number]) {
     case "conta_aprovada": return `aprovou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
     case "conta_recusada": return `recusou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))}): ${String(d.motivo)}`;
     case "conta_cancelada": return `cancelou a conta “${String(d.descricao)}” (${dinheiro(Number(d.valor))})`;
+    case "orcamento": return `salvou o orçamento de ${String(d.ano)}: entradas ${dinheiro(Number(d.entradas))}, saídas ${dinheiro(Number(d.saidas))}`;
     default: return h.acao;
   }
 }

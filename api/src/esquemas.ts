@@ -144,7 +144,11 @@ export const novaPublicacao = z
     congregacao_id: id.nullable(),
     departamento_id: id.nullable(),
     inscricao: inscricaoDoEvento.nullable().default(null),
+    lembrar: z.boolean().default(false),
+    repetir: z.array(z.iso.datetime({ offset: true })).max(60, "Use até 60 datas").default([]),
   })
+  .refine((p) => !p.repetir.length || (p.tipo === "evento" && !p.inscricao), { message: "Só eventos sem inscrição se repetem", path: ["repetir"] })
+  .refine((p) => p.repetir.every((d, i) => Date.parse(d) > Date.parse(p.repetir[i - 1] ?? p.inicio ?? "")), { message: "As datas precisam vir uma depois da outra", path: ["repetir"] })
   .refine((p) => p.tipo === "evento" || !p.inscricao, { message: "Só eventos recebem inscrições", path: ["inscricao"] })
   .refine((p) => !p.inscricao?.ate || !p.inicio || new Date(p.inscricao.ate) <= new Date(p.inicio), { message: "As inscrições precisam acabar antes de o evento começar", path: ["inscricao"] })
   .refine((p) => p.tipo === "aviso" || p.inicio, { message: "Informe a data do evento", path: ["inicio"] })

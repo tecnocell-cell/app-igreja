@@ -294,7 +294,7 @@ export interface MinhasContribuicoes {
   ano: string;
   anos: string[];
   total: number;
-  contribuicoes: { data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }[];
+  contribuicoes: { id: string; data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }[];
 }
 export interface ExtratoDoMes {
   caixa: { id: string; congregacao: string; departamento: string; congregacao_id: string; departamento_id: string | null };
@@ -426,6 +426,8 @@ export interface Vinculo {
   ficha_completa: boolean;
   /** Dá aula em alguma turma da Escola Bíblica. */
   ensina?: boolean;
+  /** Acompanha algum novo convertido. */
+  acompanha?: boolean;
   funcoes: FuncaoAtiva[];
   departamentos: { id: string; nome: string; lider: boolean }[];
 }
@@ -569,7 +571,39 @@ export interface Reuniao {
 }
 export interface ReuniaoAberta { reuniao: Reuniao; pessoas: { id: string; nome: string; presente: boolean }[]; visitantes_cadastrados: number }
 export interface Ausentes { reunioes: number; precisa: number; pessoas: { id: string; nome: string; celular: string | null; ultima: string | null }[] }
-export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number }
+export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number; visitas: number; convertidos: number }
+export interface DiasFora { de: string; ate: string }
+
+// ── O cuidado com as pessoas. Os nomes repetem os do servidor. ──
+export const MOTIVOS_DE_VISITA = { acompanhamento: "Acompanhamento", enfermidade: "Enfermidade", luto: "Luto", familia: "Família", ausente: "Está ausente", novo: "Novo na igreja", outro: "Outro" } as const;
+export interface DadosDaVisita {
+  usuario_id: string | null; nome: string; celular: string; endereco: string; motivo: keyof typeof MOTIVOS_DE_VISITA;
+  prevista: string | null; feita_em: string | null; visitou: string; anotacao: string; voltar_em: string | null;
+}
+export interface VisitaPastoral extends Omit<DadosDaVisita, "voltar_em"> { id: string; congregacao_id: string }
+export const ETAPAS = { decisao: "Decisão", discipulado: "Em discipulado", batismo: "Preparando o batismo", membro: "Recebido como membro", encerrado: "Acompanhamento encerrado" } as const;
+export type Etapa = keyof typeof ETAPAS;
+export interface Convertido {
+  id: string; congregacao_id: string; usuario_id: string | null; nome: string; celular: string; decidiu_em: string; etapa: Etapa;
+  batizado_em: string | null; responsavel_id: string | null; responsavel: string | null; observacao: string;
+  /** Dias desde a última anotação ou, sem nenhuma, desde o cadastro. */
+  parado_ha: number;
+}
+export type NovoConvertido = Pick<Convertido, "congregacao_id" | "usuario_id" | "nome" | "celular" | "decidiu_em" | "responsavel_id" | "observacao"> & { visitante_id: string | null };
+type PessoaDoLugar = { id: string; nome: string };
+
+// ── Orçamento e recibo ──
+export interface ItemDoOrcamento { tipo: TipoLancamento; categoria: string; valor: number }
+export interface Orcamento {
+  caixa: { id: string; congregacao: string; departamento: string; tesouraria: boolean };
+  ano: number;
+  pode_editar: boolean;
+  planejado: ItemDoOrcamento[];
+  realizado: RealizadoNoMes[];
+  ano_anterior: RealizadoNoMes[];
+}
+export interface RealizadoNoMes { mes: string; tipo: TipoLancamento; categoria: string; total: number }
+export interface Recibo { igreja: string; congregacao: string; caixa: string; nome: string; data: string; valor: number; categoria: string; forma: Forma; tesoureiro: string }
 
 // ── Famílias, documentos e inscrição em eventos ──
 export const PARENTESCOS = { responsavel: "Responsável", conjuge: "Marido ou esposa", filho: "Filho(a)", pai: "Pai ou mãe", irmao: "Irmão ou irmã", neto: "Neto(a)", avo: "Avô ou avó", outro: "Outro parente" } as const;
@@ -680,6 +714,8 @@ export interface Publicacao {
   pode_apagar: boolean;
   /** O evento recebe inscrições. */
   inscricao: boolean;
+  /** Do evento que se repete, as datas que vêm depois desta. */
+  outras_datas: { id: string; inicio: string }[];
 }
 export interface Escopo {
   congregacao_id: string | null;
@@ -690,6 +726,10 @@ export type NovaPublicacao = Pick<Publicacao, "tipo" | "titulo" | "texto" | "ini
   inscricao: RegrasDeInscricao | null;
   /** Para a notificação dizer a hora do evento no fuso de quem publicou. */
   fuso?: string;
+  /** Avisar na véspera quem vê o evento. */
+  lembrar?: boolean;
+  /** As outras datas do evento que se repete. */
+  repetir?: string[];
 };
 export interface Horario {
   dia: string;
@@ -951,7 +991,8 @@ export const api = {
   mural: (departamento?: string, signal?: AbortSignal) =>
     chamar<{ publicacoes: Publicacao[]; escopos: Escopo[] }>("GET", `/mural${departamento ? `?departamento=${departamento}` : ""}`, undefined, { signal }),
   publicar: (nova: NovaPublicacao) => chamar<{ id: string }>("POST", "/mural", nova),
-  apagarPublicacao: (id: string) => chamar<void>("DELETE", `/mural/${id}`),
+  /** `asOutras`: também as datas seguintes do evento que se repete. */
+  apagarPublicacao: (id: string, asOutras = false) => chamar<void>("DELETE", `/mural/${id}${asOutras ? "?serie=1" : ""}`),
   departamento: (id: string, signal?: AbortSignal) => chamar<Departamento>("GET", `/departamentos/${id}`, undefined, { signal }),
   igreja: (signal?: AbortSignal) => chamar<Igreja>("GET", "/igreja", undefined, { signal }),
   renomearIgreja: (nome: string) => chamar<void>("PATCH", "/igreja", { nome }),
@@ -1012,8 +1053,26 @@ export const api = {
   excluirPedido: (id: string) => chamar<void>("DELETE", `/oracoes/${id}`),
   escalas: (passadas: boolean, signal?: AbortSignal) => chamar<{ escalas: Escala[]; lugares: Lugar[] }>("GET", `/escalas${passadas ? "?passadas=1" : ""}`, undefined, { signal }),
   pessoasParaEscala: (congregacao: string, departamento: string | null, signal?: AbortSignal) =>
-    chamar<{ id: string; nome: string }[]>("GET", `/escalas/pessoas?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
+    chamar<(PessoaDoLugar & { fora: DiasFora[] })[]>("GET", `/escalas/pessoas?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
   salvarEscala: (id: string | undefined, e: DadosEscala) => chamar<{ id: string; repetidos: string[] }>(id ? "PUT" : "POST", id ? `/escalas/${id}` : "/escalas", e),
+  meusDiasFora: (signal?: AbortSignal) => chamar<(DiasFora & { id: string })[]>("GET", "/escalas/meus-dias", undefined, { signal }),
+  marcarDiasFora: (p: DiasFora) => chamar<void>("POST", "/escalas/meus-dias", p),
+  desmarcarDiasFora: (id: string) => chamar<void>("DELETE", `/escalas/meus-dias/${id}`),
+  visitasPastorais: (signal?: AbortSignal) => chamar<{ visitas: VisitaPastoral[]; congregacoes: PessoaDoLugar[] }>("GET", "/visitas-pastorais", undefined, { signal }),
+  pessoasParaVisita: (congregacao: string, signal?: AbortSignal) => chamar<PessoaDoLugar[]>("GET", `/visitas-pastorais/pessoas?congregacao=${congregacao}`, undefined, { signal }),
+  novaVisitaPastoral: (congregacao_id: string, v: DadosDaVisita) => chamar<{ id: string }>("POST", "/visitas-pastorais", { congregacao_id, ...v }),
+  editarVisitaPastoral: (id: string, v: DadosDaVisita) => chamar<void>("PUT", `/visitas-pastorais/${id}`, v),
+  excluirVisitaPastoral: (id: string) => chamar<void>("DELETE", `/visitas-pastorais/${id}`),
+  convertidos: (signal?: AbortSignal) => chamar<{ convertidos: Convertido[]; congregacoes: PessoaDoLugar[] }>("GET", "/convertidos", undefined, { signal }),
+  pessoasParaAcompanhar: (congregacao: string, signal?: AbortSignal) => chamar<PessoaDoLugar[]>("GET", `/convertidos/pessoas?congregacao=${congregacao}`, undefined, { signal }),
+  novoConvertido: (c: NovoConvertido) => chamar<{ id: string }>("POST", "/convertidos", c),
+  editarConvertido: (id: string, c: Partial<Omit<NovoConvertido, "congregacao_id" | "visitante_id"> & Pick<Convertido, "etapa" | "batizado_em">>) => chamar<void>("PATCH", `/convertidos/${id}`, c),
+  excluirConvertido: (id: string) => chamar<void>("DELETE", `/convertidos/${id}`),
+  passosDoConvertido: (id: string, signal?: AbortSignal) => chamar<ContatoComVisitante[]>("GET", `/convertidos/${id}/passos`, undefined, { signal }),
+  anotarPasso: (id: string, texto: string) => chamar<void>("POST", `/convertidos/${id}/passos`, { texto }),
+  orcamento: (caixa: string, ano: string, signal?: AbortSignal) => chamar<Orcamento>("GET", `/caixas/${caixa}/orcamento?ano=${ano}`, undefined, { signal }),
+  salvarOrcamento: (caixa: string, ano: string, itens: ItemDoOrcamento[]) => chamar<void>("PUT", `/caixas/${caixa}/orcamento?ano=${ano}`, { itens }),
+  recibo: (id: string, signal?: AbortSignal) => chamar<Recibo>("GET", `/lancamentos/${id}/recibo`, undefined, { signal }),
   excluirEscala: (id: string) => chamar<void>("DELETE", `/escalas/${id}`),
   responderEscala: (id: string, aceita: boolean, motivo = "") => chamar<void>("PUT", `/escalas/${id}/resposta`, { aceita, motivo }),
   reunioes: (signal?: AbortSignal) => chamar<{ lugares: Lugar[]; reunioes: Reuniao[] }>("GET", "/reunioes", undefined, { signal }),

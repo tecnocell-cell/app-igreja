@@ -26,6 +26,8 @@ import { criarVisaoGeral } from "./visaoGeral.js";
 import { lerFoto, salvarFoto, versaoDaFoto } from "./fotosDosMembros.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
+import { criarConvertidos, criarVisitasPastorais, cuidadoComAPessoa, pendenciasDoCuidado } from "./cuidado.js";
+import * as cuidado from "./esquemasCuidado.js";
 import { criarFinancas } from "./financas.js";
 import { criarCms, lerImagem, lerNoticias, lerPagina, prepararSites } from "./cms.js";
 import * as esquemasSite from "./esquemasSite.js";
@@ -457,6 +459,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         familia: await db.query("SELECT f.nome, f.observacao, p.parentesco FROM familia_pessoas p JOIN familias f ON f.id = p.familia_id WHERE p.usuario_id = $1", [id]),
         documentos: await db.query("SELECT tipo, numero, ano, nome, to_char(data, 'YYYY-MM-DD') AS data, conteudo, cancelado_em FROM documentos WHERE usuario_id = $1 ORDER BY criado_em", [id]),
         escola_biblica: await db.query("SELECT t.nome AS turma, to_char(x.data, 'YYYY-MM-DD') AS data, x.licao FROM ebd_alunos a JOIN ebd_turmas t ON t.id = a.turma_id LEFT JOIN ebd_presencas p ON p.aluno_id = a.id LEFT JOIN ebd_aulas x ON x.id = p.aula_id WHERE a.usuario_id = $1 ORDER BY x.data", [id]),
+        ...await cuidadoComAPessoa(db, id),
         inscricoes: await db.query("SELECT p.titulo, p.inicio, i.pessoas, i.observacao, i.situacao, i.pago, i.presente FROM inscricoes i JOIN publicacoes p ON p.id = i.publicacao_id WHERE i.usuario_id = $1 ORDER BY p.inicio", [id]),
       });
   });
@@ -558,7 +561,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (lembretes) void notificar(lembretes, nova.id);
   });
   api.delete("/mural/:id", async (req, res) => {
-    await muralDe(res).apagar(esquemas.id.parse(req.params.id));
+    await muralDe(res).apagar(esquemas.id.parse(req.params.id), req.query.serie === "1");
     res.status(204).end();
   });
   api.get("/departamentos/:id", async (req, res) => {
@@ -624,6 +627,15 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const escalas = escalasDe(res);
     res.json({ escalas: await escalas.listar(req.query.passadas === "1"), lugares: await escalas.lugares() });
   });
+  api.get("/escalas/meus-dias", async (_req, res) => void res.json(await escalasDe(res).meusDias()));
+  api.post("/escalas/meus-dias", async (req, res) => {
+    await escalasDe(res).marcarDias(cuidado.indisponivel.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/escalas/meus-dias/:id", async (req, res) => {
+    await escalasDe(res).desmarcarDias(idDe(req));
+    res.status(204).end();
+  });
   api.get("/escalas/pessoas", async (req, res) => void res.json(await escalasDe(res).pessoas(...lugarDe(req))));
   api.post("/escalas", async (req, res) => {
     const { avisar: para, ...feita } = await escalasDe(res).criar(convivencia.escala.parse(req.body));
@@ -646,6 +658,45 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (aceita || !lembretes) return;
     const recusa = await avisoDeRecusa(db, idDe(req), contaDe(res).id).catch(() => undefined);
     if (recusa) void avisar(async () => [recusa.para], recusa.aviso);
+  });
+
+  // As visitas pastorais e o caminho do novo convertido.
+  const pastoraisDe = (res: Response) => criarVisitasPastorais(db, quemDe(res));
+  api.get("/visitas-pastorais", async (_req, res) => void res.json(await pastoraisDe(res).listar()));
+  api.get("/visitas-pastorais/pessoas", async (req, res) => void res.json(await pastoraisDe(res).pessoas(registros.congregacao.parse(req.query).congregacao)));
+  api.post("/visitas-pastorais", async (req, res) => void res.status(201).json(await pastoraisDe(res).criar(cuidado.visitaPastoral.parse(req.body))));
+  api.put("/visitas-pastorais/:id", async (req, res) => {
+    await pastoraisDe(res).editar(idDe(req), cuidado.edicaoDaVisita.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/visitas-pastorais/:id", async (req, res) => {
+    await pastoraisDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  const convertidosDe = (res: Response) => criarConvertidos(db, quemDe(res));
+  /** Sem o nome: o aviso aparece na tela bloqueada do celular. */
+  const avisarResponsavel = (pessoa: string | null) =>
+    void avisar(async () => (pessoa ? [pessoa] : []), { titulo: "Você vai acompanhar um novo convertido", corpo: "Abra para ver quem é e anotar as conversas.", url: "/convertidos" });
+  api.get("/convertidos", async (_req, res) => void res.json(await convertidosDe(res).listar()));
+  api.get("/convertidos/pessoas", async (req, res) => void res.json(await convertidosDe(res).pessoas(registros.congregacao.parse(req.query).congregacao)));
+  api.post("/convertidos", async (req, res) => {
+    const { avisar: para, ...feito } = await convertidosDe(res).criar(cuidado.novoConvertido.parse(req.body));
+    res.status(201).json(feito);
+    avisarResponsavel(para);
+  });
+  api.patch("/convertidos/:id", async (req, res) => {
+    const { avisar: para } = await convertidosDe(res).editar(idDe(req), cuidado.edicaoDoConvertido.parse(req.body));
+    res.status(204).end();
+    avisarResponsavel(para);
+  });
+  api.delete("/convertidos/:id", async (req, res) => {
+    await convertidosDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  api.get("/convertidos/:id/passos", async (req, res) => void res.json(await convertidosDe(res).passos(idDe(req))));
+  api.post("/convertidos/:id/passos", async (req, res) => {
+    await convertidosDe(res).novoPasso(idDe(req), convivencia.novoContato.parse(req.body).texto);
+    res.status(204).end();
   });
 
   // As turmas da Escola Bíblica e a chamada.
@@ -801,7 +852,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
                 WHERE p.usuario_id = $1 AND p.resposta = 'pendente' AND e.inicio > now()) AS escalas`,
       [id, congregacoes.filter(pode.recebe), congregacoes.filter(pode.cuidaDaOracao)],
     );
-    res.json(n);
+    res.json({ ...n, ...await pendenciasDoCuidado(db, { id, vinculo }, congregacoes) });
   });
 
   api.get("/financas", async (_req, res) => {
@@ -813,6 +864,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   });
   api.get("/financas/minhas-contribuicoes", async (req, res) => {
     res.json(await financasDe(res).minhasContribuicoes(esquemas.ano.parse(req.query.ano)));
+  });
+  api.get("/lancamentos/:id/recibo", async (req, res) => void res.json(await financasDe(res).recibo(idDe(req))));
+  api.get("/caixas/:id/orcamento", async (req, res) => {
+    res.json(await financasDe(res).orcamento(idDe(req), Number(esquemas.ano.parse(req.query.ano))));
+  });
+  api.put("/caixas/:id/orcamento", async (req, res) => {
+    await financasDe(res).salvarOrcamento(idDe(req), Number(esquemas.ano.parse(req.query.ano)), cuidado.orcamento.parse(req.body).itens);
+    res.status(204).end();
   });
   api.get("/caixas/:id/contribuintes", async (req, res) => {
     res.json(await financasDe(res).contribuintes(esquemas.id.parse(req.params.id)));

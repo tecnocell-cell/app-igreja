@@ -673,6 +673,22 @@ As quatro rotas ficam em `api/src/visaoGeral.ts`. Nada ali abre dados novos: cad
 
 Testes: `api/test/visaoGeral.test.ts` e `web/test/calendario.test.ts`.
 
+## Cuidado pastoral, repetição, orçamento e ajuda
+
+Tabelas na migração 035. Testes em `api/test/cuidado.test.ts` e `web/test/cuidadoEPlanejamento.test.ts`.
+
+- **Lembretes** (`lembretes.ts`): a véspera de evento sem inscrição, se quem publicou deixou marcado; e, 48 horas antes, quem montou a
+  escala recebe os nomes de quem não confirmou. A véspera de quem está na escala ou inscrito já existia.
+- **Evento que se repete** (`web/src/repeticao.ts`): as datas são calculadas no aparelho e gravadas uma a uma, com a mesma `serie`. Até 60.
+  Só a primeira data avisa as pessoas. "Apagar datas" tira algumas ou todas.
+- **Dias em que não posso** (`indisponibilidades`): quem monta a escala vê antes de escolher. A pessoa não precisa dizer o motivo.
+- **Visitas pastorais** (`VisitasPastorais.tsx`): só o pastor presidente e o dirigente daquela congregação.
+- **Novos convertidos** (`Convertidos.tsx`): a direção, a secretaria e quem acompanha a pessoa. 14 dias sem anotação viram pendência.
+- **Orçamento** (`Orcamento.tsx`, `contasDoOrcamento.ts`): por caixa e ano. A comparação usa os meses que já passaram.
+- **Recibo** (`Recibo.tsx`, `extenso.ts`): de um lançamento com nome, para quem contribuiu e para quem cuida do caixa.
+- **Ajuda** (`textosDeAjuda.ts`): o que está entre “ ” é nome de botão, e um teste confere que ele existe. Botão novo ou renomeado pede
+  acertar o texto. Tela nova ganha uma entrada em `AJUDAS`.
+
 ## Testar o login
 
 1. Crie a primeira conta, com o código de instalação que aparece no terminal: as mensagens que você já tinha aparecem nela.

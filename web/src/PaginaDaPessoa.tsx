@@ -30,6 +30,7 @@ export function TelaPessoa({ id }: { id: string }) {
         acoes={p && igreja && p.situacao !== "pendente" && (
           <>
             {p.situacao !== "desativado" && <Link className="botao" to={`/documentos?pessoa=${id}`}>Fazer um documento</Link>}
+            {p.situacao === "ativo" && !propria && p.congregacao_id && d.pode.dirige(p.congregacao_id) && <Link className="botao" to={`/visitas-pastorais?pessoa=${id}&em=${p.congregacao_id}`}>Marcar visita</Link>}
             <button type="button" className="botao principal" onClick={() => setEditando(true)}>Editar o cadastro</button>
           </>
         )}

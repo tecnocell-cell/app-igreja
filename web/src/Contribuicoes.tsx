@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { api, FORMAS, nomeDaCategoria, textoDoErro, type MinhasContribuicoes } from "./api";
 import { Documento } from "./Consolidado";
 import { useConta } from "./Conta";
@@ -47,15 +47,16 @@ export function TelaContribuicoes() {
             {dados.contribuicoes.length ? (
               <div className="folha-rolagem">
                 <table>
-                  <thead><tr><th>Dia</th><th>Contribuição</th><th>Caixa</th><th>Forma</th><th className="valor">Valor</th></tr></thead>
+                  <thead><tr><th>Dia</th><th>Contribuição</th><th>Caixa</th><th>Forma</th><th className="valor">Valor</th><th className="so-tela"><span className="so-leitor">Recibo</span></th></tr></thead>
                   <tbody>
-                    {dados.contribuicoes.map((l, i) => (
-                      <tr key={i}>
+                    {dados.contribuicoes.map((l) => (
+                      <tr key={l.id}>
                         <td>{diaCurto(l.data)}</td><td>{nomeDaCategoria("entrada", l.categoria)}{l.estorno && " (correção de outro ano)"}</td>
                         <td>{l.caixa}</td><td>{FORMAS[l.forma]}</td><td className="valor">{dinheiro(l.valor)}</td>
+                        <td className="so-tela">{!l.estorno && <Link to={`/contribuicoes/recibo/${l.id}`}>Recibo<span className="so-leitor"> de {diaCurto(l.data)}</span></Link>}</td>
                       </tr>
                     ))}
-                    <tr className="soma"><td colSpan={4}>Total do ano</td><td className="valor">{dinheiro(dados.total)}</td></tr>
+                    <tr className="soma"><td colSpan={4}>Total do ano</td><td className="valor">{dinheiro(dados.total)}</td><td className="so-tela" /></tr>
                   </tbody>
                 </table>
               </div>

@@ -281,8 +281,8 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
   }
 
   const minhas = (ano: string | null) =>
-    db.query<{ data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }>(
-      `SELECT to_char(l.data, 'YYYY-MM-DD') AS data, (CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS valor, l.categoria, l.forma,
+    db.query<{ id: string; data: string; valor: number; categoria: string; forma: Forma; caixa: string; estorno: boolean }>(
+      `SELECT l.id, to_char(l.data, 'YYYY-MM-DD') AS data, (CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS valor, l.categoria, l.forma,
               ${NOME_DO_CAIXA} || ' · ' || c.nome AS caixa, l.estorno_de IS NOT NULL AS estorno
          FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id JOIN congregacoes c ON c.id = cx.congregacao_id
          LEFT JOIN departamentos d ON d.id = cx.departamento_id
@@ -746,6 +746,61 @@ export function criarFinancas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         [quem.id, igreja],
       );
       return { ano, anos: anos.map((a) => a.ano), total: contribuicoes.reduce((t, l) => t + l.valor, 0), contribuicoes };
+    },
+    /** O recibo de uma contribuição com nome: para a própria pessoa e para quem pode saber o nome. */
+    async recibo(id: string) {
+      const [l] = await db.query<Caixa & { caixa: string; contribuinte: string | null; nome: string; data: string; valor: number; categoria: string; forma: Forma; lancado_por_nome: string; vale: boolean }>(
+        `SELECT cx.id, cx.congregacao_id, cx.departamento_id, c.nome AS congregacao, ${NOME_DO_CAIXA} AS departamento, c.sede, l.contribuinte, ${CONTRIBUINTE} AS nome,
+                to_char(l.data, 'YYYY-MM-DD') AS data, l.valor::float8 AS valor, l.categoria, l.forma, l.lancado_por_nome,
+                l.tipo = 'entrada' AND l.estorno_de IS NULL AND NOT EXISTS (SELECT 1 FROM lancamentos e WHERE e.estorno_de = l.id) AS vale
+           FROM lancamentos l JOIN caixas cx ON cx.id = l.caixa_id JOIN congregacoes c ON c.id = cx.congregacao_id LEFT JOIN departamentos d ON d.id = cx.departamento_id
+          WHERE l.id = $1::uuid AND cx.igreja_id = $2::uuid AND l.contribuinte IS NOT NULL`,
+        [id, igreja],
+      );
+      if (!l || (l.contribuinte !== quem.id && !pode.veNomes(l.congregacao_id, l.departamento_id, l.sede))) throw new ErroHttp(404, "Recibo não encontrado.");
+      if (!l.vale) throw new ErroHttp(409, "Este lançamento foi estornado e não tem mais recibo.");
+      return {
+        igreja: quem.vinculo.igreja.nome, congregacao: l.congregacao, caixa: l.departamento, nome: l.nome, data: l.data, valor: l.valor,
+        categoria: l.categoria, forma: l.forma, tesoureiro: l.lancado_por_nome,
+      };
+    },
+
+    /**
+     * O que o caixa planejou para o ano e o que aconteceu. Saldo inicial e depósito não entram: não são receita nem despesa.
+     * O repasse a outro caixa entra no que aconteceu, porque o dinheiro saiu daqui.
+     */
+    async orcamento(id: string, ano: number) {
+      await garantirCaixas();
+      const cx = await caixaDe(db, id);
+      if (cx.papel === "membro") throw new ErroHttp(403, "O orçamento é do tesoureiro e da liderança.");
+      const planejado = await db.query<{ tipo: Tipo; categoria: string; valor: number }>(
+        "SELECT tipo, categoria, valor::float8 AS valor FROM orcamentos WHERE caixa_id = $1::uuid AND ano = $2 ORDER BY tipo, categoria", [id, ano]);
+      const realizado = await db.query<{ mes: string; tipo: Tipo; categoria: string; total: number }>(
+        `SELECT to_char(l.data, 'YYYY-MM') AS mes, CASE WHEN l.estorno_de IS NULL THEN l.tipo WHEN l.tipo = 'entrada' THEN 'saida' ELSE 'entrada' END AS tipo,
+                l.categoria, sum(CASE WHEN l.estorno_de IS NULL THEN l.valor ELSE -l.valor END)::float8 AS total
+           FROM lancamentos l WHERE l.caixa_id = $1::uuid AND l.data >= make_date($2::int - 1, 1, 1) AND l.data < make_date($2::int + 1, 1, 1) AND l.categoria NOT IN ('deposito', 'saldo_inicial')
+          GROUP BY 1, 2, 3 ORDER BY 1`, [id, ano]);
+      return {
+        caixa: { id, congregacao: cx.congregacao, departamento: cx.departamento, tesouraria: !cx.departamento_id }, ano,
+        pode_editar: cx.papel === "tesoureiro" || pode.aprovaCaixa(cx.congregacao_id),
+        planejado, realizado: realizado.filter((r) => r.mes.startsWith(String(ano))), ano_anterior: realizado.filter((r) => !r.mes.startsWith(String(ano))),
+      };
+    },
+    async salvarOrcamento(id: string, ano: number, itens: { tipo: Tipo; categoria: string; valor: number }[]) {
+      await db.tx(async (tx) => {
+        const cx = await caixaDe(tx, id);
+        if (cx.papel !== "tesoureiro" && !(cx.papel === "lideranca" && pode.aprovaCaixa(cx.congregacao_id))) throw new ErroHttp(403, "Só o tesoureiro e o dirigente mudam o orçamento.");
+        for (const i of itens) {
+          if (i.categoria === "saldo_inicial") throw new ErroHttp(400, "O saldo inicial não entra no orçamento.");
+          exigirCategoria(cx, i.tipo, i.categoria);
+        }
+        await travar(tx, [id]);
+        await tx.query("DELETE FROM orcamentos WHERE caixa_id = $1::uuid AND ano = $2", [id, ano]);
+        const valem = itens.filter((i) => i.valor > 0);
+        for (const i of valem) await tx.query("INSERT INTO orcamentos (caixa_id, ano, tipo, categoria, valor) VALUES ($1::uuid, $2, $3, $4, $5)", [id, ano, i.tipo, i.categoria, i.valor]);
+        const soma = (t: Tipo) => valem.filter((i) => i.tipo === t).reduce((n, i) => n + i.valor, 0);
+        await registrar(tx, "orcamento", id, { ano, entradas: soma("entrada"), saidas: soma("saida") });
+      });
     },
     /** Para a cópia dos dados da pessoa (LGPD). */
     todasAsMinhasContribuicoes: () => minhas(null),

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { z } from "zod";
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
@@ -25,6 +26,8 @@ export interface Publicacao {
   pode_apagar: boolean;
   /** O evento recebe inscrições. */
   inscricao: boolean;
+  /** Do evento que se repete, as datas que vêm depois desta. */
+  outras_datas: { id: string; inicio: string }[];
 }
 export interface Escopo {
   congregacao_id: string | null;
@@ -43,10 +46,17 @@ export interface NovaPublicacao {
   congregacao_id: string | null;
   departamento_id: string | null;
   inscricao: z.output<typeof inscricaoDoEvento> | null;
+  /** Avisar na véspera quem vê o evento. */
+  lembrar: boolean;
+  /** As outras datas do evento que se repete. */
+  repetir: string[];
 }
 
 /** Um evento continua na lista até seis horas depois de começar. */
 export const AINDA_VALE = "now() - interval '6 hours'";
+
+/** De um evento que se repete, só a próxima data: a série inteira fica na agenda. `p` é a publicação. */
+export const SO_A_PROXIMA = `(p.serie IS NULL OR NOT EXISTS (SELECT 1 FROM publicacoes antes WHERE antes.serie = p.serie AND antes.inicio < p.inicio AND antes.inicio > ${AINDA_VALE}))`;
 
 /**
  * Quem vê: a igreja toda vê o que não tem congregação; a congregação, o que é dela; o departamento,
@@ -120,12 +130,13 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
       const linhas = await db.query<Omit<Publicacao, "onde" | "autor" | "pode_apagar"> & { cn: string | null; dn: string | null; autor_id: string | null; autor: string | null }>(
         `SELECT p.id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fixado, p.publica, p.criado_em, p.congregacao_id, p.departamento_id,
                 c.nome AS cn, d.nome AS dn, p.autor_id, u.nome AS autor,
-                EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao
+                EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao,
+                (SELECT coalesce(json_agg(json_build_object('id', x.id, 'inicio', x.inicio) ORDER BY x.inicio), '[]'::json) FROM publicacoes x WHERE x.serie = p.serie AND x.inicio > p.inicio) AS outras_datas
            FROM publicacoes p
            LEFT JOIN congregacoes c ON c.id = p.congregacao_id
            LEFT JOIN departamentos d ON d.id = p.departamento_id
            LEFT JOIN usuarios u ON u.id = p.autor_id
-          WHERE ${visivel} AND (p.tipo = 'aviso' OR p.inicio > ${AINDA_VALE})
+          WHERE ${visivel} AND (p.tipo = 'aviso' OR (p.inicio > ${AINDA_VALE} AND ${SO_A_PROXIMA}))
             AND ($5::uuid IS NULL OR p.departamento_id = $5)
           ORDER BY p.tipo = 'evento', p.inicio, p.fixado DESC, p.criado_em DESC
           LIMIT 100`,
@@ -152,25 +163,35 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
         if (!d) throw new ErroHttp(404, "Departamento não encontrado.");
       }
       return db.tx(async (tx) => {
-      const [p] = await tx.query<{ id: string }>(
-        `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso, publica)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
-        [igreja.id, nova.congregacao_id, nova.departamento_id, quem.id, nova.tipo, nova.titulo, nova.texto,
-          nova.tipo === "evento" ? nova.inicio : null, nova.local, nova.fixado, nova.fuso, nova.tipo === "evento" && nova.publica],
-      );
-      if (nova.tipo === "evento" && nova.inscricao) await guardarRegras(tx, p!.id, nova.inscricao);
-      return p!;
+        const evento = nova.tipo === "evento";
+        const serie = evento && nova.repetir.length ? randomUUID() : null;
+        const ids: string[] = [];
+        for (const inicio of evento ? [nova.inicio, ...nova.repetir] : [null]) {
+          // Falta menos de um dia: o aviso de agora já serve de lembrete.
+          const [p] = await tx.query<{ id: string }>(
+            `INSERT INTO publicacoes (igreja_id, congregacao_id, departamento_id, autor_id, tipo, titulo, texto, inicio, local, fixado, fuso, publica, serie, lembrar, lembrado_em)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, $9, $10, $11, $12, $13, $14, CASE WHEN $8::timestamptz <= now() + interval '1 day' THEN now() END) RETURNING id`,
+            [igreja.id, nova.congregacao_id, nova.departamento_id, quem.id, nova.tipo, nova.titulo, nova.texto,
+              inicio, nova.local, nova.fixado, nova.fuso, evento && nova.publica, serie, evento && nova.lembrar],
+          );
+          ids.push(p!.id);
+        }
+        if (evento && nova.inscricao) await guardarRegras(tx, ids[0]!, nova.inscricao);
+        return { id: ids[0]! };
       });
     },
 
-    async apagar(id: string) {
+    /** `asOutras`: também as datas seguintes do evento que se repete. */
+    async apagar(id: string, asOutras = false) {
       const [p] = await db.query<{ congregacao_id: string | null; departamento_id: string | null; autor_id: string | null }>(
         `SELECT p.congregacao_id, p.departamento_id, p.autor_id FROM publicacoes p WHERE p.id = $5 AND ${visivel}`,
         [...parametros, id],
       );
       if (!p) throw new ErroHttp(404, "Publicação não encontrada.");
       if (p.autor_id !== quem.id && !podePublicar(p.congregacao_id, p.departamento_id)) throw new ErroHttp(403, "Só quem publicou ou a liderança apaga.");
-      await db.query("DELETE FROM publicacoes WHERE id = $1", [id]);
+      await db.query(
+        `DELETE FROM publicacoes WHERE id = $1 OR ($2::boolean AND EXISTS (
+           SELECT 1 FROM publicacoes x WHERE x.id = $1 AND x.serie = publicacoes.serie AND publicacoes.inicio >= x.inicio))`, [id, asOutras]);
     },
 
     /**
@@ -208,13 +229,14 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
  * Pastores e a administração só recebem o que é de um departamento quando participam dele, para não
  * serem avisados de tudo.
  */
-export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[]; aviso: Aviso } | undefined> {
+export async function notificacaoDe(db: Db, id: string, comAutor = false): Promise<{ para: string[]; aviso: Aviso } | undefined> {
   const [p] = await db.query<{
     igreja_id: string; congregacao_id: string | null; departamento_id: string | null; autor_id: string | null;
-    tipo: string; titulo: string; texto: string; inicio: Date | null; local: string; fuso: string; onde: string | null; inscricao: boolean;
+    tipo: string; titulo: string; texto: string; inicio: Date | null; local: string; fuso: string; onde: string | null; inscricao: boolean; outras: number;
   }>(
     `SELECT p.igreja_id, p.congregacao_id, p.departamento_id, p.autor_id, p.tipo, p.titulo, p.texto, p.inicio, p.local, p.fuso,
-            d.nome AS onde, EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao
+            d.nome AS onde, EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) AS inscricao,
+            (SELECT count(*)::int FROM publicacoes x WHERE x.serie = p.serie AND x.inicio > p.inicio) AS outras
        FROM publicacoes p LEFT JOIN departamentos d ON d.id = p.departamento_id WHERE p.id = $1`,
     [id],
   );
@@ -225,11 +247,11 @@ export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[
         AND ($2::uuid IS NULL OR m.congregacao_id = $2)
         AND ($3::uuid IS NULL OR EXISTS (
               SELECT 1 FROM membros_departamentos md WHERE md.usuario_id = m.usuario_id AND md.departamento_id = $3))`,
-    [p.igreja_id, p.congregacao_id, p.departamento_id, p.autor_id],
+    [p.igreja_id, p.congregacao_id, p.departamento_id, comAutor ? null : p.autor_id],
   );
   const resumo = p.texto.replace(/\s+/g, " ").trim();
   const corpo = p.tipo === "evento"
-    ? [quando(new Date(p.inicio!), p.fuso), p.local, p.inscricao && "Inscrições abertas"].filter(Boolean).join(" · ")
+    ? [quando(new Date(p.inicio!), p.fuso), p.local, p.inscricao && "Inscrições abertas", !comAutor && p.outras > 0 && (p.outras === 1 ? "e mais 1 data" : `e mais ${p.outras} datas`)].filter(Boolean).join(" · ")
     : resumo.length > 140 ? `${resumo.slice(0, 139)}…` : resumo;
   return {
     para: para.map((m) => m.usuario_id),
@@ -241,3 +263,16 @@ export async function notificacaoDe(db: Db, id: string): Promise<{ para: string[
   };
 }
 
+/** Na véspera, a quem vê o evento. Os que têm inscrição já lembram os inscritos (eventos.ts). */
+export async function lembrarEventos(db: Db, avisar: (usuario: string, aviso: Aviso) => Promise<unknown>) {
+  const devidos = await db.query<{ id: string }>(
+    `UPDATE publicacoes p SET lembrado_em = now()
+      WHERE p.tipo = 'evento' AND p.lembrar AND p.lembrado_em IS NULL AND p.inicio > now() AND p.inicio <= now() + interval '1 day'
+        AND NOT EXISTS (SELECT 1 FROM eventos_inscricao e WHERE e.publicacao_id = p.id) RETURNING p.id`,
+  );
+  for (const { id } of devidos) {
+    const n = await notificacaoDe(db, id, true);
+    for (const pessoa of n?.para ?? []) await avisar(pessoa, { ...n!.aviso, titulo: `Lembrete: ${n!.aviso.titulo}` });
+  }
+  return devidos.length;
+}

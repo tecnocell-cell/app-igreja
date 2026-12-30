@@ -14,7 +14,12 @@ import { TelaCongregacoes, TelaDadosDaIgreja, TelaDepartamentos, TelaHistorico, 
 import { TelaDepartamento } from "./Mural";
 import { PrestacaoConsolidada, PrestacaoDoCaixa, TelaConsolidado } from "./Consolidado";
 import { TelaCaixa, TelaFinancas } from "./Financas";
+import { TelaAjuda } from "./Ajuda";
 import { TelaContribuicoes } from "./Contribuicoes";
+import { TelaConvertidos } from "./Convertidos";
+import { TelaOrcamento } from "./Orcamento";
+import { TelaRecibo } from "./Recibo";
+import { TelaVisitasPastorais } from "./VisitasPastorais";
 import { TelaRelatorios } from "./RelatoriosFinancas";
 import { ImportarPregacao } from "./ImportarPregacao";
 import { ImportarRevista } from "./ImportarRevista";
@@ -215,6 +220,10 @@ export default function AppComConta() {
           <Route path="/patrimonio" element={<TelaPatrimonio />} />
           <Route path="/departamentos" element={<TelaDepartamentos />} />
           <Route path="/contribuicoes" element={<TelaContribuicoes />} />
+          <Route path="/contribuicoes/recibo/:id" element={<TelaRecibo />} />
+          <Route path="/convertidos" element={<TelaConvertidos />} />
+          <Route path="/visitas-pastorais" element={<TelaVisitasPastorais />} />
+          <Route path="/ajuda" element={<TelaAjuda />} />
           <Route path="/pessoas" element={<TelaPessoas />} />
           <Route path="/pessoas/pedidos" element={<TelaPedidos />} />
           <Route path="/pessoas/relatorios" element={<TelaListas />} />
@@ -237,6 +246,7 @@ export default function AppComConta() {
           <Route path="/financas" element={<TelaFinancas />} />
           <Route path="/financas/consolidado" element={<TelaConsolidado />} />
           <Route path="/financas/contribuicoes" element={<TelaRelatorios key="pessoas" pessoas />} />
+          <Route path="/financas/orcamento" element={<TelaOrcamento />} />
           <Route path="/financas/relatorios" element={<TelaRelatorios key="todos" />} />
           <Route path="/financas/consolidado/prestacao" element={<PrestacaoConsolidada />} />
           <Route path="/financas/:id" element={<TelaCaixa />} />

@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { Db, Executor } from "./db.js";
 import { acessoDe } from "./acessos.js";
 import { ErroHttp } from "./erros.js";
+import type { indisponivel } from "./esquemasCuidado.js";
 import type { escala as esquemaDaEscala } from "./esquemasConvivencia.js";
 import type { Vinculo } from "./igrejas.js";
 import { quando, type Aviso } from "./lembretes.js";
@@ -93,7 +94,13 @@ export function criarEscalas(db: Db, quem: { id: string; vinculo: Vinculo }) {
         WHERE e.id = $1 ORDER BY 1 LIMIT 10`,
       [id],
     );
-    return linhas.map((l) => `${l.nome} também está em “${l.titulo}”, ${quando(l.inicio, l.fuso)}.`);
+    const fora = await db.query<{ nome: string }>(
+      `SELECT DISTINCT coalesce(nullif(u.nome, ''), 'Uma pessoa') AS nome FROM escalas e JOIN escala_pessoas p ON p.escala_id = e.id JOIN usuarios u ON u.id = p.usuario_id
+         JOIN indisponibilidades i ON i.usuario_id = p.usuario_id AND (e.inicio AT TIME ZONE e.fuso)::date BETWEEN i.de AND i.ate
+        WHERE e.id = $1 ORDER BY 1`,
+      [id],
+    );
+    return [...fora.map((l) => `${l.nome} avisou que não pode neste dia.`), ...linhas.map((l) => `${l.nome} também está em “${l.titulo}”, ${quando(l.inicio, l.fuso)}.`)];
   }
 
   return {
@@ -124,7 +131,25 @@ export function criarEscalas(db: Db, quem: { id: string; vinculo: Vinculo }) {
     lugares: () => lugaresDe(db, igreja.id, pode.escala),
     async pessoas(c: string, d: string | null) {
       if (!pode.escala(c, d)) throw new ErroHttp(403, "Você não monta escalas neste lugar.");
-      return pessoasDoLugar(db, igreja.id, c, d);
+      const pessoas = await pessoasDoLugar(db, igreja.id, c, d);
+      const fora = await db.query<{ usuario_id: string; de: string; ate: string }>(
+        `SELECT usuario_id, to_char(de, 'YYYY-MM-DD') AS de, to_char(ate, 'YYYY-MM-DD') AS ate FROM indisponibilidades WHERE usuario_id = ANY($1::uuid[]) AND ate >= current_date - 1`,
+        [pessoas.map((p) => p.id)],
+      );
+      return pessoas.map((p) => ({ ...p, fora: fora.filter((f) => f.usuario_id === p.id).map(({ de, ate }) => ({ de, ate })) }));
+    },
+
+    /** Os dias em que a própria pessoa não pode servir. Quem monta a escala vê o aviso ao lado do nome. */
+    meusDias: () => db.query<{ id: string; de: string; ate: string }>(
+      "SELECT id, to_char(de, 'YYYY-MM-DD') AS de, to_char(ate, 'YYYY-MM-DD') AS ate FROM indisponibilidades WHERE usuario_id = $1 AND ate >= current_date - 1 ORDER BY de", [quem.id]),
+    async marcarDias({ de, ate }: z.output<typeof indisponivel>) {
+      const [n] = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM indisponibilidades WHERE usuario_id = $1 AND ate >= current_date - 1", [quem.id]);
+      if (n!.n >= 60) throw new ErroHttp(409, "Você já marcou muitos dias. Apague algum antes.");
+      await db.query("INSERT INTO indisponibilidades (usuario_id, de, ate) VALUES ($1, $2::date, $3::date)", [quem.id, de, ate]);
+    },
+    async desmarcarDias(id: string) {
+      const apagou = await db.query("DELETE FROM indisponibilidades WHERE id = $1 AND usuario_id = $2 RETURNING id", [id, quem.id]);
+      if (!apagou.length) throw new ErroHttp(404, "Este período já foi apagado.");
     },
 
     async criar(e: DadosEscala) {
@@ -145,7 +170,7 @@ export function criarEscalas(db: Db, quem: { id: string; vinculo: Vinculo }) {
       if (antes.congregacao_id !== e.congregacao_id || antes.departamento_id !== e.departamento_id) throw new ErroHttp(400, "Uma escala não muda de lugar. Crie outra no lugar certo.");
       const mesmoHorario = antes.inicio.getTime() === Date.parse(e.inicio);
       const avisar = await db.tx(async (tx) => {
-        await tx.query("UPDATE escalas SET titulo = $2, inicio = $3, fuso = $4, observacao = $5 WHERE id = $1", [id, e.titulo, e.inicio, e.fuso, e.observacao]);
+        await tx.query("UPDATE escalas SET titulo = $2, inicio = $3, fuso = $4, observacao = $5, cobrado_em = CASE WHEN inicio = $3 THEN cobrado_em END WHERE id = $1", [id, e.titulo, e.inicio, e.fuso, e.observacao]);
         return gravarPessoas(tx, id, e, mesmoHorario);
       });
       return { id, avisar, repetidos: await repetidos(id) };
@@ -205,6 +230,27 @@ export async function lembrarEscalas(db: Db, avisar: (usuario: string, aviso: Av
     if (!enviados && falharam) await db.query("UPDATE escala_pessoas SET lembrado_em = NULL WHERE id = ANY($1::uuid[])", [grupo.map((g) => g.id)]);
   }
   return porPessoa.size;
+}
+
+/**
+ * Dois dias antes, quem montou a escala fica sabendo quem ainda não confirmou. A que foi montada há pouco espera
+ * meio dia, para dar tempo de as pessoas responderem.
+ */
+export async function cobrarConfirmacoes(db: Db, avisar: (usuario: string, aviso: Aviso) => Promise<{ enviados: number; falharam: number }>) {
+  const devidas = await db.query<{ id: string; autor_id: string; titulo: string; inicio: Date; fuso: string }>(
+    `UPDATE escalas e SET cobrado_em = now()
+      WHERE e.cobrado_em IS NULL AND e.autor_id IS NOT NULL AND e.inicio > now() AND e.inicio - interval '48 hours' <= now() AND e.criado_em < now() - interval '12 hours'
+        AND EXISTS (SELECT 1 FROM escala_pessoas p WHERE p.escala_id = e.id AND p.usuario_id IS NOT NULL AND p.resposta = 'pendente')
+    RETURNING e.id, e.autor_id, e.titulo, e.inicio, e.fuso`,
+  );
+  for (const e of devidas) {
+    const nomes = (await db.query<{ nome: string }>(
+      `SELECT DISTINCT coalesce(nullif(u.nome, ''), 'Sem nome') AS nome FROM escala_pessoas p JOIN usuarios u ON u.id = p.usuario_id WHERE p.escala_id = $1 AND p.resposta = 'pendente' ORDER BY 1`, [e.id])).map((x) => x.nome);
+    const quem = nomes.length > 3 ? `${nomes.slice(0, 3).join(", ")} e mais ${nomes.length - 3}` : nomes.join(", ");
+    const { enviados, falharam } = await avisar(e.autor_id, { titulo: `Falta confirmar: ${e.titulo}`, corpo: `${quem} · ${quando(e.inicio, e.fuso)}`, url: "/escalas" });
+    if (!enviados && falharam) await db.query("UPDATE escalas SET cobrado_em = NULL WHERE id = $1", [e.id]);
+  }
+  return devidas.length;
 }
 
 /** Quem deixou a congregação ou o app não pode continuar contando nas próximas escalas. */

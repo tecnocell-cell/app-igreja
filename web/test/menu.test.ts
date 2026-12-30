@@ -19,39 +19,41 @@ const pessoa = (funcoes: Funcao[], departamentos: object[] = []) =>
     },
   } as unknown as Conta);
 
-const ESTUDO = ["/", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
+const ESTUDO = ["/", "/ajuda", "/biblia", "/hinos", "/panorama", "/licao-da-semana"];
 const IGREJA = ["/calendario", "/mural", "/eventos", "/oracao", "/escalas", "/departamentos", "/contribuicoes"];
 const TURMAS = "/ebd";
 const ENSINO = ["/mensagens", "/escola", "/agenda", "/telao"];
 const ENSINO_COM_TURMAS = ["/mensagens", "/escola", TURMAS, "/agenda", "/telao"];
 const SECRETARIA = ["/pessoas", "/pessoas/pedidos", "/familias", "/visitantes", "/presenca", "/documentos", "/atas", "/patrimonio", "/pessoas/relatorios"];
+const CONVERTIDOS = "/convertidos";
+const CUIDADO = [CONVERTIDOS, "/visitas-pastorais"];
 const SITE = ["site", "site/cabecalho", "site/rodape", "site/noticias", "site/pregacoes", "site/imagens", "site/aparencia", "site/dados"].map((x) => `/administracao/${x}`);
 const ADMINISTRACAO = ["congregacoes", "termo", "historico", "igreja"].map((x) => `/administracao/${x}`);
-const [CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/contribuicoes", "/financas/relatorios"] as const;
+const [CAIXAS, CONSOLIDADO, ORCAMENTO, CONTRIBUICOES, RELATORIOS] = ["/financas", "/financas/consolidado", "/financas/orcamento", "/financas/contribuicoes", "/financas/relatorios"] as const;
 
 const ESPERADO: [string, ReturnType<typeof pessoa>, string[]][] = [
   ["membro", pessoa([]), [...ESTUDO, ...IGREJA]],
   ["membro de departamento", pessoa([], [jovens]), [...ESTUDO, ...IGREJA, CAIXAS]],
   ["pregador", pessoa(["pregador"]), [...ESTUDO, ...ENSINO, ...IGREJA]],
-  ["secretário", pessoa(["secretario"]), [...ESTUDO, TURMAS, ...IGREJA, ...SECRETARIA]],
-  ["secretaria geral", pessoa(["secretaria_geral"]), [...ESTUDO, TURMAS, ...IGREJA, ...SECRETARIA]],
+  ["secretário", pessoa(["secretario"]), [...ESTUDO, TURMAS, ...IGREJA, CONVERTIDOS, ...SECRETARIA]],
+  ["secretaria geral", pessoa(["secretaria_geral"]), [...ESTUDO, TURMAS, ...IGREJA, CONVERTIDOS, ...SECRETARIA]],
   ["recepção", pessoa(["recepcao"]), [...ESTUDO, ...IGREJA, "/visitantes", "/presenca"]],
   ["equipe de oração", pessoa(["intercessao"]), [...ESTUDO, ...IGREJA]],
   ["superintendente da Escola Bíblica", pessoa(["escola"]), [...ESTUDO, TURMAS, ...IGREJA]],
   ["editor do site", pessoa(["editor_site"]), [...ESTUDO, ...IGREJA, ...SITE]],
-  ["líder", pessoa(["lider"], [jovens]), [...ESTUDO, ...IGREJA, "/presenca", CAIXAS, RELATORIOS]],
-  ["tesoureiro de departamento", pessoa(["tesoureiro"], [jovens]), [...ESTUDO, ...IGREJA, CAIXAS, CONTRIBUICOES, RELATORIOS]],
-  ["tesoureiro da congregação", pessoa(["tesoureiro_congregacao"]), [...ESTUDO, ...IGREJA, "/patrimonio", CAIXAS, CONTRIBUICOES, RELATORIOS]],
-  ["tesouraria geral", pessoa(["tesouraria_geral"]), [...ESTUDO, ...IGREJA, "/patrimonio", CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS]],
-  ["dirigente", pessoa(["dirigente"]), [...ESTUDO, ...ENSINO_COM_TURMAS, ...IGREJA, ...SECRETARIA, CAIXAS, CONSOLIDADO, RELATORIOS]],
-  ["presidente", pessoa(["presidente"]), [...ESTUDO, ...ENSINO_COM_TURMAS, ...IGREJA, ...SECRETARIA, CAIXAS, CONSOLIDADO, CONTRIBUICOES, RELATORIOS, ...SITE, ...ADMINISTRACAO]],
+  ["líder", pessoa(["lider"], [jovens]), [...ESTUDO, ...IGREJA, "/presenca", CAIXAS, ORCAMENTO, RELATORIOS]],
+  ["tesoureiro de departamento", pessoa(["tesoureiro"], [jovens]), [...ESTUDO, ...IGREJA, CAIXAS, ORCAMENTO, CONTRIBUICOES, RELATORIOS]],
+  ["tesoureiro da congregação", pessoa(["tesoureiro_congregacao"]), [...ESTUDO, ...IGREJA, "/patrimonio", CAIXAS, ORCAMENTO, CONTRIBUICOES, RELATORIOS]],
+  ["tesouraria geral", pessoa(["tesouraria_geral"]), [...ESTUDO, ...IGREJA, "/patrimonio", CAIXAS, CONSOLIDADO, ORCAMENTO, CONTRIBUICOES, RELATORIOS]],
+  ["dirigente", pessoa(["dirigente"]), [...ESTUDO, ...ENSINO_COM_TURMAS, ...IGREJA, ...CUIDADO, ...SECRETARIA, CAIXAS, CONSOLIDADO, ORCAMENTO, RELATORIOS]],
+  ["presidente", pessoa(["presidente"]), [...ESTUDO, ...ENSINO_COM_TURMAS, ...IGREJA, ...CUIDADO, ...SECRETARIA, CAIXAS, CONSOLIDADO, ORCAMENTO, CONTRIBUICOES, RELATORIOS, ...SITE, ...ADMINISTRACAO]],
 ];
 const TODOS = ESPERADO.at(-1)![2];
 
 for (const [nome, acesso, esperado] of ESPERADO) {
   test(`${nome}: o menu tem só o que é dele, e o resto não abre nem digitando o endereço`, () => {
     assert.deepEqual(menuDe(acesso).flatMap((g) => g.itens.map((i) => i.para)), esperado);
-    for (const para of TODOS) assert.equal(podeAbrir(acesso, para), esperado.includes(para), para);
+    for (const para of TODOS) assert.equal(podeAbrir(acesso, para), esperado.includes(para) || para === CONVERTIDOS, para);
     assert.ok(menuDe(acesso).every((g) => g.itens.length), "grupo vazio não aparece");
     assert.ok(barraDoCelular(acesso).length === 4 && barraDoCelular(acesso).every((i) => esperado.includes(i.para)));
   });

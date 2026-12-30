@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useId, useState } from "react";
-import { api, type DadosEscala, type Escala, type Lugar, type PessoaEscalada } from "./api";
+import { api, type DadosEscala, type DiasFora, type Escala, type Lugar, type PessoaEscalada } from "./api";
 import { Secao, Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
-import { diaDe, horaDe, useDados } from "./useDados";
+import { dataEmTexto, diaDe, hoje, horaDe, useDados } from "./useDados";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const RESPOSTAS = { pendente: "Aguardando", aceita: "Confirmou", recusada: "Não pode" } as const;
@@ -97,12 +97,52 @@ export function TelaEscalas() {
           ))}
         </ul>
       )}
+      <DiasEmQueNaoPosso escalas={dados?.escalas.filter((e) => e.pessoas.some((p) => p.usuario_id === eu && p.resposta !== "recusada")) ?? []} />
       {editando && dados && (
         <FormularioDaEscala {...editando} lugares={dados.lugares} aoFechar={() => setEditando(undefined)}
           aoSalvar={(r) => { setEditando(undefined); setRepetidos(r); if (passadas) { setDados(undefined); setPassadas(false); } recarregar(); atualizar(); }} />
       )}
       {recusando && <NaoPosso escala={recusando} aoFechar={() => setRecusando(undefined)} aoSalvar={() => { setRecusando(undefined); recarregar(); atualizar(); }} />}
     </main>
+  );
+}
+
+/** Quem monta a escala vê o aviso ao lado do nome, antes de escolher. */
+function DiasEmQueNaoPosso({ escalas }: { escalas: Escala[] }) {
+  const { dados, erro, recarregar, fazer } = useDados(api.meusDiasFora);
+  const [marcando, setMarcando] = useState(false);
+  const [p, setP] = useState<DiasFora>({ de: "", ate: "" });
+  const { enviando, erro: falha, enviar } = useEnvio();
+  const choques = dados ? escalas.filter((e) => dados.some((f) => f.de <= diaDe(new Date(e.inicio)) && diaDe(new Date(e.inicio)) <= f.ate)) : [];
+  return (
+    <Secao titulo="Dias em que não posso" acao={<button type="button" className="botao" onClick={() => { setP({ de: "", ate: "" }); setMarcando(true); }}>Marcar dias</button>}>
+      {erro && <p className="aviso" role="alert">{erro}</p>}
+      {dados?.length ? (
+        <ul className="linhas em-cartao">
+          {dados.map((f) => (
+            <li key={f.id}>
+              <strong>{f.de === f.ate ? dataEmTexto(f.de) : `${dataEmTexto(f.de)} a ${dataEmTexto(f.ate)}`}</strong>
+              <button type="button" className="botao-texto" aria-label={`Apagar ${dataEmTexto(f.de)}`} onClick={() => void fazer(() => api.desmarcarDiasFora(f.id))}>Apagar</button>
+            </li>
+          ))}
+        </ul>
+      ) : dados && <p className="discreto">Vai viajar ou trabalhar? Marque os dias, e quem monta a escala vê antes de escolher você.</p>}
+      {choques.length > 0 && <p className="nota">Você ainda está em {choques.map((e) => `“${e.titulo}”, ${dataEmTexto(diaDe(new Date(e.inicio)))}`).join("; ")}. Toque em “Não posso” lá em cima para avisar.</p>}
+      {marcando && (
+        <Dialogo rotulo="Dias em que não posso" aoFechar={() => setMarcando(false)}>
+          <h2>Dias em que não posso</h2>
+          <form className="formulario" onSubmit={(e) => enviar(e, async () => { await api.marcarDiasFora({ de: p.de, ate: p.ate || p.de }); setMarcando(false); recarregar(); })}>
+            <div className="formulario-dupla">
+              <div><label htmlFor="f-de">Do dia</label><input id="f-de" type="date" required min={hoje()} value={p.de} onChange={(e) => setP({ ...p, de: e.target.value })} /></div>
+              <div><label htmlFor="f-ate">Até o dia</label><input id="f-ate" type="date" min={p.de || hoje()} value={p.ate} onChange={(e) => setP({ ...p, ate: e.target.value })} /></div>
+            </div>
+            <p className="discreto">Para um dia só, deixe o segundo em branco. O motivo não é perguntado.</p>
+            {falha && <p className="aviso" role="alert">{falha}</p>}
+            <div className="dialogo-acoes"><button type="button" className="botao" onClick={() => setMarcando(false)}>Cancelar</button><button className="botao principal" disabled={enviando}>Salvar</button></div>
+          </form>
+        </Dialogo>
+      )}
+    </Secao>
   );
 }
 
@@ -149,7 +189,7 @@ function FormularioDaEscala({ escala, copia, lugares, aoFechar, aoSalvar }: { es
   const [hora, setHora] = useState(inicial ? horaDe(inicial) : "19:00");
   const [observacao, setObservacao] = useState(escala?.observacao ?? "");
   const [linhas, setLinhas] = useState<Linha[]>(() => (escala ? escala.pessoas.map(linha) : [linha()]));
-  const [pessoas, setPessoas] = useState<{ id: string; nome: string }[]>();
+  const [pessoas, setPessoas] = useState<{ id: string; nome: string; fora: DiasFora[] }[]>();
   const [falha, setFalha] = useState(false);
   const { enviando, erro, enviar } = useEnvio();
   useEffect(() => {
@@ -174,6 +214,9 @@ function FormularioDaEscala({ escala, copia, lugares, aoFechar, aoSalvar }: { es
     inicio: new Date(`${data}T${hora}`).toISOString(), fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
     pessoas: linhas.map((l) => ({ tarefa: l.tarefa, usuario_id: l.quem === FORA ? null : l.quem, nome: l.quem === FORA ? l.nome : "" })),
   });
+  // Quem avisou que não pode continua podendo ser escolhido: às vezes a pessoa combinou por fora.
+  const naoPode = (p: { fora: DiasFora[] }) => !!data && p.fora.some((f) => f.de <= data && data <= f.ate);
+  const semPoder = pessoas?.filter((p) => naoPode(p) && linhas.some((l) => l.quem === p.id)) ?? [];
   const passou = !editando && !!data && new Date(`${data}T${hora}`).getTime() < Date.now();
   return (
     <Dialogo rotulo={editando ? "Mudar a escala" : "Montar escala"} classe="janela-larga" aoFechar={aoFechar}>
@@ -213,7 +256,7 @@ function FormularioDaEscala({ escala, copia, lugares, aoFechar, aoSalvar }: { es
               <input aria-label={`Tarefa ${i + 1}`} list={`${id}l`} required maxLength={60} placeholder="Tarefa" value={l.tarefa} onChange={(e) => mudar(l.chave, { tarefa: e.target.value })} />
               <select aria-label={`Pessoa ${i + 1}`} required value={l.quem} onChange={(e) => mudar(l.chave, { quem: e.target.value })}>
                 <option value="">{pessoas ? "Escolha a pessoa" : "Carregando…"}</option>
-                {pessoas?.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
+                {pessoas?.map((p) => <option key={p.id} value={p.id}>{p.nome}{naoPode(p) && " (não pode neste dia)"}</option>)}
                 {editando && antigos.filter((p, n) => antigos.findIndex((x) => x.usuario_id === p.usuario_id) === n).map((p) => <option key={p.usuario_id} value={p.usuario_id!}>{p.nome}</option>)}
                 <option value={FORA}>Alguém que não usa o app</option>
               </select>
@@ -223,6 +266,7 @@ function FormularioDaEscala({ escala, copia, lugares, aoFechar, aoSalvar }: { es
           ))}
           <button type="button" className="botao" disabled={linhas.length >= 80} onClick={() => setLinhas((l) => [...l, linha()])}><Icone nome="mais" /> Outra pessoa</button>
         </fieldset>
+        {semPoder.length > 0 && <p className="nota" role="status">{semPoder.map((p) => p.nome).join(", ")} {semPoder.length === 1 ? "avisou que não pode" : "avisaram que não podem"} neste dia.</p>}
         <div><label htmlFor={`${id}o`}>Recado para todos (se quiser)</label><textarea id={`${id}o`} className="com-rolagem" rows={2} maxLength={1000} placeholder="Ex.: chegar 30 minutos antes" value={observacao} onChange={(e) => setObservacao(e.target.value)} /></div>
         {editando && <p className="discreto">Se o dia ou a hora mudar, todos confirmam de novo.</p>}
         {erro && <p className="aviso" role="alert">{erro}</p>}

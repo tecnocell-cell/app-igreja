@@ -1,5 +1,6 @@
 import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
+import { SO_A_PROXIMA } from "./mural.js";
 import { acessoDe } from "./acessos.js";
 import { lerPregacoes, type PregacaoPublica } from "./pregacoesDoSite.js";
 import { lerAparencia, lerMenu, lerNoAr, lerNoticias, lerPagina } from "./cms.js";
@@ -65,7 +66,7 @@ export async function lerSite(db: Db, igrejaId?: string): Promise<(Site & { id: 
     `SELECT p.titulo, p.texto, p.inicio, p.local, coalesce(c.nome, '') AS onde,
             CASE WHEN e.no_site AND NOT e.encerrada AND p.inicio > now() AND (e.ate IS NULL OR e.ate > now()) THEN p.id END AS inscricao
        FROM publicacoes p LEFT JOIN congregacoes c ON c.id = p.congregacao_id LEFT JOIN eventos_inscricao e ON e.publicacao_id = p.id
-      WHERE p.igreja_id = $1 AND p.publica AND p.tipo = 'evento' AND p.inicio > now() - interval '6 hours'
+      WHERE p.igreja_id = $1 AND p.publica AND p.tipo = 'evento' AND p.inicio > now() - interval '6 hours' AND ${SO_A_PROXIMA}
       ORDER BY p.inicio LIMIT 12`,
     [ig.id],
   );
