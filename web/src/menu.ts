@@ -29,6 +29,7 @@ const GRUPOS: GrupoDoMenu[] = [
       { para: "/hinos", nome: "Hinos", icone: "hinos" },
       { para: "/panorama", nome: "Panorama bíblico", icone: "panorama" },
       { para: "/licao-da-semana", nome: "Lição da semana", icone: "escola" },
+      { para: "/geografia", nome: "Geografia Bíblica 3D", icone: "local", pode: (a) => a.geografia },
     ],
   },
   {

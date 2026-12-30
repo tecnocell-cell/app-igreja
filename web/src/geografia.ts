@@ -1,0 +1,38 @@
+/** A biblioteca particular de geografia bíblica: os livros vêm do servidor, só para a conta do dono. */
+export interface LivroDeGeografia {
+  id: string;
+  titulo: string;
+  paginas: number;
+  /** As páginas são mais largas do que altas. */
+  deitado: boolean;
+  sumario: { nome: string; pagina: number; dentro?: boolean }[];
+}
+
+const PASTA = "/api/geografia";
+export const LISTA_DE_LIVROS = `${PASTA}/livros.json`;
+export const capaDoLivro = (id: string) => `${PASTA}/${id}/capa.webp`;
+export const paginaDoLivro = (id: string, pagina: number) => `${PASTA}/${id}/${pagina}.webp`;
+export const miniatura = (id: string, pagina: number) => `${PASTA}/${id}/m${pagina}.webp`;
+
+export const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** O endereço pode vir digitado: sempre cai numa página que existe. */
+export const paginaValida = (texto: string | null, total: number) => Math.min(total, Math.max(1, Math.trunc(Number(texto)) || 1));
+
+/**
+ * O que a busca acha: livros pelo título e lugares pelo sumário. O livro principal vem em duas versões com o mesmo
+ * sumário, e cada lugar aparece uma vez só, na versão que serve ao aparelho.
+ */
+export function buscarNosLivros(livros: LivroDeGeografia[], busca: string, celular: boolean) {
+  const termo = semAcento(busca.trim());
+  if (!termo) return { livros, lugares: [] };
+  const comSumario = livros.filter((l) => l.sumario.length);
+  const fonte = comSumario.find((l) => l.id.endsWith("a") === celular) ?? comSumario[0];
+  const achados = (fonte?.sumario ?? []).filter((s) => s.dentro && semAcento(s.nome).includes(termo));
+  // Quem começa com o que foi escrito vem antes.
+  const primeiro = (nome: string) => (semAcento(nome).startsWith(termo) ? 0 : 1);
+  return {
+    livros: livros.filter((l) => semAcento(l.titulo).includes(termo)),
+    lugares: achados.sort((a, b) => primeiro(a.nome) - primeiro(b.nome)).map((s) => ({ ...s, livro: fonte!.id })),
+  };
+}

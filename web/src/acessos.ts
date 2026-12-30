@@ -15,6 +15,8 @@ export function acessoDe(conta: Conta) {
     presidente,
     /** A coleção particular de esboços: vem da conta, e não da função. */
     pulpito: Boolean(conta.pulpito),
+    /** A biblioteca particular de geografia bíblica: também vem da conta. */
+    geografia: Boolean(conta.geografia),
     /** Os problemas contados: também vem da conta. */
     problemas: Boolean(conta.problemas),
     cadastroGeral,

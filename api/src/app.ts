@@ -46,6 +46,7 @@ import { criarFamilias } from "./familias.js";
 import { congregacoesDoSite, criarVisitantes, visitanteChegou } from "./visitantes.js";
 import { Limite } from "./limite.js";
 import { criarProjecoes, paraControle, paraTelao } from "./projecao.js";
+import { abrirGeografia } from "./geografia.js";
 import { abrirPulpito, mensagemDoEsboco } from "./pulpito.js";
 import { criarRepositorio, lerImagemDoSlide } from "./repositorio.js";
 import { escrever, Transmissao } from "./transmissao.js";
@@ -54,7 +55,7 @@ export interface Opcoes {
   pastaWeb?: string;
   /** Material comprado, que não vai para o repositório. Só abre para quem entrou. */
   pastaMaterial?: string;
-  /** E-mail da conta que abre a coleção particular de esboços (material/pulpito). */
+  /** E-mail da conta que abre as coleções particulares (material/pulpito e material/geografia). */
   donoDoPulpito?: string;
   /** E-mail de quem cuida do sistema: só essa conta vê os problemas contados. Sem ele, vê o pastor presidente. */
   donoDoSistema?: string;
@@ -142,10 +143,12 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   );
 
   const pulpito = abrirPulpito(pastaMaterial, donoDoPulpito);
-  /** Só a conta do dono fica sabendo que a coleção existe. */
+  const geografia = abrirGeografia(pastaMaterial, donoDoPulpito);
+  /** Só a conta do dono fica sabendo que as coleções existem. */
   const paraTela = (conta: Conta) => ({
     ...conta,
     ...(pulpito?.ehDono(conta) && { pulpito: pulpito.versao }),
+    ...(geografia?.ehDono(conta) && { geografia: true }),
     ...(veProblemas(conta) && { problemas: true }),
   });
   const dono = donoDoSistema?.trim().toLowerCase();
@@ -535,6 +538,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     const material = (pasta: string) => express.static(path.join(pastaMaterial, pasta), { index: false, redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "private, no-cache") });
     api.use("/mapas", material("mapas"));
     api.use("/panorama-pdf", material("panorama"));
+  }
+
+  if (geografia) {
+    api.use("/geografia", (_req, res, next) => {
+      if (!geografia.ehDono(contaDe(res))) throw new ErroHttp(404, "Rota não encontrada");
+      next();
+      // "no-cache": o aparelho pergunta sempre, e quem entrar depois com outra conta recebe 404, e não a cópia.
+    }, express.static(geografia.pasta, { index: false, redirect: false, setHeaders: (res) => void res.setHeader("Cache-Control", "private, no-cache") }));
   }
 
   api.use("/pulpito", (_req, res, next) => {

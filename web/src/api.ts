@@ -439,6 +439,8 @@ export interface Conta {
   vinculo: Vinculo | null;
   /** Só vem para a conta que tem a coleção particular de esboços; é a versão dela. */
   pulpito?: string;
+  /** Só vem para a conta que tem a biblioteca particular de geografia bíblica. */
+  geografia?: boolean;
   /** Só vem para quem cuida do sistema: vê os problemas contados. */
   problemas?: boolean;
 }

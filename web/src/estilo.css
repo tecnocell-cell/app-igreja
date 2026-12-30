@@ -2620,3 +2620,36 @@ dialog .pessoas-acoes + .secao { margin-top: 1.25rem; }
 .sem-internet { display: block; margin: 0.75rem 0; }
 .ver-mais { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin: 1rem 0; }
 .ver-mais { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin: 1rem 0; }
+
+/* Geografia Bíblica 3D: estante, índice e leitor */
+.geo-estante { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr)); gap: 1.25rem 1rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+.geo-estante a { display: grid; align-content: start; gap: 0.3rem; color: inherit; text-decoration: none; }
+.geo-capa { display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--linha); border-radius: 12px; background: var(--relevo); }
+.geo-capa img { width: 100%; height: 100%; object-fit: contain; }
+.geo-estante strong { font: 700 1.0625rem/1.25 var(--titulo); }
+.geo-estante small, .geo-lugares small, .geo-paginas small { color: var(--tinta-2); font-size: 0.875rem; }
+.geo-lugares { margin-block: 1.25rem; }
+.geo-lugares ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 1.25rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.geo-lugares .geo-sumario { max-height: 24rem; overflow-y: auto; padding: 0.25rem 1rem; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.geo-lugares li a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--linha); color: inherit; text-decoration: none; }
+.geo-lugares a:focus-visible { outline-offset: -3px; }
+.geo-lugares .geo-parte { grid-column: 1 / -1; font-weight: 700; }
+.geo-comecar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.geo-paginas { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.9rem; margin: 0.75rem 0; padding: 0; list-style: none; }
+.geo-paginas.geo-deitadas { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.geo-paginas a { display: grid; justify-items: center; gap: 0.2rem; text-decoration: none; }
+.geo-paginas img { width: 100%; aspect-ratio: 1 / 1.414; border: 1px solid var(--linha); border-radius: 6px; background: var(--relevo); object-fit: contain; }
+.geo-deitadas img { aspect-ratio: 4 / 3; }
+.geo-passar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.75rem 0; }
+.geo-passar select { min-height: 2.75rem; }
+.geo-folha img { display: block; width: 100%; max-width: 62rem; margin-inline: auto; aspect-ratio: 1 / 1.414; border: 1px solid var(--linha); border-radius: 8px; background: #ffffff; object-fit: contain; }
+.geo-folha.geo-deitada img { max-width: none; aspect-ratio: auto; min-height: 12rem; }
+.geo-ampliada { max-height: 85vh; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; }
+.geo-folha.geo-ampliada img { width: max(170%, 60rem); max-width: none; border: 0; }
+@media (hover: hover) { .geo-lugares li a:hover { color: var(--mata); } .geo-estante a:hover strong { text-decoration: underline; } }
+@media (max-width: 40rem) {
+  .geo-passar .botao { padding-inline: 0.6rem; }
+  .geo-passar .botao .icone { display: none; }
+  .geo-passar label { flex: 1 0 auto; }
+  .geo-passar select { width: 100%; min-width: 8rem; }
+}

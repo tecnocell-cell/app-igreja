@@ -462,6 +462,14 @@ para abrir sem internet, que sai junto com a conta. "Usar este esboço" (`api/sr
 está, e anota em `mensagens.esboco` de onde ela veio. O que a pessoa marca, troca e escreve no plano, no mês
 e em cada esboço fica em `pulpito_anotacoes`, uma linha por chave (`s2027-01-03`, `m2027-01`, `e0001`), e cada envio muda só os seus campos. Os testes usam texto inventado: nunca copie esboços para o repositório.
 
+### Geografia Bíblica 3D
+
+Biblioteca particular, em `/geografia`. Os livros foram comprados pelo dono do sistema, e a editora proíbe compartilhar: ficam em
+`api/material/geografia`, **fora do repositório**, e abrem só para a conta do `PULPITO_DONO`. Para os outros, inclusive o presidente, o menu
+não aparece e a API responde 404. `livros.json` tem os títulos, o número de páginas e o sumário; cada livro é uma pasta com `1.webp`, `2.webp`…,
+as miniaturas `m1.webp`… e `capa.webp`. As páginas não ficam guardadas para uso sem internet. Para somar um livro, ponha o PDF ("17 Nome.pdf")
+com os outros e rode, em `api/material/geografia-ferramentas`, `node converter.mjs <pasta>` e depois `python montar.py <pasta>`.
+
 ### Estudo aprofundado
 
 Cinco páginas por livro, em `/panorama/aprofundar/GEN`, com o convite no fim do mapa do livro. O texto é próprio do app e vai no

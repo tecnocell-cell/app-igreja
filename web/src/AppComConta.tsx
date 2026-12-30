@@ -3,6 +3,7 @@ import { Agenda } from "./Agenda";
 import { TelaAgendaGeral } from "./AgendaGeral";
 import { Casca, SoComAcesso } from "./Casca";
 import { EditorMensagem } from "./EditorMensagem";
+import { TelaGeografia, TelaLivroDeGeografia } from "./TelaGeografia";
 import { TelaChamado, TelaEsboco, TelaGuia, TelaPlanoDoPulpito, TelaPulpito } from "./TelaPulpito";
 import { EditorSlides } from "./EditorSlides";
 import { Escola, TelaRevista } from "./Escola";
@@ -178,6 +179,8 @@ export default function AppComConta() {
           <Route path="/pulpito/chamado" element={<TelaChamado />} />
           <Route path="/pulpito/guia" element={<TelaGuia />} />
           <Route path="/pulpito/esboco/:n" element={<RotaEsboco />} />
+          <Route path="/geografia" element={<TelaGeografia />} />
+          <Route path="/geografia/:id" element={<TelaLivroDeGeografia />} />
           <Route path="/biblia" element={<RotaBiblia />} />
           <Route path="/panorama" element={<Panorama />} />
           <Route path="/panorama/mapas" element={<TelaMapas />} />
