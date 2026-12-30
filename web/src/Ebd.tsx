@@ -1,13 +1,15 @@
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { api, textoDoErro, type Aula, type TurmaAberta, type TurmaNaLista, type TurmaNoRelatorio } from "./api";
 import { Secao, Topo } from "./Casca";
+import { abrirNovaAula, esquecerLista, lerTurma, lerTurmas, prepararTurmas, useChamadas } from "./chamadas";
 import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { frequencia, porcento, trimestres, ultimoDomingo } from "./trimestre";
 import { CampoValor, dinheiro, paraCentavos, valorParaCampo } from "./Financas";
 import { baixarCsv, Confirmar } from "./Igreja";
 import { dataEmTexto, hoje, useDados } from "./useDados";
+import { EstadoDaChamada, useLista } from "./useLista";
 
 /* As turmas da Escola Bíblica: quem estuda em cada uma, quem dá aula, a chamada e o relatório do trimestre. */
 
@@ -17,7 +19,8 @@ const nomes = (l: { nome: string }[]) => l.map((p) => p.nome).join(", ");
 
 export function TelaTurmas() {
   const minha = useConta().vinculo!.congregacao.id;
-  const { dados, erro, recarregar } = useDados(api.turmas);
+  const { dados, erro, recarregar } = useDados(lerTurmas);
+  const { semRede } = useChamadas();
   const [escolhido, setEscolhido] = useState<string>();
   const [editando, setEditando] = useState<TurmaNaLista | "nova">();
   const [chamada, setChamada] = useState<TurmaNaLista>();
@@ -27,6 +30,10 @@ export function TelaTurmas() {
   const turmas = dados?.turmas.filter((t) => !lugares.length || t.congregacao_id === lugar || !lugares.some((l) => l.id === t.congregacao_id)) ?? [];
   const ativas = turmas.filter((t) => t.ativa);
   const encerradas = turmas.filter((t) => !t.ativa);
+  // Os alunos ficam no aparelho para o domingo em que a internet falhar.
+  useEffect(() => {
+    if (dados) void prepararTurmas(dados.turmas.filter((t) => t.ativa && (!dados.lugares.length || t.congregacao_id === lugar)));
+  }, [dados, lugar]);
   return (
     <main className="pagina pagina-larga igreja">
       <Topo
@@ -40,6 +47,7 @@ export function TelaTurmas() {
         )}
       />
       {erro && <p className="aviso" role="alert">{erro}</p>}
+      {semRede && <EstadoDaChamada />}
       {!dados ? !erro && <p className="discreto">Carregando…</p> : (
         <>
           {lugares.length > 1 && (
@@ -125,7 +133,7 @@ function AbrirChamada({ turma, aoFechar }: { turma: { id: string; nome: string }
   return (
     <Dialogo rotulo="Fazer a chamada" aoFechar={aoFechar}>
       <h2>Chamada: {turma.nome}</h2>
-      <form className="formulario" onSubmit={(e) => void enviar(e, async () => { const a = await api.novaAula(turma.id, data, licao); void ir(`/ebd/aulas/${a.id}`); })}>
+      <form className="formulario" onSubmit={(e) => void enviar(e, async () => { void ir(`/ebd/aulas/${await abrirNovaAula(turma.id, data, licao)}`); })}>
         <div><label htmlFor={`${id}d`}>Dia da aula</label><input id={`${id}d`} type="date" required max={hoje()} value={data} onChange={(e) => setData(e.target.value)} /></div>
         <div><label htmlFor={`${id}l`}>Lição</label><input id={`${id}l`} maxLength={160} autoComplete="off" placeholder="Pode ficar em branco" value={licao} onChange={(e) => setLicao(e.target.value)} /></div>
         <p className="discreto">Se a chamada deste dia já existe, ela abre de novo, com o que foi marcado.</p>
@@ -138,7 +146,7 @@ function AbrirChamada({ turma, aoFechar }: { turma: { id: string; nome: string }
 
 export function TelaTurma({ id }: { id: string }) {
   const ir = useNavigate();
-  const buscar = useCallback((s: AbortSignal) => api.abrirTurma(id, s), [id]);
+  const buscar = useCallback(() => lerTurma(id), [id]);
   const { dados, erro, setErro, recarregar, fazer } = useDados(buscar);
   const [janela, setJanela] = useState<"editar" | "alunos" | "chamada">();
   if (!dados) return <main className="pagina pagina-larga igreja">{erro ? <p className="aviso" role="alert">{erro}</p> : <p className="discreto">Carregando…</p>}</main>;
@@ -233,24 +241,16 @@ function PorAlunos({ turma, alunos, aoFechar, aoSalvar }: { turma: TurmaAberta["
 
 export function TelaAula({ id }: { id: string }) {
   const ir = useNavigate();
-  const buscar = useCallback((s: AbortSignal) => api.abrirAula(id, s), [id]);
-  const { dados, setDados, erro, setErro } = useDados(buscar);
+  const { dados, setDados, erro, setErro, mudar } = useLista("aula", id, "/ebd/aulas");
   const [corrigindo, setCorrigindo] = useState(false);
-  // Um toque atrás do outro no mesmo aluno vai em ordem: o último é o que fica.
-  const filas = useRef(new Map<string, Promise<unknown>>());
   if (!dados) return <main className="pagina pagina-larga igreja">{erro ? <p className="aviso" role="alert">{erro}</p> : <p className="discreto">Carregando…</p>}</main>;
   const { aula, turma, alunos } = dados;
   const presentes = alunos.filter((a) => a.presente).length;
 
-  function marcar(aluno: string, veio: boolean) {
-    const pintar = (v: boolean) => setDados((d) => d && { ...d, alunos: d.alunos.map((a) => (a.id === aluno ? { ...a, presente: v } : a)) });
-    pintar(veio);
-    filas.current.set(aluno, (filas.current.get(aluno) ?? Promise.resolve()).then(() => api.marcarAluno(id, aluno, veio)).then(
-      () => setErro(""),
-      (e) => { pintar(!veio); setErro(textoDoErro(e)); },
-    ));
-  }
-  async function salvar(m: Partial<Omit<Aula, "id" | "turma_id">>) {
+  const marcar = (pessoa: string, veio: boolean) => mudar({ pessoa, veio });
+  const contar = (numeros: Partial<Pick<Aula, "visitantes" | "biblias" | "revistas" | "oferta">>) => mudar({ numeros });
+  /** Corrigir o dia e a lição pede internet. */
+  async function salvar(m: Pick<Aula, "data" | "licao">) {
     try {
       await api.editarAula(id, m);
       setDados((d) => d && { ...d, aula: { ...d.aula, ...m } });
@@ -267,42 +267,43 @@ export function TelaAula({ id }: { id: string }) {
       {erro && <p className="aviso" role="alert">{erro}</p>}
       <div className="contagem">
         <p className="contagem-total" role="status"><strong>{presentes}</strong> de {alunos.length} presentes</p>
-        <Numero nome="Visitantes" valor={aula.visitantes} aoSalvar={(visitantes) => salvar({ visitantes })} />
-        <Numero nome="Bíblias" valor={aula.biblias} aoSalvar={(biblias) => salvar({ biblias })} />
-        <Numero nome="Revistas" valor={aula.revistas} aoSalvar={(revistas) => salvar({ revistas })} />
-        <Oferta valor={aula.oferta} aoSalvar={(oferta) => salvar({ oferta })} />
+        <Numero nome="Visitantes" valor={aula.visitantes} aoSalvar={(visitantes) => contar({ visitantes })} />
+        <Numero nome="Bíblias" valor={aula.biblias} aoSalvar={(biblias) => contar({ biblias })} />
+        <Numero nome="Revistas" valor={aula.revistas} aoSalvar={(revistas) => contar({ revistas })} />
+        <Oferta valor={aula.oferta} aoSalvar={(oferta) => contar({ oferta })} />
       </div>
       {!alunos.length ? <p className="discreto">Esta turma ainda não tem alunos. Quem cuida da Escola Bíblica põe os alunos na página da turma.</p> : (
         <>
           <p className="discreto">Toque no nome de quem veio. Fica salvo na hora.</p>
+          <EstadoDaChamada />
           <ul className="chamada">{alunos.map((a) => <li key={a.id}><button type="button" aria-pressed={a.presente} onClick={() => marcar(a.id, !a.presente)}><span className="chamada-marca" aria-hidden="true">{a.presente && <Icone nome="certo" />}</span>{a.nome}</button></li>)}</ul>
         </>
       )}
       <p className="discreto">A oferta aqui é só para o relatório da Escola Bíblica. Para entrar no caixa, o tesoureiro lança em Finanças.</p>
       {corrigindo && (
         <CorrigirAula aula={aula} aoFechar={() => setCorrigindo(false)} aoSalvar={async (m) => { await salvar(m); setCorrigindo(false); }}
-          aoApagar={() => void api.excluirAula(id).then(() => ir(`/ebd/turmas/${turma.id}`, { replace: true }), (e) => { setCorrigindo(false); setErro(textoDoErro(e)); })} />
+          aoApagar={() => void api.excluirAula(id).then(() => esquecerLista(id)).then(() => ir(`/ebd/turmas/${turma.id}`, { replace: true }), (e) => { setCorrigindo(false); setErro(textoDoErro(e)); })} />
       )}
     </main>
   );
 }
 
 /** Um número que se digita: salva ao sair do campo. */
-function Numero({ nome, valor, aoSalvar }: { nome: string; valor: number; aoSalvar: (n: number) => Promise<boolean> }) {
+function Numero({ nome, valor, aoSalvar }: { nome: string; valor: number; aoSalvar: (n: number) => void }) {
   const id = useId();
   const [t, setT] = useState(String(valor || ""));
   return (
     <div className="contador-campo">
       <label htmlFor={id}>{nome}</label>
-      <input id={id} inputMode="numeric" maxLength={5} placeholder="0" value={t} onChange={(e) => setT(e.target.value.replace(/\D/g, ""))} onBlur={() => { if (Number(t) !== valor) void aoSalvar(Number(t)).then((ok) => { if (!ok) setT(String(valor || "")); }); }} />
+      <input id={id} inputMode="numeric" maxLength={5} placeholder="0" value={t} onChange={(e) => setT(e.target.value.replace(/\D/g, ""))} onBlur={() => { if (Number(t) !== valor) aoSalvar(Number(t)); }} />
     </div>
   );
 }
-function Oferta({ valor, aoSalvar }: { valor: number; aoSalvar: (n: number) => Promise<boolean> }) {
+function Oferta({ valor, aoSalvar }: { valor: number; aoSalvar: (n: number) => void }) {
   const id = useId();
   const [t, setT] = useState(valorParaCampo(valor));
   return (
-    <div className="contador-campo" onBlur={() => { const n = t.trim() ? paraCentavos(t) : 0; if (Number.isNaN(n)) setT(valorParaCampo(valor)); else if (n !== valor) void aoSalvar(n).then((ok) => { if (!ok) setT(valorParaCampo(valor)); }); }}>
+    <div className="contador-campo" onBlur={() => { const n = t.trim() ? paraCentavos(t) : 0; if (Number.isNaN(n)) setT(valorParaCampo(valor)); else if (n !== valor) aoSalvar(n); }}>
       <label htmlFor={id}>Oferta</label>
       <CampoValor livre id={id} valor={t} aoMudar={setT} />
     </div>

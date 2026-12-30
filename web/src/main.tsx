@@ -8,6 +8,7 @@ import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { ExigeConta, TelaSenhaNova } from "./Conta";
+import { ouvirFalhas } from "./falhas";
 import { Protecao } from "./Protecao";
 import { SiteIgreja } from "./Site";
 
@@ -29,6 +30,7 @@ window.addEventListener("vite:preloadError", (e) => {
 // A cópia antiga do material de estudo tem textos que saíram ou foram corrigidos. O nome atual está em estudo.ts e vite.config.ts.
 if ("caches" in window) for (const nome of ["estudo", "estudo-2", "estudo-3", "panorama-pdf"]) void caches.delete(nome);
 
+ouvirFalhas();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

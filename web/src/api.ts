@@ -439,6 +439,8 @@ export interface Conta {
   vinculo: Vinculo | null;
   /** Só vem para a conta que tem a coleção particular de esboços; é a versão dela. */
   pulpito?: string;
+  /** Só vem para quem cuida do sistema: vê os problemas contados. */
+  problemas?: boolean;
 }
 export interface SituacaoConta {
   conta: Conta | null;
@@ -558,6 +560,12 @@ export interface Escala {
   pessoas: PessoaEscalada[];
 }
 export type DadosEscala = Pick<Escala, "titulo" | "inicio" | "observacao" | "congregacao_id" | "departamento_id"> & { fuso: string; pessoas: Pick<PessoaEscalada, "usuario_id" | "nome" | "tarefa">[] };
+/** O que alguém contou ("pessoa") ou o que o app percebeu sozinho. */
+export interface Problema {
+  id: string; origem: "pessoa" | "tela" | "servidor"; texto: string; tela: string; aparelho: string; detalhe: string;
+  vezes: number; primeira_em: string; ultima_em: string; resolvido_em: string | null; nome: string | null;
+}
+
 export interface Reuniao {
   id: string;
   titulo: string;
@@ -571,7 +579,7 @@ export interface Reuniao {
 }
 export interface ReuniaoAberta { reuniao: Reuniao; pessoas: { id: string; nome: string; presente: boolean }[]; visitantes_cadastrados: number }
 export interface Ausentes { reunioes: number; precisa: number; pessoas: { id: string; nome: string; celular: string | null; ultima: string | null }[] }
-export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number; visitas: number; convertidos: number }
+export interface NumerosDaConvivencia { visitantes: number; oracoes: number; escalas: number; visitas: number; convertidos: number; problemas: number }
 export interface DiasFora { de: string; ate: string }
 
 // ── O cuidado com as pessoas. Os nomes repetem os do servidor. ──
@@ -1076,11 +1084,17 @@ export const api = {
   excluirEscala: (id: string) => chamar<void>("DELETE", `/escalas/${id}`),
   responderEscala: (id: string, aceita: boolean, motivo = "") => chamar<void>("PUT", `/escalas/${id}/resposta`, { aceita, motivo }),
   reunioes: (signal?: AbortSignal) => chamar<{ lugares: Lugar[]; reunioes: Reuniao[] }>("GET", "/reunioes", undefined, { signal }),
-  novaReuniao: (r: Pick<Reuniao, "congregacao_id" | "departamento_id" | "titulo" | "data">) => chamar<{ id: string }>("POST", "/reunioes", r),
+  /** Todas as de um lugar. A lista comum traz só as últimas. */
+  todasAsReunioes: (congregacao: string, departamento: string | null) =>
+    chamar<Reuniao[]>("GET", `/reunioes/todas?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`),
+  /** Os nomes de um lugar, para marcar a presença sem internet. */
+  pessoasDaReuniao: (congregacao: string, departamento: string | null) =>
+    chamar<{ id: string; nome: string }[]>("GET", `/reunioes/pessoas?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`),
+  novaReuniao: (r: Pick<Reuniao, "id" | "congregacao_id" | "departamento_id" | "titulo" | "data">, opcoes?: Opcoes) => chamar<{ id: string }>("POST", "/reunioes", r, opcoes),
   abrirReuniao: (id: string, signal?: AbortSignal) => chamar<ReuniaoAberta>("GET", `/reunioes/${id}`, undefined, { signal }),
-  editarReuniao: (id: string, r: Partial<Pick<Reuniao, "titulo" | "data" | "visitantes" | "outros">>) => chamar<void>("PATCH", `/reunioes/${id}`, r),
+  editarReuniao: (id: string, r: Partial<Pick<Reuniao, "titulo" | "data" | "visitantes" | "outros">>, opcoes?: Opcoes) => chamar<void>("PATCH", `/reunioes/${id}`, r, opcoes),
   excluirReuniao: (id: string) => chamar<void>("DELETE", `/reunioes/${id}`),
-  marcarPresenca: (reuniao: string, pessoa: string, veio: boolean) => chamar<void>(veio ? "PUT" : "DELETE", `/reunioes/${reuniao}/presentes/${pessoa}`),
+  marcarPresenca: (reuniao: string, pessoa: string, veio: boolean, opcoes?: Opcoes) => chamar<void>(veio ? "PUT" : "DELETE", `/reunioes/${reuniao}/presentes/${pessoa}`, undefined, opcoes),
   ausentes: (congregacao: string, departamento: string | null, signal?: AbortSignal) =>
     chamar<Ausentes>("GET", `/reunioes/ausentes?congregacao=${congregacao}${departamento ? `&departamento=${departamento}` : ""}`, undefined, { signal }),
   familias: (signal?: AbortSignal) => chamar<Familias>("GET", "/familias", undefined, { signal }),
@@ -1101,11 +1115,16 @@ export const api = {
   excluirTurma: (id: string) => chamar<void>("DELETE", `/ebd/turmas/${id}`),
   matricular: (turma: string, alunos: { usuario_id: string | null; nome: string }[]) => chamar<void>("POST", `/ebd/turmas/${turma}/alunos`, { alunos }),
   tirarAluno: (id: string) => chamar<void>("DELETE", `/ebd/alunos/${id}`),
-  novaAula: (turma: string, data: string, licao: string) => chamar<{ id: string }>("POST", `/ebd/turmas/${turma}/aulas`, { data, licao }),
+  novaAula: (turma: string, data: string, licao: string, id: string, opcoes?: Opcoes) => chamar<{ id: string }>("POST", `/ebd/turmas/${turma}/aulas`, { id, data, licao }, opcoes),
   abrirAula: (id: string, signal?: AbortSignal) => chamar<AulaAberta>("GET", `/ebd/aulas/${id}`, undefined, { signal }),
-  editarAula: (id: string, a: Partial<Omit<Aula, "id" | "turma_id">>) => chamar<void>("PATCH", `/ebd/aulas/${id}`, a),
+  editarAula: (id: string, a: Partial<Omit<Aula, "id" | "turma_id">>, opcoes?: Opcoes) => chamar<void>("PATCH", `/ebd/aulas/${id}`, a, opcoes),
   excluirAula: (id: string) => chamar<void>("DELETE", `/ebd/aulas/${id}`),
-  marcarAluno: (aula: string, aluno: string, veio: boolean) => chamar<void>(veio ? "PUT" : "DELETE", `/ebd/aulas/${aula}/presentes/${aluno}`),
+  marcarAluno: (aula: string, aluno: string, veio: boolean, opcoes?: Opcoes) => chamar<void>(veio ? "PUT" : "DELETE", `/ebd/aulas/${aula}/presentes/${aluno}`, undefined, opcoes),
+
+  contarProblema: (texto: string, tela: string) => chamar<void>("POST", "/problemas", { texto, tela }),
+  anotarFalha: (f: { texto: string; tela: string; detalhe: string }) => chamar<void>("POST", "/problemas/falhas", f, { keepalive: true }),
+  problemas: (signal?: AbortSignal) => chamar<Problema[]>("GET", "/problemas", undefined, { signal }),
+  resolverProblema: (id: string, resolvido: boolean) => chamar<void>("PATCH", `/problemas/${id}`, { resolvido }),
   atas: (signal?: AbortSignal) => chamar<{ congregacoes: { id: string; nome: string }[]; atas: AtaNaLista[] }>("GET", "/atas", undefined, { signal }),
   abrirAta: (id: string, signal?: AbortSignal) => chamar<AtaAberta>("GET", `/atas/${id}`, undefined, { signal }),
   novaAta: (a: DadosDaAta) => chamar<{ id: string }>("POST", "/atas", a),

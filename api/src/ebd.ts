@@ -141,10 +141,12 @@ export function criarEbd(db: Db, quem: { id: string; vinculo: Vinculo }) {
     async novaAula(id: string, a: z.output<typeof novaAula>) {
       const t = await exigirTurma(id);
       if (!t.ativa) throw new ErroHttp(409, "Esta turma está encerrada.");
+      // O aparelho repete o pedido quando a resposta se perdeu no caminho.
+      if (a.id && (await db.query("SELECT 1 FROM ebd_aulas WHERE id = $1", [a.id])).length) return { id: (await exigirAula(a.id)).aula.id };
       const [aula] = await db.query<{ id: string }>(
-        `INSERT INTO ebd_aulas (turma_id, data, licao, autor_id) VALUES ($1, $2, $3, $4)
+        `INSERT INTO ebd_aulas (id, turma_id, data, licao, autor_id) VALUES (coalesce($5::uuid, gen_random_uuid()), $1, $2, $3, $4)
          ON CONFLICT (turma_id, data) DO UPDATE SET licao = CASE WHEN excluded.licao = '' THEN ebd_aulas.licao ELSE excluded.licao END RETURNING id`,
-        [id, a.data, a.licao, quem.id],
+        [id, a.data, a.licao, quem.id, a.id ?? null],
       );
       // Quem foi matriculado logo depois da aula já aparece na chamada dela: conta desde aquele dia, também como falta.
       await db.query("UPDATE ebd_alunos SET entrou_em = $2::date WHERE turma_id = $1 AND saiu_em IS NULL AND entrou_em > $2::date AND entrou_em <= $2::date + 7", [id, a.data]);

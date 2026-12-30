@@ -6,6 +6,7 @@ import { Busca } from "./Busca";
 import { Dialogo, Icone } from "./componentes";
 import { JanelaConta, useConta } from "./Conta";
 import { barraDoCelular, menuDe, ondeEsta, podeAbrir, type GrupoDoMenu } from "./menu";
+import { ContarProblema } from "./Problemas";
 import { ComPendencias, contar, usePendencias } from "./Pendencias";
 import { Marca, useTituloDaIgreja } from "./Site";
 import { VersaoNova } from "./VersaoNova";
@@ -81,7 +82,7 @@ export function Casca() {
 }
 
 function Moldura() {
-  const [janela, setJanela] = useState<"conta" | "menu" | "busca">();
+  const [janela, setJanela] = useState<"conta" | "menu" | "busca" | "problema">();
   const conta = useConta();
   const acesso = acessoDe(conta);
   const caminho = useLocation().pathname;
@@ -130,7 +131,8 @@ function Moldura() {
         </Dialogo>
       )}
       {janela === "busca" && <Busca aoFechar={() => setJanela(undefined)} />}
-      {janela === "conta" && <JanelaConta aoFechar={() => setJanela(undefined)} />}
+      {janela === "conta" && <JanelaConta aoFechar={() => setJanela(undefined)} aoContar={() => setJanela("problema")} />}
+      {janela === "problema" && <ContarProblema aoFechar={() => setJanela(undefined)} />}
     </div>
   );
 }

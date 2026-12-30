@@ -6,6 +6,7 @@ import { useConta, useEnvio } from "./Conta";
 import { CampoValor, dinheiro, paraCentavos, valorParaCampo } from "./Financas";
 import { baixarCsv, Confirmar, imprimir } from "./Igreja";
 import { numeroDePlanilha } from "./relatorios";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 import { useBusca } from "./useBusca";
 
@@ -24,6 +25,7 @@ export function TelaPatrimonio() {
   const termo = semAcento(busca.trim());
   const nomeDoLugar = (id: string) => dados?.congregacoes.find((c) => c.id === id)?.nome ?? "";
   const vistos = dados?.bens.filter((b) => !!b.baixa_em === baixados && (!lugar || b.congregacao_id === lugar) && (!categoria || b.categoria === categoria) && (!termo || semAcento(`${b.numero} ${b.nome} ${b.local} ${b.responsavel}`).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistos);
   const quantosBaixados = dados?.bens.filter((b) => b.baixa_em).length ?? 0;
   const varias = (dados?.congregacoes.length ?? 0) > 1;
   const valor = vistos.reduce((t, b) => t + (b.valor ?? 0), 0);
@@ -52,7 +54,7 @@ export function TelaPatrimonio() {
               <table className="tabela">
                 <thead><tr><th>Nº</th><th>Bem</th><th>Onde está</th><th>Estado</th><th>Valor</th><th><span className="so-leitor">Ações</span></th></tr></thead>
                 <tbody>
-                  {vistos.map((b) => (
+                  {naTela.map((b) => (
                     <tr key={b.id}>
                       <td data-rotulo="Nº">{b.numero}</td>
                       <td><strong>{b.quantidade > 1 && `${b.quantidade} × `}{b.nome}</strong><br /><span className="discreto miudo">{b.categoria}{b.responsavel && ` · com ${b.responsavel}`}</span></td>
@@ -64,6 +66,7 @@ export function TelaPatrimonio() {
                   ))}
                 </tbody>
               </table>
+              {verMais}
               <div className="pessoas-acoes">
                 <button type="button" className="botao" onClick={() => imprimir(baixados ? "Bens com baixa" : "Patrimônio", `${lugar ? nomeDoLugar(lugar) : varias ? "Todas as congregações" : dados.congregacoes[0]!.nome} · ${dataEmTexto(hoje())} · ${dinheiro(valor)}`, ["Nº", "Bem", "Onde está", "Estado", "Valor"], vistos.map((b) => [String(b.numero), `${b.quantidade > 1 ? `${b.quantidade} × ` : ""}${b.nome}`, [b.local, varias && nomeDoLugar(b.congregacao_id)].filter(Boolean).join(" · "), b.baixa_em ? `Baixa: ${b.baixa_motivo}` : ESTADOS_DO_BEM[b.estado], b.valor === null ? "" : dinheiro(b.valor)]))}>Imprimir</button>
                 <button type="button" className="botao" onClick={() => baixarCsv("patrimonio.csv", ["Nº", "Bem", "Categoria", "Quantidade", "Estado", "Congregação", "Local", "Responsável", "Origem", "Data", "Valor", "Observação", "Baixa em", "Motivo"], vistos.map((b) => [String(b.numero), b.nome, b.categoria, String(b.quantidade), ESTADOS_DO_BEM[b.estado], nomeDoLugar(b.congregacao_id), b.local, b.responsavel, ORIGENS_DO_BEM[b.origem], b.adquirido_em ?? "", b.valor === null ? "" : numeroDePlanilha(b.valor), b.observacao, b.baixa_em ?? "", b.baixa_motivo]))}>Baixar planilha</button>

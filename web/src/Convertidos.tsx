@@ -7,6 +7,7 @@ import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { baixarCsv, Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 
 const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -39,6 +40,7 @@ export function TelaConvertidos() {
   const nomeDe = (id: string) => dados?.congregacoes.find((c) => c.id === id)?.nome ?? "";
   const termo = semAcento(busca.trim());
   const vistos = dados?.convertidos.filter((c) => (!onde || c.congregacao_id === onde) && (filtro === "todos" || (filtro ? c.etapa === filtro : andando(c))) && (!termo || semAcento(c.nome).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistos);
   const escolhido = dados?.convertidos.find((c) => c.id === aberto);
   return (
     <main className="pagina pagina-larga igreja">
@@ -72,7 +74,7 @@ export function TelaConvertidos() {
                 <table className="tabela">
                   <thead><tr><th>Nome</th><th>Decisão</th><th>Etapa</th><th>Quem acompanha</th><th><span className="so-leitor">Ações</span></th></tr></thead>
                   <tbody>
-                    {vistos.map((c) => (
+                    {naTela.map((c) => (
                       <tr key={c.id}>
                         <td><strong>{c.nome}</strong>{varias && <><br /><span className="discreto">{nomeDe(c.congregacao_id)}</span></>}</td>
                         <td data-rotulo="Decisão">{dataEmTexto(c.decidiu_em)}</td>
@@ -84,6 +86,7 @@ export function TelaConvertidos() {
                   </tbody>
                 </table>
               )}
+              {verMais}
               {equipe && vistos.length > 0 && (
                 <div className="pessoas-acoes">
                   <button type="button" className="botao" onClick={() => baixarCsv(

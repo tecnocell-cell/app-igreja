@@ -19,6 +19,7 @@ import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
 import { usePendencias } from "./Pendencias";
+import { useAosPoucos } from "./useAosPoucos";
 
 const nomeDe = (p: Pick<Pessoa, "nome" | "email">) => p.nome || p.email || "Sem nome";
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
@@ -330,6 +331,7 @@ function ListaDePessoas({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja
         semAcento(`${p.nome} ${p.ficha?.nome_completo ?? ""} ${p.email ?? ""}`).includes(termo) ||
         (digitos.length >= 3 && (p.ficha?.celular ?? "").includes(digitos))),
   );
+  const [naTela, verMais] = useAosPoucos(vistas);
   const quantasEncerradas = pessoas.filter((p) => p.situacao === "desativado").length;
   return (
     <>
@@ -354,7 +356,7 @@ function ListaDePessoas({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja
             <tr><th>Nome</th><th>Cargo e funções</th>{congregacoes.length > 1 && <th>Congregação</th>}<th>Situação</th><th><span className="so-leitor">Ações</span></th></tr>
           </thead>
           <tbody>
-            {vistas.map((p) => {
+            {naTela.map((p) => {
               const funcoes = p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false));
               return (
                 <tr key={p.id}>
@@ -373,6 +375,7 @@ function ListaDePessoas({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja
           </tbody>
         </table>
       )}
+      {verMais}
     </>
   );
 }

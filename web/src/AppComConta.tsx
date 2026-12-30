@@ -18,6 +18,7 @@ import { TelaAjuda } from "./Ajuda";
 import { TelaContribuicoes } from "./Contribuicoes";
 import { TelaConvertidos } from "./Convertidos";
 import { TelaOrcamento } from "./Orcamento";
+import { TelaProblemas } from "./Problemas";
 import { TelaRecibo } from "./Recibo";
 import { TelaVisitasPastorais } from "./VisitasPastorais";
 import { TelaRelatorios } from "./RelatoriosFinancas";
@@ -224,6 +225,7 @@ export default function AppComConta() {
           <Route path="/convertidos" element={<TelaConvertidos />} />
           <Route path="/visitas-pastorais" element={<TelaVisitasPastorais />} />
           <Route path="/ajuda" element={<TelaAjuda />} />
+          <Route path="/problemas" element={<TelaProblemas />} />
           <Route path="/pessoas" element={<TelaPessoas />} />
           <Route path="/pessoas/pedidos" element={<TelaPedidos />} />
           <Route path="/pessoas/relatorios" element={<TelaListas />} />

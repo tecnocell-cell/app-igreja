@@ -689,6 +689,26 @@ Tabelas na migração 035. Testes em `api/test/cuidado.test.ts` e `web/test/cuid
 - **Ajuda** (`textosDeAjuda.ts`): o que está entre “ ” é nome de botão, e um teste confere que ele existe. Botão novo ou renomeado pede
   acertar o texto. Tela nova ganha uma entrada em `AJUDAS`.
 
+## Problemas contados, chamada sem internet e listas grandes
+
+- **Problemas** (`problemas.ts`, `Problemas.tsx`, `falhas.ts`): "Contar um problema" fica na janela da conta, na Ajuda, em Primeiros passos
+  e na tela de erro. As falhas da tela e do servidor são anotadas sozinhas, sem dizer quem usava e sem e-mail, número longo ou o que vem
+  depois do "?". A mesma falha soma numa linha e reabre se voltar; as automáticas somem 90 dias depois da última vez.
+- **Quem vê** é a conta do e-mail em `SISTEMA_DONO`; sem ele, a do `PULPITO_DONO`; sem nenhum dos dois, o pastor presidente.
+- **Presença e chamada** (`chamadas.ts`, `useLista.tsx`): cada toque entra numa fila no aparelho (banco `pregador-chamadas`) e segue
+  para o servidor quando há internet. A reunião nova já nasce com o código escolhido no aparelho, e por isso o pedido repetido não cria outra.
+  Na Escola Bíblica, se outra pessoa já abriu a chamada do dia, as marcas passam para ela.
+- A lista precisa ter sido aberta uma vez com internet naquele aparelho. Corrigir o nome ou a data e apagar pedem internet. Ao sair da
+  conta, as cópias com nomes são apagadas; a fila tem só códigos e espera a mesma conta entrar de novo.
+- **Listas grandes**: o servidor manda as 60 últimas reuniões de cada lugar, e `/reunioes/todas` traz o resto. Nas telas,
+  `useAosPoucos` mostra uma parte e o botão "Mostrar mais"; a busca, a planilha e a impressão usam a lista inteira.
+
+## Testar a chamada sem internet
+
+1. Com `npm run build` e `npm start`, entre no app e abra "Presença" e "Turmas e chamada".
+2. Pare o servidor. Toque em "Marcar presença", marque algumas pessoas e recarregue a página: tudo continua lá.
+3. Ligue o servidor. Em até 30 segundos aparece "Tudo salvo", sem tocar em nada.
+
 ## Testar o login
 
 1. Crie a primeira conta, com o código de instalação que aparece no terminal: as mensagens que você já tinha aparecem nela.

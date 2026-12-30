@@ -7,6 +7,7 @@ import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 
 const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -32,6 +33,7 @@ export function TelaVisitasPastorais() {
   const termo = semAcento(busca.trim());
   const abertas = dados?.visitas.filter((v) => !v.feita_em) ?? [];
   const vistas = dados?.visitas.filter((v) => !!v.feita_em === feitas && (!onde || v.congregacao_id === onde) && (!termo || semAcento(v.nome).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistas);
   const trintaDias = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
   return (
     <main className="pagina pagina-larga igreja">
@@ -62,7 +64,7 @@ export function TelaVisitasPastorais() {
           )}
           {!vistas.length ? <p className="discreto">{busca || onde ? "Nenhuma visita encontrada." : feitas ? "Nenhuma visita registrada ainda." : "Ninguém esperando uma visita. Marque quem está enfermo, de luto ou ausente, para não esquecer."}</p> : (
             <ul className="minhas-escalas">
-              {vistas.map((v) => (
+              {naTela.map((v) => (
                 <li key={v.id} className={!v.feita_em && v.prevista && v.prevista < hj ? "esperando" : undefined}>
                   <div className="visita-texto">
                     <strong>{v.nome}</strong> <span className="etiqueta">{MOTIVOS_DE_VISITA[v.motivo]}</span>
@@ -80,6 +82,7 @@ export function TelaVisitasPastorais() {
               ))}
             </ul>
           )}
+          {verMais}
           {aberta && dados.congregacoes.length > 0 && (
             <JanelaDaVisita {...aberta} congregacoes={dados.congregacoes} aoFechar={fechar} aoSalvar={() => { fechar(); mudou(); }}
               aoApagar={(id) => { fechar(); void fazer(() => api.excluirVisitaPastoral(id)).then(atualizar); }} />

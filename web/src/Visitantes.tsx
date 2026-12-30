@@ -11,6 +11,7 @@ import { formatarCelular } from "./Ficha";
 import { baixarCsv, Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
 import { useSite } from "./Site";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 import { useBusca } from "./useBusca";
 
@@ -37,6 +38,7 @@ export function TelaVisitantes() {
     (!onde || v.congregacao_id === onde)
     && (filtro === "todos" || (filtro ? v.situacao === filtro : ACOMPANHANDO.includes(v.situacao)))
     && (!termo || semAcento(v.nome).includes(termo) || (digitos.length >= 3 && v.celular.includes(digitos)))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistos);
   const visitante = dados?.visitantes.find((v) => v.id === aberto);
   const trintaDias = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
 
@@ -83,7 +85,7 @@ export function TelaVisitantes() {
                 <table className="tabela">
                   <thead><tr><th>Nome</th><th>Última visita</th><th>Situação</th><th>Quem cuida</th><th><span className="so-leitor">Ações</span></th></tr></thead>
                   <tbody>
-                    {vistos.map((v) => (
+                    {naTela.map((v) => (
                       <tr key={v.id}>
                         <td><strong>{v.nome}</strong>{varias && <><br /><span className="discreto">{nomeDe(v.congregacao_id)}</span></>}</td>
                         <td data-rotulo="Última visita">{dataEmTexto(v.ultima_visita)}{v.visitas > 1 && ` · ${v.visitas} visitas`}</td>
@@ -95,6 +97,7 @@ export function TelaVisitantes() {
                   </tbody>
                 </table>
               )}
+              {verMais}
               {vistos.length > 0 && (
                 <div className="pessoas-acoes">
                   <button type="button" className="botao" onClick={() => baixarCsv(

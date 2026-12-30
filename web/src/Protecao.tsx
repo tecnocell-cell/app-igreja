@@ -1,16 +1,21 @@
-import { Component, type ReactNode } from "react";
+import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
+import { contaAtual } from "./api";
+import { anotarFalha } from "./falhas";
+
+const ContarProblema = lazy(() => import("./Problemas").then((m) => ({ default: m.ContarProblema })));
 
 const NOVA_TENTATIVA = 4000;
 
 /** Sem isto, um erro em qualquer parte da tela deixaria tudo em branco, no púlpito ou diante da igreja. */
-export class Protecao extends Component<{ telao?: boolean; children: ReactNode }, { falhou: boolean }> {
-  override state = { falhou: false };
+export class Protecao extends Component<{ telao?: boolean; children: ReactNode }, { falhou: boolean; contando: boolean }> {
+  override state = { falhou: false, contando: false };
   private relogio?: ReturnType<typeof setTimeout>;
 
   static getDerivedStateFromError() {
     return { falhou: true };
   }
-  override componentDidCatch() {
+  override componentDidCatch(erro: Error, info: ErrorInfo) {
+    anotarFalha(erro, info.componentStack ?? "");
     // No computador do projetor pode não haver ninguém para tocar em "Recarregar".
     if (this.props.telao) this.relogio = setTimeout(() => location.reload(), NOVA_TENTATIVA);
   }
@@ -26,6 +31,9 @@ export class Protecao extends Component<{ telao?: boolean; children: ReactNode }
         <h1>Esta tela teve um problema</h1>
         <p>O que você escreveu está guardado. Recarregar volta ao mesmo lugar, com o cronômetro contando.</p>
         <button type="button" className="botao principal" onClick={() => location.reload()}>Recarregar</button>
+        <a className="botao" href="/">Ir para o início</a>
+        {contaAtual() && <button type="button" className="botao-texto" onClick={() => this.setState({ contando: true })}>Continua acontecendo? Contar um problema</button>}
+        {this.state.contando && <Suspense><ContarProblema aoFechar={() => this.setState({ contando: false })} /></Suspense>}
       </main>
     );
   }

@@ -7,6 +7,7 @@ import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
+import { useAosPoucos } from "./useAosPoucos";
 import { useDados } from "./useDados";
 import { FormularioPublico } from "./Visitantes";
 
@@ -32,6 +33,7 @@ export function TelaOracao() {
   const pedida = parametros.get("aba") as Aba;
   const aba = abas.includes(pedida) ? pedida : "igreja";
   const pedidos = dados?.filter((p) => daAba(p, aba)) ?? [];
+  const [naTela, verMais] = useAosPoucos(pedidos);
 
   async function orar(p: PedidoDeOracao) {
     // Na hora, sem esperar o servidor; se falhar, a lista volta ao que era.
@@ -68,7 +70,7 @@ export function TelaOracao() {
         }[aba]}</p>
       ) : (
         <ul className="pedidos-oracao">
-          {pedidos.map((p) => (
+          {naTela.map((p) => (
             <li key={p.id} className="pedido-oracao">
               <p className="pedido-quem">
                 <strong>{p.nome || "Sem nome"}</strong>
@@ -101,6 +103,7 @@ export function TelaOracao() {
           ))}
         </ul>
       )}
+      {verMais}
       {pedindo && <NovoPedido aoFechar={() => setPedindo(false)} aoSalvar={() => { setPedindo(false); recarregar(); setParametros({ aba: "meus" }, { replace: true }); }} />}
       {contando && <Testemunho pedido={contando} aoFechar={() => setContando(undefined)} aoSalvar={() => { setContando(undefined); recarregar(); atualizar(); }} />}
       {divulgando && <FormularioPublico pagina="oracao" congregacoes={[conta.vinculo!.congregacao]} aoFechar={() => setDivulgando(false)} />}

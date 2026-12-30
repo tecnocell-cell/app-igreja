@@ -1,12 +1,15 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { api, textoDoErro, type Lugar, type Reuniao, type ReuniaoAberta } from "./api";
+import { api, semServidor, textoDoErro, type Lugar, type Reuniao, type ReuniaoAberta } from "./api";
 import { Secao, Topo } from "./Casca";
+import { abrirNovaReuniao, esquecerLista, lerReunioes, prepararNomes, useChamadas } from "./chamadas";
 import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { baixarCsv, Confirmar } from "./Igreja";
 import { dataEmTexto, hoje, useDados } from "./useDados";
+import { useAosPoucos } from "./useAosPoucos";
+import { EstadoDaChamada, useLista } from "./useLista";
 
 const semAcento = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 export const totalDa = (r: Pick<Reuniao, "presentes" | "visitantes" | "outros">) => r.presentes + r.visitantes + r.outros;
@@ -25,12 +28,28 @@ const lugarDa = (r: Reuniao) => (r.departamento_id ? `${r.congregacao_id}/${r.de
 
 export function TelaPresenca() {
   const minha = useConta().vinculo!.congregacao.id;
-  const { dados, erro } = useDados(api.reunioes);
+  const { dados, erro } = useDados(lerReunioes);
+  const { semRede } = useChamadas();
   const [escolhido, setEscolhido] = useState<string>();
   const [criando, setCriando] = useState(false);
+  const [todas, setTodas] = useState<{ lugar: string; lista: Reuniao[] }>();
+  const [falha, setFalha] = useState("");
   const opcoes = opcoesDe(dados?.lugares ?? []);
   const lugar = escolhido ?? opcoes.find((o) => o.valor.startsWith(minha))?.valor ?? opcoes[0]?.valor;
-  const reunioes = dados?.reunioes.filter((r) => lugarDa(r) === lugar) ?? [];
+  // Os nomes ficam no aparelho para o culto em que a internet falhar.
+  useEffect(() => {
+    if (!lugar) return;
+    const { congregacao_id, departamento_id } = separar(lugar);
+    void prepararNomes(congregacao_id, departamento_id);
+  }, [lugar]);
+  const ultimas = dados?.reunioes.filter((r) => lugarDa(r) === lugar) ?? [];
+  const reunioes = todas && todas.lugar === lugar ? todas.lista : ultimas;
+  const [naTela, verMais] = useAosPoucos(reunioes);
+  async function verAntigas(l: string) {
+    const { congregacao_id, departamento_id } = separar(l);
+    setFalha("");
+    await api.todasAsReunioes(congregacao_id, departamento_id).then((lista) => setTodas({ lugar: l, lista }), (e) => setFalha(textoDoErro(e)));
+  }
   const contadas = reunioes.filter((r) => totalDa(r) > 0);
   const maior = Math.max(1, ...contadas.map(totalDa));
   return (
@@ -41,6 +60,7 @@ export function TelaPresenca() {
         acoes={dados && <button type="button" className="botao principal" onClick={() => setCriando(true)}><Icone nome="mais" /> Marcar presença</button>}
       />
       {erro && <p className="aviso" role="alert">{erro}</p>}
+      {semRede && <EstadoDaChamada />}
       {!dados || !lugar ? !erro && <p className="discreto">Carregando…</p> : (
         <>
           {opcoes.length > 1 && (
@@ -61,7 +81,7 @@ export function TelaPresenca() {
             {!reunioes.length ? <p className="discreto">Nenhuma reunião ainda. Toque em “Marcar presença” no dia do culto.</p> : (
               <>
                 <ul className="reunioes">
-                  {reunioes.map((r) => (
+                  {naTela.map((r) => (
                     <li key={r.id}>
                       <Link to={`/presenca/${r.id}`}>
                         <span className="reuniao-nome"><strong>{r.titulo}</strong><span className="discreto">{dataEmTexto(r.data)}</span></span>
@@ -71,7 +91,10 @@ export function TelaPresenca() {
                     </li>
                   ))}
                 </ul>
+                {verMais}
+                {falha && <p className="aviso" role="alert">{falha}</p>}
                 <div className="pessoas-acoes">
+                  {todas?.lugar !== lugar && ultimas.length >= 60 && <button type="button" className="botao" onClick={() => void verAntigas(lugar)}>Buscar as mais antigas</button>}
                   <button type="button" className="botao" onClick={() => baixarCsv("presenca.csv", ["Data", "Reunião", "Lugar", "Da igreja", "Visitantes", "Sem cadastro", "Total"], reunioes.map((r) => [r.data, r.titulo, r.onde, String(r.presentes), String(r.visitantes), String(r.outros), String(totalDa(r))]))}>Baixar planilha</button>
                 </div>
               </>
@@ -87,7 +110,7 @@ export function TelaPresenca() {
 
 function QuemFaltou({ lugar }: { lugar: string }) {
   const { congregacao_id, departamento_id } = separar(lugar);
-  const buscar = useCallback((signal: AbortSignal) => api.ausentes(congregacao_id, departamento_id, signal), [congregacao_id, departamento_id]);
+  const buscar = useCallback((signal: AbortSignal) => api.ausentes(congregacao_id, departamento_id, signal).catch((e) => { if (semServidor(e)) return undefined; throw e; }), [congregacao_id, departamento_id]);
   const { dados, erro } = useDados(buscar);
   if (erro) return <p className="aviso" role="alert">{erro}</p>;
   if (!dados) return null;
@@ -120,7 +143,7 @@ function NovaReuniao({ opcoes, lugar, aoFechar }: { opcoes: { valor: string; nom
   return (
     <Dialogo rotulo="Marcar presença" aoFechar={aoFechar}>
       <h2>Marcar presença</h2>
-      <form className="formulario" onSubmit={(e) => enviar(e, async () => { const { id } = await api.novaReuniao({ ...separar(onde), titulo, data }); void ir(`/presenca/${id}`); })}>
+      <form className="formulario" onSubmit={(e) => enviar(e, async () => { const id = await abrirNovaReuniao({ ...separar(onde), titulo, data }, opcoes.find((o) => o.valor === onde)?.nome ?? ""); void ir(`/presenca/${id}`); })}>
         <div>
           <label htmlFor="r-titulo">Culto ou reunião</label>
           <input id="r-titulo" list="r-nomes" required maxLength={120} placeholder="Ex.: Culto de domingo" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
@@ -137,12 +160,9 @@ function NovaReuniao({ opcoes, lugar, aoFechar }: { opcoes: { valor: string; nom
 
 export function TelaReuniao({ id }: { id: string }) {
   const ir = useNavigate();
-  const buscar = useCallback((signal: AbortSignal) => api.abrirReuniao(id, signal), [id]);
-  const { dados, setDados, erro, setErro } = useDados(buscar);
+  const { dados, setDados, erro, setErro, mudar } = useLista("reuniao", id, "/presenca");
   const [busca, setBusca] = useState("");
   const [corrigindo, setCorrigindo] = useState(false);
-  // Um toque atrás do outro na mesma pessoa vai em ordem: o último é o que fica.
-  const filas = useRef(new Map<string, Promise<unknown>>());
 
   if (!dados) return <main className="pagina pagina-larga igreja">{erro ? <p className="aviso" role="alert">{erro}</p> : <p className="discreto">Carregando…</p>}</main>;
   const { reuniao, pessoas } = dados;
@@ -150,16 +170,10 @@ export function TelaReuniao({ id }: { id: string }) {
   const termo = semAcento(busca.trim());
   const vistas = termo ? pessoas.filter((p) => semAcento(p.nome).includes(termo)) : pessoas;
 
-  function marcar(pessoa: string, veio: boolean) {
-    const pintar = (v: boolean) => setDados((d) => d && { ...d, pessoas: d.pessoas.map((p) => (p.id === pessoa ? { ...p, presente: v } : p)) });
-    pintar(veio);
-    const envio = (filas.current.get(pessoa) ?? Promise.resolve()).then(() => api.marcarPresenca(id, pessoa, veio)).then(
-      () => setErro(""),
-      (e) => { pintar(!veio); setErro(textoDoErro(e)); },
-    );
-    filas.current.set(pessoa, envio);
-  }
-  async function salvar(m: Partial<Pick<Reuniao, "titulo" | "data" | "visitantes" | "outros">>) {
+  const marcar = (pessoa: string, veio: boolean) => mudar({ pessoa, veio });
+  const contar = (numeros: Partial<Pick<Reuniao, "visitantes" | "outros">>) => mudar({ numeros });
+  /** Corrigir o nome e o dia pede internet. */
+  async function salvar(m: Pick<Reuniao, "titulo" | "data">) {
     const antes = reuniao;
     const por = (r: Reuniao) => setDados((d): ReuniaoAberta | undefined => d && { ...d, reuniao: r });
     por({ ...reuniao, ...m });
@@ -178,16 +192,17 @@ export function TelaReuniao({ id }: { id: string }) {
       <div className="contagem">
         <p className="contagem-total" role="status"><strong>{totalDa({ ...reuniao, presentes })}</strong> no total</p>
         <p><strong>{presentes}</strong> da igreja, de {pessoas.length}</p>
-        <Contador nome="Visitantes" valor={reuniao.visitantes} aoMudar={(visitantes) => void salvar({ visitantes })} />
-        <Contador nome="Outros sem cadastro" valor={reuniao.outros} aoMudar={(outros) => void salvar({ outros })} />
+        <Contador nome="Visitantes" valor={reuniao.visitantes} aoMudar={(visitantes) => contar({ visitantes })} />
+        <Contador nome="Outros sem cadastro" valor={reuniao.outros} aoMudar={(outros) => contar({ outros })} />
       </div>
       {dados.visitantes_cadastrados > reuniao.visitantes && (
-        <p className="nota">Há {dados.visitantes_cadastrados === 1 ? "1 visitante cadastrado" : `${dados.visitantes_cadastrados} visitantes cadastrados`} neste dia. <button type="button" className="botao-texto" onClick={() => void salvar({ visitantes: dados.visitantes_cadastrados })}>Usar este número</button></p>
+        <p className="nota">Há {dados.visitantes_cadastrados === 1 ? "1 visitante cadastrado" : `${dados.visitantes_cadastrados} visitantes cadastrados`} neste dia. <button type="button" className="botao-texto" onClick={() => contar({ visitantes: dados.visitantes_cadastrados })}>Usar este número</button></p>
       )}
       {!pessoas.length ? <p className="discreto">Ninguém cadastrado aqui ainda. Use os contadores acima.</p> : (
         <>
           <div className="busca-pessoas"><input type="search" aria-label="Buscar pessoa" placeholder="Buscar pelo nome" value={busca} onChange={(e) => setBusca(e.target.value)} /></div>
           <p className="discreto">Toque no nome de quem veio. Fica salvo na hora.</p>
+          <EstadoDaChamada />
           {vistas.length === 0 ? <p className="discreto">Ninguém com este nome. Se a pessoa não tem cadastro, conte em “Outros sem cadastro”.</p> : (
             <ul className="chamada">
               {vistas.map((p) => (
@@ -199,7 +214,7 @@ export function TelaReuniao({ id }: { id: string }) {
       )}
       {corrigindo && (
         <CorrigirReuniao reuniao={reuniao} aoFechar={() => setCorrigindo(false)} aoSalvar={(m) => { setCorrigindo(false); void salvar(m); }}
-          aoApagar={async () => { try { await api.excluirReuniao(id); void ir("/presenca", { replace: true }); } catch (e) { setCorrigindo(false); setErro(textoDoErro(e)); } }} />
+          aoApagar={async () => { try { await api.excluirReuniao(id); await esquecerLista(id); void ir("/presenca", { replace: true }); } catch (e) { setCorrigindo(false); setErro(textoDoErro(e)); } }} />
       )}
     </main>
   );

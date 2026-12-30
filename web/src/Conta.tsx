@@ -7,6 +7,7 @@ import { aoPerderSessao, api, definirConta, ErroApi, FALTA_CODIGO, semServidor, 
 import { Dialogo, Icone } from "./componentes";
 import { local } from "./local";
 import { avisarAbas, CHAVE_ABAS, sairDaConta } from "./sair";
+import { enviarChamadas } from "./chamadas";
 import { enviarGuardados } from "./salvamento";
 import { Marca, recarregarSite, SiteIgreja, useTituloDaIgreja } from "./Site";
 import { VersaoNova } from "./VersaoNova";
@@ -96,7 +97,10 @@ export function ExigeConta({ children }: { children: ReactNode }) {
     // Instalado, o app pede ao navegador para não apagar as cópias quando faltar espaço.
     if (matchMedia("(display-mode: standalone)").matches) void navigator.storage?.persist?.();
     const enviar = () => {
-      if (document.visibilityState === "visible") void enviarGuardados();
+      if (document.visibilityState === "visible") {
+        void enviarGuardados();
+        void enviarChamadas();
+      }
     };
     enviar();
     const relogio = setInterval(enviar, 30_000);
@@ -515,7 +519,7 @@ function descreverGuardado({ mensagens, biblia }: { mensagens: number; biblia: b
     : "Nada guardado ainda neste aparelho para usar sem internet.";
 }
 
-export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
+export function JanelaConta({ aoFechar, aoContar }: { aoFechar: () => void; aoContar?: () => void }) {
   const conta = useContext(ContaAtual)!;
   const v = conta.vinculo;
   const [trocando, setTrocando] = useState(false);
@@ -571,6 +575,7 @@ export function JanelaConta({ aoFechar }: { aoFechar: () => void }) {
             <button type="button" className="botao" onClick={aoFechar}>Fechar</button>
             {v && <button type="button" className="botao" onClick={() => setFicha(true)}>Minha ficha</button>}
             <Link className="botao" to="/conta/seguranca" onClick={aoFechar}>Segurança</Link>
+            {aoContar && <button type="button" className="botao" onClick={aoContar}>Contar um problema</button>}
             <button
               type="button"
               className="botao"

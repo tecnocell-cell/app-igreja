@@ -7,6 +7,7 @@ import { AreaTexto, Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { papelDaIgreja } from "./FolhaDoDocumento";
 import { Confirmar } from "./Igreja";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 
 /* O livro de atas: escreve-se como rascunho; ao fechar, a ata ganha o número e não muda mais. */
@@ -21,6 +22,7 @@ export function TelaAtas() {
   const [criando, setCriando] = useState(false);
   const termo = semAcento(busca.trim());
   const vistas = dados?.atas.filter((a) => (!lugar || a.congregacao_id === lugar) && (!termo || semAcento(`${a.titulo} ${a.numero ?? ""}`).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistas);
   const varias = (dados?.congregacoes.length ?? 0) > 1;
   return (
     <main className="pagina pagina-larga igreja">
@@ -38,7 +40,7 @@ export function TelaAtas() {
             <table className="tabela">
               <thead><tr><th>Nº</th><th>Ata</th><th>Data</th>{varias && <th>Congregação</th>}<th>Situação</th><th><span className="so-leitor">Ações</span></th></tr></thead>
               <tbody>
-                {vistas.map((a) => (
+                {naTela.map((a) => (
                   <tr key={a.id}>
                     <td data-rotulo="Nº">{a.numero ?? ""}</td>
                     <td><Link to={`/atas/${a.id}`}>{a.titulo}</Link></td>
@@ -51,6 +53,7 @@ export function TelaAtas() {
               </tbody>
             </table>
           )}
+          {verMais}
           {criando && <NovaAta lugares={dados.congregacoes} inicial={dados.congregacoes.find((c) => c.id === (lugar || minha))?.id ?? dados.congregacoes[0]!.id} aoFechar={() => setCriando(false)} />}
         </>
       )}

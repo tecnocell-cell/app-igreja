@@ -7,6 +7,7 @@ import { useConta, useEnvio } from "./Conta";
 import { Carteirinha, FolhaDoDocumento, papelDaIgreja, type FolhaParaVer } from "./FolhaDoDocumento";
 import { enderecoDaFoto, EscolherFoto } from "./FotoDoMembro";
 import { ehCertificado, emGrupos, emNumeros, modelo, VERSICULOS, type DadosDoModelo } from "./modelosDeDocumento";
+import { useAosPoucos } from "./useAosPoucos";
 import { hoje, useDados } from "./useDados";
 
 const SOBRE: Record<TipoDeDocumento, string> = {
@@ -29,6 +30,7 @@ export function TelaDocumentos() {
   const pessoa = parametros.get("pessoa");
   const termo = semAcento(busca.trim());
   const vistos = dados?.documentos.filter((d) => (!tipo || d.tipo === tipo) && (!termo || semAcento(`${d.nome} ${d.numero}/${d.ano}`).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistos);
   return (
     <main className="pagina pagina-larga igreja">
       <Topo titulo="Documentos" sobre="Carteirinhas, cartas e certificados com o nome, o logotipo e as cores da igreja." />
@@ -49,7 +51,7 @@ export function TelaDocumentos() {
                   <table className="tabela">
                     <thead><tr><th>Número</th><th>Para</th><th>Documento</th><th>Data</th><th><span className="so-leitor">Ações</span></th></tr></thead>
                     <tbody>
-                      {vistos.map((d) => (
+                      {naTela.map((d) => (
                         <tr key={d.id}>
                           <td className="inteiro" data-rotulo="Número">{d.numero}/{d.ano}</td>
                           <td><strong>{d.nome}</strong>{d.cancelado_em ? <> <span className="etiqueta alerta">Cancelado</span><br /><span className="discreto">{d.motivo}</span></> : d.validade && d.validade < hoje() && <> <span className="etiqueta">Vencido</span></>}</td>
@@ -64,6 +66,7 @@ export function TelaDocumentos() {
                     </tbody>
                   </table>
                 )}
+                {verMais}
               </>
             )}
           </Secao>

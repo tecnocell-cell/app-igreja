@@ -18,53 +18,49 @@ export interface Pendente {
 }
 type Loja = "mensagens" | "pendentes" | "valores";
 
-let abertura: Promise<IDBDatabase> | undefined;
-function abrir() {
-  abertura ??= new Promise<IDBDatabase>((ok, falha) => {
-    const pedido = indexedDB.open("pregador", 1);
-    pedido.onupgradeneeded = () => {
-      pedido.result.createObjectStore("mensagens", { keyPath: "id" });
-      pedido.result.createObjectStore("pendentes", { keyPath: "chave" });
-      pedido.result.createObjectStore("valores");
-    };
-    pedido.onsuccess = () => {
-      // Uma versão futura do app, aberta em outra aba, precisa poder atualizar o banco.
-      pedido.result.onversionchange = () => {
-        pedido.result.close();
-        abertura = undefined;
-      };
-      ok(pedido.result);
-    };
-    pedido.onerror = () => falha(pedido.error);
-  });
-  return abertura;
-}
-
-const esperar = <T>(pedido: IDBRequest<T>) =>
+export const esperar = <T>(pedido: IDBRequest<T>) =>
   new Promise<T>((ok, falha) => {
     pedido.onsuccess = () => ok(pedido.result);
     pedido.onerror = () => falha(pedido.error);
   });
 
-/** Roda numa transação. Devolve undefined se o armazenamento falhar. */
-async function usar<T>(
-  lojas: Loja[],
-  modo: IDBTransactionMode,
-  fn: (loja: (nome: Loja) => IDBObjectStore) => Promise<T>,
-): Promise<T | undefined> {
-  try {
-    const tx = (await abrir()).transaction(lojas, modo);
-    const fim = new Promise<void>((ok, falha) => {
-      tx.oncomplete = () => ok();
-      tx.onabort = tx.onerror = () => falha(tx.error);
-    });
-    const [resultado] = await Promise.all([fn((nome) => tx.objectStore(nome)), fim]);
-    return resultado;
-  } catch (erro) {
-    console.warn("Armazenamento do aparelho:", erro);
-    return undefined;
-  }
+/** Um banco do aparelho. A função devolvida roda numa transação e responde undefined se o armazenamento falhar. */
+export function criarBanco<Lojas extends string>(nome: string, preparar: (db: IDBDatabase) => void) {
+  let abertura: Promise<IDBDatabase> | undefined;
+  const abrir = () =>
+    (abertura ??= new Promise<IDBDatabase>((ok, falha) => {
+      const pedido = indexedDB.open(nome, 1);
+      pedido.onupgradeneeded = () => preparar(pedido.result);
+      pedido.onsuccess = () => {
+        // Uma versão futura do app, aberta em outra aba, precisa poder atualizar o banco.
+        pedido.result.onversionchange = () => {
+          pedido.result.close();
+          abertura = undefined;
+        };
+        ok(pedido.result);
+      };
+      pedido.onerror = () => falha(pedido.error);
+    }));
+  return async function usar<T>(lojas: Lojas[], modo: IDBTransactionMode, fn: (loja: (nome: Lojas) => IDBObjectStore) => Promise<T>): Promise<T | undefined> {
+    try {
+      const tx = (await abrir()).transaction(lojas, modo);
+      const fim = new Promise<void>((ok, falha) => {
+        tx.oncomplete = () => ok();
+        tx.onabort = tx.onerror = () => falha(tx.error);
+      });
+      const [resultado] = await Promise.all([fn((nomeDaLoja) => tx.objectStore(nomeDaLoja)), fim]);
+      return resultado;
+    } catch (erro) {
+      console.warn("Armazenamento do aparelho:", erro);
+      return undefined;
+    }
+  };
 }
+const usar = criarBanco<Loja>("pregador", (db) => {
+  db.createObjectStore("mensagens", { keyPath: "id" });
+  db.createObjectStore("pendentes", { keyPath: "chave" });
+  db.createObjectStore("valores");
+});
 
 /** Aplica sobre a mensagem o que foi digitado e ainda não chegou ao servidor. */
 export function comPendencias(mensagem: MensagemCompleta, pendentes: Pick<Pendente, "tipo" | "id" | "campos">[]): MensagemCompleta {
@@ -128,6 +124,7 @@ export const local = {
     usar(["valores"], "readonly", (loja) => esperar<T | undefined>(loja("valores").get(chave))),
   guardarValor: (chave: string, valor: unknown) =>
     usar(["valores"], "readwrite", async (loja) => void loja("valores").put(valor, chave)),
+  apagarValor: (chave: string) => usar(["valores"], "readwrite", async (loja) => void loja("valores").delete(chave)),
 
   /** Apaga as cópias. As edições não enviadas ficam: pertencem a uma conta e saem quando ela entrar de novo. */
   limpar: () =>

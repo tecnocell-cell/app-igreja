@@ -38,6 +38,7 @@ import type { Aviso, Lembretes } from "./lembretes.js";
 import { equipeDe } from "./lugares.js";
 import { criarOracao, pedidoChegou } from "./oracao.js";
 import { criarPresenca } from "./presenca.js";
+import * as problemas from "./problemas.js";
 import { criarDocumentos } from "./documentos.js";
 import * as secretaria from "./esquemasSecretaria.js";
 import { criarEventos, eventoDoSite, inscreverPeloSite } from "./eventos.js";
@@ -55,6 +56,8 @@ export interface Opcoes {
   pastaMaterial?: string;
   /** E-mail da conta que abre a coleção particular de esboços (material/pulpito). */
   donoDoPulpito?: string;
+  /** E-mail de quem cuida do sistema: só essa conta vê os problemas contados. Sem ele, vê o pastor presidente. */
+  donoDoSistema?: string;
   /** O que a primeira conta, a da presidência, precisa informar. */
   codigoDeInstalacao?: string;
   /** Só envia o cookie de login por HTTPS. Sem isto, vale o jeito como a pessoa abriu o app. */
@@ -104,7 +107,7 @@ const tokenDe = (req: Request) =>
   req.headers.cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`))?.[1];
 
 export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
-  const { pastaWeb, pastaMaterial, donoDoPulpito, codigoDeInstalacao, cookieSeguro = false, proxies = 0, pastaCopias, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
+  const { pastaWeb, pastaMaterial, donoDoPulpito, donoDoSistema, codigoDeInstalacao, cookieSeguro = false, proxies = 0, pastaCopias, gerarComIa, importarComIa, criarComIa, explicarComIa, apoiarComIa, pastaBiblia, lembretes } = opcoes;
   const contas = criarContas(db, codigoDeInstalacao);
   // Por e-mail e endereço: errar a senha de alguém de longe não tranca a pessoa no aparelho dela.
   const limiteConta = new Limite(10, QUINZE_MINUTOS);
@@ -123,6 +126,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   // Cada rascunho custa dinheiro a quem mantém o sistema.
   const limiteIa = new Limite(20, 60 * 60_000);
   const limiteTeste = new Limite(5, QUINZE_MINUTOS);
+  const limiteProblema = new Limite(10, QUINZE_MINUTOS);
+  const limiteFalha = new Limite(30, QUINZE_MINUTOS);
 
   const explicacoes = criarExplicacoes(db, pastaBiblia, explicarComIa);
   const projecoes = criarProjecoes(db);
@@ -138,7 +143,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   const pulpito = abrirPulpito(pastaMaterial, donoDoPulpito);
   /** Só a conta do dono fica sabendo que a coleção existe. */
-  const paraTela = (conta: Conta) => (pulpito?.ehDono(conta) ? { ...conta, pulpito: pulpito.versao } : conta);
+  const paraTela = (conta: Conta) => ({
+    ...conta,
+    ...(pulpito?.ehDono(conta) && { pulpito: pulpito.versao }),
+    ...(veProblemas(conta) && { problemas: true }),
+  });
+  const dono = donoDoSistema?.trim().toLowerCase();
+  const presidente = (conta: Conta) => conta.vinculo?.situacao === "ativo" && conta.vinculo.funcoes.some((f) => f.funcao === "presidente");
+  const veProblemas = (conta: Conta) => (dono ? conta.email.trim().toLowerCase() === dono : presidente(conta));
 
   const contaDe = (res: Response) => res.locals.conta as Conta;
   const repoDe = (res: Response) => criarRepositorio(db, contaDe(res).id);
@@ -347,6 +359,37 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     next();
   });
 
+  // Quem ainda espera a aprovação também pode ter um problema para contar.
+  api.post("/problemas", async (req, res) => {
+    const dados = problemas.relato.parse(req.body);
+    const { id, nome, vinculo } = contaDe(res);
+    if (!vinculo) throw new ErroHttp(404, "Conta sem igreja.");
+    limiteProblema.contar(id);
+    await problemas.contarProblema(db, { id, igreja: vinculo.igreja.id }, dados, aparelhoDe(req));
+    res.status(201).json({ ok: true });
+    void avisar(async () => (await db.query<{ id: string }>(
+      dono ? "SELECT id FROM usuarios WHERE lower(email) = $1" : "SELECT usuario_id AS id FROM funcoes WHERE funcao = 'presidente' AND igreja_id = $1", [dono ?? vinculo.igreja.id],
+    )).map((u) => u.id).filter((u) => u !== id), { titulo: "Contaram um problema", corpo: `${nome || "Alguém"}: ${dados.texto.slice(0, 120)}`, url: "/problemas" });
+  });
+  /** O app manda sozinho quando uma tela falha. Não se guarda quem estava usando. */
+  api.post("/problemas/falhas", async (req, res) => {
+    const dados = problemas.falha.parse(req.body);
+    const { id, vinculo } = contaDe(res);
+    limiteFalha.contar(id);
+    await problemas.anotarFalha(db, { origem: "tela", igreja: vinculo?.igreja.id ?? null, aparelho: aparelhoDe(req), ...dados });
+    res.status(204).end();
+  });
+  const problemasDe = (res: Response) => {
+    const conta = contaDe(res);
+    if (!veProblemas(conta)) throw new ErroHttp(404, "Não encontrado");
+    return problemas.criarProblemas(db, dono ? null : conta.vinculo!.igreja.id);
+  };
+  api.get("/problemas", async (_req, res) => void res.json(await problemasDe(res).listar()));
+  api.patch("/problemas/:id", async (req, res) => {
+    await problemasDe(res).resolver(esquemas.id.parse(req.params.id), problemas.situacao.parse(req.body).resolvido);
+    res.status(204).end();
+  });
+
   api.put("/conta/senha", async (req, res) => {
     const { atual, nova } = esquemas.trocaSenha.parse(req.body);
     const { id } = contaDe(res);
@@ -460,6 +503,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         documentos: await db.query("SELECT tipo, numero, ano, nome, to_char(data, 'YYYY-MM-DD') AS data, conteudo, cancelado_em FROM documentos WHERE usuario_id = $1 ORDER BY criado_em", [id]),
         escola_biblica: await db.query("SELECT t.nome AS turma, to_char(x.data, 'YYYY-MM-DD') AS data, x.licao FROM ebd_alunos a JOIN ebd_turmas t ON t.id = a.turma_id LEFT JOIN ebd_presencas p ON p.aluno_id = a.id LEFT JOIN ebd_aulas x ON x.id = p.aula_id WHERE a.usuario_id = $1 ORDER BY x.data", [id]),
         ...await cuidadoComAPessoa(db, id),
+        problemas_contados: await db.query("SELECT texto, tela, aparelho, primeira_em AS em FROM problemas WHERE usuario_id = $1 ORDER BY primeira_em", [id]),
         inscricoes: await db.query("SELECT p.titulo, p.inicio, i.pessoas, i.observacao, i.situacao, i.pago, i.presente FROM inscricoes i JOIN publicacoes p ON p.id = i.publicacao_id WHERE i.usuario_id = $1 ORDER BY p.inicio", [id]),
       });
   });
@@ -784,8 +828,10 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   const presencaDe = (res: Response) => criarPresenca(db, quemDe(res));
   api.get("/reunioes", async (_req, res) => void res.json(await presencaDe(res).listar()));
+  api.get("/reunioes/todas", async (req, res) => void res.json(await presencaDe(res).todasDe(...lugarDe(req))));
   api.get("/reunioes/ausentes", async (req, res) => void res.json(await presencaDe(res).ausentes(...lugarDe(req))));
   api.post("/reunioes", async (req, res) => void res.status(201).json(await presencaDe(res).criar(convivencia.novaReuniao.parse(req.body))));
+  api.get("/reunioes/pessoas", async (req, res) => void res.json(await presencaDe(res).pessoas(...lugarDe(req))));
   api.get("/reunioes/:id", async (req, res) => void res.json(await presencaDe(res).abrir(idDe(req))));
   api.patch("/reunioes/:id", async (req, res) => {
     await presencaDe(res).editar(idDe(req), convivencia.edicaoReuniao.parse(req.body));
@@ -852,7 +898,8 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
                 WHERE p.usuario_id = $1 AND p.resposta = 'pendente' AND e.inicio > now()) AS escalas`,
       [id, congregacoes.filter(pode.recebe), congregacoes.filter(pode.cuidaDaOracao)],
     );
-    res.json({ ...n, ...await pendenciasDoCuidado(db, { id, vinculo }, congregacoes) });
+    const conta = contaDe(res);
+    res.json({ ...n, ...await pendenciasDoCuidado(db, { id, vinculo }, congregacoes), problemas: veProblemas(conta) ? await problemasDe(res).abertos() : 0 });
   });
 
   api.get("/financas", async (_req, res) => {
@@ -1428,7 +1475,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
 
   api.use((_req, _res, next) => next(new ErroHttp(404, "Rota não encontrada")));
 
-  const tratarErro: ErrorRequestHandler = (erro, _req, res, next) => {
+  const tratarErro: ErrorRequestHandler = (erro, req, res, next) => {
     // Com o fluxo ao vivo já aberto não dá para responder; o Express derruba a conexão e o aparelho reconecta.
     if (res.headersSent) return next(erro);
     if (erro instanceof ZodError) {
@@ -1441,6 +1488,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       res.status(erro.status).json({ erro: "Requisição inválida" });
     } else {
       console.error(erro);
+      const e = erro as Partial<Error> | undefined;
+      const igreja = (res.locals.conta as Conta | undefined)?.vinculo?.igreja.id ?? null;
+      void problemas.anotarFalha(db, { origem: "servidor", igreja, texto: e?.message || String(erro), tela: `${req.method} ${req.originalUrl}`, aparelho: aparelhoDe(req), detalhe: e?.stack ?? "" });
       res.status(500).json({ erro: "Erro interno. Tente novamente." });
     }
   };

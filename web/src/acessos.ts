@@ -15,6 +15,8 @@ export function acessoDe(conta: Conta) {
     presidente,
     /** A coleção particular de esboços: vem da conta, e não da função. */
     pulpito: Boolean(conta.pulpito),
+    /** Os problemas contados: também vem da conta. */
+    problemas: Boolean(conta.problemas),
     cadastroGeral,
     dirige,
     cuidaCadastro: (c: string) => cadastroGeral || dirige(c) || tem("secretario", c),

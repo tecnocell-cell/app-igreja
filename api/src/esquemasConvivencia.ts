@@ -69,7 +69,8 @@ export const escala = z.strictObject({
 export const respostaDaEscala = z.strictObject({ aceita: z.boolean(), motivo: longo(300) });
 export const lugar = z.object({ congregacao: id, departamento: id.optional() });
 
-export const novaReuniao = z.strictObject({ congregacao_id: id, departamento_id: id.nullable(), titulo: linha(120).min(1, "Informe o nome da reunião"), data: dia });
+// Sem internet, a reunião nasce no aparelho, que já escolhe o código dela.
+export const novaReuniao = z.strictObject({ id: id.optional(), congregacao_id: id, departamento_id: id.nullable(), titulo: linha(120).min(1, "Informe o nome da reunião"), data: dia });
 const quantos = z.int().min(0).max(100_000);
 export const edicaoReuniao = z
   .strictObject({ titulo: linha(120).min(1, "Informe o nome da reunião").optional(), data: dia.optional(), visitantes: quantos.optional(), outros: quantos.optional() })

@@ -49,7 +49,7 @@ export function criarVisitantes(db: Db, quem: { id: string; vinculo: Vinculo }) 
                 (SELECT max(c.em) FROM visitante_contatos c WHERE c.visitante_id = v.id AND c.autor_id IS NOT NULL) AS ultimo_contato
            FROM visitantes v LEFT JOIN usuarios u ON u.id = v.responsavel_id
           WHERE v.igreja_id = $1 AND v.congregacao_id = ANY($2::uuid[])
-          ORDER BY v.ultima_visita DESC, v.criado_em DESC LIMIT 1000`,
+          ORDER BY v.ultima_visita DESC, v.criado_em DESC LIMIT 10000`,
         [igreja.id, lugares.map((l) => l.id)],
       );
       return { visitantes, congregacoes: lugares };

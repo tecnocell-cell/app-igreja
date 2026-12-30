@@ -6,6 +6,7 @@ import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { formatarCelular } from "./Ficha";
 import { baixarCsv, Confirmar } from "./Igreja";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, hoje, useDados } from "./useDados";
 import { useBusca } from "./useBusca";
 
@@ -40,6 +41,7 @@ export function TelaFamilias() {
   const varias = (dados?.congregacoes.length ?? 0) > 1;
   const termo = semAcento(busca.trim());
   const vistas = dados?.familias.filter((f) => (!onde || f.congregacao_id === onde) && (!termo || semAcento([f.nome, ...f.pessoas.map((p) => p.nome)].join(" ")).includes(termo))) ?? [];
+  const [naTela, verMais] = useAosPoucos(vistas);
   const nomeDe = (id: string) => dados?.congregacoes.find((c) => c.id === id)?.nome ?? "";
   const criancas = dados?.familias.flatMap((f) => f.pessoas).filter((p) => p.nascimento && idade(p.nascimento) < 12).length ?? 0;
   return (
@@ -61,7 +63,7 @@ export function TelaFamilias() {
               </div>
               {!vistas.length ? <p className="discreto">Nenhuma família encontrada.</p> : (
                 <ul className="familias">
-                  {vistas.map((f) => (
+                  {naTela.map((f) => (
                     <li key={f.id}>
                       <button type="button" onClick={() => setAberta(f.id)}>
                         <strong>{f.nome}</strong>
@@ -72,6 +74,7 @@ export function TelaFamilias() {
                   ))}
                 </ul>
               )}
+              {verMais}
               {vistas.length > 0 && <div className="pessoas-acoes"><button type="button" className="botao" onClick={() => baixarCsv("familias.csv", ["Família", "Nome", "Parentesco", "Nascimento", "Celular", "Congregação"], vistas.flatMap((f) => f.pessoas.map((p) => [f.nome, p.nome, PARENTESCOS[p.parentesco], p.nascimento ?? "", formatarCelular(p.celular), nomeDe(f.congregacao_id)])))}>Baixar planilha</button></div>}
             </>
           )}

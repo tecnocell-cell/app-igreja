@@ -12,7 +12,7 @@ export interface ItemDoMenu {
   icone: Parameters<typeof Icone>[0]["nome"];
   pode?: (a: Acesso) => boolean;
   /** Qual número de pendências aparece ao lado. */
-  conta?: "pedidos" | "financas" | "visitantes" | "oracoes" | "escalas" | "visitas" | "convertidos";
+  conta?: "pedidos" | "financas" | "visitantes" | "oracoes" | "escalas" | "visitas" | "convertidos" | "problemas";
 }
 export interface GrupoDoMenu { id: string; titulo: string; icone: ItemDoMenu["icone"]; itens: ItemDoMenu[] }
 
@@ -101,6 +101,7 @@ const GRUPOS: GrupoDoMenu[] = [
       { para: "/administracao/termo", nome: "Termo de consentimento", icone: "feito", pode: presidente },
       { para: "/administracao/historico", nome: "Histórico de mudanças", icone: "relogio", pode: presidente },
       { para: "/administracao/igreja", nome: "Dados da igreja", icone: "ajustes", pode: presidente },
+      { para: "/problemas", nome: "Problemas contados", icone: "ajuda", pode: (a) => a.problemas, conta: "problemas" },
     ],
   },
 ];

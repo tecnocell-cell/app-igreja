@@ -20,6 +20,7 @@ export interface Reuniao {
 
 /** Quantas reuniões seguidas sem aparecer fazem a pessoa entrar na lista de quem faltou. */
 export const FALTAS_SEGUIDAS = 4;
+const ULTIMAS_DE_CADA_LUGAR = 60;
 
 const COLUNAS = `r.id, r.titulo, to_char(r.data, 'YYYY-MM-DD') AS data, r.congregacao_id, r.departamento_id, r.visitantes, r.outros,
   concat_ws(' · ', d.nome, c.nome) AS onde, (SELECT count(*)::int FROM reuniao_presentes p WHERE p.reuniao_id = r.id) AS presentes`;
@@ -43,18 +44,38 @@ export function criarPresenca(db: Db, quem: { id: string; vinculo: Vinculo }) {
     async listar() {
       const lugares = await lugaresDe(db, igreja.id, pode.marcaPresenca);
       if (!lugares.length) throw new ErroHttp(403, "A presença fica com a secretaria, a recepção e quem lidera.");
-      const reunioes = await db.query<Reuniao>(`SELECT ${COLUNAS} ${DE} WHERE r.igreja_id = $1 ORDER BY r.data DESC, r.criado_em DESC LIMIT 400`, [igreja.id]);
+      // As últimas de cada lugar, e não da igreja toda: um departamento que se reúne pouco não some atrás dos cultos.
+      const reunioes = await db.query<Reuniao>(
+        `SELECT ${COLUNAS} ${DE}
+          WHERE r.igreja_id = $1 AND r.id IN (SELECT x.id FROM (
+            SELECT id, row_number() OVER (PARTITION BY congregacao_id, departamento_id ORDER BY data DESC, criado_em DESC) AS n FROM reunioes WHERE igreja_id = $1
+          ) x WHERE x.n <= ${ULTIMAS_DE_CADA_LUGAR})
+          ORDER BY r.data DESC, r.criado_em DESC`,
+        [igreja.id],
+      );
       return { lugares, reunioes: reunioes.filter((r) => pode.marcaPresenca(r.congregacao_id, r.departamento_id)) };
     },
 
+    /** Todas de um lugar, para quem quer olhar para trás. */
+    async todasDe(c: string, d: string | null) {
+      exigirAcesso(c, d);
+      return db.query<Reuniao>(`SELECT ${COLUNAS} ${DE} WHERE r.igreja_id = $1 AND r.congregacao_id = $2 AND r.departamento_id IS NOT DISTINCT FROM $3::uuid ORDER BY r.data DESC, r.criado_em DESC LIMIT 3000`, [igreja.id, c, d]);
+    },
     async criar(r: z.infer<typeof novaReuniao>) {
       exigirAcesso(r.congregacao_id, r.departamento_id);
       await exigirLugar(db, igreja.id, r.congregacao_id, r.departamento_id);
       const [nova] = await db.query<{ id: string }>(
-        "INSERT INTO reunioes (igreja_id, congregacao_id, departamento_id, autor_id, titulo, data) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
-        [igreja.id, r.congregacao_id, r.departamento_id, quem.id, r.titulo, r.data],
+        `INSERT INTO reunioes (id, igreja_id, congregacao_id, departamento_id, autor_id, titulo, data) VALUES (coalesce($7::uuid, gen_random_uuid()), $1, $2, $3, $4, $5, $6)
+         ON CONFLICT (id) DO NOTHING RETURNING id`,
+        [igreja.id, r.congregacao_id, r.departamento_id, quem.id, r.titulo, r.data, r.id ?? null],
       );
-      return nova!;
+      // O aparelho repete o pedido quando a resposta se perdeu no caminho: é a mesma reunião, e não outra.
+      return nova ?? { id: (await exigir(r.id!)).id };
+    },
+    /** A lista de nomes que o aparelho guarda para marcar a presença sem internet. */
+    async pessoas(c: string, d: string | null) {
+      exigirAcesso(c, d);
+      return pessoasDoLugar(db, igreja.id, c, d);
     },
 
     async abrir(id: string) {

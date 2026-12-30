@@ -5,6 +5,7 @@ import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { Confirmar } from "./Igreja";
 import { usePendencias } from "./Pendencias";
+import { useAosPoucos } from "./useAosPoucos";
 import { dataEmTexto, diaDe, hoje, horaDe, useDados } from "./useDados";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -22,6 +23,7 @@ export function TelaEscalas() {
   const [repetidos, setRepetidos] = useState<string[]>([]);
   const mudar = async (acao: () => Promise<unknown>) => { await fazer(acao); atualizar(); };
 
+  const [naTela, verMais] = useAosPoucos(dados?.escalas ?? [], 30);
   const minhas = passadas ? [] : dados?.escalas.filter((e) => e.pessoas.some((p) => p.usuario_id === eu)) ?? [];
   const podeCriar = !!dados?.lugares.length;
   return (
@@ -70,7 +72,7 @@ export function TelaEscalas() {
         <p className="discreto">{passadas ? "Nenhuma escala antiga." : podeCriar ? "Nenhuma escala marcada. Monte a primeira: cada pessoa recebe um aviso e confirma pelo app." : "Nenhuma escala marcada na sua congregação."}</p>
       ) : (
         <ul className="escalas">
-          {dados.escalas.map((e) => (
+          {naTela.map((e) => (
             <li key={e.id} className="escala">
               <div className="escala-topo">
                 <div><h2>{e.titulo}</h2><p>{quando.format(new Date(e.inicio))}</p><p className="discreto miudo">{e.onde}</p></div>
@@ -97,6 +99,7 @@ export function TelaEscalas() {
           ))}
         </ul>
       )}
+      {verMais}
       <DiasEmQueNaoPosso escalas={dados?.escalas.filter((e) => e.pessoas.some((p) => p.usuario_id === eu && p.resposta !== "recusada")) ?? []} />
       {editando && dados && (
         <FormularioDaEscala {...editando} lugares={dados.lugares} aoFechar={() => setEditando(undefined)}

@@ -110,7 +110,7 @@ export function criarEscalas(db: Db, quem: { id: string; vinculo: Vinculo }) {
            FROM escalas e JOIN congregacoes c ON c.id = e.congregacao_id LEFT JOIN departamentos d ON d.id = e.departamento_id
           WHERE e.igreja_id = $1 AND ($2::boolean OR e.congregacao_id = $3)
             AND ${passadas ? `e.inicio <= ${AINDA_VALE}` : `e.inicio > ${AINDA_VALE}`}
-          ORDER BY e.inicio ${passadas ? "DESC LIMIT 60" : "LIMIT 200"}`,
+          ORDER BY e.inicio ${passadas ? "DESC LIMIT 60" : "LIMIT 500"}`,
         [igreja.id, pode.presidente, congregacao.id],
       );
       const pessoas = await db.query<PessoaEscalada & { escala_id: string }>(

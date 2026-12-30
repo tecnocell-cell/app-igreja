@@ -138,8 +138,7 @@ export function criarMural(db: Db, quem: { id: string; vinculo: Vinculo }) {
            LEFT JOIN usuarios u ON u.id = p.autor_id
           WHERE ${visivel} AND (p.tipo = 'aviso' OR (p.inicio > ${AINDA_VALE} AND ${SO_A_PROXIMA}))
             AND ($5::uuid IS NULL OR p.departamento_id = $5)
-          ORDER BY p.tipo = 'evento', p.inicio, p.fixado DESC, p.criado_em DESC
-          LIMIT 100`,
+          ORDER BY row_number() OVER (PARTITION BY p.tipo ORDER BY p.inicio, p.fixado DESC, p.criado_em DESC) LIMIT 200`,
         [...parametros, departamentoId ?? null],
       );
       return linhas.map(({ cn, dn, autor_id, autor, ...p }) => ({

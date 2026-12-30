@@ -13,7 +13,7 @@ const quantos = z.int().min(0).max(100_000);
 
 export const turma = z.strictObject({ congregacao_id: id, nome: nome(80, "Dê um nome à turma"), publico: linha(80), ativa: z.boolean().default(true), professores: z.array(id).max(20) });
 export const novosAlunos = z.strictObject({ alunos: z.array(z.strictObject({ usuario_id: id.nullable(), nome: linha(120) }).refine((a) => a.usuario_id || a.nome, "Escreva o nome do aluno")).min(1).max(200) });
-export const novaAula = z.strictObject({ data: diaPassado, licao: linha(160) });
+export const novaAula = z.strictObject({ id: id.optional(), data: diaPassado, licao: linha(160) });
 export const edicaoAula = z.strictObject({ data: diaPassado, licao: linha(160).unwrap(), visitantes: quantos, biblias: quantos, revistas: quantos, oferta: z.int().min(0).max(100_000_000) }).partial();
 export const periodo = z.object({ congregacao: id, de: dia, ate: dia });
 export const congregacao = z.object({ congregacao: id });

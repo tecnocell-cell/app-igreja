@@ -53,7 +53,7 @@ export function criarOracao(db: Db, quem: { id: string; vinculo: Vinculo }) {
                 EXISTS (SELECT 1 FROM pedidos_orando o WHERE o.pedido_id = p.id AND o.usuario_id = $2) AS eu_oro
            FROM pedidos_oracao p JOIN congregacoes c ON c.id = p.congregacao_id LEFT JOIN usuarios u ON u.id = p.autor_id
           WHERE ${visivel}
-          ORDER BY p.situacao = 'aberto' DESC, CASE WHEN p.situacao = 'aberto' THEN p.criado_em ELSE p.mudou_em END DESC LIMIT 300`,
+          ORDER BY p.situacao = 'aberto' DESC, CASE WHEN p.situacao = 'aberto' THEN p.criado_em ELSE p.mudou_em END DESC LIMIT 1000`,
         parametros,
       );
       return linhas.map(({ congregacao_id, celular, ...p }) => {

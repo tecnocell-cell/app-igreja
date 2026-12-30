@@ -74,9 +74,10 @@ export function criarEventos(db: Db, quem: { id: string; vinculo: Vinculo }) {
         WHERE p.tipo = 'evento' AND ($6::uuid IS NULL OR p.id = $6)
           AND ((${visivel}) OR EXISTS (SELECT 1 FROM inscricoes i WHERE i.publicacao_id = p.id AND i.usuario_id = $5))
           AND p.inicio > now() - interval '90 days' AND (p.serie IS NULL OR e.publicacao_id IS NOT NULL)
-        ORDER BY p.inicio LIMIT 300`,
+        ORDER BY p.inicio < now() - interval '1 day', abs(extract(epoch FROM p.inicio - now())) LIMIT 500`,
       [...parametros, quem.id, id],
     );
+    linhas.sort((a, b) => a.inicio.getTime() - b.inicio.getTime());
     return linhas.map(({ cn, dn, ...e }) => ({ ...e, onde: [dn, cn].filter(Boolean).join(" · ") || "Toda a igreja", cuido: podePublicar(e.congregacao_id, e.departamento_id) }));
   }
   async function exigirCuidado(id: string) {

@@ -32,7 +32,7 @@ export function criarDocumentos(db: Db, quem: { id: string; vinculo: Vinculo }) 
       const ids = congregacoes.map((c) => c.id);
       const documentos = await db.query(
         `SELECT ${CAMPOS} FROM documentos d LEFT JOIN usuarios u ON u.id = d.autor_id
-          WHERE d.igreja_id = $1 AND d.congregacao_id = ANY($2::uuid[]) ORDER BY d.ano DESC, d.numero DESC LIMIT 1000`,
+          WHERE d.igreja_id = $1 AND d.congregacao_id = ANY($2::uuid[]) ORDER BY d.ano DESC, d.numero DESC LIMIT 10000`,
         [igreja.id, ids],
       );
       // Quem assinou o último costuma assinar o próximo.
