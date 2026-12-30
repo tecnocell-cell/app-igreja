@@ -7,6 +7,7 @@ import { ErroHttp } from "./erros.js";
 import { tirarDosProximosEventos } from "./eventos.js";
 import { levarFamilia } from "./familias.js";
 import { temLancamentos } from "./financas.js";
+import { salvarFoto, VERSAO_DA_FOTO } from "./fotosDosMembros.js";
 import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 
 import { acesso, CARGOS, DE_CONGREGACAO, DE_DEPARTAMENTO, GERAIS, type Cargo, type Funcao, type FuncaoAtiva } from "./acessos.js";
@@ -145,6 +146,8 @@ export interface Pessoa {
   funcoes: { id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }[];
   /** null enquanto a pessoa não preencheu. */
   ficha: (DadosFicha & { atualizado_em: string }) | null;
+  /** Versão da foto; null quando não há. */
+  foto: string | null;
   saida_motivo: EdicaoPessoa["motivo_saida"] | null;
   saida_em: string | null;
   /** Usa a entrada em duas etapas. Só o pastor presidente fica sabendo. */
@@ -298,8 +301,9 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
                   'batismo', to_char(f.batismo, 'YYYY-MM-DD'), 'membresia', to_char(f.membresia, 'YYYY-MM-DD'),
                   'forma_recepcao', f.forma_recepcao, 'conversao', to_char(f.conversao, 'YYYY-MM-DD'),
                   'igreja_batismo', f.igreja_batismo, 'atualizado_em', f.atualizado_em) END AS ficha,
-                m.saida_motivo, to_char(m.saida_em, 'YYYY-MM-DD') AS saida_em
-           FROM membros m JOIN usuarios u ON u.id = m.usuario_id LEFT JOIN fichas f ON f.usuario_id = m.usuario_id WHERE ${filtro}
+                m.saida_motivo, to_char(m.saida_em, 'YYYY-MM-DD') AS saida_em, ${VERSAO_DA_FOTO} AS foto
+           FROM membros m JOIN usuarios u ON u.id = m.usuario_id LEFT JOIN fichas f ON f.usuario_id = m.usuario_id
+           LEFT JOIN fotos_membros foto ON foto.usuario_id = m.usuario_id WHERE ${filtro}
           ORDER BY m.situacao = 'pendente' DESC, coalesce(nullif(u.nome, ''), u.email)`,
         parametros,
       );
@@ -468,6 +472,22 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         const mudou = await corrigir(tx, id, dados);
         if (!mudou) throw new ErroHttp(409, "A pessoa ainda não preencheu a ficha.");
         if (mudou.length) await registrar(tx, "ficha", id, { campos: mudou });
+      });
+    },
+    /** A foto é vista por quem cuida do cadastro da pessoa, e por ela mesma. */
+    async podeVerFoto(id: string) {
+      const alvo = id === quem.id ? undefined : await alvoDe(db, id);
+      if (id !== quem.id && (!alvo || !pode.cuidaCadastro(alvo.congregacao_id))) throw naoAchou("Pessoa");
+    },
+    async mudarFoto(id: string, base64: string | null) {
+      if (id === quem.id) return salvarFoto(db, id, base64);
+      return db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Pessoa");
+        if (alvo.protegido && !pode.presidente) throw new ErroHttp(403, "A foto de quem dirige só a própria pessoa ou o pastor presidente muda.");
+        const nova = await salvarFoto(tx, id, base64);
+        await registrar(tx, base64 ? "foto" : "foto_tirada", id);
+        return nova;
       });
     },
 

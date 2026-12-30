@@ -10,6 +10,7 @@ import {
 import { Secao, Topo } from "./Casca";
 import { Dialogo } from "./componentes";
 import { copiar, soNaRede } from "./copiar";
+import { enderecoDaFoto, FotoNoCadastro, Retrato } from "./FotoDoMembro";
 import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
 import { dinheiro, nomeDoMes } from "./Financas";
 import { useConta } from "./Conta";
@@ -343,7 +344,7 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
               const funcoes = p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false));
               return (
                 <tr key={p.id}>
-                  <td><strong>{p.nome || p.email}</strong></td>
+                  <td><span className="nome-com-foto"><Retrato src={enderecoDaFoto(p)} nome={p.nome || p.email} /><strong>{p.nome || p.email}</strong></span></td>
                   <td>{[p.cargo, ...funcoes].join(" · ")}</td>
                   {congregacoes.length > 1 && <td>{nomeDaCongregacao(igreja, p.congregacao_id)}</td>}
                   <td>
@@ -637,6 +638,7 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
       <h2>{pessoa.nome || pessoa.email}</h2>
       <p className="discreto">{pessoa.email}</p>
       {erro && <p className="aviso" role="alert">{erro}</p>}
+      <FotoNoCadastro src={enderecoDaFoto(pessoa)} nome={pessoa.nome || pessoa.email} aoMudar={(propria || mudaCadastro) && pessoa.situacao !== "desativado" ? async (dados) => { await api.mudarFoto(pessoa.id, dados); recarregar(); } : undefined} deOutro={!propria} />
       <FichaDaPessoa pessoa={pessoa} podeCorrigir={mudaCadastro} recarregar={recarregar} />
       {pessoa.situacao !== "desativado" && (
         <div className="pessoas-acoes">
@@ -920,6 +922,8 @@ function Historico({ igreja }: { igreja: Igreja }) {
         if (d.para === "desativado") return `encerrou a membresia de ${quem} (${MOTIVOS_DE_SAIDA[d.motivo as MotivoSaida]?.toLowerCase() ?? "sem motivo"})`;
         if (d.para === "ativo") return d.de === "pendente" ? `aprovou a entrada de ${quem}` : d.de === "desativado" ? `reativou a membresia de ${quem}` : `devolveu o acesso de ${quem}`;
         return `suspendeu ${quem}`;
+      case "foto": return `colocou a foto de ${quem}`;
+      case "foto_tirada": return `tirou a foto de ${quem}`;
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
       case "link_de_senha": return `gerou um link de senha nova para ${quem}`;
       case "senha_pelo_link": return "criou uma senha nova pelo link";

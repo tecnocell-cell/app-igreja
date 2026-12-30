@@ -18,6 +18,7 @@ import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { acessoDe } from "./acessos.js";
 import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
+import { lerFoto, salvarFoto, versaoDaFoto } from "./fotosDosMembros.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
 import { criarFinancas } from "./financas.js";
@@ -395,7 +396,18 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.get("/conta/ficha", async (_req, res) => {
     const { igreja } = vinculoDaConta(res);
     const termo = await termoDe(db, igreja.id);
-    res.json({ ficha: await lerFicha(db, contaDe(res).id), termo: termo.texto, termo_em: termo.em, email: contaDe(res).email });
+    res.json({ ficha: await lerFicha(db, contaDe(res).id), termo: termo.texto, termo_em: termo.em, email: contaDe(res).email, foto: await versaoDaFoto(db, contaDe(res).id) });
+  });
+  /** Só quem pode ver chega aqui; o navegador pergunta de novo a cada vez, para valer se o acesso mudar. */
+  const enviarFoto = async (res: Response, id: string) => {
+    const foto = await lerFoto(db, id);
+    if (!foto) throw new ErroHttp(404, "Sem foto.");
+    res.set({ "Content-Type": foto.tipo, "Cache-Control": "private, no-cache" }).send(foto.dados);
+  };
+  api.get("/conta/foto", async (_req, res) => enviarFoto(res, contaDe(res).id));
+  api.put("/conta/foto", async (req, res) => {
+    if (vinculoDaConta(res).situacao === "desativado") throw new ErroHttp(403, "A sua membresia foi encerrada.");
+    res.json(await salvarFoto(db, contaDe(res).id, esquemas.logo.parse(req.body).dados));
   });
   api.put("/conta/ficha", async (req, res) => {
     const vinculo = vinculoDaConta(res);
@@ -426,6 +438,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         funcoes: vinculo.funcoes.map((f) => ({ funcao: f.funcao, congregacao: f.congregacao?.nome ?? null, departamento: f.departamento?.nome ?? null })),
         departamentos: vinculo.departamentos.map((d) => d.nome),
         ficha: await lerFicha(db, id),
+        foto: await lerFoto(db, id).then((f) => f && `data:${f.tipo};base64,${f.dados.toString("base64")}`) ?? null,
         publicacoes,
         contribuicoes: await financasDe(res).todasAsMinhasContribuicoes(),
         pedidos_de_oracao: await db.query("SELECT texto, quem_ve, anonimo, situacao, testemunho, criado_em FROM pedidos_oracao WHERE autor_id = $1 ORDER BY criado_em", [id]),
@@ -878,6 +891,14 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.put("/pessoas/:id/ficha", async (req, res) => {
     await igrejaDe(res).editarFicha(esquemas.id.parse(req.params.id), esquemas.fichaDeOutro.parse(req.body));
     res.status(204).end();
+  });
+  api.get("/pessoas/:id/foto", async (req, res) => {
+    const id = esquemas.id.parse(req.params.id);
+    await igrejaDe(res).podeVerFoto(id);
+    await enviarFoto(res, id);
+  });
+  api.put("/pessoas/:id/foto", async (req, res) => {
+    res.json(await igrejaDe(res).mudarFoto(esquemas.id.parse(req.params.id), esquemas.logo.parse(req.body).dados));
   });
   api.post("/pessoas/:id/link-de-senha", async (req, res) => {
     res.status(201).json(await igrejaDe(res).linkDeSenha(esquemas.id.parse(req.params.id), donoDoPulpito));

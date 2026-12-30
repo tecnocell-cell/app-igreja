@@ -216,3 +216,35 @@ test("o cadastro leva a conta e a ficha juntas; sem a ficha certa, a conta não 
   assert.deepEqual([minha.nascimento, minha.batismo, minha.igreja_batismo], ["1990-05-10", "2010-01-02", "Outra igreja"]);
   assert.equal((await chamar("GET", "/mural", undefined, r.cookie)).status, 403);
 });
+
+test("a foto é vista só por quem cuida do cadastro e pela própria pessoa, e some com a conta", async () => {
+  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from("foto")]).toString("base64");
+  const rota = `/pessoas/${id.membroVila}/foto`;
+  assert.equal((await de("membroVila")("PUT", "/conta/foto", { dados: Buffer.from("<svg/>").toString("base64") })).status, 400, "só imagem de verdade");
+  assert.equal((await de("membroVila")("GET", "/conta/ficha")).corpo.foto, null);
+  const { foto } = (await de("membroVila")("PUT", "/conta/foto", { dados: png })).corpo;
+  assert.ok(foto);
+  assert.equal((await de("membroVila")("GET", "/conta/ficha")).corpo.foto, foto);
+  assert.match((await de("membroVila")("GET", "/conta/dados")).corpo.foto, /^data:image\/png;base64,/);
+  for (const [quem, status] of [["membroVila", 200], ["secVila", 200], ["presidente", 200], ["tesGeral", 404], ["liderVila", 404]] as const) {
+    assert.equal((await de(quem)("GET", rota)).status, status, quem);
+  }
+  assert.equal((await chamar("GET", rota, undefined, "")).status, 401);
+  assert.equal((await de("presidente")("GET", rota)).r.headers.get("cache-control"), "private, no-cache");
+  assert.equal((await de("secVila")("GET", "/pessoas")).corpo.find((p: { id: string }) => p.id === id.membroVila).foto, foto);
+
+  assert.equal((await de("tesGeral")("PUT", rota, { dados: null })).status, 404);
+  assert.equal((await de("secVila")("PUT", `/pessoas/${id.dirVila}/foto`, { dados: png })).status, 403, "a de quem dirige, não");
+  const nova = (await de("secVila")("PUT", rota, { dados: png })).corpo.foto;
+  assert.notEqual(nova, foto, "o endereço muda");
+
+  // A carteirinha usa a foto do cadastro.
+  const emitida = await de("secVila")("POST", "/documentos", { congregacao_id: vila, tipo: "carteirinha", data: "2026-12-30", validade: null, cidade: "Cidade", assinaturas: [{ nome: "Pastor", cargo: "" }], itens: [{ usuario_id: id.membroVila, nome: "Membro", titulo: "Carteira de membro" }] });
+  assert.equal((await de("secVila")("GET", `/documentos/folhas?ids=${emitida.corpo.ids}`)).corpo[0].foto, nova);
+
+  assert.deepEqual((await de("secVila")("PUT", rota, { dados: null })).corpo, { foto: null });
+  assert.equal((await de("secVila")("GET", rota)).status, 404);
+  await de("membroVila")("PUT", "/conta/foto", { dados: png });
+  assert.equal((await de("membroVila")("DELETE", "/conta", { senha: "12345678" })).status, 204);
+  assert.equal((await db.query("SELECT 1 FROM fotos_membros")).length, 0);
+});

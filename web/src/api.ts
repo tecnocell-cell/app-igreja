@@ -404,6 +404,8 @@ export interface MinhaFicha {
   ficha: (DadosFicha & { termo_aceito_em: string; atualizado_em: string }) | null;
   termo: string;
   email: string;
+  /** Versão da foto; null quando não há. */
+  foto: string | null;
 }
 export interface FuncaoAtiva {
   id: string;
@@ -451,6 +453,8 @@ export interface Pessoa {
   funcoes: { id: string; funcao: Funcao; congregacao_id: string | null; departamento_id: string | null }[];
   /** null enquanto a pessoa não preencheu. */
   ficha: (DadosFicha & { atualizado_em: string }) | null;
+  /** Versão da foto; null quando não há. */
+  foto: string | null;
   saida_motivo: MotivoSaida | null;
   saida_em: string | null;
   /** Só vem para o pastor presidente. */
@@ -557,7 +561,7 @@ export interface ItemDoDocumento {
   campos: { rotulo: string; valor: string }[];
 }
 export interface DocumentoNaLista { id: string; tipo: TipoDeDocumento; ano: number; numero: number; nome: string; congregacao_id: string; data: string; validade: string | null; cancelado_em: string | null; motivo: string; autor: string | null }
-export interface Folha extends DocumentoNaLista { congregacao: string; conteudo: Omit<ItemDoDocumento, "usuario_id" | "nome"> & { cidade: string; assinaturas: Assinatura[] } }
+export interface Folha extends DocumentoNaLista { usuario_id: string | null; /** Versão da foto do cadastro. */ foto: string | null; congregacao: string; conteudo: Omit<ItemDoDocumento, "usuario_id" | "nome"> & { cidade: string; assinaturas: Assinatura[] } }
 export interface NovosDocumentos { congregacao_id: string; tipo: TipoDeDocumento; data: string; validade: string | null; cidade: string; assinaturas: Assinatura[]; itens: ItemDoDocumento[] }
 
 export interface RegrasDeInscricao { vagas: number | null; ate: string | null; /** Em centavos. */ valor: number | null; no_site: boolean; encerrada: boolean }
@@ -994,6 +998,9 @@ export const api = {
   minhaFicha: () => chamar<MinhaFicha>("GET", "/conta/ficha"),
   salvarMinhaFicha: (ficha: DadosFicha) => chamar<void>("PUT", "/conta/ficha", { ...ficha, termo: true }),
   excluirConta: (senha: string) => chamar<void>("DELETE", "/conta", { senha }),
+  /** Em base64, sem o "data:" do começo; null tira a foto. */
+  mudarMinhaFoto: (dados: string | null) => chamar<{ foto: string | null }>("PUT", "/conta/foto", { dados }),
+  mudarFoto: (id: string, dados: string | null) => chamar<{ foto: string | null }>("PUT", `/pessoas/${id}/foto`, { dados }),
   corrigirFicha: (id: string, ficha: DadosFicha) => chamar<void>("PUT", `/pessoas/${id}/ficha`, ficha),
   salvarTermo: (texto: string) => chamar<void>("PUT", "/igreja/termo", { texto }),
   nomear: (id: string, funcao: NovaFuncao) => chamar<void>("POST", `/pessoas/${id}/funcoes`, funcao),

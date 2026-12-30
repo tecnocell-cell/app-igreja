@@ -4,6 +4,7 @@ import type { Db } from "./db.js";
 import { ErroHttp } from "./erros.js";
 import type { novosDocumentos } from "./esquemasSecretaria.js";
 import type { Vinculo } from "./igrejas.js";
+import { VERSAO_DA_FOTO } from "./fotosDosMembros.js";
 import { exigirLugar, lugaresDe } from "./lugares.js";
 
 type Novos = z.output<typeof novosDocumentos>;
@@ -47,7 +48,9 @@ export function criarDocumentos(db: Db, quem: { id: string; vinculo: Vinculo }) 
     async folhas(ids: string[]) {
       const lugares = (await minhas()).map((c) => c.id);
       const folhas = await db.query<{ id: string }>(
-        `SELECT ${CAMPOS}, c.nome AS congregacao, d.conteudo FROM documentos d JOIN congregacoes c ON c.id = d.congregacao_id LEFT JOIN usuarios u ON u.id = d.autor_id
+        `SELECT ${CAMPOS}, c.nome AS congregacao, d.conteudo, d.usuario_id, ${VERSAO_DA_FOTO} AS foto
+           FROM documentos d JOIN congregacoes c ON c.id = d.congregacao_id LEFT JOIN usuarios u ON u.id = d.autor_id
+           LEFT JOIN fotos_membros foto ON foto.usuario_id = d.usuario_id
           WHERE d.igreja_id = $1 AND d.congregacao_id = ANY($2::uuid[]) AND d.id = ANY($3::uuid[]) ORDER BY d.ano, d.numero`,
         [igreja.id, lugares, ids],
       );

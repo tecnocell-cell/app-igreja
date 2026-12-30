@@ -5,6 +5,7 @@ import { Secao, Topo } from "./Casca";
 import { Dialogo, Icone } from "./componentes";
 import { useConta, useEnvio } from "./Conta";
 import { Carteirinha, FolhaDoDocumento, papelDaIgreja, type FolhaParaVer } from "./FolhaDoDocumento";
+import { enderecoDaFoto, EscolherFoto } from "./FotoDoMembro";
 import { ehCertificado, emGrupos, emNumeros, modelo, VERSICULOS, type DadosDoModelo } from "./modelosDeDocumento";
 import { hoje, useDados } from "./useDados";
 
@@ -108,7 +109,7 @@ export function TelaNovoDocumento({ tipo }: { tipo: string }) {
 }
 
 /** Alguém que pode receber o documento, com o que o cadastro sabe. */
-interface Candidato { chave: string; usuario_id: string | null; nome: string; dados: Partial<DadosDoModelo> }
+interface Candidato { chave: string; usuario_id: string | null; nome: string; foto?: string | null; dados: Partial<DadosDoModelo> }
 interface Escolhido extends Candidato { /** O que foi escrito à mão por cima do modelo. */ mudado: Partial<Pick<ItemDoDocumento, "titulo" | "texto">> }
 let escritos = 0;
 
@@ -122,7 +123,7 @@ export function candidatosDe(tipo: TipoDeDocumento, congregacao: string, { pesso
   }
   return pessoas
     .filter((p) => p.congregacao_id === congregacao && p.situacao !== "pendente" && p.situacao !== "desativado")
-    .map((p) => ({ chave: p.id, usuario_id: p.id, nome: p.ficha?.nome_completo || p.nome || p.email, dados: { cargo: p.cargo, nascimento: p.ficha?.nascimento ?? "", batismo: p.ficha?.batismo ?? "", desde: p.ficha?.membresia ?? "" } }))
+    .map((p) => ({ chave: p.id, usuario_id: p.id, foto: p.foto, nome: p.ficha?.nome_completo || p.nome || p.email, dados: { cargo: p.cargo, nascimento: p.ficha?.nascimento ?? "", batismo: p.ficha?.batismo ?? "", desde: p.ficha?.membresia ?? "" } }))
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
 
@@ -165,6 +166,7 @@ function Emissao({ tipo, dados }: { tipo: TipoDeDocumento; dados: ParaEmitir }) 
   const juntar = (novos: Candidato[]) => { setEscolhidos((l) => [...l, ...novos.map((c) => ({ ...c, mudado: {} }))].slice(0, 80)); setVendo(escolhidos.length); setBusca(""); };
   const doAtual = atual && item(atual);
   const folha: FolhaParaVer | undefined = doAtual && { tipo, nome: doAtual.nome, data, validade: validade || null, congregacao: nomeDaCongregacao, conteudo: { ...doAtual, cidade: cidade || "Cidade", assinaturas }, cancelado_em: null, numero: null, ano: Number(data.slice(0, 4)) };
+  const semFoto = tipo === "carteirinha" ? escolhidos.filter((e) => e.usuario_id && !e.foto) : [];
   const campoDeData = (chave: "nascimento" | "batismo" | "desde", rotulo: string) => (
     <div><label htmlFor={`${id}${chave}`}>{rotulo}</label><input id={`${id}${chave}`} type="date" value={atual!.dados[chave] ?? ""} onChange={(e) => mudarAtual({ dados: { ...atual!.dados, [chave]: e.target.value } })} /></div>
   );
@@ -214,6 +216,10 @@ function Emissao({ tipo, dados }: { tipo: TipoDeDocumento; dados: ParaEmitir }) 
               {(tipo === "recomendacao" || tipo === "mudanca") && <div><label htmlFor={`${id}d`}>Igreja de destino</label><input id={`${id}d`} maxLength={120} autoComplete="off" placeholder="Se já souber" value={destino} onChange={(e) => setDestino(e.target.value)} /></div>}
               {tipo === "carteirinha" && <div><label htmlFor={`${id}g`}>Cargo</label><input id={`${id}g`} maxLength={80} autoComplete="off" value={atual.dados.cargo ?? ""} onChange={(e) => mudarAtual({ dados: { ...atual.dados, cargo: e.target.value } })} /></div>}
             </div>
+            {tipo === "carteirinha" && (atual.usuario_id
+              ? <div className="pessoas-acoes"><EscolherFoto deOutro rotulo={atual.foto ? "Trocar a foto" : "Colocar a foto"} principal={!atual.foto} aoEscolher={async (d) => { const { foto } = await api.mudarFoto(atual.usuario_id!, d); mudarAtual({ foto }); }} /></div>
+              : <p className="discreto">Quem não tem cadastro recebe a foto na próxima tela.</p>)}
+            {semFoto.length > 0 && <p className="aviso">{semFoto.length === 1 ? `Falta a foto de ${semFoto[0]!.nome}.` : `Faltam ${semFoto.length} fotos: ${semFoto.slice(0, 6).map((e) => e.nome).join(", ")}${semFoto.length > 6 ? "…" : "."}`}</p>}
             {tipo === "apresentacao" && <div><label htmlFor={`${id}p`}>Pais ou responsáveis</label><input id={`${id}p`} maxLength={250} autoComplete="off" value={atual.dados.pais ?? ""} onChange={(e) => mudarAtual({ dados: { ...atual.dados, pais: e.target.value } })} /></div>}
             {tipo !== "carteirinha" && (
               <div>
@@ -244,10 +250,10 @@ function Emissao({ tipo, dados }: { tipo: TipoDeDocumento; dados: ParaEmitir }) 
         </Secao>
         {erro && <p className="aviso" role="alert">{erro}</p>}
         <div className="dialogo-acoes inicio"><button className="botao principal" disabled={enviando || !escolhidos.length || !cabe}>{enviando ? "Emitindo…" : escolhidos.length > 1 ? `Emitir ${escolhidos.length} documentos` : "Emitir documento"}</button></div>
-        <p className="discreto">Ao emitir, o documento ganha um número e fica guardado. {tipo === "carteirinha" ? "As fotos entram na próxima tela." : "A próxima tela já é a de imprimir."}</p>
+        <p className="discreto">Ao emitir, o documento ganha um número e fica guardado. {tipo === "carteirinha" ? "A próxima tela já é a de imprimir." : "A próxima tela já é a de imprimir."}</p>
       </div>
       <aside className="emissao-previa" aria-label="Como vai ficar">
-        {folha ? <div className="d-tela">{tipo === "carteirinha" ? <Carteirinha f={folha} papel={papel} /> : <FolhaDoDocumento f={folha} papel={papel} aoMedir={setCabe} />}</div> : <p className="discreto">Escolha uma pessoa para ver como vai ficar.</p>}
+        {folha ? <div className="d-tela">{tipo === "carteirinha" ? <Carteirinha f={folha} papel={papel} foto={atual?.usuario_id ? enderecoDaFoto({ id: atual.usuario_id, foto: atual.foto ?? null }) : null} /> : <FolhaDoDocumento f={folha} papel={papel} aoMedir={setCabe} />}</div> : <p className="discreto">Escolha uma pessoa para ver como vai ficar.</p>}
       </aside>
     </form>
   );
@@ -261,9 +267,10 @@ export function TelaFolhas() {
     const [folhas, igreja, site] = await Promise.all([api.folhas(ids, signal), api.igreja(signal), api.site(signal).catch(() => undefined)]);
     return { folhas, papel: papelDaIgreja(site?.nome || igreja.igreja.nome, site) };
   }, [ids]);
-  const { dados, erro } = useDados(buscar);
+  const { dados, erro, recarregar } = useDados(buscar);
   const [fotos, setFotos] = useState<Record<string, string>>({});
   const folhas: Folha[] = dados?.folhas ?? [];
+  const fotoDe = (f: Folha) => fotos[f.id] ?? (f.usuario_id ? enderecoDaFoto({ id: f.usuario_id, foto: f.foto }) : null);
   const cartoes = folhas.filter((f) => f.tipo === "carteirinha");
   const outras = folhas.filter((f) => f.tipo !== "carteirinha");
   const deitada = outras.length > 0 && outras.every((f) => ehCertificado(f.tipo));
@@ -285,13 +292,13 @@ export function TelaFolhas() {
         {!dados && !erro && <p className="discreto">Carregando…</p>}
         {cartoes.length > 0 && (
           <Secao titulo="Fotos">
-            <p className="discreto">A foto é usada só agora, neste aparelho: não vai para o servidor nem fica guardada. Sem foto, sobra o espaço para colar uma.</p>
-            <ul className="fotos-cartao">{cartoes.map((f) => <li key={f.id}><label className="botao">{fotos[f.id] ? "Trocar a foto" : "Escolher a foto"}: {f.nome}<input type="file" accept="image/*" className="so-leitor" onChange={(e) => { const arquivo = e.target.files?.[0]; if (arquivo) setFotos((x) => { if (x[f.id]) URL.revokeObjectURL(x[f.id]!); return { ...x, [f.id]: URL.createObjectURL(arquivo) }; }); }} /></label></li>)}</ul>
+            {cartoes.some((f) => !f.usuario_id) && <p className="discreto">A foto de quem não tem cadastro vale só para esta impressão: não fica guardada.</p>}
+            <ul className="fotos-cartao">{cartoes.map((f) => <li key={f.id}><EscolherFoto deOutro rotulo={`${fotoDe(f) ? "Trocar" : "Colocar"}: ${f.nome}`} principal={!fotoDe(f)} aoEscolher={async (d) => { if (f.usuario_id) { await api.mudarFoto(f.usuario_id, d); recarregar(); } else setFotos((x) => ({ ...x, [f.id]: `data:image/jpeg;base64,${d}` })); }} /></li>)}</ul>
           </Secao>
         )}
         {folhas.length > 0 && <p className="discreto">{cartoes.length ? "Imprima em papel grosso, em tamanho real (100%). Recorte cada cartão pela linha de fora e dobre no meio." : `Imprima em papel A4${deitada ? ", deitado" : ""}. Se a cor não sair, ligue “gráficos de segundo plano” na janela de impressão.`}</p>}
       </div>
-      {dados && emGrupos(cartoes, 5).map((grupo, i) => <div key={i} className="d-tela d-cartela">{grupo.map((f) => <Carteirinha key={f.id} f={f} papel={dados.papel} foto={fotos[f.id]} />)}</div>)}
+      {dados && emGrupos(cartoes, 5).map((grupo, i) => <div key={i} className="d-tela d-cartela">{grupo.map((f) => <Carteirinha key={f.id} f={f} papel={dados.papel} foto={fotoDe(f)} />)}</div>)}
       {dados && outras.map((f) => <div key={f.id} className="d-tela"><FolhaDoDocumento f={f} papel={dados.papel} /></div>)}
     </main>
   );

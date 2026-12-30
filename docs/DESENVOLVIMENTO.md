@@ -620,9 +620,12 @@ não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apa
   congregação quando o último cadastrado muda, e é apagada quando não sobra ninguém com cadastro (o nome da criança não fica).
 - **Documentos** (`web/src/Documentos.tsx`, `FolhaDoDocumento.tsx`): os textos prontos estão em `modelosDeDocumento.ts` e podem ser
   mudados antes de emitir. O servidor guarda o que saiu impresso e dá o número (`documentos_numeros`), que nunca se repete no ano.
-  Um documento errado é cancelado, não apagado. A foto da carteirinha é escolhida na hora de imprimir e nunca sai do aparelho.
+  Um documento errado é cancelado, não apagado. A carteirinha usa a foto do cadastro.
   As medidas da folha são em `cqw` (largura do papel): a prévia e a impressão são o mesmo desenho. Os versículos são comparados
   com a Bíblia do app em `web/test/secretaria.test.ts`.
+- **Foto do membro** (`fotosDosMembros.ts`, `FotoDoMembro.tsx`): recortada em 3 por 4 e reduzida no aparelho, fica em `fotos_membros` e
+  some com a conta. Só a própria pessoa e quem cuida do cadastro dela veem; o endereço não fica guardado no app sem internet.
+  Quem não tem cadastro recebe a foto na hora de imprimir, e ela não é guardada.
 - **Eventos** (`web/src/Eventos.tsx`): o evento é uma publicação do mural com uma linha em `eventos_inscricao`. As vagas contam pessoas,
   não inscrições. Quando alguém desiste, quem está na espera entra sozinho (`chamarDaEspera`) e é avisado; o lembrete sai um dia antes.
   Com `no_site`, a página pública é `/site/eventos/<id>`: ela não mostra quem se inscreveu nem quantos são.

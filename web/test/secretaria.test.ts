@@ -7,6 +7,7 @@ import { inscricaoDoEvento } from "../../api/src/esquemas";
 import { escreverRegras, lerRegras, regrasEmBranco } from "../src/CamposDaInscricao";
 import { candidatosDe } from "../src/Documentos";
 import { lotacao, recebendo } from "../src/Eventos";
+import { recortar } from "../src/FotoDoMembro";
 import { idade, idadeEmTexto, nomeDaFamilia } from "../src/Familias";
 import { emGrupos, modelo, porExtenso, VERSICULOS, type DadosDoModelo } from "../src/modelosDeDocumento";
 
@@ -75,4 +76,16 @@ test("o que se diz do evento segue as vagas e o prazo", () => {
   assert.equal(recebendo({ encerrada: false, ate: null, inicio: em(2) }, agora), true);
   assert.equal(recebendo({ encerrada: false, ate: em(-1), inicio: em(2) }, agora), false);
   assert.equal(recebendo({ encerrada: true, ate: null, inicio: em(2) }, agora), false);
+});
+
+test("o recorte da foto é sempre 3 por 4 e nunca sai da imagem", () => {
+  for (const [l, a] of [[4000, 3000], [3000, 4000], [500, 500], [90, 1000]] as const) {
+    for (const zoom of [1, 2.5, 4]) {
+      for (const [x, y] of [[0.5, 0.45], [0, 0], [1, 1], [-3, 9]] as const) {
+        const r = recortar(l, a, { zoom, x, y });
+        assert.ok(Math.abs(r.w / r.h - 0.75) < 1e-9);
+        assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= l + 1e-6 && r.y + r.h <= a + 1e-6, `${l}x${a} ${zoom} ${x},${y}`);
+      }
+    }
+  }
 });

@@ -4,6 +4,7 @@ import {
 } from "./api";
 import { Dialogo } from "./componentes";
 import { useConta } from "./Conta";
+import { FotoNoCadastro } from "./FotoDoMembro";
 import { Marca } from "./Site";
 
 const UFS = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN",
@@ -305,6 +306,7 @@ export function JanelaMinhaFicha({ aoFechar }: { aoFechar: () => void }) {
       <h2>Minha ficha</h2>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {salvo && <p role="status">Ficha salva.</p>}
+      {dados && <FotoNoCadastro src={dados.foto && `/api/conta/foto?v=${dados.foto}`} nome={dados.ficha?.nome_completo ?? conta.nome} aoMudar={async (nova) => { const { foto } = await api.mudarMinhaFoto(nova); setDados((d) => d && { ...d, foto }); }} />}
       {dados && falta && <Termo texto={dados.termo} />}
       {dados && (
         <FormularioFicha

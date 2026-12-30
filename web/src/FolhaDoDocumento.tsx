@@ -56,8 +56,14 @@ export function FolhaDoDocumento({ f, papel, aoMedir }: { f: FolhaParaVer; papel
   );
 }
 
+/** Se a foto não abrir, sobra o espaço para colar uma. */
+function FotoOuEspaco({ src }: { src: string }) {
+  const [falhou, setFalhou] = useState(false);
+  return falhou ? <span>Foto 3x4</span> : <img src={src} alt="" onError={() => setFalhou(true)} />;
+}
+
 /** Frente e verso lado a lado, no tamanho de um cartão: é só recortar e dobrar no meio. */
-export function Carteirinha({ f, papel, foto }: { f: FolhaParaVer; papel: Papel; foto?: string }) {
+export function Carteirinha({ f, papel, foto }: { f: FolhaParaVer; papel: Papel; foto?: string | null }) {
   const { conteudo: c } = f;
   const quem = c.assinaturas[0];
   return (
@@ -65,7 +71,7 @@ export function Carteirinha({ f, papel, foto }: { f: FolhaParaVer; papel: Papel;
       <div className="d-frente">
         <header><Logo papel={papel} /><p>{papel.igreja}</p></header>
         <div>
-          <div className="d-foto">{foto ? <img src={foto} alt="" /> : <span>Foto</span>}</div>
+          <div className="d-foto">{foto ? <FotoOuEspaco key={foto} src={foto} /> : <span>Foto 3x4</span>}</div>
           <div><p className="d-rotulo">{c.titulo}</p><p className="d-cartao-nome">{f.nome}</p><p className="d-rotulo">Nº {numeroDe(f)}</p></div>
         </div>
       </div>
