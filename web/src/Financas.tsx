@@ -487,11 +487,11 @@ export function useEnvio(aoFechar: () => void) {
 /** A menor data aceita: o dia seguinte ao último mês fechado. */
 export const primeiroDiaAberto = (fechadoAte: string | null) => (fechadoAte ? `${outroMes(fechadoAte, 1)}-01` : "2000-01-01");
 
-export function CampoValor({ id, valor, aoMudar }: { id: string; valor: string; aoMudar: (v: string) => void }) {
+export function CampoValor({ id, valor, aoMudar, livre = false }: { id: string; valor: string; livre?: boolean; aoMudar: (v: string) => void }) {
   return (
     <div className="campo-valor">
       <span aria-hidden="true">R$</span>
-      <input id={id} inputMode="decimal" value={valor} onChange={(e) => aoMudar(digitandoValor(e.target.value))} placeholder="0,00" required autoComplete="off" />
+      <input id={id} inputMode="decimal" value={valor} onChange={(e) => aoMudar(digitandoValor(e.target.value))} placeholder="0,00" required={!livre} autoComplete="off" />
     </div>
   );
 }

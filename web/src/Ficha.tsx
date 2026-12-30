@@ -25,16 +25,18 @@ export const formatarCep = (v: string) => {
 };
 /** "Praça da Sé, 1, ap. 2 · Sé · São Paulo/SP · 01001-000" */
 export const enderecoEmLinha = (f: DadosFicha) =>
-  [[f.logradouro, f.numero, f.complemento].filter(Boolean).join(", "), f.bairro, `${f.cidade}/${f.uf}`, formatarCep(f.cep)].join(" · ");
+  [[f.logradouro, f.numero, f.complemento].filter(Boolean).join(", "), f.bairro, [f.cidade, f.uf].filter(Boolean).join("/"), formatarCep(f.cep)].filter(Boolean).join(" · ");
 
-const VAZIA: DadosFicha = {
+export const VAZIA: DadosFicha = {
   nome_completo: "", celular: "", cep: "", logradouro: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "",
   nascimento: null, estado_civil: null, batismo: null, membresia: null, forma_recepcao: null, conversao: null, igreja_batismo: "",
 };
 
 /** Os campos da ficha. A própria pessoa e a secretaria usam o mesmo formulário. */
-export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, aoSalvar, rotulo = "Salvar" }: {
+export function FormularioFicha({ inicial, livre = false, email, antes, espera, termo, rodape, aoSalvar, rotulo = "Salvar" }: {
   inicial: Partial<DadosFicha> | null;
+  /** Cadastro de quem não usa o app: só o nome é obrigatório. */
+  livre?: boolean;
   /** Só para mostrar: o e-mail é o login e não muda aqui. */
   email?: string;
   /** Campos que vêm antes, no mesmo formulário (a conta, no cadastro). */
@@ -100,7 +102,7 @@ export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, 
               id={`${id}-celular`}
               value={f.celular}
               onChange={(e) => campo("celular")(formatarCelular(e.target.value))}
-              required
+              required={!livre}
               inputMode="tel"
               autoComplete="tel-national"
               placeholder="(11) 98765-4321"
@@ -116,7 +118,7 @@ export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, 
       </fieldset>
 
       <fieldset>
-        <legend>Endereço</legend>
+        <legend>Endereço{livre && <span className="discreto"> (preencha o que souber)</span>}</legend>
         <div className="ficha-linha">
           <div>
             <label htmlFor={`${id}-cep`}>CEP</label>
@@ -124,7 +126,7 @@ export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, 
               id={`${id}-cep`}
               value={f.cep}
               onChange={(e) => campo("cep")(formatarCep(e.target.value))}
-              required
+              required={!livre}
               inputMode="numeric"
               autoComplete="postal-code"
               placeholder="00000-000"
@@ -132,13 +134,13 @@ export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, 
           </div>
           <div>
             <label htmlFor={`${id}-logradouro`}>Rua, avenida</label>
-            <input {...texto("logradouro")} required maxLength={150} autoComplete="address-line1" />
+            <input {...texto("logradouro")} required={!livre} maxLength={150} autoComplete="address-line1" />
           </div>
         </div>
         <div className="ficha-linha">
           <div>
             <label htmlFor={`${id}-numero`}>Número</label>
-            <input {...texto("numero")} required maxLength={20} placeholder="ou s/n" />
+            <input {...texto("numero")} required={!livre} maxLength={20} placeholder="ou s/n" />
           </div>
           <div>
             <label htmlFor={`${id}-complemento`}>Complemento</label>
@@ -147,16 +149,16 @@ export function FormularioFicha({ inicial, email, antes, espera, termo, rodape, 
         </div>
         <div>
           <label htmlFor={`${id}-bairro`}>Bairro</label>
-          <input {...texto("bairro")} required maxLength={80} />
+          <input {...texto("bairro")} required={!livre} maxLength={80} />
         </div>
         <div className="ficha-linha cidade">
           <div>
             <label htmlFor={`${id}-cidade`}>Cidade</label>
-            <input {...texto("cidade")} required maxLength={80} autoComplete="address-level2" />
+            <input {...texto("cidade")} required={!livre} maxLength={80} autoComplete="address-level2" />
           </div>
           <div>
             <label htmlFor={`${id}-uf`}>Estado</label>
-            <select id={`${id}-uf`} value={f.uf} onChange={(e) => campo("uf")(e.target.value)} required>
+            <select id={`${id}-uf`} value={f.uf} onChange={(e) => campo("uf")(e.target.value)} required={!livre}>
               <option value="">UF</option>
               {UFS.map((u) => <option key={u} value={u}>{u}</option>)}
             </select>

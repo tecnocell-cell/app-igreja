@@ -260,7 +260,8 @@ function TelaEntrar({ situacao, aoEntrar }: { situacao: SituacaoConta; aoEntrar:
 /** O link que a secretaria manda a quem esqueceu a senha. O código vem depois do #, e assim não passa pelo servidor nem fica nos registros. */
 export function TelaSenhaNova() {
   const [codigo] = useState(() => location.hash.slice(1));
-  const [dono, setDono] = useState<{ nome: string; email: string }>();
+  const [dono, setDono] = useState<{ nome: string; email: string | null }>();
+  const [email, setEmail] = useState("");
   const [recusado, setRecusado] = useState("");
   const [senha, setSenha] = useState("");
   const { enviando, erro, enviar } = useEnvio();
@@ -271,7 +272,7 @@ export function TelaSenhaNova() {
   return (
     <main className="pagina entrada">
       <p className="entrada-marca"><Marca /></p>
-      <h1>Criar senha nova</h1>
+      <h1>{dono && !dono.email ? "Criar a sua conta" : "Criar senha nova"}</h1>
       {recusado && (
         <>
           <p className="aviso" role="alert">{recusado}</p>
@@ -280,17 +281,17 @@ export function TelaSenhaNova() {
       )}
       {dono && (
         <>
-          <p className="discreto">{dono.nome ? `Para a conta de ${dono.nome}.` : "Para a sua conta."} Os outros aparelhos vão pedir a senha nova.</p>
+          <p className="discreto">{!dono.email ? `${dono.nome}, a secretaria já fez o seu cadastro. Escolha o e-mail e a senha que vai usar para entrar.` : `${dono.nome ? `Para a conta de ${dono.nome}.` : "Para a sua conta."} Os outros aparelhos vão pedir a senha nova.`}</p>
           <form
             className="formulario"
             onSubmit={(e) => enviar(e, async () => {
-              await api.senhaPeloLink(codigo, senha);
+              await api.senhaPeloLink(codigo, senha, dono.email ? undefined : email);
               // Recarregar troca de conta por inteiro, se outra estava aberta neste aparelho.
               location.replace("/entrar");
             })}
           >
-            <CampoEmail valor={dono.email} fixo aoMudar={() => {}} />
-            <CampoSenha rotulo="Senha nova" nova valor={senha} aoMudar={setSenha} />
+            <CampoEmail valor={dono.email ?? email} fixo={!!dono.email} aoMudar={setEmail} />
+            <CampoSenha rotulo={dono.email ? "Senha nova" : "Senha"} nova valor={senha} aoMudar={setSenha} />
             {erro && <p className="aviso" role="alert">{erro}</p>}
             <button className="botao principal" disabled={enviando}>Salvar e entrar</button>
           </form>

@@ -538,6 +538,18 @@ As cópias ficam em `/var/backups/app-igreja`: as 14 mais novas e uma por mês, 
 de valer (`copia.ts`). Sem cópia há mais de dois dias, o Início do presidente avisa. **Elas ficam no mesmo disco:** use a cópia do
 Proxmox em outro disco ou `COPIA_EXTRA` no `.env`. O banco não inclui `api/.env` nem `api/material`: guarde os dois à parte.
 
+### Aviso de queda
+
+`servidor/vigiar.sh` roda **no Proxmox**, fora do container, de 5 em 5 minutos. Avisa se o app cair, se a cópia do dia falhar ou se um disco passar de 90%.
+Só avisa do que viu em duas conferências seguidas, lembra uma vez por dia e avisa quando passa. Sem internet ou com o Proxmox desligado, o aviso não sai.
+O aviso vai pelo ntfy.sh, num canal de nome sorteado, sem nome de pessoa nem endereço. No terminal do Proxmox:
+
+```bash
+pct pull 112 /opt/app-igreja/servidor/vigiar.sh /usr/local/sbin/vigiar-igreja --perms 755
+vigiar-igreja instalar 112
+vigiar-igreja testar
+```
+
 ## Endereço com cadeado (HTTPS)
 
 Com um túnel da Cloudflare já existente, acrescente ao `config.yml` dele, antes da última regra, e reinicie o `cloudflared`:
@@ -629,6 +641,21 @@ não serve para os outros. Sem HTTPS o app não é instalável e a tela pode apa
 - **Eventos** (`web/src/Eventos.tsx`): o evento é uma publicação do mural com uma linha em `eventos_inscricao`. As vagas contam pessoas,
   não inscrições. Quando alguém desiste, quem está na espera entra sozinho (`chamarDaEspera`) e é avisado; o lembrete sai um dia antes.
   Com `no_site`, a página pública é `/site/eventos/<id>`: ela não mostra quem se inscreveu nem quantos são.
+
+## Cadastro sem conta, Escola Bíblica, atas, patrimônio e pregações
+
+- **Sem conta** (`CadastroSemConta.tsx`, `planilha.ts`): `usuarios.email` e `senha_hash` nulos. A secretaria confirma a autorização; `termo_aceito_em` fica nulo até a pessoa criar a conta.
+  O link de senha, para quem não tem e-mail, vale 7 dias e cria a conta no mesmo cadastro. A presidência não passa para quem não tem conta.
+- **Planilha**: lida no aparelho (.xlsx, .csv ou colada). O que não se entende fica em branco, com aviso. Nome que já está na congregação é pulado.
+- **Turmas** (`ebd.ts`, `Ebd.tsx`): montam a secretaria, quem dirige e a função `escola`. O professor vê e faz a chamada só da turma dele. Uma aula por dia e turma.
+  Quem sai continua no relatório das aulas em que esteve. Matrícula feita até 7 dias depois da aula conta desde a aula.
+- **Atas** (`registros.ts`, `Atas.tsx`): rascunho salvo sozinho; ao fechar ganha número, único por congregação, e não muda. Só quem dirige reabre. Ata com número não se apaga.
+- **Patrimônio**: número em sequência na igreja inteira. O bem que sai recebe baixa com motivo. A tesouraria também cuida.
+- **Pregações do site** (`pregacoesDoSite.ts`): vídeo do YouTube e áudio tocam na página; outro link abre fora. A página só entra no menu quando há alguma no ar.
+- **Editor do site**: função `editor_site`, da igreja inteira. Cuida do site e de mais nada.
+- **Termo**: `termoNovo.ts` é só uma sugestão, oferecida em Administração, Termo. Salvar faz todos aceitarem de novo.
+
+Testes: `api/test/registros.test.ts` e `web/test/planilha.test.ts`.
 
 ## Testar o login
 

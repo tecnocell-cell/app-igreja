@@ -52,6 +52,7 @@ type NomeDeIcone = Parameters<typeof Icone>[0]["nome"];
 const PARTES: { para: string; nome: string; sobre: string; icone: NomeDeIcone }[] = [
   { para: "/administracao/site/cabecalho", nome: "Cabeçalho e menu", sobre: "Logotipo, menu, botão e aviso", icone: "menu" },
   { para: "/administracao/site/rodape", nome: "Rodapé", sobre: "Textos, blocos e links do fim", icone: "ajustes" },
+  { para: "/administracao/site/pregacoes", nome: "Pregações", sobre: "Vídeos e áudios das mensagens", icone: "video" },
   { para: "/administracao/site/dados", nome: "Horários e contatos", sobre: "Cultos, endereço e redes", icone: "relogio" },
   { para: "/administracao/site/imagens", nome: "Imagens", sobre: "Enviar fotos e ver onde estão", icone: "imagem" },
   { para: "/administracao/site/aparencia", nome: "Tema e cores", sobre: "O desenho do site inteiro", icone: "pincel" },

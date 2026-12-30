@@ -31,6 +31,12 @@ export function acessoDe(conta: Conta) {
     recebe: cadastroGeral || tem("dirigente") || tem("secretario") || tem("recepcao"),
     /** Marca a presença em algum lugar. */
     marcaPresenca: cadastroGeral || ["dirigente", "secretario", "recepcao", "lider"].some((f) => tem(f as Funcao)),
+    /** Só o site da igreja: páginas, notícias, pregações e aparência. */
+    cuidaDoSite: presidente || tem("editor_site"),
+    /** Monta as turmas da Escola Bíblica ou dá aula em alguma. */
+    temTurmas: cadastroGeral || ["dirigente", "secretario", "escola"].some((f) => tem(f as Funcao)) || Boolean(v?.ensina),
+    /** Os bens da igreja. */
+    cuidaDoPatrimonio: cadastroGeral || ["dirigente", "secretario", "tesouraria_geral", "tesoureiro_congregacao"].some((f) => tem(f as Funcao)),
     /** Participa de algum departamento: vê o resumo aprovado do caixa dele. */
     participa: (v?.departamentos.length ?? 0) > 0,
     /** Acompanha os lançamentos de algum caixa. */

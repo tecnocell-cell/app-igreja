@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 
 const desenhos = {
+  patrimonio: "M4 8.500l8-4.500 8 4.500v7L12 20l-8-4.500zM4 8.500l8 4.500 8-4.500M12 13v7",
   caixa: "M3 7h15a3 3 0 013 3v7a3 3 0 01-3 3H3zM3 7l11-3v3M16.5 13.5h.01",
   grafico: "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",
   recibo: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",

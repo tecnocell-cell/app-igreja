@@ -3,17 +3,17 @@
  *
  * Cargo (Pastor, Presbítero, Diácono...) é só informação na ficha. O que abre as telas são as funções,
  * cada uma com o seu alcance:
- * - igreja toda: pastor presidente, secretaria geral, tesouraria geral;
+ * - igreja toda: pastor presidente, secretaria geral, tesouraria geral, editor do site;
  * - uma congregação: dirigente (o pastor congregacional, ou o responsável pelo templo sede), secretário, pregador,
  *   tesoureiro da congregação (dízimos, ofertas e despesas), operador de mídia (hinos e telão),
- *   recepção (visitantes e presença), equipe de oração (pedidos reservados);
+ *   recepção (visitantes e presença), equipe de oração (pedidos reservados), superintendente da Escola Bíblica;
  * - um departamento numa congregação: líder, tesoureiro.
  */
 
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "editor_site", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "escola", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
-export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
-export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao"];
+export const GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral", "editor_site"];
+export const DE_CONGREGACAO: readonly Funcao[] = ["dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "escola"];
 export const DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
 
 /** A igreja pode ter outros; esta é a lista de partida. */
@@ -86,8 +86,14 @@ export function acesso(quem: QuemPede) {
     projeta: presidente || quem.funcoes.some((f) => ["dirigente", "pregador", "midia"].includes(f.funcao)),
     /** Cadastrar e corrigir os hinos da igreja. */
     cuidaDosHinos: presidente || quem.funcoes.some((f) => f.funcao === "dirigente" || f.funcao === "midia"),
-    /** Congregações, departamentos, nome e site da igreja. */
+    /** Congregações, departamentos e nome da igreja. */
     administra: presidente,
+    /** Páginas, notícias, pregações, imagens e aparência do site. */
+    cuidaDoSite: presidente || tem("editor_site"),
+    /** Montar as turmas da Escola Bíblica. O professor faz a chamada da própria turma (ebd.ts). */
+    cuidaDaEscola: (c: string) => cuidaCadastro(c) || tem("escola", c),
+    /** Os bens da igreja: a secretaria, a tesouraria e quem dirige. */
+    cuidaDoPatrimonio: (c: string) => cuidaCadastro(c) || tem("tesouraria_geral") || tem("tesoureiro_congregacao", c),
     /** Vê todos os caixas da igreja. */
     financasGerais: presidente || tem("tesouraria_geral"),
     /** A soma dos caixas de uma congregação. A da igreja toda é só de quem tem as finanças gerais. */
@@ -129,5 +135,7 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   midia: "Operador de mídia",
   recepcao: "Recepção",
   intercessao: "Equipe de oração",
+  editor_site: "Editor do site",
+  escola: "Superintendente da Escola Bíblica",
   tesoureiro: "Tesoureiro",
 };

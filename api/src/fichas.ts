@@ -3,9 +3,10 @@ import type { Executor } from "./db.js";
 import type { fichaDeOutro } from "./esquemas.js";
 
 /** O que a pessoa preenche. Celular e CEP só com os números. */
-export type DadosFicha = z.output<typeof fichaDeOutro>;
+export type DadosFicha = Omit<z.output<typeof fichaDeOutro>, "uf"> & { /** Vazio só em quem a secretaria cadastrou sem o endereço. */ uf: string };
 export interface Ficha extends DadosFicha {
-  termo_aceito_em: string;
+  /** null enquanto a própria pessoa não aceitou. */
+  termo_aceito_em: string | null;
   atualizado_em: string;
 }
 
@@ -36,6 +37,11 @@ const COLUNAS = `nome_completo, celular, cep, logradouro, numero, complemento, b
 export async function lerFicha(ex: Executor, usuarioId: string): Promise<Ficha | null> {
   const [f] = await ex.query<Ficha>(`SELECT ${COLUNAS} FROM fichas WHERE usuario_id = $1`, [usuarioId]);
   return f ?? null;
+}
+
+/** Cadastro feito pela secretaria, de quem não usa o app. O termo fica para a própria pessoa aceitar. */
+export async function anotar(ex: Executor, usuarioId: string, dados: DadosFicha) {
+  await ex.query(`INSERT INTO fichas (usuario_id, ${CAMPOS_FICHA.join(", ")}) VALUES ($1, ${CAMPOS_FICHA.map((_, i) => `$${i + 2}`).join(", ")})`, [usuarioId, ...valores(dados)]);
 }
 
 /** O termo em vigor na igreja: o texto e desde quando vale. */

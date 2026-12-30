@@ -37,6 +37,10 @@ import { TelaEscalas } from "./Escalas";
 import { TelaDocumentos, TelaFolhas, TelaNovoDocumento } from "./Documentos";
 import { TelaEvento, TelaEventos } from "./Eventos";
 import { TelaFamilias } from "./Familias";
+import { TelaAula, TelaRelatorioDaEscola, TelaTurma, TelaTurmas } from "./Ebd";
+import { TelaAta, TelaAtas, TelaImprimirAta } from "./Atas";
+import { TelaPatrimonio } from "./Patrimonio";
+import { TelaPregacoesDoSite } from "./PainelPregacoes";
 import { TelaPresenca, TelaReuniao } from "./Presenca";
 
 function RotaEditor() {
@@ -105,6 +109,31 @@ function RotaNovoDocumento() {
   return <TelaNovoDocumento key={tipo} tipo={tipo!} />;
 }
 
+function RotaTurma() {
+  const { id } = useParams();
+  return <TelaTurma key={id} id={id!} />;
+}
+
+function RotaAula() {
+  const { id } = useParams();
+  return <TelaAula key={id} id={id!} />;
+}
+
+function RotaRelatorioDaEscola() {
+  const [parametros] = useSearchParams();
+  return <TelaRelatorioDaEscola inicial={parametros.get("congregacao") ?? undefined} />;
+}
+
+function RotaAta() {
+  const { id } = useParams();
+  return <TelaAta key={id} id={id!} />;
+}
+
+function RotaImprimirAta() {
+  const { id } = useParams();
+  return <TelaImprimirAta key={id} id={id!} />;
+}
+
 function RotaEditorPagina() {
   const { id } = useParams();
   return <EditorPagina key={id} id={id!} />;
@@ -158,6 +187,14 @@ export default function AppComConta() {
           <Route path="/visitantes" element={<TelaVisitantes />} />
           <Route path="/presenca" element={<TelaPresenca />} />
           <Route path="/presenca/:id" element={<RotaReuniao />} />
+          <Route path="/ebd" element={<TelaTurmas />} />
+          <Route path="/ebd/relatorio" element={<RotaRelatorioDaEscola />} />
+          <Route path="/ebd/turmas/:id" element={<RotaTurma />} />
+          <Route path="/ebd/aulas/:id" element={<RotaAula />} />
+          <Route path="/atas" element={<TelaAtas />} />
+          <Route path="/atas/:id" element={<RotaAta />} />
+          <Route path="/atas/:id/imprimir" element={<RotaImprimirAta />} />
+          <Route path="/patrimonio" element={<TelaPatrimonio />} />
           <Route path="/departamentos" element={<TelaDepartamentos />} />
           <Route path="/contribuicoes" element={<TelaContribuicoes />} />
           <Route path="/pessoas" element={<TelaPessoas />} />
@@ -168,6 +205,7 @@ export default function AppComConta() {
           <Route path="/administracao/site/cabecalho" element={<TelaCabecalho />} />
           <Route path="/administracao/site/rodape" element={<TelaRodape />} />
           <Route path="/administracao/site/noticias" element={<TelaNoticias />} />
+          <Route path="/administracao/site/pregacoes" element={<TelaPregacoesDoSite />} />
           <Route path="/administracao/site/imagens" element={<TelaImagens />} />
           <Route path="/administracao/site/aparencia" element={<TelaAparencia />} />
           <Route path="/administracao/site/dados" element={<TelaDadosDoSite />} />

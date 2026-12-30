@@ -11,13 +11,16 @@ import { Secao, Topo } from "./Casca";
 import { Dialogo } from "./componentes";
 import { copiar, soNaRede } from "./copiar";
 import { enderecoDaFoto, FotoNoCadastro, Retrato } from "./FotoDoMembro";
+import { CadastrarPessoa, ImportarPessoas } from "./CadastroSemConta";
 import { enderecoEmLinha, formatarCelular, FormularioFicha } from "./Ficha";
+import { TERMO_NOVO } from "./termoNovo";
 import { dinheiro, nomeDoMes } from "./Financas";
 import { useConta } from "./Conta";
 import { Mural, PedirNome } from "./Mural";
 import { Notificacoes } from "./Notificacoes";
 import { usePendencias } from "./Pendencias";
 
+const nomeDe = (p: Pick<Pessoa, "nome" | "email">) => p.nome || p.email || "Sem nome";
 const dataCurta = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
 /** A igreja e, para quem cuida do cadastro, as pessoas. Depois de cada mudança, lê de novo. */
@@ -138,9 +141,25 @@ export function TelaDepartamentos() {
 
 export function TelaPessoas() {
   const d = useIgreja();
+  const [janela, setJanela] = useState<"cadastrar" | "importar">();
+  const [aberta, setAberta] = useState<string>();
+  const lugares = d.igreja?.congregacoes.filter((c) => d.pode.cuidaCadastro(c.id)) ?? [];
+  const minha = d.conta.vinculo!.congregacao.id;
   return (
-    <Pagina d={d} titulo="Pessoas" sobre="O cadastro de membros, com cargo, departamentos e funções." acoes={<Link className="botao principal" to="/pessoas/pedidos">Convidar</Link>}>
-      {(igreja) => <ListaDePessoas pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} eu={d.conta} recarregar={d.recarregar} />}
+    <Pagina d={d} titulo="Pessoas" sobre="O cadastro de membros, com cargo, departamentos e funções." acoes={(
+      <>
+        <button type="button" className="botao" disabled={!lugares.length} onClick={() => setJanela("importar")}>Trazer de uma planilha</button>
+        <button type="button" className="botao" disabled={!lugares.length} onClick={() => setJanela("cadastrar")}>Cadastrar sem conta</button>
+        <Link className="botao principal" to="/pessoas/pedidos">Convidar</Link>
+      </>
+    )}>
+      {(igreja) => (
+        <>
+          <ListaDePessoas pessoas={d.pessoas.filter((p) => p.situacao !== "pendente")} igreja={igreja} eu={d.conta} recarregar={d.recarregar} aberta={aberta} setAberta={setAberta} />
+          {janela === "cadastrar" && <CadastrarPessoa lugares={lugares} minha={minha} aoFechar={() => setJanela(undefined)} aoCadastrar={(id) => { setJanela(undefined); d.recarregar(); setAberta(id); }} />}
+          {janela === "importar" && <ImportarPessoas lugares={lugares} minha={minha} aoFechar={() => setJanela(undefined)} aoImportar={d.recarregar} />}
+        </>
+      )}
     </Pagina>
   );
 }
@@ -158,14 +177,17 @@ export function TelaPedidos() {
                 {pendentes.map((p) => (
                   <li key={p.id}>
                     <div>
-                      <strong>{p.ficha?.nome_completo || p.nome || p.email}</strong>
+                      <strong>{p.ficha?.nome_completo || nomeDe(p)}</strong>
                       <span className="discreto">
                         {[p.email, p.ficha && formatarCelular(p.ficha.celular), nomeDaCongregacao(igreja, p.congregacao_id)].filter(Boolean).join(" · ")}, pediu em {dataCurta.format(new Date(p.entrou_em))}
                       </span>
+                      {d.pessoas.some((x) => !x.email && x.congregacao_id === p.congregacao_id && semAcento(x.ficha?.nome_completo ?? x.nome) === semAcento(p.ficha?.nome_completo ?? p.nome)) && (
+                        <span className="aviso">Já existe um cadastro com este nome, feito pela secretaria. Se for a mesma pessoa, recuse este pedido, abra o cadastro em Pessoas e mande o link para criar a conta. Assim ela não fica repetida.</span>
+                      )}
                       {p.ficha ? <span className="discreto">{enderecoEmLinha(p.ficha)}</span> : <span className="discreto">Ainda preenchendo a ficha.</span>}
                     </div>
                     {d.pode.aprova(p.congregacao_id) ? <div className="pessoas-acoes">
-                      <Confirmar rotulo="Recusar" pergunta={`Recusar o pedido de ${p.email}? A conta será apagada.`} aoConfirmar={() => d.fazer(() => api.recusarPessoa(p.id))} />
+                      <Confirmar rotulo="Recusar" pergunta={`Recusar o pedido de ${nomeDe(p)}? A conta será apagada.`} aoConfirmar={() => d.fazer(() => api.recusarPessoa(p.id))} />
                       <button type="button" className="botao principal" disabled={!p.ficha} onClick={() => void d.fazer(() => api.editarPessoa(p.id, { situacao: "ativo" }))}>
                         Aprovar
                       </button>
@@ -293,7 +315,9 @@ function Convite({ nome, codigo, aoTrocar }: { nome: string; codigo: string; aoT
   );
 }
 
-function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
+function ListaDePessoas({ pessoas, igreja, eu, recarregar, aberta, setAberta }: {
+  aberta: string | undefined;
+  setAberta: (id: string | undefined) => void;
   pessoas: Pessoa[];
   igreja: Igreja;
   eu: Conta;
@@ -303,7 +327,6 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
   const [filtro, setFiltro] = useState("");
   const [busca, setBusca] = useState("");
   const [encerradas, setEncerradas] = useState(false);
-  const [aberta, setAberta] = useState<string>();
   const congregacoes = [...new Set(pessoas.map((p) => p.congregacao_id))];
   const termo = semAcento(busca.trim());
   const digitos = busca.replace(/\D/g, "");
@@ -312,7 +335,7 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
       (!filtro || p.congregacao_id === filtro) &&
       (p.situacao === "desativado") === encerradas &&
       (!termo ||
-        semAcento(`${p.nome} ${p.ficha?.nome_completo ?? ""} ${p.email}`).includes(termo) ||
+        semAcento(`${p.nome} ${p.ficha?.nome_completo ?? ""} ${p.email ?? ""}`).includes(termo) ||
         (digitos.length >= 3 && (p.ficha?.celular ?? "").includes(digitos))),
   );
   const quantasEncerradas = pessoas.filter((p) => p.situacao === "desativado").length;
@@ -344,15 +367,15 @@ function ListaDePessoas({ pessoas, igreja, eu, recarregar }: {
               const funcoes = p.funcoes.filter((f) => NOMES_DAS_FUNCOES[f.funcao] !== p.cargo).map((f) => descreverFuncao(funcaoComNomes(igreja, f), false));
               return (
                 <tr key={p.id}>
-                  <td><span className="nome-com-foto"><Retrato src={enderecoDaFoto(p)} nome={p.nome || p.email} /><strong>{p.nome || p.email}</strong></span></td>
+                  <td><span className="nome-com-foto"><Retrato src={enderecoDaFoto(p)} nome={nomeDe(p)} /><strong>{nomeDe(p)}</strong></span></td>
                   <td>{[p.cargo, ...funcoes].join(" · ")}</td>
                   {congregacoes.length > 1 && <td>{nomeDaCongregacao(igreja, p.congregacao_id)}</td>}
                   <td>
                     {p.situacao === "bloqueado" ? <span className="etiqueta alerta">Suspenso</span>
                       : p.saida_motivo ? `Saiu: ${MOTIVOS_DE_SAIDA[p.saida_motivo].toLowerCase()}${p.saida_em ? ` em ${dataCurta.format(new Date(`${p.saida_em}T12:00`))}` : ""}`
-                        : !p.ficha ? <span className="etiqueta alerta">Sem ficha</span> : <span className="etiqueta">Ativo</span>}
+                        : !p.email ? <span className="etiqueta">Sem conta no app</span> : !p.ficha ? <span className="etiqueta alerta">Sem ficha</span> : <span className="etiqueta">Ativo</span>}
                   </td>
-                  <td className="tabela-acoes"><button type="button" className="botao" aria-label={`Abrir ${p.nome || p.email}`} onClick={() => setAberta(p.id)}>Abrir</button></td>
+                  <td className="tabela-acoes"><button type="button" className="botao" aria-label={`Abrir ${nomeDe(p)}`} onClick={() => setAberta(p.id)}>Abrir</button></td>
                 </tr>
               );
             })}
@@ -387,6 +410,7 @@ function FichaDaPessoa({ pessoa, podeCorrigir, recarregar }: { pessoa: Pessoa; p
         <p className="discreto">O termo continua sendo da pessoa. A correção fica no histórico, sem os valores.</p>
         <FormularioFicha
           inicial={f}
+          livre={!pessoa.email}
           rotulo="Salvar a correção"
           aoSalvar={async (dados) => {
             await api.corrigirFicha(pessoa.id, dados);
@@ -410,8 +434,8 @@ function FichaDaPessoa({ pessoa, podeCorrigir, recarregar }: { pessoa: Pessoa; p
   return (
     <section className="ficha-pessoa">
       <p><strong>{f.nome_completo}</strong></p>
-      <p><a href={`tel:+55${f.celular}`}>{formatarCelular(f.celular)}</a> · <a href={`https://wa.me/55${f.celular}`} target="_blank" rel="noreferrer">WhatsApp</a></p>
-      <p className="discreto">{enderecoEmLinha(f)}</p>
+      {f.celular && <p><a href={`tel:+55${f.celular}`}>{formatarCelular(f.celular)}</a> · <a href={`https://wa.me/55${f.celular}`} target="_blank" rel="noreferrer">WhatsApp</a></p>}
+      {enderecoEmLinha(f) && <p className="discreto">{enderecoEmLinha(f)}</p>}
       {extras.length > 0 && <p className="discreto">{extras.join(" · ")}</p>}
       {podeCorrigir && <button type="button" className="botao" onClick={() => setCorrigindo(true)}>Corrigir a ficha</button>}
     </section>
@@ -455,8 +479,8 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
   const [mes, setMes] = useState(new Date().getMonth());
   const membros = pessoas
     .filter((p) => p.situacao !== "desativado")
-    .sort((a, b) => (a.ficha?.nome_completo || a.nome || a.email).localeCompare(b.ficha?.nome_completo || b.nome || b.email, "pt-BR"));
-  const nome = (p: Pessoa) => p.ficha?.nome_completo || p.nome || p.email;
+    .sort((a, b) => (a.ficha?.nome_completo || nomeDe(a)).localeCompare(b.ficha?.nome_completo || nomeDe(b), "pt-BR"));
+  const nome = (p: Pessoa) => p.ficha?.nome_completo || nomeDe(p);
   const variasCongregacoes = new Set(membros.map((p) => p.congregacao_id)).size > 1;
   // As crianças não têm ficha: a data delas está na família.
   const [semFicha, setSemFicha] = useState<{ id: string; nome: string; nascimento: string; celular: string }[]>([]);
@@ -517,7 +541,7 @@ function Relatorios({ pessoas, igreja }: { pessoas: Pessoa[]; igreja: Igreja }) 
             Imprimir a lista
           </button>
           <button type="button" className="botao" onClick={() => baixarCsv("rol-de-membros.csv", [...cabecalhoMembros, "E-mail", "Situação"],
-            membros.map((p) => [...linhaMembro(p), p.email, p.situacao === "bloqueado" ? "suspenso" : "ativo"]))}>
+            membros.map((p) => [...linhaMembro(p), p.email ?? "", p.situacao === "bloqueado" ? "suspenso" : "ativo"]))}>
             Baixar planilha
           </button>
           <button type="button" className="botao" onClick={() => imprimir("Lista de assinatura", `${onde} · ${hoje}`, ["Nome", "Assinatura"],
@@ -550,8 +574,9 @@ function SecaoTermo() {
       {editando && texto !== undefined && (
         <form className="formulario" onSubmit={(e) => { e.preventDefault(); setConfirmando(true); }}>
           <textarea aria-label="Texto do termo" rows={14} value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={10000} />
+          {texto !== TERMO_NOVO && <p className="discreto">Há um texto sugerido que também fala da foto, da família, das crianças e da Escola Bíblica. <button type="button" className="botao-texto" onClick={() => setTexto(TERMO_NOVO)}>Pôr o texto sugerido aqui</button> Nada muda até você salvar.</p>}
           <div className="dialogo-acoes">
-            <button type="button" className="botao" onClick={() => setEditando(false)}>Cancelar</button>
+            <button type="button" className="botao" onClick={() => location.reload()}>Cancelar</button>
             <button className="botao principal">Salvar o termo</button>
           </div>
         </form>
@@ -634,11 +659,11 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
   const funcoesLocais = pessoa.funcoes.some((f) => f.congregacao_id && f.funcao !== "pregador");
 
   return (
-    <Dialogo rotulo={pessoa.nome || pessoa.email} classe="dialogo-ficha" aoFechar={aoFechar}>
-      <h2>{pessoa.nome || pessoa.email}</h2>
-      <p className="discreto">{pessoa.email}</p>
+    <Dialogo rotulo={nomeDe(pessoa)} classe="dialogo-ficha" aoFechar={aoFechar}>
+      <h2>{nomeDe(pessoa)}</h2>
+      <p className="discreto">{pessoa.email ?? "Sem conta no app: cadastro feito pela secretaria."}</p>
       {erro && <p className="aviso" role="alert">{erro}</p>}
-      <FotoNoCadastro src={enderecoDaFoto(pessoa)} nome={pessoa.nome || pessoa.email} aoMudar={(propria || mudaCadastro) && pessoa.situacao !== "desativado" ? async (dados) => { await api.mudarFoto(pessoa.id, dados); recarregar(); } : undefined} deOutro={!propria} />
+      <FotoNoCadastro src={enderecoDaFoto(pessoa)} nome={nomeDe(pessoa)} aoMudar={(propria || mudaCadastro) && pessoa.situacao !== "desativado" ? async (dados) => { await api.mudarFoto(pessoa.id, dados); recarregar(); } : undefined} deOutro={!propria} />
       <FichaDaPessoa pessoa={pessoa} podeCorrigir={mudaCadastro} recarregar={recarregar} />
       {pessoa.situacao !== "desativado" && (
         <div className="pessoas-acoes">
@@ -736,36 +761,45 @@ function EditarPessoa({ pessoa, igreja, eu, pode, aoFechar, recarregar }: {
         </div>
       </form>
       {!propria && pessoa.funcoes.every((f) => pode.nomeia(f.funcao, f.congregacao_id, pessoa.id)) && <LinkDeSenha pessoa={pessoa} />}
+      {!pessoa.email && mudaCadastro && (
+        <section className="ficha-pessoa">
+          <h3>Cadastro feito por engano</h3>
+          <p className="discreto">Apaga o cadastro, com a família, a presença e a foto. Para quem saiu da igreja, use “Encerrar membresia”.</p>
+          <Confirmar rotulo="Apagar o cadastro" pergunta={`Apagar o cadastro de ${nomeDe(pessoa)}? Não dá para desfazer.`} aoConfirmar={() => void fazer(() => api.excluirCadastro(pessoa.id), true)} />
+        </section>
+      )}
       {!propria && pode.presidente && pessoa.duas_etapas && <EtapasDaPessoa pessoa={pessoa} />}
       <Funcoes pessoa={pessoa} igreja={igreja} pode={pode} ocupado={ocupado} fazer={fazer} />
     </Dialogo>
   );
 }
 
-/** Para quem esqueceu a senha. O link abre a conta: só vai para a própria pessoa. */
+/** Para quem esqueceu a senha, ou ainda não tem conta. O link abre a conta: só vai para a própria pessoa. */
 function LinkDeSenha({ pessoa }: { pessoa: Pessoa }) {
   const [link, setLink] = useState("");
   const [erro, setErro] = useState("");
   const [copiou, setCopiou] = useState(false);
-  const mensagem = `A paz do Senhor! Para criar a sua senha nova no app da igreja, abra este link: ${link} Ele vale por 24 horas e só pode ser usado uma vez.`;
+  const nova = !pessoa.email;
+  const validade = nova ? "7 dias" : "24 horas";
+  const mensagem = `A paz do Senhor! Para criar a sua ${nova ? "conta" : "senha nova"} no app da igreja, abra este link: ${link} Ele vale por ${validade} e só pode ser usado uma vez.`;
   return (
     <section className="ficha-pessoa">
-      <h3>Esqueceu a senha</h3>
+      <h3>{nova ? "Usar o app" : "Esqueceu a senha"}</h3>
       {erro && <p className="aviso" role="alert">{erro}</p>}
       {link ? (
         <>
           {soNaRede(location.hostname) && <p className="aviso">O link só abre em aparelhos ligados ao Wi-Fi desta rede.</p>}
-          <p>Mande este link só para a própria pessoa. Vale por 24 horas, uma vez só.</p>
-          <input aria-label="Link de senha nova" readOnly value={link} onFocus={(e) => e.target.select()} />
+          <p>Mande este link só para a própria pessoa. Vale por {validade}, uma vez só.</p>
+          <input aria-label={nova ? "Link para criar a conta" : "Link de senha nova"} readOnly value={link} onFocus={(e) => e.target.select()} />
           <div className="pessoas-acoes">
-            {pessoa.ficha && <a className="botao principal" href={`https://wa.me/55${pessoa.ficha.celular}?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a>}
+            {pessoa.ficha?.celular && <a className="botao principal" href={`https://wa.me/55${pessoa.ficha.celular}?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a>}
             <button type="button" className="botao" onClick={() => void copiar(link).then(setCopiou)}>{copiou ? "Link copiado" : "Copiar link"}</button>
           </div>
         </>
       ) : (
         <>
-          <p className="discreto">Gere um link para a pessoa criar outra senha. Fica no histórico quem gerou.</p>
-          <button type="button" className="botao" onClick={() => void api.linkDeSenha(pessoa.id).then(({ codigo }) => { setLink(`${location.origin}/senha-nova#${codigo}`); setErro(""); }, (e) => setErro(textoDoErro(e)))}>Gerar link de senha nova</button>
+          <p className="discreto">{nova ? "Quando a pessoa quiser usar o app, mande um link. Ela põe o e-mail e a senha, e este mesmo cadastro passa a ser dela." : "Gere um link para a pessoa criar outra senha. Fica no histórico quem gerou."}</p>
+          <button type="button" className="botao" onClick={() => void api.linkDeSenha(pessoa.id).then(({ codigo }) => { setLink(`${location.origin}/senha-nova#${codigo}`); setErro(""); }, (e) => setErro(textoDoErro(e)))}>{nova ? "Gerar link para criar a conta" : "Gerar link de senha nova"}</button>
         </>
       )}
     </section>
@@ -927,6 +961,14 @@ function Historico({ igreja }: { igreja: Igreja }) {
       case "ficha": return `corrigiu a ficha de ${quem} (${(d.campos as string[]).join(", ").replace(/_/g, " ")})`;
       case "link_de_senha": return `gerou um link de senha nova para ${quem}`;
       case "senha_pelo_link": return "criou uma senha nova pelo link";
+      case "conta_criada": return "criou a conta pelo link da secretaria";
+      case "cadastro": return `cadastrou ${quem}, sem conta no app${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "cadastro_apagado": return `apagou um cadastro sem conta${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "importacao": return `trouxe ${String(d.quantos)} pessoas de uma planilha${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "ata_fechada": return `fechou a ata nº ${String(d.numero)}${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "ata_reaberta": return `reabriu a ata nº ${String(d.numero)}${lugar(d) ? ` (${lugar(d)})` : ""}`;
+      case "bem_baixa": return `deu baixa no bem nº ${String(d.numero)}, ${String(d.nome)}: “${String(d.motivo)}”`;
+      case "bem_volta": return `desfez a baixa do bem nº ${String(d.numero)}, ${String(d.nome)}`;
       case "duas_etapas_ligadas": return "ligou a entrada em duas etapas";
       case "duas_etapas_desligadas": return "desligou a própria entrada em duas etapas";
       case "duas_etapas_tiradas": return `desligou a entrada em duas etapas de ${quem}`;
@@ -974,7 +1016,7 @@ function PassarPresidencia({ pessoas, eu }: { pessoas: Pessoa[]; eu: string }) {
   const [escolhida, setEscolhida] = useState("");
   const [confirmando, setConfirmando] = useState(false);
   const [erro, setErro] = useState("");
-  const candidatas = pessoas.filter((p) => p.id !== eu && p.situacao === "ativo");
+  const candidatas = pessoas.filter((p) => p.id !== eu && p.situacao === "ativo" && p.email);
   const nome = candidatas.find((p) => p.id === escolhida);
   return (
     <Secao titulo="Pastor presidente">
@@ -983,13 +1025,13 @@ function PassarPresidencia({ pessoas, eu }: { pessoas: Pessoa[]; eu: string }) {
       <div className="itens-igreja">
         <select aria-label="Novo pastor presidente" value={escolhida} onChange={(e) => setEscolhida(e.target.value)}>
           <option value="">Escolha quem assume</option>
-          {candidatas.map((p) => <option key={p.id} value={p.id}>{p.nome || p.email}</option>)}
+          {candidatas.map((p) => <option key={p.id} value={p.id}>{nomeDe(p)}</option>)}
         </select>
         <button type="button" className="botao" disabled={!escolhida} onClick={() => setConfirmando(true)}>Passar a presidência</button>
       </div>
       {confirmando && nome && (
         <Dialogo rotulo="Passar a presidência" aoFechar={() => setConfirmando(false)}>
-          <p>Passar a presidência para <strong>{nome.nome || nome.email}</strong>? Só essa pessoa poderá devolvê-la.</p>
+          <p>Passar a presidência para <strong>{nomeDe(nome)}</strong>? Só essa pessoa poderá devolvê-la.</p>
           <div className="dialogo-acoes">
             <button type="button" className="botao" onClick={() => setConfirmando(false)}>Cancelar</button>
             <button

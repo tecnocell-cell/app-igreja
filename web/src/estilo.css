@@ -2384,3 +2384,79 @@ dialog .formulario p { margin: 0; }
 .recorte canvas { width: min(15rem, 100%); height: auto; border-radius: 10px; background: var(--relevo); touch-action: none; user-select: none; cursor: grab; }
 .recorte label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem; width: min(15rem, 100%); margin: 0; }
 .recorte input { width: 100%; min-width: 0; accent-color: var(--mata); }
+
+/* Escola Bíblica */
+.turmas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.turmas > li { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.25rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.turmas h2 { margin: 0 0 0.15rem; font-size: 1.3125rem; }
+.turmas h2 a { color: inherit; text-decoration: none; }
+.turmas h2 a:hover { text-decoration: underline; }
+.turmas p { margin: 0.2rem 0 0; }
+.escolhidos li > span { padding: 0.35rem 0.25rem 0.35rem 1rem; }
+.contador-campo { display: flex; align-items: center; gap: 0.6rem; }
+.contador-campo label { margin: 0; font-weight: 400; }
+.contador-campo > input { width: 4.5rem; text-align: center; }
+.contador-campo .campo-valor { width: 9rem; }
+.alunos-por-turma { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: 1.5rem 2.5rem; }
+.alunos-por-turma h3 { margin: 0 0 0.4rem; }
+.alunos-por-turma ol { margin: 0; padding: 0; list-style: none; }
+.alunos-por-turma li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linha); }
+@media (max-width: 40rem) { .contador-campo { flex: 1 1 100%; justify-content: space-between; } }
+
+/* Lista trazida de uma planilha */
+.planilha-previa { overflow-x: auto; border: 1px solid var(--linha); border-radius: 10px; }
+.planilha-previa table { border-collapse: collapse; font-size: 0.9375rem; }
+.planilha-previa :is(th, td) { min-width: 10rem; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--linha); text-align: left; }
+.planilha-previa td { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.planilha-previa .titulos td { color: var(--tinta-2); font-weight: 700; }
+.avisos-planilha ul { max-height: 14rem; margin: 0.5rem 0 0; padding-left: 1.2rem; overflow: auto; }
+
+/* Atas: na tela, uma folha branca; no papel, quantas páginas o texto precisar */
+.ata-campo { min-height: 22rem; line-height: 1.6; }
+.ata-texto { max-width: 60rem; line-height: 1.7; }
+.ata-texto p { margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+.ata-papel { max-width: 50rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 3.5rem); border-top: 0.7rem solid var(--d-cor); background: #ffffff; color: #1b2230; font: 1.0625rem/1.65 Georgia, "Times New Roman", serif; box-shadow: 0 2px 14px rgb(0 0 0 / 0.18); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ata-papel header { display: flex; align-items: center; gap: 1.1rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--d-destaque); line-height: 1.3; }
+.ata-papel header img { max-width: 7rem; max-height: 4.5rem; object-fit: contain; }
+.ata-papel header p { margin: 0; }
+.ata-igreja { color: var(--d-titulo); font-size: 1.3125rem; font-weight: 700; }
+.ata-papel h2 { margin: 1.6rem 0 0.2rem; color: var(--d-titulo); font: 700 1.6rem/1.2 Georgia, serif; text-align: center; }
+.ata-sobre { margin: 0 0 1.5rem; color: #596172; text-align: center; }
+.ata-papel .ata-texto { max-width: none; }
+.ata-papel .ata-texto p { text-align: justify; hyphens: auto; }
+.ata-assinaturas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 3rem; margin-top: 4.5rem; break-inside: avoid; }
+.ata-assinaturas p { display: grid; min-width: min(17rem, 100%); min-height: 3rem; align-content: start; margin: 0; padding-top: 0.35rem; border-top: 1px solid currentColor; text-align: center; line-height: 1.35; }
+.ata-lista { margin-top: 3rem; }
+.ata-lista table { width: 100%; border-collapse: collapse; }
+.ata-lista :is(th, td) { height: 2.1rem; border-bottom: 1px solid #8a909b; text-align: left; }
+.ata-lista th + th, .ata-lista td + td { border-left: 1.5rem solid #ffffff; }
+@media print {
+  .casca-tela:has(.ata-papel, .relatorio-ebd) { width: auto; max-width: none; margin: 0; padding: 0; }
+  .pagina:is(.ata-pagina, .relatorio-ebd) { display: block; width: auto; max-width: none; margin: 0; padding: 0; }
+  .ata-papel { max-width: none; padding: 0; border: 0; font-size: 12pt; box-shadow: none; }
+  .ata-papel p { orphans: 3; widows: 3; }
+  .ata-lista { break-before: page; margin: 0; }
+  .relatorio-ebd :is(.voltar, .topo-acoes) { display: none; }
+  .relatorio-ebd .alunos-por-turma { display: block; columns: 2; }
+  .relatorio-ebd .alunos-por-turma li, .relatorio-ebd .numeros > div { break-inside: avoid; }
+}
+.numeros > div { min-width: 0; }
+@media (max-width: 40rem) { .numeros dd { font-size: clamp(1.05rem, 5.4vw, 1.625rem); overflow-wrap: anywhere; } }
+.ata-pagina > .nao-imprime { display: grid; gap: 1.25rem; }
+@media print {
+  .ata-pagina > .nao-imprime { display: none; }
+  .relatorio-ebd { font-size: 10pt; }
+  .relatorio-ebd > * { margin-block: 0 1.25rem; }
+  .relatorio-ebd .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .relatorio-ebd .numeros dd { font-size: 14pt; white-space: nowrap; }
+  .relatorio-ebd .numeros > div { padding: 0.6rem 0.8rem; }
+  .relatorio-ebd .tabela :is(th, td) { padding: 0.35rem 0.4rem; font-size: 9.5pt; overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+  .relatorio-ebd .tabela td:first-child { white-space: normal; }
+}
+/* No celular, uma linha com muitos botões põe os botões embaixo do texto. */
+@media (max-width: 40rem) {
+  .tabela tr:has(.acoes-em-linha) { grid-template-columns: minmax(0, 1fr); }
+  .tabela tr:has(.acoes-em-linha) > .tabela-acoes { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.5rem; }
+  .acoes-em-linha { flex-wrap: wrap; justify-content: flex-start; }
+}
+.dialogo-ficha .pessoas-acoes + .formulario { margin-top: 1rem; }

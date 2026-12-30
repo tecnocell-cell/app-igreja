@@ -18,6 +18,10 @@ import * as esquemas from "./esquemas.js";
 import { criarExplicacoes } from "./explicacoes.js";
 import { acessoDe } from "./acessos.js";
 import { lerFicha, salvarPropria, termoDe } from "./fichas.js";
+import { criarEbd } from "./ebd.js";
+import * as registros from "./esquemasRegistros.js";
+import { criarPregacoes, lerPregacoes } from "./pregacoesDoSite.js";
+import { criarRegistros } from "./registros.js";
 import { lerFoto, salvarFoto, versaoDaFoto } from "./fotosDosMembros.js";
 import { criarAdministracao } from "./igrejas.js";
 import { criarMural, notificacaoDe } from "./mural.js";
@@ -85,6 +89,8 @@ const POLITICA = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "worker-src 'self' blob:",
+  // O áudio das pregações fica no endereço em que a igreja publicou.
+  "media-src 'self' blob: https:",
   "frame-src https://www.google.com https://www.youtube-nocookie.com",
   "base-uri 'self'",
   "form-action 'self'",
@@ -173,7 +179,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
   api.use("/revistas", express.json({ limit: "950kb" }));
   // O lançamento leva junto a foto do recibo.
   api.use(["/caixas", "/contas-a-pagar"], express.json({ limit: "950kb" }));
-  api.use(["/igreja/imagens", "/mensagens/:id/imagens"], express.json({ limit: "950kb" }));
+  api.use(["/igreja/imagens", "/mensagens/:id/imagens", "/pessoas/importar"], express.json({ limit: "950kb" }));
   api.use(express.json({ limit: "256kb" }));
   api.use((_req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -224,6 +230,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       res.json(pagina);
     });
   }
+  api.get("/site/pregacoes", async (req, res) => {
+    res.json(await lerPregacoes(db, await igrejaDoSite(db, await igrejaDaVisita(req))));
+  });
   api.get("/fotos/:id", async (req, res) => {
     const foto = await lerImagemDoSlide(db, esquemas.id.parse(req.params.id));
     if (!foto) throw new ErroHttp(404, "Imagem não encontrada.");
@@ -311,9 +320,9 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     res.json(await contas.donoDoLink(codigo));
   });
   api.post("/conta/senha-pelo-link", async (req, res) => {
-    const { codigo, senha } = esquemas.senhaPeloLink.parse(req.body);
+    const { codigo, senha, email } = esquemas.senhaPeloLink.parse(req.body);
     limiteConvite.contar(req.ip ?? "");
-    const { conta, token } = await contas.senhaPeloLink(codigo, senha, aparelhoDe(req));
+    const { conta, token } = await contas.senhaPeloLink(codigo, senha, aparelhoDe(req), email);
     // Com duas etapas, quem entra é a tela de entrar. A conta que estava aberta neste aparelho sai do mesmo jeito.
     if (token) enviarCookie(res, token);
     else res.clearCookie(COOKIE, opcoesCookie);
@@ -446,6 +455,7 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
         presencas: await db.query("SELECT r.titulo, to_char(r.data, 'YYYY-MM-DD') AS data FROM reuniao_presentes p JOIN reunioes r ON r.id = p.reuniao_id WHERE p.usuario_id = $1 ORDER BY r.data", [id]),
         familia: await db.query("SELECT f.nome, f.observacao, p.parentesco FROM familia_pessoas p JOIN familias f ON f.id = p.familia_id WHERE p.usuario_id = $1", [id]),
         documentos: await db.query("SELECT tipo, numero, ano, nome, to_char(data, 'YYYY-MM-DD') AS data, conteudo, cancelado_em FROM documentos WHERE usuario_id = $1 ORDER BY criado_em", [id]),
+        escola_biblica: await db.query("SELECT t.nome AS turma, to_char(x.data, 'YYYY-MM-DD') AS data, x.licao FROM ebd_alunos a JOIN ebd_turmas t ON t.id = a.turma_id LEFT JOIN ebd_presencas p ON p.aluno_id = a.id LEFT JOIN ebd_aulas x ON x.id = p.aula_id WHERE a.usuario_id = $1 ORDER BY x.data", [id]),
         inscricoes: await db.query("SELECT p.titulo, p.inicio, i.pessoas, i.observacao, i.situacao, i.pago, i.presente FROM inscricoes i JOIN publicacoes p ON p.id = i.publicacao_id WHERE i.usuario_id = $1 ORDER BY p.inicio", [id]),
       });
   });
@@ -637,6 +647,82 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     if (recusa) void avisar(async () => [recusa.para], recusa.aviso);
   });
 
+  // As turmas da Escola Bíblica e a chamada.
+  const ebdDe = (res: Response) => criarEbd(db, quemDe(res));
+  api.get("/ebd", async (_req, res) => void res.json(await ebdDe(res).listar()));
+  api.get("/ebd/pessoas", async (req, res) => void res.json(await ebdDe(res).pessoas(registros.congregacao.parse(req.query).congregacao)));
+  api.get("/ebd/relatorio", async (req, res) => void res.json(await ebdDe(res).relatorio(registros.periodo.parse(req.query))));
+  api.post("/ebd/turmas", async (req, res) => void res.status(201).json(await ebdDe(res).criar(registros.turma.parse(req.body))));
+  api.get("/ebd/turmas/:id", async (req, res) => void res.json(await ebdDe(res).abrir(idDe(req))));
+  api.put("/ebd/turmas/:id", async (req, res) => {
+    await ebdDe(res).editar(idDe(req), registros.turma.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/ebd/turmas/:id", async (req, res) => {
+    await ebdDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
+  api.post("/ebd/turmas/:id/alunos", async (req, res) => {
+    await ebdDe(res).matricular(idDe(req), registros.novosAlunos.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/ebd/alunos/:id", async (req, res) => {
+    await ebdDe(res).tirarAluno(idDe(req));
+    res.status(204).end();
+  });
+  api.post("/ebd/turmas/:id/aulas", async (req, res) => void res.status(201).json(await ebdDe(res).novaAula(idDe(req), registros.novaAula.parse(req.body))));
+  api.get("/ebd/aulas/:id", async (req, res) => void res.json(await ebdDe(res).abrirAula(idDe(req))));
+  api.patch("/ebd/aulas/:id", async (req, res) => {
+    await ebdDe(res).editarAula(idDe(req), registros.edicaoAula.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/ebd/aulas/:id", async (req, res) => {
+    await ebdDe(res).excluirAula(idDe(req));
+    res.status(204).end();
+  });
+  for (const veio of [true, false]) {
+    api[veio ? "put" : "delete"]("/ebd/aulas/:id/presentes/:aluno", async (req, res) => {
+      await ebdDe(res).marcar(idDe(req), idDe(req, "aluno"), veio);
+      res.status(204).end();
+    });
+  }
+
+  // O livro de atas e o patrimônio.
+  const registrosDe = (res: Response) => criarRegistros(db, quemDe(res));
+  api.get("/atas", async (_req, res) => void res.json(await registrosDe(res).atas.listar()));
+  api.post("/atas", async (req, res) => void res.status(201).json(await registrosDe(res).atas.criar(registros.ata.parse(req.body))));
+  api.get("/atas/:id", async (req, res) => void res.json(await registrosDe(res).atas.abrir(idDe(req))));
+  api.put("/atas/:id", async (req, res) => {
+    await registrosDe(res).atas.salvar(idDe(req), registros.ata.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/atas/:id", async (req, res) => {
+    await registrosDe(res).atas.excluir(idDe(req));
+    res.status(204).end();
+  });
+  api.post("/atas/:id/fechar", async (req, res) => {
+    await registrosDe(res).atas.fechar(idDe(req), registros.fechamentoDaAta.parse(req.body).numero);
+    res.status(204).end();
+  });
+  api.post("/atas/:id/reabrir", async (req, res) => {
+    await registrosDe(res).atas.reabrir(idDe(req));
+    res.status(204).end();
+  });
+  api.get("/patrimonio", async (_req, res) => void res.json(await registrosDe(res).patrimonio.listar()));
+  api.post("/patrimonio", async (req, res) => void res.status(201).json(await registrosDe(res).patrimonio.criar(registros.bem.parse(req.body))));
+  api.put("/patrimonio/:id", async (req, res) => {
+    await registrosDe(res).patrimonio.editar(idDe(req), registros.bem.parse(req.body));
+    res.status(204).end();
+  });
+  api.post("/patrimonio/:id/baixa", async (req, res) => {
+    await registrosDe(res).patrimonio.darBaixa(idDe(req), registros.baixaDoBem.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/patrimonio/:id/baixa", async (req, res) => {
+    await registrosDe(res).patrimonio.desfazerBaixa(idDe(req));
+    res.status(204).end();
+  });
+
   const presencaDe = (res: Response) => criarPresenca(db, quemDe(res));
   api.get("/reunioes", async (_req, res) => void res.json(await presencaDe(res).listar()));
   api.get("/reunioes/ausentes", async (req, res) => void res.json(await presencaDe(res).ausentes(...lugarDe(req))));
@@ -824,6 +910,17 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     await cmsDe(res).excluir(esquemas.id.parse(req.params.id));
     res.status(204).end();
   });
+  const pregacoesDe = (res: Response) => criarPregacoes(db, soAdmin(contaDe(res).vinculo));
+  api.get("/igreja/pregacoes", async (_req, res) => void res.json(await pregacoesDe(res).listar()));
+  api.post("/igreja/pregacoes", async (req, res) => void res.status(201).json(await pregacoesDe(res).criar(registros.pregacaoDoSite.parse(req.body))));
+  api.put("/igreja/pregacoes/:id", async (req, res) => {
+    await pregacoesDe(res).editar(idDe(req), registros.pregacaoDoSite.parse(req.body));
+    res.status(204).end();
+  });
+  api.delete("/igreja/pregacoes/:id", async (req, res) => {
+    await pregacoesDe(res).excluir(idDe(req));
+    res.status(204).end();
+  });
   api.put("/igreja/aparencia", async (req, res) => {
     await cmsDe(res).salvarAparencia(esquemasSite.mudancaDeAparencia.parse(req.body));
     res.status(204).end();
@@ -888,8 +985,22 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
     await igrejaDe(res).editarPessoa(esquemas.id.parse(req.params.id), esquemas.edicaoPessoa.parse(req.body));
     res.status(204).end();
   });
+  api.post("/pessoas", async (req, res) => {
+    const { autorizado: _, ...dados } = esquemas.novoCadastro.parse(req.body);
+    res.status(201).json(await igrejaDe(res).cadastrar(dados));
+  });
+  api.post("/pessoas/importar", async (req, res) => {
+    const { autorizado: _, ...dados } = esquemas.importacaoDePessoas.parse(req.body);
+    res.json(await igrejaDe(res).importar(dados));
+  });
+  api.delete("/pessoas/:id/cadastro", async (req, res) => {
+    await igrejaDe(res).excluirCadastro(esquemas.id.parse(req.params.id));
+    res.status(204).end();
+  });
   api.put("/pessoas/:id/ficha", async (req, res) => {
-    await igrejaDe(res).editarFicha(esquemas.id.parse(req.params.id), esquemas.fichaDeOutro.parse(req.body));
+    const id = esquemas.id.parse(req.params.id);
+    const igreja = igrejaDe(res);
+    await igreja.editarFicha(id, ((await igreja.temConta(id)) ? esquemas.fichaDeOutro : esquemas.fichaSemConta).parse(req.body));
     res.status(204).end();
   });
   api.get("/pessoas/:id/foto", async (req, res) => {
@@ -1280,13 +1391,13 @@ export function criarApp(db: Db, opcoes: Opcoes = {}): Express {
       const site = await lerSite(db, await igrejaDaVisita(req));
       if (!site) return void res.send(html);
       const [, , a = "", b = ""] = req.path.split("/");
-      const lista = a === "noticias" && !b;
+      const lista = (a === "noticias" || a === "pregacoes") && !b;
       const pagina = lista ? undefined : await (a === "" ? lerPagina(db, site.id, "inicio", "") : a === "noticias" ? lerPagina(db, site.id, "noticia", b) : lerPagina(db, site.id, "pagina", a));
       // A página de inscrição de um evento: "/site/eventos/<id>".
       const evento = a === "eventos" && esquemas.id.safeParse(b).success ? await eventoDoSite(db, site.id, b) : undefined;
       if (!lista && !pagina && !evento) res.status(404);
       const capa = pagina?.capa ?? pagina?.blocos.flatMap((x) => (x.tipo === "capa" && x.imagem ? [x.imagem] : []))[0];
-      const nome = evento ? evento.titulo : lista ? "Notícias" : pagina && pagina.tipo !== "inicio" ? pagina.titulo : "";
+      const nome = evento ? evento.titulo : lista ? (a === "noticias" ? "Notícias" : "Pregações") : pagina && pagina.tipo !== "inicio" ? pagina.titulo : "";
       res.send(comCabecalho(html, {
         titulo: nome ? `${nome} · ${site.nome}` : site.nome,
         resumo: evento?.texto || pagina?.resumo || site.apresentacao,

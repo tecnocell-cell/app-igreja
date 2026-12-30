@@ -68,7 +68,7 @@ function TextoRico({ rotulo, valor, max, linhas = 6, aoMudar }: { rotulo: string
   );
 }
 
-const DESTINOS = { "/site": "Página inicial", "/site#cultos": "Horários dos cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias", mapa: "Como chegar (mapa)", whatsapp: "WhatsApp da igreja", "/entrar": "Área de membros" };
+const DESTINOS = { "/site": "Página inicial", "/site#cultos": "Horários dos cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias", "/site/pregacoes": "Pregações", mapa: "Como chegar (mapa)", whatsapp: "WhatsApp da igreja", "/entrar": "Área de membros" };
 export function CampoLink({ valor, aoMudar }: { valor: string; aoMudar: (v: string) => void }) {
   const id = useId();
   const paginas = use(PaginasDoSite).filter((p) => p.tipo === "pagina");
@@ -186,9 +186,10 @@ function Proprios({ b, mudar, dados }: { b: BlocoDoSite; mudar: (campos: object)
       </>
     );
     case "horarios": return <p className="discreto miudo">Os horários vêm de {dados}.</p>;
-    case "eventos": case "noticias": return (
+    case "eventos": case "noticias": case "pregacoes": return (
       <>
         <Escolha rotulo="Quantos mostrar" valor={String(b.quantidade)} opcoes={Object.fromEntries([...new Set([3, 6, 9, 12, b.quantidade])].sort((x, y) => x - y).map((n) => [String(n), `Até ${n}`]))} aoMudar={(n) => mudar({ quantidade: Number(n) })} />
+        {b.tipo === "pregacoes" && <p className="discreto miudo">Vêm de Site da igreja, Pregações.</p>}
         {b.tipo === "eventos" && <p className="discreto miudo">Vêm de Avisos e agenda: os eventos marcados "Mostrar no site".</p>}
       </>
     );

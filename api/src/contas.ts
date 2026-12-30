@@ -42,6 +42,8 @@ export interface Cadastro extends Credenciais {
 export const DIAS_DE_SESSAO = 90;
 /** Para quem esqueceu a senha: o link que a secretaria gera. */
 export const HORAS_DO_LINK = 24;
+/** Para quem está no cadastro e ainda não tem conta: o convite espera mais. */
+export const DIAS_DO_CONVITE = 7;
 const LINK_VENCIDO = "Este link não vale mais. Peça outro à secretaria.";
 const VALIDADE = `interval '${DIAS_DE_SESSAO} days'`;
 
@@ -51,7 +53,7 @@ const resumo = (token: string) => createHash("sha256").update(token).digest();
 export async function criarLinkDeSenha(ex: Executor, usuarioId: string) {
   const codigo = randomBytes(32).toString("base64url");
   await ex.query(
-    `INSERT INTO links_de_senha (usuario_id, codigo_hash, expira_em) VALUES ($1, $2, now() + interval '${HORAS_DO_LINK} hours')
+    `INSERT INTO links_de_senha (usuario_id, codigo_hash, expira_em) VALUES ($1, $2, now() + CASE WHEN (SELECT email FROM usuarios WHERE id = $1) IS NULL THEN interval '${DIAS_DO_CONVITE} days' ELSE interval '${HORAS_DO_LINK} hours' END)
      ON CONFLICT (usuario_id) DO UPDATE SET codigo_hash = excluded.codigo_hash, expira_em = excluded.expira_em`,
     [usuarioId, resumo(codigo)],
   );
@@ -81,7 +83,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
   };
 
   const conferirSenhaDe = async (usuarioId: string, senha: string, recado = "Senha incorreta.") => {
-    const [usuario] = await db.query<{ senha_hash: string }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
+    const [usuario] = await db.query<{ senha_hash: string | null }>("SELECT senha_hash FROM usuarios WHERE id = $1", [usuarioId]);
     if (!(await conferirSenha(senha, usuario?.senha_hash))) throw new ErroHttp(403, recado);
   };
   const registrar = (ex: Executor, usuarioId: string, acao: string) =>
@@ -221,9 +223,9 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
       if (await desligarDuasEtapas(db, usuarioId)) await registrar(db, usuarioId, "duas_etapas_desligadas");
     },
 
-    /** De quem é o link, para a pessoa conferir antes de criar a senha. */
+    /** De quem é o link, para a pessoa conferir antes de criar a senha. Sem e-mail, ela ainda não tem conta e vai criar. */
     async donoDoLink(codigo: string) {
-      const [dono] = await db.query<{ nome: string; email: string }>(
+      const [dono] = await db.query<{ nome: string; email: string | null }>(
         "SELECT u.nome, u.email FROM links_de_senha l JOIN usuarios u ON u.id = l.usuario_id WHERE l.codigo_hash = $1 AND l.expira_em > now()",
         [resumo(codigo)],
       );
@@ -235,7 +237,7 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
      * Cria a senha nova pelo link, que vale uma vez só. Desconecta os outros aparelhos e já entra neste. Com duas
      * etapas não entra (`token` vazio): quem gerou o link não pode, com ele, passar por cima do celular da pessoa.
      */
-    async senhaPeloLink(codigo: string, nova: string, aparelho = "") {
+    async senhaPeloLink(codigo: string, nova: string, aparelho = "", email?: string) {
       const hash = await gerarHash(nova);
       return db.tx(async (tx) => {
         const [link] = await tx.query<{ usuario_id: string }>(
@@ -243,14 +245,20 @@ export function criarContas(db: Db, codigoDeInstalacao?: string) {
           [resumo(codigo)],
         );
         if (!link) throw new ErroHttp(404, LINK_VENCIDO);
+        const [{ sem_conta }] = (await tx.query<{ sem_conta: boolean }>("SELECT email IS NULL AS sem_conta FROM usuarios WHERE id = $1", [link.usuario_id])) as [{ sem_conta: boolean }];
+        if (sem_conta) {
+          if (!email) throw new ErroHttp(400, "Informe o seu e-mail.");
+          const [outro] = await tx.query("SELECT 1 FROM usuarios WHERE email = $1", [email]);
+          if (outro) throw new ErroHttp(409, "Já existe uma conta com este e-mail.");
+        }
         const [usuario] = await tx.query<Omit<Conta, "vinculo">>(
-          "UPDATE usuarios SET senha_hash = $2 WHERE id = $1 RETURNING id, email, nome",
-          [link.usuario_id, hash],
+          "UPDATE usuarios SET senha_hash = $2, email = coalesce(email, $3) WHERE id = $1 RETURNING id, email, nome",
+          [link.usuario_id, hash, email ?? null],
         );
         await tx.query("DELETE FROM sessoes_login WHERE usuario_id = $1", [link.usuario_id]);
         const conta: Conta = { ...usuario!, vinculo: await vinculoDe(tx, link.usuario_id) };
         if (conta.vinculo) {
-          await tx.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao) VALUES ($1, $2, $2, 'senha_pelo_link')", [conta.vinculo.igreja.id, conta.id]);
+          await tx.query("INSERT INTO auditoria (igreja_id, autor_id, alvo_id, acao) VALUES ($1, $2, $2, $3)", [conta.vinculo.igreja.id, conta.id, sem_conta ? "conta_criada" : "senha_pelo_link"]);
         }
         return { conta, token: (await temDuasEtapas(tx, conta.id)) ? undefined : await abrirSessao(tx, conta.id, aparelho) };
       });

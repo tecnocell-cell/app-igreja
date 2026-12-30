@@ -108,6 +108,19 @@ export const novaConta = z.strictObject({
 export const convite = z.strictObject({ codigo: z.string().trim().min(1, "Informe o código").max(40) });
 /** A secretaria corrige a ficha de alguém; o termo continua sendo da pessoa. */
 export const fichaDeOutro = z.strictObject(camposFicha);
+/** De quem não usa o app, a secretaria anota o que souber: só o nome é obrigatório. */
+const ouVazio = <T extends z.ZodType>(regra: T) => z.union([z.literal(""), regra]).default("" as never);
+export const fichaSemConta = z.strictObject({
+  ...camposFicha,
+  celular: ouVazio(celular), cep: ouVazio(cep), logradouro: texto(150).trim().default(""), numero: texto(20).trim().default(""),
+  bairro: texto(80).trim().default(""), cidade: texto(80).trim().default(""), uf: ouVazio(camposFicha.uf),
+});
+const autorizado = z.literal(true, "Confirme que a pessoa, ou o responsável, autorizou o cadastro");
+export const novoCadastro = z.strictObject({ congregacao_id: id, cargo: z.enum(CARGOS).exclude(["Pastor presidente"]).default("Membro"), ficha: fichaSemConta, autorizado, repetido: z.boolean().default(false) });
+export const importacaoDePessoas = z.strictObject({
+  congregacao_id: id, autorizado,
+  pessoas: z.array(z.strictObject({ cargo: z.enum(CARGOS).exclude(["Pastor presidente"]).default("Membro"), ficha: fichaSemConta })).min(1, "A lista está vazia").max(500, "Envie até 500 pessoas por vez"),
+});
 export const termo = z.strictObject({ texto: texto(10_000).trim().min(50, "O termo está curto demais") });
 export const exclusao = z.strictObject({ senha: senhaAtual });
 /** Como o evento recebe inscrições. */
@@ -188,7 +201,7 @@ export const soSenha = z.strictObject({ senha: senhaAtual });
 export const soCodigo = z.strictObject({ codigo: codigoDaEtapa });
 /** O código do link de senha nova (ver contas.ts). */
 export const linkDeSenha = z.strictObject({ codigo: z.string().regex(/^[\w-]{43}$/, "Este link não vale mais. Peça outro à secretaria.") });
-export const senhaPeloLink = z.strictObject({ ...linkDeSenha.shape, senha: senhaNova });
+export const senhaPeloLink = z.strictObject({ ...linkDeSenha.shape, senha: senhaNova, email: email.optional() });
 export const trocaSenha = z.strictObject({ atual: senhaAtual, nova: senhaNova });
 
 /** Sem mensagem, o telão serve aos hinos. */

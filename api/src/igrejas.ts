@@ -5,10 +5,10 @@ import { desligarDuasEtapas } from "./duasEtapas.js";
 import { tirarDasProximasEscalas } from "./escalas.js";
 import { ErroHttp } from "./erros.js";
 import { tirarDosProximosEventos } from "./eventos.js";
-import { levarFamilia } from "./familias.js";
+import { apagarFamiliaDe, levarFamilia } from "./familias.js";
 import { temLancamentos } from "./financas.js";
 import { salvarFoto, VERSAO_DA_FOTO } from "./fotosDosMembros.js";
-import { corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
+import { anotar, corrigir, TERMO_PADRAO, type DadosFicha } from "./fichas.js";
 
 import { acesso, CARGOS, DE_CONGREGACAO, DE_DEPARTAMENTO, GERAIS, type Cargo, type Funcao, type FuncaoAtiva } from "./acessos.js";
 
@@ -27,6 +27,8 @@ export interface Vinculo {
   situacao: Situacao;
   /** Ficha preenchida e termo em vigor aceito. Sem isso, o app lembra a pessoa de completar. */
   ficha_completa: boolean;
+  /** Dá aula em alguma turma da Escola Bíblica. */
+  ensina: boolean;
   funcoes: FuncaoAtiva[];
   /** Os departamentos de que a pessoa participa; `lider` quando lidera o da própria congregação. */
   departamentos: { id: string; nome: string; lider: boolean }[];
@@ -40,9 +42,10 @@ export function novoCodigo() {
 export const codigoLimpo = (codigo: string) => codigo.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 export async function vinculoDe(ex: Executor, usuarioId: string): Promise<Vinculo | null> {
-  const [m] = await ex.query<{ cargo: Cargo; situacao: Situacao; ig: string; ign: string; co: string; con: string; ficha: boolean }>(
+  const [m] = await ex.query<{ cargo: Cargo; situacao: Situacao; ig: string; ign: string; co: string; con: string; ficha: boolean; ensina: boolean }>(
     `SELECT m.cargo, m.situacao, i.id AS ig, i.nome AS ign, c.id AS co, c.nome AS con,
-            EXISTS (SELECT 1 FROM fichas f WHERE f.usuario_id = m.usuario_id AND f.termo_aceito_em >= i.termo_em) AS ficha
+            EXISTS (SELECT 1 FROM fichas f WHERE f.usuario_id = m.usuario_id AND f.termo_aceito_em >= i.termo_em) AS ficha,
+            EXISTS (SELECT 1 FROM ebd_professores p JOIN ebd_turmas t ON t.id = p.turma_id AND t.ativa WHERE p.usuario_id = m.usuario_id) AS ensina
        FROM membros m JOIN igrejas i ON i.id = m.igreja_id JOIN congregacoes c ON c.id = m.congregacao_id
       WHERE m.usuario_id = $1`,
     [usuarioId],
@@ -72,7 +75,7 @@ export async function vinculoDe(ex: Executor, usuarioId: string): Promise<Vincul
     .filter((f) => f.funcao === "lider" && f.congregacao?.id === m.co && !participa.some((d) => d.id === f.departamento!.id))
     .map((f) => f.departamento!);
   const departamentos = [...participa, ...extras].map((d) => ({ ...d, lider: lidera(d.id) })).sort((a, b) => a.nome.localeCompare(b.nome));
-  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, cargo: m.cargo, situacao: m.situacao, ficha_completa: m.ficha, funcoes, departamentos };
+  return { igreja: { id: m.ig, nome: m.ign }, congregacao: { id: m.co, nome: m.con }, cargo: m.cargo, situacao: m.situacao, ficha_completa: m.ficha, ensina: m.ensina, funcoes, departamentos };
 }
 
 /** Cria a igreja com a sede e os departamentos de sempre. */
@@ -136,7 +139,8 @@ export async function vincularNovaConta(
 
 export interface Pessoa {
   id: string;
-  email: string;
+  /** null em quem está no cadastro e não usa o app. */
+  email: string | null;
   nome: string;
   cargo: Cargo;
   situacao: Situacao;
@@ -195,7 +199,72 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
     return alvo && { ...alvo, protegido };
   }
 
+  const semConta = async (ex: Executor, id: string) => (await ex.query("SELECT 1 FROM usuarios WHERE id = $1 AND email IS NULL", [id])).length > 0;
+  const chaveDoNome = (n: string) => n.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+  /** Os nomes que já estão na congregação, para não cadastrar a mesma pessoa duas vezes. */
+  async function nomesDaCongregacao(ex: Executor, congregacao: string) {
+    const lista = await ex.query<{ nome: string }>(
+      "SELECT coalesce(f.nome_completo, u.nome) AS nome FROM membros m JOIN usuarios u ON u.id = m.usuario_id LEFT JOIN fichas f ON f.usuario_id = m.usuario_id WHERE m.igreja_id = $1 AND m.congregacao_id = $2",
+      [igreja.id, congregacao],
+    );
+    return new Set(lista.map((p) => chaveDoNome(p.nome)));
+  }
+  async function porNoCadastro(ex: Executor, congregacao: string, cargo: Cargo, ficha: DadosFicha) {
+    const [u] = await ex.query<{ id: string }>("INSERT INTO usuarios (nome) VALUES ($1) RETURNING id", [ficha.nome_completo.slice(0, 100)]);
+    await ex.query("INSERT INTO membros (usuario_id, igreja_id, congregacao_id, cargo, situacao) VALUES ($1, $2, $3, $4, 'ativo')", [u!.id, igreja.id, congregacao, cargo]);
+    await anotar(ex, u!.id, ficha);
+    return u!.id;
+  }
+  async function exigirCadastro(ex: Executor, congregacao: string) {
+    if (!pode.cuidaCadastro(congregacao)) throw naoAchou("Congregação");
+    const [c] = await ex.query("SELECT 1 FROM congregacoes WHERE id = $1 AND igreja_id = $2", [congregacao, igreja.id]);
+    if (!c) throw naoAchou("Congregação");
+  }
+
   return {
+    /** Quem não usa o app entra no cadastro pela secretaria, que confirma ter a autorização da pessoa ou do responsável. */
+    async cadastrar({ congregacao_id: c, cargo, ficha, repetido }: { congregacao_id: string; cargo: Cargo; ficha: DadosFicha; repetido: boolean }) {
+      return db.tx(async (tx) => {
+        await exigirCadastro(tx, c);
+        if (!repetido && (await nomesDaCongregacao(tx, c)).has(chaveDoNome(ficha.nome_completo))) throw new ErroHttp(409, "Já existe alguém com este nome nesta congregação.");
+        const id = await porNoCadastro(tx, c, cargo, ficha);
+        await registrar(tx, "cadastro", id, { congregacao: c });
+        return { id };
+      });
+    },
+    /** Uma lista inteira. Quem já está na congregação, com o mesmo nome, é pulado. */
+    async importar({ congregacao_id: c, pessoas }: { congregacao_id: string; pessoas: { cargo: Cargo; ficha: DadosFicha }[] }) {
+      return db.tx(async (tx) => {
+        await exigirCadastro(tx, c);
+        const nomes = await nomesDaCongregacao(tx, c);
+        const pulados: string[] = [];
+        let novos = 0;
+        for (const { cargo, ficha } of pessoas) {
+          const chave = chaveDoNome(ficha.nome_completo);
+          if (nomes.has(chave)) { pulados.push(ficha.nome_completo); continue; }
+          nomes.add(chave);
+          await porNoCadastro(tx, c, cargo, ficha);
+          novos++;
+        }
+        if (novos) await registrar(tx, "importacao", null, { quantos: novos, congregacao: c });
+        return { novos, pulados };
+      });
+    },
+    /** Só de quem não tem conta: um cadastro feito por engano, ou a pedido da pessoa. */
+    async excluirCadastro(id: string) {
+      await db.tx(async (tx) => {
+        const alvo = await alvoDe(tx, id, true);
+        if (!alvo || !pode.cuidaCadastro(alvo.congregacao_id)) throw naoAchou("Pessoa");
+        if (!(await semConta(tx, id))) throw new ErroHttp(409, "Esta pessoa tem conta no app. Encerre a membresia, ou peça que ela mesma exclua a conta.");
+        if (alvo.protegido && !pode.presidente) throw new ErroHttp(403, "Só o pastor presidente apaga o cadastro de quem dirige.");
+        await tirarDosProximosEventos(tx, id);
+        await apagarFamiliaDe(tx, id);
+        await tx.query("DELETE FROM usuarios WHERE id = $1", [id]);
+        await registrar(tx, "cadastro_apagado", null, { congregacao: alvo.congregacao_id });
+      });
+    },
+    temConta: async (id: string) => !(await semConta(db, id)),
+
     async ver() {
       const congregacoes = await db.query<{ id: string; nome: string; sede: boolean; convite?: string; pessoas: number; dirigente: string | null }>(
         `SELECT c.id, c.nome, c.sede, c.convite,
@@ -454,6 +523,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         const alvo = await alvoDe(tx, id, true);
         if (!alvo) throw naoAchou("Pessoa");
         if (alvo.situacao !== "ativo") throw new ErroHttp(409, "A pessoa precisa estar com o cadastro ativo.");
+        if (await semConta(tx, id)) throw new ErroHttp(409, "Esta pessoa ainda não tem conta no app. Envie o link para ela criar antes.");
         await tx.query("DELETE FROM funcoes WHERE igreja_id = $1 AND funcao = 'presidente'", [igreja.id]);
         await tx.query("INSERT INTO funcoes (igreja_id, usuario_id, funcao, nomeado_por) VALUES ($1, $2, 'presidente', $3)", [igreja.id, id, quem.id]);
         await tx.query("UPDATE membros SET cargo = 'Pastor presidente' WHERE usuario_id = $1", [id]);
@@ -504,7 +574,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
         if (!funcoes.every((f) => pode.nomeia(f.funcao, f.congregacao_id, id))) {
           throw new ErroHttp(403, "Esta pessoa tem uma função na igreja. Peça o link a quem dirige a congregação ou ao pastor presidente.");
         }
-        const [u] = await tx.query<{ email: string }>("SELECT email FROM usuarios WHERE id = $1", [id]);
+        const [u] = await tx.query<{ email: string | null }>("SELECT email FROM usuarios WHERE id = $1", [id]);
         // A coleção particular é de uma pessoa só, e nem a presidência abre a conta dela.
         if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A senha desta conta só é trocada no servidor.");
         await registrar(tx, "link_de_senha", id);
@@ -519,7 +589,7 @@ export function criarAdministracao(db: Db, quem: { id: string; vinculo: Vinculo 
       await db.tx(async (tx) => {
         const alvo = await alvoDe(tx, id, true);
         if (!alvo) throw naoAchou("Pessoa");
-        const [u] = await tx.query<{ email: string }>("SELECT email FROM usuarios WHERE id = $1", [id]);
+        const [u] = await tx.query<{ email: string | null }>("SELECT email FROM usuarios WHERE id = $1", [id]);
         if (donoDoPulpito && u!.email === donoDoPulpito.trim().toLowerCase()) throw new ErroHttp(403, "A segurança desta conta só é mudada no servidor.");
         if (!(await desligarDuasEtapas(tx, id))) throw new ErroHttp(409, "Esta pessoa não usa a entrada em duas etapas.");
         await registrar(tx, "duas_etapas_tiradas", id);

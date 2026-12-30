@@ -25,7 +25,7 @@ export async function gerarHash(senha: string) {
 const hashFalso = gerarHash(randomBytes(16).toString("hex"));
 
 /** Sem `hash` (conta inexistente) gasta o mesmo tempo, para a demora não revelar quem tem conta. */
-export async function conferirSenha(senha: string, hash: string | undefined) {
+export async function conferirSenha(senha: string, hash: string | null | undefined) {
   const [, n, rr, pp, sal, chave] = (hash ?? (await hashFalso)).split("$");
   const esperada = Buffer.from(chave!, "base64");
   const obtida = await derivar(senha, Buffer.from(sal!, "base64"), esperada.length, {
@@ -33,5 +33,5 @@ export async function conferirSenha(senha: string, hash: string | undefined) {
     r: Number(rr),
     p: Number(pp),
   });
-  return timingSafeEqual(obtida, esperada) && hash !== undefined;
+  return timingSafeEqual(obtida, esperada) && hash != null;
 }

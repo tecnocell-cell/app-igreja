@@ -99,7 +99,7 @@ function Cartoes<T>({ itens, nome, sobre, aberto, aoAbrir, aoMudar, children }: 
   );
 }
 
-const DO_SITE: Record<string, string> = { "/site": "Início", "/site#cultos": "Cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias" };
+const DO_SITE: Record<string, string> = { "/site": "Início", "/site#cultos": "Cultos", "/site#agenda": "Agenda", "/site#contato": "Contato", "/site/noticias": "Notícias", "/site/pregacoes": "Pregações" };
 
 function EditarMenu({ a, mudar, site }: { a: Aparencia; mudar: Mudar; site: Site }) {
   const id = useId();

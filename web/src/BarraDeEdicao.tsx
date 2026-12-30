@@ -28,7 +28,9 @@ export function BarraDeEdicao({ tipo, slug, conta }: { tipo: PaginaPublica["tipo
   return (
     <aside className="barra-edicao" aria-label="Editar o site">
       <p>{conta ? <>Sua conta está aberta: <strong>{conta}</strong>. </> : ""}Os visitantes não veem esta barra.</p>
-      {lista
+      {slug === "pregacoes"
+        ? <Link className="forte" to="/administracao/site/pregacoes"><Icone nome="video" /> Editar as pregações</Link>
+        : lista
         ? <Link className="forte" to="/administracao/site/noticias"><Icone nome="noticia" /> Editar as notícias</Link>
         : id && <Link className="forte" to={`/administracao/site/editar/${id}`}><Icone nome="pincel" /> Editar esta {tipo === "noticia" ? "notícia" : "página"}</Link>}
       <Link to="/administracao/site/cabecalho">Cabeçalho e menu</Link>

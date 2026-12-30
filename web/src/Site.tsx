@@ -1,6 +1,6 @@
 import { use, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { api, ErroApi, textoDoErro, type Aparencia, type ColunaDoRodape, type NoticiaResumo, type PaginaPublica, type Site } from "./api";
+import { api, ErroApi, textoDoErro, type Aparencia, type ColunaDoRodape, type NoticiaResumo, type PregacaoDoSite, type PaginaPublica, type Site } from "./api";
 import { Icone } from "./componentes";
 import { BaseDoSite, CartoesDeNoticias, dataLonga, horaCurta, Ir, LinkDoSite, meiosDeContato, PaginaDoSite, Trilha } from "./SiteBlocos";
 import { useEntradas } from "./entradas";
@@ -8,6 +8,7 @@ import { BarraDeEdicao } from "./BarraDeEdicao";
 import { colunasAutomaticas, completar, linksDaColuna, menuDoSite } from "./molduraDoSite";
 import { coresDoSite } from "./temas";
 import { TopoDoSite } from "./TopoDoSite";
+import { PaginaDePregacoes } from "./PregacoesDoSite";
 import { InscricaoNoSite } from "./InscricaoNoSite";
 
 /* O site da igreja: as páginas que visitantes veem e a marca (logotipo e nome) usada em todo o app. */
@@ -19,7 +20,8 @@ const ouvintes = new Set<() => void>();
 function buscar() {
   pedido ??= api.site().then(
     (s) => {
-      atual = { ...s, aparencia: completar(s.aparencia) };
+      // Uma cópia guardada no aparelho pode ser de antes das pregações.
+      atual = { ...s, pregacoes: s.pregacoes ?? [], aparencia: completar(s.aparencia) };
       ouvintes.forEach((avisar) => avisar());
     },
     () => {
@@ -166,8 +168,8 @@ export function MolduraDoSite({ site, aparencia = site.aparencia, children }: { 
 }
 
 /** O que já foi aberto aparece na hora, enquanto a versão atual chega. */
-const vistas = new Map<string, PaginaPublica | NoticiaResumo[]>();
-function useConteudo<T extends PaginaPublica | NoticiaResumo[]>(chave: string, buscarConteudo: (signal: AbortSignal) => Promise<T>) {
+const vistas = new Map<string, PaginaPublica | NoticiaResumo[] | PregacaoDoSite[]>();
+function useConteudo<T extends PaginaPublica | NoticiaResumo[] | PregacaoDoSite[]>(chave: string, buscarConteudo: (signal: AbortSignal) => Promise<T>) {
   const [, setVersao] = useState(0);
   const [erro, setErro] = useState<{ status: number; texto: string }>();
   useEffect(() => {
@@ -208,6 +210,7 @@ export function SiteIgreja() {
     <MolduraDoSite site={site}>
       {parte === "noticias" && !noticia
         ? <ListaDeNoticias />
+        : parte === "pregacoes" && !noticia ? <ListaDePregacoes />
         : parte === "eventos" && noticia ? <InscricaoNoSite key={noticia} id={noticia} />
         : <PaginaAberta key={pathname} site={site} tipo={noticia ? "noticia" : parte ? "pagina" : "inicio"} slug={noticia || parte} />}
     </MolduraDoSite>
@@ -240,6 +243,13 @@ function ListaDeNoticias() {
   useEffect(() => void window.scrollTo(0, 0), []);
   if (!conteudo) return <Recado titulo={erro?.texto ?? ""} />;
   return <PaginaDeNoticias noticias={conteudo} />;
+}
+
+function ListaDePregacoes() {
+  const { conteudo, erro } = useConteudo("pregacoes", (signal) => api.pregacoesDoSite(signal));
+  useTituloDaIgreja("Pregações");
+  if (!conteudo) return <Recado titulo={erro?.texto ?? ""} />;
+  return <PaginaDePregacoes pregacoes={conteudo} />;
 }
 
 export function PaginaDeNoticias({ noticias }: { noticias: NoticiaResumo[] }) {

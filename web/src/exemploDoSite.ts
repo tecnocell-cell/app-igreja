@@ -168,5 +168,6 @@ export const SITE_DE_EXEMPLO: Site = {
   menu: paginas.map(({ slug, titulo }) => ({ slug, titulo })),
   no_ar: paginas.map((p) => p.slug),
   secoes: ["cultos", "agenda", "contato"],
+  pregacoes: [],
   noticias: NOTICIAS_DO_EXEMPLO.map(({ slug, titulo, resumo, capa, publicado_em }) => ({ slug, titulo, resumo, capa, publicado_em: publicado_em! })),
 };

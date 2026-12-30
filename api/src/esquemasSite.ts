@@ -42,6 +42,7 @@ const bloco = z.discriminatedUnion("tipo", [
   z.strictObject({ ...base, tipo: z.literal("horarios") }),
   z.strictObject({ ...base, tipo: z.literal("eventos"), quantidade: z.int().min(1).max(12).default(6) }),
   z.strictObject({ ...base, tipo: z.literal("noticias"), quantidade: z.int().min(1).max(12).default(3) }),
+  z.strictObject({ ...base, tipo: z.literal("pregacoes"), quantidade: z.int().min(1).max(12).default(3) }),
   z.strictObject({ ...base, tipo: z.literal("chamada"), texto: texto(600), botoes }),
   z.strictObject({ ...base, tipo: z.literal("contato"), mapa: z.boolean().default(false) }),
   z.strictObject({ ...base, tipo: z.literal("formulario"), qual: z.enum(["visitante", "oracao"]).default("visitante"), texto: texto(600) }),
@@ -57,7 +58,7 @@ export const conteudo = z.strictObject({
 });
 export type Conteudo = z.infer<typeof conteudo>;
 
-export const RESERVADOS = ["noticias", "inicio"];
+export const RESERVADOS = ["noticias", "inicio", "pregacoes", "eventos"];
 const slug = z.string().trim().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "No endereço, use só letras minúsculas, números e hífens")
   .refine((v) => !RESERVADOS.includes(v), "Este endereço já é usado pelo site");
 

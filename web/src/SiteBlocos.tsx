@@ -6,6 +6,7 @@ import { copiar } from "./copiar";
 import { useEntradas } from "./entradas";
 import { FormularioDoSite } from "./FormularioDoSite";
 import { destino, linkMapa, linkWhatsapp } from "./molduraDoSite";
+import { CartoesDePregacoes } from "./PregacoesDoSite";
 import { SiteTexto } from "./SiteTexto";
 
 /* Os blocos das páginas do site. O mesmo desenho serve para o visitante e para a prévia do editor. */
@@ -258,6 +259,7 @@ function Miolo({ b, site }: { b: Exclude<BlocoDoSite, { tipo: "capa" }>; site: S
     case "horarios": return <Horarios site={site} />;
     case "eventos": return <Eventos site={site} quantidade={b.quantidade} />;
     case "noticias": return site.noticias.length ? <CartoesDeNoticias noticias={site.noticias.slice(0, b.quantidade)} /> : <Falta>As notícias publicadas aparecem aqui.</Falta>;
+    case "pregacoes": return <CartoesDePregacoes pregacoes={site.pregacoes.slice(0, b.quantidade)} />;
     case "chamada": return <>{b.texto && <SiteTexto texto={b.texto} />}<Botoes botoes={b.botoes} site={site} /></>;
     case "contato": return <Contato site={site} mapa={b.mapa} />;
     case "formulario": return <>{b.texto && <SiteTexto texto={b.texto} />}<FormularioDoSite qual={b.qual} /></>;
@@ -282,6 +284,7 @@ function Cabeca({ b, children }: { b: Pick<BlocoDoSite, "rotulo" | "titulo">; ch
 export function semConteudo(b: BlocoDoSite, s: Site) {
   switch (b.tipo) {
     case "noticias": return !s.noticias.length;
+    case "pregacoes": return !s.pregacoes.length;
     case "galeria": return !b.imagens.length;
     case "video": return !videoDoYoutube(b.url);
     case "texto": case "versiculo": return !b.texto;
@@ -305,7 +308,7 @@ export function Blocos({ blocos, site }: { blocos: BlocoDoSite[]; site: Site }) 
       <section key={b.id} id={ancora} data-bloco={b.id} className={`s-secao s-fundo-${b.fundo} s-tipo-${b.tipo}${b.titulo && AO_LADO.has(b.tipo) ? " s-ao-lado" : ""}`}>
         <div className="s-largura">
           {b.tipo !== "imagem_texto" && (
-            <Cabeca b={b}>{b.tipo === "noticias" && site.noticias.length > 0 && <LinkDoSite className="s-mais" to="/site/noticias">Todas as notícias</LinkDoSite>}</Cabeca>
+            <Cabeca b={b}>{b.tipo === "noticias" && site.noticias.length > 0 && <LinkDoSite className="s-mais" to="/site/noticias">Todas as notícias</LinkDoSite>}{b.tipo === "pregacoes" && site.pregacoes.length > 0 && <LinkDoSite className="s-mais" to="/site/pregacoes">Todas as pregações</LinkDoSite>}</Cabeca>
           )}
           <div className="s-miolo"><Miolo b={b} site={site} /></div>
         </div>

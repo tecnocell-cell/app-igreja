@@ -123,7 +123,7 @@ export function candidatosDe(tipo: TipoDeDocumento, congregacao: string, { pesso
   }
   return pessoas
     .filter((p) => p.congregacao_id === congregacao && p.situacao !== "pendente" && p.situacao !== "desativado")
-    .map((p) => ({ chave: p.id, usuario_id: p.id, foto: p.foto, nome: p.ficha?.nome_completo || p.nome || p.email, dados: { cargo: p.cargo, nascimento: p.ficha?.nascimento ?? "", batismo: p.ficha?.batismo ?? "", desde: p.ficha?.membresia ?? "" } }))
+    .map((p) => ({ chave: p.id, usuario_id: p.id, foto: p.foto, nome: p.ficha?.nome_completo || p.nome || p.email || "Sem nome", dados: { cargo: p.cargo, nascimento: p.ficha?.nascimento ?? "", batismo: p.ficha?.batismo ?? "", desde: p.ficha?.membresia ?? "" } }))
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
 

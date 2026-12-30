@@ -147,7 +147,7 @@ export interface Explicacao {
 }
 
 /** As mesmas de api/src/acessos.ts. O servidor decide; aqui só se escolhe o que mostrar. */
-export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "lider", "tesoureiro"] as const;
+export const FUNCOES = ["presidente", "secretaria_geral", "tesouraria_geral", "editor_site", "dirigente", "secretario", "pregador", "tesoureiro_congregacao", "midia", "recepcao", "intercessao", "escola", "lider", "tesoureiro"] as const;
 export type Funcao = (typeof FUNCOES)[number];
 export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   presidente: "Pastor presidente",
@@ -160,6 +160,8 @@ export const NOMES_DAS_FUNCOES: Record<Funcao, string> = {
   midia: "Operador(a) de mídia",
   recepcao: "Recepção",
   intercessao: "Equipe de oração",
+  editor_site: "Editor do site",
+  escola: "Superintendente da Escola Bíblica",
   lider: "Líder",
   tesoureiro: "Tesoureiro(a)",
 };
@@ -174,11 +176,13 @@ export const SOBRE_AS_FUNCOES: Record<Funcao, string> = {
   midia: "Cadastra os hinos e louvores e cuida do telão: hinos, leitura da Bíblia e estudos. Não vê pregações, cadastro nem finanças.",
   recepcao: "Cadastra e acompanha os visitantes e marca a presença nos cultos. Não vê a ficha dos membros nem as finanças.",
   intercessao: "Lê os pedidos de oração reservados e os que chegam pelo site. Não vê o nome de quem pediu para não aparecer.",
+  editor_site: "Cuida só do site da igreja: páginas, notícias, pregações, imagens e aparência. Não vê cadastro nem finanças.",
+  escola: "Monta as turmas da Escola Bíblica, escolhe os professores, faz a chamada e vê os relatórios. Não vê a ficha dos membros.",
   tesoureiro_congregacao: "Cuida da tesouraria da congregação: dízimos, ofertas, despesas e contas a pagar.",
   lider: "Publica no mural do departamento, vê quem participa dele, monta a escala e marca a presença, na própria congregação.",
   tesoureiro: "Cuida do caixa do departamento, na própria congregação.",
 };
-export const FUNCOES_GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral"];
+export const FUNCOES_GERAIS: readonly Funcao[] = ["presidente", "secretaria_geral", "tesouraria_geral", "editor_site"];
 export const FUNCOES_DE_DEPARTAMENTO: readonly Funcao[] = ["lider", "tesoureiro"];
 export const CARGOS = [
   "Pastor presidente", "Pastor", "Evangelista", "Missionário(a)", "Presbítero", "Diácono", "Diaconisa", "Cooperador(a)", "Membro", "Congregado",
@@ -401,7 +405,7 @@ export interface DadosFicha {
   igreja_batismo: string;
 }
 export interface MinhaFicha {
-  ficha: (DadosFicha & { termo_aceito_em: string; atualizado_em: string }) | null;
+  ficha: (DadosFicha & { termo_aceito_em: string | null; atualizado_em: string }) | null;
   termo: string;
   email: string;
   /** Versão da foto; null quando não há. */
@@ -420,6 +424,8 @@ export interface Vinculo {
   situacao: Situacao;
   /** Ficha preenchida e termo em vigor aceito. */
   ficha_completa: boolean;
+  /** Dá aula em alguma turma da Escola Bíblica. */
+  ensina?: boolean;
   funcoes: FuncaoAtiva[];
   departamentos: { id: string; nome: string; lider: boolean }[];
 }
@@ -443,7 +449,8 @@ export interface Igreja {
 }
 export interface Pessoa {
   id: string;
-  email: string;
+  /** null em quem está no cadastro e não usa o app. */
+  email: string | null;
   nome: string;
   cargo: Cargo;
   situacao: Situacao;
@@ -564,6 +571,36 @@ export interface DocumentoNaLista { id: string; tipo: TipoDeDocumento; ano: numb
 export interface Folha extends DocumentoNaLista { usuario_id: string | null; /** Versão da foto do cadastro. */ foto: string | null; congregacao: string; conteudo: Omit<ItemDoDocumento, "usuario_id" | "nome"> & { cidade: string; assinaturas: Assinatura[] } }
 export interface NovosDocumentos { congregacao_id: string; tipo: TipoDeDocumento; data: string; validade: string | null; cidade: string; assinaturas: Assinatura[]; itens: ItemDoDocumento[] }
 
+// ── Escola Bíblica, atas e patrimônio ───────────────────────────────────────
+interface Nomeado { id: string; nome: string }
+export interface TurmaNaLista { id: string; nome: string; publico: string; ativa: boolean; congregacao_id: string; onde: string; alunos: number; ultima: string | null; professores: Nomeado[] }
+export interface DadosDaTurma { congregacao_id: string; nome: string; publico: string; ativa: boolean; professores: string[] }
+export interface AlunoDaTurma { id: string; usuario_id: string | null; nome: string; entrou_em: string; aulas: number; presencas: number }
+export interface TurmaAberta {
+  turma: { id: string; nome: string; publico: string; ativa: boolean; congregacao_id: string; onde: string; monta: boolean; professores: Nomeado[] };
+  alunos: AlunoDaTurma[];
+  aulas: { id: string; data: string; licao: string; visitantes: number; presentes: number }[];
+}
+/** `oferta` em centavos: só para o relatório, não entra em nenhum caixa. */
+export interface Aula { id: string; turma_id: string; data: string; licao: string; visitantes: number; biblias: number; revistas: number; oferta: number }
+export interface AulaAberta { aula: Aula; turma: { id: string; nome: string; onde: string }; alunos: { id: string; nome: string; presente: boolean }[] }
+export interface TurmaNoRelatorio { id: string; nome: string; aulas: number; visitantes: number; biblias: number; revistas: number; oferta: number; presencas: number; esperados: number; matriculados: number; alunos: { nome: string; aulas: number; presencas: number }[] }
+
+export interface DadosDaAta { congregacao_id: string; titulo: string; data: string; hora: string; local: string; presidiu: string; secretariou: string; presentes: string; texto: string }
+export interface AtaNaLista { id: string; congregacao_id: string; numero: number | null; titulo: string; data: string; fechada_em: string | null }
+export interface AtaAberta extends DadosDaAta { id: string; congregacao: string; numero: number | null; fechada_em: string | null; proximo: number; pode_reabrir: boolean }
+
+export const CATEGORIAS_DE_BENS = ["Som e imagem", "Instrumentos", "Móveis", "Eletrodomésticos", "Informática", "Veículos", "Imóveis", "Livros e material", "Outros"] as const;
+export const ESTADOS_DO_BEM = { novo: "Novo", bom: "Bom", regular: "Regular", ruim: "Ruim" } as const;
+export const ORIGENS_DO_BEM = { compra: "Compra", doacao: "Doação", outro: "Outra" } as const;
+export interface DadosDoBem {
+  congregacao_id: string; nome: string; categoria: (typeof CATEGORIAS_DE_BENS)[number]; quantidade: number; estado: keyof typeof ESTADOS_DO_BEM;
+  local: string; responsavel: string; origem: keyof typeof ORIGENS_DO_BEM; adquirido_em: string | null; /** Em centavos, do conjunto todo. */ valor: number | null; observacao: string;
+}
+export interface Bem extends DadosDoBem { id: string; numero: number; baixa_em: string | null; baixa_motivo: string }
+/** Cadastro de quem não usa o app: só o nome é obrigatório. */
+export interface PessoaParaCadastrar { cargo: Cargo; ficha: DadosFicha }
+
 export interface RegrasDeInscricao { vagas: number | null; ate: string | null; /** Em centavos. */ valor: number | null; no_site: boolean; encerrada: boolean }
 export interface Evento extends RegrasDeInscricao {
   id: string;
@@ -654,6 +691,8 @@ export interface Site extends DadosSite {
   no_ar: string[];
   secoes: ("cultos" | "agenda" | "contato" | "contribua")[];
   noticias: NoticiaResumo[];
+  /** As mais recentes. */
+  pregacoes: PregacaoDoSite[];
   /** Quem abriu pode editar o site. */
   edita?: boolean;
   /** O nome de quem está com a conta aberta neste aparelho; null para visitantes. */
@@ -699,6 +738,7 @@ export type BlocoDoSite = BaseDoBloco & (
   | { tipo: "horarios" }
   | { tipo: "eventos"; quantidade: number }
   | { tipo: "noticias"; quantidade: number }
+  | { tipo: "pregacoes"; quantidade: number }
   | { tipo: "chamada"; texto: string; botoes: BotaoDoSite[] }
   | { tipo: "contato"; mapa: boolean }
   | { tipo: "formulario"; qual: "visitante" | "oracao"; texto: string }
@@ -709,6 +749,9 @@ export type BlocoDo<T extends TipoDeBloco> = Extract<BlocoDoSite, { tipo: T }>;
 export interface ConteudoDoSite { titulo: string; resumo: string; capa: ImagemUsada | null; blocos: BlocoDoSite[] }
 export type TipoDePagina = "inicio" | "pagina" | "noticia";
 export interface PaginaPublica extends ConteudoDoSite { tipo: TipoDePagina; slug: string; publicado_em: string | null }
+/** O vídeo ou o áudio fica onde a igreja publicou; aqui fica o endereço. */
+export interface PregacaoDoSite { id: string; titulo: string; pregador: string; /** "2026-12-27". */ data: string; referencia: string; resumo: string; url: string }
+export type DadosDaPregacao = Omit<PregacaoDoSite, "id"> & { no_ar: boolean };
 export interface NoticiaResumo { slug: string; titulo: string; resumo: string; capa: ImagemUsada | null; publicado_em: string }
 export interface PaginaNaLista {
   id: string;
@@ -872,8 +915,8 @@ export const api = {
   criarConta: (email: string, senha: string, extras: { convite: string; igreja?: string; ficha: DadosFicha }) =>
     chamar<Conta>("POST", "/conta", { email, senha, ...extras, ficha: { ...extras.ficha, termo: true } }),
   /** Para onde o código leva (nada, na primeira conta) e o termo a aceitar. */
-  donoDoLink: (codigo: string) => chamar<{ nome: string; email: string }>("POST", "/conta/link-de-senha", { codigo }),
-  senhaPeloLink: (codigo: string, senha: string) => chamar<Conta>("POST", "/conta/senha-pelo-link", { codigo, senha }),
+  donoDoLink: (codigo: string) => chamar<{ nome: string; email: string | null }>("POST", "/conta/link-de-senha", { codigo }),
+  senhaPeloLink: (codigo: string, senha: string, email?: string) => chamar<Conta>("POST", "/conta/senha-pelo-link", { codigo, senha, ...(email && { email }) }),
   linkDeSenha: (id: string) => chamar<{ codigo: string }>("POST", `/pessoas/${id}/link-de-senha`),
   copiaDeSeguranca: (signal?: AbortSignal) => chamar<CopiaDeSeguranca>("GET", "/igreja/copia", undefined, { signal }),
   lerConvite: (codigo: string) => chamar<{ igreja: string | null; congregacao: string | null; termo: string }>("POST", "/conta/convite", { codigo }),
@@ -957,6 +1000,37 @@ export const api = {
   folhas: (ids: string, signal?: AbortSignal) => chamar<Folha[]>("GET", `/documentos/folhas?ids=${encodeURIComponent(ids)}`, undefined, { signal }),
   emitirDocumentos: (d: NovosDocumentos) => chamar<{ ids: string[] }>("POST", "/documentos", d),
   cancelarDocumento: (id: string, motivo: string) => chamar<void>("POST", `/documentos/${id}/cancelamento`, { motivo }),
+  cadastrarPessoa: (p: PessoaParaCadastrar & { congregacao_id: string; repetido?: boolean }) => chamar<{ id: string }>("POST", "/pessoas", { ...p, autorizado: true }),
+  importarPessoas: (congregacao_id: string, pessoas: PessoaParaCadastrar[]) => chamar<{ novos: number; pulados: string[] }>("POST", "/pessoas/importar", { congregacao_id, pessoas, autorizado: true }, { prazo: 60_000 }),
+  excluirCadastro: (id: string) => chamar<void>("DELETE", `/pessoas/${id}/cadastro`),
+  turmas: (signal?: AbortSignal) => chamar<{ lugares: { id: string; nome: string }[]; turmas: TurmaNaLista[] }>("GET", "/ebd", undefined, { signal }),
+  pessoasDaEscola: (congregacao: string, signal?: AbortSignal) => chamar<{ membros: { id: string; nome: string }[]; criancas: string[] }>("GET", `/ebd/pessoas?congregacao=${congregacao}`, undefined, { signal }),
+  relatorioDaEscola: (congregacao: string, de: string, ate: string, signal?: AbortSignal) => chamar<TurmaNoRelatorio[]>("GET", `/ebd/relatorio?congregacao=${congregacao}&de=${de}&ate=${ate}`, undefined, { signal }),
+  salvarTurma: (id: string | undefined, t: DadosDaTurma) => chamar<{ id: string } | undefined>(id ? "PUT" : "POST", id ? `/ebd/turmas/${id}` : "/ebd/turmas", t),
+  abrirTurma: (id: string, signal?: AbortSignal) => chamar<TurmaAberta>("GET", `/ebd/turmas/${id}`, undefined, { signal }),
+  excluirTurma: (id: string) => chamar<void>("DELETE", `/ebd/turmas/${id}`),
+  matricular: (turma: string, alunos: { usuario_id: string | null; nome: string }[]) => chamar<void>("POST", `/ebd/turmas/${turma}/alunos`, { alunos }),
+  tirarAluno: (id: string) => chamar<void>("DELETE", `/ebd/alunos/${id}`),
+  novaAula: (turma: string, data: string, licao: string) => chamar<{ id: string }>("POST", `/ebd/turmas/${turma}/aulas`, { data, licao }),
+  abrirAula: (id: string, signal?: AbortSignal) => chamar<AulaAberta>("GET", `/ebd/aulas/${id}`, undefined, { signal }),
+  editarAula: (id: string, a: Partial<Omit<Aula, "id" | "turma_id">>) => chamar<void>("PATCH", `/ebd/aulas/${id}`, a),
+  excluirAula: (id: string) => chamar<void>("DELETE", `/ebd/aulas/${id}`),
+  marcarAluno: (aula: string, aluno: string, veio: boolean) => chamar<void>(veio ? "PUT" : "DELETE", `/ebd/aulas/${aula}/presentes/${aluno}`),
+  atas: (signal?: AbortSignal) => chamar<{ congregacoes: { id: string; nome: string }[]; atas: AtaNaLista[] }>("GET", "/atas", undefined, { signal }),
+  abrirAta: (id: string, signal?: AbortSignal) => chamar<AtaAberta>("GET", `/atas/${id}`, undefined, { signal }),
+  novaAta: (a: DadosDaAta) => chamar<{ id: string }>("POST", "/atas", a),
+  salvarAta: (id: string, a: DadosDaAta, keepalive = false) => chamar<void>("PUT", `/atas/${id}`, a, { keepalive }),
+  fecharAta: (id: string, numero: number) => chamar<void>("POST", `/atas/${id}/fechar`, { numero }),
+  reabrirAta: (id: string) => chamar<void>("POST", `/atas/${id}/reabrir`),
+  excluirAta: (id: string) => chamar<void>("DELETE", `/atas/${id}`),
+  patrimonio: (signal?: AbortSignal) => chamar<{ congregacoes: { id: string; nome: string }[]; bens: Bem[] }>("GET", "/patrimonio", undefined, { signal }),
+  salvarBem: (id: string | undefined, b: DadosDoBem) => chamar<unknown>(id ? "PUT" : "POST", id ? `/patrimonio/${id}` : "/patrimonio", b),
+  baixaDoBem: (id: string, motivo: string, data: string) => chamar<void>("POST", `/patrimonio/${id}/baixa`, { motivo, data }),
+  desfazerBaixa: (id: string) => chamar<void>("DELETE", `/patrimonio/${id}/baixa`),
+  pregacoesDoSite: (signal?: AbortSignal) => chamar<PregacaoDoSite[]>("GET", "/site/pregacoes", undefined, { signal }),
+  pregacoesParaEditar: (signal?: AbortSignal) => chamar<(PregacaoDoSite & { no_ar: boolean })[]>("GET", "/igreja/pregacoes", undefined, { signal }),
+  salvarPregacao: (id: string | undefined, p: DadosDaPregacao) => chamar<unknown>(id ? "PUT" : "POST", id ? `/igreja/pregacoes/${id}` : "/igreja/pregacoes", p),
+  excluirPregacao: (id: string) => chamar<void>("DELETE", `/igreja/pregacoes/${id}`),
   eventos: (signal?: AbortSignal) => chamar<{ eventos: Evento[]; sem_inscricao: EventoSemInscricao[] }>("GET", "/eventos", undefined, { signal }),
   evento: (id: string, signal?: AbortSignal) => chamar<{ evento: Evento; inscritos: Inscrito[] | null }>("GET", `/eventos/${id}`, undefined, { signal }),
   regrasDoEvento: (id: string, r: RegrasDeInscricao) => chamar<void>("PUT", `/eventos/${id}`, r),

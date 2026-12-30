@@ -24,10 +24,11 @@ function linkWhatsapp(numero: string) {
 export { linkMapa, linkWhatsapp };
 
 /** Para onde o link leva; undefined quando falta o dado (sem endereço, "Como chegar" some) ou a página não está no ar. */
-export function destino(link: string, site: Pick<Site, "endereco" | "whatsapp" | "noticias" | "no_ar">) {
+export function destino(link: string, site: Pick<Site, "endereco" | "whatsapp" | "noticias" | "pregacoes" | "no_ar">) {
   if (link === "mapa") return site.endereco ? linkMapa(site.endereco) : undefined;
   if (link === "whatsapp") return site.whatsapp ? linkWhatsapp(site.whatsapp) : undefined;
   if (link === "/site/noticias" && !site.noticias.length) return undefined;
+  if (link === "/site/pregacoes") return site.pregacoes.length ? link : undefined;
   const pagina = /^\/site\/([a-z0-9-]+)$/.exec(link)?.[1];
   if (pagina && pagina !== "noticias" && !site.no_ar.includes(pagina)) return undefined;
   return link || undefined;
@@ -39,6 +40,7 @@ export function menuAutomatico(site: Site, secoesNoMenu: boolean): ItemDoMenuDoS
   return [
     ...site.menu.map((p) => ({ link: `/site/${p.slug}`, texto: p.titulo.slice(0, 40), itens: [] })),
     ...(site.noticias.length ? [{ link: "/site/noticias", texto: "Notícias", itens: [] }] : []),
+    ...(site.pregacoes.length ? [{ link: "/site/pregacoes", texto: "Pregações", itens: [] }] : []),
     ...secoes.filter((s) => s.link === "/site#contato"),
     ...secoes.filter((s) => s.link !== "/site#contato"),
   ];

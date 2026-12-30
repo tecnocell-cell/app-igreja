@@ -19,6 +19,7 @@ export interface GrupoDoMenu { id: string; titulo: string; icone: ItemDoMenu["ic
 const prepara = (a: Acesso) => a.prepara;
 const cadastro = (a: Acesso) => a.cuidaDePessoas;
 const presidente = (a: Acesso) => a.presidente;
+const site = (a: Acesso) => a.cuidaDoSite;
 
 const GRUPOS: GrupoDoMenu[] = [
   { id: "inicio", titulo: "", icone: "inicio", itens: [{ para: "/", nome: "Início", icone: "inicio" }] },
@@ -35,6 +36,7 @@ const GRUPOS: GrupoDoMenu[] = [
       { para: "/mensagens", nome: "Mensagens", icone: "lista", pode: prepara },
       { para: "/pulpito", nome: "Púlpito Pronto", icone: "pulpito", pode: (a) => a.pulpito },
       { para: "/escola", nome: "Escola Bíblica", icone: "escola", pode: prepara },
+      { para: "/ebd", nome: "Turmas e chamada", icone: "presenca", pode: (a) => a.temTurmas },
       { para: "/agenda", nome: "Minha agenda", icone: "agenda", pode: prepara },
       // O endereço abre para qualquer pessoa que entrou: quem cuida do projetor pode não pregar.
       { para: "/telao", nome: "Telão", icone: "telao", pode: (a) => a.projeta },
@@ -60,6 +62,8 @@ const GRUPOS: GrupoDoMenu[] = [
       { para: "/visitantes", nome: "Visitantes", icone: "visitante", pode: (a) => a.recebe, conta: "visitantes" },
       { para: "/presenca", nome: "Presença", icone: "presenca", pode: (a) => a.marcaPresenca },
       { para: "/documentos", nome: "Documentos", icone: "documento", pode: cadastro },
+      { para: "/atas", nome: "Atas", icone: "criar", pode: cadastro },
+      { para: "/patrimonio", nome: "Patrimônio", icone: "patrimonio", pode: (a) => a.cuidaDoPatrimonio },
       { para: "/pessoas/relatorios", nome: "Listas e aniversários", icone: "lista", pode: cadastro },
     ],
   },
@@ -73,13 +77,14 @@ const GRUPOS: GrupoDoMenu[] = [
   },
   {
     id: "site", titulo: "Site da igreja", icone: "computador", itens: [
-      { para: "/administracao/site", nome: "Páginas", icone: "lista", pode: presidente },
-      { para: "/administracao/site/cabecalho", nome: "Cabeçalho e menu", icone: "menu", pode: presidente },
-      { para: "/administracao/site/rodape", nome: "Rodapé", icone: "ajustes", pode: presidente },
-      { para: "/administracao/site/noticias", nome: "Notícias", icone: "noticia", pode: presidente },
-      { para: "/administracao/site/imagens", nome: "Imagens", icone: "imagem", pode: presidente },
-      { para: "/administracao/site/aparencia", nome: "Tema e cores", icone: "pincel", pode: presidente },
-      { para: "/administracao/site/dados", nome: "Horários e contatos", icone: "relogio", pode: presidente },
+      { para: "/administracao/site", nome: "Páginas", icone: "lista", pode: site },
+      { para: "/administracao/site/cabecalho", nome: "Cabeçalho e menu", icone: "menu", pode: site },
+      { para: "/administracao/site/rodape", nome: "Rodapé", icone: "ajustes", pode: site },
+      { para: "/administracao/site/noticias", nome: "Notícias", icone: "noticia", pode: site },
+      { para: "/administracao/site/pregacoes", nome: "Pregações", icone: "video", pode: site },
+      { para: "/administracao/site/imagens", nome: "Imagens", icone: "imagem", pode: site },
+      { para: "/administracao/site/aparencia", nome: "Tema e cores", icone: "pincel", pode: site },
+      { para: "/administracao/site/dados", nome: "Horários e contatos", icone: "relogio", pode: site },
     ],
   },
   {
