@@ -5,7 +5,7 @@ import { carregarArquivo } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import {
-  aulasLiberadas, buscarNosLivros, capaDoLivro, duracao, LISTA_DE_LIVROS, LISTA_DE_VIDEOS, miniatura, paginaDoLivro, paginaValida, semAcento,
+  aulasLiberadas, buscarNosLivros, capaDoLivro, capaDoVideo, duracao, LISTA_DE_LIVROS, LISTA_DE_VIDEOS, miniatura, paginaDoLivro, paginaValida, semAcento,
   type EpisodioDeGeografia, type LivroDeGeografia,
 } from "./geografia";
 import { local } from "./local";
@@ -81,14 +81,15 @@ export function TelaVideosDeGeografia() {
         <>
           <p className="discreto">{liberadas.length} aulas para assistir. Os vídeos tocam pelo YouTube e precisam de internet.</p>
           <div className="geo-episodios">
-            {dados.episodios.map((e) => (
+            {dados.episodios.map((e, i) => (
               <section key={e.titulo}>
+                <img src={capaDoVideo(`e${String(i + 1).padStart(2, "0")}`)} alt="" loading="lazy" width={800} height={450} />
                 <h2>{e.titulo}</h2>
                 <ul>
                   {e.aulas.map((a) => (
                     <li key={a.nome}>
                       {a.video
-                        ? <Link to={`?aula=${a.video}`} replace={Boolean(aula)} aria-current={a.video === video ? "true" : undefined}><Icone nome="video" /> <span>{a.nome}</span> <small>{duracao(a.segundos ?? 0)}</small></Link>
+                        ? <Link to={`?aula=${a.video}`} replace={Boolean(aula)} aria-current={a.video === video ? "true" : undefined}><img src={capaDoVideo(a.video)} alt="" loading="lazy" width={480} height={270} /> <span>{a.nome}</span> <small>{duracao(a.segundos ?? 0)}</small></Link>
                         : <p><span>{a.nome}</span> <small>ainda não liberada</small></p>}
                     </li>
                   ))}

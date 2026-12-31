@@ -43,6 +43,8 @@ export interface EpisodioDeGeografia {
   aulas: { nome: string; video?: string; segundos?: number }[];
 }
 export const LISTA_DE_VIDEOS = `${PASTA}/videos.json`;
+/** `capaDoVideo("e01")` é a capa do primeiro episódio; com o código do vídeo, a da aula. */
+export const capaDoVideo = (nome: string) => `${PASTA}/videos/${nome}.webp`;
 export const duracao = (segundos: number) => `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
 export const aulasLiberadas = (episodios: EpisodioDeGeografia[]) =>
   episodios.flatMap((e) => e.aulas.flatMap((a) => (a.video ? [{ ...a, video: a.video, episodio: e.titulo }] : [])));

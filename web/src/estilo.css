@@ -2662,7 +2662,7 @@ dialog .pessoas-acoes + .secao { margin-top: 1.25rem; }
 .geo-video p { margin: 0; }
 .geo-video strong { display: block; font: 700 1.25rem/1.25 var(--titulo); }
 .geo-episodios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: 1rem; margin-top: 1rem; }
-.geo-episodios section { padding: 1rem 1.1rem 0.5rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.geo-episodios section { overflow: hidden; padding: 0 1.1rem 0.5rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
 .geo-episodios h2 { margin: 0 0 0.4rem; font-size: 1.125rem; }
 .geo-episodios ul { margin: 0; padding: 0; list-style: none; }
 .geo-episodios li + li { border-top: 1px solid var(--linha); }
@@ -2670,7 +2670,9 @@ dialog .pessoas-acoes + .secao { margin-top: 1.25rem; }
 .geo-episodios li > p { color: var(--tinta-2); }
 .geo-episodios li small { margin-left: auto; flex: none; color: var(--tinta-2); font-size: 0.875rem; }
 .geo-episodios a { font-weight: 700; }
-.geo-episodios .icone { flex: none; color: var(--mata); }
+.geo-episodios section > img { display: block; width: calc(100% + 2.2rem); max-width: none; height: auto; margin: 0 -1.1rem 0.9rem; aspect-ratio: 16 / 9; object-fit: cover; background: var(--relevo); }
+.geo-episodios li img { flex: none; width: 6.5rem; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--relevo); }
+.geo-episodios a[aria-current] img { outline: 3px solid var(--mata); outline-offset: 1px; }
 .geo-episodios [aria-current] { color: var(--mata); }
 .geo-video .botao { max-width: 100%; white-space: normal; text-align: left; }
 .geo-episodios li > * { padding-block: 0.35rem; }
