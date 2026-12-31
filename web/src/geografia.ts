@@ -5,6 +5,8 @@ export interface LivroDeGeografia {
   paginas: number;
   /** As páginas são mais largas do que altas. */
   deitado: boolean;
+  /** Tamanho do PDF original, em MB. Sem ele, o arquivo não está no servidor. */
+  pdf?: number;
   sumario: { nome: string; pagina: number; dentro?: boolean }[];
 }
 
@@ -13,6 +15,8 @@ export const LISTA_DE_LIVROS = `${PASTA}/livros.json`;
 export const capaDoLivro = (id: string) => `${PASTA}/${id}/capa.webp`;
 export const paginaDoLivro = (id: string, pagina: number) => `${PASTA}/${id}/${pagina}.webp`;
 export const miniatura = (id: string, pagina: number) => `${PASTA}/${id}/m${pagina}.webp`;
+
+export const pdfDoLivro = (id: string, pagina = 1) => `${PASTA}/${id}/livro.pdf${pagina > 1 ? `#page=${pagina}` : ""}`;
 
 export const semAcento = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 

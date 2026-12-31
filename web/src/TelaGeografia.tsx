@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { textoDoErro } from "./api";
 import { carregarArquivo } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
 import {
-  aulasLiberadas, buscarNosLivros, capaDoLivro, capaDoVideo, duracao, LISTA_DE_LIVROS, LISTA_DE_VIDEOS, miniatura, paginaDoLivro, paginaValida, semAcento,
+  aulasLiberadas, buscarNosLivros, capaDoLivro, capaDoVideo, duracao, LISTA_DE_LIVROS, LISTA_DE_VIDEOS, miniatura, paginaDoLivro, paginaValida, pdfDoLivro, semAcento,
   type EpisodioDeGeografia, type LivroDeGeografia,
 } from "./geografia";
 import { local } from "./local";
@@ -163,6 +163,10 @@ export function TelaLivroDeGeografia() {
   );
 }
 
+/** Abre em outra aba, no leitor de PDF do aparelho. Livro sem PDF copiado para o servidor não mostra o botão. */
+const VerPdf = ({ livro, pagina }: { livro: LivroDeGeografia; pagina?: number }) =>
+  livro.pdf ? <a className="botao" href={pdfDoLivro(livro.id, pagina)} target="_blank" rel="noopener"><Icone nome="documento" /> Ver PDF</a> : null;
+
 const chaveDaPagina = (id: string) => `geografia-pagina-${id}`;
 
 function Indice({ livro }: { livro: LivroDeGeografia }) {
@@ -181,6 +185,8 @@ function Indice({ livro }: { livro: LivroDeGeografia }) {
       <p className="geo-comecar">
         {parou && <Link className="botao principal" to={`?p=${parou}`}>Continuar na página {parou}</Link>}
         <Link className={parou ? "botao" : "botao principal"} to="?p=1">{parou ? "Ler do começo" : "Ler"}</Link>
+        <VerPdf livro={livro} />
+        {livro.pdf && <a className="botao" href={pdfDoLivro(livro.id)} download={`${livro.titulo}.pdf`}>Baixar PDF ({livro.pdf} MB)</a>}
       </p>
       {livro.sumario.length > 0 && (
         <section className="geo-lugares">
@@ -205,9 +211,14 @@ function Indice({ livro }: { livro: LivroDeGeografia }) {
   );
 }
 
+/** Quantas vezes a página é maior do que a que cabe inteira na tela. */
+const TAMANHOS = [1, 1.4, 2, 3];
+
 function Leitor({ livro, pagina }: { livro: LivroDeGeografia; pagina: number }) {
   const [, setParametros] = useSearchParams();
-  const [ampliada, setAmpliada] = useState(false);
+  const [tamanho, setTamanho] = useState(0);
+  const [razao, setRazao] = useState(livro.deitado ? 4 / 3 : 1 / 1.414);
+  const ampliada = tamanho > 0;
   const [falhou, setFalhou] = useState(0);
   const [tentativa, setTentativa] = useState(0);
   const folha = useRef<HTMLDivElement>(null);
@@ -253,16 +264,25 @@ function Leitor({ livro, pagina }: { livro: LivroDeGeografia; pagina: number }) 
       <Topo
         titulo={livro.titulo}
         voltar={{ para: `/geografia/${livro.id}`, nome: "Páginas do livro" }}
-        acoes={<button type="button" className="botao" aria-pressed={ampliada} onClick={() => setAmpliada((a) => !a)}><Icone nome="buscar" /> {ampliada ? "Página inteira" : "Ampliar"}</button>}
+        acoes={
+          <>
+            <div className="geo-tamanho" role="group" aria-label="Tamanho da página">
+              <button type="button" className="botao" aria-label="Diminuir a página" disabled={!ampliada} onClick={() => setTamanho(tamanho - 1)}>−</button>
+              <span aria-live="polite">{Math.round(TAMANHOS[tamanho]! * 100)}%</span>
+              <button type="button" className="botao" aria-label="Aumentar a página" disabled={tamanho === TAMANHOS.length - 1} onClick={() => setTamanho(tamanho + 1)}>+</button>
+            </div>
+            <VerPdf livro={livro} pagina={pagina} />
+          </>
+        }
       />
       {passar("em cima")}
-      <div ref={folha} className={`geo-folha${livro.deitado ? " geo-deitada" : ""}${ampliada ? " geo-ampliada" : ""}`} {...(ampliada && { tabIndex: 0, role: "region", "aria-label": "Página ampliada" })}>
+      <div ref={folha} className={ampliada ? "geo-folha geo-ampliada" : "geo-folha"} style={{ "--razao": razao, "--vezes": TAMANHOS[tamanho] } as CSSProperties} {...(ampliada && { tabIndex: 0, role: "region", "aria-label": "Página ampliada" })}>
         {falhou === pagina ? (
           <div className="aviso" role="alert">
             <p>Esta página não abriu. Confira a internet.</p>
             <button type="button" className="botao" onClick={() => { setFalhou(0); setTentativa((t) => t + 1); }}>Tentar de novo</button>
           </div>
-        ) : <img key={`${pagina}-${tentativa}`} src={paginaDoLivro(livro.id, pagina)} alt={`Página ${pagina} de ${livro.titulo}`} onError={() => setFalhou(pagina)} />}
+        ) : <img key={`${pagina}-${tentativa}`} src={paginaDoLivro(livro.id, pagina)} alt={`Página ${pagina} de ${livro.titulo}`} onLoad={(e) => setRazao(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} onError={() => setFalhou(pagina)} />}
       </div>
       {passar("embaixo")}
     </main>

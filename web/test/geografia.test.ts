@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { acessoDe } from "../src/acessos";
 import type { Conta } from "../src/api";
-import { aulasLiberadas, buscarNosLivros, duracao, paginaValida, type LivroDeGeografia } from "../src/geografia";
+import { aulasLiberadas, buscarNosLivros, duracao, paginaValida, pdfDoLivro, type LivroDeGeografia } from "../src/geografia";
 import { menuDe, podeAbrir } from "../src/menu";
 
 const sumario = [{ nome: "Letra J", pagina: 3 }, { nome: "Nova Jericó", pagina: 5, dentro: true }, { nome: "Jericó", pagina: 4, dentro: true }];
@@ -22,6 +22,10 @@ test("a busca acha livros e lugares, sem ligar para acento e sem repetir", () =>
 
 test("o endereço digitado cai sempre numa página que existe", () => {
   for (const [texto, certa] of [["3", 3], ["0", 1], ["-4", 1], ["99", 9], ["abc", 1], ["2.7", 2], ["", 1], [null, 1], ["Infinity", 9]] as const) assert.equal(paginaValida(texto, 9), certa, String(texto));
+});
+
+test("o PDF abre na página que a pessoa estava lendo", () => {
+  assert.deepEqual([pdfDoLivro("02"), pdfDoLivro("02", 7)], ["/api/geografia/02/livro.pdf", "/api/geografia/02/livro.pdf#page=7"]);
 });
 
 test("a aula ainda não liberada aparece na lista, mas não entra na sequência", () => {
