@@ -36,3 +36,13 @@ export function buscarNosLivros(livros: LivroDeGeografia[], busca: string, celul
     lugares: achados.sort((a, b) => primeiro(a.nome) - primeiro(b.nome)).map((s) => ({ ...s, livro: fonte!.id })),
   };
 }
+
+export interface EpisodioDeGeografia {
+  titulo: string;
+  /** Sem `video`, a editora ainda não liberou a aula. */
+  aulas: { nome: string; video?: string; segundos?: number }[];
+}
+export const LISTA_DE_VIDEOS = `${PASTA}/videos.json`;
+export const duracao = (segundos: number) => `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
+export const aulasLiberadas = (episodios: EpisodioDeGeografia[]) =>
+  episodios.flatMap((e) => e.aulas.flatMap((a) => (a.video ? [{ ...a, video: a.video, episodio: e.titulo }] : [])));

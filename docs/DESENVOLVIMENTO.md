@@ -467,7 +467,8 @@ e em cada esboço fica em `pulpito_anotacoes`, uma linha por chave (`s2027-01-03
 Biblioteca particular, em `/geografia`. Os livros foram comprados pelo dono do sistema, e a editora proíbe compartilhar: ficam em
 `api/material/geografia`, **fora do repositório**, e abrem só para a conta do `PULPITO_DONO`. Para os outros, inclusive o presidente, o menu
 não aparece e a API responde 404. `livros.json` tem os títulos, o número de páginas e o sumário; cada livro é uma pasta com `1.webp`, `2.webp`…,
-as miniaturas `m1.webp`… e `capa.webp`. As páginas não ficam guardadas para uso sem internet. Para somar um livro, ponha o PDF ("17 Nome.pdf")
+as miniaturas `m1.webp`… e `capa.webp`. As páginas não ficam guardadas para uso sem internet. `videos.json` lista as aulas
+(`videos.py` escreve o arquivo): elas tocam em `/geografia/videos` pelo YouTube, sem cópia, e os endereços também não vão para o repositório. Para somar um livro, ponha o PDF ("17 Nome.pdf")
 com os outros e rode, em `api/material/geografia-ferramentas`, `node converter.mjs <pasta>` e depois `python montar.py <pasta>`.
 
 ### Estudo aprofundado

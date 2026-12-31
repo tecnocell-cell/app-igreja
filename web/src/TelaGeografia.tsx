@@ -4,34 +4,101 @@ import { textoDoErro } from "./api";
 import { carregarArquivo } from "./biblia";
 import { Topo } from "./Casca";
 import { Icone } from "./componentes";
-import { buscarNosLivros, capaDoLivro, LISTA_DE_LIVROS, miniatura, paginaDoLivro, paginaValida, semAcento, type LivroDeGeografia } from "./geografia";
+import {
+  aulasLiberadas, buscarNosLivros, capaDoLivro, duracao, LISTA_DE_LIVROS, LISTA_DE_VIDEOS, miniatura, paginaDoLivro, paginaValida, semAcento,
+  type EpisodioDeGeografia, type LivroDeGeografia,
+} from "./geografia";
 import { local } from "./local";
 
 const VOLTAR = { para: "/geografia", nome: "Geografia Bíblica 3D" };
 const plural = (n: number) => `${n} ${n === 1 ? "página" : "páginas"}`;
 
-function useLivros() {
-  const [livros, setLivros] = useState<LivroDeGeografia[]>();
+function useArquivo<T>(caminho: string) {
+  const [dados, setDados] = useState<T>();
   const [erro, setErro] = useState("");
   const [tentativa, setTentativa] = useState(0);
   useEffect(() => {
     let vale = true;
-    carregarArquivo<{ livros: LivroDeGeografia[] }>(LISTA_DE_LIVROS).then(
-      (l) => vale && (setLivros(l.livros), setErro("")),
+    carregarArquivo<T>(caminho).then(
+      (d) => vale && (setDados(d), setErro("")),
       (e) => vale && setErro(textoDoErro(e)),
     );
     return () => void (vale = false);
-  }, [tentativa]);
-  return { livros, erro, tentar: () => setTentativa((t) => t + 1) };
+  }, [caminho, tentativa]);
+  return { dados, erro, tentar: () => setTentativa((t) => t + 1) };
+}
+function useLivros() {
+  const { dados, ...resto } = useArquivo<{ livros: LivroDeGeografia[] }>(LISTA_DE_LIVROS);
+  return { livros: dados?.livros, ...resto };
 }
 
-function Carga({ erro, tentar }: { erro: string; tentar: () => void }) {
-  if (!erro) return <p className="discreto" role="status">Abrindo os livros…</p>;
+const Partes = ({ em }: { em: "livros" | "videos" }) => (
+  <nav className="geo-partes" aria-label="Geografia Bíblica 3D">
+    <Link to="/geografia" aria-current={em === "livros" ? "page" : undefined}><Icone nome="biblia" /> Livros</Link>
+    <Link to="/geografia/videos" aria-current={em === "videos" ? "page" : undefined}><Icone nome="video" /> Vídeos</Link>
+  </nav>
+);
+
+function Carga({ erro, tentar, oque = "Os livros" }: { erro: string; tentar: () => void; oque?: string }) {
+  if (!erro) return <p className="discreto" role="status">Carregando…</p>;
   return (
     <div className="aviso" role="alert">
-      <p>Os livros não abriram. Eles precisam de internet.</p>
+      <p>{oque} não abriram. Confira a internet. Se continuar, falta copiar o arquivo para este servidor.</p>
       <button type="button" className="botao" onClick={tentar}>Tentar de novo</button>
     </div>
+  );
+}
+
+const SOBRE = "Livros e aulas da Editora Cristã Ravi, comprados para o seu estudo. Só a sua conta vê esta página.";
+
+export function TelaVideosDeGeografia() {
+  const { dados, erro, tentar } = useArquivo<{ episodios: EpisodioDeGeografia[] }>(LISTA_DE_VIDEOS);
+  const [parametros] = useSearchParams();
+  const topo = useRef<HTMLElement>(null);
+  const liberadas = dados ? aulasLiberadas(dados.episodios) : [];
+  const n = liberadas.findIndex((a) => a.video === parametros.get("aula"));
+  const [aula, proxima] = [liberadas[n], n < 0 ? undefined : liberadas[n + 1]];
+  const video = aula?.video;
+  useEffect(() => { if (video) topo.current?.scrollIntoView({ block: "start" }); }, [video]);
+  return (
+    <main className="pagina pagina-larga">
+      <Topo titulo="Geografia Bíblica 3D" sobre={SOBRE} />
+      <Partes em="videos" />
+      {!dados && <Carga erro={erro} tentar={tentar} oque="Os vídeos" />}
+      {aula && (
+        <section className="geo-video" ref={topo} aria-label="Aula aberta">
+          <iframe
+            key={aula.video} title={aula.nome} allowFullScreen referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" src={`https://www.youtube-nocookie.com/embed/${aula.video}?autoplay=1&rel=0`}
+          />
+          <div>
+            <p><strong>{aula.nome}</strong><span className="discreto">{aula.episodio}</span></p>
+            {proxima && <Link className="botao" replace to={`?aula=${proxima.video}`}>Próxima: {proxima.nome} <Icone nome="avancar" /></Link>}
+          </div>
+        </section>
+      )}
+      {dados && (
+        <>
+          <p className="discreto">{liberadas.length} aulas para assistir. Os vídeos tocam pelo YouTube e precisam de internet.</p>
+          <div className="geo-episodios">
+            {dados.episodios.map((e) => (
+              <section key={e.titulo}>
+                <h2>{e.titulo}</h2>
+                <ul>
+                  {e.aulas.map((a) => (
+                    <li key={a.nome}>
+                      {a.video
+                        ? <Link to={`?aula=${a.video}`} replace={Boolean(aula)} aria-current={a.video === video ? "true" : undefined}><Icone nome="video" /> <span>{a.nome}</span> <small>{duracao(a.segundos ?? 0)}</small></Link>
+                        : <p><span>{a.nome}</span> <small>ainda não liberada</small></p>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+    </main>
   );
 }
 
@@ -41,7 +108,8 @@ export function TelaGeografia() {
   const achados = livros && buscarNosLivros(livros, busca, window.matchMedia("(max-width: 40rem)").matches);
   return (
     <main className="pagina pagina-larga">
-      <Topo titulo="Geografia Bíblica 3D" sobre="Livros da Editora Cristã Ravi, comprados para o seu estudo. Só a sua conta vê esta página." />
+      <Topo titulo="Geografia Bíblica 3D" sobre={SOBRE} />
+      <Partes em="livros" />
       {!achados ? <Carga erro={erro} tentar={tentar} /> : (
         <>
           <div className="busca">

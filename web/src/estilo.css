@@ -2653,3 +2653,24 @@ dialog .pessoas-acoes + .secao { margin-top: 1.25rem; }
   .geo-passar label { flex: 1 0 auto; }
   .geo-passar select { width: 100%; min-width: 8rem; }
 }
+.geo-partes { display: flex; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.geo-partes a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); color: inherit; font-weight: 700; text-decoration: none; }
+.geo-partes [aria-current] { border-color: var(--mata); background: var(--mata); color: var(--sobre-mata); }
+.geo-video { margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+.geo-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000000; }
+.geo-video > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.75rem; }
+.geo-video p { margin: 0; }
+.geo-video strong { display: block; font: 700 1.25rem/1.25 var(--titulo); }
+.geo-episodios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: 1rem; margin-top: 1rem; }
+.geo-episodios section { padding: 1rem 1.1rem 0.5rem; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.geo-episodios h2 { margin: 0 0 0.4rem; font-size: 1.125rem; }
+.geo-episodios ul { margin: 0; padding: 0; list-style: none; }
+.geo-episodios li + li { border-top: 1px solid var(--linha); }
+.geo-episodios li > * { display: flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; margin: 0; color: inherit; text-decoration: none; }
+.geo-episodios li > p { color: var(--tinta-2); }
+.geo-episodios li small { margin-left: auto; flex: none; color: var(--tinta-2); font-size: 0.875rem; }
+.geo-episodios a { font-weight: 700; }
+.geo-episodios .icone { flex: none; color: var(--mata); }
+.geo-episodios [aria-current] { color: var(--mata); }
+.geo-video .botao { max-width: 100%; white-space: normal; text-align: left; }
+.geo-episodios li > * { padding-block: 0.35rem; }
